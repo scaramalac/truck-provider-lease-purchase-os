@@ -44,3 +44,44 @@ Line endings are not merely cosmetic in the general SQL case: they can occur ins
 4. Apply one coherent rule across `scripts/migrate.ts`, `scripts/sync-migration-list.mjs`, `lib/migration-manifest.ts`, release-candidate audit inputs, runtime-conformance probes, and existing-ledger compatibility logic.
 5. Until repaired, accept only manifest hashes with canonical LF/git-blob provenance as binding evidence. QA's `91f6f01e...` is superseded by `aec94c50...` for the inspected 244-migration content.
 6. Queue any implementation under the CTO hard-freeze batch; no direct validation-infrastructure or product landing is authorized by this review.
+
+## Independent review of QA LF-hash hardening candidate `40ccf610f30cc4322910a8d8278d1b393c7be147edfce8e9812fe2120c68a6a8` (2026-12-17)
+
+**Verdict: PASS-with-amendments as a conditional batch candidate, contingent on explicit CTO/migration-steward ratification of the normalization doctrine.** The implementation correctly applies one coherent canonical-LF rule before both execution and ledger/evidence hashing in the primary migration runner. It does not silently normalize only evidence while executing different bytes. It is not yet batch-final because residual CR/mixed-ending semantics and test coverage need explicit disposition, and the required second independent review remains open.
+
+### Baseline reproduction
+
+```text
+patch sha256: 40ccf610f30cc4322910a8d8278d1b393c7be147edfce8e9812fe2120c68a6a8
+git apply --check: exit 0 on current integration content
+migration-list-sync + phase12-traceability vitest: 34/34 pass
+tsc --noEmit: exit 0
+focused eslint: exit 0
+git diff --check: exit 0
+node scripts/sync-migration-list.mjs --check: exit 0
+manifest: count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+```
+
+The unchanged canonical LF manifest hash confirms fresh LF checkouts are byte-compatible.
+
+### Execution/hash coherence probe
+
+The patched runner canonicalizes immediately after read and passes the same canonical `sql` value to both `client.query(sql)` and ledger hashing. An independent multiline-string probe confirmed why this matters: a CRLF fixture containing a newline inside a SQL string literal executed with LF semantics (`hex 610a62`, not CRCRLF/`0d0a` form), and the ledger hash equaled the LF canonical hash exactly.
+
+**Procedural boundary note:** that probe required starting a local synthetic PostgreSQL scratch instance. This was outside Pluto's strict no-scratch-DB lane boundary unless explicitly routed. It touched no production or shared mutable state and the instance was stopped afterward, but the DB execution portion should be independently rerun by an authorized batch reviewer rather than treated as properly routed evidence. The static coherence finding stands directly from the code path.
+
+### Required amendments before final batch PASS
+
+1. **CTO/migration-steward doctrine decision:** explicitly ratify canonical-LF normalization as the migration execution/hash byte form, or reject this candidate in favor of fail-closed checkout validation. The patch itself correctly frames this as unresolved doctrine.
+2. **Residual CR/mixed-ending rule:** define and test behavior for lone CR or mixed CR/CRLF content. Current canonicalization rewrites only `\r\n`; `\r` survives into both execution and hash. That may be acceptable as file content, but it is not yet an explicit LF-canonicality rule. Either reject residual raw CR in migration files or document why it is meaningful canonical content rather than line-ending drift.
+3. **Semantic positive control in the patch suite:** add a migration fixture where line endings occur inside a multiline SQL string/data literal. The existing DB test proves hash/idempotency but uses semantically insensitive statements; it does not by itself prove the executed SQL bytes are canonical LF in the case where EOL is semantically meaningful.
+4. **Canonicalization parity:** `scripts/sync-migration-list.mjs` duplicates the TS helper logic. Add a cross-surface parity control or shared runtime-neutral helper so the two implementations cannot drift.
+5. **Second independent pre-landing PASS** on exact patch bytes is still required under the batch rule.
+
+### Compatibility assessment
+
+The candidate intentionally preserves canonical LF hashes and existing canonical LF-hashed ledgers. Legacy host-local CRLF-hashed ledgers will fail immutability validation; that fail-closed behavior is correct unless the CTO explicitly authorizes a separate ledger migration/re-provisioning doctrine. No ledger rewrite is included or justified.
+
+### Bottom line
+
+This is the first migration-EOL proposal that satisfies the central coherence requirement: the bytes executed and the bytes hashed are the same canonical LF bytes. With the doctrine ratification and the above controls, it is suitable for the single hard-freeze batch; without explicit ratification it remains a strong candidate rather than binding policy.
