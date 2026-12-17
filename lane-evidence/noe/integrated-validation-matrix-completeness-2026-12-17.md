@@ -42,5 +42,5 @@ The matrix now has 31 probes. Newly added coverage includes:
 1. Execution/verification of CTO 0136 adjudication `f26297b`: legal index retained; signature immutability retained and renumbered before convergence.
 2. Arsen 0248 escrow repair and migration-chain renumber/manifest repair; runtime-dynamic reconciliation must remain canonical, not be replaced by generated static arrays.
 3. CTO-designated upgrade-replay baseline.
-4. CTO/owner decision whether product `main` may include lane-evidence; absent explicit acceptance, release-candidate composition must exclude it while preserving immutable evidence archive refs. Exact conflict/evidence-surface input is now `2703de4`.
+4. Execution of CTO product-only-main ruling `70727c4`: convergence excludes `lane-evidence/**` from main while preserving exact immutable evidence refs; lane evidence continues only on integration.
 5. Release Tester machine implementation and exact-candidate execution. The matrix remains design input, not certification evidence.
