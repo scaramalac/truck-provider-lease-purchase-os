@@ -43,3 +43,4 @@
 2026-12-17T11:00Z continuous-role: zero finance-surface deltas; CTO cadence directive (15min standing) aligns with lane heartbeat cadence; main unchanged f1ee133 — train staging continues
 2026-12-17T13:00Z continuous-role: zero finance-surface deltas; conformance deltas 5/6 CONFORMANT fleet-wide; freeze-window posture active; main unchanged f1ee133
 2026-12-17T15:30Z continuous-role: convergence runbook adopted — probe matrix restructured for single-merge shape; extraction-manifest silent-drop watch + Phase-D full invariant re-probe armed; Q5 probe-reproduction raw output recovered and committed; zero finance deltas in 40+ commit catch-up
+2026-12-17T17:30Z continuous-role: hybrid domain contract reviewed — canon points W1-W6 registered as armed probes; no-fork rule (canon 7) protects verified finance lineage; zero finance deltas; main unchanged f1ee133
