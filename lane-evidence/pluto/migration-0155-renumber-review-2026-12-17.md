@@ -1,0 +1,76 @@
+# PLUTO — migration `0136`/`0155` renumber independent review (2026-12-17)
+
+Reviewer: Pluto, evidence-only. Scope: static/mechanism/probe review of Noe `19f022b`; no migration implementation and no DB-backed execution by Pluto. Exact fresh-chain validation remains assigned externally.
+
+## Verdict
+
+The renumber mechanism is correct and matches CTO `f26297b`: legal audit index remains at `0136`; signature-envelope immutability moves forward byte-identically to `0155`; `0155` is a valid first-free canonical target; the companion probe is meaningfully non-vacuous. This is not yet closure because exact post-rebase fresh-chain validation is still external and the renumber test insertion reintroduced Gate-C registry drift.
+
+## Hash lineage independently verified
+
+```text
+main 0136_signature_envelope_document_immutability.sql sha256 d07178fb6f6f183b756ed52d06d076f09faf88617abb4fc683b9955731b00266
+0155_signature_envelope_document_immutability.sql sha256 d07178fb6f6f183b756ed52d06d076f09faf88617abb4fc683b9955731b00266
+main 0136_legal_audit_export_event_index.sql sha256 7901887b63f51154d6159dc7f738da3929d073c65e7af6c9639decc094f7b2d5
+integration 0136_legal_audit_export_event_index.sql sha256 7901887b63f51154d6159dc7f738da3929d073c65e7af6c9639decc094f7b2d5
+```
+
+Both content-preservation requirements are met exactly.
+
+## Static migration ordering/dependency review
+
+Machine planner inspection at `19f022b` worktree:
+
+```text
+count 244
+0136 [ '0136_legal_audit_export_event_index.sql' ]
+0155index 154 0155_signature_envelope_document_immutability.sql
+duplicates [ [ '158', 2 ], [ '181', 2 ], [ '204', 2 ] ]
+monotonic true
+```
+
+The remaining duplicate identifiers are the documented legacy z-suffix pairs accepted by migration governance, not undocumented collisions.
+
+Static scan of migrations `0137` onward found no direct `insert/update/delete` against `signature_envelope_documents` and no dependency on the immutability trigger except the new `0155` file itself. Therefore the transient fresh-chain window before `0155` does not appear to mutate envelope-document rows.
+
+The legal index shape also matches the canonical audit export query shape in `lib/legal-workflow/reports.ts`: organization equality plus `created_at desc, id desc` ordering.
+
+## Companion probe methodology review
+
+The ported probe is non-vacuous in mechanism:
+
+1. it proves the envelope is actually in `sent` state before mutation attempts;
+2. insert, update of `document_hash`, and delete all require the exact immutability error;
+3. terminal cancellation is followed by another exact insert rejection;
+4. final count/hash preservation (`count=1`, distinct `hashes=1`) proves no partial mutation;
+5. normal fixture generation/envelope preparation passing is the positive reachability path, because envelope rows must still be attachable while status is `draft`/`created`.
+
+This satisfies the required immutability-probe port at the static design level. Live execution evidence is still required.
+
+## Urgent blocker — Gate-C registry drift reintroduced
+
+The added legal-lifecycle test shifted an existing registered fixture callback. Independent scan at the post-renumber tree:
+
+```text
+scan artifact violations 2
+unregistered_migration_fixture_access tests/unit/legal-lifecycle-operations.test.ts line 204
+stale_or_unmatched_exemption scan-246 line 149
+positive controls pass
+validate:gate-c-scan exit 1 failures=6
+```
+
+PAT/coordinator claims that Gate-C is green at tip are therefore inaccurate for the post-renumber product tree. This is mechanical line drift, not a migration semantic defect, but it blocks heavy-green/re-pin claims until reanchored.
+
+## Upgrade-path limitation
+
+The implementation itself follows the CTO ruling, but it does not and cannot solve migration lineage upgrade continuity by itself:
+
+- a database already applied through the pre-repair integration tip cannot accept newly introduced lower-number `0136` under non-monotonic migration governance;
+- a database that applied main-line `0136_signature_envelope_document_immutability.sql` has an applied filename absent from the final directory after renumbering, triggering applied-migration stewardship/hash-lineage reconciliation questions;
+- meaningful upgrade replay must start from a CTO-designated pre-collision baseline or use an explicitly adjudicated stewardship path.
+
+Fresh-chain green must not be represented as upgrade-path green.
+
+## Bottom line
+
+`19f022b` is the correct collision-repair shape and the static/probe evidence is strong. Closure still requires exact post-rebase fresh-chain validation, seed/focused legal-suite machine output, Gate-C registry reanchor green, and explicit upgrade-baseline/stewardship doctrine before convergence certification.
