@@ -54,3 +54,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-17T21:00Z gatec-synthetic-email-repin-review status=claim lane=pluto assignment=gatec-registry-synthetic-email-repin-independent-review patch-sha256=d2b7684f06cbf67593b70259ac8c07964cfbeee55a6128f0efcfb8373683f2f6; claiming before execution per reviewer-claim canon.
 
 - 2026-12-17T21:12Z gatec-synthetic-email-repin-review status=complete verdict=PASS evidence=gatec-synthetic-email-repin-review-PASS-2026-12-17.md patch-sha256=d2b7684f06cbf67593b70259ac8c07964cfbeee55a6128f0efcfb8373683f2f6; 9 stale+9 unregistered pre-companion reproduced, hashes independently recomputed, SQL semantic drift email-only, zero violations post-companion, no landing.
+
+- 2026-12-17T21:18Z synthetic-estate-unit-review status=claim lane=pluto assignment=synthetic-estate-three-artifact-exact-unit-review sweep-sha256=cf9ab0dc27b51a816938cf16c3e48f0faaf44c2574489172e9f4905620937431 matrix-sha256=f4d36048c03498be942895908606338515869574b7c47cd38376a05dda0dca13 gatec-sha256=d2b7684f06cbf67593b70259ac8c07964cfbeee55a6128f0efcfb8373683f2f6; claiming before execution per reviewer-claim canon.
