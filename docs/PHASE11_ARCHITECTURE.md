@@ -11,7 +11,7 @@ The design intentionally extends the existing legal document library, transactio
 ## Non-negotiable legal position
 
 - No current document is approved for execution merely because it exists in the repository.
-- All 41 current inventory documents remain blocked for execution because counsel review, business approval, effective dates and transaction-specific facts are incomplete.
+- All 49 current inventory documents remain blocked for execution because counsel review, business approval, effective dates and transaction-specific facts are incomplete.
 - AI-generated analysis is not licensed legal review.
 - Missing application, privacy, electronic-consent and screening-authorization documents are blocking gaps, not silent omissions.
 - Production signing, real contractor data, paid provider activation and legally binding use remain prohibited without explicit management authorization.
