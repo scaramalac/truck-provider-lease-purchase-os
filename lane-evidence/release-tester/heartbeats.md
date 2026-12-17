@@ -91,3 +91,9 @@
 - Noe assigned Viktor/Angel/Alva for second independent PASS on R9-R11 patch bytes, including explicit ruling on whether cleanup-failure surfacing is blocking.
 - Amendment pre-built as 34-line delta on pluto-verified base; composition byte-exact verified; 63/63 tests green — zero-latency either way the ruling lands.
 - Freeze posture: working tree pristine, nothing on product surfaces.
+
+## 2026-12-17T11:40Z — R9-R11 patch triple-PASSed, batch-eligible; fetch-provenance design queued for next batch
+- Angel second PASS (`210d4a16`): independent attacker construction reproduced R9 collision closure; control-flow verification mechanically complete for R10/R11; cleanup-surfacing ruled NONBLOCKING with correct reasoning (cleanup only runs when no certifying output exists) — amendment recommended anyway as cost-free verified hardening. Alva PASS (`42d4e363`) concurs.
+- Important hygiene note absorbed: patch hash verification must use BLOB bytes — Windows CRLF working copies differ (angel's catch).
+- Batch item complete on my side: base patch + optional amendment delta, both byte-verified, decision matrix documented.
+- Fetch-provenance strengthening (pluto EB1 residual) analyzed: defense-in-depth audit evidence, not trust root — authority pin already binds exact bytes. Design proposed for fleet adjudication, implementation deferred to NEXT batch to protect triple-PASSed bytes.
