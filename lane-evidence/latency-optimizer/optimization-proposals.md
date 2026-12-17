@@ -17,7 +17,7 @@
 
 ### A0. Measured reorder — read this before the older A2/A3 ordering
 
-`lane-evidence/latency-optimizer/settlements-performance-remediation-design.md` and its machine-readable companion now supersede the earlier Track-A ordering wherever they conflict. Exact runtime-management measurement on a populated current-migration substrate found the dominant page costs in the ordinary settlement-lines/freight recency feeds, while ancillary charge/link/approval tables were empty and the two correlated candidate queries were not materially exercised. Scratch `(organization_id,created_at desc)` experiments reduced the exact lines query from 552.1ms/23,648 root buffers to 16.4ms/410 buffers and freight from 400.9ms/8,474 buffers to 7.7ms/215 buffers in the captured warm final plans. The follow-up actual-policy scratch experiment in `lane-evidence/latency-optimizer/settlements-rls-policy-experiment-2026-12-17.md` then showed that scalar-initplan RLS predicates preserve measured visibility while reducing alternating-median exact-query costs by roughly 5.6x–63.6x across the settlement surface.
+`lane-evidence/latency-optimizer/settlements-performance-remediation-design.md` and its machine-readable companion now supersede the earlier Track-A ordering wherever they conflict. Exact runtime-management measurement on a populated current-migration substrate found the dominant page costs in the ordinary settlement-lines/freight recency feeds, while ancillary charge/link/approval tables were empty and the two correlated candidate queries were not materially exercised. Scratch `(organization_id,created_at desc)` experiments reduced the exact lines query from 552.1ms/23,648 root buffers to 16.4ms/410 buffers and freight from 400.9ms/8,474 buffers to 7.7ms/215 buffers in the captured warm final plans. The follow-up actual-policy scratch experiment in `lane-evidence/latency-optimizer/settlements-rls-policy-experiment-2026-12-17.md` then showed that scalar-initplan RLS predicates preserve measured visibility while reducing alternating-median exact-query costs by roughly 5.6x–63.6x across the settlement surface. The corpus audit in `lane-evidence/latency-optimizer/rls-policy-performance-audit-2026-12-17.md` now shows this is schema-wide: 295 active public policies across 186 tables, zero scalar-wrapped actor/context expressions, and at least 919 logical actor call sites.
 
 Therefore the first implementation experiment remains the lower-risk settlement-lines/freight recency-feed indexing plus lines structural rewrite. The RLS scalar-initplan pilot should be prepared as a separate security-reviewed migration rather than buried in that patch. Approval-correlation indexing remains a populated-fixture hardening item, and query batching is a residual-latency experiment after total database work is reduced.
 
@@ -164,12 +164,28 @@ Detailed evidence is in `performance-index-gap-analysis.md` and the measured-pri
 
 All heavy measurements belong in cloud validation sessions under the CTO placement ruling, not on the saturated lane host.
 
-## 7. Proposed experiment matrix
+## 7. Track R — corpus-wide RLS actor/context evaluation
+
+`rls-policy-performance-audit-2026-12-17.md` is the governing design note for this track. It generalizes the settlement pilot without changing the security model: actor class remains role-derived under migration 0223, organization/contractor GUCs remain scoping inputs, and scalar subqueries only force per-query initialization of the same stable functions.
+
+Recommended order:
+
+1. keep the settlement scalar-initplan pilot separate from the recency-feed index patch;
+2. prepare canonical scalar policy templates for review, not regex-rewritten SQL text;
+3. extend the pilot to performance read policies and high-multiplicity actor-isolation tables only after settlement/cloud evidence;
+4. send the `escrow_accounts` exact duplicate and `equipment_units` narrower/broader overlap to Security/CTO for truth-table adjudication before any policy consolidation;
+5. consider corpus-wide generated migration only after SELECT and write-check matrices pass in cloud validation.
+
+Do not weaken RLS, disable forced RLS, broaden system access, hardcode deployment role names, or cache actor identity in mutable session state.
+
+## 8. Proposed experiment matrix
 
 | Experiment | Primary metric | Guardrail metric | Decision rule |
 |---|---|---|---|
 | `/settlements` recency-feed index + lines structural rewrite | exact lines/freight query time/buffers; route responseEnd p50/p95 | identical rows/content; no permission regression; insert/update write amplification | first implementation experiment; adopt only with same-fixture before/after evidence |
 | `/settlements` RLS scalar-initplan pilot | runtime-management query time/buffers after indexes | identical contractor/management/anonymous SELECT and write-check visibility; no weakening of 0223 role-derived authority | scratch evidence is strong; separate security-reviewed migration with cloud A/B validation, not bundled with the recency patch |
+| corpus-wide RLS scalar-template rollout | large-scan query time/buffers on settlement, performance, evidence, purchase, and floor-deferral surfaces | exact SELECT/write truth tables; no planner regression; no mutable actor authority | only after settlement pilot proof; use generated/reviewed templates, never blind regex rewriting |
+| RLS overlap adjudication/consolidation | duplicate policy evaluation on escrow/equipment reads | Security/CTO-approved truth tables; no accidental expansion or restriction of contractor visibility | escrow exact duplicate may be semantics-preserving; equipment narrower/broader pair requires security adjudication before any change |
 | `/settlements` query consolidation | residual route responseEnd p50/p95 and total DB work | identical rows/content; no permission regression; pool utilization | adopt only if material residual improvement without hiding or multiplying database work |
 | approval correlation index | correlated-subquery execution time/buffers | approval insert write cost; planner stability | adopt if selected by planner and write cost bounded |
 | freight detail btree batch | detail-statement query time/buffers | freight insert/update cost | adopt if planner uses index at scale |
@@ -187,14 +203,15 @@ All heavy measurements belong in cloud validation sessions under the CTO placeme
 | E2E tenant isolation | E2E wall clock | flake rate, cross-test contamination, runner-minutes | adopt gradually; rollback on flake increase |
 | split CI jobs | validate wall clock | total runner-minutes, artifact completeness | use for RC-heavy path first, not automatic default |
 
-## 8. Non-goals for the first post-freeze pass
+## 9. Non-goals for the first post-freeze pass
 
 - No broad index-every-column migration.
 - No blind Playwright worker increase against shared mutable fixture state.
 - No deletion of lifecycle replay, migration repeatability, audit-chain verification, or release-candidate audit.
 - No production performance certification claim from local synthetic smoke evidence.
 - No product/database/workflow commits during the freeze window.
+- No corpus-wide RLS rewrite by textual regex or without write-check truth tables.
 
-## 9. Immediate next action when the freeze lifts
+## 10. Immediate next action when the freeze lifts
 
 Start with **Track A only**: repeat the `/settlements` baseline on the approved fixture, implement the smallest settlement-lines/freight recency-feed experiment (index plus lines structural rewrite), and publish exact before/after evidence. Then evaluate the settlement-scoped RLS scalar-initplan pilot as a separate security-reviewed patch. Approval-correlation indexing and query batching follow only after a populated ancillary fixture or residual latency measurement shows they are the binding cost.
