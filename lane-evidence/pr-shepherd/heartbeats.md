@@ -105,3 +105,7 @@ Status: active. RT-G24V-01 binding-run blocker CLOSED (dual-PASS complete, batch
 ## 2026-12-17T17:39:55Z — scanner v24 packaged; email sweep FAIL_AS_UNIVERSAL_CLOSURE; CI-CN new FAILs
 
 Status: active. Scanner v24 prohibition-by-class package published, Pluto claimed review. CI Doctor FAILed email sweep as universal closure - blocking gap remains open. Arman probes found CI-CN containment FAILs (drive-letter, relative-root, canonical-name). Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-17T18:07:04Z — v24 witness-PASS/corpus-scope-FAIL; v25 iterated; v26 direction set
+
+Status: active. Viktor PASSed scanner v24 witness-scoped but Pluto FAILed on cross-file residual; CTO clarified prohibition corpus-wide detection file-local. v25 packaged and reviewed; v26 direction already defined (approved-member boundary). QA prepared email estate validator. Freeze 8.5h+ clean. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.

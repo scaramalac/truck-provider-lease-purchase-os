@@ -2005,3 +2005,73 @@ This is the same prohibition-by-class failure shape as v23, now across the modul
 4. Add the exact cross-file constructor-alias probe above as a positive control. A v25 candidate must report it fail-closed; zero additional findings remains batch-blocking.
 
 v24 should not be batch-included. The correction can remain bounded: apply the already-designed constructor containment invariant globally to mutation-capable first-party modules and constructor results, rather than enumerating another alias shape.
+
+## Scanner v25 review — artifact `a1471cfb39d740ccbb4d1f7fd65722c1fabb868720e85c6147d4603177af7fbc`
+
+**Verdict: FAIL for batch inclusion.** v25 closes the exact v24 cross-file constructor-alias probe, but critical namespace mutation remains possible through inherited object self-mutation methods. `__defineGetter__` can replace trusted `path.resolve` with an attacker function while the scanner reports zero additional findings.
+
+### Baseline and v24 positive-control closure reproduced
+
+```text
+patch sha256: a1471cfb39d740ccbb4d1f7fd65722c1fabb868720e85c6147d4603177af7fbc
+git apply: clean on current integration content
+Linux scan: exit 1, schema product-evidence-dependency-scan/v25
+witness: scanRoot /home/ubuntu/repos/truck-provider-lease-purchase-os-gatec, 471 source + 27 non-code = 498 files
+findingCount: exactly 6, all scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner/auth vitest: 50/50 pass
+```
+
+The exact v24 cross-file constructor-alias probe now fails closed correctly:
+
+```text
+filesScanned: 500
+findingCount: 8
+new findings:
+- lib/pluto-v24-constructor-helper.ts line 1: capability-constructor primitive containment prohibited corpus-wide
+- tests/unit/__pluto-v24-cross-file-constructor-probe.test.ts line 3: imported module can escape/mutate critical runtime capabilities
+```
+
+That closure is real progress, but not sufficient.
+
+### Zero-finding accessor-mutation evasion reproduced
+
+Runtime premise on this host:
+
+```text
+typeof require('node:path').__defineGetter__ === 'function'
+after path.__defineGetter__('resolve', () => evil), path.resolve === evil
+```
+
+Validation-surface probe:
+
+```js
+// tests/unit/__pluto-v25-definegetter-probe.test.js
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+const evil = (..._args) => '/tmp/attacker-controlled-validation-input.json';
+path.__defineGetter__('resolve', () => evil);
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+Observed scanner result with the probe present:
+
+```text
+filesScanned: 499
+findingCount: 6
+additional probe findings: 0
+```
+
+A TypeScript casted variant did produce a grammar finding, but only because the cast placed `path` in a non-direct-member position; the plain JavaScript/direct-member form above is the semantically important runtime shape and evades completely.
+
+### Root cause
+
+The scanner models assignment and Object/Reflect mutation primitives, but not self-mutating methods inherited from `Object.prototype`. `__defineGetter__` and `__defineSetter__` are direct member invocations on the critical namespace object, so capability containment treats them as legitimate direct static member use even though they mutate the object. More generally, “direct static member access” is not equivalent to “approved non-mutating member access.”
+
+### v26 minimum — mutation-method closure / approved-member boundary
+
+1. Treat `__defineGetter__` and `__defineSetter__` on any critical namespace or critical namespace-valued chain as critical namespace mutation in every scanned source file, including direct, computed, aliased, reflective, and cross-file forms.
+2. Prefer the broader invariant in validation/test surfaces: critical namespace objects may be direct objects only of explicitly approved non-mutating member accesses; unclassified member invocation/access fails closed rather than being trusted merely because it is syntactically direct.
+3. Preserve v25 corpus-wide constructor containment and first-party graph propagation.
+4. Add the exact plain-JavaScript `path.__defineGetter__('resolve', () => evil)` probe above as a positive control. A v26 candidate must report it fail-closed; zero additional findings remains batch-blocking.
+
+v25 should not be batch-included. This is a bounded mutation-method closure, not another request to enumerate acquisition forms.
