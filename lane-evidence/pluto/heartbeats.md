@@ -46,3 +46,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-17T19:53Z settlement-matrix-line-repin-review status=claim lane=pluto assignment=settlement-matrix-line-repin-independent-review patch-sha256=06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292; claiming before execution per reviewer-claim canon.
 
 - 2026-12-17T20:02Z settlement-matrix-line-repin-review status=complete verdict=PASS evidence=settlement-matrix-line-repin-review-PASS-2026-12-17.md patch-sha256=06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292; matrix red pre-companion and 26/26 green post-companion on reconstructed chain, 81/81 focused matrix+rollup, no semantic expansion, clean reversal.
+
+- 2026-12-17T20:08Z gmr3-final-tree-audit-preparation status=claim lane=pluto assignment=GM-R3-final-exact-tree-compensating-audit-preparation; claiming before execution per reviewer-claim canon.

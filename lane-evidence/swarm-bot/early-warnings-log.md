@@ -771,3 +771,6 @@
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-17T18:47:21.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-17T18:47:22.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T19:31:29.565Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
