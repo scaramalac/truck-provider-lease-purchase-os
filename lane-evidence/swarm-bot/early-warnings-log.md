@@ -591,3 +591,11 @@
 - RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-17T15:47:56.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-17T16:14:07.790Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-17T15:50:59.000Z; assignment: CI-truth corroboration
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-17T15:52:25.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 23m, last activity 2026-12-17T15:50:36.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-17T15:50:51.000Z; assignment: Traceability union repair plus architecture current-state documentation

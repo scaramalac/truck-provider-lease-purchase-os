@@ -1,16 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-17T16:08:53.500Z)
+# SWARM BOT early warnings — current (2026-12-17T16:14:07.790Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 27m | cloud/evidence-only | — | 2026-12-17T15:41:35.000Z |
-| info | arsen | idle | 57m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T15:11:29.000Z |
-| warning | cto | idle | 45m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T15:23:03.000Z |
-| warning | noe | idle | 49m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T15:19:00.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-17T15:48:21.000Z |
-| critical | security-reviewer | no-signal | 9h 33m | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-17T15:47:56.000Z |
+| warning | angel | idle | 23m | mildly-darkness | CI-truth corroboration | 2026-12-17T15:50:59.000Z |
+| warning | ariel | idle | 32m | cloud/evidence-only | — | 2026-12-17T15:41:35.000Z |
+| info | arsen | idle | 1h 2m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T15:11:29.000Z |
+| warning | cto | idle | 51m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T15:23:03.000Z |
+| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-17T15:52:25.000Z |
+| warning | gino | idle | 23m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-17T15:50:36.000Z |
+| warning | noe | idle | 55m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T15:19:00.000Z |
+| critical | security-reviewer | no-signal | 9h 39m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | technical-writer | idle | 23m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-17T15:50:51.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
