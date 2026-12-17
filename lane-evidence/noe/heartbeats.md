@@ -1,0 +1,1 @@
+2026-12-17T14:32Z scan-373-semantic-adjudication status=claim assignment=scan-373-text-correction-independent-semantic-review lane=noe patch-sha256=e533b5cda229c661b250c10df89a42b78bc4ca41d45808b6595952b558f00ccf; claiming before execution per reviewer-claim canon
