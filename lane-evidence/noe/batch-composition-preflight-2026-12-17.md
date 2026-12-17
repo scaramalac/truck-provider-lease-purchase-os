@@ -103,3 +103,17 @@ Columns are `table|total|non_example_invalid|truckprovider|synthetic_test|exampl
 Boundary: this is seed-only scratch evidence, not runtime mutation evidence, not validator certification, and not final exact-SHA authorization. The FAILed QA validator remains non-certifying telemetry.
 
 Additional fresh-DB authentication control validation on the seed-only scratch database: `auth-production-isolation`, `auth-security`, and `auth-control-plane-foundation` passed **33/33** with `--maxWorkers=1`. This includes the synthetic/production-shaped isolation controls on exact composed bytes, but remains scratch evidence rather than final exact-SHA validation.
+
+## 20:16 UTC — runtime-conformance scratch rehearsal
+
+The exact 13-patch scratch tree completed `npm run test:runtime-conformance-scratch` with pinned migration 0230 sha256 `a5d55a48e67d2bb30af5d80975d0c1c6a7362725465a6c38a57e52269e01e6f2`:
+
+- verdict PASS / execution verdict PASS;
+- positive scratch run PASS, failureCount 0;
+- negative no-forced-RLS control harness FAIL as expected, sensitivityProven true, failureCount 50;
+- cleanup proof true: both scratch databases absent after cleanup;
+- scratch integrationBranchContact false; no secrets recorded in artifacts.
+
+Artifacts: summary sha256 `a5988fc6e14c7ca1cf15168ef723a807cad2f135d0f31300e1ed7ea2ae9f5a76`, positive sha256 `bdad3aa747601aae638d69dc6bf036f37d65defb73211d633ea4840eaeb31e5c`, negative-control sha256 `8dbf9fe6651c7fce1ddb86e04f792d55fab7bdae5931c531bee06a19e2112793` under `lane-evidence/noe/runtime-conformance-scratch13-*`.
+
+This is strong scratch conformance evidence, not final exact-SHA certification: candidate commit identity, final pack/hash binding, independent execution, and interference-exclusion witness envelope remain open.

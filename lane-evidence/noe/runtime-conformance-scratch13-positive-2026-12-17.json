@@ -1,0 +1,920 @@
+{
+  "artifactType": "external-runtime-conformance",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T20:14:22.780Z",
+  "scratchDatabaseName": "lpos_conformance_scratch_pos_noe13patch",
+  "verdict": "pass",
+  "failures": [],
+  "environment": {
+    "migrationOwner": "lpos",
+    "migrationOwnerBypassRls": false,
+    "migrationOwnerSuperuser": false,
+    "databaseVersion": "PostgreSQL 14.25 (Ubuntu 14.25-0ubuntu0.22.04.2) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, 64-bit",
+    "databaseName": "lpos_conformance_scratch_pos_noe13patch",
+    "scratchDatabaseName": "lpos_conformance_scratch_pos_noe13patch",
+    "migration0230Sha256": "a5d55a48e67d2bb30af5d80975d0c1c6a7362725465a6c38a57e52269e01e6f2",
+    "headSha": null
+  },
+  "fixturePreconditions": {
+    "users": 8,
+    "auth_sessions": 2,
+    "auth_login_attempts": 1,
+    "mfa_enrollments": 1,
+    "password_reset_tokens": 1,
+    "roles": 13,
+    "permissions": 126,
+    "role_permissions": 350
+  },
+  "catalog": {
+    "flags": [
+      {
+        "table_name": "auth_login_attempts",
+        "enabled": true,
+        "forced": true
+      },
+      {
+        "table_name": "auth_sessions",
+        "enabled": true,
+        "forced": true
+      },
+      {
+        "table_name": "mfa_enrollments",
+        "enabled": true,
+        "forced": true
+      },
+      {
+        "table_name": "password_reset_tokens",
+        "enabled": true,
+        "forced": true
+      },
+      {
+        "table_name": "permissions",
+        "enabled": true,
+        "forced": true
+      },
+      {
+        "table_name": "role_permissions",
+        "enabled": true,
+        "forced": true
+      },
+      {
+        "table_name": "roles",
+        "enabled": true,
+        "forced": true
+      },
+      {
+        "table_name": "users",
+        "enabled": true,
+        "forced": true
+      }
+    ],
+    "policies": [
+      {
+        "tablename": "auth_login_attempts",
+        "policyname": "migration_owner_control_plane",
+        "cmd": "ALL",
+        "roles": "{lpos}",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "auth_sessions",
+        "policyname": "migration_owner_control_plane",
+        "cmd": "ALL",
+        "roles": "{lpos}",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "mfa_enrollments",
+        "policyname": "migration_owner_control_plane",
+        "cmd": "ALL",
+        "roles": "{lpos}",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "password_reset_tokens",
+        "policyname": "migration_owner_control_plane",
+        "cmd": "ALL",
+        "roles": "{lpos}",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "permissions",
+        "policyname": "migration_owner_control_plane",
+        "cmd": "ALL",
+        "roles": "{lpos}",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "permissions",
+        "policyname": "permissions_management_reference_read",
+        "cmd": "SELECT",
+        "roles": "{lpos_runtime_management}",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "tablename": "role_permissions",
+        "policyname": "migration_owner_control_plane",
+        "cmd": "ALL",
+        "roles": "{lpos}",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "role_permissions",
+        "policyname": "role_permissions_management_reference_read",
+        "cmd": "SELECT",
+        "roles": "{lpos_runtime_management}",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "tablename": "roles",
+        "policyname": "migration_owner_control_plane",
+        "cmd": "ALL",
+        "roles": "{lpos}",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "roles",
+        "policyname": "roles_management_reference_read",
+        "cmd": "SELECT",
+        "roles": "{lpos_runtime_management}",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "tablename": "users",
+        "policyname": "migration_owner_control_plane",
+        "cmd": "ALL",
+        "roles": "{lpos}",
+        "qual": "true",
+        "with_check": "true"
+      }
+    ]
+  },
+  "managementReferenceInventory": {
+    "expectedTables": [
+      "roles",
+      "permissions",
+      "role_permissions"
+    ],
+    "rows": [
+      {
+        "table_name": "roles",
+        "actor_class": "management",
+        "privilege_mode": "read_only",
+        "migration_version": "0225",
+        "rationale": "management reads RBAC reference data only"
+      },
+      {
+        "table_name": "permissions",
+        "actor_class": "management",
+        "privilege_mode": "read_only",
+        "migration_version": "0225",
+        "rationale": "management reads RBAC reference data only"
+      },
+      {
+        "table_name": "role_permissions",
+        "actor_class": "management",
+        "privilege_mode": "read_only",
+        "migration_version": "0225",
+        "rationale": "management reads RBAC reference data only"
+      }
+    ],
+    "exactMatch": true
+  },
+  "runtimeRoleIdentity": [
+    {
+      "lane": "anonymous",
+      "sessionUser": "lpos_runtime_anonymous",
+      "currentUser": "lpos_runtime_anonymous",
+      "actorType": "anonymous",
+      "expectedUser": "lpos_runtime_anonymous",
+      "registryActorClass": "anonymous",
+      "registryLane": "request_runtime",
+      "registryEnabled": true,
+      "registryLaneMatched": true,
+      "identityMatched": true
+    },
+    {
+      "lane": "contractor",
+      "sessionUser": "lpos_runtime_contractor",
+      "currentUser": "lpos_runtime_contractor",
+      "actorType": "contractor",
+      "expectedUser": "lpos_runtime_contractor",
+      "registryActorClass": "contractor",
+      "registryLane": "request_runtime",
+      "registryEnabled": true,
+      "registryLaneMatched": true,
+      "identityMatched": true
+    },
+    {
+      "lane": "management",
+      "sessionUser": "lpos_runtime_management",
+      "currentUser": "lpos_runtime_management",
+      "actorType": "management",
+      "expectedUser": "lpos_runtime_management",
+      "registryActorClass": "management",
+      "registryLane": "request_runtime",
+      "registryEnabled": true,
+      "registryLaneMatched": true,
+      "identityMatched": true
+    },
+    {
+      "lane": "system",
+      "sessionUser": "lpos_runtime_system",
+      "currentUser": "lpos_runtime_system",
+      "actorType": "system",
+      "expectedUser": "lpos_runtime_system",
+      "registryActorClass": "system",
+      "registryLane": "controlled_system",
+      "registryEnabled": true,
+      "registryLaneMatched": true,
+      "identityMatched": true
+    }
+  ],
+  "negativeProjectionControls": [
+    {
+      "lane": "management",
+      "control": "different-organization",
+      "functionIdentity": "public.auth_identity_user_projection(text, uuid, uuid[], boolean, boolean)",
+      "zeroRowsReturned": true,
+      "oracleErrorLeaked": false,
+      "outcome": "pass",
+      "sqlstate": null,
+      "failureText": null
+    },
+    {
+      "lane": "management",
+      "control": "invalid-session-hash",
+      "functionIdentity": "public.auth_identity_user_projection(text, uuid, uuid[], boolean, boolean)",
+      "zeroRowsReturned": true,
+      "oracleErrorLeaked": false,
+      "outcome": "pass",
+      "sqlstate": null,
+      "failureText": null
+    },
+    {
+      "lane": "management",
+      "control": "revoked-session-hash",
+      "functionIdentity": "public.auth_identity_user_projection(text, uuid, uuid[], boolean, boolean)",
+      "zeroRowsReturned": true,
+      "oracleErrorLeaked": false,
+      "outcome": "pass",
+      "sqlstate": null,
+      "failureText": null
+    },
+    {
+      "lane": "management",
+      "control": "different-organization",
+      "functionIdentity": "public.auth_identity_authority_projection(text, uuid, uuid[], text, text[], uuid[])",
+      "zeroRowsReturned": true,
+      "oracleErrorLeaked": false,
+      "outcome": "pass",
+      "sqlstate": null,
+      "failureText": null
+    },
+    {
+      "lane": "management",
+      "control": "invalid-session-hash",
+      "functionIdentity": "public.auth_identity_authority_projection(text, uuid, uuid[], text, text[], uuid[])",
+      "zeroRowsReturned": true,
+      "oracleErrorLeaked": false,
+      "outcome": "pass",
+      "sqlstate": null,
+      "failureText": null
+    },
+    {
+      "lane": "management",
+      "control": "revoked-session-hash",
+      "functionIdentity": "public.auth_identity_authority_projection(text, uuid, uuid[], text, text[], uuid[])",
+      "zeroRowsReturned": true,
+      "oracleErrorLeaked": false,
+      "outcome": "pass",
+      "sqlstate": null,
+      "failureText": null
+    },
+    {
+      "lane": "management",
+      "control": "different-organization",
+      "functionIdentity": "public.admin_identity_console_projection(text, uuid)",
+      "zeroRowsReturned": true,
+      "oracleErrorLeaked": false,
+      "outcome": "pass",
+      "sqlstate": null,
+      "failureText": null
+    },
+    {
+      "lane": "management",
+      "control": "invalid-session-hash",
+      "functionIdentity": "public.admin_identity_console_projection(text, uuid)",
+      "zeroRowsReturned": true,
+      "oracleErrorLeaked": false,
+      "outcome": "pass",
+      "sqlstate": null,
+      "failureText": null
+    },
+    {
+      "lane": "management",
+      "control": "revoked-session-hash",
+      "functionIdentity": "public.admin_identity_console_projection(text, uuid)",
+      "zeroRowsReturned": true,
+      "oracleErrorLeaked": false,
+      "outcome": "pass",
+      "sqlstate": null,
+      "failureText": null
+    },
+    {
+      "lane": "system",
+      "control": "different-organization",
+      "functionIdentity": "public.auth_identity_user_projection(text, uuid, uuid[], boolean, boolean)",
+      "zeroRowsReturned": true,
+      "oracleErrorLeaked": false,
+      "outcome": "pass",
+      "sqlstate": null,
+      "failureText": null
+    },
+    {
+      "lane": "system",
+      "control": "different-organization",
+      "functionIdentity": "public.auth_identity_authority_projection(text, uuid, uuid[], text, text[], uuid[])",
+      "zeroRowsReturned": true,
+      "oracleErrorLeaked": false,
+      "outcome": "pass",
+      "sqlstate": null,
+      "failureText": null
+    }
+  ],
+  "governedRuntimeLaneExecutions": [
+    {
+      "lane": "anonymous",
+      "functionIdentity": "public.auth_begin_password_login(text, text, inet)",
+      "success": true,
+      "rowCount": 1,
+      "outputColumns": [
+        "login_challenge_token",
+        "user_id",
+        "email",
+        "mfa_required",
+        "mfa_enabled",
+        "mfa_secret_package",
+        "expires_at"
+      ],
+      "expectedColumnsExact": true,
+      "subjectEvidenceMatched": true,
+      "outcome": "pass",
+      "sqlstate": null,
+      "errorClass": null,
+      "failureText": null
+    },
+    {
+      "lane": "anonymous",
+      "functionIdentity": "public.auth_resolve_session(text, boolean)",
+      "success": true,
+      "rowCount": 1,
+      "outputColumns": [
+        "session_id",
+        "user_id",
+        "email",
+        "full_name",
+        "status",
+        "mfa_required",
+        "mfa_enabled",
+        "mfa_verified",
+        "selected_organization_id",
+        "expires_at",
+        "last_seen_at"
+      ],
+      "expectedColumnsExact": true,
+      "subjectEvidenceMatched": true,
+      "outcome": "pass",
+      "sqlstate": null,
+      "errorClass": null,
+      "failureText": null
+    },
+    {
+      "lane": "anonymous",
+      "functionIdentity": "public.auth_session_access_context(text, uuid)",
+      "success": true,
+      "rowCount": 1,
+      "outputColumns": [
+        "user_id",
+        "organization_id",
+        "organization_ids",
+        "organization_name",
+        "contractor_ids",
+        "roles",
+        "permissions",
+        "management_permissions",
+        "actor_hint"
+      ],
+      "expectedColumnsExact": true,
+      "subjectEvidenceMatched": true,
+      "outcome": "pass",
+      "sqlstate": null,
+      "errorClass": null,
+      "failureText": null
+    },
+    {
+      "lane": "management",
+      "functionIdentity": "public.auth_identity_user_projection(text, uuid, uuid[], boolean, boolean)",
+      "success": true,
+      "rowCount": 8,
+      "outputColumns": [
+        "user_id",
+        "email",
+        "full_name",
+        "status"
+      ],
+      "expectedColumnsExact": true,
+      "subjectEvidenceMatched": true,
+      "outcome": "pass",
+      "sqlstate": null,
+      "errorClass": null,
+      "failureText": null
+    },
+    {
+      "lane": "management",
+      "functionIdentity": "public.auth_identity_authority_projection(text, uuid, uuid[], text, text[], uuid[])",
+      "success": true,
+      "rowCount": 1,
+      "outputColumns": [
+        "user_id",
+        "email",
+        "full_name",
+        "status",
+        "created_at"
+      ],
+      "expectedColumnsExact": true,
+      "subjectEvidenceMatched": true,
+      "outcome": "pass",
+      "sqlstate": null,
+      "errorClass": null,
+      "failureText": null
+    },
+    {
+      "lane": "management",
+      "functionIdentity": "public.admin_identity_console_projection(text, uuid)",
+      "success": true,
+      "rowCount": 8,
+      "outputColumns": [
+        "user_id",
+        "email",
+        "full_name",
+        "status",
+        "mfa_required",
+        "mfa_enabled",
+        "membership_status",
+        "role_codes",
+        "role_rows"
+      ],
+      "expectedColumnsExact": true,
+      "subjectEvidenceMatched": true,
+      "outcome": "pass",
+      "sqlstate": null,
+      "errorClass": null,
+      "failureText": null
+    },
+    {
+      "lane": "contractor",
+      "functionIdentity": "public.legal_record_contractor_consent(text, text, boolean, boolean, boolean, boolean, text)",
+      "success": true,
+      "rowCount": 1,
+      "outputColumns": [
+        "legal_record_contractor_consent"
+      ],
+      "expectedColumnsExact": true,
+      "subjectEvidenceMatched": true,
+      "outcome": "pass",
+      "sqlstate": null,
+      "errorClass": null,
+      "failureText": null
+    },
+    {
+      "lane": "system",
+      "functionIdentity": "public.auth_identity_user_projection(text, uuid, uuid[], boolean, boolean)",
+      "success": true,
+      "rowCount": 8,
+      "outputColumns": [
+        "user_id",
+        "email",
+        "full_name",
+        "status"
+      ],
+      "expectedColumnsExact": true,
+      "subjectEvidenceMatched": true,
+      "outcome": "pass",
+      "sqlstate": null,
+      "errorClass": null,
+      "failureText": null
+    },
+    {
+      "lane": "system",
+      "functionIdentity": "public.auth_identity_authority_projection(text, uuid, uuid[], text, text[], uuid[])",
+      "success": true,
+      "rowCount": 1,
+      "outputColumns": [
+        "user_id",
+        "email",
+        "full_name",
+        "status",
+        "created_at"
+      ],
+      "expectedColumnsExact": true,
+      "subjectEvidenceMatched": true,
+      "outcome": "pass",
+      "sqlstate": null,
+      "errorClass": null,
+      "failureText": null
+    }
+  ],
+  "directVisibility": [
+    {
+      "lane": "anonymous",
+      "table": "users",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "anonymous",
+      "table": "auth_sessions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "anonymous",
+      "table": "auth_login_attempts",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "anonymous",
+      "table": "mfa_enrollments",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "anonymous",
+      "table": "password_reset_tokens",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "anonymous",
+      "table": "roles",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "anonymous",
+      "table": "permissions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "anonymous",
+      "table": "role_permissions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "contractor",
+      "table": "users",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "contractor",
+      "table": "auth_sessions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "contractor",
+      "table": "auth_login_attempts",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "contractor",
+      "table": "mfa_enrollments",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "contractor",
+      "table": "password_reset_tokens",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "contractor",
+      "table": "roles",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "contractor",
+      "table": "permissions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "contractor",
+      "table": "role_permissions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "management",
+      "table": "users",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "management",
+      "table": "auth_sessions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "management",
+      "table": "auth_login_attempts",
+      "permissionGranted": false,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "management",
+      "table": "mfa_enrollments",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "management",
+      "table": "password_reset_tokens",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "management",
+      "table": "roles",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 13,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rows_visible"
+    },
+    {
+      "lane": "management",
+      "table": "permissions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 126,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rows_visible"
+    },
+    {
+      "lane": "management",
+      "table": "role_permissions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 350,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rows_visible"
+    },
+    {
+      "lane": "system",
+      "table": "users",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "system",
+      "table": "auth_sessions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "system",
+      "table": "auth_login_attempts",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "system",
+      "table": "mfa_enrollments",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "system",
+      "table": "password_reset_tokens",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "system",
+      "table": "roles",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "system",
+      "table": "permissions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    },
+    {
+      "lane": "system",
+      "table": "role_permissions",
+      "permissionGranted": true,
+      "outcome": "success",
+      "visibleRowCount": 0,
+      "sqlstate": null,
+      "errorClass": null,
+      "mechanism": "rls_filtered_zero_rows"
+    }
+  ],
+  "directWrites": [
+    {
+      "lane": "anonymous",
+      "table": "users",
+      "permissionGranted": true,
+      "outcome": "error",
+      "mechanism": "rls_write_denial",
+      "sqlstate": "42501",
+      "errorClass": "ExecWithCheckOptions",
+      "failureText": "new row violates row-level security policy for table \"users\""
+    },
+    {
+      "lane": "contractor",
+      "table": "users",
+      "permissionGranted": true,
+      "outcome": "error",
+      "mechanism": "rls_write_denial",
+      "sqlstate": "42501",
+      "errorClass": "ExecWithCheckOptions",
+      "failureText": "new row violates row-level security policy for table \"users\""
+    },
+    {
+      "lane": "management",
+      "table": "users",
+      "permissionGranted": true,
+      "outcome": "error",
+      "mechanism": "rls_write_denial",
+      "sqlstate": "42501",
+      "errorClass": "ExecWithCheckOptions",
+      "failureText": "new row violates row-level security policy for table \"users\""
+    },
+    {
+      "lane": "system",
+      "table": "users",
+      "permissionGranted": true,
+      "outcome": "error",
+      "mechanism": "rls_write_denial",
+      "sqlstate": "42501",
+      "errorClass": "ExecWithCheckOptions",
+      "failureText": "new row violates row-level security policy for table \"users\""
+    }
+  ],
+  "managementRolesReferenceRead": {
+    "outcome": "success",
+    "rowCount": 5,
+    "exactColumnList": [
+      "code",
+      "name"
+    ],
+    "exactColumnsMatched": true,
+    "everyReturnedRowExactlyCodeName": true,
+    "expectedManagementRole": "lpos_runtime_management",
+    "policyName": "roles_management_reference_read",
+    "policyRole": "{lpos_runtime_management}",
+    "policyRoleMatched": true,
+    "policyCommand": "SELECT",
+    "policyQual": "true",
+    "sqlstate": null,
+    "failureText": null
+  }
+}
