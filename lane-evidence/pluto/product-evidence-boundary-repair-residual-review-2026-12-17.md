@@ -455,3 +455,112 @@ both scan as `[]`. The correct doctrine is not to build a full shell evaluator: 
 - Keep the legitimate-runtime positive control unchanged: fully opaque runtime paths outside validation/test/certification input surfaces remain lawful.
 
 Positive note: the stale collector hash causing a red scan is evidence that hash-bound allowances can fail closed as designed. The failure is that the packaged artifact was nevertheless claimed live-scan green and does not satisfy that property at the reviewed base.
+
+## Scanner hardening v6 pre-landing review — corrective artifact `8838dd8f` (2026-12-17)
+
+**Verdict: FAIL for the exact v6 patch artifact; do not land this revision.** This does not mean the direction is wrong: v6 closes important v5 repros and the exact patched tree self-scan is green. It still fails the closure contract because multiple simple validation-input evasions remain and because it artifact-legitimizes `scripts/validation-witness.mjs` even though that newly landed witness machinery is itself uncertified and currently makes the integration branch fail the host-path scan.
+
+Patch/base verified independently:
+
+```text
+patch sha256: 8838dd8fdbc49d6942417b68f1b12f67236ab5f24d08a49626ff42c764394fb5
+reviewed base: cbc48aa / integration state including 1b2a6b1c and validation-witness machinery
+git apply: clean
+schema after patch: product-evidence-dependency-scan/v6
+npm run scan:evidence-dependencies: exit 0, zero findings on exact patched tree
+npx tsc --noEmit: exit 0
+focused scanner vitest: 33/33 pass
+positive repro confirmed: statically imported neutral cross-file helper receiving process.env input is detected
+positive repro confirmed: shell `cat lane-$EVIDENCE_SEGMENT/...` is detected
+```
+
+The initially published v6 hash `b753bf64...` was correctly withdrawn; Pluto independently confirmed it self-scanned red because it missed `scripts/validation-witness.mjs`. This verdict concerns only corrective hash `8838dd8f...`.
+
+### v6 blocker SCN-V6-1 — dynamic-import helper chain bypass
+
+Machine reproduction, exact scan output zero findings:
+
+```ts
+// scripts/zzv6helper.ts
+import { readFileSync } from 'node:fs';
+export function loadArtifact(p: string) { return readFileSync(p, 'utf8'); }
+
+// scripts/validate-zzv6dynimport.ts
+async function run() {
+  const helper = await import('./zzv6helper');
+  helper.loadArtifact(process.env.EVIDENCE_ARTIFACT_PATH);
+}
+void run;
+```
+
+Observed: `dynimport exit:0 findings:0`; the only control finding in the combined run was the statically imported positive control. Noe discloses dynamic imports as a limitation, but the adopted closure contract requires cross-file validation-input flow to fail closed. A known residual can be documented; it cannot be PASSed as closed.
+
+### v6 blocker SCN-V6-2 — process namespace aliasing bypass
+
+Machine reproduction, exact scan output zero findings:
+
+```ts
+import { readFileSync } from 'node:fs';
+const proc = process;
+const env = proc.env;
+readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+```
+
+Observed: `processalias exit:0 findings:0`. `process` remains a capability object; aliasing it before `.env` escapes the direct `process.env` recognizer.
+
+### v6 blocker SCN-V6-3 — nested process destructuring bypass
+
+Machine reproduction, exact scan output zero findings:
+
+```ts
+import { readFileSync } from 'node:fs';
+const { env: { EVIDENCE_ARTIFACT_PATH } } = process;
+readFileSync(EVIDENCE_ARTIFACT_PATH);
+```
+
+Observed: `nestedenv exit:0 findings:0`. Top-level destructuring support does not propagate nested object binding patterns.
+
+### v6 blocker SCN-V6-4 — split static lane-evidence construction bypass
+
+Machine reproduction, exact scan output zero findings:
+
+```ts
+import { readFileSync } from 'node:fs';
+const a = 'lane-';
+const b = 'evidence/release-tester/probes.json';
+readFileSync(a + b, 'utf8');
+```
+
+Observed: `split exit:0 findings:0`. This is statically resolvable and constructs the exact evidence path, but neither half contains the full literal. Dynamic/static evidence-path construction must fail closed even when split across string concatenation.
+
+### v6 blocker SCN-V6-5 — validation-witness allowance lacks artifact legitimacy and integration is already host-scan red
+
+Commit `2d3f950e` added `scripts/validation-witness.mjs` inside a commit labeled `lane-evidence(metric)`. That was implementation/validation-machinery mutation, not evidence-only content. The script contains:
+
+```js
+const psql = process.env.PSQL_BIN || 'C:/Users/scara/lane-work/pgsql16/extracted/pgsql/bin/psql.exe';
+...
+execFileSync(psql, ...)
+```
+
+Independent scan on the v6 reviewed tree:
+
+```text
+npm run scan:host-paths: exit 1
+scripts/validation-witness.mjs:27:39: windows-user-profile: C:/Users/scara
+npm run scan:secrets: exit 0
+```
+
+The v6 patch adds a hash-bound opaque-input allowance for `execFileSync(psql)`, but hash binding only proves the reviewed bytes did not change; it does not prove those bytes are legitimate validation machinery. Here they are not yet legitimate: the file landed without pre-landing independent PASS, violates the host-path scanner, contains a host-specific executable fallback, executes an environment-selected binary, accepts caller-controlled output locations, and writes lane-evidence output. Artifact-backed allowances require independent artifact-legitimacy adjudication; this artifact currently fails it.
+
+### Minimum v7 closure requirements
+
+1. Dynamic imports of local helpers in validation/test surfaces must either participate in cross-file reachability or fail closed when their exported call surface cannot be resolved.
+2. `process` namespace aliases and nested `process.env` destructuring must be treated as environment-controlled, or unresolved process capability flow must fail closed in validation/test surfaces.
+3. Statically concatenated lane/evidence path segments must be constant-folded enough to detect `lane-` + `evidence/...`; unresolved concatenation adjacent to those segments must fail closed.
+4. Do not add artifact-backed allowances for validation machinery that has not itself passed independent artifact legitimacy review. In particular, `validation-witness.mjs` must first be freeze-dispositioned and repaired to remove host-specific paths/credential fallback behavior or explicitly rejected/reset.
+5. Re-run exact patched-tree self-scan, focused tests, host-path scan, and positive controls. A green scanner self-scan is necessary but not sufficient while the surrounding integration tree fails another required evidence scan.
+
+## Separate urgent integration residual — `2d3f950e` validation-witness landing
+
+Independent of scanner v6, `2d3f950e` is a freeze/procedure violation candidate: it added executable validation machinery under a `lane-evidence(metric)` commit after the freeze clarification. It also makes current integration fail `scan:host-paths`. CTO disposition is required before further scanner machinery can be meaningfully certified. Pluto did not repair or mutate the implementation.
