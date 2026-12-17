@@ -1722,3 +1722,65 @@ The intended distinction is acceptable in principle: mutating a data property su
 4. Add positive controls for alias assignment, parameter mutation, object/array embedding, Object.assign through alias, and direct member mutation through alias.
 
 v20 should not be batch-included. v21 can be a narrow capability-containment correction rather than a redesign.
+
+## Scanner v21 review — artifact `37f97b0f8368b6b1471ab696f6cb104a22c378bf24afa19387c37d536d864be2`
+
+**Verdict: FAIL for batch inclusion as written.** v21 materially implements direct-use capability containment and closes the exact v20 alias/copy/parameter/array repro class, but recursive namespace-valued member containment is incomplete in assignment-target positions. On POSIX, `path.posix === path`; v21 permits `path.posix` as a contained recursive namespace object yet does not invalidate `path` when `path.posix.resolve` is mutated. This reintroduces mutation of the verified root namespace through an ordinary static member chain.
+
+### Baseline and positive controls reproduced
+
+```text
+patch sha256: 37f97b0f8368b6b1471ab696f6cb104a22c378bf24afa19387c37d536d864be2
+git apply --check: exit 0 on current integration content
+Linux scan: exit 1, schema product-evidence-dependency-scan/v21
+witness: scanRoot /home/ubuntu/repos/truck-provider-lease-purchase-os-gatec, 471 source + 27 non-code = 498 files
+findingCount: exactly 6, all scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner vitest: 42/42 pass
+```
+
+The exact v20 capability-copy controls are represented in the focused suite and pass. Constructor-chain controls are also represented. These closures are real progress; the residual below is narrow.
+
+### Runtime identity fact independently confirmed
+
+```text
+require('node:path').posix === require('node:path')  -> true on Linux/POSIX
+after path.posix.resolve = evil, path.resolve is also evil
+```
+
+Thus mutation spelled through `path.posix` is not merely a theoretical alias. It mutates the same object that the scanner continues to trust as verified `path`.
+
+### Remaining zero-finding recursive-namespace mutation evasion
+
+```ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+path.posix.resolve = evil as never;
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+Observed scanner result with the probe present:
+
+```text
+filesScanned: 499
+findingCount: 6
+additional probe findings: 0
+```
+
+### Root cause
+
+Two controls compose incorrectly:
+
+1. Capability containment recursively permits `path.posix` only when it is the object of a further static member access, so the `path.posix.resolve` chain remains syntactically acceptable.
+2. Assignment-target invalidation still requires exactly depth one before invalidating the root namespace. `path.posix.resolve` has depth two, so it returns without marking `path` shadowed.
+
+The evidence-input grammar then continues to accept direct `path.resolve(process.cwd(), ...)` because `path` itself was never invalidated, even though the runtime object was mutated through its POSIX self-alias.
+
+### v22 minimum — narrow recursive-capability correction
+
+1. Treat assignment/update/delete/Object/Reflect mutation of any capability-returning namespace member chain as invalidating the root namespace, not only depth-one direct members. In particular, `path.posix.*`, `path.win32.*`, `fs.promises.*`, and global self-alias chains must never be mutable assignment targets in validation/test surfaces unless the exact arrangement-plane exception applies.
+2. Preserve the deliberate narrow exception for nested arrangement mutation such as `process.env.APP_ENV`; do not generalize that exception to module namespace objects or self-alias members.
+3. Alternatively reject `path.posix`/`path.win32` in validation/test evidence-input construction unless exact-line/exact-byte allowlisted, but if recursive containment is retained it must include mutation-target invalidation.
+4. Add the exact probe above as a positive control and preserve all v21 copy/pass/embed/return/spread/dynamic-access containment controls.
+
+v21 should not be batch-included. v22 can be a narrow recursive-capability assignment-target correction rather than another redesign.
