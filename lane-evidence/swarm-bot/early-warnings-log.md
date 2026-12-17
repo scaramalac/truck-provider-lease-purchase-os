@@ -201,3 +201,8 @@
 - INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-17T10:36:12.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - CRITICAL: `cto` entered dead (was idle), age 2h 1m, last activity 2026-12-17T08:56:24.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+
+## 2026-12-17T11:03:02.952Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-17T10:40:50.000Z; assignment: Merge-train regression watch
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-17T10:41:29.000Z; assignment: V5 conformance review
