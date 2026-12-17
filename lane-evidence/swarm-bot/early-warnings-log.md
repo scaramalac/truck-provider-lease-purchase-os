@@ -163,3 +163,10 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-17T10:00:55.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-17T10:26:23.357Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-17T10:05:44.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 23m, last activity 2026-12-17T10:02:39.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-17T10:05:59.000Z; assignment: Independent wave verification; note stale heavy-green caveat

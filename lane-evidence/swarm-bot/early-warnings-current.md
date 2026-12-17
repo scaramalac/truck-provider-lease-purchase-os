@@ -1,13 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-17T10:21:10.371Z)
+# SWARM BOT early warnings — current (2026-12-17T10:26:23.357Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-17T10:00:55.000Z |
-| warning | noe | idle | 33m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T09:47:49.000Z |
-| critical | security-reviewer | no-signal | 3h 46m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-17T10:05:44.000Z |
+| warning | cto | idle | 1h 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
+| warning | metric | idle | 23m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-17T10:02:39.000Z |
+| critical | security-reviewer | no-signal | 3h 51m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-17T10:05:59.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
