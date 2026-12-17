@@ -95,7 +95,7 @@ CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-
 | synthetic-email sweep review/verification | independent semantic reviewer TBD; QA exact-candidate verification after batch inclusion | Noe implementation artifact exists; do not duplicate implementation |
 | RT-G24V-01 semantic-primary adjudication | complete: Pluto PASS `68a90dd1` | exact binding-run transaction-local probe/trigger evidence remains a post-landing certification execution requirement |
 | Atlas CI-CN-1/2 repair re-review | Viktor PASS complete; second-lane emission delta verification remains | small additive delta only; do not duplicate full CI-CN review |
-| GM-R3 disposition | v4/v5/v7 all FAILed; Noe v7 FAIL canon pending commit visibility; CTO scope/defer decision required | no GM-R3 batch inclusion unless CTO rejects defer and exact later artifact dual-PASSes |
+| GM-R3 disposition | v4/v5/v7 FAILed; Pluto decision-support `5e3d53ff` recommends **defer** with pin restrictions + final exact-tree compensating audit; no current-batch v8 | recommended defer/fast-follow; include only if CTO rejects defer and exact redesigned artifact dual-PASSes |
 | combined scan-365/366/373 justification correction | CI Doctor assigned implementer; independent reviewer after exact v2 artifact | Security relay requires one combined correction sweep |
 
 ## CTO disposition update — 13:20 UTC
