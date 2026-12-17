@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T18:36:41Z",
+  "generatedAt": "2026-12-17T18:41:28Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "8d8757532bb61c4c3b06b6574fc3d8eff98f5161",
+    "originIntegration": "b6c812c6de8c94245336d7a6d7f9d6ad99303206",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -75,7 +75,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "MANAGEMENT DIRECTIVE ratified (1bec45c9, binding verbatim): permanent engineering doctrine (structural class-wide solutions, explicit authorization/fail-closed, bounded remediation, component isolation, deferred work owned+tracked, live-firing evidence, exact-SHA verification). Scanner v26 TERMINAL iteration (ca62e137): exactly one iteration implementing approved-member-boundary whitelist corpus-wide. PASS enters batch via dual-PASS. FAIL triggers batch-decoupling PRE-AUTHORIZED - BUT management amendment adds assurance precondition: pluto+viktor must first publish hash-bound assurance analysis (does scanner weakness affect primary batch security/financial claims; compensating controls; restricted claims named in pin record; fast-follow integrability). ABSOLUTE: never represent unresolved security capability as fully certified. v26 packaged+ corrected (72413c5d/6279ac21), Pluto review claimed. Email sweep v2: alva semantic review PASS exact-bytes axis (pure literal rotation machine-proven) with non-closure caveat; CI Doctor + QA reviews claimed. Post-certification order pre-authorized: G0 repo consolidation + merge train FIRST - orphan-close execution context confirmed. CoreStrata readiness register established."
+      "batchAdjudication": "SCANNER v26 TERMINAL FAIL (Pluto 8d875753): FAIL for batch inclusion - process.chdir direct-static-access probe corrupts validation input root with zero additional findings; whitelist inverse construction not implemented. Per ca62e137 terminal ruling this ACTIVATES PRE-AUTHORIZED BATCH-DECOUPLING: batch assembly proceeds with already dual-PASSed items; scanner continues off-branch as fast-follow second batch. NO further scanner iteration is batch-blocking. BUT management directive 1bec45c9 assurance precondition gates decoupled assembly: pluto (primary) + viktor (independent corroboration) must first publish hash-bound assurance analysis (scanner-weakness impact on primary batch security/financial claims; compensating controls; restricted claims named in pin record; fast-follow integrability). ABSOLUTE: never represent unresolved security capability as fully certified. Email sweep v2: alva semantic PASS exact-bytes axis; CI Doctor + QA reviews claimed. GM-R3 v5 FAILED closure by CI Doctor. dana CO verification tranche 1 published."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -114,8 +114,8 @@
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
-        "item": "product/evidence scanner v26 terminal whitelist iteration",
-        "status": "TERMINAL iteration per ca62e137: approved-member-boundary whitelist, exactly one iteration. Packaged (72413c5d/6279ac21); Pluto falsification review claimed. PASS enters batch via dual-PASS; FAIL triggers pre-authorized batch-decoupling subject to management assurance precondition (pluto+viktor hash-bound analysis published first)",
+        "item": "scanner decoupling assurance precondition (pluto + viktor)",
+        "status": "v26 TERMINAL FAIL activated pre-authorized decoupling; scanner no longer batch-blocking. Critical path is now the management-directive assurance precondition: pluto primary + viktor independent corroboration must publish hash-bound analysis covering security/financial-claim impact, compensating controls, restricted claims for pin record, fast-follow integrability - before any decoupled assembly proceeds",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -141,8 +141,8 @@
     ],
     "requiredFinalSequence": [
       "Synthetic-email sweep v2 completes reviews (alva PASS exact-bytes axis already in; CI Doctor + QA claimed) - blocking gap closing.",
-      "Scanner v26 terminal outcome: PASS enters batch via dual-PASS, OR FAIL triggers decoupled batch assembly after pluto+viktor assurance precondition publishes.",
-      "RT-G24V-01 repair DUAL-PASS COMPLETE and batch-ready - binding-run blocker closed.",
+      "Scanner DECOUPLED from batch per terminal ruling - batch no longer waits on scanner. Assurance precondition: pluto+viktor hash-bound analysis must publish before decoupled assembly proceeds.",
+      "Batch assembly proceeds with all dual-PASSed items (RT-G24V-01, IVC-R9..R11, SE-R3 emission machinery, FM-V closure, migration repairs, email sweep v2 when reviewed) once assurance precondition publishes.",
       "Single batch landing (potentially scanner-decoupled) on staging with two independent pre-landing PASS reviews, including 59150cb4 artifact byte-restore.",
       "Heavy validation green AT THE EXACT BATCH COMMIT with zero failures.",
       "Pin selection by CTO/lane canon at that exact commit.",
@@ -195,21 +195,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T18:36:41Z",
+      "generatedAt": "2026-12-17T18:41:28Z",
       "allNineObservedOpen": true,
       "states": {
+        "136": "OPEN",
         "132": "OPEN",
         "105": "OPEN",
-        "72": "OPEN",
-        "114": "OPEN",
-        "42": "OPEN",
         "77": "OPEN",
-        "55": "OPEN",
+        "114": "OPEN",
+        "72": "OPEN",
         "44": "OPEN",
-        "136": "OPEN"
+        "55": "OPEN",
+        "42": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Management directive pre-authorizes post-certification execution order (G0 repo consolidation + merge train first) but contains no direct orphan-close authorization; closes still execute only after binding + freeze release per canon. #114 still requires Security concurrence."
+      "note": "v26 terminal FAIL activates batch-decoupling; convergence timeline shortens. Still no direct orphan-close authorization; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
