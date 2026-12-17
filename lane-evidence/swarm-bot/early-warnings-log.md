@@ -527,3 +527,12 @@
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-17T14:39:47.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-17T14:39:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T15:11:22.393Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-17T14:48:47.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-17T14:50:32.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat

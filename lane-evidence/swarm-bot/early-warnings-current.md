@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-17T15:02:14.752Z)
+# SWARM BOT early warnings — current (2026-12-17T15:11:22.393Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-17T14:39:45.000Z |
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T14:40:14.000Z |
-| warning | cto | idle | 1h 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T13:38:25.000Z |
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-17T14:39:47.000Z |
-| warning | noe | idle | 30m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T14:32:02.000Z |
-| warning | pluto | idle | 49m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T14:13:06.000Z |
-| critical | security-reviewer | no-signal | 8h 27m | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | software-factory | idle | 37m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-17T14:24:50.000Z |
-| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-17T14:39:38.000Z |
+| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-17T14:48:47.000Z |
+| warning | cto | idle | 1h 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T13:38:25.000Z |
+| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-17T14:50:32.000Z |
+| warning | pluto | idle | 58m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T14:13:06.000Z |
+| critical | security-reviewer | no-signal | 8h 36m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | software-factory | idle | 46m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-17T14:24:50.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
