@@ -15,7 +15,7 @@ import { scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } fr
 import { cancelSyntheticSignatureEnvelope, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
 import { beginContractorEmbeddedSigning, completeContractorEmbeddedSigning, declineContractorEmbeddedSigning, recordContractorElectronicConsent } from '@/lib/legal-workflow/contractor-signing';
 import { controlledContractorCompletionErrorCode, controlledPrepareSigningErrorCode } from '@/lib/legal-workflow/signing-action-errors';
-import { assertCanonicalArtifactsApprovedForSigning, generateLifecycleTriggeredContractDocuments, verifyCanonicalTransactionArtifacts, verifyRenderedCanonicalArtifactReferences } from '@/lib/contracts/generation';
+import { assertCanonicalArtifactsApprovedForSigning, generateLifecycleTriggeredContractDocuments, verifyCanonicalPackageManifestEvidence, verifyCanonicalTransactionArtifacts, verifyRenderedCanonicalArtifactReferences } from '@/lib/contracts/generation';
 import { validateContractTransactionPayload, type ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 
 const returnPathSchema = z.string().max(300).refine((value) => value.startsWith('/legal-workflows'), 'invalid return path');
@@ -197,8 +197,8 @@ export async function prepareSyntheticSigningPackageAction(formData: FormData) {
     const row = workflow.rows[0];
     if (!row) throw new Error('legal workflow not found');
     if (!row.contract_instance_id) throw new Error('generated transaction-specific signature readiness requires a contract instance');
-    const transaction = await db.query<{ contractor_id: string; tractor_equipment_unit_id: string; payload: ContractTransactionPayload; locked_at: Date | null }>(
-      `select contractor_id,tractor_equipment_unit_id,payload,locked_at
+    const transaction = await db.query<{ id: string; contractor_id: string; tractor_equipment_unit_id: string; payload: ContractTransactionPayload; locked_at: Date | null }>(
+      `select id,contractor_id,tractor_equipment_unit_id,payload,locked_at
          from contract_transaction_inputs
         where organization_id=$1 and contract_instance_id=$2
         for update`,
@@ -222,8 +222,8 @@ export async function prepareSyntheticSigningPackageAction(formData: FormData) {
       contractorId: transactionInput.contractor_id,
       payload: transactionInput.payload
     });
-    const documents = await db.query<{ id: string; document_identifier: string; slug: string; unresolved_fields: Array<{ classification?: string; line?: string }>; template_id: string; version_id: string; blocking_exceptions: unknown; presentation_approval_id: string | null }>(
-      `select rdi.id,me.document_identifier,cgd.slug,cgd.unresolved_fields,cts.template_id,cts.version_id,rdi.blocking_exceptions,gpa.id presentation_approval_id
+    const documents = await db.query<{ id: string; document_identifier: string; slug: string; unresolved_fields: Array<{ classification?: string; line?: string }>; template_id: string; version_id: string; blocking_exceptions: unknown; presentation_approval_id: string | null; package_assembly_id: string | null }>(
+      `select rdi.id,me.document_identifier,cgd.slug,cgd.unresolved_fields,cts.template_id,cts.version_id,rdi.blocking_exceptions,gpa.id presentation_approval_id,cgd.package_assembly_id
          from legal_required_document_instances rdi
          join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
          join contract_generated_documents cgd on cgd.id=rdi.generated_document_id and cgd.organization_id=rdi.organization_id
@@ -244,6 +244,20 @@ export async function prepareSyntheticSigningPackageAction(formData: FormData) {
       [context.organizationId, parsed.workflowInstanceId]
     );
     if (documents.rows.length === 0) throw new Error('no generated transaction-specific signature-ready documents exist for this workflow');
+    if (documents.rows.some((document) => !document.package_assembly_id)) throw new Error('every signature-ready generated document must remain bound to an immutable package assembly');
+    const packageAssemblyIds = [...new Set(documents.rows.map((document) => document.package_assembly_id as string))];
+    const packageAssemblies = await db.query<{ id: string; transaction_input_id: string | null; package_name: string; manifest: unknown }>(
+      `select id,transaction_input_id,package_name,manifest
+         from contract_package_assemblies
+        where organization_id=$1 and id=any($2::uuid[])
+        for update`,
+      [context.organizationId, packageAssemblyIds]
+    );
+    if (packageAssemblies.rows.length !== packageAssemblyIds.length) throw new Error('signature-ready generated documents reference missing package assembly evidence');
+    for (const packageAssembly of packageAssemblies.rows) {
+      if (packageAssembly.transaction_input_id !== transactionInput.id) throw new Error(`package assembly ${packageAssembly.id} is not bound to the locked canonical transaction input`);
+      verifyCanonicalPackageManifestEvidence(packageAssembly.manifest, transactionInput.payload, `${packageAssembly.package_name} (${packageAssembly.id})`);
+    }
     const missingPresentationApprovals = documents.rows.filter((document) => !document.presentation_approval_id);
     if (missingPresentationApprovals.length) throw new Error(`artifact-hash-bound presentation approval evidence is required before signing readiness: ${missingPresentationApprovals.slice(0, 5).map((document) => `${document.document_identifier}/${document.slug}`).join(' | ')}`);
     const materialUnresolved = documents.rows.flatMap((document) => (Array.isArray(document.unresolved_fields) ? document.unresolved_fields : [])

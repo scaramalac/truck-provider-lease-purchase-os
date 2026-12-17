@@ -80,7 +80,9 @@ describe('controlled signing action errors', () => {
     ['no generated transaction-specific signature-ready documents exist for this workflow', 'no-signature-ready-documents'],
     ['current affirmative electronic signature consent and intent are required before creating a signing envelope', 'contractor-consent-required'],
     ['material unresolved generated-document fields hard-block signing preparation: equipment-schedule: acquisition cost blank', 'material-unresolved-fields'],
-    ['artifact-hash-bound presentation approval evidence is required before signing readiness: TP-LP-003/lease-purchase-agreement', 'presentation-approval-required']
+    ['artifact-hash-bound presentation approval evidence is required before signing readiness: TP-LP-003/lease-purchase-agreement', 'presentation-approval-required'],
+    ['signature-ready generated documents reference missing package assembly evidence', 'canonical-artifact-verification-failed'],
+    ['synthetic package manifest canonical evidence does not match the locked payload/authoritative artifacts: financing_election_artifact_sha256', 'canonical-artifact-verification-failed']
   ])('redirects controlled prepare failure %s to an operator-visible error instead of crashing', async (databaseMessage, code) => {
     mocks.withDbContext.mockRejectedValue(new Error(databaseMessage));
     await expect(prepareSyntheticSigningPackageAction(form({ workflowInstanceId, syntheticReadinessAcknowledgment: 'on' })))

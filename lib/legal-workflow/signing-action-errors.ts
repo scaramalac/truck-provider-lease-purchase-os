@@ -20,7 +20,7 @@ export function controlledPrepareSigningErrorCode(error: unknown): ControlledSig
   if (message === 'current affirmative electronic signature consent and intent are required before creating a signing envelope') return 'contractor-consent-required';
   if (message.startsWith('material unresolved generated-document fields hard-block signing preparation')) return 'material-unresolved-fields';
   if (message.startsWith('artifact-hash-bound presentation approval evidence is required before signing readiness')) return 'presentation-approval-required';
-  if (message.startsWith('canonical transaction payload fails signing-readiness validation') || message.includes('financing election') || message.includes('related-party matrix') || message.includes('artifact') || message === 'locked canonical transaction input is required before signing readiness' || message === 'generated transaction-specific signature readiness requires a contract instance') return 'canonical-artifact-verification-failed';
+  if (message.startsWith('canonical transaction payload fails signing-readiness validation') || message.includes('financing election') || message.includes('related-party matrix') || message.includes('artifact') || message.includes('package assembly') || message.includes('manifest canonical evidence') || message === 'locked canonical transaction input is required before signing readiness' || message === 'generated transaction-specific signature readiness requires a contract instance') return 'canonical-artifact-verification-failed';
   if (message.startsWith('template/version attorney approval evidence is required before signing readiness')) return 'template-approval-required';
   return null;
 }

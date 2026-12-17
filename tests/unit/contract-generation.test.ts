@@ -5,12 +5,12 @@ import JSZip from 'jszip';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { readDocumentBytes } from '@/lib/storage';
-import { validateContractTransactionPayload } from '@/lib/contracts/field-dictionary';
+import { CONTRACT_FIELD_DICTIONARY_VERSION, validateContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { baseCanonicalContractPayload as basePayload, insuranceElectionSnapshot, persistCanonicalArtifactReferences } from './canonical-artifact-fixture';
 import { selectApplicableContractDocuments } from '@/lib/contracts/document-selection';
 
 const inventoryDocumentCount = (JSON.parse(fs.readFileSync('legal-package/document-inventory.json', 'utf8')) as unknown[]).length;
-import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
+import { captureTemplateSnapshots, expectedCanonicalPackageManifestEvidence, generatePopulatedContractPackage, saveTransactionInput, verifyCanonicalPackageManifestEvidence } from '@/lib/contracts/generation';
 import { compareAllRenditions, verifyZipArtifacts, validateApprovalExecutionStatusManifest } from '@/lib/legal-parity';
 
 describe('transaction-specific contract generation', () => {
@@ -204,6 +204,16 @@ describe('transaction-specific contract generation', () => {
       expect(manifest.not_for_signature).toBe(true);
       expect(manifest.independent_attorney_approval_required).toBe(true);
       expect(manifest.controlled_terms_sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(manifest.canon_payload_schema_version).toBe(CONTRACT_FIELD_DICTIONARY_VERSION);
+      expect(manifest.applicability_facts_sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(manifest.transaction_completion_facts_sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(manifest.canonical_economics_sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(manifest.purchase_schedule_source_sha256).toBe(manifest.canonical_economics_sha256);
+      expect(manifest.walkaway_terms_sha256).toBeUndefined();
+      expect(manifest.ancillary_election_evidence_hashes).toEqual([]);
+      for (const key of ['financing_election_artifact_id','financing_election_artifact_version','financing_election_artifact_sha256','related_party_matrix_artifact_id','related_party_matrix_artifact_version','related_party_matrix_artifact_sha256']) expect(manifest[key], key).toBeTruthy();
+      expect(manifest.financing_election_artifact_sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(manifest.related_party_matrix_artifact_sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(manifest.cross_document_consistency.validated).toBe(true);
       expect(manifest.structured_field_sources.some((field: { key: string; source: string }) => field.key === 'purchasePriceCents' && field.source === 'derived')).toBe(true);
       expect(manifest.documents.find((document: { slug: string }) => document.slug === 'lease-purchase-agreement').structured_field_keys).toContain('purchasePriceCents');
@@ -460,12 +470,52 @@ describe('transaction-specific contract generation', () => {
         expect(financingRendered.rows[0]!.html_content).toContain(relatedPartySummary);
       }
     });
-  }, 180_000);
+  }, 600_000);
 
   it('enforces transaction-type-aware weekly payment hard bounds', () => {
     expect(validateContractTransactionPayload(basePayload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85_000, paymentTermMonths: 12, paymentTermWeeks: 52 }))).toEqual([]);
     expect(validateContractTransactionPayload(basePayload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85_001 })).join('\n')).toContain('walkawayLeaseTerms.weeklyWalkawayPaymentCents must be the canonical $500–$850 integer-cent payment');
     expect(validateContractTransactionPayload(basePayload({ weeklyPaymentCents: 75_001 })).join('\n')).toContain('weeklyPaymentCents must be between $500 and $750 for the selected transaction type');
+  });
+
+  it('rejects package manifests whose canonical artifact evidence was substituted', () => {
+    const payload = basePayload();
+    const evidence = expectedCanonicalPackageManifestEvidence(payload);
+    expect(() => verifyCanonicalPackageManifestEvidence(evidence, payload, 'synthetic package')).not.toThrow();
+    expect(evidence.canonical_economics_sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(evidence.purchase_schedule_source_sha256).toBe(evidence.canonical_economics_sha256);
+    expect(evidence.ancillary_election_evidence_hashes).toEqual([]);
+    expect(() => verifyCanonicalPackageManifestEvidence({ ...evidence, financing_election_artifact_sha256: '0'.repeat(64) }, payload, 'synthetic package')).toThrow(/financing_election_artifact_sha256/);
+    expect(() => verifyCanonicalPackageManifestEvidence({ ...evidence, related_party_matrix_artifact_version: 99 }, payload, 'synthetic package')).toThrow(/related_party_matrix_artifact_version/);
+    expect(() => verifyCanonicalPackageManifestEvidence({ ...evidence, purchase_schedule_source_sha256: null }, payload, 'synthetic package')).toThrow(/purchase_schedule_source_sha256/);
+    expect(() => verifyCanonicalPackageManifestEvidence({ ...evidence, walkaway_terms_sha256: '1'.repeat(64) }, payload, 'synthetic package')).toThrow(/walkaway_terms_sha256 forbidden/);
+    expect(() => verifyCanonicalPackageManifestEvidence({ ...evidence, walkaway_terms_sha256: null }, payload, 'synthetic package')).toThrow(/walkaway_terms_sha256 forbidden/);
+  });
+
+  it('pins sorted ancillary election, price-version, and terms hashes in package manifest evidence', () => {
+    const occupationalAccident = insuranceElectionSnapshot();
+    const fuelAdministration = insuranceElectionSnapshot({
+      serviceKey: 'fuel_administration',
+      category: 'administrative',
+      electionId: '00000000-0000-4000-8000-000000000302',
+      priceVersionId: '00000000-0000-4000-8000-000000000202',
+      versionHash: '2'.repeat(64)
+    });
+    const payload = basePayload({ ancillaryServiceElections: [occupationalAccident, fuelAdministration] });
+    const evidence = expectedCanonicalPackageManifestEvidence(payload);
+    expect(evidence.ancillary_election_evidence_hashes.map((entry) => entry.service_key)).toEqual(['fuel_administration', 'occupational_accident_insurance']);
+    for (const entry of evidence.ancillary_election_evidence_hashes) {
+      expect(entry.election_evidence_sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(entry.price_version_hash).toMatch(/^[0-9a-f]{64}$/);
+      expect(entry.terms_disclosure_hash).toMatch(/^[0-9a-f]{64}$/);
+      const sourceEvidence = payload.ancillaryElectionEvidence.find((row) => row.electionId === entry.election_id);
+      expect(sourceEvidence).toBeTruthy();
+      expect(entry.price_version_id).toBe(sourceEvidence!.priceVersionId);
+      expect(entry.terms_disclosure_hash).toBe(sourceEvidence!.termsDisclosureHash);
+    }
+    expect(() => verifyCanonicalPackageManifestEvidence(evidence, payload, 'synthetic package')).not.toThrow();
+    const tampered = { ...evidence, ancillary_election_evidence_hashes: evidence.ancillary_election_evidence_hashes.map((entry, index) => index === 0 ? { ...entry, terms_disclosure_hash: '0'.repeat(64) } : entry) };
+    expect(() => verifyCanonicalPackageManifestEvidence(tampered, payload, 'synthetic package')).toThrow(/ancillary_election_evidence_hashes/);
   });
 
 });

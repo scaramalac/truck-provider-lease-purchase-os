@@ -21,6 +21,75 @@ export function payloadHash(payload: ContractTransactionPayload) {
   return createHash('sha256').update(canonicalJson(payload)).digest('hex');
 }
 
+function canonicalArtifactManifestKeys(payload: ContractTransactionPayload) {
+  const ancillaryElectionEvidenceHashes = payload.ancillaryElectionEvidence
+    .map((evidence) => ({
+      service_key: evidence.serviceKey,
+      election_id: evidence.electionId,
+      price_version_id: evidence.priceVersionId,
+      price_version_number: evidence.priceVersionNumber,
+      price_version_hash: evidence.priceVersionHash,
+      terms_disclosure_hash: evidence.termsDisclosureHash,
+      election_evidence_sha256: canonicalContentSha256(evidence)
+    }))
+    .sort((left, right) => left.service_key.localeCompare(right.service_key) || left.election_id.localeCompare(right.election_id));
+  return {
+    canon_payload_schema_version: CONTRACT_FIELD_DICTIONARY_VERSION,
+    transaction_completion_facts_sha256: payload.transactionCompletionFacts.canonicalJsonSha256,
+    ancillary_election_evidence_hashes: ancillaryElectionEvidenceHashes,
+    financing_election_artifact_id: payload.financingElection.artifactId,
+    financing_election_artifact_version: payload.financingElection.artifactVersion,
+    financing_election_artifact_sha256: payload.financingElection.canonicalJsonSha256,
+    related_party_matrix_artifact_id: payload.relatedPartyMatrix.artifactId,
+    related_party_matrix_artifact_version: payload.relatedPartyMatrix.artifactVersion,
+    related_party_matrix_artifact_sha256: payload.relatedPartyMatrix.canonicalJsonSha256
+  };
+}
+
+type CanonicalEconomicsManifestKeys = {
+  canonical_economics_sha256?: string | null;
+  walkaway_terms_sha256?: string | null;
+  purchase_schedule_source_sha256: string | null;
+};
+
+function canonicalEconomicsManifestKeys(payload: ContractTransactionPayload): CanonicalEconomicsManifestKeys {
+  return payload.transactionType === 'accelerated_lease_purchase'
+    ? { canonical_economics_sha256: payload.acceleratedOwnershipEconomics?.canonicalJsonSha256 ?? null, purchase_schedule_source_sha256: payload.acceleratedOwnershipEconomics?.canonicalJsonSha256 ?? null }
+    : { walkaway_terms_sha256: payload.walkawayLeaseTerms?.canonicalJsonSha256 ?? null, purchase_schedule_source_sha256: null };
+}
+
+export function expectedCanonicalPackageManifestEvidence(payload: ContractTransactionPayload) {
+  return {
+    applicability_facts_sha256: payload.applicabilityFacts.canonicalJsonSha256,
+    ...canonicalEconomicsManifestKeys(payload),
+    ...canonicalArtifactManifestKeys(payload)
+  };
+}
+
+export function verifyCanonicalPackageManifestEvidence(manifest: unknown, payload: ContractTransactionPayload, packageLabel: string) {
+  if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) throw new Error(`${packageLabel} manifest is required before signing readiness`);
+  const record = manifest as Record<string, unknown>;
+  const expected = expectedCanonicalPackageManifestEvidence(payload);
+  const lifecycleSupplemental = typeof record.base_transaction_applicability_facts_sha256 === 'string';
+  const { applicability_facts_sha256: expectedApplicabilityHash, ...expectedCanonicalEvidence } = expected;
+  const mismatches = Object.entries(expectedCanonicalEvidence).flatMap(([key, expectedValue]) => canonicalJson(record[key]) === canonicalJson(expectedValue) ? [] : [key]);
+  if (lifecycleSupplemental) {
+    if (record.base_transaction_applicability_facts_sha256 !== expectedApplicabilityHash) mismatches.push('base_transaction_applicability_facts_sha256');
+    if (typeof record.applicability_facts_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(record.applicability_facts_sha256)) mismatches.push('lifecycle applicability_facts_sha256');
+  } else if (record.applicability_facts_sha256 !== expectedApplicabilityHash) {
+    mismatches.push('applicability_facts_sha256');
+  }
+  if (payload.transactionType === 'accelerated_lease_purchase') {
+    if (typeof record.canonical_economics_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(record.canonical_economics_sha256)) mismatches.push('canonical_economics_sha256 required for accelerated package');
+    if (Object.hasOwn(record, 'walkaway_terms_sha256')) mismatches.push('walkaway_terms_sha256 forbidden for accelerated package');
+  }
+  if (payload.transactionType === 'walkaway_lease') {
+    if (typeof record.walkaway_terms_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(record.walkaway_terms_sha256)) mismatches.push('walkaway_terms_sha256 required for walk-away package');
+    if (Object.hasOwn(record, 'canonical_economics_sha256')) mismatches.push('canonical_economics_sha256 forbidden for walk-away package');
+  }
+  if (mismatches.length) throw new Error(`${packageLabel} manifest canonical evidence does not match the locked payload/authoritative artifacts: ${mismatches.join(', ')}`);
+}
+
 export async function captureTemplateSnapshots(db: PoolClient, organizationId: string, contractInstanceId: string, userId: string) {
   const inserted = await db.query<{ count: string }>(
     `with inserted as (
@@ -351,10 +420,7 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
     independent_attorney_approval_required: true,
     document_count: manifestDocuments.length,
     controlled_terms_sha256: controlledTermsHash,
-    applicability_facts_sha256: transactionInput.payload.applicabilityFacts.canonicalJsonSha256,
-    ...(transactionInput.payload.transactionType === 'accelerated_lease_purchase'
-      ? { canonical_economics_sha256: transactionInput.payload.acceleratedOwnershipEconomics?.canonicalJsonSha256 ?? null, purchase_schedule_source_sha256: transactionInput.payload.acceleratedOwnershipEconomics?.canonicalJsonSha256 ?? null }
-      : { walkaway_terms_sha256: transactionInput.payload.walkawayLeaseTerms?.canonicalJsonSha256 ?? null, purchase_schedule_source_sha256: null }),
+    ...expectedCanonicalPackageManifestEvidence(transactionInput.payload),
     cross_document_consistency: { validated: true, methodology: 'every applicable document contains the same canonical transaction-control section generated only from explicit payload field identifiers', issues: [] },
     source_record_references: { contractorId: transactionInput.contractor_id, programOptionId: transactionInput.program_option_id, tractorEquipmentUnitId: transactionInput.tractor_equipment_unit_id, trailerEquipmentUnitId: transactionInput.trailer_equipment_unit_id, businessConfigurationVersionId: transactionInput.payload.businessConfigurationSnapshot.configVersionId, equipmentAcquisitionRecordId: transactionInput.payload.equipmentAcquisition?.equipmentAcquisitionRecordId ?? null, equipmentMarketValuationId: transactionInput.payload.equipmentAcquisition?.marketValuationId ?? null, ancillaryElectionIds: transactionInput.payload.ancillaryServiceElections.map((service) => service.electionId), ancillaryPriceVersionIds: transactionInput.payload.ancillaryServiceElections.map((service) => service.priceVersionId), ancillaryConsentEvidenceReferenceIds: transactionInput.payload.ancillaryElectionEvidence.map((service) => service.consentEvidenceReferenceId), financingElectionArtifactId: canonicalArtifacts.election.artifactId, financingElectionArtifactVersion: canonicalArtifacts.election.artifactVersion, financingElectionSha256: canonicalArtifacts.election.canonicalJsonSha256, relatedPartyMatrixArtifactId: canonicalArtifacts.matrix.artifactId, relatedPartyMatrixArtifactVersion: canonicalArtifacts.matrix.artifactVersion, relatedPartyMatrixSha256: canonicalArtifacts.matrix.canonicalJsonSha256 },
     structured_field_sources: CONTRACT_FIELD_DICTIONARY.map((field) => ({ key: field.key, required: field.required, source: field.source, validation: field.validation, crossDocumentDependencies: field.crossDocumentDependencies })),
@@ -599,13 +665,8 @@ export async function generateLifecycleTriggeredContractDocuments(db: PoolClient
     base_transaction_applicability_facts_sha256: transactionInput.payload.applicabilityFacts.canonicalJsonSha256,
     lifecycle_trigger_events: currentTriggerEvents,
     newly_observed_lifecycle_trigger_events: newTriggerEvents,
-    canon_payload_schema_version: CONTRACT_FIELD_DICTIONARY_VERSION,
-    financing_election_artifact_id: transactionInput.payload.financingElection.artifactId,
-    financing_election_artifact_version: transactionInput.payload.financingElection.artifactVersion,
-    financing_election_sha256: transactionInput.payload.financingElection.canonicalJsonSha256,
-    related_party_matrix_artifact_id: transactionInput.payload.relatedPartyMatrix.artifactId,
-    related_party_matrix_artifact_version: transactionInput.payload.relatedPartyMatrix.artifactVersion,
-    related_party_matrix_sha256: transactionInput.payload.relatedPartyMatrix.canonicalJsonSha256,
+    ...canonicalEconomicsManifestKeys(supplementalPayload),
+    ...canonicalArtifactManifestKeys(supplementalPayload),
     cross_document_consistency: { validated: true, methodology: 'supplemental lifecycle documents contain the same canonical transaction-control section generated from locked economics and current authoritative lifecycle facts', issues: [] },
     documents: manifestDocuments
   };
