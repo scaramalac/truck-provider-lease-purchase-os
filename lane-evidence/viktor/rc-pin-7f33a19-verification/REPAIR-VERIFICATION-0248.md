@@ -167,3 +167,13 @@ Pin `7f33a19f` tree contains migrations through 0247 (verified `git ls-tree`: 02
 **Atlas `1e566019` FM-R1..R7 freeze member producer + journal v2** — lane-evidence harness repairs, freeze-compliant; producer machinery advancing toward binding artifacts.
 
 **Pluto `13b9a323` migration eol canonicality residual** — flagged for batch queue.
+
+## 16. Wave-12 — freeze holding; FM-V1 tracked in batch scope; emission controls verified
+
+- **Freeze compliance: CLEAN** — all commits since `d595a03d` lane-evidence-only (`9eec9ca4` atlas harness under lane-evidence/, `cd510b6f` RT staged patch artifact).
+- **Pat delta-12 + pluto `3ca92738`**: adjudication tables converged; pluto PASS-with-amendments requires technical-residual appendix carrying **Atlas FM-V1/FM-V2 residuals** — my FAIL findings formally in batch scope.
+- **Alva `46346f2e`**: second independent disbursement reproduction 5/5 PASS (environment-independent scratch) — separation fully satisfied (viktor + alva + gino honest re-grade `7639849d`).
+- **Angel `e23a8710`**: verified my reproduction correct-shape; own replication environmentally blocked (lane DB wiped) — recorded local-suite ephemerality finding: durable evidence must come from CI/binding environment.
+- **`9eec9ca4` atlas SE-R3-R13..R19 emission repairs — controls verified**: `positive-controls-emission.mjs` **10/10 PASS** reproduced (traversal runId, non-UUID identity, overwrite refusal, runId divergence/multiplicity, non-empty output, malformed runId, partial-batch atomicity, valid baseline). SE-C9 honest note: baseline fixture refuses on incomplete 44/52 inventory — fail-closed working. Deep adversarial review remains pluto's lane per review loop.
+- **Noe `6b330651`/`f1a28788` + `b7b61cd9`**: batch adjudication converged with pat; batch-preparer verified no registry-artifact coupling — byte-restore self-consistent.
+- **Awaiting**: atlas FM-V1 repair (scans.* witness-only or validator content-parse) → my re-review; batch staging → two-lane review → heavy green → pin → binding artifacts.
