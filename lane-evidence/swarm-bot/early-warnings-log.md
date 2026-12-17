@@ -571,3 +571,7 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-17T15:26:44.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-17T15:58:15.959Z
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-17T15:38:08.000Z; assignment: Independent wave verification; note stale heavy-green caveat
