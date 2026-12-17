@@ -3,7 +3,11 @@ import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { recordEquipmentAcquisitionAction, recordEquipmentCreditLossAssessmentAction, recordEquipmentFinancingDelinquencyAction, recordEquipmentRecoveryAction } from '@/lib/actions/equipment-group';
 import { formatCents } from '@/lib/lifecycle';
-import { buttonClass, Card, DataTable, Field, inputClass, Pill } from '@/components/ui/primitives';
+import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+import { Banknote, ChartSpline, Landmark, ShieldAlert, WalletCards } from 'lucide-react';
+import { FinancingMixChart, EquipmentEconomicsChart } from '@/components/dashboard/executive-charts';
+import { chartColors } from '@/components/charts/palette';
+import { EquipmentCapitalSimulator } from '@/components/finance/equipment-capital-simulator';
 
 function numeric(row: Record<string, unknown>, key: string) {
   return Number(row[key] ?? 0);
@@ -15,7 +19,7 @@ export default async function EquipmentFinancingPage({ searchParams }: { searchP
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const units = await db.query(`select id,unit_number,unit_type,model_year from equipment_units where unit_type='tractor' order by unit_number limit 100`);
     const acquisitions = await db.query(`select a.*,eu.unit_number,v.valuation_date::text,v.comparable_equipment_description,v.mileage valuation_mileage,v.condition_summary,v.specifications_summary,v.valuation_source from equipment_acquisition_records a join equipment_market_valuations v on v.id=a.market_valuation_id and v.organization_id=a.organization_id left join equipment_units eu on eu.id=a.equipment_unit_id and eu.organization_id=a.organization_id order by a.created_at desc limit 100`);
-    const schedules = await db.query(`select ps.id,ps.status,ps.in_house_financing,ps.agreed_equipment_value_cents,ps.initial_payment_cents,ps.weekly_payment_cents,ps.term_weeks,ps.deferred_payment_weeks,ps.financing_charge_cents,ps.effective_annual_rate_equivalent_bps,ps.financing_disclosure_status,c.legal_name,eu.unit_number,a.total_landed_cost_cents from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id left join equipment_acquisition_records a on a.id=ps.equipment_acquisition_record_id and a.organization_id=ps.organization_id order by ps.created_at desc limit 100`);
+    const schedules = await db.query(`select ps.id,ps.status,ps.in_house_financing,ps.agreed_equipment_value_cents,ps.initial_payment_cents,ps.weekly_payment_cents,ps.term_weeks,ps.deferred_payment_weeks,ps.financing_charge_cents,ps.effective_annual_rate_equivalent_bps,ps.financing_disclosure_status,c.legal_name,eu.unit_number,a.total_landed_cost_cents,a.auction_purchase_price_cents,a.fair_market_value_cents from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id left join equipment_acquisition_records a on a.id=ps.equipment_acquisition_record_id and a.organization_id=ps.organization_id order by ps.created_at desc limit 100`);
     const payments = await db.query(`select purchase_schedule_id,coalesce(sum(amount_cents),0)::text amount,coalesce(sum(principal_cents),0)::text principal,coalesce(sum(interest_cents+fee_cents),0)::text financing_income from purchase_payment_events group by purchase_schedule_id`);
     const delinquencies = await db.query(`select d.*,c.legal_name,eu.unit_number from equipment_financing_delinquency_events d join purchase_schedules ps on ps.id=d.purchase_schedule_id and ps.organization_id=d.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by d.event_date desc limit 100`);
     const creditLosses = await db.query(`select e.*,c.legal_name,eu.unit_number from equipment_credit_loss_assessments e left join purchase_schedules ps on ps.id=e.purchase_schedule_id and ps.organization_id=e.organization_id left join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id left join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id left join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by e.assessment_date desc limit 100`);
@@ -39,21 +43,54 @@ export default async function EquipmentFinancingPage({ searchParams }: { searchP
     summary.schedules += 1;
     return summary;
   }, { capitalDeployed: 0, saleValue: 0, outstandingPrincipal: 0, principalRecovered: 0, financingIncomeCollected: 0, collections: 0, schedules: 0 });
-  const latestCreditLoss = data.creditLosses.reduce((sum, row) => sum + Number(row.expected_credit_loss_cents ?? 0), 0);
+  const latestCreditLossByScope = new Map<string, number>();
+  const assessmentTime = (row: { assessment_date?: unknown }) => new Date(String(row.assessment_date ?? 0)).getTime();
+  const createdTime = (row: { created_at?: unknown }) => new Date(String(row.created_at ?? 0)).getTime();
+  for (const row of [...data.creditLosses].sort((a, b) => assessmentTime(b) - assessmentTime(a) || createdTime(b) - createdTime(a))) {
+    const scope = row.purchase_schedule_id ?? 'portfolio';
+    if (!latestCreditLossByScope.has(scope)) latestCreditLossByScope.set(scope, Number(row.expected_credit_loss_cents ?? 0));
+  }
+  const latestCreditLoss = Array.from(latestCreditLossByScope.values()).reduce((sum, value) => sum + value, 0);
   const recoveryCosts = data.recoveries.reduce((sum, row) => sum + Number(row.cost_cents ?? 0), 0);
   const delinquentOpen = data.delinquencies.filter((row) => row.status === 'open' || row.status === 'defaulted').reduce((sum, row) => sum + Number(row.amount_due_cents ?? 0), 0);
   const grossEquipmentSaleContribution = portfolio.saleValue - portfolio.capitalDeployed;
+  const linkedAuctionCapital = data.schedules.filter((row) => row.in_house_financing).reduce((sum, row) => sum + Number(row.auction_purchase_price_cents ?? 0), 0);
+  const linkedDocumentedMarketValue = data.schedules.filter((row) => row.in_house_financing).reduce((sum, row) => sum + Number(row.fair_market_value_cents ?? 0), 0);
+  const financingMix = [
+    { name: 'Outstanding principal', value: portfolio.outstandingPrincipal, color: chartColors.financing },
+    { name: 'Principal recovered', value: portfolio.principalRecovered, color: chartColors.profit }
+  ];
+  const acquisitionEconomics = [
+    { name: 'Auction price', amount: linkedAuctionCapital, color: chartColors.warning },
+    { name: 'Landed capital', amount: portfolio.capitalDeployed, color: chartColors.danger },
+    { name: 'Documented market value', amount: linkedDocumentedMarketValue, color: chartColors.revenue },
+    { name: 'Contractor selling value', amount: portfolio.saleValue, color: chartColors.equipment },
+    { name: 'Gross sale contribution', amount: grossEquipmentSaleContribution, color: chartColors.profit }
+  ];
 
   return <div className="space-y-6">
-    <div><Pill tone="amber">Synthetic in-house financing only — counsel/accounting approval required</Pill><h1 className="mt-3 text-3xl font-bold">Equipment Group acquisition and financing portfolio</h1><p className="mt-2 max-w-5xl text-sm text-muted">Auction acquisition, documented valuation evidence, landed cost, resale margin, in-house financing schedules, principal recovery, financing income, delinquency, expected credit losses, lawful-recovery workflow evidence and ledger postings. Contractor escrow and refundable maintenance reserves are never acquisition capital.</p>{Object.keys(params).length ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic Equipment Group workflow record saved.</p> : null}<div className="mt-3 flex flex-wrap gap-2"><Link className="rounded-lg border border-border bg-white px-3 py-1 text-xs font-semibold" href="/profitability">Interactive five-year financing projections and stress scenarios</Link></div></div>
+    <PageHeader
+      eyebrow={<Pill tone="amber">Synthetic in-house financing only — counsel/accounting approval required</Pill>}
+      title="Equipment Group acquisition and financing portfolio"
+      description="Auction acquisition, documented valuation evidence, landed cost, resale margin, in-house financing schedules, principal recovery, financing income, delinquency, expected credit losses, lawful-recovery workflow evidence and ledger postings. Contractor escrow and refundable maintenance reserves are never acquisition capital."
+      actions={<Link className={secondaryButtonClass} href="/profitability">Five-year scenario workspace</Link>}
+    />
+    {Object.keys(params).length ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Synthetic Equipment Group workflow record saved.</p> : null}
 
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-      <Card title="Capital deployed"><div className="text-2xl font-bold">{formatCents(portfolio.capitalDeployed)}</div><p className="mt-1 text-xs text-muted">{portfolio.schedules} financed schedules; inventory acquisitions shown below</p></Card>
-      <Card title="Sale value / gross contribution"><div className="text-2xl font-bold">{formatCents(portfolio.saleValue)}</div><p className="mt-1 text-xs text-muted">Gross contribution before financing income/losses/overhead: {formatCents(grossEquipmentSaleContribution)}</p></Card>
-      <Card title="Principal outstanding / recovered"><div className="text-2xl font-bold">{formatCents(portfolio.outstandingPrincipal)}</div><p className="mt-1 text-xs text-muted">Recovered {formatCents(portfolio.principalRecovered)}; principal is capital recovery, not profit</p></Card>
-      <Card title="Financing income collected"><div className="text-2xl font-bold">{formatCents(portfolio.financingIncomeCollected)}</div><p className="mt-1 text-xs text-muted">Total collections {formatCents(portfolio.collections)}; unapproved financing terms remain blocked</p></Card>
-      <Card title="Credit exposure"><div className="text-2xl font-bold">{formatCents(latestCreditLoss)}</div><p className="mt-1 text-xs text-muted">Open/defaulted delinquency {formatCents(delinquentOpen)}; recovery costs {formatCents(recoveryCosts)}</p></Card>
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <MetricCard label="Capital deployed" value={formatCents(portfolio.capitalDeployed)} detail={`${portfolio.schedules} financed schedules; inventory acquisitions shown below`} tone="violet" icon={<Landmark className="h-5 w-5" />} />
+      <MetricCard label="Sale value / gross contribution" value={formatCents(portfolio.saleValue)} detail={`Gross contribution before financing income/losses/overhead: ${formatCents(grossEquipmentSaleContribution)}`} tone="green" icon={<ChartSpline className="h-5 w-5" />} />
+      <MetricCard label="Principal outstanding / recovered" value={formatCents(portfolio.outstandingPrincipal)} detail={`Recovered ${formatCents(portfolio.principalRecovered)}; principal is capital recovery, not profit`} tone="cyan" icon={<WalletCards className="h-5 w-5" />} />
+      <MetricCard label="Financing income collected" value={formatCents(portfolio.financingIncomeCollected)} detail={`Total collections ${formatCents(portfolio.collections)}; unapproved financing terms remain blocked`} tone="blue" icon={<Banknote className="h-5 w-5" />} />
+      <MetricCard label="Credit exposure" value={formatCents(latestCreditLoss)} detail={`Open/defaulted delinquency ${formatCents(delinquentOpen)}; recovery costs ${formatCents(recoveryCosts)}`} tone="red" icon={<ShieldAlert className="h-5 w-5" />} />
     </div>
+
+    <section className="grid gap-5 xl:grid-cols-2">
+      <Card title="Financing portfolio composition" subtitle="Outstanding principal is capital recovery exposure, never profit"><FinancingMixChart data={financingMix} /></Card>
+      <Card title="Linked acquisition and resale economics" subtitle="Actual synthetic rows for in-house financed placements"><EquipmentEconomicsChart data={acquisitionEconomics} /></Card>
+    </section>
+
+    <Card title="Interactive capital deployment simulator" subtitle="Synthetic scenario model; it does not purchase equipment, activate financing, alter contracts, or use contractor escrow/reserve funds"><EquipmentCapitalSimulator /></Card>
 
     <Card title="Record synthetic auction acquisition and documented market valuation">
       <form action={recordEquipmentAcquisitionAction} className="grid gap-3 md:grid-cols-4 xl:grid-cols-6">
