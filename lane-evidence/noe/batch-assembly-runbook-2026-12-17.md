@@ -7,11 +7,13 @@ Designated preparer: **Release Tester**, because that lane already verified its 
 ## Hard gates before any staging write
 
 1. ARMAN-CN-4 v2 second independent PASS for patch `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb`.
-2. Synthetic-email sweep v2 + matrix re-pin pair independent re-review PASSes sufficient under reviewer-claim doctrine; QA has claimed second review. Evidence must not rely on the FAILed validator as a certified control.
+2. Synthetic-email sweep v2 + matrix re-pin + Gate-C registry re-pin exact-unit independent review sufficient under reviewer-claim doctrine. Pluto PASS `82d79d9d` exists but is strictly atomic with hash-only Gate-C matching; a second independent/QA-CI review or explicit CTO substitution remains. Evidence must not rely on the FAILed validator as a certified control.
 3. Settlement matrix line re-pin companion second independent PASS for patch `06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292` (Pluto first PASS `9d94b173` exists).
 4. Gate-C registry synthetic-email re-pin companion independent review for patch `d2b7684f06cbf67593b70259ac8c07964cfbeee55a6128f0efcfb8373683f2f6`.
 5. No unresolved CTO scope item: scanner/GM-R3/V5 oracle are final deferred/out of primary batch.
 6. Current integration base synchronized immediately before staging; any product/docs surface drift after preflight invalidates the rehearsal for exact-byte purposes.
+
+Atomicity constraint: the synthetic-estate trio must not be cherry-picked or landed without the hash-only Gate-C matching patch. Pluto's exact-unit review found the trio alone red because inserted comments shift line-pinned auth-control-plane rows; the authoritative order in this runbook includes hash-only matching before the trio and is therefore the only approved composition shape.
 
 ## Staging composition order
 
