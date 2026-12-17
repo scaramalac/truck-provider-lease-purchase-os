@@ -8,3 +8,4 @@
 2026-12-17T07:10Z — portal convergence-merge verification prep complete: P1-P8 machine checklist + strict-superset verdict on portal/performance overlap; runtime verification still deferred per load-shedding posture; zero-cost statics only
 2026-12-17T08:05Z — G1 contract-alignment addendum written: two-axis dimension realignment of portal inventory, zero contradictions; static regression watch CLEAN (zero app/ drift); freeze not yet executed, load-shedding posture holds
 2026-12-17T08:40Z — email-sweep portal exposure inventoried (6 uses across 3 portal specs +8 adjacent); freeze binding RC still provisioning (reprovision-at-pin rule); static watch CLEAN; load-shedding holds
+2026-12-17T09:00Z — harness-interaction safety verified: zero machine-parsing of completion-progress text in harness/drivers; fix is capture-neutral; freeze treadmill continues (angel 2325856), load-shedding holds
