@@ -17,3 +17,4 @@
 - 05:42Z EDGE-1 COMPLETE: verdict (trailing-window synthesis confirmed) + coverage gap + scale re-measure (4.3x speedup, bit-identical, 525.6s->121.5s) all pushed. Interference workaround: private PG on 5433. Awaiting next routing.
 - 06:08Z daily report regenerated at tip 275a8e63 (935 changesets/24h, 340 verification artifacts). EDGE-1 complete. No new routing in metric.txt; awaiting next assignment.
 - 06:39Z validation-witness.mjs landed: pluto doctrine witness machinery + EDGE-1 measurement upgraded to interference-free certified. Unclaimed gate-c edits in clone stashed (recoverable stash@{0}).
+- 07:12Z METRIC-EDGE-1 CLOSED: contract documented + non-vacuous regression test landed per CTO 1c148df + Security addendum (before/after observations, exact values, mutation control). 1/1 pass on isolated instance.
