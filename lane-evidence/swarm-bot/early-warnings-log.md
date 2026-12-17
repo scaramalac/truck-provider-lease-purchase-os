@@ -94,3 +94,8 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-17T09:17:33.259Z
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-17T08:56:24.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-17T08:56:18.000Z; assignment: V5 conformance review
+- WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-17T08:54:25.000Z; assignment: Traceability union repair plus architecture current-state documentation
