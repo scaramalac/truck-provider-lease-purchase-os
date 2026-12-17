@@ -42,7 +42,7 @@ Current `main` migration inventory: 144 files with duplicate canonical migration
 - already canonical at #23: `0136_legal_audit_export_event_index.sql`
 - leaked future file: `0136_signature_envelope_document_immutability.sql`
 
-Migration governance therefore fails closed. This is exact content corruption of the integration surface under the CTO's own red/corruption escalation rule, independent of the separate unadjudicated question whether the signature `0136` migration should eventually exist.
+Canonical migration governance would reject this duplicate numbering. Precision correction: current `main` still carries the older filename-ordered migrator without duplicate-ID validation, so the currently firing tripwire is the handwritten database-foundation manifest mismatch, not duplicate-ID governance in that runner. This is still exact content corruption of the integration surface under the CTO's red/corruption escalation rule, independent of the separate unadjudicated question whether the signature `0136` migration should eventually exist.
 
 ## Required immediate posture
 

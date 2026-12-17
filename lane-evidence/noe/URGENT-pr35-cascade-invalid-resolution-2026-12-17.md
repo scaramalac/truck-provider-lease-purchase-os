@@ -22,7 +22,7 @@ Machine checks at that exact head:
    - `db/migrations/0136_legal_audit_export_event_index.sql`
    - `db/migrations/0136_signature_envelope_document_immutability.sql`
 3. Static manifest entries include `0136_legal_audit_export_event_index.sql` but do not list the signature `0136` migration or `0135`/`0137` entries correctly.
-4. Direct migration-governance probe over the exact branch filenames fails as expected:
+4. Direct canonical migration-governance probe over the exact branch filename set fails as expected:
 
    ```text
    Error: Migration governance validation failed:
@@ -36,7 +36,7 @@ This is **not** a valid narrow append-only static-manifest union case under Plut
 - loses the dynamic-manifest refactor, which is the durable fix; and
 - leaves the duplicate canonical migration ID unresolved.
 
-If merged as-is, migration governance and/or database-foundation validation must fail. Separately, Arsen/migration steward still must adjudicate whether `0136_signature_envelope_document_immutability.sql` is canonical at all; omission/explicit closeout remains a valid disposition.
+If merged as-is, database-foundation validation must fail, and canonical migration governance would also reject the duplicate numbering. Separately, Arsen/migration steward still must adjudicate whether `0136_signature_envelope_document_immutability.sql` is canonical at all; omission/explicit closeout remains a valid disposition.
 
 ## Required resolution path
 

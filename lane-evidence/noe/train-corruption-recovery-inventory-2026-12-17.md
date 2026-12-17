@@ -6,7 +6,7 @@ Read-only integration-lead inventory. No merge, rewrite, recovery commit, or bra
 
 - `main`: `9cc70e2c04ad5119025e233ee0271a001467ebbb` (merge of #34).
 - Exact `main` validation for that commit: **completed failure** in run `49951668898` at `2026-12-17T01:37:04Z`.
-- Failure class: migration inventory/manifest mismatch; independently, migration governance must fail because canonical numeric migration ID `0136` is duplicated.
+- Failure class: migration inventory/manifest mismatch. Precision: current `main` still carries the older filename-ordered migrator without duplicate-ID validation, so the handwritten manifest is the currently firing tripwire; canonical migration governance would independently reject duplicate numeric migration ID `0136`.
 - CTO directive `afc6fc4` treats this as migration collision/list drift and orders repair-forward after train completion. It does not yet explicitly adjudicate the wrong-parent/future-content leakage below.
 
 ## 2. Verified cascade-parent inventory
