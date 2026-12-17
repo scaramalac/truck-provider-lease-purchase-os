@@ -168,6 +168,10 @@ function buildWitnessedJournal(file, pin) {
   add('dbAbsentAtInit', true, machine('db-absent'));
   add('dbPresentAfterProvisioning', true, machine('db-present'));
   add('serverAppEnv', 'staging', machine('server-app-env'));
+  add('scans.result', 'pass', machine('harness-scan'));
+  add('scans.v1ImportCount', 0, machine('harness-scan'));
+  add('scans.forbiddenLiteralCount', 0, machine('harness-scan'));
+  add('scans.harnessScanRef', { path: 'fixture-scan.json', sha256: 'b'.repeat(64) }, machine('harness-scan'));
   fs.writeFileSync(file, JSON.stringify({
     schema: 'freeze-execution-journal/2', pin, dbName: 'ctrl_db',
     createdAt: new Date().toISOString(), entries
@@ -194,6 +198,73 @@ control('FM-C11', 'producer refuses when psql executable is not explicitly confi
   const r = spawnSync(process.execPath, [PRODUCER, ...producerArgs(f, path.join(scratch, 'c11-out'))], { encoding: 'utf8', timeout: 120000, env });
   assert(r.status !== 0, 'producer ran without explicit psql configuration — host fallback present');
   assert(/never a host-user|prohibited|explicitly/.test((r.stderr || '')), 'refusal does not name the explicit-configuration doctrine');
+});
+
+// ---------- FM-V controls (viktor certification-forgery findings) ----------
+
+control('FM-C12', 'journal refuses operator entry of scans.* — certification-forgery channel closed (FM-V1)', () => {
+  const f = path.join(scratch, 'c12.json');
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'ctrl_db']);
+  const r = run(JOURNAL, ['fact', '--file', f, '--key', 'scans.result', '--value', 'pass']);
+  assert(r.status !== 0, 'operator self-certification of scans.result accepted — FM-V1 channel open');
+  assert(/certification-shaping/.test(r.stderr + r.stdout), 'refusal does not name the certification doctrine');
+});
+
+control('FM-C13', 'journal refuses prototype-pollution key segments unconditionally (FM-V2)', () => {
+  const f = path.join(scratch, 'c13.json');
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'ctrl_db']);
+  for (const key of ['a.__proto__.polluted', 'constructor.x', 'a.prototype.y']) {
+    const r = run(JOURNAL, ['fact', '--file', f, '--key', key, '--value', 'x']);
+    assert(r.status !== 0, `pollution key '${key}' accepted`);
+    assert(/prototype-pollution/.test(r.stderr + r.stdout), 'refusal does not name the pollution doctrine');
+  }
+});
+
+control('FM-C14', 'producer refuses scans entries that are not machine-witnessed (FM-V1 producer gate)', () => {
+  const f = path.join(scratch, 'c14.json');
+  buildWitnessedJournal(f, PIN_A);
+  // hand-inject operator-annotated scans entries with correct chain hashes —
+  // the chain is self-consistent, so only witness-type inspection can catch it
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  // flip the witness type of the scans entries to operator-annotation and
+  // rehash the chain honestly — the chain is self-consistent, so only
+  // witness-type inspection can catch the forgery attempt.
+  for (const entry of j.entries) {
+    if (entry.key.startsWith('scans.')) {
+      entry.witness = { type: 'operator-annotation', note: 'operator self-certification attempt' };
+    }
+    entry.entryHash = crypto.createHash('sha256').update(JSON.stringify({
+      seq: entry.seq, key: entry.key, value: entry.value, recordedAt: entry.recordedAt,
+      prevEntryHash: entry.prevEntryHash, witness: entry.witness
+    })).digest('hex');
+    if (entry.seq < j.entries.length) j.entries[entry.seq].prevEntryHash = entry.entryHash;
+  }
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c14-out')));
+  assert(r.status !== 0, 'operator-witnessed scans accepted by producer — forgery channel open');
+  assert(/machine-witnessed|certification-forgery/.test(r.stderr), `refusal does not name the witness doctrine: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C15', 'producer refuses prototype-pollution keys even in chain-valid hand-crafted journals (FM-V2 defense in depth)', () => {
+  const f = path.join(scratch, 'c15.json');
+  buildWitnessedJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const entry = {
+    seq: j.entries.length + 1, key: 'a.__proto__.polluted', value: true,
+    recordedAt: new Date().toISOString(),
+    prevEntryHash: j.entries[j.entries.length - 1].entryHash,
+    witness: { type: 'machine', kind: 'forged' }
+  };
+  entry.entryHash = crypto.createHash('sha256').update(JSON.stringify({
+    seq: entry.seq, key: entry.key, value: entry.value, recordedAt: entry.recordedAt,
+    prevEntryHash: entry.prevEntryHash, witness: entry.witness
+  })).digest('hex');
+  j.entries.push(entry);
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c15-out')));
+  assert(r.status !== 0, 'pollution key consumed by producer');
+  assert(/prototype-pollution/.test(r.stderr), 'refusal does not name the pollution doctrine');
+  assert({}.polluted === undefined, 'Object.prototype polluted during test');
 });
 
 // ---------- summary ----------

@@ -21,6 +21,8 @@
 //               checkout-clean        git status --porcelain empty at the pin checkout
 //               db-absent             database does not exist (pre-provisioning freshness)
 //               db-present            database exists (post-creation)
+//               harness-scan          runs the canon harness scanner, records parsed results
+//               server-app-env        captures spawning-shell APP_ENV
 //   verify    --file <j>                               verify hash chain + print state
 //
 // Synthetic development evidence tooling only — authorizes nothing.
@@ -29,6 +31,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
+
+const HARNESS_DIR = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 
 function parseArgs(argv) {
   const args = { _: [] };
@@ -117,6 +121,12 @@ if (command === 'verify') {
 
 function appendEntry(key, value, witness) {
   if (!/^[a-zA-Z][a-zA-Z0-9_.]*$/.test(key)) die(`key '${key}' malformed`);
+  // FM-V2: prototype-pollution guard — dotted keys walk object graphs downstream;
+  // these segments can never be legitimate evidence facts.
+  const FORBIDDEN_SEGMENTS = ['__proto__', 'constructor', 'prototype'];
+  if (key.split('.').some((seg) => FORBIDDEN_SEGMENTS.includes(seg))) {
+    die(`key '${key}' carries a prototype-pollution segment — refused unconditionally`);
+  }
   const state = currentState(journal);
   if (key in state) die(`key '${key}' already recorded — journal facts are immutable; a contradicting fact means the run is void, not editable`);
   const entries = journal.entries || [];
@@ -148,9 +158,12 @@ if (command === 'mark') {
 if (command === 'fact') {
   if (!args.key) die('fact requires --key');
   if (args.value === undefined) die('fact requires --value');
-  // certification-shaping keys are witness-only — operator entry is never accepted
+  // certification-shaping keys are witness-only — operator entry is never accepted.
+  // FM-V1: the scans.* namespace is certification-shaping in its entirety — scan
+  // results feed validator gates (result/v1ImportCount/forbiddenLiteralCount) and
+  // operator self-certification of them is a certification-forgery channel.
   const CERTIFICATION_KEYS = ['checkoutCleanAtStart', 'freshDisposable', 'priorLifecycle', 'appEnv', 'dbAbsentAtInit', 'dbPresentAfterProvisioning'];
-  if (CERTIFICATION_KEYS.includes(args.key)) {
+  if (CERTIFICATION_KEYS.includes(args.key) || args.key === 'scans' || args.key.startsWith('scans.')) {
     die(`'${args.key}' is a certification-shaping fact — it must be machine-witnessed (witness command) or machine-corroborated downstream, never operator-entered`);
   }
   let parsed = args.value;
@@ -199,6 +212,60 @@ if (command === 'witness') {
       command: `pg_database existence query for ${dbName}`,
       observed: { databaseExists: exists, witnessExpectation: kind }
     });
+  } else if (kind === 'harness-scan') {
+    // FM-V1: scan results are machine-produced, never operator-reported. the
+    // witness RUNS the canon harness scanner itself, parses per-check finding
+    // counts from its output, writes the structured evidence artifact, and
+    // records the scalar gates + hash-bound artifact ref as witnessed entries.
+    if (!args.out) die('harness-scan witness requires --out <artifact-path> — the scan evidence artifact location');
+    const repoRoot = path.resolve(HARNESS_DIR, '../../../..');
+    // invoke tsx through its node entrypoint directly — the npx/.bin shims are
+    // platform shell wrappers that spawnSync cannot exec without a shell, and a
+    // silently-failed scan must never read as a scan result.
+    const tsxCli = path.join(repoRoot, 'node_modules', 'tsx', 'dist', 'cli.mjs');
+    if (!fs.existsSync(tsxCli)) die(`tsx cli not resolvable at ${tsxCli} — canon scanner cannot execute`);
+    const scan = spawnSync(process.execPath, [tsxCli, 'scripts/uat-harness-scan.ts'], {
+      cwd: repoRoot, encoding: 'utf8', timeout: 300000,
+      env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, SYSTEMROOT: process.env.SYSTEMROOT, WINDIR: process.env.WINDIR, TEMP: process.env.TEMP, TMP: process.env.TMP }
+    });
+    if (scan.error) die(`harness scanner spawn failed: ${scan.error.message} — a scan that never ran is not evidence`);
+    const scanOutput = `${scan.stdout || ''}
+${scan.stderr || ''}`;
+    const passed = scan.status === 0;
+    // per-check finding counts parsed from scanner output lines '<UH-xxx> <file>: <detail>'
+    const countFindings = (checkId) => (scanOutput.match(new RegExp(`${checkId} `, 'g')) || []).length;
+    const v1ImportCount = countFindings('UH-001');
+    const forbiddenLiteralCount = countFindings('UH-005');
+    const checksRunMatch = scanOutput.match(/checks ran \(([^)]+)\)/) || scanOutput.match(/across checks ([^:)]+)/);
+    const artifact = {
+      schema: 'uat-harness-scan-evidence/1',
+      generatedAt: new Date().toISOString(),
+      scannerCommand: 'node node_modules/tsx/dist/cli.mjs scripts/uat-harness-scan.ts',
+      scannerExitCode: scan.status,
+      result: passed ? 'pass' : 'fail',
+      v1ImportCount,
+      forbiddenLiteralCount,
+      checksRun: checksRunMatch ? checksRunMatch[1].split(',').map((x) => x.trim()) : [],
+      verbatimOutputBounded: scanOutput.slice(-50000),
+      syntheticDevelopmentEvidenceOnly: true
+    };
+    // atomic artifact write — never a truncated scan artifact presenting as complete
+    const tmpOut = `${args.out}.tmp-${crypto.randomUUID()}`;
+    fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });
+    fs.writeFileSync(tmpOut, JSON.stringify(artifact, null, 1));
+    fs.renameSync(tmpOut, args.out);
+    const artifactSha = sha256(fs.readFileSync(args.out));
+    const witnessMeta = {
+      type: 'machine',
+      kind,
+      command: artifact.scannerCommand,
+      observed: { exitCode: scan.status, v1ImportCount, forbiddenLiteralCount, artifactSha256: artifactSha }
+    };
+    appendEntry('scans.result', artifact.result, witnessMeta);
+    appendEntry('scans.v1ImportCount', v1ImportCount, witnessMeta);
+    appendEntry('scans.forbiddenLiteralCount', forbiddenLiteralCount, witnessMeta);
+    appendEntry('scans.harnessScanRef', { path: path.basename(args.out), sha256: artifactSha }, witnessMeta);
+    if (!passed) console.error('WARNING: harness scanner reported FAIL — witness recorded honestly; validator fails closed downstream');
   } else if (kind === 'server-app-env') {
     // machine capture of the server-spawning shell's APP_ENV at witness time —
     // run this in the same shell that starts the freeze server. the operator

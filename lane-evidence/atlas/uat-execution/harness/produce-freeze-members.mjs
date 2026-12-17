@@ -126,7 +126,14 @@ for (const entry of journalRaw.entries || []) {
   // dotted keys reconstruct into nested objects (disposal.quarantinedForReview
   // -> journal.disposal.quarantinedForReview) — the chain stores flat keys but
   // downstream contract shapes are nested.
+  // FM-V2: prototype-pollution segments are refused here as defense-in-depth —
+  // the journal refuses them at entry, but a hand-crafted journal file must
+  // never smuggle them past chain verification (the chain only proves the file
+  // is self-consistent, not that its keys are safe).
   const segments = entry.key.split('.');
+  if (segments.some((seg) => seg === '__proto__' || seg === 'constructor' || seg === 'prototype')) {
+    refuse(`journal key '${entry.key}' carries a prototype-pollution segment — journal void`);
+  }
   let cursor = journal;
   for (const seg of segments.slice(0, -1)) {
     if (typeof cursor[seg] !== 'object' || cursor[seg] === null) cursor[seg] = {};
@@ -169,6 +176,10 @@ if (!freshnessChainHolds) {
 if (checkoutCleanWitnessed !== true) {
   console.error('WARNING: machine witness says checkout was NOT clean at start — member emitted honestly; validator fails closed');
 }
+
+// scans witness validation is input validation — it runs before any db work so
+// a forgery-shaped journal refuses with the doctrinally-primary message.
+const witnessedScans = buildWitnessedScans();
 
 if (!args.migrationLog) refuse('--migration-log required — the complete migration transcript is certification evidence per CTO binding-rc-blocker adjudication; provisioning output that was never captured cannot be reconstructed');
 if (!args.seedLog) refuse('--seed-log required — same doctrine');
@@ -330,6 +341,35 @@ const harnessFiles = {};
 for (const f of fs.readdirSync(harnessDir).filter((x) => x.endsWith('.mjs') || x.endsWith('.sh')).sort()) {
   harnessFiles[`lane-evidence/atlas/uat-execution/harness/${f}`] = sha256(fs.readFileSync(path.join(harnessDir, f)));
 }
+function buildWitnessedScans() {
+  const scans = journal.scans;
+  if (!scans || typeof scans !== 'object') {
+    refuse('journal carries no scans block — harness scan evidence must be machine-witnessed during execution (freeze-journal witness --kind harness-scan); operator-reported scan results are a certification-forgery channel');
+  }
+  for (const key of ['scans.result', 'scans.v1ImportCount', 'scans.forbiddenLiteralCount', 'scans.harnessScanRef']) {
+    if (!(journalWitness[key] && journalWitness[key].type === 'machine')) {
+      refuse(`journal '${key}' is missing or not machine-witnessed — scan gates are certification facts, never operator-entered (FM-V1)`);
+    }
+  }
+  // corroborate the artifact ref against real bytes when the artifact is
+  // reachable — scan artifacts captured during the run are retained as evidence;
+  // a hash mismatch is forgery and refuses unconditionally.
+  const ref = scans.harnessScanRef;
+  if (ref && typeof ref === 'object' && ref.path && ref.sha256) {
+    const candidates = [path.resolve(ref.path), path.resolve(path.dirname(args.journal), ref.path)];
+    const found = candidates.find((c) => fs.existsSync(c));
+    if (found) {
+      const actual = sha256(fs.readFileSync(found));
+      if (actual !== ref.sha256) {
+        refuse(`harness scan artifact hash mismatch — journal ref sha256 ${ref.sha256.slice(0, 12)} vs file ${actual.slice(0, 12)}: scan evidence does not corroborate the witnessed ref; forgery or substitution`);
+      }
+    } else {
+      console.error(`WARNING: harness scan artifact '${ref.path}' not resolvable at member production — hash corroboration deferred to the validator's artifact recompute`);
+    }
+  }
+  return scans;
+}
+
 const harnessProvenance = {
   schema: 'uat-harness-v2-provenance/1',
   generatedAt: new Date().toISOString(),
@@ -341,7 +381,12 @@ const harnessProvenance = {
     dirtyFilesAtMemberProduction: dirtyFiles
   },
   files: harnessFiles,
-  scans: journal.scans || {},
+  // FM-V1: scan gates are never operator-entered. every scalar must arrive as a
+  // machine-witnessed journal entry (witness kind harness-scan RUNS the canon
+  // scanner and parses its output), and the artifact ref is corroborated by
+  // recomputing the referenced file's hash — a witnessed scalar pointing at
+  // mismatched bytes is a forgery and fails closed.
+  scans: witnessedScans,
   toolProvenance: { psql: psqlProvenance }
 };
 

@@ -80,6 +80,12 @@ Fail-closed gates: pin-exact per driver, exactly-one shared runId, 52/52 invento
 
 ## 6. Member production
 ```bash
+# machine-witness the harness scan (FM-V1: scan gates are certification facts —
+# the witness RUNS the canon scanner and records parsed results; operator
+# self-reporting is refused unconditionally)
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind harness-scan --out scratch/harness-scan-evidence.json
+# MUST witness result pass — a fail scan voids the run; repair the harness, never annotate past it.
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact \
   --file scratch/freeze-journal.json --key disposal.quarantinedForReview --value true
 node lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs \
