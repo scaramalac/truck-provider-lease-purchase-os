@@ -1,10 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-17T07:42:20.823Z)
+# SWARM BOT early warnings — current (2026-12-17T07:47:44.647Z)
 
-Fleet alerts: **0**; lane alerts: **1**; freeze alerts: **6**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **6**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | security-reviewer | no-signal | 1h 7m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | atlas | idle | 23m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-17T07:24:44.000Z |
+| warning | avatar | idle | 22m | young-peace | Merge-train regression watch | 2026-12-17T07:25:24.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-17T07:27:04.000Z |
+| warning | gino | idle | 22m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-17T07:25:24.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-17T07:27:44.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-17T07:26:45.000Z |
+| critical | security-reviewer | no-signal | 1h 12m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** ee7e8cb touched validation-surface-touch during active freeze without detected ratification: fix(validation-witness): de-hardcode host user-profile path — repair scan:host-paths gate failure
