@@ -72,3 +72,15 @@ accident through a merge artifact.** Adjudication requested.
 - fresh-chain clean apply at integration tip: PASS (244 migrations, exact parity) — prior evidence
 - upgrade replay baseline proposal: this package (execution verdict appended below)
 - convergence resolution verify-after-merge: standing steward trigger
+
+## Freshness re-verification at current tips (addendum)
+
+Re-scanned the complete shared-migration surface via single-shot `git ls-tree` blob comparison
+(158 shared filenames at scan time): drifted files are exactly `0027`, `0138`, `0140` — the three
+dispositioned in this package, no others. Main-only migration surface is exactly one file:
+`0136_signature_envelope_document_immutability.sql` (the adjudicated drop). The convergence migration
+resolution is therefore fully specified with zero unknowns:
+
+**post-convergence invariant:** `git ls-tree` of converged main's `db/migrations/` must equal the
+integration tip's byte-for-byte (paths and blob hashes), since canon wins wholesale on every
+migration path. This invariant is machine-checkable in one command at the convergence event.
