@@ -151,3 +151,9 @@
 - WARNING: `noe` entered idle (was active), age 22m, last activity 2026-12-17T09:47:49.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-17T09:50:08.000Z; assignment: V5 conformance review
 - WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-17T09:46:30.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-17T10:15:55.713Z
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-17T09:55:44.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-17T09:54:37.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-17T09:55:04.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
