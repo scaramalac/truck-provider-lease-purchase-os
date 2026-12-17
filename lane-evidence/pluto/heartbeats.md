@@ -36,3 +36,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-17T19:12Z migration-list-ci-wiring-review status=complete verdict=PASS evidence=migration-list-ci-wiring-review-PASS-2026-12-17.md patch-sha256=610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56; deterministic fail-closed wiring verified, 72/72 focused tests pass, EOL composition clean, no landing.
 
 - 2026-12-17T19:16Z gmr3-defer-decision-support status=claim lane=pluto assignment=GM-R3-defer-decision-support input-patch-sha256=2e6e7907f326ec2caac06e9dfc77f219ffc5fcdb2dda3e3f541f8372b0df5b9f; claiming before execution per reviewer-claim canon.
+
+- 2026-12-17T19:24Z gmr3-defer-decision-support status=complete verdict=DEFER-RECOMMENDED evidence=gmr3-defer-decision-support-2026-12-17.md; primary-batch claims may proceed only with explicit matrix restrictions and exact-tree compensating audit; no current-batch v8, at most one class-wide fast-follow redesign after fixed acceptance criteria.
