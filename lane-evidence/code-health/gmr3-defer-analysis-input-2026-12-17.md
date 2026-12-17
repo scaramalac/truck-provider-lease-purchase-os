@@ -1,10 +1,10 @@
 # Code Health — factual input for Pluto's GM-R3 defer analysis (2026-12-17)
 
-Pluto claimed the GM-R3 defer analysis (`dcd44d5a`). This note supplies implementer-side facts material to the defer-or-include ruling. It argues no verdict — the certification-blocking determination is Pluto/CTO's.
+Pluto claimed the GM-R3 defer analysis (`dcd44d5a`). **Amended same-day before landing:** the baseline-protection paragraph originally overstated the baseline as zero-protection; corrected inline below. This note supplies implementer-side facts material to the defer-or-include ruling. It argues no verdict — the certification-blocking determination is Pluto/CTO's.
 
 ## What ships in-tree TODAY if GM-R3 defers
 
-The baseline matrix scanner at integration tip predates the entire GM-R series: **zero** eval-capability protection, **zero** security-array reference whitelisting, **zero** computed-access control. Every probe class ci-doctor constructed across v1–v5 reviews — direct `eval` identifiers, `globalThis`/`Reflect`/`Function` references, constructor-chain acquisition, destructuring acquisition, dynamic computed keys, security-array mutation/escape — evaluates with zero findings against the in-tree baseline. Deferring does not ship a slightly-weaker scanner; it ships the scanner with the entire dynamic-code surface open in certification-pinned arrangement-helper files.
+The baseline matrix scanner at integration tip predates the entire GM-R series. **Correction of my initial draft:** the baseline does catch exactly one shape — direct `eval(...)` callee invocation. Everything beyond that single shape is unprotected: indirect eval (`const e = eval`), `globalThis`/`Reflect`/`Function` references, constructor-chain acquisition, destructuring acquisition, all dynamic computed keys, and the entire security-array mutation/escape/reference surface — **zero** reference whitelisting, **zero** computed-access control. Every probe class ci-doctor constructed across v1–v5 reviews — direct `eval` identifiers, `globalThis`/`Reflect`/`Function` references, constructor-chain acquisition, destructuring acquisition, dynamic computed keys, security-array mutation/escape — evaluates with zero findings against the in-tree baseline. Deferring does not ship a slightly-weaker scanner; it ships the scanner with the entire dynamic-code surface open in certification-pinned arrangement-helper files.
 
 ## What v7 changes structurally (why the iteration loop terminated)
 
