@@ -1,0 +1,98 @@
+import Link from 'next/link';
+import { ArrowLeft, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { requireManagementContext } from '@/lib/auth/guard';
+import { withDbContext } from '@/lib/db';
+import { buttonClass, Card, DataTable, Field, inputClass, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+import { createPerformancePolicyDraftAction, transitionPerformancePolicyVersionAction } from '@/lib/actions/performance';
+import { performanceCategoryColors, performanceCategoryWeights, type PerformanceCategory } from '@/lib/performance/scoring';
+import { performanceCategoryLabels } from '@/components/performance/score-visuals';
+
+const categories = Object.keys(performanceCategoryWeights) as PerformanceCategory[];
+
+type VersionRow = {
+  id: string; version_number: number; status: string; effective_from: string; immutable: boolean; config_hash: string; created_by: string | null; management_approved_at: string | null; category_weights: Record<string, number>; safety_ceilings: Record<string, number>; prohibited_use_rules: Record<string, unknown>;
+};
+type MetricRow = {
+  id: string; policy_version_id: string; category_code: PerformanceCategory; metric_code: string; display_name: string; max_points: string; direction: string; exposure_type: string; standard_exposure_unit: string; target_rate: string; zero_threshold: string; minimum_exposure: string; enabled: boolean; display_order: number;
+};
+
+export default async function PerformancePolicyWorkspacePage() {
+  const context = await requireManagementContext('performance.manage');
+  const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const policy = await db.query<{ id: string; code: string; name: string; population_type: string; status: string; operational_activation_status: string }>(`select id,code,name,population_type,status,operational_activation_status from performance_scorecard_policies where organization_id=$1 order by created_at limit 1`, [context.organizationId]);
+    const versions = policy.rows[0] ? await db.query<VersionRow>(`select id,version_number,status,effective_from::text,immutable,config_hash,created_by,management_approved_at::text,category_weights,safety_ceilings,prohibited_use_rules from performance_scorecard_policy_versions where organization_id=$1 and policy_id=$2 order by version_number desc`, [context.organizationId, policy.rows[0]!.id]) : { rows: [] as VersionRow[] };
+    const activeVersion = versions.rows.find((row) => ['approved_for_synthetic_modeling','approved_for_shadow','active'].includes(row.status)) ?? versions.rows[0];
+    const metrics = activeVersion ? await db.query<MetricRow>(`select id,policy_version_id,category_code,metric_code,display_name,max_points::text,direction,exposure_type,standard_exposure_unit::text,target_rate::text,zero_threshold::text,minimum_exposure::text,enabled,display_order from performance_metric_definitions where organization_id=$1 and policy_version_id=$2 order by display_order,metric_code`, [context.organizationId, activeVersion.id]) : { rows: [] as MetricRow[] };
+    return { policy: policy.rows[0], versions: versions.rows, activeVersion, metrics: metrics.rows };
+  });
+
+  if (!data.policy || !data.activeVersion) {
+    return <div><PageHeader title="Performance policy workspace" description="No synthetic performance policy exists. Run the synthetic seed before configuring policy versions." /></div>;
+  }
+  const active = data.activeVersion;
+  const totalMetricPoints = data.metrics.filter((metric) => metric.enabled).reduce((sum, metric) => sum + Number(metric.max_points), 0);
+
+  return <div className="space-y-7">
+    <PageHeader
+      eyebrow={<><Pill tone="amber">synthetic configuration</Pill><Pill tone="red">{data.policy.operational_activation_status.replaceAll('_',' ')}</Pill><Pill tone="cyan">{data.policy.population_type.replaceAll('_',' ')}</Pill></>}
+      title="Performance policy workspace"
+      description="Versioned deterministic scoring configuration. Drafts can be copied and adjusted, but unapproved versions are not used by the calculation engine. Production operational activation remains blocked."
+      actions={<Link className={secondaryButtonClass} href="/performance"><ArrowLeft className="h-4 w-4" />Performance center</Link>}
+    />
+
+    <section className="grid gap-4 md:grid-cols-3">
+      <Card title="Activation boundary"><div className="flex gap-3"><LockKeyhole className="h-6 w-6 text-danger" /><p className="text-sm text-muted">This schema intentionally blocks production authorization. Real operational use requires counsel, privacy, management approval, shadow calibration and separate activation authorization.</p></div></Card>
+      <Card title="Current scoring version"><div className="text-2xl font-bold">v{active.version_number}</div><p className="mt-1 text-sm text-muted">{active.status.replaceAll('_',' ')} · effective {active.effective_from}</p><p className="mt-2 break-all font-mono text-xs text-muted">{active.config_hash}</p></Card>
+      <Card title="Configuration integrity"><div className="text-2xl font-bold">{totalMetricPoints.toFixed(0)}/100</div><p className="mt-1 text-sm text-muted">Enabled metric points must exactly equal category weights. Approved synthetic versions become immutable.</p></Card>
+    </section>
+
+    <Card title="Policy versions" subtitle="Creator and approver must differ for synthetic approval. Approval here is modeling approval only, never production authorization.">
+      <DataTable caption="Performance policy versions" headers={['Version','Status','Effective','Immutable','Approved','Action']} rows={data.versions.map((version) => [
+        `v${version.version_number}`,
+        <Pill key={`${version.id}-status`} tone={version.status === 'approved_for_synthetic_modeling' ? 'green' : version.status === 'rejected' ? 'red' : version.status === 'draft' ? 'gray' : 'amber'}>{version.status.replaceAll('_',' ')}</Pill>,
+        version.effective_from,
+        version.immutable ? 'yes' : 'no',
+        version.management_approved_at?.slice(0,10) ?? '—',
+        <span key={`${version.id}-actions`} className="flex flex-wrap gap-2">
+          {version.status === 'draft' ? <form action={transitionPerformancePolicyVersionAction}><input type="hidden" name="policyVersionId" value={version.id} /><input type="hidden" name="transition" value="submit" /><button className={secondaryButtonClass} type="submit">Submit</button></form> : null}
+          {version.status === 'pending_management_approval' ? <form action={transitionPerformancePolicyVersionAction}><input type="hidden" name="policyVersionId" value={version.id} /><input type="hidden" name="transition" value="approve_synthetic" /><button className={secondaryButtonClass} type="submit">Approve synthetic</button></form> : null}
+          {['draft','pending_management_approval'].includes(version.status) ? <form action={transitionPerformancePolicyVersionAction}><input type="hidden" name="policyVersionId" value={version.id} /><input type="hidden" name="transition" value="reject" /><button className={secondaryButtonClass} type="submit">Reject</button></form> : '—'}
+        </span>
+      ])} />
+    </Card>
+
+    <form action={createPerformancePolicyDraftAction} className="space-y-5">
+      <input type="hidden" name="sourceVersionId" value={active.id} />
+      <Card title="Create adjusted draft from current version" subtitle="Numerical configuration is validated server-side. Creating a draft does not affect scoring until separately submitted and approved for synthetic modeling.">
+        <div className="grid gap-5 xl:grid-cols-[320px_1fr]">
+          <div className="space-y-4">
+            <Field label="Draft effective date"><input className={inputClass} type="date" name="effectiveFrom" required /></Field>
+            <div className="rounded-2xl border border-border bg-panel/45 p-4"><h3 className="font-semibold">Safety ceilings</h3><div className="mt-3 grid gap-3">{(['serious','major','critical'] as const).map((level) => <Field key={level} label={`${level} ceiling`}><input className={inputClass} type="number" step="1" min="0" max="100" name={`ceiling:${level}`} defaultValue={Number(active.safety_ceilings[level] ?? { serious: 79, major: 59, critical: 39 }[level])} /></Field>)}</div></div>
+            <div className="rounded-2xl border border-border bg-panel/45 p-4"><h3 className="font-semibold">Category weights</h3><div className="mt-3 grid gap-3">{categories.map((category) => <label key={category} className="flex items-center gap-3 text-sm font-semibold"><span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: performanceCategoryColors[category] }} /><span className="min-w-0 flex-1">{performanceCategoryLabels[category]}</span><input className="input-compact w-20" type="number" step="0.01" min="0" max="100" name={`weight:${category}`} defaultValue={Number(active.category_weights[category] ?? performanceCategoryWeights[category])} aria-label={`${performanceCategoryLabels[category]} weight`} /></label>)}</div><p className="mt-3 text-xs text-muted">Weights must total exactly 100. Enabled metric max points must sum to each category weight.</p></div>
+          </div>
+          <div className="min-w-0">
+            <DataTable caption="Editable performance metric policy configuration" tableKey="performance-policy-metrics" headers={['Category','Metric','Enabled','Max points','Target','Zero threshold','Minimum exposure','Exposure']} rows={data.metrics.map((metric) => [
+              performanceCategoryLabels[metric.category_code],
+              <span key={metric.id} className="font-semibold">{metric.display_name}</span>,
+              <input key={`${metric.id}-enabled`} type="checkbox" name={`metric:${metric.metric_code}:enabled`} defaultChecked={metric.enabled} aria-label={`Enable ${metric.display_name}`} />,
+              <input key={`${metric.id}-max`} className="input-compact w-20" type="number" step="0.0001" min="0.0001" name={`metric:${metric.metric_code}:maxPoints`} defaultValue={Number(metric.max_points)} aria-label={`${metric.display_name} max points`} />,
+              <input key={`${metric.id}-target`} className="input-compact w-24" type="number" step="0.00000001" name={`metric:${metric.metric_code}:targetRate`} defaultValue={Number(metric.target_rate)} aria-label={`${metric.display_name} target rate`} />,
+              <input key={`${metric.id}-zero`} className="input-compact w-24" type="number" step="0.00000001" name={`metric:${metric.metric_code}:zeroThreshold`} defaultValue={Number(metric.zero_threshold)} aria-label={`${metric.display_name} zero threshold`} />,
+              <input key={`${metric.id}-minimum`} className="input-compact w-24" type="number" step="0.00000001" min="0" name={`metric:${metric.metric_code}:minimumExposure`} defaultValue={Number(metric.minimum_exposure)} aria-label={`${metric.display_name} minimum exposure`} />,
+              `${metric.exposure_type.replaceAll('_',' ')} / ${metric.standard_exposure_unit}`
+            ])} />
+          </div>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-3"><button className={buttonClass} type="submit">Create immutable-review draft</button><p className="text-sm text-muted">Draft creation is auditable and does not alter the active deterministic calculation policy.</p></div>
+      </Card>
+    </form>
+
+    <Card title="Prohibited-use rules" subtitle="Stored policy constraints remain visible to reviewers.">
+      <div className="grid gap-3 md:grid-cols-2">
+        {Object.entries(active.prohibited_use_rules ?? {}).map(([key, value]) => <div key={key} className="flex gap-3 rounded-xl border border-border bg-panel/45 p-3"><ShieldCheck className="h-5 w-5 shrink-0 text-success" /><div><div className="font-semibold">{key.replaceAll('_',' ')}</div><div className="mt-1 text-sm text-muted">{typeof value === 'string' ? value : JSON.stringify(value)}</div></div></div>)}
+      </div>
+    </Card>
+  </div>;
+}
+
+export const dynamic = 'force-dynamic';

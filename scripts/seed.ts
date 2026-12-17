@@ -34,21 +34,21 @@ const permissions = [
   'litigation_hold.manage', 'users.manage', 'users.assign_privileged', 'integrations.manage', 'audit.read_scoped', 'reports.export_scoped',
   'documents.read', 'documents.write', 'documents.download', 'decisions.manage', 'decisions.legal_resolve', 'launch_gate.read', 'launch_gate.approve_business',
   'launch_gate.approve_financial', 'launch_gate.approve_legal', 'launch_gate.approve_technical',
-  'ledger.prepare', 'ledger.approve', 'ledger.post', 'ancillary.read', 'ancillary.manage'
+  'ledger.prepare', 'ledger.approve', 'ledger.post', 'ancillary.read', 'ancillary.manage', 'performance.read', 'performance.manage', 'performance.coach', 'performance.dispute.review', 'performance.read_self'
 ] as const;
 
 const rolePermissionMap: Record<string, string[]> = {
   company_owner: [...permissions],
-  executive_management: ['decisions.manage','ancillary.read','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  executive_management: ['decisions.manage','ancillary.read','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','performance.read','performance.manage','performance.coach','performance.dispute.review','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
   financial_controller: ['ancillary.read','ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','finance.scenario.approve','finance.scenario.archive','contractor.read','config.read','settlement.read','settlement.approve','settlement.correct','escrow.read','escrow.approve_disbursement','escrow.verify_interest','escrow.reconcile','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
   accounting: ['ancillary.read','ancillary.manage','ledger.prepare','ledger.post','contractor.read','settlement.read','settlement.import','settlement.draft','settlement.post','escrow.read','escrow.post_draft','purchase.read','documents.read','documents.write','launch_gate.read'],
-  compliance: ['ancillary.read','ancillary.manage','decisions.manage','operations.kpi.manage','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
+  compliance: ['ancillary.read','ancillary.manage','decisions.manage','operations.kpi.manage','performance.read','performance.manage','performance.coach','performance.dispute.review','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
   legal_counsel: ['decisions.manage','decisions.legal_resolve','contracts.read','contracts.draft','contracts.counsel_approve','governance.read','litigation_hold.manage','documents.read','documents.download','launch_gate.read','launch_gate.approve_legal'],
-  dispatcher: ['contractor.read','equipment.read'],
+  dispatcher: ['contractor.read','equipment.read','performance.read'],
   maintenance_personnel: ['equipment.read','equipment.maintenance.write'],
-  equipment_management: ['ancillary.read','ancillary.manage','contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
-  independent_auditor: ['dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
-  contractor: ['contractor.read','settlement.read','escrow.read','purchase.read','dispute.create_self','documents.read','documents.download'],
+  equipment_management: ['performance.read','ancillary.read','ancillary.manage','contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
+  independent_auditor: ['performance.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  contractor: ['performance.read_self','contractor.read','settlement.read','escrow.read','purchase.read','dispute.create_self','documents.read','documents.download'],
   system_administrator: ['users.manage','integrations.manage','launch_gate.read','launch_gate.approve_technical']
 };
 
@@ -947,6 +947,19 @@ async function main() {
     }
 
     const performanceSeed = await seedPerformanceFleet(db, organizationId, ownerId);
+    const performancePortalContractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 and legal_name='Synthetic Performance Contractor 01 LLC'`, [organizationId]);
+    if (performancePortalContractor.rows[0]) {
+      const performancePortalUser = await db.query<{ id: string }>(
+        `insert into users(email,full_name,password_hash,status,mfa_required)
+         values('synthetic.performance.contractor1@example.invalid','Synthetic Performance Contractor One',$1,'active',false)
+         on conflict(email) do update set password_hash=excluded.password_hash,status='active',mfa_required=false
+         returning id`, [contractorPasswordHash]
+      );
+      const performancePortalUserId = performancePortalUser.rows[0]!.id;
+      await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, performancePortalUserId]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'contractor','organization',$1) on conflict do nothing`, [organizationId, performancePortalUserId]);
+      await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active') on conflict do nothing`, [organizationId, performancePortalContractor.rows[0]!.id, performancePortalUserId]);
+    }
     console.log(`synthetic performance fleet complete: ${performanceSeed.contractors} contractors, ${performanceSeed.drivers} drivers, ${performanceSeed.calculation.snapshotsInserted} new score snapshots`);
 
     const integrationConnections = [
