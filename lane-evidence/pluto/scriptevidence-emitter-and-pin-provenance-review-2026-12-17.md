@@ -232,3 +232,55 @@ Minimum closure shape for the next Atlas batch:
 5. **Positive controls at the exact repair revision:** traversal driver, traversal run-id, ambiguous artifact, missing evidence, malformed evidence-file path, and preexisting output must fail closed; a valid baseline must pass; both acceptance and failure proofs must be canon-contained and hash-bound.
 
 These requirements are evidence-packaging integrity controls, not product behavior changes.
+
+## Independent re-probe of Atlas SE-R3 containment/determinism repair (2026-12-17)
+
+**Verdict: FAIL for SE-R3 closure.** The landed repair is real progress and its local positive controls reproduce, but it does not satisfy the adopted SE-R3 closure contract. Atomic emission, canonical run/driver identity, reproducibility, and machine-manifest requirements remain open.
+
+Reviewed integration state: `c56f9124` plus `5e92a328` as present at canon tip after `6e469617`. Independently reproduced:
+
+```text
+positive-controls-containment.mjs: exit 0, 8/8 pass
+run-end-to-end-fixture-proof.mjs on clean Pluto VM: exit 1 before proof start
+error: ENOENT scandir 'C:/Users/scara/lane-work/uat-output'
+```
+
+### Confirmed improvements
+
+The 8/8 positive controls independently pass: traversal driver/ref rejection, ambiguous distinct-byte artifact refusal, byte-identical duplicate acceptance, boundary scanner UUID rejection, export/flat location separation, and valid scanner acceptance. This closes the narrow defects those controls encode.
+
+### Remaining blockers
+
+1. **SE-R3-R7 — no atomic staged emission / no nonempty-output refusal.** `assemble-freeze-package.mjs` writes directly into `pkg` after `mkdirSync(pkg, { recursive: true })`. Independent probe:
+
+```json
+"nonempty": { "status": 0, "preexisting": true, "mergedEvidence": true }
+```
+
+A preexisting output file is preserved while new evidence is merged beside it. Closure required nonempty-output refusal and zero bytes at final output on refusal/crash.
+
+2. **SE-R3-R8 — refusal leaves partial emitted evidence.** With valid `se-a.json` ordered before malformed-driver `se-z.json`, packaging exits 2 but the valid evidence bytes remain in the final output:
+
+```json
+"partialOnRefusal": { "status": 2, "bytesRemain": true }
+```
+
+This is exactly the partial-evidence shape atomic staging was required to prevent.
+
+3. **SE-R3-R9 — missing driver identity is silently canonicalized to `unknown-driver`.** Independent probe: deleting `driver` produces exit 0 and writes `runs/unknown-driver/se-one.json`. Driver identity is machine input; absence must fail closed rather than manufacture a valid-looking driver namespace.
+
+4. **SE-R3-R10 — package assembly does not validate canonical run identity.** Independent probe with `runId: '../../not-a-uuid'` exits 0 and writes evidence. Boundary scanner UUID validation does not protect package assembly or emitted per-script records. Strict lowercase UUID/canonical run identity must be enforced before packaging and preferably at emission.
+
+5. **SE-R3-R11 — end-to-end proof is not independently reproducible or input-pinned.** `run-end-to-end-fixture-proof.mjs` defaults to `C:/Users/scara/lane-work/uat-output`; on a clean Linux VM it exits before proof with ENOENT. It selects mutable rehearsal outputs by embedded filename timestamp and copies artifact bytes from a host-local mutable root. The canon-contained report records host-local paths but does not pin input driver/artifact hashes. Therefore the report is a narrative machine output, not a reproducible canon-contained machine manifest.
+
+6. **SE-R3-R12 — host-specific freeze-env generator is not portable certification machinery.** `gen-freeze-env.sh` embeds `C:/Users/scara/...` executable/password-file/storage paths. Even if intended for one rehearsal machine, final certification inputs must be explicitly parameterized/pinned and their provenance recorded; host-specific defaults cannot be generalized validation machinery.
+
+7. **Freeze/procedure remains open.** These are validation/evidence machinery mutations. If no independent pre-landing PASS existed, CTO disposition is required under the same doctrine applied to IVC and validation-witness. Pluto's review is post-landing and cannot satisfy pre-landing review retroactively.
+
+### Minimum SE-R3 repair closure requirements
+
+1. Package assembly must write to a unique empty staging directory, validate all inputs before emission, refuse preexisting nonempty output, and atomically rename only after complete success. Refusal/crash must leave zero bytes at final output and no reusable staging debris.
+2. Missing/malformed driver or run identity must fail closed. Run identity must be a strict lowercase UUID and shared/divergent identity semantics must be explicit.
+3. End-to-end proof inputs must be canon-contained or hash-pinned, with exact driver-output and artifact hashes in a machine manifest. No host-local mutable path may be required for reproduction.
+4. Timestamp/newest selection must not determine evidence identity. If fixture normalization selects representative inputs, pin them by hash and explain fixture-only status.
+5. Re-run the existing 8/8 controls plus new controls for nonempty output, partial-write refusal, missing driver, invalid runId, mixed valid/malformed inputs, and clean-machine reproduction.
