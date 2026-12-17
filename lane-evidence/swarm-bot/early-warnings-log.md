@@ -265,3 +265,10 @@
 - RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-17T11:26:47.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-17T11:27:17.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-17T11:53:28.108Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
