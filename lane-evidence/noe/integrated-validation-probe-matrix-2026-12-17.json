@@ -463,9 +463,19 @@
     "requiredOwner": "Release Tester collector/CLI/evaluator integration"
   },
   "evidenceDependencyScan20261217": {
-    "status": "implemented and clean at authoring tree; exact-candidate execution still required",
+    "status": "first increment implemented and clean at authoring tree; not certification-grade per Pluto 3149411; exact-candidate hardened execution still required",
     "scanner": "scripts/evidence-dependency-scan.ts",
-    "currentResult": "findingCount 0",
-    "allowlistBoundary": "certification/evidence tools only; each entry requires explicit justification and independent security review"
+    "currentResult": "findingCount 0 under current limited scanner semantics",
+    "openResiduals": [
+      "indirect path variables",
+      "fs aliases and destructured aliases",
+      "dynamic import and shell/process execution surfaces",
+      "fs.promises access/readdir and concatenated path forms",
+      "unresolved-input fail-closed/prohibition semantics",
+      "package/config/workflow/root product-surface coverage",
+      "positive controls for each evasion class",
+      "artifact-backed independent allowlist review"
+    ],
+    "allowlistBoundary": "certification/evidence tools only; entries are not closure-approved until artifact-backed independent security review"
   }
 }
