@@ -20,6 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import crypto from 'node:crypto';
 
 const HARNESS = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const EMIT = path.join(HARNESS, 'emit-script-evidence.mjs');
@@ -77,12 +78,19 @@ function main() {
   });
   if (!candidates.length) refuse('zero complete driver outputs in the freeze root — emission before driver execution is vacuous');
 
+  // SE-R3-R17: exactly one complete candidate per driver. multiplicity is
+  // ambiguity/contamination and refuses fail-closed — newest-selection never
+  // determines evidence identity, even when filenames embed timestamps. a
+  // driver re-run during the binding execution must replace its output by
+  // deliberate operator action (remove the old file), never by silent selection.
   const selected = {};
   for (const [name, pattern] of DRIVER_PATTERNS) {
     const matches = candidates.filter((f) => pattern.test(path.basename(f)));
     if (!matches.length) refuse(`driver '${name}' has no complete output in the freeze root — the 52-script inventory cannot assemble without it`);
-    matches.sort();
-    selected[name] = matches[matches.length - 1];
+    if (matches.length > 1) {
+      refuse(`driver '${name}' has ${matches.length} complete candidates in the freeze root (${matches.map((m) => path.basename(m)).slice(0, 3).join(', ')}) — multiplicity is contamination; the freeze root must carry exactly one output per driver. remove superseded outputs deliberately and re-run emission`);
+    }
+    selected[name] = matches[0];
   }
 
   // pin + shared-run-identity verification before any emission
@@ -99,9 +107,28 @@ function main() {
     refuse(`driver outputs carry ${runIds.size} divergent runIds — the freeze requires exactly one shared run identity (UAT_RUN_ID) across all drivers`);
   }
   const runId = [...runIds][0];
+  // SE-R3-R18: the shared identity is validated strict lowercase UUID at the
+  // orchestrator gate before any emitter invocation — a shared malformed or
+  // traversal identity never reaches emission machinery.
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(runId)) {
+    refuse(`shared run identity '${runId}' is not a strict lowercase UUID — malformed run identity can never enter a binding package`);
+  }
   console.log(`pin verified at ${args.pin.slice(0, 8)} across 9 drivers; shared run identity ${runId}`);
 
+  // SE-R3-R15/R16 (batch level): the out dir must be empty-or-absent — emission
+  // never merges into prior evidence generations. the whole batch (all drivers
+  // + negative matrix) is emitted inside a unique staging directory and
+  // published only after the full 52-file inventory verifies; a refusal or
+  // crash leaves zero bytes at the final output.
+  if (fs.existsSync(args.outDir)) {
+    const preExisting = fs.readdirSync(args.outDir).filter((f) => !f.startsWith('.staging-'));
+    if (preExisting.length > 0) {
+      refuse(`output directory '${args.outDir}' is non-empty (${preExisting.length} entries) — freeze emission never merges into or overwrites evidence generations; choose a fresh output location`);
+    }
+  }
   fs.mkdirSync(args.outDir, { recursive: true });
+  const staging = path.join(args.outDir, `.staging-${crypto.randomUUID()}`);
+  fs.mkdirSync(staging, { recursive: true });
   const jobs = [
     ['chain-fresh-complete', []],
     ['chain-fresh-decline', []],
@@ -113,15 +140,57 @@ function main() {
     ['eg-all', ['--join', selected['eg-contractor-probes'], '--g14-output', selected['g14']]]
   ];
   for (const [name, extra] of jobs) {
-    const r = spawnSync(process.execPath, [EMIT, selected[name], '--out-dir', args.outDir, ...extra], { encoding: 'utf8', timeout: 300000 });
-    if (r.status !== 0) refuse(`emission for ${name} exited ${r.status}: ${(r.stderr || r.stdout || '').slice(0, 300)}`);
+    const r = spawnSync(process.execPath, [EMIT, selected[name], '--out-dir', staging, ...extra], { encoding: 'utf8', timeout: 300000 });
+    if (r.status !== 0) {
+      fs.rmSync(staging, { recursive: true, force: true });
+      refuse(`emission for ${name} exited ${r.status}: ${(r.stderr || r.stdout || '').slice(0, 300)} — staging destroyed, zero bytes at final output`);
+    }
   }
-  const seCount = fs.readdirSync(args.outDir).filter((f) => f.startsWith('se-')).length;
-  if (seCount < 52) refuse(`only ${seCount}/52 script-evidence files emitted — inventory incomplete, packaging would be non-evidence`);
+  const seCount = fs.readdirSync(staging).filter((f) => f.startsWith('se-')).length;
+  if (seCount < 52) {
+    fs.rmSync(staging, { recursive: true, force: true });
+    refuse(`only ${seCount}/52 script-evidence files emitted — inventory incomplete, packaging would be non-evidence; staging destroyed, zero bytes at final output`);
+  }
 
-  const agg = spawnSync(process.execPath, [EMIT, '--aggregate-negative-matrix', args.outDir, '--out-dir', args.outDir], { encoding: 'utf8', timeout: 120000 });
-  if (agg.status !== 0) refuse(`negative-matrix aggregation exited ${agg.status}: ${(agg.stderr || agg.stdout || '').slice(0, 200)}`);
-  console.log(`freeze emission complete: ${seCount} script-evidence files + negative matrix in ${args.outDir}`);
+  const agg = spawnSync(process.execPath, [EMIT, '--aggregate-negative-matrix', staging, '--out-dir', staging], { encoding: 'utf8', timeout: 120000 });
+  if (agg.status !== 0) {
+    fs.rmSync(staging, { recursive: true, force: true });
+    refuse(`negative-matrix aggregation exited ${agg.status}: ${(agg.stderr || agg.stdout || '').slice(0, 200)} — staging destroyed, zero bytes at final output`);
+  }
+
+  // SE-R3-R19: input provenance + emitted artifact hashes recorded in a
+  // machine manifest inside the published batch — reproduction never depends
+  // on host-local mutable input state; the bytes transformed are hash-bound.
+  const sha256 = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
+  const manifest = {
+    schema: 'freeze-emission-manifest/1',
+    generatedAt: new Date().toISOString(),
+    pin: args.pin,
+    runId,
+    inputs: Object.fromEntries(Object.entries(selected).map(([name, file]) => [name, {
+      path: path.basename(file),
+      relativeLocation: path.relative(args.outputRoot, file).split(path.sep).join('/'),
+      sha256: sha256(fs.readFileSync(file))
+    }])),
+    joinInputs: {
+      egContractorProbes: { path: path.basename(selected['eg-contractor-probes']), sha256: sha256(fs.readFileSync(selected['eg-contractor-probes'])) },
+      g14Output: { path: path.basename(selected['g14']), sha256: sha256(fs.readFileSync(selected['g14'])) }
+    },
+    emitted: {}
+  };
+  const stagedFiles = fs.readdirSync(staging).filter((f) => f.endsWith('.json')).sort();
+  for (const f of stagedFiles) {
+    manifest.emitted[f] = sha256(fs.readFileSync(path.join(staging, f)));
+  }
+  fs.writeFileSync(path.join(staging, 'emission-manifest.json'), JSON.stringify(manifest, null, 1));
+
+  // publication: every staged file moves into place in one batch after full
+  // verification; final output carries only complete inventory.
+  for (const f of [...stagedFiles, 'emission-manifest.json']) {
+    fs.renameSync(path.join(staging, f), path.join(args.outDir, f));
+  }
+  fs.rmSync(staging, { recursive: true, force: true });
+  console.log(`freeze emission complete: ${seCount} script-evidence files + negative matrix + emission manifest in ${args.outDir}`);
 }
 
 main();

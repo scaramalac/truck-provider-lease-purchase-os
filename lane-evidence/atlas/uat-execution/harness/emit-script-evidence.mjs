@@ -27,6 +27,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const HARNESS_DIR = path.dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1');
 const egMeta = JSON.parse(fs.readFileSync(path.join(HARNESS_DIR, 'eg-meta.json'), 'utf8'));
@@ -607,15 +608,23 @@ function aggregateNegativeMatrix(seDir, outDir) {
   const files = fs.readdirSync(seDir).filter((f) => /^se-.*\.json$/.test(f) && !f.includes('negativematrix'));
   const probes = [];
   let base = null;
+  const seenRunIds = new Set();
   for (const f of files) {
     const parsed = JSON.parse(fs.readFileSync(path.join(seDir, f), 'utf8'));
     if (!base && parsed.schemaVersion === 'uat-harness-v2-run/1') base = parsed;
+    if (parsed.runId !== undefined) {
+      requireUuid(parsed.runId, `se file '${f}'`);
+      seenRunIds.add(parsed.runId);
+    }
     const negs = parsed.scriptEvidence && Array.isArray(parsed.scriptEvidence.negativeResults) ? parsed.scriptEvidence.negativeResults : [];
     for (const n of negs) {
       probes.push({ probeId: `${parsed.scriptEvidence.scriptId}:${n.probeId}`, pass: n.pass === true, expected: n.expected, observed: n.observed });
     }
   }
   if (!base) { console.error('no v2 script-evidence files found in ' + seDir); process.exit(4); }
+  if (seenRunIds.size > 1) {
+    emitRefuse(`negative-matrix aggregation over ${seenRunIds.size} divergent runIds — cross-run mixing never enters a binding package`);
+  }
   const passed = probes.filter((p) => p.pass).length;
   const missing = probes.filter((p) => p.observed === null).length;
   const failed = probes.filter((p) => !p.pass && p.observed !== null).length;
@@ -635,10 +644,11 @@ function aggregateNegativeMatrix(seDir, outDir) {
       probes
     }
   };
-  fs.mkdirSync(outDir, { recursive: true });
-  const target = path.join(outDir, `se-negativematrix-${base.runId}.json`);
-  fs.writeFileSync(target, JSON.stringify(matrixOutput, null, 1));
-  console.log(`negative-matrix written: ${probes.length} probes (${passed} pass/${failed} fail) to ${target}`);
+  requireUuid(base.runId, 'negative-matrix base');
+  const matrixName = `se-negativematrix-${base.runId}.json`;
+  requireContained(path.join(outDir, matrixName), outDir);
+  publishStagedBatch(outDir, [{ name: matrixName, contents: JSON.stringify(matrixOutput, null, 1) }]);
+  console.log(`negative-matrix written: ${probes.length} probes (${passed} pass/${failed} fail) to ${path.join(outDir, matrixName)}`);
 }
 
 // ---------- positive controls (pluto E-repair acceptance) ----------
@@ -740,6 +750,73 @@ function selfTest() {
   console.log('self-test: all 12 positive controls pass');
 }
 
+// ---------- SE-R3-R13..R16 containment/identity/atomicity hardening ----------
+// strict identity validation happens BEFORE any path construction — machine
+// input never concatenates into filenames unvalidated.
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const TOKEN_RE = /^[A-Za-z0-9][A-Za-z0-9-]*$/;
+function emitRefuse(msg) {
+  console.error(`emit-script-evidence fails closed: ${msg}`);
+  process.exit(2);
+}
+function requireUuid(runId, label) {
+  if (typeof runId !== 'string' || !UUID_RE.test(runId)) {
+    emitRefuse(`${label} runId '${runId}' is not a strict lowercase UUID — malformed or traversal run identity can never construct evidence paths`);
+  }
+  return runId;
+}
+function requireToken(token, label) {
+  if (typeof token !== 'string' || !TOKEN_RE.test(token)) {
+    emitRefuse(`${label} '${token}' is not a strict filename-safe token`);
+  }
+  return token;
+}
+// staged batch publication: all batch files are written complete inside a
+// unique staging subdirectory, verified, then published into the target with
+// no-overwrite rename semantics. refusal happens before a single byte lands in
+// the final location; a crash mid-publish can only leave complete files or
+// clearly-named staging debris, never truncated final-named evidence.
+function publishStagedBatch(outDir, batchFiles) {
+  // batchFiles: [{ name, contents }]
+  for (const { name } of batchFiles) {
+    requireTokenishFilename(name);
+    const target = path.join(outDir, name);
+    if (fs.existsSync(target)) {
+      emitRefuse(`output '${name}' already exists in ${outDir} — emission never overwrites or merges evidence generations; clear the output location or choose a fresh one`);
+    }
+  }
+  fs.mkdirSync(outDir, { recursive: true });
+  const staging = path.join(outDir, `.staging-${crypto.randomUUID()}`);
+  fs.mkdirSync(staging, { recursive: true });
+  for (const { name, contents } of batchFiles) {
+    fs.writeFileSync(path.join(staging, name), contents, { flag: 'wx' });
+  }
+  // verify completeness in staging before publishing anything
+  const staged = fs.readdirSync(staging).filter((f) => f.endsWith('.json'));
+  if (staged.length !== batchFiles.length) {
+    fs.rmSync(staging, { recursive: true, force: true });
+    emitRefuse(`staging incomplete (${staged.length}/${batchFiles.length}) — refusing publication, zero bytes at final output`);
+  }
+  for (const { name } of batchFiles) {
+    fs.renameSync(path.join(staging, name), path.join(outDir, name));
+  }
+  fs.rmSync(staging, { recursive: true, force: true });
+}
+function requireTokenishFilename(name) {
+  // se file names carry dots (se-uat-g04-<uuid>.json) — validate strict charset
+  // and absence of traversal rather than the pure-token rule.
+  if (!/^[A-Za-z0-9][A-Za-z0-9.-]*$/.test(name) || name.includes('..')) {
+    emitRefuse(`emission filename '${name}' is not strict-charset/traversal-free`);
+  }
+}
+function requireContained(targetPath, rootDir) {
+  const resolved = path.resolve(targetPath);
+  const root = path.resolve(rootDir);
+  if (!resolved.startsWith(root + path.sep)) {
+    emitRefuse(`emission target escapes the output directory — containment violation`);
+  }
+}
+
 function main() {
   const args = process.argv.slice(2);
   if (args.includes('--self-test')) { selfTest(); return; }
@@ -768,15 +845,19 @@ function main() {
   const driverName = path.basename(file).replace(/^out-(uat|exec)-/, '').replace(/[-0-9a-f]+\.json$/, '').replace(/-$/, '');
   const transformer = TRANSFORMERS[output.driver] || TRANSFORMERS[driverName];
   if (!transformer) { console.error(`no transformer implemented for driver '${output.driver || driverName}' yet`); process.exit(3); }
+  // SE-R3-R13/R14: run identity validated before ANY path construction —
+  // traversal or malformed identity refuses here, never reaches a filename.
+  requireUuid(output.runId, `driver output '${path.basename(file)}'`);
   const entries = transformer(output, { join, g14Output });
-  fs.mkdirSync(finalOutDir, { recursive: true });
-  let written = 0;
+  const batchFiles = [];
   for (const [scriptId, evidenceOutput] of entries) {
-    const target = path.join(finalOutDir, `se-${scriptId.toLowerCase()}-${output.runId}.json`);
-    fs.writeFileSync(target, JSON.stringify(evidenceOutput, null, 1));
-    written += 1;
+    requireToken(scriptId, 'script id');
+    const name = `se-${scriptId.toLowerCase()}-${output.runId}.json`;
+    requireContained(path.join(finalOutDir, name), finalOutDir);
+    batchFiles.push({ name, contents: JSON.stringify(evidenceOutput, null, 1) });
   }
-  console.log(`script-evidence written: ${written} files to ${finalOutDir}`);
+  publishStagedBatch(finalOutDir, batchFiles);
+  console.log(`script-evidence written: ${batchFiles.length} files to ${finalOutDir}`);
 }
 
 main();

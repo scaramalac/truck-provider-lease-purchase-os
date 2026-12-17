@@ -95,20 +95,35 @@ if (missing.length) fail(`missing rehearsal driver outputs for: ${missing.join('
 // fixture normalization: replace each output's own runId with the shared fixture
 // UUID everywhere it appears in the JSON text. documented fixture-only rewrite —
 // the rewrite target is machine-verifiable (exactly one shared UUID afterwards).
+// commitSha is unified to one fixture pin for the same reason: rehearsal runs
+// spanned multiple commits while the binding execution guarantees one pin.
+// the fixture pin is a real rehearsal sha (g11's) so pin-shape validation is
+// exercised honestly — the rewrite is documented fixture-only.
 const normalized = {};
+let fixturePin = null;
 for (const [name, file] of Object.entries(drivers)) {
   const raw = fs.readFileSync(file, 'utf8');
   const parsed = JSON.parse(raw);
   const ownRunId = parsed.runId;
   if (!ownRunId) fail(`driver output ${name} has no runId field`);
-  const replaced = raw.split(ownRunId).join(runId);
-  const target = path.join(fixtureInputDir, `out-uat-${name}.json`);
+  if (!fixturePin && name === 'g11') fixturePin = parsed.commitSha;
+}
+if (!fixturePin || !/^[0-9a-f]{40}$/.test(fixturePin)) fail('g11 fixture pin missing/malformed');
+for (const [name, file] of Object.entries(drivers)) {
+  const raw = fs.readFileSync(file, 'utf8');
+  const parsed = JSON.parse(raw);
+  const ownRunId = parsed.runId;
+  if (!ownRunId) fail(`driver output ${name} has no runId field`);
+  let replaced = raw.split(ownRunId).join(runId);
+  if (parsed.commitSha) replaced = replaced.split(parsed.commitSha).join(fixturePin);
+  const target = path.join(fixtureInputDir, `out-uat-${name}-fixture.json`);
   fs.writeFileSync(target, replaced);
   normalized[name] = target;
   const check = JSON.parse(fs.readFileSync(target, 'utf8'));
   if (check.runId !== runId) fail(`runId normalization failed for ${name}`);
+  if (check.commitSha !== fixturePin) fail(`commitSha normalization failed for ${name}`);
 }
-step('fixture-normalization', true, `9 driver outputs normalized to shared runId ${runId}`);
+step('fixture-normalization', true, `9 driver outputs normalized to shared runId ${runId} and fixture pin ${fixturePin.slice(0, 8)}`);
 
 // ---------- phase 1.5: deterministic fixture output root ----------
 // rehearsal roots accumulate same-named artifacts across many runs — the exact
@@ -159,29 +174,24 @@ for (const dir of g12attrDirs) {
 }
 step('fixture-output-root', true, `${seen.size} artifact basenames, exactly-once-per-name doctrine; g12 exports run-attributed from ${g12attrDirs.length ? g12attrDirs.join(' + ') : 'NONE — hash verification will correctly refuse'}`);
 
-// ---------- phase 2: script-evidence emission ----------
-const EMIT = path.join(HARNESS, 'emit-script-evidence.mjs');
-const emissionJobs = [
-  ['chain-fresh-complete', []],
-  ['chain-fresh-decline', []],
-  ['chain-fresh-suspend-then-consent', []],
-  ['g00-g03', []],
-  ['g11', []],
-  ['g12', []],
-  ['g14', []],
-  ['eg-all', ['--join', normalized['eg-contractor-probes'], '--g14-output', normalized['g14']]]
-];
-let seCount = 0;
-for (const [name, extra] of emissionJobs) {
-  const r = sh(process.execPath, [EMIT, normalized[name], '--out-dir', seDir, ...extra]);
-  if (r.status !== 0) fail(`emission ${name} exit=${r.status}: ${(r.stderr || r.stdout).slice(0, 300)}`);
-}
-seCount = fs.readdirSync(seDir).filter((f) => f.startsWith('se-')).length;
-step('emission', seCount >= 52, `${seCount} script-evidence files emitted`);
+// ---------- phase 2: script-evidence emission — via the canonical freeze
+// orchestrator (the true binding path: exactly-one-candidate enforcement,
+// shared-identity validation, staged batch publication, hash manifest) ----------
+const ORCHESTRATOR = path.join(HARNESS, 'emit-freeze-script-evidence.mjs');
+const orchRun = sh(process.execPath, [ORCHESTRATOR, '--pin', fixturePin, '--output-root', fixtureInputDir, '--out-dir', seDir]);
+if (orchRun.status !== 0) fail(`freeze orchestrator exit=${orchRun.status}: ${(orchRun.stderr || orchRun.stdout).slice(0, 400)}`);
+const seCount = fs.readdirSync(seDir).filter((f) => f.startsWith('se-')).length;
+const manifestPresent = fs.existsSync(path.join(seDir, 'emission-manifest.json'));
+step('emission', seCount >= 52 && manifestPresent, `${seCount} script-evidence files emitted via orchestrator; emission-manifest.json ${manifestPresent ? 'present' : 'MISSING'}`);
 
-const agg = sh(process.execPath, [EMIT, '--aggregate-negative-matrix', seDir, '--out-dir', seDir]);
-if (agg.status !== 0) fail(`negative-matrix aggregation exit=${agg.status}: ${(agg.stderr || agg.stdout).slice(0, 200)}`);
-step('negative-matrix-aggregation', true, agg.stdout.trim().split('\n').pop());
+// negative-matrix aggregation already ran inside the orchestrator batch —
+// verify its artifact rather than re-aggregating (re-aggregation correctly
+// refuses overwrite under the repaired no-overwrite doctrine).
+const matrixFile = fs.readdirSync(seDir).find((f) => f.startsWith('se-negativematrix-'));
+if (!matrixFile) fail('negative-matrix artifact missing from orchestrator batch');
+const matrixParsed = JSON.parse(fs.readFileSync(path.join(seDir, matrixFile), 'utf8'));
+const probeTotal = matrixParsed.negativeMatrix ? matrixParsed.negativeMatrix.applicableProbeCount : 0;
+step('negative-matrix-aggregation', probeTotal > 0, `negative-matrix present: ${probeTotal} probes`);
 
 // ---------- phase 3: packaging ----------
 const PKG = path.join(SCRATCH, 'pkg');
