@@ -68,6 +68,12 @@ lines = [
     f"g1/oracle hardening canon probe observed exit code: {read_exit('g1-oracle-hardening-canon-probe-exit.txt')}",
     'g1/oracle hardening review validation command: python lane-evidence/compliance/validate-g1-dom00-oracle-hardening-review.py > lane-evidence/compliance/g1-dom00-oracle-hardening-review-validation-run.txt 2> lane-evidence/compliance/g1-dom00-oracle-hardening-review-validation-stderr-run.txt',
     f"g1/oracle hardening review validation observed exit code: {read_exit('g1-dom00-oracle-hardening-review-validation-exit.txt')}",
+    'g1 source-envelope currentness command series: recorded with exact commands in lane-evidence/compliance/g1-source-envelope-currentness-2026-12-17.txt',
+    f"g1 source-envelope currentness observed exit code: {read_exit('g1-source-envelope-currentness-exit.txt')}",
+    'g1 source-envelope canon probe command: python lane-evidence/compliance/probe-g1-source-envelope-canon.py > lane-evidence/compliance/g1-source-envelope-canon-probe-run.txt 2> lane-evidence/compliance/g1-source-envelope-canon-probe-stderr.txt',
+    f"g1 source-envelope canon probe observed exit code: {read_exit('g1-source-envelope-canon-probe-exit.txt')}",
+    'g1 source-envelope review validation command: python lane-evidence/compliance/validate-g1-source-envelope-canon-review.py > lane-evidence/compliance/g1-source-envelope-canon-review-validation-run.txt 2> lane-evidence/compliance/g1-source-envelope-canon-review-validation-stderr-run.txt',
+    f"g1 source-envelope review validation observed exit code: {read_exit('g1-source-envelope-canon-review-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
