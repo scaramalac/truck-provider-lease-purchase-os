@@ -362,3 +362,9 @@
 
 ## 2026-12-17T12:54:54.035Z
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-17T13:00:07.313Z
+- WARNING: `noe` entered idle (was active), age 21m, last activity 2026-12-17T12:38:26.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pluto` entered idle (was active), age 21m, last activity 2026-12-17T12:39:03.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-17T12:38:15.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-17T12:39:52.000Z; assignment: Independent wave verification; note stale heavy-green caveat
