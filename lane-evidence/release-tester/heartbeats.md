@@ -134,3 +134,8 @@
 - Review pair complete per assignment requirement. Batch-composition decision now rests with CTO/batch-preparer; exact assembled batch-byte review remains required post-composition (pluto residual obligation 1).
 - BINDING-RUN OPERATIONAL REQUIREMENT propagated: the rollup g14_cross_reference assertion does NOT replace the operator obligation — binding-run operators must execute the class-applicable UAT-G14 negative probes and record exact trigger errors, with evidence naming the applicable probe/mutation class per gate (pluto residual obligation 2). Atlas binding-run checklist should carry this explicitly.
 - Governed canon-amendment path documented for future domain fact changes (EG-20/30/32 implementation semantics).
+
+## 2026-12-17T17:25Z — both patches verified apply-clean at current tip 25142b06; batch-composition-ready
+- Pre-verification for batch preparer: rt-g24v-01-repair-staged.patch and ivc-r9-r11-repair-staged.patch both `git apply --check` clean at tip; disjoint file sets, composable in either order.
+- Fleet: scanner v24 prohibition-by-class directive absorbed; G24 dual-PASS tracked in pat delta27.
+- Lane assignments complete; awaiting batch composition.

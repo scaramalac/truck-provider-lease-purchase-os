@@ -1,3 +1,4 @@
 # CI Doctor — review claims (2026-12-17)
 
 - 2026-12-17T16:45Z — claim: synthetic-email universal sweep independent pre-landing review, exact artifact `lane-evidence/noe/synthetic-email-universal-sweep-2026-12-17.patch`, sha256 `91a2ea7e56def3880585984f4a377955cc2b903fcdc9be7c63d20122e47bffa3`. Reviewer: CI Doctor. Scope: exact-bytes mechanical validation plus semantic adjudication of owner identity/negative-input suitability. No product/test/script landing.
+- 2026-12-17T17:17:24Z — claim: GM-R3 matrix v5 independent exact-bytes review, artifact `lane-evidence/code-health/matrix-gmr3-v5.patch`, sha256 `ad5ff3a08900d239f6591554bf1c95ba1da9c8dca89aa21434f4cdc14d4d31ca`. Reviewer: CI Doctor. Scope: mechanical validation plus adversarial probes for template-capability closure, residual mixed-concat honesty, and constructor/freeze/dynamic-key regressions. No product/test/script landing.

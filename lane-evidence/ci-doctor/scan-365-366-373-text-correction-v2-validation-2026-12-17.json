@@ -1,0 +1,56 @@
+{
+  "artifact": "lane-evidence/ci-doctor/scan-365-366-373-text-correction-ci-doctor-v2.patch",
+  "artifact_bytes": 6882,
+  "artifact_crlf_count": 0,
+  "artifact_sha256": "f37082d5c26c4f08da725cc7ae7c433c441e6fcf40ba467b40cec560c522ed75",
+  "role": "implementer evidence; independent semantic/mechanical PASS still required",
+  "scan_core_summary": "lane-evidence/ci-doctor/scan-365-366-373-v2-scan-core-summary-2026-12-17.json",
+  "scan_core_summary_sha256": "e86539e58fe3b9c3c8e26f6c6aeb6c4105f32f70990d7c02bb5f2419b3380058",
+  "scope": {
+    "entries": [
+      "scan-365",
+      "scan-366",
+      "scan-373"
+    ],
+    "fields_changed": [
+      "justification"
+    ],
+    "fields_unchanged": [
+      "id",
+      "file",
+      "line",
+      "sqlSha256",
+      "wrapper",
+      "targetTables",
+      "operation",
+      "classification",
+      "disposition",
+      "owner",
+      "dataClassification",
+      "removalCondition",
+      "approvalSource",
+      "presence",
+      "adjudicationStatus"
+    ]
+  },
+  "validation": {
+    "apply_check_on_clean": "pass",
+    "diff_check": "pass",
+    "final_restore_clean": "pass",
+    "forward_apply": "pass",
+    "positive_control_matrix_status": "pass",
+    "positive_controls_detected": 59,
+    "positive_controls_total": 59,
+    "reverse_apply_to_clean": "pass",
+    "reverse_check_on_patched": "pass",
+    "scan_core_exit": 0,
+    "scan_core_registry": {
+      "converted_absent_entry_count": 11,
+      "entry_count": 400,
+      "registry_sha256": "0a9890fe59e4cc6d32f8fcf3b462f671a3a472257d1814b7d41af1569c054fe8",
+      "required_entry_count": 389
+    },
+    "scan_core_violations_count": 0,
+    "typecheck_exit": 0
+  }
+}
