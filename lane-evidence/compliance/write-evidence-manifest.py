@@ -32,6 +32,12 @@ lines = [
     f"contract remediation baseline probe observed exit code: {read_exit('contract-generation-remediation-baseline-probe-exit.txt')}",
     'contract remediation citation validation command: python lane-evidence/compliance/validate-contract-remediation-citations.py > lane-evidence/compliance/contract-remediation-citation-validation.txt 2> lane-evidence/compliance/contract-remediation-citation-validation-stderr.txt',
     f"contract remediation citation validation observed exit code: {read_exit('contract-remediation-citation-validation-exit.txt')}",
+    'illinois legal-scope currentness diff command: git diff --name-status f4d2204f530616172eab46234a6bc1f57e53f5d9..HEAD -- legal-package scripts/generate-legal-package-documents.ts scripts/validate-legal-package.ts lib/legal-package.ts tests/unit/legal-parity.test.ts > lane-evidence/compliance/illinois-analysis-scope-diff-current.txt',
+    f"illinois legal-scope currentness diff observed exit code: {read_exit('illinois-analysis-scope-diff-exit.txt')}",
+    'illinois/V5 analysis generation command: python lane-evidence/compliance/generate-illinois-v5-analysis.py > lane-evidence/compliance/illinois-analysis-generator-output.txt 2> lane-evidence/compliance/illinois-analysis-generator-stderr.txt',
+    f"illinois/V5 analysis generation observed exit code: {read_exit('illinois-analysis-generator-exit.txt')}",
+    'illinois/V5 artifact validation command: python lane-evidence/compliance/validate-illinois-v5-artifacts.py > lane-evidence/compliance/illinois-v5-artifact-validation.txt 2> lane-evidence/compliance/illinois-v5-artifact-validation-stderr.txt',
+    f"illinois/V5 artifact validation observed exit code: {read_exit('illinois-v5-artifact-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
