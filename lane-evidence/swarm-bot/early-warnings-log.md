@@ -774,3 +774,7 @@
 
 ## 2026-12-17T19:31:29.565Z
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+
+## 2026-12-17T19:42:02.406Z
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-17T19:21:23.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-17T19:20:04.000Z; assignment: Index-gap and CI runtime analysis, design first
