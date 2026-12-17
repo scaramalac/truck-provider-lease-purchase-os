@@ -287,15 +287,6 @@ function addedDocsDiffForCommit(commit) {
   docsDiffCache.set(commit.sha, added);
   return added;
 }
-const fullDiffCache = new Map();
-function addedFullDiffForCommit(commit) {
-  if (fullDiffCache.has(commit.sha)) return fullDiffCache.get(commit.sha);
-  const base = commit.parents?.[0] ?? `${commit.sha}^`;
-  const diff = tryGit(['diff', '--unified=0', base, commit.sha], { timeout: 15000 });
-  const added = diff.split('\n').filter((line) => line.startsWith('+') && !line.startsWith('+++')).join('\n');
-  fullDiffCache.set(commit.sha, added);
-  return added;
-}
 function evidenceAdjacentDocsFiles(commit) {
   const proseDocs = commit.files.filter((f) => f.startsWith('docs/') && !f.startsWith('docs/evidence/'));
   if (!proseDocs.length) return [];
@@ -305,7 +296,9 @@ function evidenceAdjacentDocsFiles(commit) {
 function evidenceAdjacentAnyPathFiles(commit) {
   const candidates = commit.files.filter((f) => !f.startsWith('lane-evidence/') && !/^(app|lib|db|tests|scripts|docs\/evidence)\//.test(f) && !f.startsWith('.github/'));
   if (!candidates.length) return [];
-  const added = addedFullDiffForCommit(commit);
+  const base = commit.parents?.[0] ?? `${commit.sha}^`;
+  const diff = tryGit(['diff', '--unified=0', base, commit.sha, '--', ...candidates], { timeout: 15000 });
+  const added = diff.split('\n').filter((line) => line.startsWith('+') && !line.startsWith('+++')).join('\n');
   return (CERTIFICATION_CLAIM_RE.test(added) || UPPERCASE_PASS_RE.test(added)) ? candidates : [];
 }
 function latestCommitMsForPath(path) {
