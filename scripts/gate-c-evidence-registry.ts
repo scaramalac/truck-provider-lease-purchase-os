@@ -4917,7 +4917,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-246",
     file: "tests/unit/legal-lifecycle-operations.test.ts",
-    line: 149,
+    line: 204,
     sqlSha256: "531b2d6fc941bfafabf9421dc7f5e48eb0c3b1db4effd337bc7778b70903d8c0",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
