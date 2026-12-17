@@ -1,0 +1,8 @@
+command: git grep -n -E '3\.53535|2\.71318|23\.2558|822\.90|1277\.10|-100000,[[:space:]]*30000' -- app lib tests db scripts || true
+utc: 2026-12-17T17:34:52Z
+head: 72b052ea403831147996df1dce8efda8474860ab
+exit:1
+
+command: git grep -n -i -E 'all[-_ ]mile|allMile' -- app lib tests db scripts || true
+tests/unit/legal-parity.test.ts:984:    const canon = 'Total-mile measurement mechanics: the mileage base is total miles, meaning all miles the unit is operated including loaded, deadhead, repositioning, and empty miles, with no exclusion.';
+exit:0
