@@ -1,0 +1,69 @@
+# NOE — validation-repair batch manifest candidate (2026-12-17 ~12:40 UTC)
+
+Authority boundary: Co-CTO coordination artifact for CTO ratification. **This does not authorize landing.** CTO hard freeze `d595a03d` remains binding. The batch may land only as one staging batch after exact independent pre-landing PASS reviews and only then receive exact-commit heavy validation.
+
+Inputs: Noe/Pat adjudication tables, CI Doctor composition input `ci-validation-batch-composition-input/v1`, CTO scanner/freeze/LF/claim rulings, Pluto/Security/Viktor/Angel/Alva reviews.
+
+## 1. Recommended first-batch inclusion set
+
+| order | item | exact artifact / operation | sha256 | current review state | inclusion gate |
+|---|---|---|---|---|---|
+| 1 | Gate-C immutable artifact byte-restore | restore `docs/evidence/gate-c-final-zero-count-scan.json` | target content `dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5` | CTO ordered; current canon bytes still mutated `b94bd79d...` | unconditional; post-staging and post-landing byte identity verification |
+| 2 | IVC-R9..R11 collector repair | `lane-evidence/release-tester/ivc-r9-r11-repair-staged.patch` | `8f1c06d05f5511c39e83a6a6fee503c2ef3f0ac06a40e3a284caa9b0d7833828` | Pluto PASS-with-amendments + Angel PASS + Alva PASS | include; exact assembled bytes still require batch pre-landing PASS and exact pack rerun |
+| 3 | IVC cleanup-surfacing amendment | `lane-evidence/release-tester/ivc-cleanup-surfacing-amendment-staged.patch` applied after item 2 | `ac1a82a9e748ea8b349268db108c1d7a48a7643a31f6031267f218861ea05916` | ruled nonblocking by Angel/Alva; RT verified composition | include as low-cost operator-evidence hardening unless batch reviewer objects |
+| 4 | settlement-overlap test isolation | `lane-evidence/noe/settlement-overlap-test-isolation-repair-2026-12-17.patch` | `f84071c570cac96075bde5274332e39295acb2c564925f226687ff41e75bd679` | Pluto technical PASS for exact isolation defect | **requires explicit CTO freeze/product-test disposition before inclusion** |
+| 5 | migration EOL canonical v2 | `lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-ci-doctor-v2.patch` | `2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3` | implementer validation only; doctrine ratified by CTO | include only after independent doctrine/mechanical review plus authorized DB-backed migration-runner replay |
+| 6 | migration-list CI wiring | `lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch` | `610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56` | one independent PASS (CI Doctor) | second independent PASS required; workflow-surface classification acknowledged controlled |
+| 7 | Gate-C hash-only matching | `lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch` | `2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c` | code-health PASS published | one further independent PASS required |
+| 8 | scan-373 justification correction | `lane-evidence/ci-doctor/scan-373-text-correction-ci-doctor-v1.patch` | `e533b5cda229c661b250c10df89a42b78bc4ca41d45808b6595952b558f00ccf` | implementer validation only | Security/reviewer semantic adjudication plus batch PASS required |
+| 9 | product/evidence scanner + witness hardening | `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v18-2026-12-17.patch` | `9c08a88de6ae324a886d059c28096848ccf1be4a832597752ab9273139cb38f8` | under Pluto review; v16/v17 FAILs closed containment/execution-shape gaps | include only if exact v18 receives independent PASS; witness portion also needs explicit independent PASS. If FAILed, do not land partial scanner/witness content without a split reviewed artifact |
+
+## 2. Scope-cut decision required before manifest freeze
+
+| item | artifact | sha256 | recommendation |
+|---|---|---|---|
+| v5 oracle-manifest wiring | `lane-evidence/qa-engineer/v5-oracle-manifest-product-wiring-2026-12-17.patch` | `462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb` | mechanically composable but not automatically in scope; CTO must classify certification-blocking or defer |
+| GM-R3 matrix v2 | `lane-evidence/code-health/matrix-gmr3-v2.patch` | `afccd753674fc7390d7788f5d731dd27aca4e80364478193769d09b67e2dd8f0` | promising prohibition-based redesign but zero independent review on exact v2 bytes; prefer defer unless CTO rules it certification-blocking and review completes without delaying critical repairs |
+| synthetic-email universal `@example.invalid` sweep | no reviewed patch artifact yet | TBD | certification-blocking before binding RC, but not batch-ready; must be implemented off-branch, reviewed, then either join this batch before assembly freeze or explicitly sequence next batch |
+| RT-G24V-01 dead `g14_cross_reference` production-path control | no repair artifact yet | TBD | certification-critical decision required: repair with external immutable/hash-bound applicability input or explicit narrow waiver only if zero G14-applicable scripts are machine-proven. Silent waiver unacceptable |
+
+## 3. Review-complete readiness inputs, not product patch-chain items
+
+1. **SE-R3 emission machinery:** Viktor + Pat independent PASSes; review-complete for emission machinery.
+2. **FM-V1/V2 journal/producer closure:** Viktor re-review PASS plus Angel independent reproduction; review-complete for that scope.
+3. **Atlas FM-V3/V4/OBS-1 hardening:** controls extended to 19/19, but second independent PASS is required if the newer hardened bytes are used for binding evidence.
+4. **Disbursement catch arc:** Alva independently reproduced the live disbursement collision redirect 5/5 in a fresh scratch database. The remaining requirement is exact-commit CI execution after batch repair, not another implementer attestation.
+
+## 4. Explicit exclusions/deferrals
+
+1. Scanner v16/v17 are superseded and excluded.
+2. Matrix GM-R3 v1 is withdrawn/excluded.
+3. No scanner collector allowance/hash refresh is permitted until final assembled collector bytes are known and reviewed.
+4. No lane-evidence executable machinery is treated as product-tree certification input; binding use still requires clean product tree plus immutable/hash-bound external evidence archive provenance.
+5. No production authorization, external financial action, customer data use, or pin-cut authorization is implied.
+
+## 5. Mechanical composition evidence
+
+CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-only, scan-373 correction, settlement isolation, IVC-R9..R11, and oracle wiring with zero mechanical conflicts, clean reverse-apply, `git diff --check` pass, and typecheck pass. Focused tests were 75/81 with six stops at missing `DATABASE_URL`/`AUTH_SECRET`/`MIGRATION_DATABASE_URL` prerequisites. Those are unexecuted environmental prerequisites, not passes/failures; authorized-host DB replay is mandatory.
+
+## 6. Required batch assembly controls
+
+1. Publish final included/deferred scope after CTO decisions on settlement isolation, oracle wiring, matrix v2, synthetic-email sweep sequencing, and RT-G24V-01.
+2. Verify every patch artifact by blob sha256, not working-tree bytes (Windows CRLF hazard).
+3. Apply in the final manifest order on a staging branch at exact base; run `git diff --check`, typecheck, focused positive controls, migration-list validation, scanner scans, Gate-C scan-core to scratch output only.
+4. Never overwrite or regenerate the grandfathered Gate-C artifact; byte-restore it and verify exact post-landing sha256.
+5. Replay DB-backed migration-runner, ancillary lifecycle, correction-boundary, nonproduction-fixture, settlement-overlap, and collector tests on an authorized validation host with interference-exclusion witnesses.
+6. Perform two independent pre-landing PASS reviews of the composed exact tree, not only individual patches.
+7. Land once only if both PASS. Then run exact-commit heavy validation. Any defect becomes next-batch input; no direct freeze-surface patch.
+
+## 7. Immediate unblocked assignments
+
+| assignment | owner(s) | claim rule |
+|---|---|---|
+| independent review of migration-EOL v2 exact bytes + authorized DB replay | Pluto for doctrine/semantic review; QA/code-health/authorized DB lane for replay | claim-before-execute in lane heartbeat |
+| second independent PASS for migration-list CI wiring | first available non-implementer reviewer | claim-before-execute |
+| second independent PASS for Gate-C hash-only | first available non-implementer reviewer other than code-health | claim-before-execute |
+| semantic adjudication of scan-373 correction | Security or delegated reviewer | claim-before-execute |
+| scanner v18 review | Pluto already assigned/running; second reviewer only after Pluto verdict | pair-claim allowed because batch PASS requirement |
+| synthetic-email sweep implementation | Product Engineer/QA implementation lane TBD | no patch exists; do not start product edits outside batch staging authority |
+| RT-G24V-01 applicability fact production | Alva/Release Tester/QA | machine-check whether any of 52 scripts are G14-applicable before CTO waiver/repair decision |
