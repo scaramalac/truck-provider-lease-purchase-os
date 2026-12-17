@@ -276,7 +276,7 @@ function batchAdjudicationFor(sha, statuses) {
   for (const [hash, status] of statuses) if (hashMatches(sha, [hash])) return status;
   return null;
 }
-const CERTIFICATION_CLAIM_RE = /certification|certified|\bpin(?:ned|ning|candidate)?\b|heavy\s+(?:validation|green)|validation\s+(?:green|pass|result)|evidence\s+hash|sha256|binding\s+(?:run|certification)|exact[- ]sha/i;
+const CERTIFICATION_CLAIM_RE = /certification|certified|\bpin(?:ned|ning|candidate)?\b|\bgreen\b|heavy\s+validation|validation\s+(?:green|pass|result|evidence)|evidence\s+(?:hash|sha256)|sha256|binding\s+(?:run|certification)|exact[- ]sha/i;
 const UPPERCASE_PASS_RE = /(^|[^A-Z])PASS([^A-Z]|$)/;
 const docsDiffCache = new Map();
 function addedDocsDiffForCommit(commit) {
@@ -287,11 +287,26 @@ function addedDocsDiffForCommit(commit) {
   docsDiffCache.set(commit.sha, added);
   return added;
 }
+const fullDiffCache = new Map();
+function addedFullDiffForCommit(commit) {
+  if (fullDiffCache.has(commit.sha)) return fullDiffCache.get(commit.sha);
+  const base = commit.parents?.[0] ?? `${commit.sha}^`;
+  const diff = tryGit(['diff', '--unified=0', base, commit.sha], { timeout: 15000 });
+  const added = diff.split('\n').filter((line) => line.startsWith('+') && !line.startsWith('+++')).join('\n');
+  fullDiffCache.set(commit.sha, added);
+  return added;
+}
 function evidenceAdjacentDocsFiles(commit) {
   const proseDocs = commit.files.filter((f) => f.startsWith('docs/') && !f.startsWith('docs/evidence/'));
   if (!proseDocs.length) return [];
   const added = addedDocsDiffForCommit(commit);
   return (CERTIFICATION_CLAIM_RE.test(added) || UPPERCASE_PASS_RE.test(added)) ? proseDocs : [];
+}
+function evidenceAdjacentAnyPathFiles(commit) {
+  const candidates = commit.files.filter((f) => !f.startsWith('lane-evidence/') && !/^(app|lib|db|tests|scripts|docs\/evidence)\//.test(f) && !f.startsWith('.github/'));
+  if (!candidates.length) return [];
+  const added = addedFullDiffForCommit(commit);
+  return (CERTIFICATION_CLAIM_RE.test(added) || UPPERCASE_PASS_RE.test(added)) ? candidates : [];
 }
 function latestCommitMsForPath(path) {
   const out = tryGit(['log', '-1', '--format=%cI', REF, '--', path], { timeout: 10000 }).trim();
@@ -308,6 +323,7 @@ function parseFreezeWindow(commits24h) {
   let hardFreeze = null;
   const batchAdjudications = readBatchAdjudications();
   const evidenceAdjacentDocsAtMs = latestCommitMsForPath('lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md');
+  const evidenceAdjacentAnyPathAtMs = latestCommitMsForPath('lane-evidence/cto/freeze-classifier-semantic-gap-ruling-2026-12-17.md');
   for (const path of ctoFiles) {
     const content = gitShow(path);
     if (!content) continue;
@@ -338,10 +354,11 @@ function parseFreezeWindow(commits24h) {
   const commits = commits24h.filter((c) => Date.parse(c.committedAt) > ruling.openedAtMs && (!lifted || Date.parse(c.committedAt) <= lifted.atMs));
   const rows = commits.map((c) => {
     const classification = classifyCommit(c);
-    const hardSurfaceFiles = [
+    const hardSurfaceFiles = [...new Set([
       ...c.files.filter((f) => /^(app|lib|db|tests|scripts|docs\/evidence)\//.test(f)),
-      ...(evidenceAdjacentDocsAtMs && Date.parse(c.committedAt) >= evidenceAdjacentDocsAtMs ? evidenceAdjacentDocsFiles(c) : [])
-    ];
+      ...(evidenceAdjacentDocsAtMs && Date.parse(c.committedAt) >= evidenceAdjacentDocsAtMs ? evidenceAdjacentDocsFiles(c) : []),
+      ...(evidenceAdjacentAnyPathAtMs && Date.parse(c.committedAt) >= evidenceAdjacentAnyPathAtMs ? evidenceAdjacentAnyPathFiles(c) : [])
+    ])];
     let freezeStatus = 'compliant';
     if (active && hardFreeze && Date.parse(c.committedAt) >= hardFreeze.atMs && hardSurfaceFiles.length) {
       freezeStatus = 'hard-freeze-violation';
@@ -434,7 +451,7 @@ function buildMarkdown(report) {
   md.push('## Freeze-window compliance');
   md.push(`- Status: **${report.freezeWindow.status}**${report.freezeWindow.active ? ' (window active)' : ''}`);
   if (report.freezeWindow.openedAt) md.push(`- Opened: ${report.freezeWindow.openedAt} by \`${report.freezeWindow.rulingPath}\``);
-  if (report.freezeWindow.hardFreezeAt) md.push(`- HARD FREEZE: effective ${report.freezeWindow.hardFreezeAt} by \`${report.freezeWindow.hardFreezePath}\`; total product-surface freeze includes \`app/\`, \`lib/\`, \`db/\`, \`tests/\`, \`scripts/\`, \`docs/evidence/\`, and docs asserting certification status; purely descriptive prose docs remain unrestricted`);
+  if (report.freezeWindow.hardFreezeAt) md.push(`- HARD FREEZE: effective ${report.freezeWindow.hardFreezeAt} by \`${report.freezeWindow.hardFreezePath}\`; total product-surface freeze includes \`app/\`, \`lib/\`, \`db/\`, \`tests/\`, \`scripts/\`, \`docs/evidence/\`, and any non-lane-evidence content asserting certification status; purely descriptive prose docs remain unrestricted`);
   md.push(`- Unratified/hard-freeze product/validation touches: **${report.freezeWindow.unratifiedCommits?.length ?? 0}** (hard-freeze violations: **${report.freezeWindow.counts?.['hard-freeze-violation'] ?? 0}**); batch-adjudicated items pending batch action/review: **${report.freezeWindow.batchPendingCommits?.length ?? 0}**; adjudicated procedural/conditional exceptions still requiring attention: **${report.freezeWindow.proceduralCommits?.length ?? 0}**; ratified exemptions: ${report.freezeWindow.ratifiedExemptions?.join(', ') || 'none detected'}`);
   const freezeAttention = [...(report.freezeWindow.unratifiedCommits ?? []), ...(report.freezeWindow.batchPendingCommits ?? []), ...(report.freezeWindow.proceduralCommits ?? [])];
   if (freezeAttention.length) {

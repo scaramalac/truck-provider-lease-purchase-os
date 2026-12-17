@@ -1,14 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-17T13:46:47.751Z)
+# SWARM BOT early warnings — current (2026-12-17T13:49:42.175Z)
 
 Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-17T13:23:29.000Z |
-| warning | noe | idle | 23m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T13:23:32.000Z |
-| critical | security-reviewer | no-signal | 7h 11m | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-17T13:25:56.000Z |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-17T13:25:17.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T13:28:19.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-17T13:29:11.000Z |
+| warning | noe | idle | 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T13:23:32.000Z |
+| critical | security-reviewer | no-signal | 7h 14m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | technical-writer | idle | 23m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-17T13:25:56.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
