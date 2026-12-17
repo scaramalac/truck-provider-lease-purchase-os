@@ -9,3 +9,4 @@
 2026-12-17T08:05Z — G1 contract-alignment addendum written: two-axis dimension realignment of portal inventory, zero contradictions; static regression watch CLEAN (zero app/ drift); freeze not yet executed, load-shedding posture holds
 2026-12-17T08:40Z — email-sweep portal exposure inventoried (6 uses across 3 portal specs +8 adjacent); freeze binding RC still provisioning (reprovision-at-pin rule); static watch CLEAN; load-shedding holds
 2026-12-17T09:00Z — harness-interaction safety verified: zero machine-parsing of completion-progress text in harness/drivers; fix is capture-neutral; freeze treadmill continues (angel 2325856), load-shedding holds
+2026-12-17T09:30Z — HARD FREEZE absorbed (CTO d595a03d): portal exposure in batch adjudication table ZERO (13 landings all validation-infra); static watch trivially clean by freeze policy; runtime verification queue unchanged, awaiting pin+binding-run completion; lane idle-ready
