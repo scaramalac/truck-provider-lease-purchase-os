@@ -154,9 +154,9 @@ export async function recordManualExecution(db: Db, input: {
   if (objectRow.quarantined_at || !['clean','not_required'].includes(objectRow.malware_scan_status)) throw new Error('received document must complete a clean or not-required scan before manual execution review');
   if (objectRow.contractor_id && objectRow.contractor_id !== row.contractor_id) throw new Error('received document belongs to a different contractor');
   const inserted = await db.query<{ id: string }>(
-    `insert into manual_execution_records(organization_id,workflow_instance_id,required_document_instance_id,execution_method,received_document_object_id,evidence)
-     values($1,$2,$3,$4,$5,$6::jsonb) returning id`,
-    [input.organizationId,input.workflowInstanceId,input.requiredDocumentInstanceId,input.executionMethod,input.receivedDocumentObjectId,JSON.stringify({ ...(input.evidence ?? {}), nonbindingSynthetic: true, notElectronicCompletion: true })]
+    `insert into manual_execution_records(organization_id,workflow_instance_id,required_document_instance_id,execution_method,received_document_object_id,submitted_by_user_id,evidence)
+     values($1,$2,$3,$4,$5,$6,$7::jsonb) returning id`,
+    [input.organizationId,input.workflowInstanceId,input.requiredDocumentInstanceId,input.executionMethod,input.receivedDocumentObjectId,input.actorUserId ?? null,JSON.stringify({ ...(input.evidence ?? {}), nonbindingSynthetic: true, notElectronicCompletion: true })]
   );
   await db.query(`update legal_required_document_instances set state=$1,updated_at=now() where organization_id=$2 and id=$3`, [input.executionMethod === 'notarized' ? 'awaiting_notarization' : input.executionMethod === 'wet_signature' ? 'awaiting_wet_signature' : 'awaiting_provider_verification',input.organizationId,input.requiredDocumentInstanceId]);
   await db.query(
@@ -173,13 +173,15 @@ export async function verifyManualExecution(db: Db, input: {
   reviewerUserId: string;
   verificationNotes?: string;
 }) {
-  const record = await db.query<{ id: string; workflow_instance_id: string; required_document_instance_id: string; execution_method: 'wet_signature' | 'notarized' | 'government_form'; verification_status: string; received_document_object_id: string }>(
-    `select id,workflow_instance_id,required_document_instance_id,execution_method,verification_status,received_document_object_id from manual_execution_records where organization_id=$1 and id=$2`,
+  const record = await db.query<{ id: string; workflow_instance_id: string; required_document_instance_id: string; execution_method: 'wet_signature' | 'notarized' | 'government_form'; verification_status: string; received_document_object_id: string; submitted_by_user_id: string | null }>(
+    `select id,workflow_instance_id,required_document_instance_id,execution_method,verification_status,received_document_object_id,submitted_by_user_id from manual_execution_records where organization_id=$1 and id=$2`,
     [input.organizationId,input.manualExecutionRecordId]
   );
   const row = record.rows[0];
   if (!row) throw new Error('manual execution record not found');
   if (row.verification_status !== 'pending_review') throw new Error('manual execution record is not pending review');
+  if (!row.submitted_by_user_id) throw new Error('manual execution submitter evidence is missing');
+  if (row.submitted_by_user_id === input.reviewerUserId) throw new Error('manual execution requires independent review by a different user');
   const object = await db.query<{ sha256: string }>(`select sha256 from document_objects where organization_id=$1 and id=$2`, [input.organizationId,row.received_document_object_id]);
   if (!object.rows[0]) throw new Error('manual execution received document missing');
   await db.query(`update manual_execution_records set verification_status='verified',reviewer_user_id=$1,verified_at=now(),verification_notes=$2 where organization_id=$3 and id=$4`, [input.reviewerUserId,input.verificationNotes ?? null,input.organizationId,row.id]);

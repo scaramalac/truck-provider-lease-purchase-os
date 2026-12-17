@@ -128,6 +128,39 @@ describe('authentication and authorization controls', () => {
     expect(Number(stillOpen.rows[0]!.count)).toBe(1);
   });
 
+
+
+  it('prevents concurrent sibling invitation acceptances from overwriting the first active credential', async () => {
+    const { acceptInvitationAction } = await import('@/lib/actions/admin-users');
+    const email = `synthetic-invite-race-${Date.now()}@example.invalid`;
+    const setup = await systemDb(async (db) => {
+      const orgs = await db.query<{ id: string }>(`select id from organizations order by created_at limit 2`);
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Invite Concurrent Race','invited',true) returning id`, [email]);
+      const tokens = [randomToken(32), randomToken(32)];
+      for (const [index, org] of orgs.rows.slice(0, 2).entries()) {
+        await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited') on conflict do nothing`, [org.id, user.rows[0]!.id]);
+        await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [org.id, email, hashToken(tokens[index]!)]);
+      }
+      return tokens;
+    });
+    const makeForm = (token: string, password: string) => {
+      const form = new FormData();
+      form.set('token', token);
+      form.set('password', password);
+      return form;
+    };
+    const outcomes = await Promise.allSettled([
+      acceptInvitationAction(makeForm(setup[0]!, 'FirstPassphrase123!')),
+      acceptInvitationAction(makeForm(setup[1]!, 'SecondPassphrase123!'))
+    ]);
+    expect(outcomes.filter((outcome) => outcome.status === 'fulfilled')).toHaveLength(1);
+    expect(outcomes.filter((outcome) => outcome.status === 'rejected')).toHaveLength(1);
+    const passwordHash = await systemDb(async (db) => (await db.query<{ password_hash: string }>(`select password_hash from users where email=$1`, [email])).rows[0]!.password_hash);
+    const bcrypt = (await import('bcryptjs')).default;
+    const matches = [await bcrypt.compare('FirstPassphrase123!', passwordHash), await bcrypt.compare('SecondPassphrase123!', passwordHash)];
+    expect(matches.filter(Boolean)).toHaveLength(1);
+  });
+
   it('dispatcher role lacks sensitive financial, complaint, escrow, litigation, and profitability permissions', async () => {
     await systemDb(async (db) => {
       const result = await db.query<{ permission_code: string }>(
