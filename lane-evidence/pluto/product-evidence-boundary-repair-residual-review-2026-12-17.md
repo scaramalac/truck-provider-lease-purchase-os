@@ -1241,3 +1241,80 @@ Both scanned with zero additional findings. This is not an exotic proxy/getter/d
 ### Witness note
 
 No new witness regression was probed in this round because scanner evasion failure already determines the v14 verdict. Prior v12/v13 witness positive controls remain relevant batch evidence but still require the formal two-independent-PASS review path.
+
+## Scanner v15 review — artifact `42d97bb632fc04ce96fcced24a25587c21e3d943a6f5caea952f573a9bcde8f7`
+
+**Verdict: FAIL for scanner closure — exclude from the CTO hard-freeze batch. This review also establishes the acceptance boundary: stop iterating shape patches; require a bounded evidence-input/capability grammar.** v15 closes the exact v14 `globalThis`/`global` repros, but standard module-capability rebinding through `require`/`createRequire` remains zero-finding, and dynamic code primitives make dataflow-only scanning unsound unless they fail closed in validation/test surfaces.
+
+### Baseline reproduction
+
+```text
+patch sha256: 42d97bb632fc04ce96fcced24a25587c21e3d943a6f5caea952f573a9bcde8f7
+git apply --check: exit 0 on current integration content
+npm run scan:evidence-dependencies: exit 1, schema product-evidence-dependency-scan/v15, exactly 6 findings
+all 6 findings: scripts/integrated-validation-collect.ts
+focused scanner vitest: 35/35 pass
+```
+
+The deliberate collector red state remains correct and is not counted as an evasion failure.
+
+### Closed controls independently reproduced
+
+All exact v14/global-root repros now produce `evidence-opaque-input`:
+
+```text
+globalThis['pro' + 'cess'] + Reflect.get — detected
+Reflect.get(globalThis, 'process') — detected
+Reflect.get(global, 'process') — detected
+```
+
+### Remaining zero-finding evasions
+
+1. **CommonJS process capability rebinding**
+
+```ts
+import { readFileSync } from 'node:fs';
+declare const require: any;
+const proc = require('node:process') as NodeJS.Process;
+const env = Reflect.get(proc, 'env') as NodeJS.ProcessEnv;
+readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+```
+
+2. **`createRequire` process capability rebinding**
+
+```ts
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const proc = require('node:process') as NodeJS.Process;
+const env = Reflect.get(proc, 'env') as NodeJS.ProcessEnv;
+readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+```
+
+3. **Dynamic-code capability construction**
+
+```ts
+const proc = eval('process') as NodeJS.Process;
+const env = Reflect.get(proc, 'env') as NodeJS.ProcessEnv;
+readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+```
+
+and the analogous `new Function('return process')()` form. These scanned with zero additional findings. Even where another scanner prohibits some dynamic-code forms in selected files, validation/test evidence-input scanning itself must fail closed on dynamic-code primitives because any dataflow result downstream of them is unanalyzable.
+
+### Acceptance boundary — required to stop the iteration loop
+
+Scanner closure should no longer mean “the latest shape list.” In validation/test surfaces, an expression reaching filesystem/process evidence-input calls must fit an explicit bounded grammar:
+
+1. literal or constant-folded canon-contained paths;
+2. approved runtime roots limited to reviewed `process.cwd()` / `process.execPath` forms;
+3. explicitly registered artifact-backed environment-input patterns with granular hash/pattern allowances;
+4. explicitly reviewed CLI-argument parser outputs;
+5. approved local/static helper calls whose inputs themselves satisfy this grammar.
+
+Everything else reaching validation evidence input calls fails closed, including whole-object capability roots, reflective access, property descriptors, object copies, unresolved computed access, `globalThis`/`global`, `require`/`createRequire` capability rebindings, dynamic imports that cannot be statically resolved, `eval`, and `new Function`.
+
+This is the acceptance boundary for the next scanner candidate. A candidate that implements only additional dataflow shapes without this bounded grammar/dynamic-code fail-closed posture should not consume further review cycles.
+
+### Witness note
+
+No new witness regression was probed in this round because scanner evasion failure already determines the v15 verdict. Prior witness positive controls remain batch evidence but still require the formal two-independent-PASS review path.
