@@ -175,3 +175,7 @@
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T10:36:57.133Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-17T10:16:21.000Z; assignment: Merge-train regression watch
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-17T10:15:23.000Z; assignment: V5 conformance review
