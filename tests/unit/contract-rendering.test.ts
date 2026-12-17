@@ -52,6 +52,20 @@ describe('structured transaction-specific contract rendering', () => {
     expect(body).toContain('Signature: [________________________________]  Date: [____________]');
   });
 
+
+
+  it('treats replacement values literally when transaction text contains dollar substitution metacharacters', () => {
+    const hostileName = ['2026', '$&', '$1', '$`', "$'", 'Freightliner'].join(' ');
+    const hostileContractor = 'Contractor $` ' + "$'" + ' LLC';
+    const input = payload({ tractorYearMakeModel: hostileName, lessorLegalName: 'Lessor $& $1 LLC', contractorLegalName: hostileContractor });
+    const sections = populateTemplateSections([{ heading: 'Test', body: 'Equipment year/make/model: [____] VIN: [____] Unit number: [____] Odometer: [____] [CONTRACTOR-SELECTED INDEPENDENT EQUIPMENT LESSOR/SECURED PARTY] Contractor legal name: [____]' }], input, 'equipment-purchase-financial-disclosure');
+    const body = sections.map((section) => section.body).join('\n');
+    expect(body).toContain(`Equipment year/make/model: ${hostileName}`);
+    expect(body).toContain('Lessor $& $1 LLC');
+    expect(body).toContain(hostileContractor);
+    expect(body).not.toContain('Equipment year/make/model: [____] VIN');
+  });
+
   it('reports unresolved decisions separately from intentional future-event blanks', () => {
     const sections = populateTemplateSections([{ heading: 'Test', body: [
       'Forum, arbitration, and cost-allocation terms: [DISPUTE FORUM/ARBITRATION ____].',

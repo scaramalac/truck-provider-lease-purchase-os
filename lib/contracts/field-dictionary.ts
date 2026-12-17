@@ -162,6 +162,11 @@ function isDate(value: string) {
 function nonempty(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
+function controlledTextProblem(label: string, value: string, maxLength = 500) {
+  if (/[\u0000-\u001f\u007f]/.test(value)) return `${label} must be single-line printable text without control characters`;
+  if (value.trim().length > maxLength) return `${label} must not exceed ${maxLength} characters`;
+  return null;
+}
 function cents(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 }
@@ -171,7 +176,17 @@ export function validateContractTransactionPayload(input: ContractTransactionPay
   const requiredStrings: Array<keyof ContractTransactionPayload> = [
     'effectiveDate','commencementDate','endDate','contractorLegalName','contractorEmail','contractorPhone','contractorStatus','carrierLegalName','carrierAddress','carrierEmail','carrierUsdot','carrierMc','lessorLegalName','lessorAddress','lessorEmail','tractorUnitId','tractorUnitNumber','tractorVin','tractorYearMakeModel','trailerUnitId','trailerUnitNumber','trailerVin','trailerYearMakeModel','purchaseOptionType','compensationProgramCode','governingLaw','jurisdiction'
   ];
-  for (const key of requiredStrings) if (!nonempty(input[key])) errors.push(`${String(key)} is required`);
+  for (const key of requiredStrings) {
+    if (!nonempty(input[key])) errors.push(`${String(key)} is required`);
+    else {
+      const textProblem = controlledTextProblem(String(key), input[key] as string);
+      if (textProblem) errors.push(textProblem);
+    }
+  }
+  if (nonempty(input.relatedPartyRelationshipSummary)) {
+    const textProblem = controlledTextProblem('relatedPartyRelationshipSummary', input.relatedPartyRelationshipSummary, 1000);
+    if (textProblem) errors.push(textProblem);
+  }
   for (const key of ['effectiveDate','commencementDate','endDate'] as const) if (nonempty(input[key]) && !isDate(input[key])) errors.push(`${key} must be an ISO date`);
   if (isDate(input.commencementDate) && isDate(input.endDate) && input.endDate <= input.commencementDate) errors.push('endDate must be after commencementDate');
   if (!['accelerated_lease_purchase','walkaway_lease'].includes(input.transactionType)) errors.push('transactionType is unsupported');
@@ -214,17 +229,29 @@ export function validateContractTransactionPayload(input: ContractTransactionPay
   if (!config || typeof config !== 'object') errors.push('businessConfigurationSnapshot is required');
   else {
     if (!nonempty(config.configVersionId) || !nonempty(config.configVersion) || !nonempty(config.configHash) || !nonempty(config.programCode) || !nonempty(config.programLabel)) errors.push('businessConfigurationSnapshot requires config/program identities');
+    for (const key of ['configVersionId','configVersion','configHash','programCode','programLabel'] as const) if (nonempty(config[key])) {
+      const textProblem = controlledTextProblem(`businessConfigurationSnapshot.${key}`, config[key]);
+      if (textProblem) errors.push(textProblem);
+    }
     if (!cents(config.weeklyTrailerRentCents)) errors.push('businessConfigurationSnapshot.weeklyTrailerRentCents must be integer cents');
     if (!Number.isFinite(config.contractorPercent) || !Number.isFinite(config.grossPoolPercent) || Math.abs(config.contractorPercent + config.grossPoolPercent - 100) > 0.0001) errors.push('businessConfigurationSnapshot compensation percentages must total 100');
   }
   if (!Array.isArray(input.ancillaryServiceElections)) errors.push('ancillaryServiceElections array is required');
   else for (const [index, service] of input.ancillaryServiceElections.entries()) {
     if (!nonempty(service.electionId) || !nonempty(service.priceVersionId) || !nonempty(service.serviceKey) || !nonempty(service.name)) errors.push(`ancillaryServiceElections[${index}] requires source election/version/service identity`);
+    for (const key of ['electionId','priceVersionId','serviceKey','name','category','billingFrequency'] as const) if (nonempty(service[key])) {
+      const textProblem = controlledTextProblem(`ancillaryServiceElections[${index}].${key}`, service[key]);
+      if (textProblem) errors.push(textProblem);
+    }
     if (!cents(service.contractorPriceCents)) errors.push(`ancillaryServiceElections[${index}].contractorPriceCents must be integer cents`);
   }
   if (!Array.isArray(input.applicableFees)) errors.push('applicableFees array is required');
   else for (const [index, fee] of input.applicableFees.entries()) {
     if (!nonempty(fee.name) || !nonempty(fee.responsibleLegalEntity)) errors.push(`applicableFees[${index}] requires name and responsible legal entity`);
+    for (const key of ['name','responsibleLegalEntity','description'] as const) if (nonempty(fee[key])) {
+      const textProblem = controlledTextProblem(`applicableFees[${index}].${key}`, fee[key], key === 'description' ? 1000 : 500);
+      if (textProblem) errors.push(textProblem);
+    }
     if (!cents(fee.amountCents)) errors.push(`applicableFees[${index}].amountCents must be integer cents`);
   }
   if ((!Array.isArray(input.applicableFees) || input.applicableFees.length === 0) && input.noAdditionalFeesAttested !== true) errors.push('either itemized applicableFees or noAdditionalFeesAttested=true is required');
@@ -234,6 +261,10 @@ export function validateContractTransactionPayload(input: ContractTransactionPay
     for (const required of ['payment_due','title_submission_deadline','escrow_refund_deadline']) if (!keys.has(required)) errors.push(`contractualDeadlines missing ${required}`);
     for (const [index, deadline] of input.contractualDeadlines.entries()) {
       if (!nonempty(deadline.key) || !nonempty(deadline.description) || !isDate(deadline.date)) errors.push(`contractualDeadlines[${index}] requires key, ISO date, and description`);
+      for (const key of ['key','description'] as const) if (nonempty(deadline[key])) {
+        const textProblem = controlledTextProblem(`contractualDeadlines[${index}].${key}`, deadline[key], key === 'description' ? 1000 : 500);
+        if (textProblem) errors.push(textProblem);
+      }
     }
   }
   if (input.equipmentPurchaseCharacterization !== 'counsel_unresolved') errors.push('equipmentPurchaseCharacterization must remain counsel_unresolved');
