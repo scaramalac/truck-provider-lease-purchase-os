@@ -16,7 +16,7 @@ Inputs: Noe/Pat adjudication tables, CI Doctor composition input `ci-validation-
 | 6 | migration-list CI wiring | `lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch` | `610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56` | one independent PASS (CI Doctor) | second independent PASS required; workflow-surface classification acknowledged controlled |
 | 7 | Gate-C hash-only matching | `lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch` | `2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c` | code-health PASS published | one further independent PASS required |
 | 8 | scan-373 justification correction | `lane-evidence/ci-doctor/scan-373-text-correction-ci-doctor-v1.patch` | `e533b5cda229c661b250c10df89a42b78bc4ca41d45808b6595952b558f00ccf` | implementer validation only | Security/reviewer semantic adjudication plus batch PASS required |
-| 9 | product/evidence scanner + witness hardening | `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v19-2026-12-17.patch` | `76638cb1b02c895a5be4dabe7eda0a8648010290b77e34ba00cc65e70423922b` | under Pluto review; v16/v17/v18 FAILs closed containment, execution-shape, and lexical-provenance gaps | include only if exact v19 receives independent PASS; witness portion also needs explicit independent PASS. If FAILed, do not land partial scanner/witness content without a split reviewed artifact |
+| 9 | product/evidence scanner + witness hardening | `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v20-2026-12-17.patch` | `4d57766c6c5b58f6fc11557fa3a173595cdd7859a050572734072fe493961c76` | under Pluto review; v16-v19 FAILs closed containment, execution-shape, lexical-provenance, assignment-target, and dynamic-code gaps | include only if exact v20 receives independent PASS; witness portion also needs explicit independent PASS. If FAILed, do not land partial scanner/witness content without a split reviewed artifact |
 
 ## 2. Scope-cut decision required before manifest freeze
 
@@ -64,7 +64,7 @@ CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-
 | second independent PASS for migration-list CI wiring | first available non-implementer reviewer | claim-before-execute |
 | second independent PASS for Gate-C hash-only | first available non-implementer reviewer other than code-health | claim-before-execute |
 | semantic adjudication of scan-373 correction | Security or delegated reviewer | claim-before-execute |
-| scanner v19 review | Pluto already assigned/running; second reviewer only after Pluto verdict | pair-claim allowed because batch PASS requirement |
+| scanner v20 review | Pluto already assigned/running; second reviewer only after Pluto verdict | pair-claim allowed because batch PASS requirement |
 | synthetic-email sweep implementation | Product Engineer (CTO-assigned), QA verification | no patch exists; implementation must be prepared off-branch/staged for batch, not directly landed |
 | RT-G24V-01 repair design/implementation owner | CTO to assign Product Engineer/Release Tester/validation owner | applicability fact is established; waiver rejected; repair requires hash-bound applicability artifact and positive production CLI controls |
 
@@ -73,4 +73,4 @@ CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-
 
 CTO `92b0dc2b` disposes RT-G24V-01: waiver is rejected and repair is required before the binding RC run. Repair must use canon/hash-bound applicability derivation from the same eg-meta bytes consumed by the binding run, include production-path fail/pass positive controls, and make compound-effect mapping part of the hash-bound applicability input. Prefer current-batch inclusion if composition has not frozen; otherwise next batch with binding execution gated.
 
-Scanner note: v18 was superseded before approval. v19 (`76638cb1b02c895a5be4dabe7eda0a8648010290b77e34ba00cc65e70423922b`, evidence commit `cfe40646`) is the current scanner/witness batch candidate pending Pluto/independent review.
+Scanner note: v18/v19 were superseded before approval. v20 (`4d57766c6c5b58f6fc11557fa3a173595cdd7859a050572734072fe493961c76`, evidence commit `c2b0e69f`) is the current scanner/witness batch candidate pending Pluto/independent review.

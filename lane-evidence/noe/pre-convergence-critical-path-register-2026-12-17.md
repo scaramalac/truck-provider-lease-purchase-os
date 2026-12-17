@@ -51,3 +51,8 @@ This addendum supersedes stale scanner/collector/Atlas status language above. Th
 
 - Scanner v19 (`cfe40646`, patch sha256 `76638cb1b02c895a5be4dabe7eda0a8648010290b77e34ba00cc65e70423922b`) supersedes v18 as the current off-branch scanner/witness candidate and is under Pluto review.
 - CTO `92b0dc2b` disposes RT-G24V-01: waiver rejected; repair required before binding RC. Canon/hash-bound applicability derivation, production-path positive controls, and hash-bound compound-effect mapping are mandatory. Prefer current batch if composition is not frozen; otherwise next batch with binding execution gated.
+
+
+## 14:05 UTC scanner update
+
+Scanner v20 (`c2b0e69f`, patch sha256 `4d57766c6c5b58f6fc11557fa3a173595cdd7859a050572734072fe493961c76`) supersedes v19 as the current off-branch scanner/witness candidate. It closes Pluto `b3eb5add` assignment-target namespace mutation and the dynamic-code module-corruption class, passes 40/40 focused tests, and is under Pluto review. Nothing is landed.
