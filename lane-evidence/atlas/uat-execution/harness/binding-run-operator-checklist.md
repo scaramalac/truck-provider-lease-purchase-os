@@ -8,29 +8,35 @@ Prerequisite: re-pin selected per CTO re-pin-and-freeze-ruling-2026-12-17 (first
 ```bash
 bash lane-evidence/atlas/uat-execution/harness/gen-freeze-env.sh $PIN > scratch/uat-rc-env.sh
 source scratch/uat-rc-env.sh   # derives UAT_RC_SHA, UAT_DB_NAME, UAT_OUTPUT_DIR (fresh-empty)
+export UAT_PSQL_BIN=/path/to/psql   # explicit — host-specific fallbacks are prohibited (FM-R5)
 mkdir -p "$UAT_OUTPUT_DIR"     # MUST be empty — rehearsal outputs structurally unreachable
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs init \
   --file scratch/freeze-journal.json --pin $PIN --db $UAT_DB_NAME
+# journal v2 doctrine: single-run artifact, append-only hash-chained entries,
+# immutable keys. a contradicting fact means the run is VOID — never edit;
+# start a new run with a new journal. verify integrity any time with:
+#   node freeze-journal.mjs verify --file scratch/freeze-journal.json
 ```
 
-## 1. Exact-pin checkout + cleanliness
+## 1. Exact-pin checkout + cleanliness (machine witnesses — never self-entered)
 ```bash
 git fetch origin; git checkout $PIN
 git status --porcelain   # MUST be empty
-node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact \
-  --file scratch/freeze-journal.json --key checkoutCleanAtStart --value true
-node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact \
-  --file scratch/freeze-journal.json --key priorLifecycle --value fresh-disposable
-node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact \
-  --file scratch/freeze-journal.json --key freshDisposable --value true
-node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact \
-  --file scratch/freeze-journal.json --key appEnv --value development
+# certification facts are MACHINE-WITNESSED (journal v2, pluto FM-R2): the
+# witness command computes the fact itself; operator entry is refused.
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind checkout-clean
+# MUST witness true — a false witness means the checkout is dirty; STOP, clean, restart the run.
 ```
 
 ## 2. Fresh provisioning + migration truth
 ```bash
 # drop/create $UAT_DB_NAME fresh (never reuse — CTO binding-rc-blocker ruling:
 # provision or migrate-forward AT the pin, complete transcript preserved).
+# BEFORE creation: machine-witness database absence — half of the freshness chain.
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind db-absent --psql $UAT_PSQL_BIN
+# MUST witness true — if the db already exists the run is void; drop it or pick a fresh name and re-init the journal.
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark --file scratch/freeze-journal.json --key started
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark --file scratch/freeze-journal.json --key migrationStarted
 npm run db:migrate 2>&1 | tee scratch/migration-transcript.log   # verbatim capture is certification evidence — never uncaptured
@@ -39,13 +45,21 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact --file sc
 npm run db:seed 2>&1 | tee scratch/seed-transcript.log
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark --file scratch/freeze-journal.json --key seedFinished
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact --file scratch/freeze-journal.json --key seedCommandFamily --value db:seed
+# AFTER provisioning: machine-witness database presence — completes the freshness chain
+# from which freshDisposable/created_for_this_run are DERIVED (never entered).
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind db-present --psql $UAT_PSQL_BIN
 ```
 Verify: migration count == repo file count (producer does this exactly; any mismatch stops the run).
 
 ## 3. Build + serve + attest
 ```bash
 npm run build   # clear .next first if any prior killed build exists (cache-poisoning incident 2026-12-16)
-# start server loopback-only, then:
+# start server loopback-only FROM THE SAME SHELL, then machine-witness the env:
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind server-app-env
+# the witness captures the live APP_ENV of the spawning shell — it feeds the
+# appEnvProduction canary. production values fail closed downstream.
 npm run attest:request-server-env   # 15s readiness window — requires quiet window coordination
 ```
 Quiet-window doctrine: heavy fleet jobs must be paused/coordinated per CTO heavy-validation-placement ruling. If the readiness window cannot be met, STOP — post blocker, do not degrade the window.

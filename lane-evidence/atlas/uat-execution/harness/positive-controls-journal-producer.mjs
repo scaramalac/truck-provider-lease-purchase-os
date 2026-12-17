@@ -1,0 +1,203 @@
+// positive-controls-journal-producer.mjs — positive controls for the freeze
+// journal v2 and member producer repairs (pluto FM-R1..R8 closure evidence).
+//
+// every control asserts fail-closed behavior: the machinery must REFUSE or
+// emit-honest-failure in exactly the adversarial/degraded conditions the review
+// reproduced. a control that passes vacuously is itself a failure.
+//
+// usage: node positive-controls-journal-producer.mjs
+// exit 0 = all controls pass; exit 1 = at least one control failed.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+
+const HARNESS = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const JOURNAL = path.join(HARNESS, 'freeze-journal.mjs');
+const PRODUCER = path.join(HARNESS, 'produce-freeze-members.mjs');
+
+const results = [];
+function control(id, description, fn) {
+  try {
+    fn();
+    results.push({ id, description, pass: true });
+    console.log(`PASS ${id}: ${description}`);
+  } catch (e) {
+    results.push({ id, description, pass: false, detail: e.message });
+    console.error(`FAIL ${id}: ${description} — ${e.message}`);
+  }
+}
+function assert(cond, msg) { if (!cond) throw new Error(msg); }
+
+function run(script, args, opts = {}) {
+  const r = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', timeout: 120000, ...opts });
+  return { status: r.status, stdout: r.stdout || '', stderr: r.stderr || '' };
+}
+
+const PIN_A = crypto.createHash('sha256').update('pin-a').digest('hex').slice(0, 40);
+const PIN_B = crypto.createHash('sha256').update('pin-b').digest('hex').slice(0, 40);
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'fm-controls-'));
+
+// ---------- journal-level controls ----------
+
+control('FM-C1', 'journal refuses operator entry of certification-shaping keys', () => {
+  const f = path.join(scratch, 'c1.json');
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'ctrl_db']);
+  const r = run(JOURNAL, ['fact', '--file', f, '--key', 'freshDisposable', '--value', 'true']);
+  assert(r.status !== 0, `expected refusal, got status 0: ${r.stdout}`);
+  assert(/certification-shaping/.test(r.stderr + r.stdout), 'refusal does not name the certification-key doctrine');
+});
+
+control('FM-C2', 'journal refuses re-entry of an immutable key — facts never edited', () => {
+  const f = path.join(scratch, 'c2.json');
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'ctrl_db']);
+  run(JOURNAL, ['fact', '--file', f, '--key', 'migrationCommandFamily', '--value', 'x']);
+  const r = run(JOURNAL, ['fact', '--file', f, '--key', 'migrationCommandFamily', '--value', 'y']);
+  assert(r.status !== 0, 'second entry of same key accepted — journal mutable');
+  assert(/immutable/.test(r.stderr + r.stdout), 'refusal does not invoke immutability doctrine');
+});
+
+control('FM-C3', 'journal refuses overwrite of an existing journal file at init', () => {
+  const f = path.join(scratch, 'c3.json');
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'ctrl_db']);
+  const r = run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'ctrl_db']);
+  assert(r.status !== 0, 'init overwrote an existing journal — single-run doctrine broken');
+});
+
+control('FM-C4', 'journal verify detects retroactive entry mutation (hash chain break)', () => {
+  const f = path.join(scratch, 'c4.json');
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'ctrl_db']);
+  run(JOURNAL, ['mark', '--file', f, '--key', 'startedAt', '--value', '2026-12-17T10:00:00Z']);
+  run(JOURNAL, ['mark', '--file', f, '--key', 'migrationStartedAt', '--value', '2026-12-17T10:01:00Z']);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  j.entries[0].value = '2026-12-17T09:59:00Z'; // retroactive falsification
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(JOURNAL, ['verify', '--file', f]);
+  assert(r.status !== 0, 'mutated journal verified clean — chain not tamper-evident');
+});
+
+control('FM-C5', 'journal refuses malformed RFC3339 timestamps', () => {
+  const f = path.join(scratch, 'c5.json');
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'ctrl_db']);
+  const r = run(JOURNAL, ['mark', '--file', f, '--key', 'startedAt', '--value', 'tuesday morning']);
+  assert(r.status !== 0, 'free-text timestamp accepted');
+});
+
+// ---------- producer-level controls (fixture journal, no live db needed for refusals) ----------
+
+function buildValidJournal(file, pin) {
+  run(JOURNAL, ['init', '--file', file, '--pin', pin, '--db', 'ctrl_db']);
+  run(JOURNAL, ['mark', '--file', file, '--key', 'startedAt', '--value', '2026-12-17T10:00:00Z']);
+  run(JOURNAL, ['mark', '--file', file, '--key', 'migrationStartedAt', '--value', '2026-12-17T10:01:00Z']);
+  run(JOURNAL, ['mark', '--file', file, '--key', 'migrationFinishedAt', '--value', '2026-12-17T10:20:00Z']);
+  run(JOURNAL, ['mark', '--file', file, '--key', 'seedFinishedAt', '--value', '2026-12-17T10:25:00Z']);
+  run(JOURNAL, ['fact', '--file', file, '--key', 'migrationCommandFamily', '--value', 'x']);
+  run(JOURNAL, ['fact', '--file', file, '--key', 'seedCommandFamily', '--value', 'y']);
+}
+function producerArgs(journal, out, pin = PIN_A) {
+  return ['--pin', pin, '--db', 'ctrl_db', '--journal', journal,
+    '--attestation', path.join(scratch, 'missing-att.json'), '--ci-gate', path.join(scratch, 'missing-ci.json'),
+    '--migration-log', path.join(scratch, 'missing-mig.log'), '--seed-log', path.join(scratch, 'missing-seed.log'),
+    '--out', out];
+}
+
+control('FM-C6', 'producer refuses when journal pin does not match --pin (FM-R1)', () => {
+  const f = path.join(scratch, 'c6.json');
+  buildValidJournal(f, PIN_B); // journal bound to a different pin
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c6-out')));
+  assert(r.status !== 0, 'producer accepted cross-pin journal');
+  assert(/does not match --pin/.test(r.stderr), `refusal does not name the pin mismatch: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C7', 'producer refuses v1 flat journals — schema gate', () => {
+  const f = path.join(scratch, 'c7.json');
+  fs.writeFileSync(f, JSON.stringify({ pin: PIN_A, startedAt: '2026-12-17T10:00:00Z' }));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c7-out')));
+  assert(r.status !== 0, 'producer accepted a v1 self-attested journal');
+  assert(/freeze-execution-journal\/2/.test(r.stderr), 'refusal does not name the schema requirement');
+});
+
+control('FM-C8', 'producer refuses mutated journal (hash chain verified before use)', () => {
+  const f = path.join(scratch, 'c8.json');
+  buildValidJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  j.entries[0].value = '2026-12-17T09:00:00Z';
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c8-out')));
+  assert(r.status !== 0, 'producer consumed a mutated journal');
+  assert(/chain broken/.test(r.stderr), `refusal does not name the chain break: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C9', 'producer refuses missing machine witnesses for certification facts (FM-R2)', () => {
+  const f = path.join(scratch, 'c9.json');
+  buildValidJournal(f, PIN_A); // operator facts only — no witnesses at all
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c9-out')));
+  assert(r.status !== 0, 'producer accepted journal without machine witnesses');
+  assert(/machine-witnessed/.test(r.stderr), `refusal does not name the witness requirement: ${r.stderr.slice(0, 200)}`);
+});
+
+// full valid-chain fixture WITH machine witnesses — replicates the v2 chain
+// construction exactly so the producer's upstream gates pass and the specific
+// refusal under test is what fires. witness integration against live git/db is
+// separately proven by the live smoke; these controls isolate producer logic.
+function buildWitnessedJournal(file, pin) {
+  const entries = [];
+  const add = (key, value, witness) => {
+    const entry = {
+      seq: entries.length + 1, key, value,
+      recordedAt: new Date().toISOString(),
+      prevEntryHash: entries.length ? entries[entries.length - 1].entryHash : 'genesis',
+      witness
+    };
+    entry.entryHash = crypto.createHash('sha256').update(JSON.stringify({
+      seq: entry.seq, key: entry.key, value: entry.value, recordedAt: entry.recordedAt,
+      prevEntryHash: entry.prevEntryHash, witness: entry.witness
+    })).digest('hex');
+    entries.push(entry);
+  };
+  const machine = (kind) => ({ type: 'machine', kind, command: 'fixture', observed: {} });
+  add('startedAt', '2026-12-17T10:00:00Z', { type: 'operator-annotation' });
+  add('migrationStartedAt', '2026-12-17T10:01:00Z', { type: 'operator-annotation' });
+  add('migrationFinishedAt', '2026-12-17T10:20:00Z', { type: 'operator-annotation' });
+  add('seedFinishedAt', '2026-12-17T10:25:00Z', { type: 'operator-annotation' });
+  add('migrationCommandFamily', 'x', { type: 'operator-annotation' });
+  add('seedCommandFamily', 'y', { type: 'operator-annotation' });
+  add('checkoutCleanAtStart', true, machine('checkout-clean'));
+  add('dbAbsentAtInit', true, machine('db-absent'));
+  add('dbPresentAfterProvisioning', true, machine('db-present'));
+  add('serverAppEnv', 'staging', machine('server-app-env'));
+  fs.writeFileSync(file, JSON.stringify({
+    schema: 'freeze-execution-journal/2', pin, dbName: 'ctrl_db',
+    createdAt: new Date().toISOString(), entries
+  }));
+}
+
+control('FM-C10', 'producer refuses a non-empty output directory — never overwrites or merges (FM-R3/R4)', () => {
+  const f = path.join(scratch, 'c10.json');
+  buildWitnessedJournal(f, PIN_A);
+  const out = path.join(scratch, 'c10-out');
+  fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, 'provisioning-transcript.json'), '{"stale":true}');
+  const r = run(PRODUCER, producerArgs(f, out));
+  assert(r.status !== 0, 'producer merged into non-empty output');
+  assert(/non-empty/.test(r.stderr), 'refusal does not name the non-empty doctrine');
+  assert(fs.readFileSync(path.join(out, 'provisioning-transcript.json'), 'utf8') === '{"stale":true}', 'pre-existing output was modified — overwrite protection failed');
+});
+
+control('FM-C11', 'producer refuses when psql executable is not explicitly configured (FM-R5)', () => {
+  const f = path.join(scratch, 'c11.json');
+  buildWitnessedJournal(f, PIN_A);
+  const env = { ...process.env };
+  delete env.UAT_PSQL_BIN;
+  const r = spawnSync(process.execPath, [PRODUCER, ...producerArgs(f, path.join(scratch, 'c11-out'))], { encoding: 'utf8', timeout: 120000, env });
+  assert(r.status !== 0, 'producer ran without explicit psql configuration — host fallback present');
+  assert(/never a host-user|prohibited|explicitly/.test((r.stderr || '')), 'refusal does not name the explicit-configuration doctrine');
+});
+
+// ---------- summary ----------
+const passed = results.filter((r) => r.pass).length;
+console.log(`\n${passed}/${results.length} controls pass`);
+fs.rmSync(scratch, { recursive: true, force: true });
+process.exit(passed === results.length ? 0 : 1);

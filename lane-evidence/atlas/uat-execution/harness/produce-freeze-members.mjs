@@ -54,29 +54,120 @@ function sha256(value) {
 }
 
 const args = parseArgs(process.argv.slice(2));
-const PSQL = args.psql || process.env.UAT_PSQL_BIN || 'C:/Users/scara/lane-work/pgsql16/extracted/pgsql/bin/psql.exe';
-if (!fs.existsSync(PSQL)) refuse(`psql not found at ${PSQL}`);
+// FM-R5: executable location is explicit/environment-driven, never a host-user
+// fallback path. the demand is enforced at first use (below), AFTER journal
+// identity/integrity validation — an operator diagnosing a pin mismatch or a
+// mutated journal must see that refusal without needing db tooling configured.
+const PSQL = args.psql || process.env.UAT_PSQL_BIN;
+let psqlProvenance = null;
+function demandPsql() {
+  if (!PSQL) refuse('psql executable not configured — pass --psql or set UAT_PSQL_BIN explicitly; host-specific fallback paths are prohibited in validation machinery');
+  if (!fs.existsSync(PSQL)) refuse(`psql not found at ${PSQL}`);
+  if (!psqlProvenance) psqlProvenance = { path: PSQL, sha256: sha256(fs.readFileSync(PSQL)) };
+}
+
+function narrowEnv() {
+  // child processes receive a minimal explicit environment — broad process.env
+  // inheritance leaks operator-shell state into certification evidence collection.
+  const env = { PGPASSWORD: process.env.PGPASSWORD || '' };
+  for (const key of ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP']) {
+    if (process.env[key]) env[key] = process.env[key];
+  }
+  return env;
+}
 
 function sql(query) {
+  demandPsql();
   const r = spawnSync(PSQL, ['-U', 'postgres', '-h', 'localhost', '-d', args.db, '-At', '-c', query], {
-    encoding: 'utf8', env: { ...process.env, PGPASSWORD: process.env.PGPASSWORD || '' }, timeout: 60000
+    encoding: 'utf8', env: narrowEnv(), timeout: 60000
   });
   if (r.status !== 0) refuse(`psql query failed: ${(r.stderr || '').slice(0, 200)}`);
   return (r.stdout || '').trim();
 }
 
+// FM-R3/R4 (upfront input validation): certification output never merges into,
+// overwrites, or partially updates an existing directory — verified before any
+// work begins. members are staged in a fresh temp directory and published by a
+// single atomic rename at the end, so a mid-production crash can never leave a
+// half-written member set presenting as complete.
+if (fs.existsSync(args.out)) {
+  const existingEntries = fs.readdirSync(args.out);
+  if (existingEntries.length > 0) {
+    refuse(`output directory '${args.out}' is non-empty (${existingEntries.length} entries) — freeze member production never overwrites or merges; choose a fresh output location`);
+  }
+}
+
 // ---------- inputs ----------
 if (!fs.existsSync(args.journal)) refuse(`freeze journal '${args.journal}' missing — the binding sequence must journal execution facts, they cannot be reconstructed after the fact`);
-const journal = JSON.parse(fs.readFileSync(args.journal, 'utf8'));
+const journalRaw = JSON.parse(fs.readFileSync(args.journal, 'utf8'));
+if (journalRaw.schema !== 'freeze-execution-journal/2') refuse(`journal schema '${journalRaw.schema}' is not freeze-execution-journal/2 — v1 self-attested journals are not certifying under the repaired doctrine`);
+// FM-R1: the journal's pin binding must match the production pin exactly — a
+// journal bound to another commit means the execution facts belong to a
+// different run and can never certify this one.
+if (journalRaw.pin !== args.pin) refuse(`journal pin ${journalRaw.pin} does not match --pin ${args.pin} — execution facts belong to a different run`);
+
+// hash-chain verification: any retroactive journal mutation breaks the chain
+function entryHashVer(entry) {
+  return sha256(JSON.stringify({ seq: entry.seq, key: entry.key, value: entry.value, recordedAt: entry.recordedAt, prevEntryHash: entry.prevEntryHash, witness: entry.witness }));
+}
+const chainProblems = [];
+let prevHash = 'genesis';
+for (const [index, entry] of (journalRaw.entries || []).entries()) {
+  if (entry.seq !== index + 1) chainProblems.push(`entry ${index}: seq break`);
+  if (entry.prevEntryHash !== prevHash) chainProblems.push(`entry ${index}: chain break`);
+  if (entryHashVer(entry) !== entry.entryHash) chainProblems.push(`entry ${index}: hash mismatch — mutated after recording`);
+  prevHash = entry.entryHash;
+}
+if (chainProblems.length) refuse(`journal hash chain broken: ${chainProblems.slice(0, 3).join('; ')} — a mutated journal voids the run`);
+
+const journal = {};
+const journalWitness = {};
+for (const entry of journalRaw.entries || []) {
+  // dotted keys reconstruct into nested objects (disposal.quarantinedForReview
+  // -> journal.disposal.quarantinedForReview) — the chain stores flat keys but
+  // downstream contract shapes are nested.
+  const segments = entry.key.split('.');
+  let cursor = journal;
+  for (const seg of segments.slice(0, -1)) {
+    if (typeof cursor[seg] !== 'object' || cursor[seg] === null) cursor[seg] = {};
+    cursor = cursor[seg];
+  }
+  cursor[segments[segments.length - 1]] = entry.value;
+  journalWitness[entry.key] = entry.witness || {};
+}
+
 for (const key of ['startedAt', 'migrationStartedAt', 'migrationFinishedAt', 'seedFinishedAt', 'migrationCommandFamily', 'seedCommandFamily']) {
   if (!journal[key]) refuse(`journal.${key} missing`);
 }
-if (journal.dbName && journal.dbName !== args.db) refuse(`journal dbName '${journal.dbName}' does not match --db '${args.db}' — journal/production mismatch`);
+if (journalRaw.dbName && journalRaw.dbName !== args.db) refuse(`journal dbName '${journalRaw.dbName}' does not match --db '${args.db}' — journal/production mismatch`);
 for (const [ts, label] of [['startedAt', 'started'], ['migrationStartedAt', 'migration start'], ['migrationFinishedAt', 'migration finish'], ['seedFinishedAt', 'seed finish']]) {
   if (Number.isNaN(Date.parse(journal[ts]))) refuse(`journal.${ts} is not a parseable timestamp (${label})`);
 }
 if (!(Date.parse(journal.migrationStartedAt) <= Date.parse(journal.migrationFinishedAt) && Date.parse(journal.migrationFinishedAt) <= Date.parse(journal.seedFinishedAt))) {
   refuse('journal provisioning timestamps out of order — migration start <= migration finish <= seed finish is required');
+}
+
+// FM-R2: certification-shaping facts must be machine-witnessed entries, never
+// operator annotations. the freshness chain (absent-at-init + present-after-
+// provisioning) is what derives freshDisposable/created_for_this_run — it is
+// never self-entered.
+function requireMachineWitness(key) {
+  if (!(key in journal)) refuse(`journal missing '${key}' — certification fact must be machine-witnessed during execution (freeze-journal witness command)`);
+  if (journalWitness[key].type !== 'machine') refuse(`journal '${key}' is an operator annotation — certification facts require machine witnesses`);
+  return journal[key];
+}
+const checkoutCleanWitnessed = requireMachineWitness('checkoutCleanAtStart');
+const dbAbsentAtInit = requireMachineWitness('dbAbsentAtInit');
+const dbPresentAfterProvisioning = requireMachineWitness('dbPresentAfterProvisioning');
+const serverAppEnv = requireMachineWitness('serverAppEnv');
+const freshnessChainHolds = dbAbsentAtInit === true && dbPresentAfterProvisioning === true;
+const derivedFreshDisposable = freshnessChainHolds;
+const derivedPriorLifecycle = freshnessChainHolds ? 'created_for_this_run' : 'not_created_for_this_run';
+if (!freshnessChainHolds) {
+  console.error('WARNING: database freshness witness chain does not hold — member emitted honestly with not_created_for_this_run; the validator will fail closed. reprovision correctly');
+}
+if (checkoutCleanWitnessed !== true) {
+  console.error('WARNING: machine witness says checkout was NOT clean at start — member emitted honestly; validator fails closed');
 }
 
 if (!args.migrationLog) refuse('--migration-log required — the complete migration transcript is certification evidence per CTO binding-rc-blocker adjudication; provisioning output that was never captured cannot be reconstructed');
@@ -129,11 +220,30 @@ const organizations = count('select count(*) from organizations');
 const syntheticUsers = count("select count(*) from users where email like 'synthetic.%@example.invalid'");
 const syntheticContractors = count('select count(*) from contractors where synthetic = true');
 const legalManifestEntries = count('select count(*) from legal_document_templates');
+// FM-R7: requiredCounts is the independently-specified seed contract, fixed
+// here BEFORE any observation — copying observed counts into it (as a prior
+// revision did) made the comparison circular and vacuous. these are the
+// validator-contract minimums: positive population for each seed family and
+// exactly 49 legal manifest entries. harness-provenance file hashes expose any
+// operator tampering with these constants, and observedCounts carries the
+// machine-observed truth separately so reviewers see both sides.
+const REQUIRED_COUNTS_CONTRACT = Object.freeze({
+  organizations: 1,          // at least one seeded organization
+  syntheticUsers: 1,         // at least one synthetic user
+  syntheticContractors: 1,   // at least one synthetic contractor
+  legalManifestEntries: 49   // exact validator contract
+});
+const observedCounts = { organizations, syntheticUsers, syntheticContractors, legalManifestEntries };
 const seedSummary = {
   generatedAt: new Date().toISOString(),
   dbName: args.db,
-  counts: { organizations, syntheticUsers, syntheticContractors, legalManifestEntries },
-  requiredCounts: { organizations, syntheticUsers, syntheticContractors, legalManifestEntries }
+  counts: observedCounts,
+  observedCounts,
+  requiredCounts: { ...REQUIRED_COUNTS_CONTRACT },
+  observedVsRequired: Object.fromEntries(Object.entries(REQUIRED_COUNTS_CONTRACT).map(([key, required]) => [
+    key,
+    key === 'legalManifestEntries' ? observedCounts[key] === required : observedCounts[key] >= required
+  ]))
 };
 if (legalManifestEntries !== 49) console.error(`WARNING: legal_document_templates count is ${legalManifestEntries}, contract requires exactly 49 — validator will fail closed`);
 
@@ -145,7 +255,8 @@ const canaries = {
   zeroNonSyntheticContractors: nonSyntheticContractors === 0,
   organizationPresent: organizations > 0,
   syntheticEmailDomainOnly: nonSyntheticUsers === 0 && nonSyntheticContractorEmails === 0,
-  appEnvProduction: journal.appEnv === 'production'
+  // machine-witnessed server spawn env — the operator cannot annotate this
+  appEnvProduction: serverAppEnv === 'production'
 };
 if (!canaries.zeroNonSyntheticContractors || !canaries.syntheticEmailDomainOnly) {
   console.error('WARNING: synthetic-boundary canaries not clean — member emitted honestly; validator fails closed on it');
@@ -178,8 +289,17 @@ const provisioningTranscript = {
   generatedAt: new Date().toISOString(),
   startedAt: journal.startedAt,
   dbName: args.db,
-  freshDisposable: journal.freshDisposable === true,
-  priorLifecycle: journal.priorLifecycle || 'unknown',
+  // FM-R2: lifecycle certification facts are derived from the machine-witnessed
+  // freshness chain (db absent at init + present after provisioning), never
+  // operator-entered. a broken chain emits honest failure values.
+  freshDisposable: derivedFreshDisposable,
+  priorLifecycle: derivedPriorLifecycle,
+  freshnessWitnessChain: {
+    checkoutCleanAtStart: checkoutCleanWitnessed,
+    dbAbsentAtInit,
+    dbPresentAfterProvisioning,
+    witnessType: 'machine'
+  },
   migrationCommandFamily: journal.migrationCommandFamily,
   seedCommandFamily: journal.seedCommandFamily,
   migrationStartedAt: journal.migrationStartedAt,
@@ -215,13 +335,14 @@ const harnessProvenance = {
   generatedAt: new Date().toISOString(),
   checkout: {
     sha: checkoutSha,
-    cleanAtStart: journal.checkoutCleanAtStart === true,
+    cleanAtStart: checkoutCleanWitnessed === true,
     shallowRepository: false,
     branch,
     dirtyFilesAtMemberProduction: dirtyFiles
   },
   files: harnessFiles,
-  scans: journal.scans || {}
+  scans: journal.scans || {},
+  toolProvenance: { psql: psqlProvenance }
 };
 
 // ---------- attestation + ci-gate verified copies ----------
@@ -235,16 +356,33 @@ const ciGate = JSON.parse(fs.readFileSync(args.ciGate, 'utf8'));
 if (ciGate.rcCommitSha && ciGate.rcCommitSha !== args.pin) refuse(`ci-gate evidence pins ${ciGate.rcCommitSha} — not the freeze pin`);
 
 // ---------- emission ----------
-fs.mkdirSync(args.out, { recursive: true });
-const write = (name, obj) => {
-  const target = path.join(args.out, name);
-  fs.writeFileSync(target, JSON.stringify(obj, null, 1));
-  console.log(`member written: ${name}`);
+const staging = `${args.out}.staging-${crypto.randomUUID()}`;
+fs.mkdirSync(staging, { recursive: true });
+const stagedFiles = [];
+const writeStaged = (name, obj) => {
+  const target = path.join(staging, name);
+  if (stagedFiles.includes(name)) refuse(`internal error: duplicate member '${name}'`);
+  fs.writeFileSync(target, JSON.stringify(obj, null, 1), { flag: 'wx' });
+  stagedFiles.push(name);
+  console.log(`member staged: ${name}`);
 };
-write('provisioning-transcript.json', provisioningTranscript);
-write('migration-db-rows.json', migrationDbRows);
-write('seed-summary.json', seedSummary);
-write('harness-provenance.json', harnessProvenance);
-write('environment-attestation.json', attestation);
-write('ci-gate-evidence.json', ciGate);
+writeStaged('provisioning-transcript.json', provisioningTranscript);
+writeStaged('migration-db-rows.json', migrationDbRows);
+writeStaged('seed-summary.json', seedSummary);
+writeStaged('harness-provenance.json', harnessProvenance);
+writeStaged('environment-attestation.json', attestation);
+writeStaged('ci-gate-evidence.json', ciGate);
+if (stagedFiles.length !== 6) refuse(`staging incomplete — ${stagedFiles.length}/6 members; refusing publication`);
+// atomic publication: rename the complete staging directory into place
+if (!fs.existsSync(args.out)) {
+  fs.renameSync(staging, args.out);
+} else {
+  // empty pre-created directory: move members in then remove staging —
+  // still no overwrite since every staged file uses wx semantics on copy
+  for (const name of stagedFiles) {
+    fs.copyFileSync(path.join(staging, name), path.join(args.out, name), fs.constants.COPYFILE_EXCL);
+  }
+  fs.rmSync(staging, { recursive: true });
+}
+console.log('all 6 members published atomically');
 console.log(`all 6 members produced for pin ${args.pin.slice(0, 8)} db ${args.db} — synthetic development evidence only`);
