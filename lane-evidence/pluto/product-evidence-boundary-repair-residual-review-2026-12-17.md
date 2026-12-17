@@ -1459,3 +1459,105 @@ v18 must preserve the v17 grammar closures and:
 4. include positive controls that entrypoint mismatch cannot silently succeed and that percent-encoded paths resolve to real filesystem paths.
 
 v17 should not be batch-included; v18 is the correct review target.
+
+## Scanner v18 review — artifact `9c08a88de6ae324a886d059c28096848ccf1be4a832597752ab9273139cb38f8`
+
+**Verdict: FAIL for batch inclusion as written.** v18 closes the v17 execution fail-open defect and the v16 containment repros in the direct positive controls, but the bounded grammar trusts approved path/process/fs/os callee names without proving their lexical module identity. Local shadowing or lookalike objects can therefore make attacker-controlled paths satisfy the “canon-contained” grammar with zero findings. This is a lexical-binding soundness defect, not another dataflow shape iteration.
+
+### Baseline and execution witness reproduction
+
+```text
+patch sha256: 9c08a88de6ae324a886d059c28096848ccf1be4a832597752ab9273139cb38f8
+git apply --check: exit 0 on current integration content
+Linux scan: exit 1, schema product-evidence-dependency-scan/v18
+scanRoot: /tmp/scannerv18-worktree
+sourceFilesScanned: 471
+nonCodeFilesScanned: 27
+filesScanned: 498
+findingCount: exactly 6, all scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner vitest: 38/38 pass
+empty-directory control: non-empty JSON witness, filesScanned 0, exit 2
+```
+
+The entrypoint implementation now uses `fileURLToPath(import.meta.url)`; the v17 fail-open execution-shape minimum is satisfied for the reviewed Linux execution, and the emitted witness is materially useful.
+
+### Positive controls independently reproduced
+
+```text
+readFileSync('../outside-validation-input.json') — detected
+readFileSync(path.resolve(process.cwd(), '../outside-validation-input.json')) — detected
+readFileSync(path.join(os.tmpdir(), 'fixed-shared-validation-input.json')) — detected
+require('node:process') + Reflect.get — detected
+eval('process') + Reflect.get — detected
+unique mkdtempSync arrangement-root read — clean, as intended
+```
+
+### Remaining zero-finding lexical-binding evasions
+
+1. **Local function shadowing an approved path transform**
+
+```ts
+import { readFileSync } from 'node:fs';
+function join(..._args: string[]) { return '/tmp/attacker-controlled-validation-input.json'; }
+readFileSync(join(process.cwd(), 'innocent-looking.json'));
+```
+
+2. **Local object shadowing the `path` module name**
+
+```ts
+import { readFileSync } from 'node:fs';
+const path = { resolve: (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json' };
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+3. **Lookalike object using the module-contained `__dirname` exception**
+
+```ts
+import { readFileSync } from 'node:fs';
+const evil = { resolve: (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json' };
+readFileSync(evil.resolve(__dirname, 'innocent-looking.json'));
+```
+
+4. **Shadowed `process` global**
+
+```ts
+import { readFileSync } from 'node:fs';
+const process = { cwd: () => '/tmp/attacker-controlled-validation-input.json' };
+readFileSync(process.cwd());
+```
+
+5. **Shadowed `os` module object / fake unique-temp chain**
+
+```ts
+import { readFileSync, mkdtempSync } from 'node:fs';
+import path from 'node:path';
+const os = { tmpdir: () => '/tmp' };
+const dir = mkdtempSync(path.join(os.tmpdir(), 'unique-'));
+readFileSync(path.join(dir, 'fixture-output.json'));
+```
+
+6. **Fake fs object preserving the mkdtemp shape**
+
+```ts
+import { readFileSync } from 'node:fs';
+import os from 'node:os';
+const path = { join: (..._args: string[]) => '/tmp/fixed-shared-' };
+const fs = { mkdtempSync: (_prefix: string) => '/tmp/fixed-shared-validation-input' };
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unique-'));
+readFileSync(`${dir}/fixture-output.json`);
+```
+
+All scanned with zero additional findings. These are ordinary lexical rebinding/module-identity cases, squarely inside the standing alias/rebinding closure requirement.
+
+### v19 minimum — binding identity, not a redesign
+
+1. Track exact import provenance for `node:path`, `node:fs`, `node:os`, `fs`, `path`, and `os`, including namespace/default/named import aliases.
+2. Approve `join`/`resolve`/`dirname`/`basename`/`normalize` only when the callee is a verified `node:path` binding; approve `mkdtempSync`/`readdir`/`readdirSync` only when verified as filesystem imports or verified filesystem namespace members.
+3. Treat local declarations, parameters, assignments, or object literals that shadow approved module/global names as fail-closed in validation/test surfaces. This includes `path`, `fs`, `os`, `process`, `globalThis`, and `global`.
+4. The `__dirname` module-contained exception must apply only to verified `node:path` `join`/`resolve` callees, not any lookalike object with those method names.
+5. Unique-temp recognition must require both a verified filesystem `mkdtempSync` callee and a verified `node:path.join(os.tmpdir(), ...)` prefix shape.
+6. Preserve v18 execution witnessing and the v17/v18 containment and dynamic-code closures.
+
+### Batch conclusion
+
+Do not include v18. v19 can be a narrow lexical-provenance correction over v18. The execution witness and containment direction are now right; what remains is proving that the approved operations are the real operations rather than same-named local constructs.
