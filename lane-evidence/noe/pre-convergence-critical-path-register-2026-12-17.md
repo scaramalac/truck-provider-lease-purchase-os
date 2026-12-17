@@ -4,7 +4,7 @@
 
 | Item | Owner | Status | Required closure evidence |
 |---|---|---|---|
-| 0248 escrow catch-binding repair | Arsen; Viktor/Alva verifiers | **implemented and multiply corroborated** — Arsen/Gino/Noe/Pluto/Security positive; exact-candidate heavy validation still pending | Viktor/Alva exact-commit re-probes, binding-UAT concurrent-race evidence at next pin, fresh-chain machine-green output |
+| 0248 escrow catch-binding repair | Arsen; Viktor/Alva verifiers | **implemented and multiply corroborated** — Arsen/Gino/Noe/Pluto/Security/Angel positive; exact-candidate heavy validation still pending | remaining assigned verifier evidence as applicable, binding-UAT concurrent-race evidence at next pin, fresh-chain machine-green output, final binding database provisioned fresh rather than reused canonical fixture |
 | 0136 legal index retention | Arsen/migration steward | **ruled retain unchanged**; execution folded into convergence migration repair | file present unchanged in converged migration chain; hash lineage matches approved canon |
 | 0136 signature-envelope immutability renumber | Arsen/migration steward | **open critical-path implementation**; CTO ruled retain-but-renumber before convergence; `0155` observed free but not finally selected | byte-identical/content-approved forward migration, dependency/order verification, strict planner acceptance, seed passes, ported non-vacuous legal-lifecycle immutability probe green |
 | migration manifest machinery | CI Doctor/QA per CTO | **open**; doctrine reconciled at Noe `b626d13`: no static array regeneration over dynamic test | machine manifest/drift detector or equivalent certification evidence; dynamic `database-foundation` reconciliation green on fresh+upgrade paths |
