@@ -249,7 +249,7 @@ function mergeSideProductCommits(commit) {
   return productTouching;
 }
 function parseFreezeWindow(commits24h) {
-  const ctoFiles = listFiles('lane-evidence/cto').filter((f) => f.endsWith('.md') && /freeze|re-pin|lift/i.test(f));
+  const ctoFiles = listFiles('lane-evidence/cto').filter((f) => f.endsWith('.md'));
   const rulings = [];
   const ratified = new Set();
   const conditionalRatified = new Set();
@@ -261,6 +261,9 @@ function parseFreezeWindow(commits24h) {
     if (/ratified as exemption/i.test(content)) for (const m of content.matchAll(/\b[0-9a-f]{7,40}\b/gi)) ratified.add(m[0]);
     for (const line of content.split('\n')) {
       if (/freeze breach recorded|repair-forward/i.test(line)) for (const m of line.matchAll(/\b[0-9a-f]{7,40}\b/gi)) repairForward.add(m[0]);
+      if (/gate-c reanchor/i.test(line) && /correct repair-forward|acknowledged as correct/i.test(line)) {
+        for (const c of commits24h) if (/gate-c.*reanchor|reanchor.*gate-c/i.test(c.subject)) repairForward.add(c.sha);
+      }
       if (/conditionally ratified/i.test(line)) for (const m of line.matchAll(/\b[0-9a-f]{7,40}\b/gi)) conditionalRatified.add(m[0]);
     }
     const head = content.split('\n').slice(0, 10).join('\n');
