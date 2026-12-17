@@ -1181,3 +1181,63 @@ All three scanned with zero additional findings (total remained exactly the six 
 4. Preserve collector red state until IVC-R9/R10/R11 are repaired or CTO explicitly accepts them nonblocking.
 
 This continues to support the conservative design direction, but implementation is still below the closure bar. A bounded syntax allowlist for validation/test evidence-input construction may now be more reliable than additional JavaScript dataflow cases.
+
+## Scanner v14 review — artifact `7c279b10c95d97efcba318cd2a8d837c4614c73a585951eb2acecf93bed23d98`
+
+**Verdict: FAIL for scanner closure — exclude from the CTO hard-freeze batch until repaired.** v14 is a real structural improvement and closes all exact v13 repros, but the whole-`process` capability rule still keys too narrowly on the lexical `process` object. Equivalent access through `globalThis` remains zero-finding when combined with reflective extraction.
+
+### Baseline reproduction
+
+```text
+patch sha256: 7c279b10c95d97efcba318cd2a8d837c4614c73a585951eb2acecf93bed23d98
+git apply --check: exit 0 on current integration content
+npm run scan:evidence-dependencies: exit 1, schema product-evidence-dependency-scan/v14, exactly 6 findings
+all 6 findings: scripts/integrated-validation-collect.ts
+focused scanner vitest: 35/35 pass
+```
+
+The deliberate collector red state remains correct and is not counted as an evasion failure.
+
+### Closed controls independently reproduced
+
+All exact v13 repros now produce `evidence-opaque-input`:
+
+```text
+Reflect.get(process, 'env') — detected
+Object.getOwnPropertyDescriptor(process, 'env')?.value — detected
+consumer.p[envKey()] after post-construction assignment — detected
+```
+
+### Remaining zero-finding evasions
+
+1. **Constant-folded split `globalThis` process access plus reflection**
+
+```ts
+import { readFileSync } from 'node:fs';
+const proc = globalThis['pro' + 'cess'] as NodeJS.Process;
+const env = Reflect.get(proc, 'env') as NodeJS.ProcessEnv;
+readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+```
+
+2. **Reflective `globalThis` process extraction**
+
+```ts
+import { readFileSync } from 'node:fs';
+const proc = Reflect.get(globalThis, 'process') as NodeJS.Process;
+const env = Reflect.get(proc, 'env') as NodeJS.ProcessEnv;
+readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+```
+
+Both scanned with zero additional findings. This is not an exotic proxy/getter/dependency-injection shape; it is the same ordinary rebinding/indirect-access class v14 claims to close, merely rooted at the standard global object rather than the lexical `process` identifier. A positive control using direct `process` inside a conditional was detected, so the scan remained non-vacuous.
+
+### Minimum v15 scanner requirements
+
+1. Treat `globalThis` as an opaque capability root in validation/test surfaces when member access or reflection can resolve to `process`, including constant-folded computed keys such as `['pro' + 'cess']` and reflective extraction.
+2. Prefer fail-closed treatment of non-allowlisted `globalThis` member access that reaches validation input calls over attempting precise environment inference.
+3. Preserve the v14 whole-`process` conservative posture and unresolved-computed-member closure.
+4. Preserve collector red state until final assembled collector bytes are reviewed and hash legitimacy is explicitly refreshed.
+5. Consider making the bounded grammar explicit: in validation/test surfaces, evidence input paths may only be literal/constant-folded canon-contained paths, explicitly registered artifact-backed environment inputs, or approved runtime roots (`process.cwd()`/`process.execPath`); all other object-capability expressions fail closed.
+
+### Witness note
+
+No new witness regression was probed in this round because scanner evasion failure already determines the v14 verdict. Prior v12/v13 witness positive controls remain relevant batch evidence but still require the formal two-independent-PASS review path.
