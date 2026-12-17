@@ -446,3 +446,6 @@
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - WARNING: `pluto` entered idle (was active), age 21m, last activity 2026-12-17T13:33:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-17T14:00:11.270Z
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-17T13:38:25.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
