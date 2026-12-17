@@ -123,3 +123,21 @@ Abandon positions #34–#40 as a literal serial train, extract small canonical b
 Immediate posture remains halt/freeze. Do not merge #35–#40 from the current cascade graph.
 
 First decision required is scope: whether CTO intentionally chooses collapsed-batch semantics despite wrong-parent/future leakage. If not, use forward corrective restoration (Option B) rather than destructive reset. In either path, signature `0136` canonical necessity must be adjudicated before any further signature-chain merge, because the answer determines whether the leaked content is merely out-of-order or affirmatively unwanted.
+
+## 7. Additional final-convergence blocker: both `0136` variants are absent from integration canon
+
+Independent of the wrong-parent fault, current `main` now carries exactly two product files that are absent from integration canon tip:
+
+- `0136_legal_audit_export_event_index.sql`
+- `0136_signature_envelope_document_immutability.sql`
+
+Machine check at integration canon tip finds neither `legal_workflow_events_org_created_id_idx` nor `enforce_signature_envelope_document_immutability` in `db/migrations`, `lib`, or `tests`. Current `main` has both files. Because the remaining train merges are additive, merging #35–#41 will not remove either file.
+
+Therefore even a perfectly executed forward train cannot converge byte-for-byte to existing integration canon unless CTO/migration steward explicitly either:
+
+1. retains one or both `0136` migrations as new canon (with renumbering as needed), or
+2. removes/explicitly closes out one or both in corrective forward repair.
+
+This was predicted in the original consolidation plan as the omitted-variant resurrection risk. It is no longer hypothetical for the legal index: `0136_legal_audit_export_event_index.sql` has already been resurrected into `main` through #23. The signature variant then entered early through the #34 wrong-parent leak.
+
+This does not decide either migration's necessity. It means the final integrated tree requires explicit migration-canon adjudication; final validation alone cannot infer which omission/resurrection was intentional.
