@@ -93,3 +93,7 @@ Status: active. CTO ratified scanner v21 capability-containment design (namespac
 ## 2026-12-17T16:17:25Z — scanner v22 canonized; freeze 7.5h clean
 
 Status: active. Scanner v22 evidence proposal canonized, Pluto claimed review; v21 residual was implementation-depth not design. Quiet convergent cycle; freeze 7.5h continuous clean. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-17T16:44:47Z — synthetic-email sweep candidate canonized; final blocking gap in review
+
+Status: active. Synthetic-email sweep candidate canonized - the sole remaining blocking batch gap now has a staged candidate in review. Scanner v22 under Pluto review. Viktor amended CI-CN to FAIL after end-to-end reproduction. RT-G24V-01 semantic review in flight. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.

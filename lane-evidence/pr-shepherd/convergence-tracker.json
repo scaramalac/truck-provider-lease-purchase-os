@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T16:17:25Z",
+  "generatedAt": "2026-12-17T16:44:47Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "0c182ebe4ef47d2336c97a0991a1eee52d916296",
+    "originIntegration": "4825aeba136d37eaeedb330451b7d973283ed2b6",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -71,7 +71,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "Quiet convergent cycle; freeze 7.5h+ continuous clean. Scanner v22 evidence proposal canonized - Pluto claimed review; v21 residual assessed by Angel as implementation-depth not design (recursive-member FAIL closed toward v22). CI-CN fully closed. RT-G24V-01 repair staged with reviews in flight. Synthetic-email sweep remains blocking gap. No new CTO rulings."
+      "batchAdjudication": "SYNTHETIC-EMAIL SWEEP CANDIDATE CANONIZED - the sole remaining blocking gap is now in review. Scanner v22 under Pluto adversarial review (named capability export). Viktor amended CI-CN PASS to FAIL again after ci-doctor reproduced CN-1/2/3 end-to-end findings - canonical-name emission machinery still iterating. RT-G24V-01: G24 canon exclusion rationale published for Pluto semantic review, Alva PASS absorbed. No new CTO rulings."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -106,12 +106,12 @@
       },
       {
         "item": "Gate-C arrangement-helper scanner residuals",
-        "status": "[batch candidate] GM-R3-v4 FAILed on dynamic-key residual (CI Doctor) - v5 iteration expected; CI-CN-1 injection closure decisively verified by Angel adversarial sourcing test; Viktor CI-CN OBS closure PASS 13/13+5/5; scan-373 semantic review claimed by Noe",
+        "status": "[batch candidate] CI-CN canonical-name emission machinery FAILed end-to-end again (ci-doctor CN-1/2/3 reproduced; Viktor amended PASS to FAIL) - repair iteration continuing; scan-373 semantic review claimed by Noe",
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
         "item": "product/evidence scanner v22 adjudication",
-        "status": "v21 recursive-member residual FAILed in Pluto review - Angel assesses implementation-depth residual not design failure (CTO-ratified capability-containment design stands); v22 evidence proposal canonized, Pluto claimed review; iteration continues off-branch batch-only",
+        "status": "v22 under active Pluto adversarial review (named capability export scope); batch manifest refreshed for v22; iteration continues off-branch",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -136,7 +136,7 @@
       }
     ],
     "requiredFinalSequence": [
-      "Complete sole remaining blocking gap: synthetic-email sweep (product-engineer assigned, universal @example.invalid).",
+      "Synthetic-email sweep candidate CANONIZED and in review - completes final blocking gap if approved; QA canary verification end-to-end post-repair.",
       "RT-G24V-01 repair STAGED (54/54 verified patch, canon/hash-bound applicability derivation + CLI wiring); Alva second review claimed; joins batch per CTO sequencing rule.",
       "Scanner v18/v19 candidate passes Pluto review; FM-V3/V4 hardening second PASS if included; migration-EOL v2 independent review + authorized DB replay; scan-373 semantic adjudication.",
       "Exactly ONE batch landing: staged branch, two independent pre-landing PASS reviews, single commit; Gate-C artifact byte-restore to dbd82d88 executed and verified post-landing.",
@@ -150,7 +150,7 @@
         "A-preconditions": {
           "status": "BLOCKED",
           "items": {
-            "A1-freeze-residuals": "NEARLY CLOSED: batch-staged complete; settlement batch-include ratified; RT-G24V-01 repair ordered (binding-run blocker); scanner v18/v19 in adversarial review; sole remaining blocking gap is synthetic-email sweep assigned to product-engineer. SEM residuals and FM-V5 serverAppEnv remain as adjudicated/future items.",
+            "A1-freeze-residuals": "FINAL GAP IN REVIEW: synthetic-email sweep candidate canonized - all blocking batch residuals now have staged candidates in review. CI-CN emission machinery FAILed again end-to-end; scanner v22 under review; RT-G24V-01 semantic review in flight",
             "A2-repin-binding-rc": "OPEN - certification path mechanically simplified by CTO: batch lands -> validation green at exact commit -> pin -> binding run; pin-time DB reprovision with transcript and universal @example.invalid synthetic estate rules stand",
             "A3-migration-drift-adjudication": "CLOSED - Arsen binding steward adjudication published: 0138 canon-complete (enhancement already in canon 0238, zero loss), 0140 migration_data_evidence machinery explicitly REJECTED (zero product consumers, enforcement already in canon original, preflights vacuous under fresh-provision doctrine); hash-chain lineage documented; C2 test-union coupling flagged (migration_data_evidence assertions must not survive union)",
             "A4-collector-input-decoupling": "REVIEW-COMPLETE as batch material: IVC-R9..R11 triple-PASSed (Pluto+Angel+Alva), subject to exact assembled-byte review and exact pack rerun",
@@ -191,18 +191,18 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T16:17:25Z",
+      "generatedAt": "2026-12-17T16:44:47Z",
       "allNineObservedOpen": true,
       "states": {
-        "132": "OPEN",
-        "72": "OPEN",
-        "105": "OPEN",
         "77": "OPEN",
+        "105": "OPEN",
         "136": "OPEN",
-        "42": "OPEN",
-        "114": "OPEN",
         "44": "OPEN",
-        "55": "OPEN"
+        "55": "OPEN",
+        "132": "OPEN",
+        "42": "OPEN",
+        "72": "OPEN",
+        "114": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
       "note": "No new CTO rulings this cycle. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
