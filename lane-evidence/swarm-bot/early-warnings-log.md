@@ -235,3 +235,9 @@
 - WARNING: `noe` entered idle (was active), age 23m, last activity 2026-12-17T10:55:12.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - WARNING: `pluto` entered idle (was active), age 20m, last activity 2026-12-17T10:58:04.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-17T10:55:50.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T11:24:08.583Z
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-17T11:02:18.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-17T11:02:52.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
