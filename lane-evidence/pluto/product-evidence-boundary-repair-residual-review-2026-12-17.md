@@ -789,3 +789,96 @@ Even if regenerated, the patch carries a validation-witness repair that is itsel
 5. Do not treat hash-bound allowances for collector/witness files as legitimacy while CTO disposition of post-forward-rule landings remains open.
 
 No implementation mutation was made by Pluto. Because the artifact is non-applicable, deeper semantic evasion probing of v8 is deferred until a regenerated applicable artifact is canonized.
+
+## Corrected scanner v8 review — artifact `909960de17f880101a23b4478357a76bd01f5e75c8fec0747b86300dd16f2e51`
+
+**Scanner-evasion verdict: FAIL for scanner closure — do not land.** Artifact legitimacy/CTO disposition is separately unresolved as Noe disclosed; this verdict is independently about evasion coverage and witness repair adequacy.
+
+### Baseline reproduction
+
+The corrected artifact applies cleanly to current integration content (`git apply --check` exit 0 at the reviewed tip). Independent patched-tree baseline:
+
+```text
+npm run scan:evidence-dependencies: exit 1, schema product-evidence-dependency-scan/v8, exactly 6 findings
+all 6 findings: scripts/integrated-validation-collect.ts (deliberate fail-closed collector legitimacy state)
+focused scanner vitest: 35/35 pass
+npx tsc --noEmit: exit 0
+npm run scan:host-paths: exit 0, 2212 tracked files
+npm run scan:secrets: exit 0, 2212 tracked files
+node --check scripts/validation-witness.mjs: exit 0
+```
+
+Noe's artifact-legitimacy framing is reproduced: the 6 collector findings are not counted as scanner-evasion failures.
+
+### Prior corrected-v7 repro results
+
+Four prior corrected-v7 repros now produce findings: direct process-parameter flow, function-returned environment flow, direct `.then` dynamic import, and await-promise dynamic import. However, the exact variable array-join repro remains undetected:
+
+```ts
+import { readFileSync } from 'node:fs';
+const parts = ['lane', 'evidence'];
+readFileSync(parts.join('-') + '/release-tester/probes.json', 'utf8');
+```
+
+Inline `['lane', 'evidence'].join('-')` is detected, but variable-bound array join is not. The exact zero-finding repro count therefore persists for the variable form.
+
+### New zero-finding evasions independently reproduced
+
+All of the following scanned with zero additional findings in validation-surface filenames; the helper in the dynamic-import cases really performs `readFileSync(path)`:
+
+1. **Object-wrapped process capability**
+
+```ts
+import { readFileSync } from 'node:fs';
+function consume(wrapper: { p: NodeJS.Process }) {
+  readFileSync(wrapper.p.env.EVIDENCE_ARTIFACT_PATH);
+}
+consume({ p: process });
+```
+
+2. **Destructured direct `.then` dynamic import**
+
+```ts
+import('./zzv8helper').then(({ loadArtifact }) => loadArtifact(process.env.EVIDENCE_ARTIFACT_PATH));
+```
+
+3. **Chained promise dynamic import** (partly disclosed as a limitation, but still an open validation-input flow)
+
+```ts
+import('./zzv8helper')
+  .then((helper) => Promise.resolve(helper))
+  .then((helper) => helper.loadArtifact(process.env.EVIDENCE_ARTIFACT_PATH));
+```
+
+These are not exotic reflection/proxy cases. They are ordinary JavaScript composition shapes inside the same local validation surface, so they are within the fail-closed requirement for indirect access, cross-file validation-input flow, and dynamic evidence input construction.
+
+### Validation-witness repair review
+
+Positive movement independently reproduced:
+
+```text
+outside /tmp output: exit 2, containment refusal
+../ traversal output: exit 2, containment refusal
+sibling metricx path: exit 2, containment refusal
+preexisting JSON output: exit 2, original file preserved
+host-path scan: pass
+secret scan: pass
+```
+
+The repair removes the hard-coded credential fallback, narrows child environment keys, records executable/generator/input provenance, and refuses ordinary overwrite before database work. This is substantial improvement.
+
+However, it is not yet closure:
+
+1. **Lexical containment can be bypassed by symlinked directories.** `lane-evidence/metric/zzlink` symlinked to `/tmp/zzoutside`; output `lane-evidence/metric/zzlink/escape.json` passed containment and proceeded to database access instead of refusing. Containment must resolve realpaths of existing output ancestors and fail closed on symlinks/unresolvable ancestors unless explicitly approved.
+2. **Overwrite refusal is check-then-rename, not atomic.** `existsSync` is checked before database work, but final `renameSync` can overwrite a file created after the check. Certification overwrite prohibition requires atomic no-replace publication or an equivalent serialized single-writer contract.
+3. **Partial markdown can remain if the process crashes between markdown rename and JSON rename.** Canonical JSON is written last, which is correct for consumers, but the emission contract should either tolerate/label noncanonical debris mechanically or use a staging directory with atomic batch publication.
+4. **Post-forward-rule procedure remains unresolved.** The witness repair is validation machinery and cannot land without independent PASS plus explicit CTO disposition of the original breach, partial `ee7e8cb8`, and the post-forward-rule scanner/witness package path.
+
+### Minimum v9/scanner requirements
+
+1. Close variable-bound array join constant propagation or fail closed when array-joined strings participate in evidence-path construction.
+2. Treat object/array/function-wrapped `process` or `process.env` capabilities as environment-capability flow; fail closed when their properties reach validation input filesystem/process calls.
+3. Cover destructured namespace callbacks in direct `.then` dynamic imports.
+4. Either cover chained promise composition or fail closed on any dynamic-import promise not immediately consumed in a recognized safe/unsafe shape.
+5. Preserve the deliberate artifact-legitimacy red state until CTO disposition; do not hash-refresh `71f74693` into legitimacy.
+6. Repair witness containment with realpath/symlink handling and atomic no-overwrite publication before any landing.
