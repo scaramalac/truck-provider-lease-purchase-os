@@ -608,8 +608,11 @@ function scanAndPublish(state) {
   }
   const localRows = Object.values(lanes).filter((r) => r.session);
   const idleLocal = localRows.filter((r) => (r.sessionAgeMs ?? Infinity) > IDLE_MINUTES * 60000);
-  if (localRows.length >= 5 && idleLocal.length / localRows.length >= 0.5) {
+  const idleRatio = localRows.length ? idleLocal.length / localRows.length : 0;
+  if (localRows.length >= 5 && idleRatio >= 0.5) {
     warnings.push({ kind: 'fleet', severity: 'critical', message: `fleet-wide session silence: ${idleLocal.length}/${localRows.length} local sessions idle >${IDLE_MINUTES}m; possible rate-limit/process death recurrence` });
+  } else if (localRows.length >= 5 && idleLocal.length >= 6 && idleRatio >= 1 / 3) {
+    warnings.push({ kind: 'fleet', severity: 'warning', message: `elevated fleet idleness: ${idleLocal.length}/${localRows.length} local sessions idle >${IDLE_MINUTES}m; watch for rate-limit/process degradation` });
   }
   for (const c of freezeWindow.unratifiedCommits ?? []) warnings.push({ kind: 'freeze', severity: (c.freezeStatus === 'unratified-product-touch' || c.freezeStatus === 'hard-freeze-violation') ? 'critical' : 'warning', message: c.freezeStatus === 'hard-freeze-violation' ? `${c.shortSha} landed on a frozen product surface after HARD FREEZE with no exemption channel: ${c.subject}` : `${c.shortSha} touched ${c.classification} during active freeze without detected ratification: ${c.subject}` });
   for (const c of freezeWindow.batchPendingCommits ?? []) warnings.push({ kind: 'freeze', severity: c.freezeStatus === 'batch-adjudicated-split-artifact-restore' || c.freezeStatus === 'batch-adjudicated-revert' ? 'critical' : 'warning', message: `${c.shortSha} is batch-adjudicated as ${c.freezeStatus}; action/review must flow through the single pre-reviewed batch: ${c.subject}` });
@@ -653,7 +656,7 @@ function scanAndPublish(state) {
   outputs.set(`${OUT_PREFIX}/monitor-state.json`, `${JSON.stringify({ generatedAt: report.generatedAt, lanes: state.lanes, publish: state.publish ?? {}, freezeAttentionKeys, thresholds: report.thresholds, cadence: report.cadence }, null, 2)}\n`);
   try { outputs.set(`${OUT_PREFIX}/monitor.mjs`, readFileSync(fileURLToPath(import.meta.url), 'utf8')); } catch {}
   writeStageOutputs(outputs);
-  const urgent = transitions.some((t) => t.to !== 'active' && t.severity !== 'info') || warnings.some((w) => w.kind === 'fleet') || newFreezeAttention.length > 0;
+  const urgent = transitions.some((t) => t.to !== 'active' && t.severity !== 'info') || warnings.some((w) => w.kind === 'fleet' && w.severity === 'critical') || newFreezeAttention.length > 0;
   const lastSuccess = Date.parse(state.publish?.lastSuccessAt ?? 0) || 0;
   const nextRetry = Date.parse(state.publish?.nextRetryAt ?? 0) || 0;
   const due = now - lastSuccess >= PUBLISH_INTERVAL_SECONDS * 1000;
