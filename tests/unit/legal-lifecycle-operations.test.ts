@@ -76,6 +76,61 @@ describe('Phase 11 lifecycle exception operations', () => {
     });
   });
 
+  it('locks envelope document membership and hashes after preparation and terminal outcomes', async () => {
+    const organizationId = await firstOrganization();
+    const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
+    const setup = await systemDb(async (db) => {
+      const envelope = await envelopeForFixture(db, organizationId, fixture);
+      const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
+      await recordPackageIntent(db, {
+        organizationId,
+        signatureRequestId: envelope.signatureRequestId,
+        signatoryId: contractorRecipient.signatory_id,
+        documentInstanceIds: [fixture.required_document_instance_id],
+        typedLegalName: 'Synthetic Contractor Signer',
+        affirmativePackageIntent: true,
+        identityAssertion: true,
+        intentTextVersion: 'synthetic-package-intent-v1',
+        authenticationMethod: 'contractor_portal_authenticated_session',
+        actorType: 'contractor'
+      });
+      await createEmbeddedSigningSession(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId, signatureEnvelopeRecipientId: contractorRecipient.id, contractorId: fixture.contractor_id });
+      const evidence = await db.query<{ id: string; status: string; other_document_id: string }>(
+        `select sed.id,se.status,other.id other_document_id
+           from signature_envelope_documents sed
+           join signature_envelopes se on se.id=sed.signature_envelope_id and se.organization_id=sed.organization_id
+           join legal_required_document_instances other on other.organization_id=sed.organization_id and other.workflow_instance_id=se.workflow_instance_id and other.id<>sed.required_document_instance_id
+          where sed.organization_id=$1 and sed.signature_envelope_id=$2 limit 1`,
+        [organizationId,envelope.signatureEnvelopeId]
+      );
+      expect(evidence.rows[0]!.status).toBe('sent');
+      return { envelopeId: envelope.signatureEnvelopeId, envelopeDocumentId: evidence.rows[0]!.id, otherDocumentId: evidence.rows[0]!.other_document_id };
+    });
+
+    const insertAttempt = () => systemDb(async (db) => db.query(
+      `insert into signature_envelope_documents(organization_id,signature_envelope_id,required_document_instance_id,document_hash)
+       values($1,$2,$3,repeat('e',64))`,
+      [organizationId,setup.envelopeId,setup.otherDocumentId]
+    ));
+    await expect(insertAttempt()).rejects.toThrow(/immutable after envelope preparation/);
+    await expect(systemDb(async (db) => db.query(
+      `update signature_envelope_documents set document_hash=repeat('f',64) where organization_id=$1 and id=$2`,
+      [organizationId,setup.envelopeDocumentId]
+    ))).rejects.toThrow(/immutable after envelope preparation/);
+    await expect(systemDb(async (db) => db.query(
+      `delete from signature_envelope_documents where organization_id=$1 and id=$2`,
+      [organizationId,setup.envelopeDocumentId]
+    ))).rejects.toThrow(/immutable after envelope preparation/);
+
+    await systemDb(async (db) => cancelSyntheticSignatureEnvelope(db, { organizationId, signatureEnvelopeId: setup.envelopeId, reason: 'terminal immutability regression' }));
+    await expect(insertAttempt()).rejects.toThrow(/immutable after envelope preparation/);
+    const preserved = await systemDb(async (db) => db.query<{ count: string; hashes: string }>(
+      `select count(*)::text count,count(distinct document_hash)::text hashes from signature_envelope_documents where organization_id=$1 and signature_envelope_id=$2`,
+      [organizationId,setup.envelopeId]
+    ));
+    expect(preserved.rows[0]).toMatchObject({ count: '1', hashes: '1' });
+  });
+
   it('cancels an incomplete synthetic package without touching completed evidence', async () => {
     const organizationId = await firstOrganization();
     const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
