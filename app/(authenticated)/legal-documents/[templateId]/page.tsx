@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { Card, DataTable, Pill, inputClass, buttonClass } from '@/components/ui/primitives';
+import { Card, DataTable, Pill, inputClass, buttonClass, MetricCard, PageHeader, secondaryButtonClass } from '@/components/ui/primitives';
+import { FileCheck2, FileWarning, FolderGit2, GitCompareArrows } from 'lucide-react';
 import { recordLegalDocumentApprovalAction } from '@/lib/actions/legal-documents';
+import { legalRedlineSlugs } from '@/lib/legal-document-access';
 
 type Section = { heading: string; body: string };
 
@@ -44,31 +46,44 @@ export default async function LegalDocumentDetailPage({ params, searchParams }: 
   });
   if (!data) notFound();
   const document = data.template;
+  const hasHtmlRedline = (await legalRedlineSlugs('html')).has(document.slug);
+  const hasDocxRedline = (await legalRedlineSlugs('docx-text')).has(document.slug);
   const sections = (document.source_sections ?? []) as Section[];
   const combinedText = sections.map((section) => `${section.heading}\n${section.body}`).join('\n');
   const placeholderCount = (combinedText.match(/BUSINESS INPUT REQUIRED|\[____\]|____/g) ?? []).length;
   const counselBlockers = (combinedText.match(/COUNSEL REVIEW REQUIRED|EXECUTION BLOCKED/g) ?? []).length;
+  const executionBlockers = data.decisions.rows.filter((row) => row.execution_blocking && !['resolved', 'not_applicable'].includes(row.status)).length;
+  const missingDependencies = data.dependencies.rows.filter((row) => row.validation_status !== 'present').length;
   const canApprove = context.permissions.has('contracts.counsel_approve') || context.permissions.has('contracts.business_approve') || context.permissions.has('integrations.manage');
   return <div className="space-y-6">
-    <div className="flex flex-wrap items-start justify-between gap-4">
-      <div><Pill tone="amber">pending counsel/business approval — not for signature</Pill><h1 className="mt-3 text-3xl font-bold">{document.title}</h1><p className="mt-2 text-sm text-muted">{document.document_identifier} · {document.category} · {document.version}</p></div>
-      <div className="flex flex-wrap gap-2"><Link className="rounded-lg border border-border px-3 py-2 text-sm" href="/legal-documents">Back to library</Link><a className={buttonClass} href={`/api/legal-documents/version/${document.version_id}/docx`}>DOCX</a><a className={buttonClass} href={`/api/legal-documents/version/${document.version_id}/pdf`}>PDF</a></div>
-    </div>
+    <PageHeader
+      eyebrow={<Pill tone="amber">pending counsel/business approval — not for signature</Pill>}
+      title={document.title}
+      description={`${document.document_identifier} · ${document.category} · ${document.version}. Formal agreement formatting is preserved in generated HTML, DOCX and PDF artifacts.`}
+      actions={<div className="flex flex-wrap gap-2"><Link className={secondaryButtonClass} href="/legal-documents">Back to library</Link><a className={secondaryButtonClass} href={`/api/legal-documents/version/${document.version_id}/html`} target="_blank" rel="noreferrer">Full-screen preview</a><a className={buttonClass} href={`/api/legal-documents/version/${document.version_id}/docx`}>DOCX</a><a className={buttonClass} href={`/api/legal-documents/version/${document.version_id}/pdf`}>PDF</a></div>}
+    />
     {query.approvalRecorded ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Approval decision recorded. This does not execute an agreement or waive unresolved legal gates.</div> : null}
     {query.approvalError ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">Approval could not be recorded. Complete all required fields with an authorized role.</div> : null}
-    <div className="grid gap-4 lg:grid-cols-4">
-      <Card title="Version integrity"><div className="space-y-2 text-sm"><div>Status: <Pill tone="amber">{document.counsel_review_status}</Pill></div><code className="block text-xs">HTML {document.html_sha256}</code><code className="block text-xs">DOCX {document.docx_sha256}</code><code className="block text-xs">PDF {document.pdf_sha256}</code></div></Card>
-      <Card title="Required input validation"><div className="text-3xl font-bold">{placeholderCount}</div><p className="mt-2 text-xs text-muted">transaction-specific blanks or required business inputs detected; execution remains blocked</p></Card>
-      <Card title="Counsel blockers"><div className="text-3xl font-bold">{counselBlockers}</div><p className="mt-2 text-xs text-muted">explicit review/execution-blocking markers in authoritative content</p></Card>
-      <Card title="Redlines"><div className="mt-2 flex flex-col gap-2 text-sm"><a className="text-primary" href={`/api/legal-documents/template/${document.id}/redline?format=html`}>HTML redline diff</a><a className="text-primary" href={`/api/legal-documents/template/${document.id}/redline?format=docx`}>DOCX-text redline diff</a></div></Card>
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <MetricCard label="Version integrity" value={document.version} detail={<span><Pill tone="amber">{document.counsel_review_status}</Pill><span className="mt-2 block text-[11px] text-muted">HTML SHA {document.html_sha256.slice(0, 12)}…</span></span>} tone="violet" icon={<FolderGit2 className="h-5 w-5" />} />
+      <MetricCard label="Required inputs" value={placeholderCount} detail="transaction blanks/required inputs keep execution blocked" tone={placeholderCount ? 'amber' : 'green'} icon={<FileWarning className="h-5 w-5" />} />
+      <MetricCard label="Execution blockers" value={executionBlockers + counselBlockers} detail={`${executionBlockers} decision-register · ${counselBlockers} authoritative-content markers`} tone="red" icon={<FileCheck2 className="h-5 w-5" />} />
+      <MetricCard label="Comparison" value="Redlines" detail={<span className="flex flex-col gap-1">{hasHtmlRedline ? <a className="text-primary" href={`/api/legal-documents/template/${document.id}/redline?format=html`}>HTML redline diff</a> : null}{hasDocxRedline ? <a className="text-primary" href={`/api/legal-documents/template/${document.id}/redline?format=docx`}>DOCX-text redline diff</a> : null}{!hasHtmlRedline && !hasDocxRedline ? <span className="text-muted">No comparison exists for the initial authoritative version</span> : null}</span>} tone="cyan" icon={<GitCompareArrows className="h-5 w-5" />} />
     </div>
-    <div className="grid gap-6 xl:grid-cols-[1fr_420px]">
-      <Card title="HTML preview">
-        <iframe title={`${document.title} preview`} sandbox="" className="h-[760px] w-full rounded-lg border border-border bg-white" src={`/api/legal-documents/version/${document.version_id}/html`} />
+    <Card title="Execution readiness status" subtitle="Visible and enforceable blockers; the workspace never treats approval recording as execution authorization">
+      <div className="grid gap-3 md:grid-cols-3">
+        <div className={`rounded-2xl border px-4 py-3 text-sm font-semibold ${executionBlockers || counselBlockers || placeholderCount ? 'border-danger/30 bg-danger/10 text-foreground' : 'border-success/30 bg-success/10 text-foreground'}`}>{executionBlockers || counselBlockers || placeholderCount ? 'Not execution-ready' : 'No document-local blockers detected'}</div>
+        <div className="rounded-2xl border border-border bg-panel/60 px-4 py-3 text-sm"><span className="font-semibold">Dependencies:</span> {missingDependencies ? `${missingDependencies} missing or invalid` : 'mapped dependencies present'}</div>
+        <div className="rounded-2xl border border-border bg-panel/60 px-4 py-3 text-sm"><span className="font-semibold">Approval evidence:</span> {data.approvals.rows.length} recorded decision{data.approvals.rows.length === 1 ? '' : 's'}; no external professional review is implied</div>
+      </div>
+    </Card>
+    <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_420px]">
+      <Card title="HTML preview" className="overflow-hidden">
+        <iframe title={`${document.title} preview`} sandbox="" className="block h-[760px] min-w-0 max-w-full rounded-lg border border-border bg-white" style={{ width: '100%' }} src={`/api/legal-documents/version/${document.version_id}/html`} />
       </Card>
-      <div className="space-y-6">
+      <div className="min-w-0 space-y-6">
         <Card title="Document control">
-          <dl className="space-y-2 text-sm"><div><dt className="font-semibold">Purpose</dt><dd className="text-muted">{document.purpose}</dd></div><div><dt className="font-semibold">Execution scope</dt><dd className="text-muted">{document.execution_scope}</dd></div><div><dt className="font-semibold">Parties</dt><dd className="text-muted">{document.parties}</dd></div><div><dt className="font-semibold">Source hash</dt><dd><code className="text-xs">{document.source_hash}</code></dd></div></dl>
+          <dl className="space-y-2 text-sm"><div><dt className="font-semibold">Purpose</dt><dd className="text-muted">{document.purpose}</dd></div><div><dt className="font-semibold">Execution scope</dt><dd className="text-muted">{document.execution_scope}</dd></div><div><dt className="font-semibold">Parties</dt><dd className="text-muted">{document.parties}</dd></div><div><dt className="font-semibold">Source hash</dt><dd><code className="break-all text-xs">{document.source_hash}</code></dd></div><div><dt className="font-semibold">HTML SHA-256</dt><dd><code className="break-all text-xs">{document.html_sha256}</code></dd></div><div><dt className="font-semibold">DOCX SHA-256</dt><dd><code className="break-all text-xs">{document.docx_sha256}</code></dd></div><div><dt className="font-semibold">PDF SHA-256</dt><dd><code className="break-all text-xs">{document.pdf_sha256 ?? 'not available'}</code></dd></div></dl>
         </Card>
         <Card title="Required exhibits and dependencies">
           <DataTable headers={['Type', 'Document', 'Validation']} rows={data.dependencies.rows.length ? data.dependencies.rows.map((row) => [

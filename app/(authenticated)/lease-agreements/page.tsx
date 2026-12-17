@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { createDraftContractAction } from '@/lib/actions/contracts';
-import { Card, DataTable, Pill, inputClass, buttonClass } from '@/components/ui/primitives';
+import { Card, DataTable, Pill, inputClass, buttonClass, MetricCard, PageHeader, secondaryButtonClass } from '@/components/ui/primitives';
+import { FileArchive, FileSignature, ShieldAlert } from 'lucide-react';
 
 export default async function LeaseAgreementsPage({ searchParams }: { searchParams: Promise<{ created?: string; assembled?: string; documents?: string; error?: string }> }) {
   const context = await requireManagementContext('contracts.read');
@@ -30,20 +31,30 @@ export default async function LeaseAgreementsPage({ searchParams }: { searchPara
   const canDraft = context.permissions.has('contracts.draft');
   const canGenerate = context.permissions.has('contracts.generate');
   return <div className="space-y-6">
-    <div><Pill tone="red">Execution disabled pending counsel and launch gates</Pill><h1 className="mt-3 text-3xl font-bold">Lease Agreements</h1><p className="mt-2 max-w-3xl text-sm text-muted">Synthetic contract drafting and package assembly are implemented for workflow validation. Generated packages are populated transaction-specific synthetic drafts, not executable agreements.</p></div>
+    <PageHeader
+      eyebrow={<Pill tone="red">Execution disabled pending counsel and launch gates</Pill>}
+      title="Contract generation workspace"
+      description="Guided synthetic drafting and package assembly for workflow validation. Generated packages are populated transaction-specific synthetic drafts, never executable production agreements."
+      actions={<Link className={secondaryButtonClass} href="/legal-documents">Open legal library</Link>}
+    />
     {params.created ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Synthetic draft contract instance created.</div> : null}
     {params.assembled ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Synthetic transaction-specific contract package assembled into immutable private storage{params.documents ? ` with ${params.documents} applicable populated documents` : ''}.</div> : null}
     {params.error ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">Contract workflow input was invalid or unauthorized.</div> : null}
-    <div className="grid gap-4 md:grid-cols-3">
-      <Card title="Execution blockers"><div className="text-3xl font-bold">{data.blockers.rows[0]?.count ?? '0'}</div><p className="text-xs text-muted">unresolved decision-register items blocking execution</p></Card>
-      <Card title="Contract instances"><div className="text-3xl font-bold">{data.contracts.rows.length}</div><p className="text-xs text-muted">synthetic drafts and lifecycle records</p></Card>
-      <Card title="Package assemblies"><div className="text-3xl font-bold">{data.assemblies.rows.length}</div><p className="text-xs text-muted">hash-manifest ZIP assemblies of applicable populated agreements</p></Card>
+    <div className="grid gap-4 sm:grid-cols-3">
+      <MetricCard label="Execution blockers" value={data.blockers.rows[0]?.count ?? '0'} detail="unresolved decision-register items" tone="red" icon={<ShieldAlert className="h-5 w-5" />} />
+      <MetricCard label="Contract instances" value={data.contracts.rows.length} detail="synthetic drafts and lifecycle records" tone="violet" icon={<FileSignature className="h-5 w-5" />} />
+      <MetricCard label="Package assemblies" value={data.assemblies.rows.length} detail="hash-manifest ZIP assemblies" tone="cyan" icon={<FileArchive className="h-5 w-5" />} />
     </div>
+    <Card title="Guided generation workflow" subtitle="A linear transaction workflow with immutable checkpoints; authorization controls remain enforced server-side">
+      <ol className="grid gap-3 md:grid-cols-4">
+        {[['1', 'Create draft', 'Select synthetic contractor and program option.'], ['2', 'Prepare transaction', 'Enter parties, equipment, economics and elections with validation.'], ['3', 'Generate package', 'Lock inputs, render immutable HTML/DOCX/PDF artifacts and manifest hashes.'], ['4', 'Review evidence', 'Inspect unresolved blockers before any external approval process.']].map(([step, title, text]) => <li key={step} className="rounded-2xl border border-border bg-panel/60 p-4"><div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">{step}</div><div className="mt-3 text-sm font-bold">{title}</div><p className="mt-1 text-xs text-muted">{text}</p></li>)}
+      </ol>
+    </Card>
     <Card title="Canonical business program options"><DataTable headers={['Code', 'Program', 'Contractor', 'Carrier/economic pool', 'Trailer rent', 'Trailer tires', 'Tractor tires']} rows={data.options.rows.map((row) => [row.code, row.label, `${row.contractor_percent}%`, `${row.gross_pool_percent}%`, row.weekly_trailer_rent_cents ? `$${(row.weekly_trailer_rent_cents / 100).toFixed(0)}/week` : 'None', row.ordinary_trailer_tires_included ? 'Included' : 'Contractor responsibility/excluded', row.tractor_tires_included ? 'Included' : 'Contractor responsibility'])} /></Card>
     <Card title="Create synthetic draft contract">
       {canDraft ? <form action={createDraftContractAction} className="grid gap-3 md:grid-cols-[1fr_260px_auto]">
-        <select className={inputClass} name="contractorId" required><option value="">Select synthetic contractor</option>{data.contractors.rows.map((row) => <option key={row.id} value={row.id}>{row.legal_name} ({row.status})</option>)}</select>
-        <select className={inputClass} name="programCode" required><option value="">Select program</option>{data.options.rows.map((row) => <option key={row.code} value={row.code}>{row.label}</option>)}</select>
+        <select aria-label="Synthetic contractor" className={inputClass} name="contractorId" required><option value="">Select synthetic contractor</option>{data.contractors.rows.map((row) => <option key={row.id} value={row.id}>{row.legal_name} ({row.status})</option>)}</select>
+        <select aria-label="Canonical business program" className={inputClass} name="programCode" required><option value="">Select program</option>{data.options.rows.map((row) => <option key={row.code} value={row.code}>{row.label}</option>)}</select>
         <button className={buttonClass} type="submit">Create draft</button>
       </form> : <p className="text-sm text-muted">Your role does not include contract drafting permission.</p>}
       <p className="mt-3 text-xs text-muted">Transaction characterization remains counsel-unresolved. This workflow never creates a binding or production agreement.</p>
