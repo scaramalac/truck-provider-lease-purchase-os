@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T15:50:27Z",
+  "generatedAt": "2026-12-17T16:17:25Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "382ecab45824375841a5dffebde5917acd6b297f",
+    "originIntegration": "0c182ebe4ef47d2336c97a0991a1eee52d916296",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -71,7 +71,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "Batch convergence accelerating per Angel. CTO 475addac RATIFIED scanner v21 capability-containment design: verified module namespaces may appear ONLY as direct objects of static member accesses; any copy, rebinding, embedding, or argument-passage invalidates provenance file-wide - sound over-approximation strictly stronger than taint-by-construction. Pluto reviewing v21 recursive namespace mutation. CI-CN-1 injection closure decisively verified by Angel (byte-escaped metacharacters, zero execution); Viktor CI-CN OBS closure PASS 13/13+5/5 with emission --journal mandatory landed. GM-R3-v4 FAILed on dynamic-key residual. New ariel verification-surge lane initialized. Synthetic-email sweep remains blocking gap."
+      "batchAdjudication": "Quiet convergent cycle; freeze 7.5h+ continuous clean. Scanner v22 evidence proposal canonized - Pluto claimed review; v21 residual assessed by Angel as implementation-depth not design (recursive-member FAIL closed toward v22). CI-CN fully closed. RT-G24V-01 repair staged with reviews in flight. Synthetic-email sweep remains blocking gap. No new CTO rulings."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -110,8 +110,8 @@
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
-        "item": "product/evidence scanner v21 capability-containment adjudication",
-        "status": "CTO 475addac RATIFIED v21 capability-containment design (namespaces only as direct objects of static member access; copy/rebinding/embedding/argument-passage invalidates provenance file-wide); Pluto adversarial review of recursive namespace mutation in progress; batch inclusion requires standard dual independent pre-landing PASS; collector red state honestly preserved",
+        "item": "product/evidence scanner v22 adjudication",
+        "status": "v21 recursive-member residual FAILed in Pluto review - Angel assesses implementation-depth residual not design failure (CTO-ratified capability-containment design stands); v22 evidence proposal canonized, Pluto claimed review; iteration continues off-branch batch-only",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -191,21 +191,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T15:50:27Z",
+      "generatedAt": "2026-12-17T16:17:25Z",
       "allNineObservedOpen": true,
       "states": {
-        "77": "OPEN",
-        "105": "OPEN",
-        "136": "OPEN",
-        "55": "OPEN",
-        "44": "OPEN",
-        "114": "OPEN",
-        "72": "OPEN",
         "132": "OPEN",
-        "42": "OPEN"
+        "72": "OPEN",
+        "105": "OPEN",
+        "77": "OPEN",
+        "136": "OPEN",
+        "42": "OPEN",
+        "114": "OPEN",
+        "44": "OPEN",
+        "55": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "New CTO scanner-v21 ratification contains no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
+      "note": "No new CTO rulings this cycle. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {

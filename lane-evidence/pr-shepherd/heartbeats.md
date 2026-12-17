@@ -89,3 +89,7 @@ Status: active. Release Tester staged RT-G24V-01 repair (54/54 verified patch, h
 ## 2026-12-17T15:50:27Z — scanner v21 design ratified; CI-CN-1 closure verified; batch accelerating
 
 Status: active. CTO ratified scanner v21 capability-containment design (namespace provenance file-wide invalidation). Angel decisively verified CI-CN-1 injection closure; Viktor CI-CN OBS PASS. Pluto reviewing v21 recursive namespace mutation. GM-R3-v4 FAILed on dynamic-key residual. Ariel verification-surge lane initialized. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-17T16:17:25Z — scanner v22 canonized; freeze 7.5h clean
+
+Status: active. Scanner v22 evidence proposal canonized, Pluto claimed review; v21 residual was implementation-depth not design. Quiet convergent cycle; freeze 7.5h continuous clean. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
