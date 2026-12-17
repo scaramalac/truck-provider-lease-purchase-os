@@ -1,0 +1,636 @@
+{
+  "generatedAtUtc": "2026-12-17T03:27:28.394268Z",
+  "inputs": {
+    "repo": "C:\\Users\\scara\\lane-work\\data-analyst-clean",
+    "integrationRef": "dfd1b8fa38d2da7475cd768843290a093f701bfe",
+    "integrationSha": "dfd1b8fa38d2da7475cd768843290a093f701bfe",
+    "since": "2026-12-16T02:29:53.491Z",
+    "metricReport": "C:\\Users\\scara\\lane-work\\data-analyst-clean\\lane-evidence\\data-analyst\\metric-daily-report-input-2026-12-17T023027Z.json",
+    "metricReportGeneratedAt": "2026-12-17T02:30:27.720Z",
+    "githubPrCapture": "C:\\Users\\scara\\lane-work\\data-analyst-clean\\lane-evidence\\data-analyst\\github-pr-inventory-2026-12-17T023036Z.json",
+    "githubCapturedAtUtc": "2026-12-17T02:30:36Z"
+  },
+  "integrationBranchVelocity": {
+    "commitsInWindow": 798,
+    "commitsPerHour": 33.23364896777811,
+    "byLane": {
+      "noe": 200,
+      "shared/unknown": 109,
+      "angel": 87,
+      "atlas": 77,
+      "pluto": 59,
+      "cto": 49,
+      "viktor": 39,
+      "arsen": 30,
+      "alva": 28,
+      "code-health": 20,
+      "gino": 16,
+      "metric": 12,
+      "release-tester": 11,
+      "qa": 11,
+      "qa-engineer": 11,
+      "data-analyst": 10,
+      "devin-coach": 10,
+      "product-engineer": 9,
+      "compliance": 5,
+      "rob": 3,
+      "avatar": 2
+    },
+    "byKind": {
+      "evidence-only": 634,
+      "product-or-repo-only": 128,
+      "mixed-product-and-evidence": 36
+    },
+    "byLaneKind": {
+      "alva": {
+        "evidence-only": 27,
+        "mixed-product-and-evidence": 1
+      },
+      "angel": {
+        "evidence-only": 87
+      },
+      "arsen": {
+        "evidence-only": 23,
+        "mixed-product-and-evidence": 7
+      },
+      "atlas": {
+        "evidence-only": 64,
+        "mixed-product-and-evidence": 12,
+        "product-or-repo-only": 1
+      },
+      "avatar": {
+        "evidence-only": 1,
+        "mixed-product-and-evidence": 1
+      },
+      "code-health": {
+        "evidence-only": 11,
+        "product-or-repo-only": 8,
+        "mixed-product-and-evidence": 1
+      },
+      "compliance": {
+        "evidence-only": 3,
+        "product-or-repo-only": 2
+      },
+      "cto": {
+        "evidence-only": 47,
+        "product-or-repo-only": 2
+      },
+      "data-analyst": {
+        "evidence-only": 10
+      },
+      "devin-coach": {
+        "evidence-only": 10
+      },
+      "gino": {
+        "evidence-only": 16
+      },
+      "metric": {
+        "product-or-repo-only": 6,
+        "mixed-product-and-evidence": 1,
+        "evidence-only": 5
+      },
+      "noe": {
+        "evidence-only": 200
+      },
+      "pluto": {
+        "evidence-only": 59
+      },
+      "product-engineer": {
+        "evidence-only": 9
+      },
+      "qa": {
+        "evidence-only": 11
+      },
+      "qa-engineer": {
+        "mixed-product-and-evidence": 8,
+        "evidence-only": 3
+      },
+      "release-tester": {
+        "evidence-only": 11
+      },
+      "rob": {
+        "mixed-product-and-evidence": 2,
+        "evidence-only": 1
+      },
+      "shared/unknown": {
+        "product-or-repo-only": 109
+      },
+      "viktor": {
+        "evidence-only": 36,
+        "mixed-product-and-evidence": 3
+      }
+    },
+    "hourly": {
+      "2026-12-15T18:00Z": {
+        "total": 8,
+        "evidence-only": 6,
+        "mixed-product-and-evidence": 2
+      },
+      "2026-12-15T19:00Z": {
+        "total": 26,
+        "evidence-only": 15,
+        "product-or-repo-only": 8,
+        "mixed-product-and-evidence": 3
+      },
+      "2026-12-15T20:00Z": {
+        "total": 10,
+        "evidence-only": 9,
+        "product-or-repo-only": 1
+      },
+      "2026-12-15T21:00Z": {
+        "total": 8,
+        "evidence-only": 8
+      },
+      "2026-12-15T22:00Z": {
+        "total": 21,
+        "mixed-product-and-evidence": 3,
+        "product-or-repo-only": 4,
+        "evidence-only": 14
+      },
+      "2026-12-15T23:00Z": {
+        "total": 58,
+        "evidence-only": 31,
+        "product-or-repo-only": 26,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-16T00:00Z": {
+        "total": 34,
+        "product-or-repo-only": 7,
+        "evidence-only": 26,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-16T01:00Z": {
+        "total": 22,
+        "evidence-only": 20,
+        "product-or-repo-only": 1,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-16T02:00Z": {
+        "total": 29,
+        "evidence-only": 22,
+        "mixed-product-and-evidence": 2,
+        "product-or-repo-only": 5
+      },
+      "2026-12-16T03:00Z": {
+        "total": 29,
+        "evidence-only": 20,
+        "mixed-product-and-evidence": 3,
+        "product-or-repo-only": 6
+      },
+      "2026-12-16T04:00Z": {
+        "total": 29,
+        "evidence-only": 20,
+        "mixed-product-and-evidence": 4,
+        "product-or-repo-only": 5
+      },
+      "2026-12-16T05:00Z": {
+        "total": 37,
+        "evidence-only": 34,
+        "mixed-product-and-evidence": 2,
+        "product-or-repo-only": 1
+      },
+      "2026-12-16T06:00Z": {
+        "total": 34,
+        "evidence-only": 27,
+        "product-or-repo-only": 5,
+        "mixed-product-and-evidence": 2
+      },
+      "2026-12-16T07:00Z": {
+        "total": 38,
+        "mixed-product-and-evidence": 4,
+        "evidence-only": 27,
+        "product-or-repo-only": 7
+      },
+      "2026-12-16T08:00Z": {
+        "total": 56,
+        "evidence-only": 41,
+        "product-or-repo-only": 11,
+        "mixed-product-and-evidence": 4
+      },
+      "2026-12-16T09:00Z": {
+        "total": 55,
+        "evidence-only": 39,
+        "product-or-repo-only": 14,
+        "mixed-product-and-evidence": 2
+      },
+      "2026-12-16T10:00Z": {
+        "total": 33,
+        "evidence-only": 28,
+        "product-or-repo-only": 5
+      },
+      "2026-12-16T11:00Z": {
+        "total": 32,
+        "evidence-only": 25,
+        "product-or-repo-only": 7
+      },
+      "2026-12-16T12:00Z": {
+        "total": 38,
+        "evidence-only": 34,
+        "product-or-repo-only": 4
+      },
+      "2026-12-16T13:00Z": {
+        "total": 26,
+        "evidence-only": 24,
+        "mixed-product-and-evidence": 1,
+        "product-or-repo-only": 1
+      },
+      "2026-12-16T14:00Z": {
+        "total": 36,
+        "evidence-only": 35,
+        "product-or-repo-only": 1
+      },
+      "2026-12-16T15:00Z": {
+        "total": 22,
+        "evidence-only": 21,
+        "product-or-repo-only": 1
+      },
+      "2026-12-16T16:00Z": {
+        "total": 25,
+        "mixed-product-and-evidence": 1,
+        "evidence-only": 19,
+        "product-or-repo-only": 5
+      },
+      "2026-12-16T17:00Z": {
+        "total": 7,
+        "evidence-only": 6,
+        "product-or-repo-only": 1
+      },
+      "2026-12-16T18:00Z": {
+        "total": 17,
+        "evidence-only": 17
+      },
+      "2026-12-16T19:00Z": {
+        "total": 2,
+        "evidence-only": 2
+      },
+      "2026-12-16T21:00Z": {
+        "total": 6,
+        "evidence-only": 6
+      },
+      "2026-12-16T22:00Z": {
+        "total": 1,
+        "evidence-only": 1
+      },
+      "2026-12-16T23:00Z": {
+        "total": 4,
+        "evidence-only": 4
+      },
+      "2026-12-17T00:00Z": {
+        "total": 21,
+        "evidence-only": 20,
+        "product-or-repo-only": 1
+      },
+      "2026-12-17T01:00Z": {
+        "total": 24,
+        "evidence-only": 23,
+        "product-or-repo-only": 1
+      },
+      "2026-12-17T02:00Z": {
+        "total": 10,
+        "evidence-only": 10
+      }
+    },
+    "method": "lane inferred from explicit lane prefixes first, then exactly-one touched evidence lane; unattributed implementation remains shared/unknown"
+  },
+  "githubPrThroughput": {
+    "totalPullsObserved": 137,
+    "open": 10,
+    "closedUnmerged": 12,
+    "mergedAllTimeObserved": 115,
+    "rolling24h": {
+      "merged": 34,
+      "hours": 24.0,
+      "mergesPerHour": 1.4166666666666667,
+      "firstMergedAt": "2026-12-17T00:00:50Z",
+      "lastMergedAt": "2026-12-17T02:07:37Z"
+    },
+    "mergeTrainSince20261217T000000Z": {
+      "merged": 34,
+      "elapsedHoursAtCapture": 2.51,
+      "mergesPerElapsedHour": 13.54581673306773,
+      "medianIntermergeMinutes": 0.6833333333333333,
+      "meanIntermergeMinutes": 3.841919191919192,
+      "maxIntermergeMinutes": 33.95,
+      "mergedPrNumbersInOrder": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        35,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        140
+      ],
+      "mergeEvents": [
+        {
+          "pr": 2,
+          "mergedAt": "2026-12-17T00:00:50Z",
+          "mergeCommitSha": "deac482ae0cb9d8cc2a524a5cc61e4f9ce0dee4e",
+          "title": "Add Phase 9 premium UI design foundation"
+        },
+        {
+          "pr": 3,
+          "mergedAt": "2026-12-17T00:01:49Z",
+          "mergeCommitSha": "31cc4d58141e306a8a7095257be484480af7127a",
+          "title": "Redesign executive dashboard intelligence center"
+        },
+        {
+          "pr": 5,
+          "mergedAt": "2026-12-17T00:02:17Z",
+          "mergeCommitSha": "4e59d8e1aef183b44842e85152db09d0a605b7dc",
+          "title": "Redesign profitability and equipment financing workspaces"
+        },
+        {
+          "pr": 6,
+          "mergedAt": "2026-12-17T00:03:05Z",
+          "mergeCommitSha": "7c7557e762bb48e0ec3197dfbcf87e6c108b00dd",
+          "title": "Redesign contractor portal and service directories"
+        },
+        {
+          "pr": 7,
+          "mergedAt": "2026-12-17T00:03:31Z",
+          "mergeCommitSha": "53576035e01d81a08f81caa38f44c45960b58eba",
+          "title": "Redesign legal document and generation workspaces"
+        },
+        {
+          "pr": 8,
+          "mergedAt": "2026-12-17T00:04:09Z",
+          "mergeCommitSha": "c8e1d0696b2313b44bb7f18a445c93762ed55e8d",
+          "title": "Standardize interactive tables and consequential workflows"
+        },
+        {
+          "pr": 9,
+          "mergedAt": "2026-12-17T00:04:31Z",
+          "mergeCommitSha": "707dd0a5bc1b85ce8741334ca5dad0614f054961",
+          "title": "Complete Phase 9 final UI validation and polish"
+        },
+        {
+          "pr": 10,
+          "mergedAt": "2026-12-17T00:25:22Z",
+          "mergeCommitSha": "b665a907466a7246b3728a95e956dc794456f54d",
+          "title": "Add Phase 10 performance intelligence foundation"
+        },
+        {
+          "pr": 11,
+          "mergedAt": "2026-12-17T00:26:56Z",
+          "mergeCommitSha": "8146dda7bc9f31fe86ace36670d08943583d6c82",
+          "title": "Build synthetic performance intelligence pipeline"
+        },
+        {
+          "pr": 12,
+          "mergedAt": "2026-12-17T00:27:59Z",
+          "mergeCommitSha": "6da7073302e5df4a281a33e3d4b36d84cd2d3fe4",
+          "title": "Implement performance intelligence interfaces"
+        },
+        {
+          "pr": 13,
+          "mergedAt": "2026-12-17T00:28:46Z",
+          "mergeCommitSha": "e080601484542f1629048b1df690a381d086ca4c",
+          "title": "Add performance operations and screening workflows"
+        },
+        {
+          "pr": 14,
+          "mergedAt": "2026-12-17T00:30:09Z",
+          "mergeCommitSha": "b5a0a873b5308b7d98ab3d49fb4d72067af0da18",
+          "title": "Add performance profitability analytics and reporting"
+        },
+        {
+          "pr": 15,
+          "mergedAt": "2026-12-17T00:31:11Z",
+          "mergeCommitSha": "bc9afe7f3d96f3424e7f09e2a4d4c7a8c6ed223a",
+          "title": "Implement rolling performance windows and policy controls"
+        },
+        {
+          "pr": 16,
+          "mergedAt": "2026-12-17T00:32:00Z",
+          "mergeCommitSha": "2bba3c2331d0ddaaa640d8cf43de2030211a917a",
+          "title": "Add Phase 11 legal lifecycle architecture and manifest"
+        },
+        {
+          "pr": 17,
+          "mergedAt": "2026-12-17T00:32:35Z",
+          "mergeCommitSha": "9913af9d850d5b32b85f13e2ac55407eacbfaaab",
+          "title": "Implement legal workflow schema and rules engine"
+        },
+        {
+          "pr": 18,
+          "mergedAt": "2026-12-17T00:33:16Z",
+          "mergeCommitSha": "ae3e9b3b78c6cc5cecf817fb0b71e2f08bac1f14",
+          "title": "Implement legal workflow command center and portal"
+        },
+        {
+          "pr": 19,
+          "mergedAt": "2026-12-17T00:33:58Z",
+          "mergeCommitSha": "27ac00b5b9440ea370ca62b44e2ecbb15434900d",
+          "title": "Implement provider-neutral legal signature foundation"
+        },
+        {
+          "pr": 20,
+          "mergedAt": "2026-12-17T00:35:14Z",
+          "mergeCommitSha": "2b79fbcef3a074d7b30b65021846e2f7aea8e328",
+          "title": "Enforce legal execution operational gates"
+        },
+        {
+          "pr": 21,
+          "mergedAt": "2026-12-17T00:35:43Z",
+          "mergeCommitSha": "6ad5b7b5bbe9e4252019fd1d96e2597c61430e7b",
+          "title": "Implement synthetic signing lifecycle evidence"
+        },
+        {
+          "pr": 22,
+          "mergedAt": "2026-12-17T00:36:12Z",
+          "mergeCommitSha": "3e7670b460b948d6f80d29a1e1ad7dac0e52b74d",
+          "title": "Implement synthetic signing wizard lifecycle UI"
+        },
+        {
+          "pr": 23,
+          "mergedAt": "2026-12-17T00:36:40Z",
+          "mergeCommitSha": "370b386f04f22eb7eb9aeaab120403127a686e72",
+          "title": "Add controlled legal lifecycle exports"
+        },
+        {
+          "pr": 24,
+          "mergedAt": "2026-12-17T00:36:59Z",
+          "mergeCommitSha": "111487ee5de2c7f2e0c25170bae14bc10a951d6a",
+          "title": "Implement legal lifecycle exception operations"
+        },
+        {
+          "pr": 25,
+          "mergedAt": "2026-12-17T00:37:18Z",
+          "mergeCommitSha": "0602b1ea6f6e14ed5994afe86c449256e3c8af8e",
+          "title": "Harden multi-tenant identity boundaries"
+        },
+        {
+          "pr": 26,
+          "mergedAt": "2026-12-17T00:37:36Z",
+          "mergeCommitSha": "91876f7c4929efa12273a77477b9829d0d3c37d9",
+          "title": "Prove signature lifecycle tenant isolation"
+        },
+        {
+          "pr": 27,
+          "mergedAt": "2026-12-17T01:10:25Z",
+          "mergeCommitSha": "d10e10f2cb2d8d2325342b148409eb2e69f117d8",
+          "title": "Harden signature webhook intake"
+        },
+        {
+          "pr": 28,
+          "mergedAt": "2026-12-17T01:22:03Z",
+          "mergeCommitSha": "b8c1d1d6b2c48bc68e3bd7994879967fc597a8d6",
+          "title": "Correct invitation and manual review controls"
+        },
+        {
+          "pr": 35,
+          "mergedAt": "2026-12-17T01:31:34Z",
+          "mergeCommitSha": "24749691c0ba02f43c7fd6d67ed745473f263a39",
+          "title": "Harden signature lifecycle concurrency controls"
+        },
+        {
+          "pr": 29,
+          "mergedAt": "2026-12-17T01:32:21Z",
+          "mergeCommitSha": "f9a4de7bb186d5f6beceddca7cd6753070c704f9",
+          "title": "Close Phase 11 security review gaps"
+        },
+        {
+          "pr": 30,
+          "mergedAt": "2026-12-17T01:32:39Z",
+          "mergeCommitSha": "8c883d0d582ee31b58e480da963118ebf5695c73",
+          "title": "Prevent contract replacement injection"
+        },
+        {
+          "pr": 31,
+          "mergedAt": "2026-12-17T01:32:54Z",
+          "mergeCommitSha": "bfb8429bf4b243f972cc91a3ee5d5049fc52e5eb",
+          "title": "Harden legal document artifact access"
+        },
+        {
+          "pr": 32,
+          "mergedAt": "2026-12-17T01:33:10Z",
+          "mergeCommitSha": "8b1b2e4aa2dbf53d8666ff1075535e47346e62da",
+          "title": "Standardize controlled export governance"
+        },
+        {
+          "pr": 33,
+          "mergedAt": "2026-12-17T01:33:26Z",
+          "mergeCommitSha": "b7eda4aace61a09b7fb1fc310442285b69e029b4",
+          "title": "Harden contractor portal self-service boundaries"
+        },
+        {
+          "pr": 34,
+          "mergedAt": "2026-12-17T01:33:40Z",
+          "mergeCommitSha": "9cc70e2c04ad5119025e233ee0271a001467ebbb",
+          "title": "Harden export output and document downloads"
+        },
+        {
+          "pr": 140,
+          "mergedAt": "2026-12-17T02:07:37Z",
+          "mergeCommitSha": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+          "title": "Consolidate hardening chain #36-#40 into main line"
+        }
+      ]
+    },
+    "openPrs": [
+      {
+        "pr": 41,
+        "title": "Bind ancillary elections to exact disclosed consent",
+        "base": "devin/phase11-evidence-approval-primitives",
+        "head": "devin/phase11-ancillary-election-consent"
+      },
+      {
+        "pr": 42,
+        "title": "Add Phase 12 release audit and functional assurance architecture",
+        "base": "devin/phase11-ancillary-election-consent",
+        "head": "devin/phase12-release-audit"
+      },
+      {
+        "pr": 44,
+        "title": "Reconcile Equipment Group portfolio snapshots",
+        "base": "devin/1797101697-phase12-integration-lifecycle",
+        "head": "devin/1797102253-phase12-portfolio-snapshot"
+      },
+      {
+        "pr": 55,
+        "title": "Add independent assurance review register",
+        "base": "devin/phase11-ancillary-election-consent",
+        "head": "devin/1797109185-independent-assurance-register"
+      },
+      {
+        "pr": 72,
+        "title": "Add synthetic pilot rollout drill validation",
+        "base": "devin/1770000000-pilot-operations-drill",
+        "head": "devin/1797150000-pilot-rollout-drill"
+      },
+      {
+        "pr": 77,
+        "title": "Add bounded performance fixture scale controls",
+        "base": "devin/1797126982-performance-concurrency-evidence",
+        "head": "devin/1797128862-performance-scale-fixture"
+      },
+      {
+        "pr": 105,
+        "title": "Add administration identity console projection",
+        "base": "devin/1797142300-cut-admin-governed-functions",
+        "head": "devin/1797238860-auth-admin-console-projection"
+      },
+      {
+        "pr": 114,
+        "title": "Add forced RLS prerequisite for auth control plane",
+        "base": "devin/phase11-ancillary-election-consent",
+        "head": "devin/1797161066-auth-rls-prerequisite"
+      },
+      {
+        "pr": 132,
+        "title": "Add external runtime RLS conformance harness",
+        "base": "devin/phase11-ancillary-election-consent",
+        "head": "devin/1797165369-runtime-conformance-harness"
+      },
+      {
+        "pr": 136,
+        "title": "Correct external runtime conformance harness",
+        "base": "devin/phase11-ancillary-election-consent",
+        "head": "devin/1797165369-runtime-conformance-correction-local"
+      }
+    ]
+  },
+  "metricLaneSignals": {
+    "verificationArtifactsFilenamePatternCount": 308,
+    "utilization": {
+      "lanes": 20,
+      "active": 11,
+      "stale": 7,
+      "silent": 2
+    },
+    "blockerLineCount": 14,
+    "currentGate": "G0"
+  },
+  "interpretationGuards": [
+    "PR merges are accepted-deliverable units; integration-branch commits are operational activity and include evidence/coordination churn.",
+    "The verification-artifact count is filename-pattern volume, not a count of independently verified product behaviors.",
+    "Lane attribution for product commits is under-specified by commit metadata; shared/unknown is a measurement limit, not a lane."
+  ]
+}
