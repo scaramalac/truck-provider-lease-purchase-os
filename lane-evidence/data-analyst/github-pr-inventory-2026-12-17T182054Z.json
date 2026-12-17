@@ -1,0 +1,3020 @@
+{
+  "capturedAtUtc": "2026-12-17T18:20:54Z",
+  "count": 137,
+  "pulls": [
+    {
+      "number": 140,
+      "state": "closed",
+      "title": "Consolidate hardening chain #36-#40 into main line",
+      "created_at": "2026-12-17T02:07:21Z",
+      "updated_at": "2026-12-17T02:07:37Z",
+      "closed_at": "2026-12-17T02:07:37Z",
+      "merged_at": "2026-12-17T02:07:37Z",
+      "merge_commit_sha": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "9cc70e2c04ad5119025e233ee0271a001467ebbb"
+      },
+      "head": {
+        "ref": "devin/consolidate-36-40-integration",
+        "sha": "09dc7756763ef4c3fa8e3b7a2c4134763208f801"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 139,
+      "state": "closed",
+      "title": "Correct Gate-C scanner soundness coverage",
+      "created_at": "2026-12-13T19:14:39Z",
+      "updated_at": "2026-12-13T19:27:07Z",
+      "closed_at": "2026-12-13T19:27:07Z",
+      "merged_at": "2026-12-13T19:27:07Z",
+      "merge_commit_sha": "78516abd3559f7e28ad6e7535f1650d4d691070b",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9"
+      },
+      "head": {
+        "ref": "devin/1797186000-gatec-scanner-soundness",
+        "sha": "b6aae94903c0f9cb91bd76b32ada48bac64b96e4"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 138,
+      "state": "closed",
+      "title": "Correct combined Gate-C closure evidence",
+      "created_at": "2026-12-13T18:20:42Z",
+      "updated_at": "2026-12-13T18:33:36Z",
+      "closed_at": "2026-12-13T18:33:36Z",
+      "merged_at": "2026-12-13T18:33:36Z",
+      "merge_commit_sha": "e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967"
+      },
+      "head": {
+        "ref": "devin/1797185340-gatec-closure-successor",
+        "sha": "81787f2ecdb7ac19e91d09ea80d9a0931fc15e19"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 137,
+      "state": "closed",
+      "title": "Close Gate-C evidence scan registry",
+      "created_at": "2026-12-13T17:01:14Z",
+      "updated_at": "2026-12-13T18:33:36Z",
+      "closed_at": "2026-12-13T18:33:36Z",
+      "merged_at": "2026-12-13T18:33:36Z",
+      "merge_commit_sha": "124b1f7142f6fb57b5803763c09ba8684d639e62",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967"
+      },
+      "head": {
+        "ref": "devin/1797172800-gatec-evidence-reads",
+        "sha": "124b1f7142f6fb57b5803763c09ba8684d639e62"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 136,
+      "state": "open",
+      "title": "Correct external runtime conformance harness",
+      "created_at": "2026-12-13T16:56:02Z",
+      "updated_at": "2026-12-13T19:49:00Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "78516abd3559f7e28ad6e7535f1650d4d691070b"
+      },
+      "head": {
+        "ref": "devin/1797165369-runtime-conformance-correction-local",
+        "sha": "3b984583ea586893ee3d170e9c0bb8820989a4e0"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 135,
+      "state": "closed",
+      "title": "Convert Gate-C MFA and reset evidence reads",
+      "created_at": "2026-12-13T16:16:00Z",
+      "updated_at": "2026-12-13T16:31:46Z",
+      "closed_at": "2026-12-13T16:31:46Z",
+      "merged_at": "2026-12-13T16:31:45Z",
+      "merge_commit_sha": "b2db32682c5a8f0c3d4168ab69f648d87b2bdb87",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4"
+      },
+      "head": {
+        "ref": "devin/1797165369-gatec-e2e-mfa-auth-shell",
+        "sha": "223c3779acc22f1aa137a0add8d2fe5310bdbb15"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 134,
+      "state": "closed",
+      "title": "Convert admin users Gate-C oracle lanes",
+      "created_at": "2026-12-13T16:14:47Z",
+      "updated_at": "2026-12-13T16:32:01Z",
+      "closed_at": "2026-12-13T16:32:00Z",
+      "merged_at": "2026-12-13T16:32:00Z",
+      "merge_commit_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4"
+      },
+      "head": {
+        "ref": "devin/1797177600-admin-users-gatec-oracle",
+        "sha": "3e1f192ece0c76af2d5c2838454ea47f0d23fce0"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 133,
+      "state": "closed",
+      "title": "Use management lane for RBAC catalog evidence",
+      "created_at": "2026-12-13T15:30:02Z",
+      "updated_at": "2026-12-13T15:48:45Z",
+      "closed_at": "2026-12-13T15:48:45Z",
+      "merged_at": "2026-12-13T15:48:45Z",
+      "merge_commit_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "b527b4ec5c5a09f01deefc2c14498cb13f5daf1b"
+      },
+      "head": {
+        "ref": "devin/1797175519-gatec-catalog-lane",
+        "sha": "567606d46760d8d54e68250aedea44ebf88c7862"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 132,
+      "state": "open",
+      "title": "Add external runtime RLS conformance harness",
+      "created_at": "2026-12-13T15:27:32Z",
+      "updated_at": "2026-12-13T15:27:34Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "b527b4ec5c5a09f01deefc2c14498cb13f5daf1b"
+      },
+      "head": {
+        "ref": "devin/1797165369-runtime-conformance-harness",
+        "sha": "2836d4e6dfb95b47e4f3c19defac173bbeba7dbc"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 131,
+      "state": "closed",
+      "title": "Convert lifecycle fixture arrangement lanes",
+      "created_at": "2026-12-13T15:05:18Z",
+      "updated_at": "2026-12-13T15:21:45Z",
+      "closed_at": "2026-12-13T15:21:45Z",
+      "merged_at": "2026-12-13T15:21:45Z",
+      "merge_commit_sha": "b527b4ec5c5a09f01deefc2c14498cb13f5daf1b",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "e6c14dd8cf5825fc539860feeabd8342483f3862"
+      },
+      "head": {
+        "ref": "devin/1797172500-simulate-lifecycle-fixture-conversion",
+        "sha": "4cadfa0a5d64cf8b5373f484ad85b9068dcf3b0e"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 130,
+      "state": "closed",
+      "title": "Convert unit users fixture arrangement lanes",
+      "created_at": "2026-12-13T14:48:39Z",
+      "updated_at": "2026-12-13T15:03:51Z",
+      "closed_at": "2026-12-13T15:03:51Z",
+      "merged_at": "2026-12-13T15:03:51Z",
+      "merge_commit_sha": "e6c14dd8cf5825fc539860feeabd8342483f3862",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "b7d217f1eed32674903810692ab51365d2f50074"
+      },
+      "head": {
+        "ref": "devin/1797168200-unit-users-fixture-conversion",
+        "sha": "d41f3d636b4dad12bc2d35a82647d68461041adc"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 129,
+      "state": "closed",
+      "title": "Convert complex e2e MFA fixture arrangement",
+      "created_at": "2026-12-13T14:30:45Z",
+      "updated_at": "2026-12-13T14:43:48Z",
+      "closed_at": "2026-12-13T14:43:48Z",
+      "merged_at": "2026-12-13T14:43:48Z",
+      "merge_commit_sha": "b7d217f1eed32674903810692ab51365d2f50074",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "a10e197f95447557b1e0b9153372fe7e6378a0b8"
+      },
+      "head": {
+        "ref": "devin/1797170000-e2e-fixture-conversion",
+        "sha": "324d1e432d68f9589f08445ef3f0a82fd8c1cbc5"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 128,
+      "state": "closed",
+      "title": "Attest staging-like request server environment isolation",
+      "created_at": "2026-12-13T14:30:36Z",
+      "updated_at": "2026-12-13T14:43:05Z",
+      "closed_at": "2026-12-13T14:43:05Z",
+      "merged_at": "2026-12-13T14:43:05Z",
+      "merge_commit_sha": "8331e9f34c064f4b205813e9ef2640ba2c1cffa0",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "a10e197f95447557b1e0b9153372fe7e6378a0b8"
+      },
+      "head": {
+        "ref": "devin/1797165369-request-env-deployed-attestation",
+        "sha": "a122a4a95aee3538bc40a7fc129611d04a611249"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 127,
+      "state": "closed",
+      "title": "Type generated signature fixture migration lane",
+      "created_at": "2026-12-13T14:21:24Z",
+      "updated_at": "2026-12-13T14:43:01Z",
+      "closed_at": "2026-12-13T14:43:01Z",
+      "merged_at": "2026-12-13T14:43:01Z",
+      "merge_commit_sha": "b8ca1f8b32106e79a1273c6dd88efd71068fcfeb",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "a10e197f95447557b1e0b9153372fe7e6378a0b8"
+      },
+      "head": {
+        "ref": "devin/1797172500-signature-fixture-lane",
+        "sha": "8d4dfbc20134a2980a5ceb9c0f49ca47a70a378d"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 126,
+      "state": "closed",
+      "title": "Isolate signature webhook test fixtures",
+      "created_at": "2026-12-13T14:05:02Z",
+      "updated_at": "2026-12-13T14:21:27Z",
+      "closed_at": "2026-12-13T14:21:27Z",
+      "merged_at": "2026-12-13T14:21:27Z",
+      "merge_commit_sha": "a10e197f95447557b1e0b9153372fe7e6378a0b8",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "5e9a13669b6838ce3368789628b395591338b40e"
+      },
+      "head": {
+        "ref": "devin/1797167400-signature-webhook-test-isolation",
+        "sha": "089a5285d6f50f7cebe249b9b92d0eb7ef42eebb"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 125,
+      "state": "closed",
+      "title": "Convert residual fixture auth arrangement",
+      "created_at": "2026-12-13T13:55:44Z",
+      "updated_at": "2026-12-13T14:11:36Z",
+      "closed_at": "2026-12-13T14:11:36Z",
+      "merged_at": "2026-12-13T14:11:35Z",
+      "merge_commit_sha": "449ba94a63c3660d388a2dc240127937aa093101",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "5e9a13669b6838ce3368789628b395591338b40e"
+      },
+      "head": {
+        "ref": "devin/1797171300-residual-fixture-slice",
+        "sha": "5cf7b54eb57776ac9b57475f2b18378ca5beec33"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 124,
+      "state": "closed",
+      "title": "Isolate request server controlled credentials",
+      "created_at": "2026-12-13T13:53:02Z",
+      "updated_at": "2026-12-13T14:10:45Z",
+      "closed_at": "2026-12-13T14:10:45Z",
+      "merged_at": "2026-12-13T14:10:44Z",
+      "merge_commit_sha": "471c3f359685e13efe9949f8a376f1a714efc77e",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "5e9a13669b6838ce3368789628b395591338b40e"
+      },
+      "head": {
+        "ref": "devin/1797165369-request-env-runtime-probe",
+        "sha": "04a004f7142961bca70e71f8c48464fb6654444a"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 123,
+      "state": "closed",
+      "title": "Convert shared user fixture lookup",
+      "created_at": "2026-12-13T13:29:11Z",
+      "updated_at": "2026-12-13T13:50:01Z",
+      "closed_at": "2026-12-13T13:50:01Z",
+      "merged_at": "2026-12-13T13:50:01Z",
+      "merge_commit_sha": "5e9a13669b6838ce3368789628b395591338b40e",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "4d175328cc83d9441c024cf5b1800cf396a615e1"
+      },
+      "head": {
+        "ref": "devin/1797168400-firstuser-fixture-read",
+        "sha": "f0cf1a8f0a8b6d6ab58bf714e7c8bc2af309351c"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 122,
+      "state": "closed",
+      "title": "Convert e2e MFA fixture arrangement lanes",
+      "created_at": "2026-12-13T13:27:31Z",
+      "updated_at": "2026-12-13T14:11:41Z",
+      "closed_at": "2026-12-13T14:11:40Z",
+      "merged_at": "2026-12-13T14:11:40Z",
+      "merge_commit_sha": "31a3864a9846c04fb0601c0ba5440dac30871488",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "5e9a13669b6838ce3368789628b395591338b40e"
+      },
+      "head": {
+        "ref": "devin/1797164400-e2e-mfa-fixture-conversion",
+        "sha": "56219d7ee8063a68b2d220e0201e50d6d1a4d79f"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 121,
+      "state": "closed",
+      "title": "Convert business fixture auth arrangement",
+      "created_at": "2026-12-13T13:23:10Z",
+      "updated_at": "2026-12-13T13:35:56Z",
+      "closed_at": "2026-12-13T13:35:56Z",
+      "merged_at": "2026-12-13T13:35:56Z",
+      "merge_commit_sha": "437eff680300d59575b5e017b6eea69f423e3d64",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "133154ae965846d48c21830619790a0ee6ba8657"
+      },
+      "head": {
+        "ref": "devin/1797166800-target-fixture-slice",
+        "sha": "452f1c1e8b3997e342a02f9cc7f8a6c84a3e729a"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 120,
+      "state": "closed",
+      "title": "Convert auth-core fixture arrangement lanes",
+      "created_at": "2026-12-13T13:14:24Z",
+      "updated_at": "2026-12-13T13:29:45Z",
+      "closed_at": "2026-12-13T13:29:45Z",
+      "merged_at": "2026-12-13T13:29:45Z",
+      "merge_commit_sha": "b20af25f6947c83d5331fa60d78f96b1caf4a0c2",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "133154ae965846d48c21830619790a0ee6ba8657"
+      },
+      "head": {
+        "ref": "devin/1797162608-authcore-fixture-conversion",
+        "sha": "33fc446dfc772e17a9ff58162772d7caba018f5d"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 119,
+      "state": "closed",
+      "title": "Make fixture helper Playwright-importable",
+      "created_at": "2026-12-13T13:11:50Z",
+      "updated_at": "2026-12-13T13:27:40Z",
+      "closed_at": "2026-12-13T13:27:40Z",
+      "merged_at": "2026-12-13T13:27:39Z",
+      "merge_commit_sha": "4d175328cc83d9441c024cf5b1800cf396a615e1",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "133154ae965846d48c21830619790a0ee6ba8657"
+      },
+      "head": {
+        "ref": "devin/1797167400-fixture-playwright-import",
+        "sha": "c75c3a867c01fca6c5e5b1fc748c7457024ea218"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 118,
+      "state": "closed",
+      "title": "Correct fixture access semantics",
+      "created_at": "2026-12-13T12:55:13Z",
+      "updated_at": "2026-12-13T13:09:38Z",
+      "closed_at": "2026-12-13T13:09:38Z",
+      "merged_at": "2026-12-13T13:09:38Z",
+      "merge_commit_sha": "133154ae965846d48c21830619790a0ee6ba8657",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "864f8bc6d0c58c7e04e83f541867f950fbbb7054"
+      },
+      "head": {
+        "ref": "devin/1797166500-fixture-semantics-correction",
+        "sha": "18bf9f5332a0b0f6f4b08cd16d01ca36130d44d7"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 117,
+      "state": "closed",
+      "title": "Invert request environment system credential validation",
+      "created_at": "2026-12-13T12:49:32Z",
+      "updated_at": "2026-12-13T13:29:45Z",
+      "closed_at": "2026-12-13T13:29:45Z",
+      "merged_at": "2026-12-13T13:29:45Z",
+      "merge_commit_sha": "cc8b2e10d6b692241fc7e8b436117b3571bc93ae",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "864f8bc6d0c58c7e04e83f541867f950fbbb7054"
+      },
+      "head": {
+        "ref": "devin/1797165369-request-env-static-validation",
+        "sha": "b9337208cf990cabd2399f015c03c3b1ccc01147"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 116,
+      "state": "closed",
+      "title": "Reconcile governed function inventory",
+      "created_at": "2026-12-13T12:45:21Z",
+      "updated_at": "2026-12-13T13:07:09Z",
+      "closed_at": "2026-12-13T13:03:28Z",
+      "merged_at": "2026-12-13T13:03:28Z",
+      "merge_commit_sha": "8313b1dcf6f33a6df1271f0c887b38bc292902c8",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "7438f9ff0bd982a569f4ff28c6dc54ba4f956a05"
+      },
+      "head": {
+        "ref": "devin/1797165900-governed-function-inventory",
+        "sha": "e111f466a4e8d57028d356543dfbc5371be241f5"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 115,
+      "state": "closed",
+      "title": "Add migration-owner fixture infrastructure",
+      "created_at": "2026-12-13T12:33:30Z",
+      "updated_at": "2026-12-13T12:53:05Z",
+      "closed_at": "2026-12-13T12:48:12Z",
+      "merged_at": "2026-12-13T12:48:12Z",
+      "merge_commit_sha": "864f8bc6d0c58c7e04e83f541867f950fbbb7054",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "7438f9ff0bd982a569f4ff28c6dc54ba4f956a05"
+      },
+      "head": {
+        "ref": "devin/1797162608-fixture-owner-infrastructure",
+        "sha": "3ac707c3b1f090da4b8f67fc786014b7b437a67c"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 114,
+      "state": "open",
+      "title": "Add forced RLS prerequisite for auth control plane",
+      "created_at": "2026-12-13T12:08:35Z",
+      "updated_at": "2026-12-13T12:26:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "9f26b23003010ef519ce48681d7b45f0341ca5fb"
+      },
+      "head": {
+        "ref": "devin/1797161066-auth-rls-prerequisite",
+        "sha": "14ac5ccc5f2a6cf0f153492d505b85b973826cf3"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 113,
+      "state": "closed",
+      "title": "Register controlled audit fallback exception",
+      "created_at": "2026-12-13T12:08:05Z",
+      "updated_at": "2026-12-13T12:22:02Z",
+      "closed_at": "2026-12-13T12:22:02Z",
+      "merged_at": "2026-12-13T12:22:02Z",
+      "merge_commit_sha": "7438f9ff0bd982a569f4ff28c6dc54ba4f956a05",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "9f26b23003010ef519ce48681d7b45f0341ca5fb"
+      },
+      "head": {
+        "ref": "devin/1797162468-audit-fallback-exception",
+        "sha": "e98df829218761d74269ba5c3d72ed25ecbb1eef"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 112,
+      "state": "closed",
+      "title": "Register organization-scoped audit evidence reads",
+      "created_at": "2026-12-13T11:35:02Z",
+      "updated_at": "2026-12-13T11:51:40Z",
+      "closed_at": "2026-12-13T11:51:40Z",
+      "merged_at": "2026-12-13T11:51:40Z",
+      "merge_commit_sha": "9f26b23003010ef519ce48681d7b45f0341ca5fb",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "a592f0f45b886a056fb27dc37a7114d6c07cd9aa"
+      },
+      "head": {
+        "ref": "devin/1797242500-audit-read-registration",
+        "sha": "692e4333617e7db3a2f909165388bc2f19da6ffc"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 111,
+      "state": "closed",
+      "title": "Stabilize MFA accessibility title assertion",
+      "created_at": "2026-12-13T11:14:18Z",
+      "updated_at": "2026-12-13T11:27:05Z",
+      "closed_at": "2026-12-13T11:27:05Z",
+      "merged_at": "2026-12-13T11:27:04Z",
+      "merge_commit_sha": "d9996a5bf6fcf4b192e3900a4db576cc6baec8b5",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "e064c69a08e206b6e6818e402d5825bc3840e98a"
+      },
+      "head": {
+        "ref": "devin/1797165000-mfa-accessibility-title-race",
+        "sha": "6af1ffc75b306c64d34847c88da86817901b1316"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 110,
+      "state": "closed",
+      "title": "Register webhook extraction closure evidence",
+      "created_at": "2026-12-13T10:59:11Z",
+      "updated_at": "2026-12-13T11:27:05Z",
+      "closed_at": "2026-12-13T11:27:04Z",
+      "merged_at": "2026-12-13T11:27:04Z",
+      "merge_commit_sha": "a592f0f45b886a056fb27dc37a7114d6c07cd9aa",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "4802adcb463d974f3ca5608d58c6e39729157f88"
+      },
+      "head": {
+        "ref": "devin/1797241000-webhook-extraction-closure",
+        "sha": "35e51a9795fcbfb65188954dbe7f23be9a9012b7"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 109,
+      "state": "closed",
+      "title": "Cut dashboard membership count to identity projection",
+      "created_at": "2026-12-13T10:54:28Z",
+      "updated_at": "2026-12-13T11:08:14Z",
+      "closed_at": "2026-12-13T11:08:13Z",
+      "merged_at": "2026-12-13T11:08:13Z",
+      "merge_commit_sha": "e064c69a08e206b6e6818e402d5825bc3840e98a",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "4802adcb463d974f3ca5608d58c6e39729157f88"
+      },
+      "head": {
+        "ref": "devin/1797156210-dashboard-membership-projection",
+        "sha": "304f33d3331e7388ddea7ba5e53dd6bde674c299"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 108,
+      "state": "closed",
+      "title": "Cut financial actor resolution to authority projection",
+      "created_at": "2026-12-13T09:47:58Z",
+      "updated_at": "2026-12-13T10:49:54Z",
+      "closed_at": "2026-12-13T10:49:53Z",
+      "merged_at": "2026-12-13T10:49:53Z",
+      "merge_commit_sha": "4802adcb463d974f3ca5608d58c6e39729157f88",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "c4f1733bd457a965cbe6f41660baf29e9904db69"
+      },
+      "head": {
+        "ref": "devin/1797155078-financial-actor-authority",
+        "sha": "ce65d37e12163a86384fd41c590e6656574e9e53"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 107,
+      "state": "closed",
+      "title": "Cut over recipient resolution to identity projections",
+      "created_at": "2026-12-13T09:46:33Z",
+      "updated_at": "2026-12-13T10:49:53Z",
+      "closed_at": "2026-12-13T10:49:53Z",
+      "merged_at": "2026-12-13T10:49:53Z",
+      "merge_commit_sha": "29a1d8eff7eb2408dc6278db26b62f009815cd8e",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "c4f1733bd457a965cbe6f41660baf29e9904db69"
+      },
+      "head": {
+        "ref": "devin/1797155153-recipient-resolution-cutover",
+        "sha": "72d51239f72e6380239ece6a323e9d3cfa062191"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 106,
+      "state": "closed",
+      "title": "Cut over governed identity display projections",
+      "created_at": "2026-12-13T09:45:17Z",
+      "updated_at": "2026-12-13T10:49:53Z",
+      "closed_at": "2026-12-13T10:49:53Z",
+      "merged_at": "2026-12-13T10:49:53Z",
+      "merge_commit_sha": "447f1abb55373ef61a3c006ab9e51483597fff65",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "1c722ba00506891a3f2420a0190cae0676e5c9ce"
+      },
+      "head": {
+        "ref": "devin/1797192000-cut-display-projections",
+        "sha": "1a9d2dc86784b438d1aa66d56281a4664080cd51"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 105,
+      "state": "open",
+      "title": "Add administration identity console projection",
+      "created_at": "2026-12-13T09:35:56Z",
+      "updated_at": "2026-12-13T09:35:58Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": "5e7eceb3d31c4c5c9ecb944502bd88769f0f75c4",
+      "draft": false,
+      "base": {
+        "ref": "devin/1797142300-cut-admin-governed-functions",
+        "sha": "c3a558bed81d4f94171662583bffa9919124053c"
+      },
+      "head": {
+        "ref": "devin/1797238860-auth-admin-console-projection",
+        "sha": "121146daf7988a087c4325c6ffd2e7deeb2bf257"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 104,
+      "state": "closed",
+      "title": "Cut over signature webhook route to governed functions",
+      "created_at": "2026-12-13T09:23:42Z",
+      "updated_at": "2026-12-13T10:22:41Z",
+      "closed_at": "2026-12-13T10:22:41Z",
+      "merged_at": "2026-12-13T10:22:41Z",
+      "merge_commit_sha": "c4f1733bd457a965cbe6f41660baf29e9904db69",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "1c722ba00506891a3f2420a0190cae0676e5c9ce"
+      },
+      "head": {
+        "ref": "devin/1797149951-webhook-route-cutover",
+        "sha": "33e722b2b75099f3511dfca0f9b1f486ddb18c56"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 103,
+      "state": "closed",
+      "title": "Add auth identity projection extraction",
+      "created_at": "2026-12-13T08:34:42Z",
+      "updated_at": "2026-12-13T09:17:04Z",
+      "closed_at": "2026-12-13T09:17:03Z",
+      "merged_at": "2026-12-13T09:17:03Z",
+      "merge_commit_sha": "6508783698843526ed491f51e7c76c63b9c4494b",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "2a80d7df1399823e0a5056a56f16f674627f8777"
+      },
+      "head": {
+        "ref": "devin/1797180400-auth-identity-projections",
+        "sha": "c53452645d6b5a47580bf611815ce29253b56320"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 102,
+      "state": "closed",
+      "title": "Cut over dashboard migration metadata probe",
+      "created_at": "2026-12-13T08:12:21Z",
+      "updated_at": "2026-12-13T08:40:12Z",
+      "closed_at": "2026-12-13T08:40:12Z",
+      "merged_at": "2026-12-13T08:40:12Z",
+      "merge_commit_sha": "2a80d7df1399823e0a5056a56f16f674627f8777",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "39f2459820a6c02cfe90b6e512b8d072eb9f3e33"
+      },
+      "head": {
+        "ref": "devin/1797149460-cut-dashboard-migration-probe",
+        "sha": "c7a7f8ccb4349aa8dfee6dce280378ff96f95c10"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 101,
+      "state": "closed",
+      "title": "Correct post-AUTH inventory ratchets",
+      "created_at": "2026-12-13T07:02:11Z",
+      "updated_at": "2026-12-13T07:27:17Z",
+      "closed_at": "2026-12-13T07:27:17Z",
+      "merged_at": "2026-12-13T07:27:16Z",
+      "merge_commit_sha": "26943be17555264a0c65057e4cb67fc2fcd0a02d",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "f4e247dbdaf71446d17d5f3bf37bc1e823ccd49f"
+      },
+      "head": {
+        "ref": "devin/1797145258-post-auth-inventory-correction",
+        "sha": "1444b428a20c2bcbe7f87f9d0c5e0c0661f606f3"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 100,
+      "state": "closed",
+      "title": "Add signature webhook control-plane extraction",
+      "created_at": "2026-12-13T07:00:58Z",
+      "updated_at": "2026-12-13T07:51:12Z",
+      "closed_at": "2026-12-13T07:51:12Z",
+      "merged_at": "2026-12-13T07:51:12Z",
+      "merge_commit_sha": "2372a6877464fc7742b4e93d556dc4f0c3c8a271",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "26943be17555264a0c65057e4cb67fc2fcd0a02d"
+      },
+      "head": {
+        "ref": "devin/1797162000-signature-webhook-control-plane",
+        "sha": "b9add9dd9e39c717031b9430ef033daba76482bb"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 99,
+      "state": "closed",
+      "title": "Require password before MFA setup bootstrap",
+      "created_at": "2026-12-13T06:58:18Z",
+      "updated_at": "2026-12-13T09:00:17Z",
+      "closed_at": "2026-12-13T09:00:17Z",
+      "merged_at": "2026-12-13T09:00:17Z",
+      "merge_commit_sha": "ff34fba8d7a123fb9305bff88ab287c2c1d2c430",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "39f2459820a6c02cfe90b6e512b8d072eb9f3e33"
+      },
+      "head": {
+        "ref": "devin/1797143047-cut-mfa-page",
+        "sha": "390430825acb7dbb9ca6bb98bab050d0a2ff0db6"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 98,
+      "state": "closed",
+      "title": "Cut over core authentication session paths",
+      "created_at": "2026-12-13T06:48:25Z",
+      "updated_at": "2026-12-13T08:06:53Z",
+      "closed_at": "2026-12-13T08:06:53Z",
+      "merged_at": "2026-12-13T08:06:53Z",
+      "merge_commit_sha": "39f2459820a6c02cfe90b6e512b8d072eb9f3e33",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "26943be17555264a0c65057e4cb67fc2fcd0a02d"
+      },
+      "head": {
+        "ref": "devin/1797142860-cut-core-implementation",
+        "sha": "1c7dbf9456920b65fef243c34f34ecc6b3a9bbf7"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 97,
+      "state": "closed",
+      "title": "Add native fields to scoped audit insertion",
+      "created_at": "2026-12-13T06:46:39Z",
+      "updated_at": "2026-12-13T07:51:12Z",
+      "closed_at": "2026-12-13T07:51:12Z",
+      "merged_at": "2026-12-13T07:51:12Z",
+      "merge_commit_sha": "9c96a700bc354c2190575e8158fb978e1eb0e942",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "0f1fe4d03de781dc21398555f4285dd0255f9d3c"
+      },
+      "head": {
+        "ref": "devin/scoped-audit-native-fields",
+        "sha": "64bd917752b63558fdb7115ded1714acc08fb84c"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 96,
+      "state": "closed",
+      "title": "Cut admin identity controls to governed functions",
+      "created_at": "2026-12-13T06:44:01Z",
+      "updated_at": "2026-12-13T09:39:00Z",
+      "closed_at": "2026-12-13T09:39:00Z",
+      "merged_at": "2026-12-13T09:39:00Z",
+      "merge_commit_sha": "692cc10e12187e0297f4641e8e48e4ea2a677496",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "ff34fba8d7a123fb9305bff88ab287c2c1d2c430"
+      },
+      "head": {
+        "ref": "devin/1797142300-cut-admin-governed-functions",
+        "sha": "c3a558bed81d4f94171662583bffa9919124053c"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 95,
+      "state": "closed",
+      "title": "Prepare signature webhook route cutover contract",
+      "created_at": "2026-12-13T06:38:25Z",
+      "updated_at": "2026-12-13T07:51:12Z",
+      "closed_at": "2026-12-13T07:51:12Z",
+      "merged_at": "2026-12-13T07:51:12Z",
+      "merge_commit_sha": "e448b440de19712b7d25c3e0d09dddb139a4d625",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "0f1fe4d03de781dc21398555f4285dd0255f9d3c"
+      },
+      "head": {
+        "ref": "devin/webhook-route-cutover-contract",
+        "sha": "c19f9134820889de3b6991087ff377388d53cf49"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 94,
+      "state": "closed",
+      "title": "Scope request audit fallback inserts",
+      "created_at": "2026-12-13T06:36:28Z",
+      "updated_at": "2026-12-13T09:17:03Z",
+      "closed_at": "2026-12-13T09:17:03Z",
+      "merged_at": "2026-12-13T09:17:03Z",
+      "merge_commit_sha": "7cfc86cc3e2ea77a0b63315ea4032fd6a914e41e",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "ff34fba8d7a123fb9305bff88ab287c2c1d2c430"
+      },
+      "head": {
+        "ref": "devin/cut-audit-scoped-fallbacks",
+        "sha": "5cd50219b88d489468af81bd3a80e435fd70ba66"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 93,
+      "state": "closed",
+      "title": "Add contract-first auth CUT conformance evidence",
+      "created_at": "2026-12-13T06:27:54Z",
+      "updated_at": "2026-12-13T06:52:58Z",
+      "closed_at": "2026-12-13T06:52:58Z",
+      "merged_at": "2026-12-13T06:52:58Z",
+      "merge_commit_sha": "f4e247dbdaf71446d17d5f3bf37bc1e823ccd49f",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "d236072b6ef16b611fe2a78bddbb52d7b4b09730"
+      },
+      "head": {
+        "ref": "devin/1797139815-auth-cut-conformance",
+        "sha": "df48232ff85eaa9ad2917230aa3c765b857176c5"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 92,
+      "state": "closed",
+      "title": "Isolate settlement boundary fixture from ancillary charges",
+      "created_at": "2026-12-13T06:22:08Z",
+      "updated_at": "2026-12-13T06:35:45Z",
+      "closed_at": "2026-12-13T06:35:45Z",
+      "merged_at": "2026-12-13T06:35:45Z",
+      "merge_commit_sha": "0f1fe4d03de781dc21398555f4285dd0255f9d3c",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "d236072b6ef16b611fe2a78bddbb52d7b4b09730"
+      },
+      "head": {
+        "ref": "devin/1797142110-settlement-boundary-fixture-isolation",
+        "sha": "d8e948e9d28568d2b16b06c45f43f534d548976e"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 91,
+      "state": "closed",
+      "title": "Add CUT credential extraction inventory harness",
+      "created_at": "2026-12-13T05:58:53Z",
+      "updated_at": "2026-12-13T06:52:41Z",
+      "closed_at": "2026-12-13T06:52:40Z",
+      "merged_at": "2026-12-13T06:52:40Z",
+      "merge_commit_sha": "61304ed66dabacfc8945df8f1168eab2e98e5862",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "2857e0b849bcd65b4e7d596e07d33d09d19d89bb"
+      },
+      "head": {
+        "ref": "devin/cut-webhook-audit-prep",
+        "sha": "aa523d8c3ff52cb48b9c15ff8574f97602fccc0d"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 90,
+      "state": "closed",
+      "title": "Add auth control-plane foundation migration 0225",
+      "created_at": "2026-12-13T05:43:57Z",
+      "updated_at": "2026-12-13T06:14:58Z",
+      "closed_at": "2026-12-13T06:14:58Z",
+      "merged_at": "2026-12-13T06:14:58Z",
+      "merge_commit_sha": "d236072b6ef16b611fe2a78bddbb52d7b4b09730",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "2857e0b849bcd65b4e7d596e07d33d09d19d89bb"
+      },
+      "head": {
+        "ref": "devin/1797135539-auth-control-plane-foundation",
+        "sha": "a0bd78bc08344796022bc38b9a79d4c95d729446"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 89,
+      "state": "closed",
+      "title": "Inventory CUT authentication call paths",
+      "created_at": "2026-12-13T05:42:01Z",
+      "updated_at": "2026-12-13T06:08:06Z",
+      "closed_at": "2026-12-13T06:08:06Z",
+      "merged_at": "2026-12-13T06:08:06Z",
+      "merge_commit_sha": "1325fd7d98258b473e44ccb15e216b772ab9fb8b",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "2857e0b849bcd65b4e7d596e07d33d09d19d89bb"
+      },
+      "head": {
+        "ref": "devin/1797139288-cut-call-path-inventory",
+        "sha": "048d986b4a4f717d5fb4284d72e700ea75bc3d82"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 88,
+      "state": "closed",
+      "title": "Stabilize closed accounting period test fixture",
+      "created_at": "2026-12-13T05:22:27Z",
+      "updated_at": "2026-12-13T05:36:21Z",
+      "closed_at": "2026-12-13T05:36:20Z",
+      "merged_at": "2026-12-13T05:36:20Z",
+      "merge_commit_sha": "5088097e15607b2c130243b4663e6ccffe84eb3f",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "b7685bc3e0f9471d9f35db04aed70afea00f89c8"
+      },
+      "head": {
+        "ref": "devin/1797161000-closed-period-test-reliability",
+        "sha": "13e967921a088d9c5e71ee86f191d80f8949b429"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 87,
+      "state": "closed",
+      "title": "Trace controlled not-found route evidence",
+      "created_at": "2026-12-13T05:21:13Z",
+      "updated_at": "2026-12-13T05:36:21Z",
+      "closed_at": "2026-12-13T05:36:20Z",
+      "merged_at": "2026-12-13T05:36:20Z",
+      "merge_commit_sha": "f8214d06d8d37ee954c19d55bd7c1601ad8e628a",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "b7685bc3e0f9471d9f35db04aed70afea00f89c8"
+      },
+      "head": {
+        "ref": "devin/1797138968-phase12-audit-evidence",
+        "sha": "c7d35aed1533a3e234d3cef4a44a03d3acfc65f8"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 86,
+      "state": "closed",
+      "title": "Guard contractor signing session identifiers",
+      "created_at": "2026-12-13T04:59:04Z",
+      "updated_at": "2026-12-13T05:13:46Z",
+      "closed_at": "2026-12-13T05:13:45Z",
+      "merged_at": "2026-12-13T05:13:45Z",
+      "merge_commit_sha": "b7685bc3e0f9471d9f35db04aed70afea00f89c8",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "1519e82f5c8dd587374a22356ebadd9860789b44"
+      },
+      "head": {
+        "ref": "devin/1797137788-contractor-signing-uuid-guard",
+        "sha": "336c82410299e0f8c1517053aef7e09a3526dee8"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 85,
+      "state": "closed",
+      "title": "Add contractor portal settlement assurance",
+      "created_at": "2026-12-13T04:53:23Z",
+      "updated_at": "2026-12-13T05:13:46Z",
+      "closed_at": "2026-12-13T05:13:45Z",
+      "merged_at": "2026-12-13T05:13:45Z",
+      "merge_commit_sha": "a0efe8088fbea8e1c18ef38c61ce5cba772769d2",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "1519e82f5c8dd587374a22356ebadd9860789b44"
+      },
+      "head": {
+        "ref": "devin/1797136170-portal-settlement-assurance",
+        "sha": "d42049b5b10421d133793b26a24338f8c17c2804"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 84,
+      "state": "closed",
+      "title": "Test ancillary charge permission boundaries",
+      "created_at": "2026-12-13T04:49:30Z",
+      "updated_at": "2026-12-13T05:13:46Z",
+      "closed_at": "2026-12-13T05:13:46Z",
+      "merged_at": "2026-12-13T05:13:45Z",
+      "merge_commit_sha": "be76c26ca88ec9b42888d85689c1fef7cc63f1fa",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "3bdbe5977579fa6f4e438208fa485473b7a4e160"
+      },
+      "head": {
+        "ref": "devin/1797154000-ancillary-permission-boundaries",
+        "sha": "c769026e4e1a921224e9583eaff98ced96dd0f1c"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 83,
+      "state": "closed",
+      "title": "Test escrow permission boundaries",
+      "created_at": "2026-12-13T04:21:51Z",
+      "updated_at": "2026-12-13T04:39:17Z",
+      "closed_at": "2026-12-13T04:39:16Z",
+      "merged_at": "2026-12-13T04:39:16Z",
+      "merge_commit_sha": "34e8b31f6aada61ab0eace5ec74a4113e8dbdddf",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "cba69355138eee3e4fe4bc00c69b21beed1c9dcb"
+      },
+      "head": {
+        "ref": "devin/1797152000-financial-write-permission-boundaries",
+        "sha": "0e8aeed7f850b68933fe3adba40ce901f79e7fa6"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 82,
+      "state": "closed",
+      "title": "Render controlled signing prerequisite errors",
+      "created_at": "2026-12-13T04:14:17Z",
+      "updated_at": "2026-12-13T04:42:05Z",
+      "closed_at": "2026-12-13T04:42:05Z",
+      "merged_at": "2026-12-13T04:42:05Z",
+      "merge_commit_sha": "3bdbe5977579fa6f4e438208fa485473b7a4e160",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "07196831606802e0d0bc83f5e18b0585d80f48eb"
+      },
+      "head": {
+        "ref": "devin/1797134498-signing-prerequisite-errors",
+        "sha": "98ac5507e2754cce6b5c800b1aedbcc72cd29745"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 81,
+      "state": "closed",
+      "title": "Test settlement permission boundaries",
+      "created_at": "2026-12-13T03:53:22Z",
+      "updated_at": "2026-12-13T04:12:35Z",
+      "closed_at": "2026-12-13T04:12:35Z",
+      "merged_at": "2026-12-13T04:12:35Z",
+      "merge_commit_sha": "cba69355138eee3e4fe4bc00c69b21beed1c9dcb",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "6f2f5336077225514a2214703741bc145cda8c3d"
+      },
+      "head": {
+        "ref": "devin/1797150000-settlement-permission-boundaries",
+        "sha": "228929701576a5de16340d4ac834894bef105426"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 80,
+      "state": "closed",
+      "title": "Validate runtime role topology continuously",
+      "created_at": "2026-12-13T03:11:38Z",
+      "updated_at": "2026-12-13T04:12:23Z",
+      "closed_at": "2026-12-13T04:12:23Z",
+      "merged_at": "2026-12-13T04:12:22Z",
+      "merge_commit_sha": "6db2d1e6431ef90faafc399b856bf9b00b520d03",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "c8248f3dc2b8b364744a1ac075f851540f9489f2"
+      },
+      "head": {
+        "ref": "devin/1797131095-runtime-role-topology-validation",
+        "sha": "ce7acf58e2c881c98dbbcafd98418148a61f8b4f"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 79,
+      "state": "closed",
+      "title": "Test correction approval permission boundaries",
+      "created_at": "2026-12-13T02:50:00Z",
+      "updated_at": "2026-12-13T03:23:00Z",
+      "closed_at": "2026-12-13T03:23:00Z",
+      "merged_at": "2026-12-13T03:23:00Z",
+      "merge_commit_sha": "c8248f3dc2b8b364744a1ac075f851540f9489f2",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "ab2f95583b7a4f66fe97c6ee9411e7fd180cc96a"
+      },
+      "head": {
+        "ref": "devin/1797140000-correction-action-permission-boundaries",
+        "sha": "6860480fa78e5b38b47a37cca5cc2457b6727fd0"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 77,
+      "state": "open",
+      "title": "Add bounded performance fixture scale controls",
+      "created_at": "2026-12-13T02:32:57Z",
+      "updated_at": "2026-12-13T05:06:06Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": "e82d8417be13abeb2c5f31c11afab78d06acfa01",
+      "draft": false,
+      "base": {
+        "ref": "devin/1797126982-performance-concurrency-evidence",
+        "sha": "e907bdf53dabe79c79b08491520824009703d7d4"
+      },
+      "head": {
+        "ref": "devin/1797128862-performance-scale-fixture",
+        "sha": "f41b0373af23ba15a5b072c8a3c0bb84959b71c1"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 76,
+      "state": "closed",
+      "title": "Add Phase 12 functional assurance coverage",
+      "created_at": "2026-12-13T02:18:13Z",
+      "updated_at": "2026-12-13T04:23:49Z",
+      "closed_at": "2026-12-13T04:23:49Z",
+      "merged_at": "2026-12-13T04:23:49Z",
+      "merge_commit_sha": "07196831606802e0d0bc83f5e18b0585d80f48eb",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "6f2f5336077225514a2214703741bc145cda8c3d"
+      },
+      "head": {
+        "ref": "devin/1797126825-phase12-functional-assurance",
+        "sha": "0da693171cbb5fdfba83393fb88f6edcbf92c8a0"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 75,
+      "state": "closed",
+      "title": "Isolate contractor signing writes",
+      "created_at": "2026-12-13T02:07:19Z",
+      "updated_at": "2026-12-13T03:25:02Z",
+      "closed_at": "2026-12-13T03:25:02Z",
+      "merged_at": "2026-12-13T03:25:02Z",
+      "merge_commit_sha": "6f2f5336077225514a2214703741bc145cda8c3d",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "9af6f2285882c907eaab1dcc6bd64323d5542895"
+      },
+      "head": {
+        "ref": "devin/1797119800-contractor-signing-write-isolation",
+        "sha": "39cc53b1121e8a0bbe87065afcb7f9392604e713"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 74,
+      "state": "closed",
+      "title": "Add concurrent database performance evidence controls",
+      "created_at": "2026-12-13T02:04:37Z",
+      "updated_at": "2026-12-13T05:36:21Z",
+      "closed_at": "2026-12-13T05:36:21Z",
+      "merged_at": "2026-12-13T05:36:20Z",
+      "merge_commit_sha": "b4db02396558e26278db2052e1d68decc9ce858a",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "1519e82f5c8dd587374a22356ebadd9860789b44"
+      },
+      "head": {
+        "ref": "devin/1797126982-performance-concurrency-evidence",
+        "sha": "e907bdf53dabe79c79b08491520824009703d7d4"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 73,
+      "state": "closed",
+      "title": "Harden release audit workflow outcome evaluation",
+      "created_at": "2026-12-13T01:59:33Z",
+      "updated_at": "2026-12-13T03:06:53Z",
+      "closed_at": "2026-12-13T03:06:53Z",
+      "merged_at": "2026-12-13T03:06:53Z",
+      "merge_commit_sha": "9af6f2285882c907eaab1dcc6bd64323d5542895",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "a091fd71a1d3e0d64b9cc786e311fda7e7896b63"
+      },
+      "head": {
+        "ref": "devin/1797126887-workflow-outcome-evaluator",
+        "sha": "06ab35ef4493e47fa18d8178656094e2a716cbbe"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 72,
+      "state": "open",
+      "title": "Add synthetic pilot rollout drill validation",
+      "created_at": "2026-12-13T01:47:25Z",
+      "updated_at": "2026-12-13T04:56:06Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": "58570493e6b0a1bc8a9e0274deeaa564a5a3b196",
+      "draft": false,
+      "base": {
+        "ref": "devin/1770000000-pilot-operations-drill",
+        "sha": "33698adc55a1f77f94da9bd502e5096e0a1916fc"
+      },
+      "head": {
+        "ref": "devin/1797150000-pilot-rollout-drill",
+        "sha": "683c1482664b95a2dfb1e023b9422122f8318131"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 71,
+      "state": "closed",
+      "title": "Make DOCX package timestamps deterministic",
+      "created_at": "2026-12-13T01:03:00Z",
+      "updated_at": "2026-12-13T01:15:38Z",
+      "closed_at": "2026-12-13T01:15:37Z",
+      "merged_at": "2026-12-13T01:15:37Z",
+      "merge_commit_sha": "f05a390d4f32cc895bcf02350cbba03799f04296",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "2066980a5614c3c3b2823f2a08a798906942904b"
+      },
+      "head": {
+        "ref": "devin/1797123709-deterministic-docx-bytes",
+        "sha": "f2226e4f5dff43b057e86b4a8243b473fd14a283"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 70,
+      "state": "closed",
+      "title": "Enforce role-derived runtime actor identity",
+      "created_at": "2026-12-13T00:53:46Z",
+      "updated_at": "2026-12-13T01:26:01Z",
+      "closed_at": "2026-12-13T01:26:01Z",
+      "merged_at": "2026-12-13T01:26:01Z",
+      "merge_commit_sha": "2c16ac982c068930899688e167569b6d90529f7d",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "2066980a5614c3c3b2823f2a08a798906942904b"
+      },
+      "head": {
+        "ref": "devin/1797117600-role-derived-actor-identity",
+        "sha": "72f7330bf91e76c83d6204904c0f950fa7189c0e"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 69,
+      "state": "closed",
+      "title": "Align CI runtime privileges through registry",
+      "created_at": "2026-12-13T00:27:54Z",
+      "updated_at": "2026-12-13T00:47:54Z",
+      "closed_at": "2026-12-13T00:47:53Z",
+      "merged_at": "2026-12-13T00:47:53Z",
+      "merge_commit_sha": "2066980a5614c3c3b2823f2a08a798906942904b",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "df43649200885eea8eefbbd781b3f5fab2deeb62"
+      },
+      "head": {
+        "ref": "devin/1797121570-ci-registry-alignment",
+        "sha": "347044e7a0b0bbccdd9833d2a5210d263fe467fa"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 68,
+      "state": "closed",
+      "title": "Add pass-through ancillary correction governance",
+      "created_at": "2026-12-12T23:54:36Z",
+      "updated_at": "2026-12-13T02:21:32Z",
+      "closed_at": "2026-12-13T02:21:32Z",
+      "merged_at": "2026-12-13T02:21:32Z",
+      "merge_commit_sha": "ab2f95583b7a4f66fe97c6ee9411e7fd180cc96a",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "a091fd71a1d3e0d64b9cc786e311fda7e7896b63"
+      },
+      "head": {
+        "ref": "devin/1797122567-pass-through-correction-boundary",
+        "sha": "456b40aa2d60987cb59cbbf1dd33e4d11052b654"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 67,
+      "state": "closed",
+      "title": "Align readiness validation with privilege registry",
+      "created_at": "2026-12-12T23:24:41Z",
+      "updated_at": "2026-12-12T23:49:42Z",
+      "closed_at": "2026-12-12T23:49:42Z",
+      "merged_at": "2026-12-12T23:49:42Z",
+      "merge_commit_sha": "0bbb87f9e448529ccc4462e3c028911241253acd",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "06939be3b117461751e5681d8fa8d1db72d3f764"
+      },
+      "head": {
+        "ref": "devin/1797117251-readiness-privilege-alignment",
+        "sha": "3fe75d9f8dd8fc58c4ae8d25f7c80877a41f29b2"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 66,
+      "state": "closed",
+      "title": "Instrument payment E2E failure diagnostics",
+      "created_at": "2026-12-12T23:17:36Z",
+      "updated_at": "2026-12-13T00:31:15Z",
+      "closed_at": "2026-12-13T00:31:15Z",
+      "merged_at": "2026-12-13T00:31:15Z",
+      "merge_commit_sha": "df43649200885eea8eefbbd781b3f5fab2deeb62",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "4ead59720b109895c429474d545b8c4fe0a31a64"
+      },
+      "head": {
+        "ref": "devin/1797142100-payment-e2e-observability",
+        "sha": "d348cbfaa85867b8b0622e6b84922252d7b86bbe"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 65,
+      "state": "closed",
+      "title": "Wait for payment persistence in lifecycle e2e",
+      "created_at": "2026-12-12T23:10:56Z",
+      "updated_at": "2026-12-12T23:24:20Z",
+      "closed_at": "2026-12-12T23:24:20Z",
+      "merged_at": null,
+      "merge_commit_sha": "3261921e48ca6fa48f7f53c005d23f0475ee5c9d",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "06939be3b117461751e5681d8fa8d1db72d3f764"
+      },
+      "head": {
+        "ref": "devin/1797116968-payment-e2e-commit-wait",
+        "sha": "56ced3508bb831fbd5cfe4a39c490dda58c282f3"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 64,
+      "state": "closed",
+      "title": "Restore synthetic integration contract runner",
+      "created_at": "2026-12-12T23:07:04Z",
+      "updated_at": "2026-12-12T23:14:02Z",
+      "closed_at": "2026-12-12T23:14:02Z",
+      "merged_at": null,
+      "merge_commit_sha": "375257a61acd801ac3ee08ef1f5ae6fb0c32ce65",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "ab839adc06c4a75fee7bad406d9909db224d740b"
+      },
+      "head": {
+        "ref": "devin/1797116756-phase14-contract-runner-integration",
+        "sha": "116e2fe7eeabbf59ee7ce988be65d00bff62c00b"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 63,
+      "state": "closed",
+      "title": "Isolate contractor signing writes",
+      "created_at": "2026-12-12T22:15:30Z",
+      "updated_at": "2026-12-12T23:17:40Z",
+      "closed_at": "2026-12-12T23:17:40Z",
+      "merged_at": null,
+      "merge_commit_sha": "37b719133a30388ba12c908fd3a1dc3058a9af59",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "04e0afd2c451572dad3491dc45ec38d6a84d330a"
+      },
+      "head": {
+        "ref": "devin/1797110400-contractor-signing-isolation",
+        "sha": "51bb921dab3ee8455b219dcfa64c31113126a8dd"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 62,
+      "state": "closed",
+      "title": "Render performance data quality assessments",
+      "created_at": "2026-12-12T22:04:01Z",
+      "updated_at": "2026-12-12T22:47:12Z",
+      "closed_at": "2026-12-12T22:47:12Z",
+      "merged_at": "2026-12-12T22:47:12Z",
+      "merge_commit_sha": "a3703a0534b1290d3e440b1fa2a20eac6fcfd31c",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "04e0afd2c451572dad3491dc45ec38d6a84d330a"
+      },
+      "head": {
+        "ref": "devin/1797112830-performance-data-quality-rendering",
+        "sha": "05c209270c03013ba66752930b41eff66d91282a"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 61,
+      "state": "closed",
+      "title": "Add runtime privilege governance alignment",
+      "created_at": "2026-12-12T21:55:47Z",
+      "updated_at": "2026-12-12T23:08:11Z",
+      "closed_at": "2026-12-12T23:08:11Z",
+      "merged_at": "2026-12-12T23:08:11Z",
+      "merge_commit_sha": "06939be3b117461751e5681d8fa8d1db72d3f764",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "ab839adc06c4a75fee7bad406d9909db224d740b"
+      },
+      "head": {
+        "ref": "devin/phase13-runtime-privilege-governance",
+        "sha": "0ebc2b650a38681a235bbe15a89441654fc266fd"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 60,
+      "state": "closed",
+      "title": "Fix snapshot data-quality evidence rendering",
+      "created_at": "2026-12-12T21:37:35Z",
+      "updated_at": "2026-12-12T23:25:00Z",
+      "closed_at": "2026-12-12T23:25:00Z",
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "8ba5ac8d9dbdb305c01981897802660890da84b0"
+      },
+      "head": {
+        "ref": "devin/1770001000-snapshot-data-quality",
+        "sha": "452f9a191fc859e4b7b224fdad74134710e73eb6"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 59,
+      "state": "closed",
+      "title": "Implement Phase 18 SaaS product foundations",
+      "created_at": "2026-12-12T21:09:59Z",
+      "updated_at": "2026-12-13T00:05:54Z",
+      "closed_at": "2026-12-13T00:05:54Z",
+      "merged_at": null,
+      "merge_commit_sha": "00458e25af9ed8a2afb068726990a144e4d8553d",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "8ba5ac8d9dbdb305c01981897802660890da84b0"
+      },
+      "head": {
+        "ref": "devin/1797107000-phase18-saas-foundations",
+        "sha": "ab63a04fcabae11cf61a71bee579b94ac3c8575b"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 58,
+      "state": "closed",
+      "title": "Add ancillary charge ledger cycle links",
+      "created_at": "2026-12-12T21:06:42Z",
+      "updated_at": "2026-12-12T22:21:39Z",
+      "closed_at": "2026-12-12T22:21:32Z",
+      "merged_at": "2026-12-12T22:21:32Z",
+      "merge_commit_sha": "04e0afd2c451572dad3491dc45ec38d6a84d330a",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "8ba5ac8d9dbdb305c01981897802660890da84b0"
+      },
+      "head": {
+        "ref": "devin/1797106262-ancillary-charge-ledger-links",
+        "sha": "4568d4c61ee888b1b3f8b7d50a6538f01dc4bedf"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 56,
+      "state": "closed",
+      "title": "Add synthetic pilot operations drill model",
+      "created_at": "2026-12-12T21:06:10Z",
+      "updated_at": "2026-12-13T19:18:14Z",
+      "closed_at": "2026-12-13T19:18:14Z",
+      "merged_at": null,
+      "merge_commit_sha": "beb0e01c7b08004bb061fa2dd3a5533fd94c8666",
+      "draft": false,
+      "base": {
+        "ref": "devin/1797107430-operations-business-systems",
+        "sha": "35cb89078f3cbfb4327944e31bb9b6ba0464d203"
+      },
+      "head": {
+        "ref": "devin/1770000000-pilot-operations-drill",
+        "sha": "33698adc55a1f77f94da9bd502e5096e0a1916fc"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 55,
+      "state": "open",
+      "title": "Add independent assurance review register",
+      "created_at": "2026-12-12T21:01:57Z",
+      "updated_at": "2026-12-12T21:33:41Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "8ba5ac8d9dbdb305c01981897802660890da84b0"
+      },
+      "head": {
+        "ref": "devin/1797109185-independent-assurance-register",
+        "sha": "e7ee76e91bcc178402370ac2ffda34b7d2ed83d5"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 54,
+      "state": "closed",
+      "title": "Harden migration execution governance",
+      "created_at": "2026-12-12T21:01:44Z",
+      "updated_at": "2026-12-12T22:39:53Z",
+      "closed_at": "2026-12-12T22:39:53Z",
+      "merged_at": "2026-12-12T22:39:53Z",
+      "merge_commit_sha": "f73d65aefecaa6cc71958756b27bf81e8254c7ff",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "04e0afd2c451572dad3491dc45ec38d6a84d330a"
+      },
+      "head": {
+        "ref": "devin/1797109187-migration-governance",
+        "sha": "7296c08bbb9fd59a46ade98281505eb457021fc8"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 53,
+      "state": "closed",
+      "title": "Add staging operational readiness validation",
+      "created_at": "2026-12-12T20:56:15Z",
+      "updated_at": "2026-12-12T23:07:57Z",
+      "closed_at": "2026-12-12T23:07:57Z",
+      "merged_at": "2026-12-12T23:07:57Z",
+      "merge_commit_sha": "9b05590e09c80d44ab31f72041453886958bd8ec",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "ab839adc06c4a75fee7bad406d9909db224d740b"
+      },
+      "head": {
+        "ref": "devin/phase13-operational-readiness",
+        "sha": "80235fd641c98fb5fba59236d97d8636f31060d8"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 52,
+      "state": "closed",
+      "title": "Refine identity token and document access scoping",
+      "created_at": "2026-12-12T20:55:19Z",
+      "updated_at": "2026-12-12T22:46:41Z",
+      "closed_at": "2026-12-12T22:43:57Z",
+      "merged_at": "2026-12-12T22:43:56Z",
+      "merge_commit_sha": "3d0be65b6a7489aec352ad41170e26c2d0f3d4a7",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "04e0afd2c451572dad3491dc45ec38d6a84d330a"
+      },
+      "head": {
+        "ref": "devin/1797108400-rbac-document-followups",
+        "sha": "ec50435b12a80fa089b7f172f49837f68d487635"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 51,
+      "state": "closed",
+      "title": "Implement operations readiness and scaling workflows",
+      "created_at": "2026-12-12T20:40:58Z",
+      "updated_at": "2026-12-13T19:18:15Z",
+      "closed_at": "2026-12-13T19:18:15Z",
+      "merged_at": null,
+      "merge_commit_sha": "bc13483524c3ee5f297a8070953f0d26980451a6",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "07196831606802e0d0bc83f5e18b0585d80f48eb"
+      },
+      "head": {
+        "ref": "devin/1797107430-operations-business-systems",
+        "sha": "35cb89078f3cbfb4327944e31bb9b6ba0464d203"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 50,
+      "state": "closed",
+      "title": "Add synthetic integration contract runner",
+      "created_at": "2026-12-12T20:32:11Z",
+      "updated_at": "2026-12-12T23:03:49Z",
+      "closed_at": "2026-12-12T23:03:42Z",
+      "merged_at": "2026-12-12T23:03:42Z",
+      "merge_commit_sha": "e35d6a5cb602883229e2fc1329c5b0412095a0bc",
+      "draft": false,
+      "base": {
+        "ref": "devin/1797140000-phase14-integration-contracts",
+        "sha": "6f0ad65296b74862ec76a886eaea4f0067848e82"
+      },
+      "head": {
+        "ref": "devin/1797140500-phase14-contract-runner",
+        "sha": "de866c428d044f16fc06974e44715088e385704c"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 49,
+      "state": "closed",
+      "title": "Add synthetic integration provider contracts",
+      "created_at": "2026-12-12T20:29:08Z",
+      "updated_at": "2026-12-12T23:03:35Z",
+      "closed_at": "2026-12-12T23:03:29Z",
+      "merged_at": "2026-12-12T23:03:29Z",
+      "merge_commit_sha": "1ee3dd4107c093d545fc7bfa9f4aa2aaf5ca9510",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "04e0afd2c451572dad3491dc45ec38d6a84d330a"
+      },
+      "head": {
+        "ref": "devin/1797140000-phase14-integration-contracts",
+        "sha": "6f0ad65296b74862ec76a886eaea4f0067848e82"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 48,
+      "state": "closed",
+      "title": "Add Phase 13 infrastructure foundation skeleton",
+      "created_at": "2026-12-12T20:14:53Z",
+      "updated_at": "2026-12-12T23:06:34Z",
+      "closed_at": "2026-12-12T23:06:24Z",
+      "merged_at": "2026-12-12T23:06:24Z",
+      "merge_commit_sha": "ab839adc06c4a75fee7bad406d9909db224d740b",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "04e0afd2c451572dad3491dc45ec38d6a84d330a"
+      },
+      "head": {
+        "ref": "devin/phase13-infrastructure-foundation",
+        "sha": "f41d06e764ddacedbe9f68a945bea486bc9fd664"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 47,
+      "state": "closed",
+      "title": "Add golden financial assurance vectors",
+      "created_at": "2026-12-12T20:03:46Z",
+      "updated_at": "2026-12-12T22:41:10Z",
+      "closed_at": "2026-12-12T22:41:10Z",
+      "merged_at": "2026-12-12T22:41:10Z",
+      "merge_commit_sha": "a8b85075b841069e76c61c88335c0914938b9aba",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "04e0afd2c451572dad3491dc45ec38d6a84d330a"
+      },
+      "head": {
+        "ref": "devin/1797105147-phase12-financial-assurance",
+        "sha": "cf5e9f4671abae7e76161e695b966a158c8a6b69"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 46,
+      "state": "closed",
+      "title": "Scope legal document request database access",
+      "created_at": "2026-12-12T20:01:57Z",
+      "updated_at": "2026-12-12T20:58:16Z",
+      "closed_at": "2026-12-12T20:58:09Z",
+      "merged_at": "2026-12-12T20:58:09Z",
+      "merge_commit_sha": "8ba5ac8d9dbdb305c01981897802660890da84b0",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "0e00a13de73adb67287a66451a094a1b6e9596de"
+      },
+      "head": {
+        "ref": "devin/1797105326-phase11-document-security",
+        "sha": "b4449b5c4d0757e4e0c5e50d781c13ea019414cc"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 45,
+      "state": "closed",
+      "title": "Journal and protect synthetic performance settlement fixtures",
+      "created_at": "2026-12-12T19:39:20Z",
+      "updated_at": "2026-12-12T23:01:26Z",
+      "closed_at": "2026-12-12T22:59:21Z",
+      "merged_at": "2026-12-12T22:59:21Z",
+      "merge_commit_sha": "c806fba3b46e2142b1da2ec02d383f166e9683b4",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "04e0afd2c451572dad3491dc45ec38d6a84d330a"
+      },
+      "head": {
+        "ref": "devin/1797104300-phase12-performance-settlement-journals",
+        "sha": "48916cd77f77b107a19b6e41671acc6c7cde3e7c"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 44,
+      "state": "open",
+      "title": "Reconcile Equipment Group portfolio snapshots",
+      "created_at": "2026-12-12T19:23:50Z",
+      "updated_at": "2026-12-13T00:07:33Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": "bcac10fc40e48eee8571f1657ed3a0f5621a03de",
+      "draft": false,
+      "base": {
+        "ref": "devin/1797101697-phase12-integration-lifecycle",
+        "sha": "4627b7ad95a3874f064c200fc7efbfdefdee884d"
+      },
+      "head": {
+        "ref": "devin/1797102253-phase12-portfolio-snapshot",
+        "sha": "c30953c4311140d95aea8db6ab6104079a53c0d4"
+      },
+      "user": {
+        "login": "scaramalac"
+      }
+    },
+    {
+      "number": 43,
+      "state": "closed",
+      "title": "Use application import path for synthetic Datatruck lifecycle evidence",
+      "created_at": "2026-12-12T19:02:44Z",
+      "updated_at": "2026-12-13T00:09:22Z",
+      "closed_at": "2026-12-13T00:08:46Z",
+      "merged_at": "2026-12-13T00:08:46Z",
+      "merge_commit_sha": "088728713e1228dcf23e57fc7a83525ca0c059c4",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "0bbb87f9e448529ccc4462e3c028911241253acd"
+      },
+      "head": {
+        "ref": "devin/1797101697-phase12-integration-lifecycle",
+        "sha": "4627b7ad95a3874f064c200fc7efbfdefdee884d"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 42,
+      "state": "open",
+      "title": "Add Phase 12 release audit and functional assurance architecture",
+      "created_at": "2026-12-12T18:40:03Z",
+      "updated_at": "2026-12-13T01:52:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "a091fd71a1d3e0d64b9cc786e311fda7e7896b63"
+      },
+      "head": {
+        "ref": "devin/phase12-release-audit",
+        "sha": "f2ebb40cc257f47b845583efef26b804f52f234d"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 41,
+      "state": "open",
+      "title": "Bind ancillary elections to exact disclosed consent",
+      "created_at": "2026-12-12T17:40:30Z",
+      "updated_at": "2026-12-17T18:20:44Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": "f01e9f27601c68cec443866b153e678c18e57247",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-evidence-approval-primitives",
+        "sha": "abefef4f8541414c01b814169cf909254428936a"
+      },
+      "head": {
+        "ref": "devin/phase11-ancillary-election-consent",
+        "sha": "707078853963373eddabbc834aabfd34ff043db9"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 40,
+      "state": "closed",
+      "title": "Add controlled evidence and approval primitives",
+      "created_at": "2026-12-12T16:35:27Z",
+      "updated_at": "2026-12-17T02:08:16Z",
+      "closed_at": "2026-12-17T02:08:16Z",
+      "merged_at": null,
+      "merge_commit_sha": "a1687380cfd9ac624449f6117d5fd9b1734cc79d",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-document-upload-idempotency",
+        "sha": "8cb3edf92812443ac2f1d435583dfeb6517b2fff"
+      },
+      "head": {
+        "ref": "devin/phase11-evidence-approval-primitives",
+        "sha": "e8a1d0b97420a084243ac3aa488572b3fedae256"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 39,
+      "state": "closed",
+      "title": "Harden document upload mutation idempotency",
+      "created_at": "2026-12-12T15:50:03Z",
+      "updated_at": "2026-12-17T02:08:14Z",
+      "closed_at": "2026-12-17T02:08:14Z",
+      "merged_at": null,
+      "merge_commit_sha": "d64192dd6660cbb07fe144e5c855c5a2ab4f44e5",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-legal-generation-immutability",
+        "sha": "e9b38e94a25529db250fd4def380bddb43dc3382"
+      },
+      "head": {
+        "ref": "devin/phase11-document-upload-idempotency",
+        "sha": "8cb3edf92812443ac2f1d435583dfeb6517b2fff"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 38,
+      "state": "closed",
+      "title": "Serialize legal generation evidence",
+      "created_at": "2026-12-12T14:53:44Z",
+      "updated_at": "2026-12-17T02:08:12Z",
+      "closed_at": "2026-12-17T02:08:12Z",
+      "merged_at": null,
+      "merge_commit_sha": "f876c1521799c4a435b47a32985939a367ae54ef",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-mutation-idempotency-payments",
+        "sha": "c9ffea69e01673244ee448768a5b8f1ec8cb4dde"
+      },
+      "head": {
+        "ref": "devin/phase11-legal-generation-immutability",
+        "sha": "e9b38e94a25529db250fd4def380bddb43dc3382"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 37,
+      "state": "closed",
+      "title": "Harden purchase payment mutation idempotency",
+      "created_at": "2026-12-12T13:37:02Z",
+      "updated_at": "2026-12-17T02:08:10Z",
+      "closed_at": "2026-12-17T02:08:10Z",
+      "merged_at": null,
+      "merge_commit_sha": "5c3f61058c38729630b0d581f3acff68d5ccfdf9",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-mutation-idempotency-identity",
+        "sha": "24749691c0ba02f43c7fd6d67ed745473f263a39"
+      },
+      "head": {
+        "ref": "devin/phase11-mutation-idempotency-payments",
+        "sha": "c9ffea69e01673244ee448768a5b8f1ec8cb4dde"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 36,
+      "state": "closed",
+      "title": "Harden identity token issuance idempotency",
+      "created_at": "2026-12-12T13:21:47Z",
+      "updated_at": "2026-12-17T02:08:08Z",
+      "closed_at": "2026-12-17T02:08:08Z",
+      "merged_at": null,
+      "merge_commit_sha": "8b5ea3a21d00afe6d6bdc44b836020a06db6753d",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-signature-concurrency-hardening",
+        "sha": "217a8b8c9342c51869807495962f54b28557192e"
+      },
+      "head": {
+        "ref": "devin/phase11-mutation-idempotency-identity",
+        "sha": "24749691c0ba02f43c7fd6d67ed745473f263a39"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 35,
+      "state": "closed",
+      "title": "Harden signature lifecycle concurrency controls",
+      "created_at": "2026-12-12T12:49:48Z",
+      "updated_at": "2026-12-17T01:36:14Z",
+      "closed_at": "2026-12-17T01:31:34Z",
+      "merged_at": "2026-12-17T01:31:34Z",
+      "merge_commit_sha": "24749691c0ba02f43c7fd6d67ed745473f263a39",
+      "draft": false,
+      "base": {
+        "ref": "devin/phase11-output-download-hardening",
+        "sha": "c051cb7c986e794d8272771c4a1a69921fe4edff"
+      },
+      "head": {
+        "ref": "devin/phase11-signature-concurrency-hardening",
+        "sha": "217a8b8c9342c51869807495962f54b28557192e"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 34,
+      "state": "closed",
+      "title": "Harden export output and document downloads",
+      "created_at": "2026-12-12T12:01:59Z",
+      "updated_at": "2026-12-17T01:33:41Z",
+      "closed_at": "2026-12-17T01:33:40Z",
+      "merged_at": "2026-12-17T01:33:40Z",
+      "merge_commit_sha": "9cc70e2c04ad5119025e233ee0271a001467ebbb",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "b7eda4aace61a09b7fb1fc310442285b69e029b4"
+      },
+      "head": {
+        "ref": "devin/phase11-output-download-hardening",
+        "sha": "2aa351105a8075f8a5955351c804fa411289e30b"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 33,
+      "state": "closed",
+      "title": "Harden contractor portal self-service boundaries",
+      "created_at": "2026-12-12T11:41:00Z",
+      "updated_at": "2026-12-17T01:33:26Z",
+      "closed_at": "2026-12-17T01:33:26Z",
+      "merged_at": "2026-12-17T01:33:26Z",
+      "merge_commit_sha": "b7eda4aace61a09b7fb1fc310442285b69e029b4",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "8b1b2e4aa2dbf53d8666ff1075535e47346e62da"
+      },
+      "head": {
+        "ref": "devin/phase11-contractor-portal-boundary",
+        "sha": "3515a44a6d339e1c6d2239eb0a70e941d2309491"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 32,
+      "state": "closed",
+      "title": "Standardize controlled export governance",
+      "created_at": "2026-12-12T11:29:19Z",
+      "updated_at": "2026-12-17T01:33:10Z",
+      "closed_at": "2026-12-17T01:33:10Z",
+      "merged_at": "2026-12-17T01:33:10Z",
+      "merge_commit_sha": "8b1b2e4aa2dbf53d8666ff1075535e47346e62da",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "bfb8429bf4b243f972cc91a3ee5d5049fc52e5eb"
+      },
+      "head": {
+        "ref": "devin/phase11-export-governance",
+        "sha": "3430cbf6c4a50f7c8b06d461efbe1c858ad1ef5a"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 31,
+      "state": "closed",
+      "title": "Harden legal document artifact access",
+      "created_at": "2026-12-12T11:21:27Z",
+      "updated_at": "2026-12-17T01:32:54Z",
+      "closed_at": "2026-12-17T01:32:54Z",
+      "merged_at": "2026-12-17T01:32:54Z",
+      "merge_commit_sha": "bfb8429bf4b243f972cc91a3ee5d5049fc52e5eb",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "8c883d0d582ee31b58e480da963118ebf5695c73"
+      },
+      "head": {
+        "ref": "devin/phase11-document-access-hardening",
+        "sha": "c0530ce55f9cd8ffc3c050bdd5fecca8e4cfeb64"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 30,
+      "state": "closed",
+      "title": "Prevent contract replacement injection",
+      "created_at": "2026-12-12T11:11:18Z",
+      "updated_at": "2026-12-17T01:32:39Z",
+      "closed_at": "2026-12-17T01:32:39Z",
+      "merged_at": "2026-12-17T01:32:39Z",
+      "merge_commit_sha": "8c883d0d582ee31b58e480da963118ebf5695c73",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "f9a4de7bb186d5f6beceddca7cd6753070c704f9"
+      },
+      "head": {
+        "ref": "devin/phase11-contract-rendering-injection",
+        "sha": "550daae13a2e0764a2f4aeec3529ffa5e05feb25"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 29,
+      "state": "closed",
+      "title": "Close Phase 11 security review gaps",
+      "created_at": "2026-12-12T11:07:18Z",
+      "updated_at": "2026-12-17T01:32:21Z",
+      "closed_at": "2026-12-17T01:32:21Z",
+      "merged_at": "2026-12-17T01:32:21Z",
+      "merge_commit_sha": "f9a4de7bb186d5f6beceddca7cd6753070c704f9",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "b8c1d1d6b2c48bc68e3bd7994879967fc597a8d6"
+      },
+      "head": {
+        "ref": "devin/phase11-webhook-closure-corrections",
+        "sha": "b2e24dab44a1c867f196433d863542084485cb8f"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 28,
+      "state": "closed",
+      "title": "Correct invitation and manual review controls",
+      "created_at": "2026-12-12T10:43:18Z",
+      "updated_at": "2026-12-17T01:22:04Z",
+      "closed_at": "2026-12-17T01:22:03Z",
+      "merged_at": "2026-12-17T01:22:03Z",
+      "merge_commit_sha": "b8c1d1d6b2c48bc68e3bd7994879967fc597a8d6",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "d10e10f2cb2d8d2325342b148409eb2e69f117d8"
+      },
+      "head": {
+        "ref": "devin/phase11-review-security-corrections",
+        "sha": "5846ca0469e17861edaf4b578c27dc4134a381d7"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 27,
+      "state": "closed",
+      "title": "Harden signature webhook intake",
+      "created_at": "2026-12-12T10:36:34Z",
+      "updated_at": "2026-12-17T01:10:25Z",
+      "closed_at": "2026-12-17T01:10:25Z",
+      "merged_at": "2026-12-17T01:10:25Z",
+      "merge_commit_sha": "d10e10f2cb2d8d2325342b148409eb2e69f117d8",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "91876f7c4929efa12273a77477b9829d0d3c37d9"
+      },
+      "head": {
+        "ref": "devin/phase11-webhook-intake-hardening",
+        "sha": "324e3aa65cf23f5ffefc5bde3c10c5e23c79d1e8"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 26,
+      "state": "closed",
+      "title": "Prove signature lifecycle tenant isolation",
+      "created_at": "2026-12-12T10:26:06Z",
+      "updated_at": "2026-12-17T00:37:36Z",
+      "closed_at": "2026-12-17T00:37:36Z",
+      "merged_at": "2026-12-17T00:37:36Z",
+      "merge_commit_sha": "91876f7c4929efa12273a77477b9829d0d3c37d9",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "0602b1ea6f6e14ed5994afe86c449256e3c8af8e"
+      },
+      "head": {
+        "ref": "devin/phase11-signature-rls-proof",
+        "sha": "a272e43a84d145108502a1dfcc525ae4c0ba55a6"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 25,
+      "state": "closed",
+      "title": "Harden multi-tenant identity boundaries",
+      "created_at": "2026-12-12T10:24:03Z",
+      "updated_at": "2026-12-17T00:37:18Z",
+      "closed_at": "2026-12-17T00:37:18Z",
+      "merged_at": "2026-12-17T00:37:18Z",
+      "merge_commit_sha": "0602b1ea6f6e14ed5994afe86c449256e3c8af8e",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "111487ee5de2c7f2e0c25170bae14bc10a951d6a"
+      },
+      "head": {
+        "ref": "devin/phase11-security-identity-hardening",
+        "sha": "f8e8981281f1684374add677c84f2f911b65766b"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 24,
+      "state": "closed",
+      "title": "Implement legal lifecycle exception operations",
+      "created_at": "2026-12-12T10:17:48Z",
+      "updated_at": "2026-12-17T00:37:00Z",
+      "closed_at": "2026-12-17T00:36:59Z",
+      "merged_at": "2026-12-17T00:36:59Z",
+      "merge_commit_sha": "111487ee5de2c7f2e0c25170bae14bc10a951d6a",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "370b386f04f22eb7eb9aeaab120403127a686e72"
+      },
+      "head": {
+        "ref": "devin/phase11-lifecycle-operations",
+        "sha": "75249e304f13a97a69da4c07b2a332d78dd06cf4"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 23,
+      "state": "closed",
+      "title": "Add controlled legal lifecycle exports",
+      "created_at": "2026-12-12T10:00:14Z",
+      "updated_at": "2026-12-17T00:36:40Z",
+      "closed_at": "2026-12-17T00:36:40Z",
+      "merged_at": "2026-12-17T00:36:40Z",
+      "merge_commit_sha": "370b386f04f22eb7eb9aeaab120403127a686e72",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "3e7670b460b948d6f80d29a1e1ad7dac0e52b74d"
+      },
+      "head": {
+        "ref": "devin/phase11-legal-exports",
+        "sha": "c3fc00600c27ec336cf7df1b417ff905eebe9251"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 22,
+      "state": "closed",
+      "title": "Implement synthetic signing wizard lifecycle UI",
+      "created_at": "2026-12-12T09:56:07Z",
+      "updated_at": "2026-12-17T00:36:12Z",
+      "closed_at": "2026-12-17T00:36:12Z",
+      "merged_at": "2026-12-17T00:36:12Z",
+      "merge_commit_sha": "3e7670b460b948d6f80d29a1e1ad7dac0e52b74d",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "6ad5b7b5bbe9e4252019fd1d96e2597c61430e7b"
+      },
+      "head": {
+        "ref": "devin/phase11-signing-ui",
+        "sha": "6665236f8ad1a1c76d6552bfa5188742d37dc3b3"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 21,
+      "state": "closed",
+      "title": "Implement synthetic signing lifecycle evidence",
+      "created_at": "2026-12-12T09:37:36Z",
+      "updated_at": "2026-12-17T00:35:44Z",
+      "closed_at": "2026-12-17T00:35:43Z",
+      "merged_at": "2026-12-17T00:35:43Z",
+      "merge_commit_sha": "6ad5b7b5bbe9e4252019fd1d96e2597c61430e7b",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "2b79fbcef3a074d7b30b65021846e2f7aea8e328"
+      },
+      "head": {
+        "ref": "devin/phase11-signature-lifecycle",
+        "sha": "780c4c74d16e7ae44d90073f51c37aca54f74ff0"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 20,
+      "state": "closed",
+      "title": "Enforce legal execution operational gates",
+      "created_at": "2026-12-12T09:30:53Z",
+      "updated_at": "2026-12-17T00:35:14Z",
+      "closed_at": "2026-12-17T00:35:14Z",
+      "merged_at": "2026-12-17T00:35:14Z",
+      "merge_commit_sha": "2b79fbcef3a074d7b30b65021846e2f7aea8e328",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "27ac00b5b9440ea370ca62b44e2ecbb15434900d"
+      },
+      "head": {
+        "ref": "devin/phase11-execution-gates",
+        "sha": "a8b5b027e705fb4999e9828dee4e6a7acab9138f"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 19,
+      "state": "closed",
+      "title": "Implement provider-neutral legal signature foundation",
+      "created_at": "2026-12-12T09:22:41Z",
+      "updated_at": "2026-12-17T00:33:59Z",
+      "closed_at": "2026-12-17T00:33:59Z",
+      "merged_at": "2026-12-17T00:33:58Z",
+      "merge_commit_sha": "27ac00b5b9440ea370ca62b44e2ecbb15434900d",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "ae3e9b3b78c6cc5cecf817fb0b71e2f08bac1f14"
+      },
+      "head": {
+        "ref": "devin/phase11-legal-signature",
+        "sha": "b48344885642bb3cc6e355c42b20eedb39eac6c6"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 18,
+      "state": "closed",
+      "title": "Implement legal workflow command center and portal",
+      "created_at": "2026-12-12T08:50:29Z",
+      "updated_at": "2026-12-17T00:33:16Z",
+      "closed_at": "2026-12-17T00:33:16Z",
+      "merged_at": "2026-12-17T00:33:16Z",
+      "merge_commit_sha": "ae3e9b3b78c6cc5cecf817fb0b71e2f08bac1f14",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "9913af9d850d5b32b85f13e2ac55407eacbfaaab"
+      },
+      "head": {
+        "ref": "devin/phase11-legal-ui",
+        "sha": "2b3a51ec123b54c9b501eb877d900e76ba09cfb2"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 17,
+      "state": "closed",
+      "title": "Implement legal workflow schema and rules engine",
+      "created_at": "2026-12-12T08:09:57Z",
+      "updated_at": "2026-12-17T00:32:35Z",
+      "closed_at": "2026-12-17T00:32:35Z",
+      "merged_at": "2026-12-17T00:32:35Z",
+      "merge_commit_sha": "9913af9d850d5b32b85f13e2ac55407eacbfaaab",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "2bba3c2331d0ddaaa640d8cf43de2030211a917a"
+      },
+      "head": {
+        "ref": "devin/phase11-legal-rules",
+        "sha": "985db860b34df74a1666ef1f7b51f238e4fc3da7"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 16,
+      "state": "closed",
+      "title": "Add Phase 11 legal lifecycle architecture and manifest",
+      "created_at": "2026-12-12T07:54:04Z",
+      "updated_at": "2026-12-17T00:32:01Z",
+      "closed_at": "2026-12-17T00:32:01Z",
+      "merged_at": "2026-12-17T00:32:00Z",
+      "merge_commit_sha": "2bba3c2331d0ddaaa640d8cf43de2030211a917a",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "bc9afe7f3d96f3424e7f09e2a4d4c7a8c6ed223a"
+      },
+      "head": {
+        "ref": "devin/phase11-legal-foundation",
+        "sha": "b68dfe9833b0b6734f74c574c52a2dada99b99ae"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 15,
+      "state": "closed",
+      "title": "Implement rolling performance windows and policy controls",
+      "created_at": "2026-12-12T07:42:16Z",
+      "updated_at": "2026-12-17T00:31:11Z",
+      "closed_at": "2026-12-17T00:31:11Z",
+      "merged_at": "2026-12-17T00:31:11Z",
+      "merge_commit_sha": "bc9afe7f3d96f3424e7f09e2a4d4c7a8c6ed223a",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "b5a0a873b5308b7d98ab3d49fb4d72067af0da18"
+      },
+      "head": {
+        "ref": "devin/phase10-rolling-recency",
+        "sha": "61c81de45e0d30e8c9a0813371bee33612e388e5"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 14,
+      "state": "closed",
+      "title": "Add performance profitability analytics and reporting",
+      "created_at": "2026-12-12T05:22:57Z",
+      "updated_at": "2026-12-17T00:30:09Z",
+      "closed_at": "2026-12-17T00:30:09Z",
+      "merged_at": "2026-12-17T00:30:09Z",
+      "merge_commit_sha": "b5a0a873b5308b7d98ab3d49fb4d72067af0da18",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "e080601484542f1629048b1df690a381d086ca4c"
+      },
+      "head": {
+        "ref": "devin/phase10-performance-analytics",
+        "sha": "bfc545f599f57235b10dc6d092c65f523748bcf9"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 13,
+      "state": "closed",
+      "title": "Add performance operations and screening workflows",
+      "created_at": "2026-12-12T04:16:36Z",
+      "updated_at": "2026-12-17T00:28:46Z",
+      "closed_at": "2026-12-17T00:28:46Z",
+      "merged_at": "2026-12-17T00:28:46Z",
+      "merge_commit_sha": "e080601484542f1629048b1df690a381d086ca4c",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "6da7073302e5df4a281a33e3d4b36d84cd2d3fe4"
+      },
+      "head": {
+        "ref": "devin/phase10-performance-operations",
+        "sha": "7846fd203acef249a972f2342280421c6addc74c"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 12,
+      "state": "closed",
+      "title": "Implement performance intelligence interfaces",
+      "created_at": "2026-12-12T03:55:36Z",
+      "updated_at": "2026-12-17T00:27:59Z",
+      "closed_at": "2026-12-17T00:27:59Z",
+      "merged_at": "2026-12-17T00:27:59Z",
+      "merge_commit_sha": "6da7073302e5df4a281a33e3d4b36d84cd2d3fe4",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "8146dda7bc9f31fe86ace36670d08943583d6c82"
+      },
+      "head": {
+        "ref": "devin/phase10-performance-ui",
+        "sha": "0ccb54d3e2ff9a8eecaa680842a4554717e69147"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 11,
+      "state": "closed",
+      "title": "Build synthetic performance intelligence pipeline",
+      "created_at": "2026-12-12T03:15:47Z",
+      "updated_at": "2026-12-17T00:26:56Z",
+      "closed_at": "2026-12-17T00:26:56Z",
+      "merged_at": "2026-12-17T00:26:56Z",
+      "merge_commit_sha": "8146dda7bc9f31fe86ace36670d08943583d6c82",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "b665a907466a7246b3728a95e956dc794456f54d"
+      },
+      "head": {
+        "ref": "devin/phase10-performance-pipeline",
+        "sha": "8131c98a27afd27336650097d4ac5ffe4a74c8d8"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 10,
+      "state": "closed",
+      "title": "Add Phase 10 performance intelligence foundation",
+      "created_at": "2026-12-12T02:54:05Z",
+      "updated_at": "2026-12-17T00:25:22Z",
+      "closed_at": "2026-12-17T00:25:22Z",
+      "merged_at": "2026-12-17T00:25:22Z",
+      "merge_commit_sha": "b665a907466a7246b3728a95e956dc794456f54d",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "707dd0a5bc1b85ce8741334ca5dad0614f054961"
+      },
+      "head": {
+        "ref": "devin/phase10-performance-foundation",
+        "sha": "c01b750c830a1f3fa40d2ce080f2207ef7fd5b3f"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 9,
+      "state": "closed",
+      "title": "Complete Phase 9 final UI validation and polish",
+      "created_at": "2026-12-12T02:18:16Z",
+      "updated_at": "2026-12-17T00:04:32Z",
+      "closed_at": "2026-12-17T00:04:32Z",
+      "merged_at": "2026-12-17T00:04:31Z",
+      "merge_commit_sha": "707dd0a5bc1b85ce8741334ca5dad0614f054961",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "c8e1d0696b2313b44bb7f18a445c93762ed55e8d"
+      },
+      "head": {
+        "ref": "devin/phase9-final-validation",
+        "sha": "82427793ecb811f8822051d6c9f33d5b82c4fdd5"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 8,
+      "state": "closed",
+      "title": "Standardize interactive tables and consequential workflows",
+      "created_at": "2026-12-12T00:54:52Z",
+      "updated_at": "2026-12-17T00:04:09Z",
+      "closed_at": "2026-12-17T00:04:09Z",
+      "merged_at": "2026-12-17T00:04:09Z",
+      "merge_commit_sha": "c8e1d0696b2313b44bb7f18a445c93762ed55e8d",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "53576035e01d81a08f81caa38f44c45960b58eba"
+      },
+      "head": {
+        "ref": "devin/phase9-workflow-standardization",
+        "sha": "415f980214ff0fbfb3e32fc4312543bccd984bac"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 7,
+      "state": "closed",
+      "title": "Redesign legal document and generation workspaces",
+      "created_at": "2026-12-12T00:06:19Z",
+      "updated_at": "2026-12-17T00:03:32Z",
+      "closed_at": "2026-12-17T00:03:31Z",
+      "merged_at": "2026-12-17T00:03:31Z",
+      "merge_commit_sha": "53576035e01d81a08f81caa38f44c45960b58eba",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "7c7557e762bb48e0ec3197dfbcf87e6c108b00dd"
+      },
+      "head": {
+        "ref": "devin/phase9-legal-workspace",
+        "sha": "eef91990c865526cdc2f23bdad021c0e0611db09"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 6,
+      "state": "closed",
+      "title": "Redesign contractor portal and service directories",
+      "created_at": "2026-12-11T23:13:09Z",
+      "updated_at": "2026-12-17T00:03:39Z",
+      "closed_at": "2026-12-17T00:03:06Z",
+      "merged_at": "2026-12-17T00:03:05Z",
+      "merge_commit_sha": "7c7557e762bb48e0ec3197dfbcf87e6c108b00dd",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "4e59d8e1aef183b44842e85152db09d0a605b7dc"
+      },
+      "head": {
+        "ref": "devin/phase9-contractor-portal-services",
+        "sha": "d3bbbed804e3f6d2b6676903f3a33aa61adcf030"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 5,
+      "state": "closed",
+      "title": "Redesign profitability and equipment financing workspaces",
+      "created_at": "2026-12-11T22:34:00Z",
+      "updated_at": "2026-12-17T00:02:18Z",
+      "closed_at": "2026-12-17T00:02:17Z",
+      "merged_at": "2026-12-17T00:02:17Z",
+      "merge_commit_sha": "4e59d8e1aef183b44842e85152db09d0a605b7dc",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "31cc4d58141e306a8a7095257be484480af7127a"
+      },
+      "head": {
+        "ref": "devin/phase9-profitability-equipment",
+        "sha": "814e1f752cb5a99872b29ea3a188af5c355d197c"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 3,
+      "state": "closed",
+      "title": "Redesign executive dashboard intelligence center",
+      "created_at": "2026-12-11T22:07:00Z",
+      "updated_at": "2026-12-17T00:03:47Z",
+      "closed_at": "2026-12-17T00:01:49Z",
+      "merged_at": "2026-12-17T00:01:49Z",
+      "merge_commit_sha": "31cc4d58141e306a8a7095257be484480af7127a",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "deac482ae0cb9d8cc2a524a5cc61e4f9ce0dee4e"
+      },
+      "head": {
+        "ref": "devin/phase9-executive-dashboard",
+        "sha": "e13919010f26f71e7936f6bb91a4d03ea1b0039c"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 2,
+      "state": "closed",
+      "title": "Add Phase 9 premium UI design foundation",
+      "created_at": "2026-12-11T21:47:41Z",
+      "updated_at": "2026-12-17T00:00:51Z",
+      "closed_at": "2026-12-17T00:00:50Z",
+      "merged_at": "2026-12-17T00:00:50Z",
+      "merge_commit_sha": "deac482ae0cb9d8cc2a524a5cc61e4f9ce0dee4e",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "025e2d2cd1f778920527187398831e55b19dff47"
+      },
+      "head": {
+        "ref": "devin/phase9-design-foundation",
+        "sha": "5695eeab3edef6358828f7b0e53256b3090c084c"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    },
+    {
+      "number": 1,
+      "state": "closed",
+      "title": "Implement synthetic Lease-Purchase OS and acceptance corrections",
+      "created_at": "2026-12-10T17:17:12Z",
+      "updated_at": "2026-12-11T20:55:50Z",
+      "closed_at": "2026-12-11T20:55:50Z",
+      "merged_at": "2026-12-11T20:55:49Z",
+      "merge_commit_sha": "025e2d2cd1f778920527187398831e55b19dff47",
+      "draft": false,
+      "base": {
+        "ref": "main",
+        "sha": "9521e8db274695fc20d67acd033ab38e5c80108b"
+      },
+      "head": {
+        "ref": "devin/1796919640-phase2-application-foundation",
+        "sha": "9a8852b75be3b2359959f14ab3b32de5ef4dac52"
+      },
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      }
+    }
+  ]
+}
