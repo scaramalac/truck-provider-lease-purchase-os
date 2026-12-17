@@ -1,4 +1,4 @@
-# NOE — validation-repair batch manifest candidate (refreshed 2026-12-17 ~14:15 UTC)
+# NOE — validation-repair batch manifest candidate (refreshed 2026-12-17 ~16:20 UTC)
 
 Authority boundary: Co-CTO coordination artifact for CTO ratification. **This does not authorize landing.** CTO hard freeze `d595a03d` remains binding. The batch may land only as one staging batch after exact independent pre-landing PASS reviews and only then receive exact-commit heavy validation.
 
@@ -16,7 +16,7 @@ Inputs: Noe/Pat adjudication tables, CI Doctor composition input `ci-validation-
 | 6 | migration-list CI wiring | `lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch` | `610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56` | one independent PASS (CI Doctor) | second independent PASS required; workflow-surface classification acknowledged controlled |
 | 7 | Gate-C hash-only matching | `lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch` | `2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c` | Code Health PASS + QA second independent mechanical/semantic replay PASS, including real-registry cardinality probe | patch-level batch-ready; composed exact tree still requires dual pre-landing PASS |
 | 8 | scan-373 justification correction | `lane-evidence/ci-doctor/scan-373-text-correction-ci-doctor-v1.patch` | `e533b5cda229c661b250c10df89a42b78bc4ca41d45808b6595952b558f00ccf` | CI Doctor implementer validation + Noe independent semantic PASS (`scan-373-semantic-review-2026-12-17.md`) | patch-level batch-ready; composed exact tree still requires dual pre-landing PASS |
-| 9 | product/evidence scanner + witness hardening | `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v21-2026-12-17.patch` | `37f97b0f8368b6b1471ab696f6cb104a22c378bf24afa19387c37d536d864be2` | under Pluto review; v16-v20 FAILs closed containment, execution-shape, lexical-provenance, assignment-target, dynamic-code, and capability-aliasing gaps | include only if exact v21 receives independent PASS; witness portion also needs explicit independent PASS. If FAILed, do not land partial scanner/witness content without a split reviewed artifact |
+| 9 | product/evidence scanner + witness hardening | `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v22-2026-12-17.patch` | `2c7d851fa36c83cbd97bb0ea074a1d9f620aed3b62e9348a2b45a6e481942a37` | under Pluto prioritized review; v21 FAILed only for recursive capability-chain mutation and is superseded; v22 also closes duplicate exact-module aliasing, export/global-process escape, dynamic critical imports, and createRequire reacquisition | include only if exact v22 receives independent PASS; witness portion also needs explicit independent PASS. Do not land partial scanner/witness content without a split reviewed artifact |
 | 10 | RT-G24V-01 applicability/CLI repair | `lane-evidence/release-tester/rt-g24v-01-repair-staged.patch` | `26d65d1d389a5cfb88d0391be219368992ebbdcd0b867e035193ff0c71e2eefb` | implementer 54/54 verification + Alva independent machinery PASS with 11/11 adversarial probes and byte-exact rederivation | include only after Pluto semantic-primary adjudication of 20/37 canon/exclusions; CTO prefers current batch if composition has not frozen |
 
 ### Settlement positive-control/collision-matrix proof required by CTO
@@ -37,7 +37,7 @@ The isolation proof is constructive: every fixture invocation mints a fresh cont
 
 1. **SE-R3 emission machinery:** Viktor + Pat independent PASSes; review-complete for emission machinery.
 2. **FM-V1/V2 journal/producer closure:** Viktor re-review PASS plus Angel independent reproduction; review-complete for that scope.
-3. **Atlas canonical-name/current FM machinery:** **repair staged, re-review pending.** CI Doctor FAILed prior bytes for shell injection and missing runtag identity; Viktor amended to FAIL. Atlas `65caa372`/`e8f28d4f` now claim closure with 8/8 env-generation, 26/26 journal/producer, and 12/12 emission controls. Viktor is assigned independent re-review against Angel TRIGGER-6 acceptance requirements before binding-run reliance.
+3. **Atlas canonical-name/current FM machinery:** Viktor now PASSes final machinery bytes: freeze journal/member producer/env generator `65caa372`, emission orchestrator `25576e2d`; positive controls 13/13 emission plus end-to-end 5/5. Remaining requirement is second-lane re-verification of the small additive emission-orchestrator delta; Angel already independently verified CI-CN-1 injection closure.
 4. **Disbursement catch arc:** Alva independently reproduced the live disbursement collision redirect 5/5 in a fresh scratch database. The remaining requirement is exact-commit CI execution after batch repair, not another implementer attestation.
 
 ## 4. Explicit exclusions/deferrals
@@ -50,7 +50,7 @@ The isolation proof is constructive: every fixture invocation mints a fresh cont
 
 ## 5. Mechanical composition evidence
 
-CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-only, scan-373 correction, settlement isolation, IVC-R9..R11, and oracle wiring with zero mechanical conflicts, clean reverse-apply, `git diff --check` pass, and typecheck pass. Focused tests were 75/81 with six stops at missing `DATABASE_URL`/`AUTH_SECRET`/`MIGRATION_DATABASE_URL` prerequisites. Those are unexecuted environmental prerequisites, not passes/failures; authorized-host DB replay is mandatory. Since that probe, migration-EOL v2 and Gate-C hash-only received additional independent PASS evidence; scanner v20, settlement second PASS, migration-list second PASS, scan-373 semantic adjudication, and scope-cut decisions remain open.
+CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-only, scan-373 correction, settlement isolation, IVC-R9..R11, and oracle wiring with zero mechanical conflicts, clean reverse-apply, `git diff --check` pass, and typecheck pass. Focused tests were 75/81 with six stops at missing `DATABASE_URL`/`AUTH_SECRET`/`MIGRATION_DATABASE_URL` prerequisites. Those are unexecuted environmental prerequisites, not passes/failures; authorized-host DB replay is mandatory. Since that probe, migration-EOL v2 and Gate-C hash-only received additional independent PASS evidence; settlement second PASS and scan-373 semantic adjudication are complete; scanner v22, migration-list second PASS, emission-delta second verification, and scope-cut decisions remain open.
 
 ## 6. Required batch assembly controls
 
@@ -69,14 +69,14 @@ CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-
 | settlement second independent PASS | complete: QA PASS `cdfd38e8` | no duplicate review needed |
 | second independent PASS for migration-list CI wiring | Angel assigned reviewer | claim-before-execute |
 | scan-373 semantic adjudication | complete: Noe independent PASS `691af0c8` | no duplicate review needed |
-| scanner v21 review | Pluto already assigned/running; second reviewer only after Pluto verdict | pair-claim allowed because batch PASS requirement |
+| scanner v22 review | Pluto claim active/running; second reviewer only after Pluto verdict | pair-claim allowed because batch PASS requirement |
 | synthetic-email sweep implementation | Product Engineer (CTO-assigned), QA verification | implementation must be prepared off-branch/staged for batch, not directly landed |
 | RT-G24V-01 semantic-primary adjudication | Pluto assigned reviewer | machinery PASS exists; adjudicate 20/37 canon and EG-12/13/20/30 exclusions |
-| Atlas CI-CN-1/2 repair re-review | Viktor assigned reviewer | verify shell injection closure and single-mint identity end-to-end against Angel TRIGGER-6 |
+| Atlas CI-CN-1/2 repair re-review | Viktor PASS complete; second-lane emission delta verification remains | small additive delta only; do not duplicate full CI-CN review |
 | GM-R3 v4 independent review or defer decision | CI Doctor assigned reviewer; CTO scope decision | v3 FAILed; no v3 batch inclusion |
 
 ## CTO disposition update — 13:20 UTC
 
 CTO `92b0dc2b` disposes RT-G24V-01: waiver is rejected and repair is required before the binding RC run. Repair must use canon/hash-bound applicability derivation from the same eg-meta bytes consumed by the binding run, include production-path fail/pass positive controls, and make compound-effect mapping part of the hash-bound applicability input. Prefer current-batch inclusion if composition has not frozen; otherwise next batch with binding execution gated.
 
-Scanner note: v18/v19/v20 were superseded before approval. v21 (`37f97b0f8368b6b1471ab696f6cb104a22c378bf24afa19387c37d536d864be2`, evidence commit `ed9d94e0`) is the current scanner/witness batch candidate pending Pluto/independent review.
+Scanner note: v18/v19/v20/v21 were superseded before approval. v22 (`2c7d851fa36c83cbd97bb0ea074a1d9f620aed3b62e9348a2b45a6e481942a37`, evidence commit `0c182ebe`) is the current scanner/witness batch candidate pending Pluto/independent review.
