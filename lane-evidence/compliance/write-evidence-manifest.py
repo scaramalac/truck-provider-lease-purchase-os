@@ -98,6 +98,10 @@ lines = [
     f"g1 design-suite v0.2 review validation observed exit code: {read_exit('g1-design-suite-v02-review-validation-exit.txt')}",
     'v5 oracle batch-scope input validation command: python lane-evidence/compliance/validate-v5-oracle-batch-scope-input.py > lane-evidence/compliance/v5-oracle-batch-scope-validation-run.txt 2> lane-evidence/compliance/v5-oracle-batch-scope-validation-stderr-run.txt',
     f"v5 oracle batch-scope input validation observed exit code: {read_exit('v5-oracle-batch-scope-validation-exit.txt')}",
+    'g1 acceptance-probe contract probe command: python lane-evidence/compliance/probe-g1-acceptance-probe-contract.py > lane-evidence/compliance/g1-acceptance-probe-contract-probe-run.txt 2> lane-evidence/compliance/g1-acceptance-probe-contract-probe-stderr.txt',
+    f"g1 acceptance-probe contract probe observed exit code: {read_exit('g1-acceptance-probe-contract-probe-exit.txt')}",
+    'g1 acceptance-probe contract review validation command: python lane-evidence/compliance/validate-g1-acceptance-probe-contract-review.py > lane-evidence/compliance/g1-acceptance-probe-contract-review-validation-run.txt 2> lane-evidence/compliance/g1-acceptance-probe-contract-review-validation-stderr-run.txt',
+    f"g1 acceptance-probe contract review validation observed exit code: {read_exit('g1-acceptance-probe-contract-review-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
