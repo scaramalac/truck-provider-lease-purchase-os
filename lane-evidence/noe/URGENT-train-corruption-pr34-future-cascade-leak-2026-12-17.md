@@ -53,3 +53,14 @@ Migration governance therefore fails closed. This is exact content corruption of
 5. Every downstream branch that used `8cb3edf9` or other wrong cascade parents must be inventoried before any further merge.
 
 No implementation, merge, branch rewrite, or destructive action performed by Noe.
+
+## Addendum — completed red evidence on merged #34 head
+
+The merged #34 head `2aa351105a8075f8a5955351c804fa411289e30b` subsequently completed validation as **failed** in GitHub Actions runs `49951358593` and `49951355556` before/around the merge window. Failure excerpt from run `49951358593`:
+
+```text
+FAIL tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > has versioned migrations and critical foundation tables
+AssertionError: expected [ '0001_foundation.sql', …(143) ] to deeply equal [ '0001_foundation.sql', …(132) ]
+```
+
+Thus this is also a completed-failure red-merge condition under CTO's red-check doctrine, in addition to the substantive future-content corruption. Exact `main` validation for `9cc70e2c` was still in progress at observation time; the red result above is for the actual merged PR head.
