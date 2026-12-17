@@ -50,3 +50,12 @@ Arsen reports `SCHEMA_VERIFY_OK` through `0248` but also reports a nonzero scrat
 ## Bottom line
 
 Migration `0248` is a sound repair and the deterministic probe is the correct non-vacuous evidence class. Certification still requires Viktor's independent verification and fresh exact-candidate heavy validation. In final validation doctrine, keep the evidentiary roles distinct: deterministic collision proves catch binding; concurrent race proves concurrent behavior; catalog proof must bind exact constraint identity including columns/definition.
+
+## Closure addendum — hardening at `19517ea`
+
+Noe's `19517ea` closes the catalog-shape and two-site wiring portions of R2/R3 without changing migration/application behavior:
+
+- the catalog probe now binds exact constraint definition `UNIQUE (organization_id, legal_entity_id, source_type, source_reference)`;
+- the supplementary wiring pin now requires exactly two `posting_batches_source_unique` catch comparisons and checks both interest-payment and maintenance-disbursement conflict surfaces distinctly.
+
+Noe reports the focused suite remains 4/4 green against fresh scratch chain `lpos_noe_0248_mxr06a2s`, with `tsc` and `eslint` green. On the stated matrix rule — live disbursement collision evidence **or** a distinct two-site machine wiring pin — R3 is closed at the wiring-pin level. Final certification still needs exact-candidate execution of these tests, Viktor's independent verification, and binding-UAT concurrent-race evidence with the narrowed scope recorded above.
