@@ -129,12 +129,19 @@ async function readinessRows(db: Pick<PoolClient, 'query'>, organizationId: stri
 
 async function auditRows(db: Pick<PoolClient, 'query'>, organizationId: string): Promise<LegalReportRow[]> {
   const result = await db.query<LegalReportRow>(
-    `select c.legal_name contractor,wi.id::text workflow_instance_id,e.event_type,e.actor_type,e.created_at::text,left(e.event_payload::text,1000) event_payload_excerpt,
+    `with scoped_events as materialized (
+       select e.id,e.workflow_instance_id,e.organization_id,e.event_type,e.actor_type,e.created_at,e.event_payload
+         from legal_workflow_events e
+        where e.organization_id=$1
+        order by e.created_at desc,e.id desc
+        limit 5000
+     )
+     select c.legal_name contractor,wi.id::text workflow_instance_id,e.event_type,e.actor_type,e.created_at::text,left(e.event_payload::text,1000) event_payload_excerpt,
       'synthetic nonproduction audit export; event presence does not prove legal approval' boundary
-       from legal_workflow_events e
+       from scoped_events e
        join legal_workflow_instances wi on wi.id=e.workflow_instance_id and wi.organization_id=e.organization_id
        join contractors c on c.id=wi.contractor_id and c.organization_id=wi.organization_id
-      where e.organization_id=$1 order by e.created_at desc,e.id desc limit 5000`,
+      order by e.created_at desc,e.id desc`,
     [organizationId]
   );
   return result.rows;
