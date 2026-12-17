@@ -1,5 +1,5 @@
 diff --git a/scripts/evidence-dependency-scan.ts b/scripts/evidence-dependency-scan.ts
-index 377be24..f0c2342 100644
+index 377be249..f0c23427 100644
 --- a/scripts/evidence-dependency-scan.ts
 +++ b/scripts/evidence-dependency-scan.ts
 @@ -1,9 +1,10 @@
@@ -1200,7 +1200,7 @@ index 377be24..f0c2342 100644
    console.log(JSON.stringify(result, null, 2));
    if (findings.length > 0) process.exit(1);
 diff --git a/scripts/validation-witness.mjs b/scripts/validation-witness.mjs
-index 3c74263..9c02c62 100644
+index 76ac57d4..9c02c622 100644
 --- a/scripts/validation-witness.mjs
 +++ b/scripts/validation-witness.mjs
 @@ -6,15 +6,18 @@
@@ -1228,7 +1228,7 @@ index 3c74263..9c02c62 100644
  const need = ['host', 'port', 'user', 'logfile', 'start', 'end', 'run-label', 'hygiene-scope', 'out'];
  for (const k of need) if (!args.get(k)) { console.error(`missing --${k}`); process.exit(2); }
  
--const psql = process.env.PSQL_BIN || 'C:/Users/scara/lane-work/pgsql16/extracted/pgsql/bin/psql.exe';
+-const psql = args.get('psql-bin') || process.env.PSQL_BIN || 'psql';
 +const childEnv = { PATH: process.env.PATH || '' };
 +for (const key of ['HOME', 'USERPROFILE', 'PGPASSFILE', 'PGPASSWORD', 'PGSSLMODE', 'PGCONNECT_TIMEOUT']) {
 +  if (process.env[key]) childEnv[key] = process.env[key];
@@ -1361,7 +1361,7 @@ index 3c74263..9c02c62 100644
 +console.log(`witness verdict: ${verdict} — events: ${events.length} — written to ${outputPath}`);
  process.exit(verdict === 'interference-detected' ? 1 : 0);
 diff --git a/tests/unit/evidence-dependency-scan.test.ts b/tests/unit/evidence-dependency-scan.test.ts
-index 4e3f388..614a2cc 100644
+index 4e3f388a..614a2cc6 100644
 --- a/tests/unit/evidence-dependency-scan.test.ts
 +++ b/tests/unit/evidence-dependency-scan.test.ts
 @@ -1,5 +1,8 @@
