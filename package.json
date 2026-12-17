@@ -47,7 +47,9 @@
     "scan:evidence-artifacts": "tsx scripts/evidence-artifact-size-scan.ts",
     "scan:ci-concurrency": "tsx scripts/ci-concurrency-scan.ts",
     "scan:scrub-inventory": "tsx scripts/scrub-inventory-scan.ts",
-    "scan:uat-harness": "tsx scripts/uat-harness-scan.ts"
+    "scan:uat-harness": "tsx scripts/uat-harness-scan.ts",
+    "collect:integrated-validation": "tsx scripts/integrated-validation-collect.ts",
+    "validate:integrated-validation-pack": "tsx scripts/validate-integrated-validation-pack.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

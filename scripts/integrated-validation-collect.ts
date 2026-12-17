@@ -1,0 +1,210 @@
+// Integrated exact-commit validation — collector CLI.
+//
+// Executes the canonical probe inventory at the exact externally designated
+// candidate and emits the pack artifact plus hash-bound probe artifacts.
+// Refuses emission (non-zero exit) unless the checkout IS the designated
+// candidate with a clean worktree and the authority designation artifact
+// agrees. Probes without executors emit explicit inconclusive — unexecuted
+// evidence is non-evidence and certification fails closed downstream.
+//
+// Usage:
+//   tsx scripts/integrated-validation-collect.ts \
+//     --candidate-sha <40hex> \
+//     --authority-designation <path> \
+//     --matrix <path> \
+//     --output-dir <path> \
+//     [--dispositions <path>] [--surface host|cloud] [--probes id1,id2]
+//
+// Exit codes: 0 pack emitted; 2 binding refusal; 1 usage/io error.
+// Synthetic certification machinery only; no production authorization.
+
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  verifyCollectorBinding,
+  reconcileRegistryMatrix,
+  executeProbeInventory,
+  assemblePack,
+  sha256Hex,
+  COLLECTOR_VERSION,
+  type CollectorGitEvidence
+} from '../lib/integrated-validation-collector';
+
+function parseArgs(argv: string[]): Record<string, string> {
+  const args: Record<string, string> = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    const token = argv[index];
+    if (token !== undefined && token.startsWith('--')) {
+      args[token.slice(2)] = argv[index + 1] ?? '';
+      index += 1;
+    }
+  }
+  return args;
+}
+
+function git(args: string[]): string {
+  return execFileSync('git', args, { encoding: 'utf8' }).trim();
+}
+
+function collectGitEvidence(): CollectorGitEvidence {
+  const headSha = git(['rev-parse', 'HEAD']);
+  const headTreeHash = git(['rev-parse', 'HEAD^{tree}']);
+  let refIdentity = 'detached HEAD';
+  try {
+    refIdentity = git(['symbolic-ref', '--short', 'HEAD']);
+  } catch {
+    // detached at exact candidate — lawful for certification execution
+  }
+  const worktreeDirty = git(['status', '--porcelain']).length > 0;
+  const shallowHistory = git(['rev-parse', '--is-shallow-repository']) === 'true';
+  let fetchProvenance = 'unrecorded';
+  try {
+    fetchProvenance = `origin tip at collection time: ${git(['rev-parse', 'origin/HEAD'])}`;
+  } catch {
+    fetchProvenance = 'origin/HEAD unresolvable';
+  }
+  const evidence: CollectorGitEvidence = {
+    headSha,
+    headTreeHash,
+    refIdentity,
+    worktreeDirty,
+    shallowHistory,
+    fetchProvenance
+  };
+  const parents = git(['rev-list', '--parents', '-n', '1', 'HEAD']).split(' ').slice(1);
+  if (parents.length > 1) {
+    evidence.mergeParentAncestryAttestation = `merge commit with parents: ${parents.join(', ')}`;
+  }
+  return evidence;
+}
+
+function loadHashBoundInput(inputPath: string): { path: string; sha256: string; byteLength: number; raw: unknown } {
+  const bytes = fs.readFileSync(inputPath);
+  return {
+    path: inputPath,
+    sha256: sha256Hex(bytes),
+    byteLength: bytes.byteLength,
+    raw: JSON.parse(bytes.toString('utf8'))
+  };
+}
+
+async function main(): Promise<number> {
+  const args = parseArgs(process.argv.slice(2));
+  const candidateSha = args['candidate-sha'];
+  const authorityPath = args['authority-designation'];
+  const matrixPath = args.matrix;
+  const outputDir = args['output-dir'];
+  const surface = (args.surface === 'cloud' ? 'cloud' : 'host') as 'host' | 'cloud';
+  const startedAt = new Date().toISOString();
+
+  if (!candidateSha || !authorityPath || !matrixPath || !outputDir) {
+    console.error('usage: --candidate-sha --authority-designation --matrix --output-dir are required');
+    return 1;
+  }
+
+  const authorityLoaded = loadHashBoundInput(authorityPath);
+  const authorityRaw = authorityLoaded.raw as { designatedSha?: unknown; authority?: unknown };
+  const authority = {
+    ...authorityLoaded,
+    designatedSha: typeof authorityRaw.designatedSha === 'string' ? authorityRaw.designatedSha : null,
+    authority: typeof authorityRaw.authority === 'string' ? authorityRaw.authority : null
+  };
+
+  const matrixLoaded = loadHashBoundInput(matrixPath);
+  const matrixRawObj = matrixLoaded.raw as { probes?: unknown[] };
+  const matrix = {
+    ...matrixLoaded,
+    probeCount: Array.isArray(matrixRawObj.probes) ? matrixRawObj.probes.length : null
+  };
+
+  // Fail-closed drift reconciliation against the hash-bound matrix input —
+  // no skip-if-missing, no manual-only enforcement.
+  const driftFindings = reconcileRegistryMatrix(matrixLoaded.raw);
+  if (driftFindings.length > 0) {
+    console.error(JSON.stringify({ refusal: 'registry-matrix-drift', findings: driftFindings }, null, 2));
+    return 2;
+  }
+
+  let gitEvidence: CollectorGitEvidence;
+  try {
+    gitEvidence = collectGitEvidence();
+  } catch (error) {
+    console.error(`git evidence collection failed: ${error instanceof Error ? error.message : 'unknown'}`);
+    return 1;
+  }
+
+  const binding = verifyCollectorBinding({
+    expectedCandidateSha: candidateSha,
+    gitEvidence,
+    authority,
+    matrix
+  });
+  if (!binding.ok) {
+    console.error(JSON.stringify({ refusal: 'exact-commit-binding-failed', failures: binding.failures }, null, 2));
+    return 2;
+  }
+
+  const candidateTreeHash = gitEvidence.headTreeHash;
+  let dispositions: unknown[] = [];
+  if (args.dispositions) {
+    const loaded = loadHashBoundInput(args.dispositions);
+    dispositions = Array.isArray(loaded.raw) ? loaded.raw : (loaded.raw as { dispositions?: unknown[] }).dispositions ?? [];
+  }
+
+  const context = {
+    candidateSha,
+    candidateTreeHash,
+    executionSurface: surface,
+    startedAt
+  };
+  const probeSubset = args.probes ? args.probes.split(',').map((entry) => entry.trim()) : undefined;
+  const { results, artifactFiles } = await executeProbeInventory({
+    context,
+    ...(probeSubset ? { probeSubset } : {})
+  });
+
+  fs.mkdirSync(outputDir, { recursive: true });
+  for (const artifact of artifactFiles) {
+    const target = path.join(outputDir, artifact.path);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, artifact.bytes);
+  }
+
+  const pack = assemblePack({
+    candidateSha,
+    candidateTreeHash,
+    probeResults: results,
+    gitEvidence,
+    authority,
+    matrix,
+    executionSurface: surface,
+    commandInventory: [`tsx scripts/integrated-validation-collect.ts ${process.argv.slice(2).join(' ')}`],
+    startedAt,
+    machineryDefectDispositions: dispositions,
+    environmentFingerprint: `${process.platform}-${process.arch}-node${process.version}-surface:${surface}`
+  });
+
+  const packPath = path.join(outputDir, 'integrated-validation-pack.json');
+  fs.writeFileSync(packPath, JSON.stringify(pack, null, 2));
+  const emission = {
+    schema: 'integrated-validation-emission/v1',
+    collectorVersion: COLLECTOR_VERSION,
+    packPath,
+    packSha256: sha256Hex(fs.readFileSync(packPath)),
+    probeCount: results.length,
+    inconclusiveCount: results.filter((result) => result.status === 'inconclusive').length,
+    passCount: results.filter((result) => result.status === 'pass').length,
+    failCount: results.filter((result) => result.status === 'fail').length,
+    emittedAt: new Date().toISOString()
+  };
+  console.log(JSON.stringify(emission, null, 2));
+  return 0;
+}
+
+main()
+  .then((code) => process.exit(code))
+  .catch((error) => {
+    console.error(`collector error: ${error instanceof Error ? error.message : 'unknown'}`);
+    process.exit(1);
+  });

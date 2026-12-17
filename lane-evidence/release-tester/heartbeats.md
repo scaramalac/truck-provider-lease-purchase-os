@@ -23,3 +23,9 @@
 - Parallel-write collision with convergent fleet repair e82da0a (same R1-R4 closures) resolved by resetting to integration tip and re-applying only the missing delta — no duplicated machinery.
 - Delta landed: schema-integrity class correction per matrix canon (drift check now enforces class equality), inconclusive non-evidence semantics (CTO 88d16ce), registry-integrity tests (unique IDs/keys, 32-probe count), machine registry/matrix drift check reading canonical matrix JSON.
 - Verification: 29/29 vitest pass on merged state — positive control, lawful conditional, fleet R1-R4 positive controls, inconclusive negative control, drift check green.
+
+## 2026-12-17T20:20Z — increment 2: collector core + CLIs (binding verification, inconclusive honesty)
+- Read pre-convergence critical-path register; three Release Tester items owned: drift-guard certification wiring, external candidate binding collector integration, collector implementation.
+- Delivered: lib/integrated-validation-collector.ts (exact-commit binding verification refusing wrong-SHA/dirty/authority-mismatch emission; inline fail-closed registry/matrix drift reconciliation — no skip-if-missing; executor registry with explicit inconclusive fallback, executor-crash → inconclusive never product failure; pack assembly with externalCandidateInput + checkoutState per evaluator contract) + scripts/integrated-validation-collect.ts CLI + scripts/validate-integrated-validation-pack.ts validator CLI (real fs sha256 recomputation, exit 0/3/2 mirroring rc-g24).
+- Verification: 13/13 collector tests + 33/33 gate tests pass; tsc zero errors in integrated-validation files; doctrinal core proven end-to-end — assembled all-inconclusive pack round-trips through evaluator as FAIL, never pass.
+- Next: end-to-end CLI smoke vs live checkout, evidence doc, then probe executors (machine-verifiable first: exact-commit-provenance, product-evidence-surface-separation, uat-harness-machine-input-presence).
