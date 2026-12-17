@@ -97,3 +97,9 @@ The patch does not:
 5. Binding G1 use should set `V5_REQUIRE_ORACLE_MANIFEST=1` and `V5_ORACLE_MANIFEST_VERSION` so missing/unpinned oracle identity is fatal.
 
 Do not weaken the synthetic-only guard, copy confidential oracle content into the repository, treat raw floating-point money as acceptable, or represent this machinery patch as domain-handler completion.
+
+## Compliance canon-fit PASS and approved-pin follow-on (2026-12-17T11:46Z)
+
+Compliance `g1-dom00-oracle-hardening-canon-review-2026-12-17.md` now gives this exact machinery patch **canon-fit PASS** as validation-infrastructure machinery, subject to freeze procedure, final-candidate independent review, exact approved-manifest wiring, post-landing controls, required-mode validation, and continued confidentiality. Compliance also issued the initial approved synthetic-validation oracle identity manifest `lane-evidence/compliance/v5-oracle-manifest-compliance-pin-2026-12-17.json`, canonical LF/git-blob sha256 `850e27524b38885d660a7ba2844029e483443a1bfebf47f418596ba33593e737`, bytes `1131`, version `2026-12-17.compliance-pin.v1`.
+
+QA has therefore prepared the separate minimal product-owned wiring patch `v5-oracle-manifest-product-wiring-2026-12-17.patch`; see `v5-oracle-manifest-product-wiring-proposal-2026-12-17.md`. The two patches are batch-composition siblings: this machinery patch first/together, then the exact product-owned manifest copy. Neither patch is landed, and neither may bypass the hard-freeze batch channel.

@@ -1,0 +1,34 @@
+diff --git a/tests/fixtures/v5/oracle-manifest.json b/tests/fixtures/v5/oracle-manifest.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..1785995f0682977dc5f18bff4e64c0ba1c7e60ff
+--- /dev/null
++++ b/tests/fixtures/v5/oracle-manifest.json
+@@ -0,0 +1,28 @@
++{
++  "schemaVersion": "v5-oracle-manifest/v1",
++  "manifestId": "v5-oracle-manifest-compliance-pin-2026-12-17",
++  "manifestVersion": "2026-12-17.compliance-pin.v1",
++  "approvalStatus": "approved",
++  "documents": [
++    {
++      "documentId": "v5.reference-test-fixtures",
++      "fileName": "08_Reference_Test_Fixtures.json",
++      "version": "v5-reference-test-fixtures.compliance-pin.2026-12-17",
++      "sha256": "706187379dda34ea5db1a153099185916551b2888a07a8ab0a4eb208b5dfec8c",
++      "byteLength": 3024,
++      "approvalOwner": "compliance lane legal/canon steward — synthetic-validation oracle identity only",
++      "approvalDate": "2026-12-17",
++      "supersedes": []
++    },
++    {
++      "documentId": "v4.golden-fixture-spec",
++      "fileName": "07_Golden_Fixtures.md",
++      "version": "v4-golden-fixture-spec.compliance-pin.2026-12-17",
++      "sha256": "535b9802c959615096d07c0fc628f7bfb6c3808b72bd357c7e7927a9afa4e1d3",
++      "byteLength": 3451,
++      "approvalOwner": "compliance lane legal/canon steward — synthetic-validation oracle identity only",
++      "approvalDate": "2026-12-17",
++      "supersedes": []
++    }
++  ]
++}

@@ -1,0 +1,65 @@
+{
+  "artifact": "v5-oracle-manifest-product-wiring-validation-2026-12-17",
+  "recordedAtUtc": "2026-12-17T11:46:45Z",
+  "status": "prepared-batch-input-not-landed",
+  "baseCommit": "872d6e4e644dbb3960296fa0d9555161db00a60c",
+  "wiringPatch": {
+    "path": "lane-evidence/qa-engineer/v5-oracle-manifest-product-wiring-2026-12-17.patch",
+    "sha256": "462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb",
+    "bytes": 1438,
+    "lines": 34,
+    "hashBasis": "LF/git-blob bytes; Windows CRLF working copies are non-canonical"
+  },
+  "dependencyPatch": {
+    "path": "lane-evidence/qa-engineer/v5-golden-fixture-oracle-money-hardening-2026-12-17.patch",
+    "sha256": "1674963678e2d04964c8a874b54080dd9f6a8c461923798b4b2b46ffaac33bef",
+    "lines": 564,
+    "complianceCanonFit": "PASS subject to exact landing/wiring conditions"
+  },
+  "productManifest": {
+    "targetPath": "tests/fixtures/v5/oracle-manifest.json",
+    "sourcePath": "lane-evidence/compliance/v5-oracle-manifest-compliance-pin-2026-12-17.json",
+    "manifestVersion": "2026-12-17.compliance-pin.v1",
+    "canonicalSha256": "850e27524b38885d660a7ba2844029e483443a1bfebf47f418596ba33593e737",
+    "canonicalBytes": 1131,
+    "exactCanonicalCopy": true,
+    "approvalScope": "synthetic-validation oracle identity only"
+  },
+  "validation": {
+    "hardeningPatchApplyCheckAtBase": "pass",
+    "wiringPatchApplyCheck": "pass",
+    "applyStageInspectCanonicalBlob": "pass",
+    "reverseApplyCleanup": "pass",
+    "compositionTypecheck": "pass",
+    "compositionHarnessTests": {
+      "status": "pass",
+      "passed": 19,
+      "total": 19
+    },
+    "compositionFocusedEslint": "pass",
+    "requiredModeRealSourceValidation": {
+      "status": "pass",
+      "oracleManifestStatus": "pinned",
+      "oracleManifestSourceKind": "repository",
+      "bindingUseApproved": true,
+      "manifestVersionPinned": true,
+      "referenceFixtureSha256": "706187379dda34ea5db1a153099185916551b2888a07a8ab0a4eb208b5dfec8c",
+      "referenceFixtureCases": "12/12",
+      "goldenSpecSha256": "535b9802c959615096d07c0fc628f7bfb6c3808b72bd357c7e7927a9afa4e1d3",
+      "goldenSpecItems": "12/12"
+    },
+    "wrongVersionNegativeControl": {
+      "status": "pass-as-failure-control",
+      "exitCode": 1,
+      "error": "approved oracle manifest version mismatch"
+    }
+  },
+  "eolNote": "Direct Windows git-apply working copies may materialize CRLF bytes. Canonical blob inspection after apply+stage matched the Compliance LF/git-blob bytes exactly; reviewers must use canonical blob bytes or explicit LF normalization.",
+  "nonClaims": [
+    "no domain handlers",
+    "no doctrine-item discharge",
+    "no contract-generation canon closure",
+    "no production/commercial/legal activation approval",
+    "no freeze bypass"
+  ]
+}
