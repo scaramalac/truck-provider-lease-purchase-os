@@ -241,3 +241,9 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-17T11:02:18.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-17T11:02:52.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T11:29:31.889Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-17T11:09:13.000Z; assignment: Merge-train regression watch
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-17T11:09:18.000Z; assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path

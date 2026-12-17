@@ -276,6 +276,26 @@ function batchAdjudicationFor(sha, statuses) {
   for (const [hash, status] of statuses) if (hashMatches(sha, [hash])) return status;
   return null;
 }
+const CERTIFICATION_CLAIM_RE = /certification|certified|\bpin(?:ned|ning|candidate)?\b|heavy\s+(?:validation|green)|validation\s+(?:green|pass|result)|evidence\s+hash|sha256|binding\s+(?:run|certification)|exact[- ]sha|\bPASS\b/i;
+const docsDiffCache = new Map();
+function addedDocsDiffForCommit(commit) {
+  if (docsDiffCache.has(commit.sha)) return docsDiffCache.get(commit.sha);
+  const base = commit.parents?.[0] ?? `${commit.sha}^`;
+  const diff = tryGit(['diff', '--unified=0', base, commit.sha, '--', 'docs/'], { timeout: 10000 });
+  const added = diff.split('\n').filter((line) => line.startsWith('+') && !line.startsWith('+++')).join('\n');
+  docsDiffCache.set(commit.sha, added);
+  return added;
+}
+function evidenceAdjacentDocsFiles(commit) {
+  const proseDocs = commit.files.filter((f) => f.startsWith('docs/') && !f.startsWith('docs/evidence/'));
+  if (!proseDocs.length) return [];
+  return CERTIFICATION_CLAIM_RE.test(addedDocsDiffForCommit(commit)) ? proseDocs : [];
+}
+function latestCommitMsForPath(path) {
+  const out = tryGit(['log', '-1', '--format=%cI', REF, '--', path], { timeout: 10000 }).trim();
+  const ms = Date.parse(out);
+  return Number.isFinite(ms) ? ms : null;
+}
 function parseFreezeWindow(commits24h) {
   const ctoFiles = listFiles('lane-evidence/cto').filter((f) => f.endsWith('.md'));
   const rulings = [];
@@ -285,6 +305,7 @@ function parseFreezeWindow(commits24h) {
   let lifted = null;
   let hardFreeze = null;
   const batchAdjudications = readBatchAdjudications();
+  const evidenceAdjacentDocsAtMs = latestCommitMsForPath('lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md');
   for (const path of ctoFiles) {
     const content = gitShow(path);
     if (!content) continue;
