@@ -1,4 +1,4 @@
-# NOE — primary batch gate status (2026-12-17 ~21:38 UTC)
+# NOE — primary batch gate status (2026-12-17 ~22:33 UTC)
 
 Authoritative Co-CTO working snapshot. Detailed citations live in the critical-path register/manifest; this file is the short operational board. Nothing here authorizes staging/landing.
 
@@ -16,6 +16,7 @@ Authoritative Co-CTO working snapshot. Detailed citations live in the critical-p
 | synthetic-email estate validator v2 | **YELLOW** | Pluto structural correction patch `d2d633a6...fed11`; Noe first independent PASS below. Second independent exact-bytes PASS and CTO batch-scope decision required. Static-only output remains non-certifying; final use requires full DB estate + negative canary. |
 | staging assembly | **BLOCKED** | wait for the three yellow review gates above. Release Tester is designated preparer only after they clear. |
 | composed-tree dual pre-landing PASS | **PENDING** | after staging assembly. Patch-level PASSes do not substitute. |
+| pin restrictions draft | **GREEN pre-verification** | Security reviewed Noe draft conformant at `19038d2e`; binding verification remains pin-time only. |
 | exact pack/heavy validation/pin/binding run | **PENDING** | after landed exact batch commit and required evidence. |
 
 Immediate critical path: ARMAN second PASS + sweep/companions re-review + matrix companion second PASS + synthetic validator v2 second PASS/scope decision → Release Tester staging assembly → composed dual PASS → single landing → exact pack/heavy validation/audit → pin.
