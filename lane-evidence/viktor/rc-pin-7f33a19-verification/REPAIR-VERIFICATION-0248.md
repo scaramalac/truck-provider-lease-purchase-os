@@ -74,3 +74,11 @@ Residual: OBS-V-MATRIX-1 (module-const shadow misresolution) remains open — na
 - `d98fa373` steward disposition: upgrade replay PASS + H1/H2 convergence resolution analysis.
 - `15f5dbf4` angel: IVC-landings procedural gap flagged under freeze-window doctrine.
 - Merge commits on integration = lane sync merges; actual train convergence + 0136_sig→0155 resolution still pending.
+
+## 8. Wave-5 sweep (tip 6e469617)
+
+- Scanner v6 `6e469617`: **FAIL pre-landing** — SCN-V6-1 dynamic-import helper-chain bypass (`await import('./helper')` + `process.env` path → 0 findings; cross-file validation-input flow not tracked); artifact legitimized uncertified `scripts/validation-witness.mjs`. v3→v6 all failed pre-landing.
+- `2d3f950e` `scripts/validation-witness.mjs`: legitimate interference-exclusion witness (pluto DB-isolation doctrine) — OBS: host-specific psql fallback path, `PGPASSWORD || 'lpos'` default committed, `--out lane-evidence/...` lane-coupling in usage; currently fails host-path scan on branch (pluto urgent residual). Metric lane owns.
+- `ff657089` alva disbursement-catch deterministic collision probe spec — binding-UAT prep for second escrow catch (escrow.ts:533); code-verified parameters, convergent with 0248 repair verification.
+- `df44d92a` code-health proposals: hash-only occurrence pairing + GM-R3 matrix residuals (pending).
+- `127371a5`/`6e35dffe`: exact heavy green verified at `078f7c3f`; alva flags scanner-iteration sequencing risk.
