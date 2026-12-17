@@ -7,6 +7,7 @@ import { evaluateParameterMatrix, type ParameterMatrixViolation } from '@/script
 
 const ADMIN_ENTRY = gateCArrangementParameterMatrix.find((entry) => entry.helperId === 'admin-optimistic-concurrency.createSessionUser')!;
 const ESCROW_ENTRY = gateCArrangementParameterMatrix.find((entry) => entry.helperId === 'escrow-interest-concurrency.createSessionUser')!;
+const CORRECTION_ENTRY = gateCArrangementParameterMatrix.find((entry) => entry.helperId === 'correction-action-permission-boundary.createSessionUser')!;
 
 function scratchRoot(mutate: (source: string) => string, file = ADMIN_ENTRY.file) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gatec-matrix-'));
@@ -96,6 +97,64 @@ describe('Gate-C arrangement parameter matrix', () => {
     const root = scratchRoot((source) => source.replace('async function createSessionUser', 'async function renamedSessionUser'));
     const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
     expect(kinds(violations)).toContain('helper_missing');
+  });
+
+
+  it('positive control: permission broadening hidden inside an IIFE input expression fails closed', () => {
+    const root = scratchRoot((source) => source.replace(
+      "createSessionUser(db, { organizationId, tag, label, permissions: ['governance.manage'] })",
+      "createSessionUser(db, (() => ({ organizationId, tag, label, permissions: ['governance.manage', 'auth.control_plane.admin'] }))())"
+    ));
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('unresolved_security_input');
+  });
+
+  it('positive control: a factory-produced input object fails closed', () => {
+    const root = scratchRoot((source) => source.replace(
+      "createSessionUser(db, { organizationId, tag, label, permissions: ['governance.manage'] })",
+      'createSessionUser(db, buildInput(organizationId, tag, label))'
+    ));
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('unresolved_security_input');
+  });
+
+  it('positive control: aliased invocation of a registered helper fails closed', () => {
+    const root = scratchRoot((source) => source + "\nasync function aliasCaller(db: never) { const aliasSessionUser = createSessionUser; await aliasSessionUser(db, { organizationId: 'x', tag: 'y', label: 'z', permissions: ['auth.control_plane.admin'] }); }\n");
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('unapproved_helper_reference');
+  });
+
+  it('positive control: a spread element inside the input object fails closed', () => {
+    const root = scratchRoot((source) => source.replace(
+      "createSessionUser(db, { organizationId, tag, label, permissions: ['governance.manage'] })",
+      "createSessionUser(db, { organizationId, tag, label, permissions: ['governance.manage'], ...smuggledGrants })"
+    ));
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('nonstatic_security_argument');
+  });
+
+  it('positive control: a shorthand security property fails closed as a variable reference', () => {
+    const root = scratchRoot((source) => source.replace(
+      "createSessionUser(db, { organizationId, tag, label, permissions: ['governance.manage'] })",
+      'createSessionUser(db, { organizationId, tag, label, permissions })'
+    ));
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('nonstatic_security_argument');
+  });
+
+  it('positive control: an approved-dynamic exception does not authorize a different dynamic expression', () => {
+    const root = scratchRoot((source) => source.replace(
+      'roleCode: prepareOnlyRole',
+      'roleCode: someOtherRuntimeRole'
+    ), CORRECTION_ENTRY.file);
+    const violations = evaluateParameterMatrix(root, [CORRECTION_ENTRY]);
+    expect(kinds(violations)).toContain('nonstatic_security_argument');
+  });
+
+  it('positive control: the real-tree approved-dynamic exception itself matches and produces no violation', () => {
+    const root = scratchRoot((source) => source, CORRECTION_ENTRY.file);
+    const violations = evaluateParameterMatrix(root, [CORRECTION_ENTRY]);
+    expect(violations.filter((violation) => violation.kind === 'nonstatic_security_argument' || violation.kind === 'stale_dynamic_exception')).toEqual([]);
   });
 
   it('matrix entries are mechanically well-formed', () => {

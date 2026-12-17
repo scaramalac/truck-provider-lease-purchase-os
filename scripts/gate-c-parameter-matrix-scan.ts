@@ -17,6 +17,7 @@ export type MatrixApprovedCallSite = {
 export type MatrixApprovedDynamicArgument = {
   line: number;
   parameter: string;
+  expressionSha256: string;
   justification: string;
 };
 
@@ -41,7 +42,9 @@ export type ParameterMatrixViolation = {
     | 'unapproved_permission_literal'
     | 'unapproved_role_literal'
     | 'unapproved_email_domain'
-    | 'stale_dynamic_exception';
+    | 'stale_dynamic_exception'
+    | 'unapproved_helper_reference'
+    | 'unresolved_security_input';
   helperId: string;
   file: string;
   line: number | null;
@@ -135,12 +138,19 @@ function extractStringLiterals(expression: ts.Expression, source?: ts.SourceFile
   return { literals: [], static: false };
 }
 
+export type ObservedNonStaticParameter = {
+  parameter: string;
+  expressionSha256: string;
+};
+
 export type ObservedCallSite = {
   line: number;
   enclosingFunction: string | null;
   permissionLiterals: string[];
   roleLiterals: string[];
   nonStaticSecurityArgument: boolean;
+  nonStaticParameters: ObservedNonStaticParameter[];
+  unresolvedInput: boolean;
 };
 
 export type ObservedHelper = {
@@ -150,6 +160,7 @@ export type ObservedHelper = {
   bodySha256: string | null;
   callSites: ObservedCallSite[];
   emailDomains: string[];
+  unapprovedReferences: { line: number }[];
 };
 
 const SECURITY_INPUT_KEYS = ['permissions', 'roleCode', 'permission'];
@@ -157,7 +168,7 @@ const SECURITY_INPUT_KEYS = ['permissions', 'roleCode', 'permission'];
 function extractInputObjectArgument(call: ts.CallExpression): ts.ObjectLiteralExpression | null {
   for (const argument of call.arguments) {
     if (ts.isObjectLiteralExpression(argument) && argument.properties.some((property) =>
-      ts.isPropertyAssignment(property) && ts.isIdentifier(property.name) && SECURITY_INPUT_KEYS.includes(property.name.text)
+      (ts.isPropertyAssignment(property) || ts.isShorthandPropertyAssignment(property)) && ts.isIdentifier(property.name) && SECURITY_INPUT_KEYS.includes(property.name.text)
     )) {
       return argument;
     }
@@ -200,21 +211,26 @@ function extractEmailDomains(bodyText: string): string[] {
 }
 
 export function observeArrangementHelper(root: string, file: string, functionName: string): ObservedHelper {
+  const empty: ObservedHelper = { file, functionName, found: false, bodySha256: null, callSites: [], emailDomains: [], unapprovedReferences: [] };
   const absolute = path.join(root, file);
   if (!fs.existsSync(absolute)) {
-    return { file, functionName, found: false, bodySha256: null, callSites: [], emailDomains: [] };
+    return empty;
   }
   const text = fs.readFileSync(absolute, 'utf8');
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
   const definition = findFunctionDefinition(source, functionName);
   if (!definition) {
-    return { file, functionName, found: false, bodySha256: null, callSites: [], emailDomains: [] };
+    return empty;
   }
   const bodyText = definition.getText(source);
   const bodySha256 = sha256Text(normalizeText(bodyText));
   const emailDomains = extractEmailDomains(bodyText);
+  const inputObjectShaped = helperParameterNames(definition).includes('input');
+
+  const expressionHash = (expression: ts.Expression) => sha256Text(normalizeText(expression.getText(source)));
 
   const callSites: ObservedCallSite[] = [];
+  const unapprovedReferences: { line: number }[] = [];
   const visit = (node: ts.Node) => {
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === functionName) {
       const site: ObservedCallSite = {
@@ -222,23 +238,48 @@ export function observeArrangementHelper(root: string, file: string, functionNam
         enclosingFunction: enclosingFunctionName(node),
         permissionLiterals: [],
         roleLiterals: [],
-        nonStaticSecurityArgument: false
+        nonStaticSecurityArgument: false,
+        nonStaticParameters: [],
+        unresolvedInput: false
       };
-      const inputObject = extractInputObjectArgument(node);
+      const positionalInput = inputObjectShaped && node.arguments[1] && ts.isObjectLiteralExpression(node.arguments[1])
+        ? node.arguments[1] as ts.ObjectLiteralExpression
+        : null;
+      const inputObject = positionalInput ?? extractInputObjectArgument(node);
       if (inputObject) {
         for (const property of inputObject.properties) {
+          if (ts.isSpreadAssignment(property)) {
+            site.nonStaticSecurityArgument = true;
+            site.nonStaticParameters.push({ parameter: 'input', expressionSha256: expressionHash(property.expression) });
+            continue;
+          }
+          if (ts.isShorthandPropertyAssignment(property)) {
+            if (SECURITY_INPUT_KEYS.includes(property.name.text)) {
+              site.nonStaticSecurityArgument = true;
+              site.nonStaticParameters.push({ parameter: property.name.text, expressionSha256: expressionHash(property.name) });
+            }
+            continue;
+          }
           if (!ts.isPropertyAssignment(property) || !ts.isIdentifier(property.name)) continue;
           const key = property.name.text;
-          if (key === 'permissions') {
+          if (key === 'permissions' || key === 'roleCode') {
             const extracted = extractStringLiterals(property.initializer, source);
-            if (!extracted.static) site.nonStaticSecurityArgument = true;
-            site.permissionLiterals.push(...extracted.literals);
-          } else if (key === 'roleCode') {
-            const extracted = extractStringLiterals(property.initializer, source);
-            if (!extracted.static) site.nonStaticSecurityArgument = true;
-            site.roleLiterals.push(...extracted.literals);
+            if (!extracted.static) {
+              site.nonStaticSecurityArgument = true;
+              site.nonStaticParameters.push({ parameter: key, expressionSha256: expressionHash(property.initializer) });
+            }
+            if (key === 'permissions') site.permissionLiterals.push(...extracted.literals);
+            if (key === 'roleCode') site.roleLiterals.push(...extracted.literals);
           }
         }
+      } else if (inputObjectShaped) {
+        const inputArgument = node.arguments[1];
+        site.unresolvedInput = true;
+        site.nonStaticSecurityArgument = true;
+        site.nonStaticParameters.push({
+          parameter: 'input',
+          expressionSha256: inputArgument ? expressionHash(inputArgument) : sha256Text('<missing>')
+        });
       }
       extractPositionalSecurityArguments(node, definition, site, source);
       callSites.push(site);
@@ -246,8 +287,32 @@ export function observeArrangementHelper(root: string, file: string, functionNam
     ts.forEachChild(node, visit);
   };
   visit(source);
+
+  const referenceWalk = (node: ts.Node) => {
+    if (ts.isIdentifier(node) && node.text === functionName) {
+      const parent = node.parent;
+      const isDeclarationName = (ts.isFunctionDeclaration(parent) || ts.isVariableDeclaration(parent)) && (parent as ts.FunctionDeclaration | ts.VariableDeclaration).name === node;
+      const isDirectCallee = ts.isCallExpression(parent) && parent.expression === node;
+      let typePosition = false;
+      let ancestor: ts.Node | undefined = node.parent;
+      while (ancestor) {
+        if (ts.isTypeQueryNode(ancestor) || ts.isTypeReferenceNode(ancestor) || ts.isTypeAliasDeclaration(ancestor) || ts.isParameter(ancestor) && (ancestor as ts.ParameterDeclaration).type) {
+          typePosition = true;
+          break;
+        }
+        if (ts.isCallExpression(ancestor) || ts.isVariableDeclaration(ancestor) || ts.isPropertyAccessExpression(ancestor) || ts.isArrowFunction(ancestor) || ts.isFunctionDeclaration(ancestor)) break;
+        ancestor = ancestor.parent;
+      }
+      if (!isDeclarationName && !isDirectCallee && !typePosition) {
+        unapprovedReferences.push({ line: lineOf(source, node.getStart(source)) });
+      }
+    }
+    ts.forEachChild(node, referenceWalk);
+  };
+  referenceWalk(source);
+
   callSites.sort((a, b) => a.line - b.line);
-  return { file, functionName, found: true, bodySha256, callSites, emailDomains };
+  return { file, functionName, found: true, bodySha256, callSites, emailDomains, unapprovedReferences };
 }
 
 export function evaluateArrangementHelperAgainstMatrix(
@@ -290,13 +355,22 @@ export function evaluateArrangementHelperAgainstMatrix(
   const approvedDynamic = entry.approvedDynamicArguments ?? [];
   const matchedDynamic = new Set<number>();
   for (const site of observed.callSites) {
-    if (site.nonStaticSecurityArgument) {
-      const exceptionIndex = approvedDynamic.findIndex((exception) => exception.line === site.line);
+    for (const nonStatic of site.nonStaticParameters) {
+      const exceptionIndex = approvedDynamic.findIndex((exception) =>
+        exception.line === site.line
+        && exception.parameter === nonStatic.parameter
+        && exception.expressionSha256 === nonStatic.expressionSha256
+      );
       if (exceptionIndex >= 0) {
         matchedDynamic.add(exceptionIndex);
+      } else if (site.unresolvedInput && nonStatic.parameter === 'input') {
+        fail('unresolved_security_input', site.line, 'input object is not a statically analyzable object literal; hidden security input through IIFE/factory/variable expressions fails closed');
       } else {
-        fail('nonstatic_security_argument', site.line, 'security-significant argument is not statically resolvable; the parameter matrix only approves static literals');
+        fail('nonstatic_security_argument', site.line, `security-significant argument '${nonStatic.parameter}' is not statically resolvable and matches no semantically bound approved-dynamic exception`);
       }
+    }
+    if (site.nonStaticSecurityArgument && site.nonStaticParameters.length === 0) {
+      fail('nonstatic_security_argument', site.line, 'security-significant argument is not statically resolvable; the parameter matrix only approves static literals');
     }
   }
   approvedDynamic.forEach((exception, index) => {
@@ -304,6 +378,10 @@ export function evaluateArrangementHelperAgainstMatrix(
       fail('stale_dynamic_exception', exception.line, 'approved-dynamic exception no longer matches a non-static observation; the matrix is stale and must be re-pinned with adjudication');
     }
   });
+  for (const reference of observed.unapprovedReferences) {
+    fail('unapproved_helper_reference', reference.line, `registered arrangement helper is referenced outside a direct call at line ${reference.line}; aliasing, rebinding, or indirect invocation of registered helpers is prohibited`);
+  }
+
   for (const site of observed.callSites) {
     for (const literal of site.permissionLiterals) {
       if (!approvedPermissions.has(literal)) {

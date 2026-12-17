@@ -163,7 +163,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       emailDomains: ['example.invalid']
     },
     approvedDynamicArguments: [
-      { line: 147, parameter: 'roleCode', justification: 'Fixture-generated bespoke role from createStageRole; the role carries only the static permission literal financial.approval.prepare pinned at the createStageRole call site - narrow adjudicated dynamic exception.' }
+      { line: 147, parameter: 'roleCode', expressionSha256: 'a15852d197514ec0b57f7cfa2b6adfbbc5ca73add8cf17824a51ff8dd2c47555', justification: 'Fixture-generated bespoke role from createStageRole; the role carries only the static permission literal financial.approval.prepare pinned at the createStageRole call site - narrow adjudicated dynamic exception.' }
     ],
     rationale: 'Correction-action permission-boundary probes. Assigns pre-existing roles including company_owner for lifecycle actors; line 147 passes a fixture-generated bespoke role from createStageRole whose single permission literal financial.approval.prepare is static at the createStageRole call site - the dynamic exception is narrow and pinned exactly.'
   },
