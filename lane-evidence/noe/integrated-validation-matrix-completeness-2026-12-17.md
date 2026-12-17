@@ -39,8 +39,8 @@ The matrix now has 31 probes. Newly added coverage includes:
 
 ## Remaining open inputs before certification use
 
-1. Arsen/migration steward adjudication of both `0136` variants.
-2. Arsen 0248 escrow repair and migration-chain renumber/generator/dynamic-manifest repair.
+1. Execution/verification of CTO 0136 adjudication `f26297b`: legal index retained; signature immutability retained and renumbered before convergence.
+2. Arsen 0248 escrow repair and migration-chain renumber/manifest repair; runtime-dynamic reconciliation must remain canonical, not be replaced by generated static arrays.
 3. CTO-designated upgrade-replay baseline.
-4. CTO/owner decision whether product `main` may include lane-evidence; absent explicit acceptance, release-candidate composition must exclude it while preserving immutable evidence archive refs.
+4. CTO/owner decision whether product `main` may include lane-evidence; absent explicit acceptance, release-candidate composition must exclude it while preserving immutable evidence archive refs. Exact conflict/evidence-surface input is now `2703de4`.
 5. Release Tester machine implementation and exact-candidate execution. The matrix remains design input, not certification evidence.
