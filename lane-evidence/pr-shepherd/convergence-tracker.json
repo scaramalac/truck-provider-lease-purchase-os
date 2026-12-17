@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T06:44:37Z",
+  "generatedAt": "2026-12-17T07:20:00Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "integrationHead": "2d3f950ef2cb09f811042a52ca6ef2f5cb9d0d6b",
-    "originIntegration": "5e92a328d03585b9425409b1fdc87fef5c616866",
+    "integrationHead": "856c9a0caaf9159cd76791b5db5e7248a5c121e2",
+    "originIntegration": "3e34cacedce451832380423a15ca09646af477c3",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
   },
   "evidenceBaseline": {
@@ -15,6 +15,7 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/convergence-execution-runbook-2026-12-17.md",
       "lane-evidence/cto/main-surface-doctrine-ruling-2026-12-17.md",
       "lane-evidence/cto/re-pin-and-freeze-ruling-2026-12-17.md",
       "lane-evidence/cto/freeze-exemption-and-0136-adjudication-2026-12-17.md",
@@ -32,12 +33,15 @@
       "lane-evidence/angel/freeze-window-compliance-timeline-2026-12-17.md",
       "lane-evidence/qa-engineer/migration-list-governance-ci-wiring-proposal-2026-12-17.md",
       "lane-evidence/qa-engineer/migration-list-governance-verification.md",
-      "lane-evidence/atlas/se-r3-end-to-end-machinery-proof-2026-12-17.md"
+      "lane-evidence/atlas/se-r3-end-to-end-machinery-proof-2026-12-17.md",
+      "lane-evidence/noe/integration-main-conflict-disposition-input-2026-12-17.md",
+      "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v7-proposal-2026-12-17.md",
+      "lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md"
     ]
   },
   "integrationToMainReadiness": {
     "status": "BLOCKED",
-    "summary": "Not ready. CTO has adopted the convergence shape and re-pin procedure, but freeze-critical validation, scanner, collector, migration-drift ratification, semantic-merge, extraction, UAT, and final re-pin blockers remain open.",
+    "summary": "Not ready. CTO has now published the binding convergence execution runbook, but Phase A preconditions remain open: freeze residuals, re-pin/binding RC, migration-drift adjudication, collector input decoupling, and Gate-C scanner closure are not complete.",
     "convergenceShape": "Main is product-only: preserve exact pre-merge integration tip as immutable evidence ref, exclude lane-evidence/** from main tree while keeping integration as merge parent, machine-verify every non-lane-evidence path, and record evidence-ref SHA plus extraction manifest.",
     "freezeWindow": {
       "productCodeFreezeOpen": true,
@@ -45,9 +49,9 @@
       "rule": "No product-code commits on integration during the binding-RC window; lane-evidence commits remain unrestricted. Validation-infrastructure hardening is exempt only with independent pre-landing PASS."
     },
     "pinSelection": {
-      "status": "PIN_NOT_YET_VALID_EXACT_HEAVY_IN_PROGRESS_OR_PENDING_CONFIRMATION",
+      "status": "PIN_NOT_YET_VALID_EXACT_HEAVY_GREEN_NONFINAL",
       "ctoRule": "Atlas selects the first commit at/after the 2026-12-17 05:00 UTC ruling carrying fresh heavy validation green at that exact commit; final tag must be unique immutable rc-pin-<full-sha>.",
-      "currentEvidenceNote": "Angel verifies run 49991876235 at 078f7c3f is executing validate against tip-final product content through 1b2a6b1c. Noe now treats it as stronger-but-still-nonfinal evidence until completion and residual disposition. Pin selection remains blocked on CTO disposition of the IVC freeze-window procedural gap, independent collector reprobe, scanner/CI pre-landing packages, and other critical-path items."
+      "currentEvidenceNote": "Exact heavy run 49991876235 at 078f7c3f is green and covers tip-final product content through 1b2a6b1, but Noe classifies it as strong non-final evidence because IVC residuals/freeze disposition, settlement-test repair, SE-R3 independent re-probe, scanner review, and Gate-C residuals remain unresolved."
     },
     "openCriticalPathItems": [
       {
@@ -57,13 +61,13 @@
       },
       {
         "item": "Release Tester collector residuals and freeze disposition",
-        "status": "partially closed but procedurally blocked: Release Tester 1b2a6b1 claims atomic staged emission/trust-pinned inputs/semantic reconciliation after 6ac16f7; both batches require CTO retroactive freeze disposition and independent reprobe before use as certification closure; real probe executors, fetch-provenance strengthening, and CI binding remain",
-        "blocks": "collector/CLI/CI certification path cannot bind final candidate until remaining executors/provenance/CI work close and CTO ratifies or resets the post-freeze IVC landings"
+        "status": "open: Pluto 127371a reproduces IVC-R5 write-time artifact containment escape, IVC-R6 authority/matrix reread rather than immutable-byte copy, IVC-R7 predictable/non-unique staging, and IVC-R8 post-rename refusal leaving emitted bundle; 6ac16f7/1b2a6b1 also require CTO retroactive freeze disposition",
+        "blocks": "collector/CLI/CI certification path cannot bind final candidate until R5..R8 are repaired under pre-landing PASS review, independently reprobed, executors/provenance/CI close, and CTO disposes the post-freeze landings"
       },
       {
         "item": "exact heavy validation at chosen final candidate",
-        "status": "open",
-        "blocks": "final candidate cannot bind without green exact validation"
+        "status": "strong non-final evidence only: 078f7c3f exact heavy is green through 1b2a6b1, but no final candidate has passed with all approved repairs and dispositions",
+        "blocks": "final candidate cannot bind without green exact validation at the exact final post-repair pin"
       },
       {
         "item": "migration-list governance CI wiring",
@@ -72,8 +76,8 @@
       },
       {
         "item": "Atlas scriptEvidence SE-R3 containment and deterministic/hash-bound artifact resolution",
-        "status": "repair claimed and machinery reproven by Atlas: containment, deterministic/hash-bound artifact resolution, scanner run-id validation, location-aware artifact binding, and one-command end-to-end fixture proof are posted; independent verification and binding execution with real member records remain required",
-        "blocks": "freeze-critical binding evidence still cannot certify until independent review accepts the repair and real pinning/binding execution replaces fixture-inherent failures"
+        "status": "open after independent FAIL: Atlas repairs were real progress and Pluto independently reproduces 8/8 positive controls, but Pluto 8025543b reproduces direct/final-output merging into nonempty output, partial bytes after refusal, missing-driver acceptance, invalid runId acceptance, nonreproducible host-local proof inputs, host-specific freeze env generator paths, and missing freeze disposition",
+        "blocks": "freeze-critical binding evidence cannot certify until those residuals are repaired and independently reprobed, then binding execution supplies real member records"
       },
       {
         "item": "Gate-C arrangement-helper scanner residuals",
@@ -81,19 +85,19 @@
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
-        "item": "product/evidence scanner v5 adjudication and remaining semantic/dataflow/allowlist/witness closure",
-        "status": "v5 pre-landing review FAIL: v5 closes exact v4 reproductions but fails its own live scan on the current integration tree and retains cross-file reachability plus unresolved dynamic non-code construction evasions; a v6/successor patch is required before landing",
-        "blocks": "evidence extraction and product-only main surface cannot be machine-certified until a corrected scanner patch passes independent pre-landing review and exact final execution"
+        "item": "product/evidence scanner v7 adjudication and remaining semantic/dataflow/allowlist/witness closure",
+        "status": "v7 patch packaged for pre-landing review after Pluto FAILed v3/v4/v5/v6; v7 claims dynamic-import, process-alias, nested-env, constant-folding, and validation-witness legitimacy repairs, but exotic dynamic-import/injection/non-code evaluator evasions, scanner-self hash-binding, artifact-backed input legitimacy, argv/env witness recording, independent review, and exact final execution remain open",
+        "blocks": "evidence extraction and product-only main surface cannot be machine-certified until v7 or successor passes independent pre-landing review, lands lawfully, and executes exactly at the final candidate"
       },
       {
         "item": "integration→main semantic conflict implementation",
-        "status": "design complete, execution not authorized",
-        "blocks": "convergence merge not executable"
+        "status": "CTO runbook published; design complete but execution not authorized because Phase A preconditions and Phase B semantic control-plane repairs are incomplete",
+        "blocks": "convergence merge cannot start before A1-A5 complete and B1-B3 governed semantic repairs land post-freeze-lift"
       },
       {
         "item": "migration-drift disposition ratification",
-        "status": "Arsen package posted: upgrade replay PASS from proposed pre-collision 0135 baseline; H1/H2a/H2b canon-wins resolutions machine-verified; H2c migration_data_evidence intent requires CTO adjudication",
-        "blocks": "converged migration chain and upgrade-replay baseline cannot be final until CTO ratifies the baseline and dispositions H2c"
+        "status": "open: Arsen upgrade-replay PASS from proposed pre-collision 0135 baseline and H1/H2a/H2b canon-wins analysis are posted, but H2c/0140 migration_data_evidence intent requires CTO/steward adjudication and hash-chain lineage documentation under runbook A3",
+        "blocks": "converged migration chain cannot be final until 0138/0140 divergence is explicitly rejected or re-expressed as forward migrations"
       },
       {
         "item": "evidence/product extraction execution",
@@ -102,19 +106,46 @@
       },
       {
         "item": "binding UAT/final re-pin",
-        "status": "blocked by above items",
+        "status": "blocked by Phase A items; exact 078f7c3f heavy green is strong but non-final",
         "blocks": "final integration→main readiness and close-after-consolidation gate"
       }
     ],
     "requiredFinalSequence": [
-      "CTO/reviewer adjudicates settlement-overlap product-test isolation patch before landing.",
-      "CTO dispositions Release Tester 6ac16f7 and post-clarification 1b2a6b1 retroactively under the freeze rule; Pluto or another independent reviewer reprobes the claimed atomic/trust-pinned/semantic collector repairs.",
-      "Exact heavy validation completes green at the chosen final candidate containing all approved validation/test repairs; treat 078f7c3f run 49991876235 as stronger-but-nonfinal pending completion and residual disposition.",
-      "Independent reviewer verifies Atlas SE-R3 containment/determinism repair and end-to-end machinery proof; binding execution still must supply real member records and fresh driver capture.",
+      "CTO/reviewer adjudicates the settlement-overlap product-test isolation patch before landing; without it exact heavy validation remains probabilistically red.",
+      "CTO dispositions Release Tester 6ac16f7 and post-clarification 1b2a6b1 retroactively under the freeze rule; Release Tester repairs Pluto 127371a IVC-R5..R8 residuals under pre-landing PASS review.",
+      "Exact heavy validation completes green at the chosen final candidate containing all approved validation/test repairs; preserve e0c1fe1/4ce7e70/a5592a3/078f7c3f greens as strong but non-final evidence.",
+      "Atlas repairs Pluto 8025543b SE-R3 residuals: atomic staging/rename with nonempty-output refusal and zero-byte-on-refusal, strict driver/run identity, hash-pinned reproducible proof inputs, no timestamp/newest selection, host-path-free freeze env generation, then independent re-probe.",
       "Gate-C scanner owner closes indirect/global eval and alias/dataflow-aware mutation residuals; hash-only/range-tolerant registry migration proceeds only under approved validation-infra review.",
-      "Noe/scanner owner prepares a v6/successor product-evidence scanner patch after Pluto FAILed v5; Pluto/CTO adjudicate before landing, then close remaining exotic dynamic/injected cross-file evasions, full non-code evaluator semantics, artifact-backed input legitimacy, certification argv/env witness recording, and exact final execution.",
+      "Pluto/CTO adjudicate the packaged product/evidence scanner v7 patch before landing, including validation-witness legitimacy/freeze disposition; remaining closure covers exotic dynamic/injected cross-file evasions, full non-code evaluator semantics, artifact-backed input legitimacy, argv/env witness recording, and exact final execution.",
       "Only then execute integration→main convergence semantic merge, exact final validation, binding UAT, and final re-pin."
-    ]
+    ],
+    "ctoConvergenceRunbook": {
+      "path": "lane-evidence/cto/convergence-execution-runbook-2026-12-17.md",
+      "phaseStatus": {
+        "A-preconditions": {
+          "status": "BLOCKED",
+          "items": {
+            "A1-freeze-residuals": "OPEN - IVC-R5..R8, SE-R3 independent FAIL residuals, Gate-C-eval, SEM, and settlement-patch adjudication remain open",
+            "A2-repin-binding-rc": "OPEN - 078f7c3f heavy validation is green but non-final; pin cut and binding RC run not complete",
+            "A3-migration-drift-adjudication": "OPEN - 0140 migration_data_evidence intent still requires CTO/steward disposition; hash-chain lineage not final",
+            "A4-collector-input-decoupling": "OPEN - external immutable/hash-bound matrix input or certification lock artifact not closed",
+            "A5-gate-c-scanner-closure": "OPEN - fail-closed scanner residuals remain"
+          }
+        },
+        "B-semantic-control-plane-repair": {
+          "status": "NOT_STARTED_POST_FREEZE_LIFT",
+          "note": "terminal_duplicate/tenant-authorization governed repairs and non-vacuous tests are required before merge execution"
+        },
+        "C-merge-execution": {
+          "status": "NOT_STARTED",
+          "note": "evidence ref tag, 8-file semantic resolution, lane-evidence exclusion, extraction manifest, overlap review, and migration disposition all pending"
+        },
+        "D-post-merge-validation": {
+          "status": "NOT_STARTED",
+          "note": "fresh-chain validation, exact converged-commit heavy validation, non-vacuous probes, and merge evidence record all pending"
+        }
+      }
+    }
   },
   "orphanCloseGate": {
     "status": "PREPARED_NOT_AUTHORIZED",
@@ -133,7 +164,14 @@
     "executionPlan": "lane-evidence/pr-shepherd/orphan-close-execution-plan.json",
     "exactComments": "lane-evidence/pr-shepherd/orphan-close-comments.md",
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
-    "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR."
+    "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
+    "latestLifecycleObservation": {
+      "generatedAt": "2026-12-17T07:20:00Z",
+      "allNineObservedOpen": true,
+      "remoteHeadsMatchAdjudication": true,
+      "ctoCloseAuthorizationFound": false,
+      "note": "No new CTO close approval/override found. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
+    }
   },
   "humanApprovalMergeCheck": {
     "status": "NOT_APPLICABLE_CLOSE_ONLY",

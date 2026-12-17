@@ -19,8 +19,8 @@
     "rbacDoctrineFor114": "lane-evidence/cto/rbac-reference-read-doctrine-adjudication-2026-12-16.md"
   },
   "observedRefsAtGeneration": {
-    "integrationHead": "f6ac479e98ef07e9e63d34a458214432d0a3f568",
-    "originIntegration": "f6ac479e98ef07e9e63d34a458214432d0a3f568",
+    "integrationHead": "856c9a0caaf9159cd76791b5db5e7248a5c121e2",
+    "originIntegration": "3e34cacedce451832380423a15ca09646af477c3",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
   },
   "livePrStateObservation": {
@@ -604,5 +604,128 @@
       }
     }
   ],
-  "contentVsMainInventory": "lane-evidence/pr-shepherd/orphan-content-vs-main-inventory.json"
+  "contentVsMainInventory": "lane-evidence/pr-shepherd/orphan-content-vs-main-inventory.json",
+  "lifecycleRefreshes": [
+    {
+      "generatedAt": "2026-12-17T07:20:00Z",
+      "integrationHead": "856c9a0caaf9159cd76791b5db5e7248a5c121e2",
+      "originIntegration": "3e34cacedce451832380423a15ca09646af477c3",
+      "ctoCanonRead": [
+        "lane-evidence/cto/convergence-execution-runbook-2026-12-17.md",
+        "lane-evidence/cto/orphan-pr-adjudication-assignment-2026-12-17.md"
+      ],
+      "orphanCloseAuthorization": "No new CTO close authorization or override found; close gate remains prepared-not-authorized.",
+      "livePrStateObservation": {
+        "method": "unauthenticated GitHub HTML state token scrape; open/closed snapshot only, not review/approval truth",
+        "allOpen": true,
+        "states": {
+          "55": {
+            "state": "OPEN",
+            "htmlBytes": 291774
+          },
+          "132": {
+            "state": "OPEN",
+            "htmlBytes": 263641
+          },
+          "105": {
+            "state": "OPEN",
+            "htmlBytes": 242887
+          },
+          "136": {
+            "state": "OPEN",
+            "htmlBytes": 258562
+          },
+          "114": {
+            "state": "OPEN",
+            "htmlBytes": 265791
+          },
+          "72": {
+            "state": "OPEN",
+            "htmlBytes": 271591
+          },
+          "77": {
+            "state": "OPEN",
+            "htmlBytes": 261675
+          },
+          "42": {
+            "state": "OPEN",
+            "htmlBytes": 318474
+          },
+          "44": {
+            "state": "OPEN",
+            "htmlBytes": 324588
+          }
+        }
+      },
+      "remoteHeadVerification": {
+        "method": "git ls-remote origin exact head branch refs compared with Noe adjudicated heads",
+        "allMatchAdjudicatedHeads": true,
+        "entries": [
+          {
+            "pr": 42,
+            "headRefName": "devin/phase12-release-audit",
+            "adjudicatedHead": "f2ebb40cc257f47b845583efef26b804f52f234d",
+            "remoteHead": "f2ebb40cc257f47b845583efef26b804f52f234d",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 44,
+            "headRefName": "devin/1797102253-phase12-portfolio-snapshot",
+            "adjudicatedHead": "c30953c4311140d95aea8db6ab6104079a53c0d4",
+            "remoteHead": "c30953c4311140d95aea8db6ab6104079a53c0d4",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 55,
+            "headRefName": "devin/1797109185-independent-assurance-register",
+            "adjudicatedHead": "e7ee76e91bcc178402370ac2ffda34b7d2ed83d5",
+            "remoteHead": "e7ee76e91bcc178402370ac2ffda34b7d2ed83d5",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 72,
+            "headRefName": "devin/1797150000-pilot-rollout-drill",
+            "adjudicatedHead": "683c1482664b95a2dfb1e023b9422122f8318131",
+            "remoteHead": "683c1482664b95a2dfb1e023b9422122f8318131",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 77,
+            "headRefName": "devin/1797128862-performance-scale-fixture",
+            "adjudicatedHead": "f41b0373af23ba15a5b072c8a3c0bb84959b71c1",
+            "remoteHead": "f41b0373af23ba15a5b072c8a3c0bb84959b71c1",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 105,
+            "headRefName": "devin/1797238860-auth-admin-console-projection",
+            "adjudicatedHead": "121146daf7988a087c4325c6ffd2e7deeb2bf257",
+            "remoteHead": "121146daf7988a087c4325c6ffd2e7deeb2bf257",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 114,
+            "headRefName": "devin/1797161066-auth-rls-prerequisite",
+            "adjudicatedHead": "14ac5ccc5f2a6cf0f153492d505b85b973826cf3",
+            "remoteHead": "14ac5ccc5f2a6cf0f153492d505b85b973826cf3",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 132,
+            "headRefName": "devin/1797165369-runtime-conformance-harness",
+            "adjudicatedHead": "2836d4e6dfb95b47e4f3c19defac173bbeba7dbc",
+            "remoteHead": "2836d4e6dfb95b47e4f3c19defac173bbeba7dbc",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 136,
+            "headRefName": "devin/1797165369-runtime-conformance-correction-local",
+            "adjudicatedHead": "3b984583ea586893ee3d170e9c0bb8820989a4e0",
+            "remoteHead": "3b984583ea586893ee3d170e9c0bb8820989a4e0",
+            "matchesAdjudicatedHead": true
+          }
+        ]
+      }
+    }
+  ]
 }

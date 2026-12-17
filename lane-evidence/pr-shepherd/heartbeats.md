@@ -21,3 +21,7 @@ Status: active. Refreshed `convergence-tracker.json` through `5fe446cf`: added Q
 ## 2026-12-17T06:44:37Z — tracker refresh after Atlas SE-R3 proof and scanner v5 FAIL
 
 Status: active. Refreshed convergence state: Atlas posts containment/determinism repairs plus end-to-end fixture machinery proof, still requiring independent verification and binding execution; Pluto FAILed scanner v5, so evidence/product extraction remains blocked pending a successor patch. Orphan-close gate unchanged: prepared, not authorized; no PRs closed or merged by this lane.
+
+## 2026-12-17T07:20:00Z — lifecycle refresh after CTO convergence runbook
+
+Status: active. Re-read CTO canon including the authoritative integration→main convergence execution runbook. No new orphan-close authorization or override found. Live watch: all nine orphan PRs observed OPEN; remote head refs match Noe's adjudicated heads. Tracker refreshed for Phase A blockers, IVC-R5..R8, SE-R3 independent FAIL residuals, scanner v7 pre-landing package, green-but-nonfinal `078f7c3f`, and migration-drift adjudication. No PRs closed or merged by this lane.
