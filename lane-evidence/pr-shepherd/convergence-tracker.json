@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T13:24:22Z",
+  "generatedAt": "2026-12-17T13:48:05Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "773bb5be5ad08680e12fd96e7cafbae7343ea9fa",
+    "originIntegration": "1817881dd5d54b712b55edb0ae83451b0bac50cd",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,7 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/freeze-classifier-semantic-gap-ruling-2026-12-17.md",
       "lane-evidence/cto/rt-g24v-01-disposition-ruling-2026-12-17.md",
       "lane-evidence/cto/settlement-isolation-disposition-ruling-2026-12-17.md",
       "lane-evidence/cto/reviewer-claim-mechanism-canon-2026-12-17.md",
@@ -69,7 +70,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "BATCH-STAGED COMPLETE per PAT delta19/RT. CTO settlement disposition RATIFIED as batch-include (validation-integrity repair, second PASS + positive-control proof + DB-backed heavy post-landing required). CTO RT-G24V-01 disposition: REPAIR REQUIRED, waiver rejected (min 6/37 execution gates materially G14-applicable) - binding-run blocker, prefer inclusion in current batch if composition not frozen. Scanner v18 current staged candidate (v16 containment/v17 execution-shape FAILs), v19 packaged. IVC-R9..R11 review-complete (triple PASS); FM-V1/V2 review-complete; migration-EOL v2 awaiting independent review + DB replay; Gate-C byte-restore unconditional operation. Sole remaining honest gap: synthetic-email sweep (blocking-not-ready, assigned product-engineer). Angel pre-positioned consolidated batch-landing-to-binding-run verification protocol with six trigger checklists."
+      "batchAdjudication": "BATCH-STAGED COMPLETE; assembly continues. QA published Gate-C hash-only replay PASS and claimed settlement isolation replay review. Atlas canonical-name reuse prohibition closes Angel TRIGGER 6.1 (CI Doctor reviewing binding repair). Scanner v19 double-FAILed (CI Doctor lexical provenance, Pluto namespace mutation) - iteration continues. GM-R3 matrix hardening iterated to v3 whitelist-construction redesign closing CI Doctor v2 FAIL. CTO cd8a7f3d ratified freeze-classifier heuristic hardening (certification-status docs are evidence-adjacent/frozen; interim manual review rule; zero actual violations). Synthetic-email sweep remains the blocking gap."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -104,12 +105,12 @@
       },
       {
         "item": "Gate-C arrangement-helper scanner residuals",
-        "status": "[HARD FREEZE: batch candidate] hash-only sequencing resolved by CI Doctor; scan-373 text-correction candidate staged (sha256 e533b5cda229c661b250c10df89a42b78bc4ca41d45808b6595952b558f00ccf, users-as-control-plane justification per Security) awaiting semantic adjudication; GM-R3 matrix hardening candidate under CI Doctor review",
+        "status": "[batch candidate] QA published hash-only replay PASS strengthening review lineage; scan-373 correction staged; GM-R3 matrix hardening iterated to matrix-gmr3-v3 whitelist-construction redesign (sha256 6b642a55) closing CI Doctor v2 FAIL; all batch-channel",
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
-        "item": "product/evidence scanner v18 adjudication",
-        "status": "v18 current staged candidate (sha256 9c08a88de6ae324a886d059c28096848ccf1be4a832597752ab9273139cb38f8): fileURLToPath entrypoint identity, non-empty witness every run, zero-files exit 2, percent-encoding/mismatch controls, containment grammar preserved. v16 narrowly FAILed on canon containment, v17 FAILed on cross-platform entrypoint execution shape. v19 packaged subsequently. Awaiting Pluto review of current candidate; batch-only landing",
+        "item": "product/evidence scanner v19+ adjudication",
+        "status": "v18 superseded; v19 double-FAILed: CI Doctor lexical-provenance FAIL plus Pluto namespace-mutation FAIL; adversarial iteration continues off-branch toward v20; batch-only landing channel",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -152,7 +153,7 @@
             "A2-repin-binding-rc": "OPEN - certification path mechanically simplified by CTO: batch lands -> validation green at exact commit -> pin -> binding run; pin-time DB reprovision with transcript and universal @example.invalid synthetic estate rules stand",
             "A3-migration-drift-adjudication": "CLOSED - Arsen binding steward adjudication published: 0138 canon-complete (enhancement already in canon 0238, zero loss), 0140 migration_data_evidence machinery explicitly REJECTED (zero product consumers, enforcement already in canon original, preflights vacuous under fresh-provision doctrine); hash-chain lineage documented; C2 test-union coupling flagged (migration_data_evidence assertions must not survive union)",
             "A4-collector-input-decoupling": "REVIEW-COMPLETE as batch material: IVC-R9..R11 triple-PASSed (Pluto+Angel+Alva), subject to exact assembled-byte review and exact pack rerun",
-            "A5-gate-c-scanner-closure": "ADVANCING: CI Doctor PASSed migration-list CI wiring candidate; Gate-C artifact hash-only sequencing resolved; scan-373 text-correction input prepared for batch; hash-only registry migration holds code-health/CI-doctor review lineage; all queued for batch inclusion"
+            "A5-gate-c-scanner-closure": "BATCH-READY LINEAGE: QA hash-only replay PASS published; scan-373 correction staged; GM-R3-v3 whitelist redesign closing prior FAILs"
           }
         },
         "B-semantic-control-plane-repair": {
@@ -189,21 +190,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T13:24:22Z",
+      "generatedAt": "2026-12-17T13:48:05Z",
       "allNineObservedOpen": true,
       "states": {
-        "72": "OPEN",
-        "136": "OPEN",
-        "114": "OPEN",
-        "77": "OPEN",
-        "44": "OPEN",
         "105": "OPEN",
+        "136": "OPEN",
+        "72": "OPEN",
+        "77": "OPEN",
         "132": "OPEN",
+        "114": "OPEN",
         "55": "OPEN",
+        "44": "OPEN",
         "42": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "New CTO settlement/RT-G24V-01 dispositions contain no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
+      "note": "New CTO freeze-classifier ruling contains no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
