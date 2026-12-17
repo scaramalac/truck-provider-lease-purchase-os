@@ -1,8 +1,8 @@
 Compliance evidence command manifest
-generated_utc: 2026-12-16T16:06:34Z
+generated_utc: 2026-12-17T00:19:46Z
 branch: compliance/phase11-audit
-local_head_before_evidence_commit: 8b2a69abb590dd27b3cbb628174888c301fed8d7
-audited_integration_head: bd000d145525b82fc18cd132477232c0c5c72836
+local_head_before_evidence_commit: 8f52c16be527328096142cb9574d598a916a03d2
+audited_integration_head: 6d23280f225b8438ed6e386be75b93fcd85ecf16
 probe command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/compliance-probe.ts > lane-evidence/compliance/compliance-probe-output.txt 2> lane-evidence/compliance/compliance-probe-stderr.txt
 probe observed exit code: 0
 audit scan command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/audit-coverage-scan.ts > lane-evidence/compliance/audit-coverage-scan.txt 2> lane-evidence/compliance/audit-coverage-scan-stderr.txt
@@ -13,6 +13,10 @@ evidence generation command: python lane-evidence/compliance/generate-compliance
 evidence generation observed exit code: 0
 citation validation command: python lane-evidence/compliance/validate-compliance-citations.py > lane-evidence/compliance/citation-validation.txt 2> lane-evidence/compliance/citation-validation-stderr.txt
 citation validation observed exit code: 0
+contract remediation baseline probe command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/compliance-probe.ts > lane-evidence/compliance/contract-generation-remediation-baseline-probe.txt 2> lane-evidence/compliance/contract-generation-remediation-baseline-probe-stderr.txt
+contract remediation baseline probe observed exit code: 0
+contract remediation citation validation command: python lane-evidence/compliance/validate-contract-remediation-citations.py > lane-evidence/compliance/contract-remediation-citation-validation.txt 2> lane-evidence/compliance/contract-remediation-citation-validation-stderr.txt
+contract remediation citation validation observed exit code: 0
 note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.
 
 lane-evidence/compliance/ancillary-consent-evidence.txt: bytes=112974 sha256=123c76680691744f3cb1604b2f7dac1ddfdbfdd0c71e2cb72822bf3a64c140e7
@@ -31,6 +35,15 @@ lane-evidence/compliance/compliance-probe-output.txt: bytes=35350 sha256=4a31846
 lane-evidence/compliance/compliance-probe-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 lane-evidence/compliance/compliance-probe.ts: bytes=27405 sha256=b5c51f5c443b88102639b451be13a920cbd3db8d4aaa7b5a27c367b12c353f28
 lane-evidence/compliance/contract-applicability-evidence.txt: bytes=35270 sha256=dc7f1e42da489d8184728b2dbe424ab834cd2b3eeaebe84b5aeda17589bf3d6c
+lane-evidence/compliance/contract-generation-remediation-baseline-probe-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/contract-generation-remediation-baseline-probe-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/contract-generation-remediation-baseline-probe.txt: bytes=35350 sha256=4a318463e2dd83ab378f1088d3460fb8b957ef091f159bac2f5488b9d68daa04
+lane-evidence/compliance/contract-generation-remediation-spec-2026-12-16.md: bytes=71510 sha256=5277d72f63d25cb65b3ad6f04c1d379820c748e24cab96a5a680c82e140bb638
+lane-evidence/compliance/contract-generation-scope-diff-6d23280.txt: bytes=660 sha256=d39be9807d11f35ce4d3e5bbf376f73882e8d151c0a52b2218cc63472177e80d
+lane-evidence/compliance/contract-remediation-citation-validation-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/contract-remediation-citation-validation-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/contract-remediation-citation-validation.txt: bytes=253 sha256=e5026fec6e24ca6bc494396ab28912c66923f404733ee1da620a74e21b109577
+lane-evidence/compliance/cto-report-delivery-failure-2026-12-16.md: bytes=4965 sha256=f53f9fe605b33946f5529ac428fda421f1858c30a51891e71bc722f0001fe42c
 lane-evidence/compliance/economics-canon-machine-evidence.txt: bytes=63687 sha256=c62e9bd764bdbb7c9594d96f359bdfaedbfbc28b6e3c96371e950750044b789a
 lane-evidence/compliance/escrow-accounting-evidence.txt: bytes=70061 sha256=857ab263a1dac2f9954270d364aed1112dbd712f258d624f3aefd98e27404db9
 lane-evidence/compliance/event-generation-search.txt: bytes=15607 sha256=e032813bc8772f50fba086e4b73b79734c34327c66c166e9306e19ad49f7dc02
@@ -50,4 +63,5 @@ lane-evidence/compliance/protected-floor-test-stderr.txt: bytes=0 sha256=e3b0c44
 lane-evidence/compliance/settlement-deduction-evidence.txt: bytes=367031 sha256=6ce1cd18bb6661d5952b61c9c0e0eba656ed4afc7556a0cebc3846a86ae1fca0
 lane-evidence/compliance/signature-consent-evidence.txt: bytes=53557 sha256=2fb9872709297bf8e5fbb45d0b2869d7316ae2667631bb49f611fac7b52e370e
 lane-evidence/compliance/validate-compliance-citations.py: bytes=4290 sha256=749568dd0570308b86ae4fe128b045766931438bc70a2895df0302650419d328
-lane-evidence/compliance/write-evidence-manifest.py: bytes=2964 sha256=b561e5ad56ca67d0ff06e030fa93f68a835879ec477b205050fc0def58e64b35
+lane-evidence/compliance/validate-contract-remediation-citations.py: bytes=3692 sha256=3728a969e97a41db4cce2075e7a47cffef675961f43478e1630b2f4a476791fd
+lane-evidence/compliance/write-evidence-manifest.py: bytes=3817 sha256=89259a956d3bf0ca5fafd40940e6d22185ebc15b95c26913b26b777dc8baf646

@@ -28,6 +28,10 @@ lines = [
     f"evidence generation observed exit code: {read_exit('evidence-generator-exit.txt')}",
     'citation validation command: python lane-evidence/compliance/validate-compliance-citations.py > lane-evidence/compliance/citation-validation.txt 2> lane-evidence/compliance/citation-validation-stderr.txt',
     f"citation validation observed exit code: {read_exit('citation-validation-exit.txt')}",
+    'contract remediation baseline probe command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/compliance-probe.ts > lane-evidence/compliance/contract-generation-remediation-baseline-probe.txt 2> lane-evidence/compliance/contract-generation-remediation-baseline-probe-stderr.txt',
+    f"contract remediation baseline probe observed exit code: {read_exit('contract-generation-remediation-baseline-probe-exit.txt')}",
+    'contract remediation citation validation command: python lane-evidence/compliance/validate-contract-remediation-citations.py > lane-evidence/compliance/contract-remediation-citation-validation.txt 2> lane-evidence/compliance/contract-remediation-citation-validation-stderr.txt',
+    f"contract remediation citation validation observed exit code: {read_exit('contract-remediation-citation-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
