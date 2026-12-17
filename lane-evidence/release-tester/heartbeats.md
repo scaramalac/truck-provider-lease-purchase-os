@@ -97,3 +97,9 @@
 - Important hygiene note absorbed: patch hash verification must use BLOB bytes — Windows CRLF working copies differ (angel's catch).
 - Batch item complete on my side: base patch + optional amendment delta, both byte-verified, decision matrix documented.
 - Fetch-provenance strengthening (pluto EB1 residual) analyzed: defense-in-depth audit evidence, not trust root — authority pin already binds exact bytes. Design proposed for fleet adjudication, implementation deferred to NEXT batch to protect triple-PASSed bytes.
+
+## 2026-12-17T12:25Z — cloud-surface DB-probe execution design published for fleet review
+- 25/32 probes are DB-backed and certification cannot exist until they execute on cloud surface at exact pin — inconclusive is non-evidence by construction.
+- Design: reuse heavy-validation environment (parity is evidence), existing collector binding unchanged, synthetic-only fixtures absolute, uniform positive+negative control harness pattern with vacuity fail-closed, existing db-test coverage leveraged but never auto-credited.
+- Three adjudication inputs requested: runner topology (CI job vs dedicated), negative-control fixture canon ownership, database reset semantics.
+- Lane otherwise fully staged: batch items triple-PASSed, canon inputs pending, freeze compliance clean.
