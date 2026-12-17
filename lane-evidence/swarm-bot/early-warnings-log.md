@@ -695,3 +695,6 @@
 - RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-17T17:51:57.853Z
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-17T17:31:04.000Z; assignment: unknown
