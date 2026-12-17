@@ -76,7 +76,7 @@ This addendum supersedes stale scanner/RT/synthetic-email status language above.
 
 
 
-## 19:05 UTC assurance/binding-path state
+## 18:48 UTC assurance/binding-path state
 
 - Pluto primary scanner-decoupling assurance is complete at commit `19293a88` with CONDITIONAL PASS. Viktor independent corroboration remains the sole assurance precondition before any decoupled batch assembly/staging/final scope freeze/exact pack rerun.
 - CTO ruled Viktor ARMAN-CN-4 batch-included/binding-path-critical. Noe v1 repair was superseded before review; current candidate is compositional-only v2 patch sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb` with exact-archive 50/50 focused tests/typecheck/eslint green. Dual independent PASS remains required.

@@ -1,4 +1,4 @@
-# NOE — RC rollup compositional database-name repair v2 proposal (2026-12-17 ~18:55 UTC)
+# NOE — RC rollup compositional database-name repair v2 proposal (2026-12-17 ~18:48 UTC)
 
 Evidence-only batch candidate. **No product/test code is landed by this proposal.**
 

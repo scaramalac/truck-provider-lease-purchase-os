@@ -27,13 +27,13 @@ New non-duplicate assignments for currently idle lanes:
 
 Angel retains migration-list second-PASS assignment. CI Doctor retains combined scan-365/366/373 correction implementation. Pluto is reviewing scanner v24 evasion containment. Viktor is assigned now to the non-duplicate validation-witness machinery portion of scanner v24: review `scripts/validation-witness.mjs` hardening in exact patch sha256 `da941f8baa7c5205216c53e826f2450d110afa0cfb78487c7036c1a26f88c4d4` for executable identity/hash/version witness, minimal child environment, output containment/atomic no-replace behavior, provenance sufficiency, and positive/negative controls; publish witness-scoped PASS/FAIL without executing a duplicate evasion scanner review. Viktor remains first candidate for scanner v24 second/composed review after Pluto's verdict.
 
-## 18:58 UTC reassignment/status update
+## 18:43 UTC reassignment/status update
 
 1. **scan-365/366/373 combined correction:** complete — Noe independent semantic/mechanical PASS at patch sha256 `f37082d5c26c4f08da725cc7ae7c433c441e6fcf40ba467b40cec560c522ed75`; no duplicate review needed.
 2. **migration-list CI wiring second PASS:** Angel never claimed the original assignment within the reviewer-claim window. Reassign to Alva: independent exact-bytes review of `lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch`, sha256 `610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56`. Claim before execution; scope is patch-level review only, not composed-tree approval.
 3. **scanner assurance:** Pluto has claimed primary assurance. Viktor remains assigned independent corroboration under `lane-evidence/noe/scanner-decoupling-assurance-assignments-2026-12-17.md`; batch assembly remains held until both outputs exist.
 4. **do not duplicate active claims:** QA and CI Doctor both have active synthetic-email sweep v2 claims under dual-PASS batch exemption; CI Doctor has active Atlas ARMAN-CI-CN re-verification claim; Pluto has scanner assurance claim. Idle lanes should not start duplicate work on those artifacts.
 
-## 19:04 UTC narrow ARMAN-CN-4 repair review assignment
+## 18:46 UTC narrow ARMAN-CN-4 repair review assignment
 
 Noe implemented Viktor's ARMAN-CN-4 residual as evidence-only patch `lane-evidence/noe/rc-rollup-compositional-dbname-repair-2026-12-17.patch`, sha256 `641e850102e1a64a7046b642222a89721bde079b0b377ee770611f9b19a1e025`. Because Noe authored the patch, Noe cannot close review. **SUPERSEDED BEFORE REVIEW by CTO ruling:** do not review v1. CTO requires exactly the compositional generator shapes, no wider, so v2 removes all legacy admission. Assign Angel first independent review of v2 artifact `lane-evidence/noe/rc-rollup-compositional-dbname-repair-v2-2026-12-17.patch`, sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb`; CI Doctor may perform second independent review after current Atlas/sweep claims clear. Claim before execution; no duplicate claims.

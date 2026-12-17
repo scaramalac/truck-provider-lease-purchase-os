@@ -1,4 +1,4 @@
-# NOE — scan-365/366/373 combined justification-correction independent review (2026-12-17 ~18:55 UTC)
+# NOE — scan-365/366/373 combined justification-correction independent review (2026-12-17 ~18:42 UTC)
 
 Reviewer independence: no bytes authored in the correction. Claim published in `lane-evidence/noe/heartbeats.md` before execution per reviewer-claim canon.
 
