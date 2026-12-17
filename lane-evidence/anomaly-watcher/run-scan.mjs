@@ -111,6 +111,14 @@ function firstLineEvidence(text, needle) {
   const index = text.indexOf(needle);
   return index >= 0 ? lineOf(text, index) : null;
 }
+function commitTimeSeconds(sha) {
+  const result = git(['show', '-s', '--format=%ct', sha], { allowFailure: true });
+  return result.ok ? Number.parseInt(result.stdout.trim(), 10) : null;
+}
+function lastCommitTimeSeconds(ref, file) {
+  const result = git(['log', '-1', '--format=%ct', ref, '--', file], { allowFailure: true });
+  return result.ok ? Number.parseInt(result.stdout.trim(), 10) : null;
+}
 
 const previousRegister = readJsonIfExists(registerPath);
 const previousFindings = new Map((previousRegister?.findings || []).map((finding) => [finding.id, finding]));
@@ -550,6 +558,80 @@ function scanFreezeWindow(ref) {
       });
     }
   }
+  const postHardDocsLog = git(['log', '--no-merges', '--format=%H%x09%cI%x09%s', `${hardFreezeRulingCommit}..${ref}`, '--', 'docs'], { allowFailure: true });
+  const evidenceAdjacentDocViolations = [];
+  const evidenceAdjacentDocAmbiguous = [];
+  const semanticDocsDischarged = [];
+  const freezeClassifierRuling = readFileAt(ref, 'lane-evidence/cto/freeze-classifier-semantic-gap-ruling-2026-12-17.md') || '';
+  const semanticGapNoRetroactive = freezeClassifierRuling.includes('No retroactive violations are declared') && freezeClassifierRuling.includes('Zero actual violations occurred');
+  const freezeClassifierRulingTime = lastCommitTimeSeconds(ref, 'lane-evidence/cto/freeze-classifier-semantic-gap-ruling-2026-12-17.md');
+  if (postHardDocsLog.ok) {
+    for (const commit of parseNullSeparatedLog(postHardDocsLog.stdout)) {
+      if (Date.parse(commit.committedAt) <= hardFreezeEnforcementTime) continue;
+      const filesResult = git(['diff-tree', '--no-commit-id', '--name-only', '-r', commit.sha], { allowFailure: true });
+      const files = filesResult.ok ? lines(filesResult.stdout) : [];
+      const generalDocFiles = files.filter((file) => file.startsWith('docs/') && !file.startsWith('docs/evidence/'));
+      if (!generalDocFiles.length) continue;
+      const diff = git(['show', '--format=', '--unified=0', commit.sha, '--', ...generalDocFiles], { allowFailure: true }).stdout;
+      const strictCertificationSignals = countMatches(diff, /^\+(?!\+\+).*(certification\s+(status|complete|passed|blocked)|\bpin(?:ned|-cut)?\b.{0,80}(sha256|commit|evidence)|sha256|evidence hash|validation\s+(result|status|passed|pass|fail)\b|release[- ]candidate\s+(is|status|ready|passed|validated)|(?<!not )independently verified\b)/gim);
+      const implementationStatusSignals = countMatches(diff, /^\+(?!\+\+).*(implemented but not independently verified|awaiting management approval|partially implemented|schema\/service foundation|initial .*implemented|missing\/planned)/gim);
+      const traceabilitySurface = generalDocFiles.some((file) => /REQUIREMENTS_TRACEABILITY|ARCHITECTURE-CURRENT-STATE/.test(file));
+      if (traceabilitySurface && strictCertificationSignals >= 1) {
+        const dischargedByCto = semanticGapNoRetroactive && freezeClassifierRulingTime && Date.parse(commit.committedAt) < freezeClassifierRulingTime * 1000;
+        if (dischargedByCto) {
+          semanticDocsDischarged.push({ sha: commit.sha, committedAt: commit.committedAt, subject: commit.subject, strictCertificationSignals, implementationStatusSignals, generalDocFiles });
+          continue;
+        }
+        evidenceAdjacentDocViolations.push(commit.sha);
+        upsertFinding({
+          id: `AW-HARD-FREEZE-EVIDENCE-DOC-${short(commit.sha)}`,
+          class: 'freeze-window', severity: 'critical', status: 'active',
+          title: `post-hard-freeze commit ${short(commit.sha)} directly landed certification/validation-status documentation outside the batch channel`,
+          owner: 'CTO plus Technical Writer', refs: { integration: ref, commit: commit.sha },
+          evidence: {
+            committedAt: commit.committedAt,
+            subject: commit.subject,
+            generalDocFiles,
+            strictCertificationSignals,
+            implementationStatusSignals,
+            hardFreezeEnforcementTime: new Date(hardFreezeEnforcementTime).toISOString(),
+            scopeRuling: 'lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md'
+          },
+          recommendedAction: 'Treat as a hard-freeze procedure violation unless CTO explicitly adjudicates otherwise. The mechanical basis is not mere mention of a release-candidate label: the diff repeatedly asserts implementation verification status, test/evidence coverage, or independent-verification state in traceability surfaces.'
+        });
+      } else if (traceabilitySurface && implementationStatusSignals >= 2) {
+        const dischargedByCto = semanticGapNoRetroactive && freezeClassifierRulingTime && Date.parse(commit.committedAt) < freezeClassifierRulingTime * 1000;
+        const row = { sha: commit.sha, committedAt: commit.committedAt, subject: commit.subject, strictCertificationSignals, implementationStatusSignals, generalDocFiles };
+        if (dischargedByCto) semanticDocsDischarged.push(row);
+        else evidenceAdjacentDocAmbiguous.push(row);
+      }
+    }
+  }
+  if (!evidenceAdjacentDocViolations.length) positive('hard-freeze-no-evidence-adjacent-doc-landings', 'no post-hard-freeze docs/ landings show strict certification/pin/hash/validation-result claims outside docs/evidence', {
+    hardFreezeEnforcementTime: new Date(hardFreezeEnforcementTime).toISOString()
+  });
+
+  if (semanticDocsDischarged.length) positive('hard-freeze-semantic-docs-cto-no-retroactive-violation', 'CTO discharged pre-ruling semantic traceability docs cases as monitoring-gap/non-violations while ratifying classifier hardening', {
+    ruling: 'lane-evidence/cto/freeze-classifier-semantic-gap-ruling-2026-12-17.md',
+    dischargedCommits: semanticDocsDischarged,
+    forwardRule: 'docs/content asserting certification status, validation results, evidence hashes, pin claims, or green claims must be classifier-held as evidence-adjacent; false positives are safe manual-review holds'
+  });
+
+  if (evidenceAdjacentDocAmbiguous.length) upsertFinding({
+    id: 'AW-HARD-FREEZE-DOC-TAXONOMY-ADJUDICATION-OPEN',
+    class: 'freeze-window', severity: 'high', status: 'active',
+    title: 'post-hard-freeze traceability/status documentation edits trigger the semantic-classifier manual hold but do not mechanically prove a freeze violation',
+    owner: 'CTO plus Technical Writer', refs: { integration: ref },
+    evidence: {
+      commits: evidenceAdjacentDocAmbiguous,
+      hardFreezeEnforcementTime: new Date(hardFreezeEnforcementTime).toISOString(),
+      ctoRule: 'docs asserting certification status (pin claims, validation results, evidence hashes) are evidence-adjacent; purely descriptive architecture/prose docs remain unrestricted',
+      watcherInterpretation: 'current diffs update implementation/test-coverage status prose; they do not publish pin identities, evidence hashes, certification verdicts, or exact validation outcomes. Pat already characterized 3fc0c32 as non-certification prose, but only CTO can close the taxonomy question authoritatively',
+      detectorCorrection: 'the earlier broad tripwire overmatched repeated traceability taxonomy words such as Partially implemented and the release-candidate-validation column label; strict critical detection is retained for explicit certification/pin/hash/validation-result claims'
+    },
+    recommendedAction: 'Manual lane review must classify the held docs diff within one heartbeat cycle under the CTO freeze-classifier ruling. Escalate as a freeze violation only if review confirms an actual certification-status, validation-result, pin, green-claim, or evidence-hash assertion; otherwise record the heuristic false positive and allow the descriptive documentation change.'
+  });
+
   const hardFreezeViolations = rows.filter((row) => Date.parse(row.committedAt) > hardFreezeEnforcementTime && row.hardFreezeSurfaceFiles.length);
   if (!hardFreezeViolations.length) positive('hard-freeze-no-post-enforcement-product-landings', 'no commits after the hard-freeze propagation window touch absolutely frozen product/validation surfaces', {
     hardFreezeRuling: 'lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md',
@@ -961,17 +1043,132 @@ function scanBatchCandidateState(ref) {
   const registration = readFileAt(ref, 'lane-evidence/code-health/batch-candidate-registration-2026-12-17.md') || '';
   const migrationCiProposal = readFileAt(ref, 'lane-evidence/qa-engineer/migration-list-governance-ci-wiring-proposal-2026-12-17.md') || '';
   const oracleMoneyProposal = readFileAt(ref, 'lane-evidence/qa-engineer/v5-golden-fixture-oracle-money-hardening-proposal-2026-12-17.md') || '';
+  const oracleWiringProposal = readFileAt(ref, 'lane-evidence/qa-engineer/v5-oracle-manifest-product-wiring-proposal-2026-12-17.md') || '';
   const migrationEolProposal = readFileAt(ref, 'lane-evidence/qa-engineer/migration-eol-canonical-hash-hardening-proposal-2026-12-17.md') || '';
   const migrationEolPlutoReview = readFileAt(ref, 'lane-evidence/pluto/migration-eol-canonicality-review-2026-12-17.md') || '';
   const migrationEolCodeHealthReview = readFileAt(ref, 'lane-evidence/code-health/qa-migration-eol-hardening-review-2026-12-17.md') || '';
   const migrationEolCodeHealthAmendment = readFileAt(ref, 'lane-evidence/code-health/qa-migration-eol-review-amendment-2026-12-17.md') || '';
   const migrationEolCiDoctorReview = readFileAt(ref, 'lane-evidence/ci-doctor/migration-eol-hardening-review-2026-12-17.md') || '';
+  const migrationEolV2Validation = readFileAt(ref, 'lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-v2-validation-2026-12-17.md') || '';
+  const qaHeartbeats = readFileAt(ref, 'lane-evidence/qa-engineer/heartbeats.md') || '';
+  const migrationEolV2QaReplay = readFileAt(ref, 'lane-evidence/qa-engineer/migration-eol-v2-independent-replay-2026-12-17.md') || '';
+  const migrationEolV2CodeHealthReview = readFileAt(ref, 'lane-evidence/code-health/migration-eol-v2-review-2026-12-17.md') || '';
   const settlementReview = readFileAt(ref, 'lane-evidence/pluto/heavy-277-settlement-overlap-test-isolation-2026-12-17.md') || '';
   const complianceOracleReview = readFileAt(ref, 'lane-evidence/compliance/g1-dom00-oracle-hardening-canon-review-2026-12-17.md') || '';
+  const complianceOracleWiringReview = readFileAt(ref, 'lane-evidence/compliance/v5-oracle-manifest-wiring-canon-review-2026-12-17.md') || '';
+  const matrixV2Response = readFileAt(ref, 'lane-evidence/code-health/matrix-gmr3-v2-response-2026-12-17.md') || '';
+  const matrixV2Review = readFileAt(ref, 'lane-evidence/ci-doctor/matrix-gmr3-v2-review-2026-12-17.md') || '';
+  const matrixV3Response = readFileAt(ref, 'lane-evidence/code-health/matrix-gmr3-v3-response-2026-12-17.md') || '';
+  const fmCiClosureReviewBatch = readFileAt(ref, 'lane-evidence/ci-doctor/ci-fm-closure-review-2026-12-17.md') || '';
+  const fmViktorCiAddendumBatch = readFileAt(ref, 'lane-evidence/viktor/fm-r1-r8-review/CI-FM-HARDENING-ADDENDUM.md') || '';
+  const settlementCtoRulingBatch = readFileAt(ref, 'lane-evidence/cto/settlement-isolation-disposition-ruling-2026-12-17.md') || '';
+  const gatecHashOnlyQaReplay = readFileAt(ref, 'lane-evidence/qa-engineer/gate-c-hash-only-independent-replay-2026-12-17.md') || '';
+  const scannerV19CiReview = readFileAt(ref, 'lane-evidence/ci-doctor/scanner-v19-review-2026-12-17.md') || '';
+  const scannerPlutoResidualBatch = readFileAt(ref, 'lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md') || '';
+  const batchCompositionInput = readFileAt(ref, 'lane-evidence/ci-doctor/ci-validation-batch-composition-input-2026-12-17.md') || '';
+  const batchManifestCandidate = readFileAt(ref, 'lane-evidence/noe/batch-manifest-candidate-2026-12-17.md') || '';
   const migrationCiDoctorReview = readFileAt(ref, 'lane-evidence/ci-doctor/migration-list-ci-wiring-review-2026-12-17.md') || '';
   const ctoDocs = listFilesAt(ref, 'lane-evidence/cto')
     .filter((file) => file.endsWith('.md'))
     .map((file) => ({ file, text: readFileAt(ref, file) || '' }));
+
+  const matrixV2Sha = ((matrixV2Response.match(/canonical LF blob sha256 `([0-9a-f]{64})`/) || [])[1]) || null;
+  const matrixV2Present = Boolean(matrixV2Sha && matrixV2Response.includes('matrix-gmr3-v2.patch') && matrixV2Response.includes('Supersedes `matrix-gmr3-v1.patch`'));
+  const matrixV3Sha = ((matrixV3Response.match(/canonical LF blob sha256 `([0-9a-f]{64})`/) || [])[1]) || null;
+  const matrixV3Present = Boolean(matrixV3Sha && matrixV3Response.includes('matrix-gmr3-v3.patch') && matrixV3Response.includes('Supersedes v2'));
+  const batchCompositionProbePassed = batchCompositionInput.includes('PASS for all seven patches') && batchCompositionInput.includes('No mechanical conflict');
+  const matrixV2FailedClosure = matrixV2Review.includes('Verdict:** **FAIL as GM-R closure') && matrixV2Review.includes('afccd753674fc7390d7788f5d731dd27aca4e80364478193769d09b67e2dd8f0');
+  if (matrixV2Present) positive('batch-matrix-gmr3-v1-withdrawn-v2-published', 'GM-R3 matrix v1 is explicitly withdrawn; v2 replaces partial dataflow with broader prohibition-based hardening and closes the shorthand-alias hole pre-review', {
+    v2PatchSha256: matrixV2Sha,
+    caveat: matrixV2FailedClosure ? 'independent CI Doctor review FAILed v2 as closure: mechanically clean partial hardening only, not batchable as GM-R closure' : 'no independent review yet; implementer validation only'
+  });
+  if (matrixV3Present) {
+    positive('batch-matrix-gmr3-v3-whitelist-redesign-published', 'GM-R3 matrix v3 replaces shape-blacklisting with whitelist-construction semantics and implementer positive controls for all eight v2 zero-finding probes', {
+      v3PatchSha256: matrixV3Sha,
+      supersedesV2Sha256: matrixV2Sha,
+      implementerVerification: 'fresh-worktree apply plus 47/47 focused vitest and repo-wide typecheck claimed in lane evidence',
+      honestResidual: 'concatenated-key constructor chains on arbitrary objects remain disclosed rather than fully prohibited'
+    });
+    upsertFinding({
+      id: 'AW-BATCH-MATRIX-GMR3-V3-REVIEW-PENDING',
+      class: 'validation-evidence', severity: 'medium', status: 'tracked-batch-candidate',
+      title: 'GM-R3 matrix v3 whitelist-construction redesign is published but still lacks independent exact-bytes pre-landing review',
+      owner: 'CI Doctor or delegated non-implementer reviewer / CTO batch scope decision', refs: { integration: ref },
+      evidence: {
+        response: 'lane-evidence/code-health/matrix-gmr3-v3-response-2026-12-17.md',
+        patch: 'lane-evidence/code-health/matrix-gmr3-v3.patch',
+        patchSha256: matrixV3Sha,
+        supersedesFailedV2Sha256: matrixV2Sha,
+        v2Failure: 'CI Doctor FAILed v2 as closure because dynamic/reflective eval, computed mutation, and return/getter object-identity escapes remained zero-finding channels',
+        implementerClaims: ['47/47 focused controls including all eight v2 escape probes', 'real-tree zero violations', 'repo-wide typecheck pass', 'security-array references whitelisted to registered-helper input positions', 'eval capability hosts prohibited wholesale'],
+        disclosedResiduals: ['concatenated-key constructor chains on arbitrary objects', 'intentional strictness for type-position capability property names', 'arrangement-helper evolution requires adjudicated whitelist extension']
+      },
+      recommendedAction: 'Independent reviewer must probe exact v3 bytes adversarially before batch inclusion or GM-R closure credit. CTO still needs the scope decision whether matrix hardening belongs in batch 1 or is deferred without blocking critical repairs.'
+    });
+  }
+
+  if (matrixV2FailedClosure) upsertFinding({
+    id: 'AW-BATCH-MATRIX-GMR3-V2-CLOSURE-FAILED',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+    title: 'GM-R3 matrix v2 is mechanically clean partial hardening but failed independent closure review; dynamic eval/mutation and return/getter alias escapes remain zero-finding channels',
+    owner: 'Code Health / CTO batch scope decision', refs: { integration: ref },
+    evidence: {
+      review: 'lane-evidence/ci-doctor/matrix-gmr3-v2-review-2026-12-17.md',
+      patchSha256: 'afccd753674fc7390d7788f5d731dd27aca4e80364478193769d09b67e2dd8f0',
+      reproducedEscapeClasses: ['dynamic/reflective eval access such as globalThis[ev+al] or Reflect.get', 'non-literal computed mutating-method access on security arrays', 'function/getter return object-identity escapes'],
+      reviewerPosture: 'do not batch as GM-R closure; recommend deferring from first batch unless CTO explicitly values partial hardening',
+      requiredV3Direction: ['prohibit security-array identifier references outside exempt arrangement-input positions', 'prohibit computed element access on security-array names', 'fail closed on dynamic/reflective global member access', 'positive-control the exact zero-finding probes']
+    },
+    recommendedAction: 'Do not record GM-R3 as closed or batch v2 as closure. Either defer it explicitly from the first batch or produce a narrow v3 implementing total position/prohibition semantics with independent prelanding PASS.'
+  });
+
+  if (batchCompositionProbePassed) positive('batch-validation-chain-mechanically-composable', 'CI Doctor non-authoritative composition probe chained seven validation-critical patches cleanly with typecheck PASS and no mechanical conflict', {
+    input: 'lane-evidence/ci-doctor/ci-validation-batch-composition-input-2026-12-17.md',
+    caveat: 'six DB/environment-dependent tests remain unexecuted on this lane; composition probe does not authorize landing or replace independent review'
+  });
+  if (batchManifestCandidate.includes('Recommended first-batch inclusion set') && batchManifestCandidate.includes('Scope-cut decision required')) positive('batch-manifest-candidate-published', 'Noe published a validation-repair batch manifest candidate with inclusion order, exact hashes, dependency gates, scope-cut decisions, and assembly controls for CTO ratification', {
+    candidate: 'lane-evidence/noe/batch-manifest-candidate-2026-12-17.md',
+    caveat: 'markdown coordination artifact, not yet CTO-ratified authoritative machine state and not landing authorization'
+  });
+
+  const manifestStaleStates = [];
+  if (batchManifestCandidate.includes('implementer validation only; doctrine ratified by CTO') && migrationEolV2QaReplay.includes('Verdict:** **PASS') && migrationEolV2CodeHealthReview.includes('Verdict: PASS')) {
+    manifestStaleStates.push('migration-EOL v2 row still says implementer validation only even though QA DB replay PASS and code-health semantic/mechanical PASS are canon');
+  }
+  if (batchManifestCandidate.includes('controls extended to 19/19') && batchManifestCandidate.includes('second independent PASS is required') && fmCiClosureReviewBatch.includes('22/22') && fmViktorCiAddendumBatch.includes('VERDICT: PASS on final landed bytes')) {
+    manifestStaleStates.push('FM readiness row still describes stale 19/19/second-pass-pending state even though final 22/22 bytes carry CI Doctor and Viktor PASS evidence');
+  }
+  if (batchManifestCandidate.includes('zero independent review on exact v2 bytes') && matrixV2Review.includes('FAIL as GM-R closure')) {
+    manifestStaleStates.push('GM-R3 matrix row still says zero independent review even though CI Doctor FAILed v2 closure and v3 whitelist redesign is now published pending review');
+  }
+  if (batchManifestCandidate.includes('requires explicit CTO freeze/product-test disposition before inclusion') && settlementCtoRulingBatch.includes('BATCH-INCLUDE, ratified')) {
+    manifestStaleStates.push('settlement row still awaits CTO disposition even though CTO fe6cdaac ratified batch inclusion with conditions');
+  }
+  if (batchManifestCandidate.includes('one further independent PASS required') && gatecHashOnlyQaReplay.includes('Verdict:** **PASS') && gatecHashOnlyQaReplay.includes('2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c')) {
+    manifestStaleStates.push('Gate-C hash-only row still says one further independent PASS is required even though QA published second independent mechanical/semantic replay PASS');
+  }
+  if ((batchManifestCandidate.includes('under Pluto review') || batchManifestCandidate.includes('pending Pluto/independent review')) && scannerV19CiReview.includes('FAIL — do not batch v19') && scannerPlutoResidualBatch.includes('Verdict: FAIL for batch inclusion / superseded by v20')) {
+    manifestStaleStates.push('scanner row still presents v19 as pending review even though CI Doctor and Pluto independently FAILed v19 and v20 is now the required review target');
+  }
+  if (batchManifestCandidate.includes('Recommended first-batch inclusion set') && manifestStaleStates.length) upsertFinding({
+    id: 'AW-BATCH-MANIFEST-REVIEW-STATE-STALE',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'batch manifest candidate is internally stale against newer review/disposition canon while batch assembly is imminent',
+    owner: 'Noe / CTO batch coordinators', refs: { integration: ref },
+    evidence: {
+      manifest: 'lane-evidence/noe/batch-manifest-candidate-2026-12-17.md',
+      staleStates: manifestStaleStates,
+      risk: 'assembly reviewers may use superseded review states when deciding inclusion gates, second-PASS sufficiency, or deferral scope',
+      positiveNote: 'the 13:20 UTC addendum correctly updates RT-G24V-01 and scanner v19, but the main table/review-readiness sections remain stale'
+    },
+    recommendedAction: 'Refresh the authoritative/candidate manifest immediately before assembly freeze. Bind each inclusion row to current exact review artifacts and mark superseded states explicitly; do not rely on markdown addenda to correct stale main-table rows.'
+  });
+
+  if (gatecHashOnlyQaReplay.includes('Verdict:** **PASS') && gatecHashOnlyQaReplay.includes('2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c')) positive('batch-gatec-hash-only-second-independent-pass', 'Gate-C hash-only candidate now carries QA second independent mechanical/semantic replay PASS on exact canonical patch bytes', {
+    review: 'lane-evidence/qa-engineer/gate-c-hash-only-independent-replay-2026-12-17.md',
+    patchSha256: '2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c',
+    caveat: 'DB-backed fixture replay was environmentally incomplete but explicitly assessed not a candidate defect; composed-batch dual PASS still required'
+  });
 
   const queueCandidates = [
     {
@@ -979,16 +1176,16 @@ function scanBatchCandidateState(ref) {
       artifact: 'lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch',
       sha256: '2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c',
       present: registration.includes('hash-only-matching-ci-doctor-v1.patch'),
-      reviewState: 'code-health independent PASS published; second independent review still required',
+      reviewState: gatecHashOnlyQaReplay.includes('Verdict:** **PASS') ? 'code-health first independent PASS plus QA second independent mechanical/semantic replay PASS published; composed-batch dual PASS still required' : 'code-health independent PASS published; second independent review still required',
       batchSemanticToken: 'hash-only'
     },
     {
-      key: 'gatec-matrix-gmr3-hardening',
-      artifact: 'lane-evidence/code-health/matrix-gmr3-v1.patch',
-      sha256: 'dc7ce8ff2de2101a8566cb641ee4d8cdd7d2e6ec71d6c2cec2769e24917e587a',
-      present: registration.includes('matrix-gmr3-v1.patch'),
-      reviewState: 'no independent review yet',
-      batchSemanticToken: 'matrix-gmr3'
+      key: matrixV3Present ? 'gatec-matrix-gmr3-v3-whitelist-hardening' : matrixV2Present ? 'gatec-matrix-gmr3-v2-hardening' : 'gatec-matrix-gmr3-hardening',
+      artifact: matrixV3Present ? 'lane-evidence/code-health/matrix-gmr3-v3.patch' : matrixV2Present ? 'lane-evidence/code-health/matrix-gmr3-v2.patch' : 'lane-evidence/code-health/matrix-gmr3-v1.patch',
+      sha256: matrixV3Present ? matrixV3Sha : matrixV2Present ? matrixV2Sha : 'dc7ce8ff2de2101a8566cb641ee4d8cdd7d2e6ec71d6c2cec2769e24917e587a',
+      present: matrixV3Present || matrixV2Present || registration.includes('matrix-gmr3-v1.patch'),
+      reviewState: matrixV3Present ? 'v3 supersedes failed v2 with whitelist-construction redesign; implementer validation only pending independent exact-bytes review' : matrixV2Present ? 'v2 supersedes/withdraws v1 but CI Doctor FAILed it as closure; superseded once v3 canon is present' : 'v1 candidate is stale/withdrawn once v2/v3 canon is present; no independent review yet',
+      batchSemanticToken: matrixV3Present ? 'matrix-gmr3-v3' : matrixV2Present ? 'matrix-gmr3-v2' : 'matrix-gmr3'
     },
     {
       key: 'migration-list-governance-ci-wiring',
@@ -1005,14 +1202,34 @@ function scanBatchCandidateState(ref) {
       present: oracleMoneyProposal.includes('queued batch-adjudication input only'),
       reviewState: complianceOracleReview.includes('canon-fit PASS') ? 'Compliance canon-fit PASS for oracle-pin and exact-money machinery; batch-level/second review posture still requires reconciliation' : 'review-ready QA proposal; no independent PASS found in scanned canon',
       batchSemanticToken: 'oracle-money'
+    },
+    {
+      key: 'v5-oracle-manifest-product-wiring',
+      artifact: 'lane-evidence/qa-engineer/v5-oracle-manifest-product-wiring-2026-12-17.patch',
+      sha256: '462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb',
+      present: oracleWiringProposal.includes('freeze-compliant batch input only'),
+      reviewState: complianceOracleWiringReview.includes('canon-fit PASS') && complianceOracleWiringReview.includes('462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb') ? 'Compliance independent canon-fit PASS for exact wiring bytes, narrow to oracle identity copy/boundary shape; batch landing and operational closure remain open' : 'QA composition validation PASS in required mode; no independent pre-landing PASS found in scanned canon',
+      batchSemanticToken: 'oracle-manifest-product-wiring'
+    },
+    {
+      key: 'migration-eol-canonical-hash-hardening-v2',
+      artifact: 'lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-ci-doctor-v2.patch',
+      sha256: '2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3',
+      present: migrationEolV2Validation.includes('batch candidate only') && migrationEolV2Validation.includes('migration-eol-canonical-hash-hardening-ci-doctor-v2.patch'),
+      reviewState: 'amended v2 candidate addresses the v1 semantic-control blocker by implementer validation; independent pre-landing PASS and authorized DB replay still required',
+      batchSemanticToken: 'migration-eol-canonical-hash-hardening-ci-doctor-v2'
     }
   ].filter((candidate) => candidate.present);
 
-  const omittedCandidates = queueCandidates.filter((candidate) =>
-    !batchTable.includes(candidate.sha256)
-    && !batchTable.includes(candidate.artifact)
-    && !batchTable.includes(candidate.batchSemanticToken)
+  const batchCoordinationText = `${batchTable}
+${batchManifestCandidate}`;
+  const batchMentionsCandidate = (candidate) => Boolean(
+    (candidate.sha256 && batchCoordinationText.includes(candidate.sha256))
+    || (candidate.sha256 && batchCoordinationText.includes(`${candidate.sha256.slice(0, 8)}...`))
+    || batchCoordinationText.includes(candidate.artifact)
+    || batchCoordinationText.includes(candidate.batchSemanticToken)
   );
+  const omittedCandidates = queueCandidates.filter((candidate) => !batchMentionsCandidate(candidate));
   if (omittedCandidates.length) upsertFinding({
     id: 'AW-BATCH-CANDIDATE-INVENTORY-INCOMPLETE',
     class: 'validation-evidence', severity: 'high', status: 'active',
@@ -1021,6 +1238,7 @@ function scanBatchCandidateState(ref) {
     evidence: {
       batchTable: 'lane-evidence/noe/hard-freeze-batch-adjudication-table-2026-12-17.md',
       registration: 'lane-evidence/code-health/batch-candidate-registration-2026-12-17.md',
+      manifestCandidate: batchManifestCandidate ? 'lane-evidence/noe/batch-manifest-candidate-2026-12-17.md partially reconciles inventory but remains CTO-unratified coordination markdown' : null,
       omittedCandidates: omittedCandidates.map((candidate) => ({
         key: candidate.key,
         artifact: candidate.artifact,
@@ -1036,16 +1254,101 @@ function scanBatchCandidateState(ref) {
     candidateCount: queueCandidates.length
   });
 
+  const authoritativeBatchManifests = [...listFilesAt(ref, 'lane-evidence/noe'), ...listFilesAt(ref, 'lane-evidence/cto')]
+    .filter((file) => /batch/i.test(file) && /manifest/i.test(file) && file.endsWith('.json'));
+  if (!authoritativeBatchManifests.length) upsertFinding({
+    id: 'AW-BATCH-AUTHORITATIVE-MACHINE-MANIFEST-MISSING',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'hard-freeze batch still has no authoritative machine-readable manifest; markdown tables and non-authoritative probes are the only coordination state',
+    owner: 'CTO / Noe / batch coordinators', refs: { integration: ref },
+    evidence: {
+      noeTable: 'lane-evidence/noe/hard-freeze-batch-adjudication-table-2026-12-17.md is explicitly a working draft/coordination evidence and does not authorize landing',
+      compositionInput: 'lane-evidence/ci-doctor/ci-validation-batch-composition-input-2026-12-17.json is machine-readable but explicitly non-authoritative',
+      manifestCandidate: batchManifestCandidate ? 'lane-evidence/noe/batch-manifest-candidate-2026-12-17.md is a detailed candidate but remains markdown, CTO-unratified, and not schema-versioned machine state' : null,
+      missingControls: ['authoritative included/deferred scope classes', 'exact full canonical patch hashes', 'dependency edges', 'review bindings', 'byte-restore operations', 'final execution order'],
+      risk: 'scope drift or silent omission can occur while well-formed candidates accumulate faster than markdown prose is reconciled'
+    },
+    recommendedAction: 'Publish a schema-versioned authoritative batch manifest under CTO/Noe control before staging. Use the CI Doctor composition artifact only as input; independently bind exact full hashes, scope-cut decisions, dependencies, reviewers, byte-restore operations, and execution order.'
+  });
+
+  const compositionIncludesOracleWiring = batchCompositionInput.includes('462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb');
+  const compositionIncludesOracleMachinery = batchCompositionInput.includes('1674963678e2d04964c8a874b54080dd9f6a8c461923798b4b2b46ffaac33bef');
+  if (compositionIncludesOracleWiring && !compositionIncludesOracleMachinery) upsertFinding({
+    id: 'AW-BATCH-ORACLE-WIRING-MACHINERY-DEPENDENCY-BROKEN',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'batch composition probe includes oracle-manifest wiring but omits the oracle/money machinery patch that makes the wiring operative',
+    owner: 'CI Doctor / CTO / Noe batch coordinators', refs: { integration: ref },
+    evidence: {
+      compositionInput: 'lane-evidence/ci-doctor/ci-validation-batch-composition-input-2026-12-17.json',
+      wiringSha256: '462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb',
+      requiredMachinerySha256: '1674963678e2d04964c8a874b54080dd9f6a8c461923798b4b2b46ffaac33bef',
+      complianceRequirement: 'lane-evidence/compliance/v5-oracle-manifest-wiring-canon-review-2026-12-17.md requires machinery plus exact manifest wiring in the same batch, or an explicit CTO-approved machinery-first sequence',
+      consequence: 'the chained seven-patch probe proves mechanical applyability but does not exercise required-mode oracle validation; the manifest file is inert under the currently landed unhardened validator'
+    },
+    recommendedAction: 'Either add the exact oracle/money machinery patch to the same authoritative batch composition and replay required-mode positive/negative controls, or explicitly defer the wiring patch. Do not treat the current seven-patch chain as oracle-pin composition evidence.'
+  });
+
   const migrationEolSha = ((migrationEolProposal.match(/[0-9a-f]{64}/) || [])[0]) || '40ccf610f30cc4322910a8d8278d1b393c7be147edfce8e9812fe2120c68a6a8';
   const migrationEolPresent = migrationEolProposal.includes(migrationEolSha);
   const migrationEolPlutoConditionalPass = migrationEolPlutoReview.includes('PASS-with-amendments as a conditional batch candidate') && migrationEolPlutoReview.includes(migrationEolSha);
   const migrationEolCodeHealthPass = migrationEolCodeHealthReview.includes('Verdict: PASS') && migrationEolCodeHealthReview.includes(migrationEolSha);
-  const migrationEolDoctrineRatified = ctoDocs.some(({ text }) => text.includes('migration') && text.includes('canonical-LF') && text.includes('ratif'));
+  const migrationEolDoctrineRatified = ctoDocs.some(({ text }) => text.includes('Normalize-once doctrine') && text.includes('RATIFIED') && text.includes('migration SQL'));
   const migrationEolCiDoctorFail = migrationEolCiDoctorReview.includes('Verdict: FAIL / do-not-batch-as-is') && migrationEolCiDoctorReview.includes(migrationEolSha);
   const migrationEolCodeHealthAmended = migrationEolCodeHealthAmendment.includes('PASS-with-required-amendment') && migrationEolCodeHealthAmendment.includes('CI-EOL-1');
   const migrationEolBlockedAsIs = migrationEolCiDoctorFail || migrationEolCodeHealthAmended;
   const migrationEolTableRegistered = batchTable.includes(migrationEolSha);
-  if (migrationEolPresent && migrationEolTableRegistered && migrationEolPlutoConditionalPass) {
+  const migrationEolV2Sha = ((migrationEolV2Validation.match(/[0-9a-f]{64}/) || [])[0]) || null;
+  const migrationEolV2Present = Boolean(migrationEolV2Sha && migrationEolV2Validation.includes('batch candidate only'));
+  const migrationEolV2TableRegistered = Boolean(migrationEolV2Sha && (batchTable.includes(migrationEolV2Sha) || batchTable.includes('migration-eol-canonical-hash-hardening-ci-doctor-v2.patch')));
+  const migrationEolV2ReviewClaimed = Boolean(migrationEolV2Sha && qaHeartbeats.includes(migrationEolV2Sha) && qaHeartbeats.includes('status=claim'));
+  const migrationEolV2QaPass = Boolean(migrationEolV2Sha && migrationEolV2QaReplay.includes('Verdict:** **PASS') && migrationEolV2QaReplay.includes(migrationEolV2Sha) && migrationEolV2QaReplay.includes('16/16'));
+  const migrationEolV2CodeHealthPass = Boolean(migrationEolV2Sha && migrationEolV2CodeHealthReview.includes('Verdict: PASS') && migrationEolV2CodeHealthReview.includes(migrationEolV2Sha) && /independent semantic probes/i.test(migrationEolV2CodeHealthReview));
+  const migrationEolV2PatchReviewComplete = migrationEolV2QaPass && migrationEolV2CodeHealthPass;
+  if (migrationEolV2Present) {
+    positive('batch-migration-eol-v1-blocker-addressed-by-v2', 'migration EOL v1 semantic-control blocker has an amended v2 candidate claiming multiline execution-byte, lone-CR/mixed-ending, and cross-surface parity controls', {
+      supersededPatchSha256: migrationEolSha,
+      v2PatchSha256: migrationEolV2Sha,
+      validation: 'lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-v2-validation-2026-12-17.md',
+      caveat: 'implementer validation only; not independent review evidence'
+    });
+    if (migrationEolV2QaPass) positive('batch-migration-eol-v2-independent-db-replay-pass', 'QA independently replayed exact migration-EOL v2 bytes with 16/16 DB-backed migration-runner tests, 36/36 focused sync/traceability tests, canonical 244-migration manifest validation, and scratch side-effect refusal probes', {
+      review: 'lane-evidence/qa-engineer/migration-eol-v2-independent-replay-2026-12-17.md',
+      patchSha256: migrationEolV2Sha,
+      scopeBoundary: 'patch-level mechanical/DB replay only; does not replace Pluto doctrine/semantic review or composed-batch dual-PASS review'
+    });
+    if (migrationEolV2PatchReviewComplete) positive('batch-migration-eol-v2-patch-review-complete', 'migration-EOL v2 now has independent QA DB-backed replay PASS plus code-health semantic/mechanical PASS on exact bytes; remaining gate is composed-batch assembly/dual-PASS execution rather than patch deficiency', {
+      qaReplay: 'lane-evidence/qa-engineer/migration-eol-v2-independent-replay-2026-12-17.md',
+      codeHealthReview: 'lane-evidence/code-health/migration-eol-v2-review-2026-12-17.md',
+      patchSha256: migrationEolV2Sha
+    });
+    if (!migrationEolV2PatchReviewComplete) upsertFinding({
+      id: 'AW-BATCH-MIGRATION-EOL-V2-REVIEW-PENDING',
+      class: 'migration-chain', severity: migrationEolV2QaPass ? 'medium' : 'high', status: 'tracked-batch-candidate',
+      title: migrationEolV2QaPass
+        ? 'migration EOL canonical-hash v2 has independent mechanical/DB replay PASS but still awaits doctrine/semantic review and composed-batch dual-PASS execution'
+        : migrationEolV2TableRegistered
+          ? 'migration EOL canonical-hash v2 candidate is registered batch material but still lacks independent PASS and authorized DB replay'
+          : 'migration EOL canonical-hash v2 candidate is batch-only but still lacks independent PASS, authorized DB replay, and batch-table registration',
+      owner: 'CI Doctor implementation; Pluto/QA/code-health independent review; CTO batch coordination', refs: { integration: ref },
+      evidence: {
+        v2Patch: 'lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-ci-doctor-v2.patch',
+        v2PatchSha256: migrationEolV2Sha,
+        validation: 'lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-v2-validation-2026-12-17.md',
+        supersedesV1PatchSha256: migrationEolSha,
+        priorV1Blocker: 'v1 artifact 40ccf610 was blocked as-is because the multiline-SQL execution-byte positive control was partly vacuous and doctrine amendments remained',
+        implementerValidationClaims: ['multiline SQL fixture asserts LF-only execution bytes', 'lone-CR/mixed-ending content refused', 'runner/manifest/sync parity controls present', '36/36 focused tests and 244-migration manifest/sync validation pass'],
+        requiredUnexecutedDbReplay: ['npx vitest run tests/unit/migration-runner.test.ts -t "CRLF migration worktree bytes"', 'npx vitest run tests/unit/migration-runner.test.ts -t "lone-CR and mixed-ending"'],
+        batchTableRegistered: migrationEolV2TableRegistered,
+        reviewClaimedUnderClaimCanon: migrationEolV2ReviewClaimed,
+        qaIndependentMechanicalDbReplayPass: migrationEolV2QaPass,
+        qaReplayReview: migrationEolV2QaPass ? 'lane-evidence/qa-engineer/migration-eol-v2-independent-replay-2026-12-17.md' : null,
+        batchTableStillReferencesSupersededV1: migrationEolTableRegistered && !migrationEolV2TableRegistered,
+        ctoDoctrineRuling: migrationEolDoctrineRatified ? 'lane-evidence/cto/migration-lf-doctrine-ruling-2026-12-17.md ratifies normalize-once canonical LF construction' : null
+      },
+      recommendedAction: migrationEolV2QaPass ? 'Do not batch the superseded v1 artifact. Route exact v2 bytes for Pluto doctrine/semantic review, then rely only on the composed-tree dual-PASS and exact final batch execution for closure.' : migrationEolV2TableRegistered ? 'Do not batch the superseded v1 artifact. Complete the claimed independent exact-v2 replay/review, including scratch-PostgreSQL migration-runner controls, before batch execution.' : 'Do not batch the superseded v1 artifact. Independent reviewers must review exact v2 bytes, at least one reviewer with scratch PostgreSQL must replay the required migration-runner controls, and the batch inventory must substitute/register the v2 hash explicitly before batch execution.'
+    });
+  }
+  else if (migrationEolPresent && migrationEolTableRegistered && migrationEolPlutoConditionalPass) {
     if (migrationEolBlockedAsIs) positive('batch-migration-eol-review-triangulation', 'migration EOL reviews now triangulate on a required non-vacuous execution-byte control rather than treating the current patch as batch-final', {
       patchSha256: migrationEolSha,
       ciDoctorFail: migrationEolCiDoctorFail,
@@ -1060,7 +1363,7 @@ function scanBatchCandidateState(ref) {
     if (migrationEolBlockedAsIs || !migrationEolDoctrineRatified) upsertFinding({
       id: 'AW-BATCH-MIGRATION-EOL-DOCTRINE-OPEN',
       class: 'migration-chain', severity: 'high', status: migrationEolBlockedAsIs ? 'active' : 'tracked-batch-candidate',
-      title: migrationEolBlockedAsIs ? 'migration EOL canonical-hash candidate is blocked as-is: execution-byte positive control is partly vacuous and doctrine remains unratified' : 'migration EOL canonical-hash candidate remains non-binding because CTO/migration-steward doctrine and residual CR/mixed-ending controls are not ratified',
+      title: migrationEolBlockedAsIs ? 'migration EOL canonical-hash candidate is blocked as-is: execution-byte positive control is partly vacuous and ratified-doctrine amendments remain' : 'migration EOL canonical-hash candidate remains non-binding because CTO/migration-steward doctrine and residual CR/mixed-ending controls are not ratified',
       owner: 'CTO / migration steward / QA', refs: { integration: ref },
       evidence: {
         patchSha256: migrationEolSha,
@@ -1072,19 +1375,59 @@ function scanBatchCandidateState(ref) {
         reviewerDivergence: migrationEolBlockedAsIs ? 'resolved in favor of Pluto/CI Doctor: code-health amended its original PASS and now concurs the multiline SQL execution-byte control is blocking' : 'Pluto requires explicit doctrine plus lone-CR/mixed-ending, multiline SQL positive control, and cross-surface parity controls before final batch PASS; code-health records related observations as non-blocking',
         ciDoctorReview: migrationEolCiDoctorFail ? 'lane-evidence/ci-doctor/migration-eol-hardening-review-2026-12-17.md verdict FAIL/do-not-batch-as-is for artifact 40ccf610' : null,
         codeHealthAmendment: migrationEolCodeHealthAmended ? 'lane-evidence/code-health/qa-migration-eol-review-amendment-2026-12-17.md amends PASS to PASS-with-required-amendment' : null,
-        batchTableRegistered: migrationEolTableRegistered
+        batchTableRegistered: migrationEolTableRegistered,
+        ctoDoctrineRuling: migrationEolDoctrineRatified ? 'lane-evidence/cto/migration-lf-doctrine-ruling-2026-12-17.md ratifies normalize-once canonical LF construction; remaining blockers are evidence/control amendments, not byte-form doctrine' : null
       },
-      recommendedAction: migrationEolBlockedAsIs ? 'Do not batch artifact 40ccf610 as-is. QA must amend the migration fixture with a multiline string/data literal and assert stored LF-only bytes, then republish the amended patch/hash for independent review; CTO/migration-steward still must ratify normalize-versus-fail-closed doctrine and residual CR/parity rules.' : 'Obtain explicit CTO/migration-steward byte-form doctrine and reconcile reviewer divergence before treating the candidate as batch-final. If normalization is ratified, ensure residual CR/mixed-ending behavior, multiline SQL positive control, and parity control are mechanically pinned in the final batch artifact.'
+      recommendedAction: migrationEolBlockedAsIs ? 'Do not batch artifact 40ccf610 as-is. QA must amend the migration fixture with a multiline string/data literal and assert stored LF-only bytes, cover lone-CR/mixed-ending refusal and cross-surface parity under the now-ratified normalize-once doctrine, then republish the amended patch/hash for independent review.' : 'Obtain explicit CTO/migration-steward byte-form doctrine and reconcile reviewer divergence before treating the candidate as batch-final. If normalization is ratified, ensure residual CR/mixed-ending behavior, multiline SQL positive control, and parity control are mechanically pinned in the final batch artifact.'
     });
   }
 
   const settlementPatchSha = 'f84071c570cac96075bde5274332e39295acb2c564925f226687ff41e75bd679';
   const settlementTechnicallyPassed = settlementReview.includes('Technical verdict: PASS') && settlementReview.includes(settlementPatchSha);
   const settlementCtoDisposition = ctoDocs.some(({ text }) => text.includes('settlement-overlap') && text.includes('ratif'));
+  const settlementCtoBatchIncludeRatified = ctoDocs.some(({ text }) => text.includes('settlement-overlap') && text.includes('BATCH-INCLUDE, ratified'));
+  const settlementReferencePaths = Array.from(new Set(gitGrepAt(ref, settlementPatchSha, ['lane-evidence']).map((line) => {
+    const match = line.match(/^[^:]+:([^:]+):\d+:/);
+    return match ? match[1] : null;
+  }).filter(Boolean)));
+  const settlementNonReviewPaths = new Set([
+    'lane-evidence/pluto/heavy-277-settlement-overlap-test-isolation-2026-12-17.md',
+    'lane-evidence/cto/settlement-isolation-disposition-ruling-2026-12-17.md',
+    'lane-evidence/noe/batch-manifest-candidate-2026-12-17.md',
+    'lane-evidence/ci-doctor/ci-validation-batch-composition-input-2026-12-17.md',
+    'lane-evidence/ci-doctor/ci-validation-batch-composition-input-2026-12-17.json'
+  ]);
+  const settlementSecondPassFile = settlementReferencePaths.find((file) => {
+    if (settlementNonReviewPaths.has(file) || file.startsWith('lane-evidence/anomaly-watcher/')) return false;
+    const text = readFileAt(ref, file) || '';
+    return text.includes(settlementPatchSha) && new RegExp('verdict[^\n]{0,160}PASS|PASS[^\n]{0,160}settlement', 'i').test(text);
+  }) || null;
+  const settlementConstructionProofInManifest = /fresh UUID per fixture invocation/i.test(batchManifestCandidate);
   const settlementInTable = batchTable.includes('Settlement-overlap') || batchTable.includes('settlement-overlap');
   if (settlementTechnicallyPassed && settlementInTable) positive('batch-settlement-overlap-technical-pass-registered', 'settlement-overlap isolation repair is registered in batch canon and has Pluto technical PASS for the exact patch', {
     patchSha256: settlementPatchSha
   });
+  if (settlementTechnicallyPassed && settlementCtoBatchIncludeRatified && (!settlementSecondPassFile || !settlementConstructionProofInManifest)) upsertFinding({
+    id: 'AW-BATCH-SETTLEMENT-SECOND-PASS-AND-PROOF-PENDING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-batch-candidate',
+    title: 'settlement-overlap batch-include is CTO-ratified but still lacks the required second independent PASS and/or manifest construction proof',
+    owner: 'non-implementer reviewer / Noe batch manifest owner', refs: { integration: ref },
+    evidence: {
+      patch: 'lane-evidence/noe/settlement-overlap-test-isolation-repair-2026-12-17.patch',
+      patchSha256: settlementPatchSha,
+      firstTechnicalPass: 'lane-evidence/pluto/heavy-277-settlement-overlap-test-isolation-2026-12-17.md',
+      ctoRuling: 'lane-evidence/cto/settlement-isolation-disposition-ruling-2026-12-17.md',
+      secondIndependentPassFile: settlementSecondPassFile,
+      constructionProofInManifest: settlementConstructionProofInManifest,
+      ctoRequirement: 'second independent PASS plus a manifest paragraph showing fresh UUID per fixture invocation is the positive-control/collision-matrix proof; DB-backed execution is satisfied by exact-SHA heavy validation post-landing'
+    },
+    recommendedAction: 'Obtain a non-implementer second PASS on the exact patch and update the manifest with the fresh-UUID construction proof before composition freeze. Do not treat CTO batch-include ratification alone as review completion.'
+  });
+  else if (settlementTechnicallyPassed && settlementCtoBatchIncludeRatified) positive('batch-settlement-overlap-second-pass-and-proof-present', 'settlement-overlap batch-include carries second independent PASS evidence and manifest construction proof', {
+    patchSha256: settlementPatchSha,
+    secondIndependentPassFile: settlementSecondPassFile
+  });
+
   if (settlementTechnicallyPassed && !settlementCtoDisposition) upsertFinding({
     id: 'AW-BATCH-SETTLEMENT-OVERLAP-DISPOSITION-OPEN',
     class: 'validation-evidence', severity: 'medium', status: 'tracked-batch-candidate',
@@ -1121,8 +1464,8 @@ function scanValidationState(ref) {
   const latestScannerProposal = latestScannerProposalFile ? (readFileAt(ref, latestScannerProposalFile) || '') : '';
   const latestScannerVersion = latestScannerProposalFile ? `v${scannerProposalFiles.at(-1).version}` : null;
   const latestScannerHash = (latestScannerProposal.match(/Patch sha256:\s*`([0-9a-f]{64})`/) || [])[1] || null;
-  const latestReviewedFail = Boolean(latestScannerVersion && latestScannerHash && plutoReview.includes(latestScannerHash) && new RegExp(`${latestScannerVersion}[\s\S]{0,900}verdict:\s*FAIL`, 'i').test(plutoReview));
-  const latestReviewedPass = Boolean(latestScannerVersion && latestScannerHash && plutoReview.includes(latestScannerHash) && new RegExp(`${latestScannerVersion}[\s\S]{0,900}verdict:\s*PASS`, 'i').test(plutoReview));
+  const latestReviewedFail = Boolean(latestScannerVersion && latestScannerHash && plutoReview.includes(latestScannerHash) && new RegExp(`${latestScannerVersion}[\\s\\S]{0,900}verdict:\\s*FAIL`, 'i').test(plutoReview));
+  const latestReviewedPass = Boolean(latestScannerVersion && latestScannerHash && plutoReview.includes(latestScannerHash) && new RegExp(`${latestScannerVersion}[\\s\\S]{0,900}verdict:\\s*PASS`, 'i').test(plutoReview));
   const latestPendingReview = Boolean(latestScannerHash && !plutoReview.includes(latestScannerHash));
   const scannerVersion = latestScannerVersion || (v8Failed ? 'v8' : v7Failed ? 'v7' : v6Failed ? 'v6' : 'v5');
   const v5Proposal = readFileAt(ref, 'lane-evidence/noe/product-evidence-boundary-scanner-hardening-v5-proposal-2026-12-17.md') || '';
@@ -1154,10 +1497,38 @@ function scanValidationState(ref) {
       latestReviewedPass,
       latestPendingReview,
       latestReviewedFail,
+      latestFailureClasses: latestScannerVersion === 'v18' && latestReviewedFail ? ['local shadowing of approved path transforms accepted as canon-contained', 'lookalike path/os/fs/process objects satisfy module-identity-dependent grammar', 'module-contained __dirname exception can be invoked through unverified lookalike objects', 'fake mkdtemp/path.join(os.tmpdir()) chains can mimic unique arrangement roots'] : latestScannerVersion === 'v16' && latestReviewedFail ? ['relative canon escape accepted as literal evidence input', 'approved runtime root can escape canon through parent traversal', 'fixed shared mutable /tmp input indistinguishable from unique arrangement temporaries'] : null,
+      v16ProgressNote: latestScannerVersion === 'v16' && latestReviewedFail ? 'Pluto credits v16 with correct grammar-first/dynamic-code fail-closed direction; failure is semantic containment/allowance correctness, not another dataflow shape' : null,
+      v18ProgressNote: latestScannerVersion === 'v18' && latestReviewedFail ? 'Pluto verifies v18 closes the v17 execution fail-open minimum and preserves containment controls; residual failure is lexical import/module identity, with v19 scoped to verified node:path/node:fs/node:os bindings and fail-closed shadowing' : null,
       validationEvidenceInconsistency: latestPendingReview ? 'the prior reviewed revision failed independent evasion review; the latest proposal claims closure of those repro classes but has not yet received independent pre-landing PASS, and its deliberate collector-red/witness/Gate-C blockers remain certification-bearing' : latestReviewedFail ? 'latest scanner revision failed independent evasion review' : v8CorrectedFailed ? 'corrected v8 applies cleanly and its deliberate collector-red state is reproduced, but Pluto independently reproduced remaining scanner-evasion zero-finding classes plus witness symlink/atomicity gaps' : v8RebasedPendingReview ? 'initial v8 exact patch artifact failed because it did not apply cleanly to the moved integration base; Noe then published a rebased v8 artifact whose deliberate collector-red legitimacy behavior and evasion closure claims still lack independent pre-landing review' : v8Failed ? 'v8 exact patch artifact does not apply cleanly to the moved integration base, so claimed patched-tree validation is not evidence for the current candidate; validation-witness legitimacy remains incomplete' : v7Failed ? 'v7 exact patched-tree scans are green but Pluto reproduced zero-finding evasion classes; validation-witness artifact legitimacy/freeze disposition remains open' : v5Failed ? 'v5 proposal claimed live-scan green, but Pluto independent replay at the exact reviewed base exited 1 with 8 findings; even diagnostic hash substitution left 3 findings' : null,
       reproducedClasses: latestPendingReview ? ['prior-version blockers addressed only as unreviewed latest-proposal claims', 'deliberate collector artifact-legitimacy red state', 'witness freeze/legitimacy disposition unresolved', 'Gate-C/177121a heavy regression unresolved'] : latestReviewedFail ? ['latest scanner revision independent review FAIL; inspect Pluto canon for exact residual classes'] : v8CorrectedFailed ? ['variable-bound array-joined evidence construction', 'object-wrapped process capability flow', 'destructured direct promise dynamic import', 'chained promise dynamic import', 'witness symlink containment bypass', 'witness overwrite publication not atomic'] : v8Failed ? ['patch artifact validity failure on current base', 'stale validation-witness context despite ee7e8cb partial repair', 'artifact legitimacy incomplete'] : v7Failed ? ['variable-split static lane/evidence construction', 'inline dynamic-import member call bypass', 'computed dynamic-import specifier silent pass', 'process capability passed as parameter', 'validation-witness artifact legitimacy incomplete'] : v5Failed ? ['self-scan red at exact reviewed base', 'transitive cross-file helper-chain reachability', 'unresolved dynamic non-code lane/evidence construction'] : ['cross-file helper validation-input reachability', 'export/default/alias binding forms', 'bracket/globalThis/spread environment access', 'dynamic non-code lane/evidence construction', 'whole-file opaque-input suppression in registered consumers']
     },
     recommendedAction: 'Do not treat product/evidence separation as closed. CTO scanner-boundary doctrine terminates shape-patch iteration: the next candidate must state and enforce a bounded evidence-input grammar or fail closed by construction, then receive independent pre-landing PASS and exact final-candidate execution.'
+  });
+
+  const angelBatchConvergence = readFileAt(ref, 'lane-evidence/angel/batch-convergence-verification-2026-12-17.md') || '';
+  const scannerSilentSuccessFlagged = angelBatchConvergence.includes('scanner silent-success is a fail-open shape') && angelBatchConvergence.includes('silently exits 0 with zero output');
+  const scannerExecutionWitnessCovered = /non-empty execution witness|files-scanned count|filesScanned|scan-root identity/i.test(latestScannerProposal);
+  if (scannerSilentSuccessFlagged) upsertFinding({
+    id: 'AW-VALIDATION-SCANNER-SILENT-SUCCESS-FAILOPEN',
+    class: 'validation-evidence', severity: 'high', status: scannerExecutionWitnessCovered ? (latestReviewedFail ? 'tracked-active-repair' : 'tracked-batch-candidate') : 'active',
+    title: scannerExecutionWitnessCovered
+      ? latestReviewedFail
+        ? 'scanner execution-witness hardening satisfied its v18 minimum but must be carried into v19 because the host artifact failed lexical-binding review'
+        : 'scanner silent-success fail-open hardening is present in the latest proposal but still unlanded/unreviewed'
+      : 'evidence-dependency scanner can silently exit 0 with zero output; scanner non-execution is indistinguishable from a clean scan',
+    owner: 'Noe/CI Doctor scanner owners; independent reviewer; CTO batch coordination', refs: { integration: ref },
+    evidence: {
+      source: 'lane-evidence/angel/batch-convergence-verification-2026-12-17.md update ~12:30 UTC',
+      observedShape: 'scripts/evidence-dependency-scan.ts silently exited 0 with zero output in an environmentally confused lane; the same behavior reproduced with the unpatched scanner, so this is a machinery fail-open shape rather than evidence of a v16 regression',
+      certificationImpact: 'CI or operator review can read a scanner non-execution as a green boundary scan because no execution witness is emitted',
+      latestScannerVersion,
+      latestScannerHash,
+      executionWitnessInLatestProposal: scannerExecutionWitnessCovered,
+      latestArtifactReviewedFail: latestReviewedFail,
+      requiredWitnessFields: ['schema/version', 'scan-root identity', 'files-scanned count', 'findings count', 'verdict']
+    },
+    recommendedAction: 'Add a scanner-hardening requirement independent of the containment grammar: every invocation must emit a non-empty structured execution witness, and zero output must be treated as scanner non-execution/failure. Carry it through independent pre-landing PASS and the governed batch.'
   });
 
   const scriptEvidenceReview = readFileAt(ref, 'lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md') || '';
@@ -1289,12 +1660,51 @@ function scanValidationState(ref) {
     });
     else positive('validation-witness-host-credential-boundary', 'validation-witness machinery has no mechanical host-path/credential-fallback/full-environment tripwire');
   }
+  const g14Materiality = readFileAt(ref, 'lane-evidence/noe/rt-g24v-01-applicability-materiality-2026-12-17.md') || '';
+  const rtG24Ruling = readFileAt(ref, 'lane-evidence/cto/rt-g24v-01-disposition-ruling-2026-12-17.md') || '';
+  const rtG24RepairRuled = rtG24Ruling.includes('REPAIR REQUIRED') && rtG24Ruling.includes('waiver rejected');
+  if (g14Materiality.includes('zero-applicability waiver is impossible') && g14Materiality.includes('production CLI')) upsertFinding({
+    id: 'AW-VALIDATION-RT-G24V-01-LIVE-CONTROL-DEAD',
+    class: 'validation-evidence', severity: 'high', status: rtG24RepairRuled ? 'tracked-batch-candidate' : 'active',
+    title: rtG24RepairRuled ? 'RT-G24V-01 waiver is rejected and repair is CTO-required before binding RC; production rollup CLI still lacks the required g14 applicability injection' : 'RT-G24V-01 is materially applicable but the production rollup CLI lacks required g14 applicability injection; a live consequential-mutation control is dead outside tests',
+    owner: 'CTO / Release Tester / batch implementation owner', refs: { integration: ref },
+    evidence: {
+      materialityFact: 'lane-evidence/noe/rt-g24v-01-applicability-materiality-2026-12-17.md',
+      minimumCertainApplicableScripts: ['EG-01', 'EG-02', 'EG-04', 'EG-15', 'EG-16', 'EG-33'],
+      consequence: 'zero-applicability waiver is impossible; binding RC validation cannot rely on the current production-path g14_cross_reference control',
+      requiredRepairShape: ['canon/hash-bound applicability derivation', 'production CLI injection of g14ApplicableScriptIds', 'positive control fails when required cross-reference is absent', 'positive control passes only when correct cross-reference exists'],
+      batchManifestState: 'Noe batch-manifest candidate classifies RT-G24V-01 repair/waiver decision as required before manifest freeze',
+      ctoDisposition: rtG24RepairRuled ? 'lane-evidence/cto/rt-g24v-01-disposition-ruling-2026-12-17.md rejects waiver and requires hash-bound applicability derivation plus production-path positive controls before binding RC' : null
+    },
+    recommendedAction: 'Treat RT-G24V-01 as certification-blocking. Do not waive as vacuous. Implement the applicability-input repair off-branch, independently review exact bytes, and include it in the governed batch or an explicitly sequenced follow-up before binding RC validation.'
+  });
+
   const fmReview = readFileAt(ref, 'lane-evidence/viktor/fm-r1-r8-review/VERDICT.md') || '';
   const fmClosureEvidence = readFileAt(ref, 'lane-evidence/atlas/fm-r1-r8-closure-evidence-2026-12-17.md') || '';
   const fmReReview = readFileAt(ref, 'lane-evidence/viktor/fm-r1-r8-review/FM-V1-V2-REVIEW.md') || '';
+  const angelFmReproduction = readFileAt(ref, 'lane-evidence/angel/batch-convergence-verification-2026-12-17.md') || '';
+  const fmHardeningNotice = readFileAt(ref, 'lane-evidence/atlas/fm-v3-v4-obs1-hardening-notice-2026-12-17.md') || '';
+  const fmV3Review = readFileAt(ref, 'lane-evidence/viktor/fm-r1-r8-review/FM-V3-V4-OBS1-REVIEW.md') || '';
+  const fmCiDoctorReview = readFileAt(ref, 'lane-evidence/ci-doctor/fm-v3-v4-obs1-review-2026-12-17.md') || '';
+  const fmCiRepairNotice = readFileAt(ref, 'lane-evidence/atlas/ci-fm-hardening-closure-notice-2026-12-17.md') || '';
+  const fmCiClosureReview = readFileAt(ref, 'lane-evidence/ci-doctor/ci-fm-closure-review-2026-12-17.md') || '';
+  const fmViktorCiAddendum = readFileAt(ref, 'lane-evidence/viktor/fm-r1-r8-review/CI-FM-HARDENING-ADDENDUM.md') || '';
   const fmRepairClaimsClosure = fmClosureEvidence.includes('repairs complete and control-verified') && fmClosureEvidence.includes('11/11 pass');
   const fmV1Open = fmReview.includes('VERDICT: FAIL') && fmReview.includes('FM-V1') && fmReview.includes('operator self-certification channel');
   const fmReReviewPass = fmReReview.includes('VERDICT: PASS') && fmReReview.includes('15/15 PASS');
+  const fmSecondIndependentPass = angelFmReproduction.includes('15/15 PASS reproduced') && angelFmReproduction.includes('FM-C15');
+  const fmPostReviewHardening = fmHardeningNotice.includes('58ebc3d9') && fmHardeningNotice.includes('19/19');
+  const fmMachineryLastChange = lastCommitTimeSeconds(ref, 'lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs');
+  const fmViktorReviewTime = commitTimeSeconds('b5a33287');
+  const fmAngelReviewTime = commitTimeSeconds('bad1dbc4');
+  const fmReviewsStale = Boolean(fmPostReviewHardening && fmMachineryLastChange && fmViktorReviewTime && fmAngelReviewTime && fmMachineryLastChange > fmViktorReviewTime && fmMachineryLastChange > fmAngelReviewTime);
+  const fmCurrentViktorPass = fmV3Review.includes('VERDICT: PASS') && fmV3Review.includes('19/19 PASS') && fmV3Review.includes('FM-C16..C19');
+  const fmCurrentCiDoctorPass = fmCiDoctorReview.includes('second independent PASS') && fmCiDoctorReview.includes('PASS — 19/19') && fmCiDoctorReview.includes('CI-FM-1');
+  const fmCurrentHardeningResidualsOpen = fmCiDoctorReview.includes('CI-FM-1') && fmCiDoctorReview.includes('CI-FM-2') && fmCiDoctorReview.includes('CI-FM-3');
+  const fmCiRepairPublished = fmCiRepairNotice.includes('29f73b09') && fmCiRepairNotice.includes('22/22') && fmCiRepairNotice.includes('CI-FM-1/2/3');
+  const fmFinalCiDoctorPass = fmCiClosureReview.includes('PASS') && fmCiClosureReview.includes('22/22');
+  const fmFinalViktorPass = fmViktorCiAddendum.includes('VERDICT: PASS on final landed bytes') && fmViktorCiAddendum.includes('22/22');
+  const fmFinalDualPass = fmFinalCiDoctorPass && fmFinalViktorPass;
   const fmPass = /VERDICT:\s*PASS/i.test(fmReview) || fmReReviewPass || (fmClosureEvidence.includes('Independent') && fmClosureEvidence.includes('VERDICT: PASS'));
   if (fmV1Open && !fmPass) upsertFinding({
     id: 'AW-VALIDATION-FM-V1-SELF-CERT-OPEN',
@@ -1311,10 +1721,73 @@ function scanValidationState(ref) {
     },
     recommendedAction: fmRepairClaimsClosure ? 'Independent reviewer must reproduce the 11/11 journal/producer controls and binding-path behavior against the exact post-repair bytes before any certification reliance; keep FM output non-binding until that PASS and batch inclusion.' : 'Do not treat freeze-member producer output as binding-usable until scans.* is witness/machine-derived or validator parses and verifies harnessScanRef content; repair through the off-branch batch path with independent PASS.'
   });
-  else if (fmPass) positive('validation-freeze-member-producer-independent-pass', fmReReviewPass ? 'Viktor re-review PASSes the FM-V1/V2 forgery-channel repair at exact landed bytes with 15/15 controls and original PoC refusals' : 'Viktor independent review records PASS for freeze-member producer/journal machinery', {
+  else if (fmPass) positive('validation-freeze-member-producer-independent-pass', fmReReviewPass ? (fmReviewsStale ? 'Viktor re-review PASSed the pre-hardening FM-V1/V2 repair bytes with 15/15 controls; that PASS is stale for current post-58ebc3d9 machinery' : 'Viktor re-review PASSes the FM-V1/V2 forgery-channel repair at exact landed bytes with 15/15 controls and original PoC refusals') : 'Viktor independent review records PASS for freeze-member producer/journal machinery', {
     review: fmReReviewPass ? 'lane-evidence/viktor/fm-r1-r8-review/FM-V1-V2-REVIEW.md' : 'lane-evidence/viktor/fm-r1-r8-review/VERDICT.md'
   });
-  if (fmReReviewPass) upsertFinding({
+  if (fmSecondIndependentPass && !fmReviewsStale) positive('validation-freeze-member-producer-second-independent-pass', 'Angel independently reproduced the FM-V1/V2 closure controls 15/15 on landed bytes, completing the second non-implementer verification layer', {
+    review: 'lane-evidence/angel/batch-convergence-verification-2026-12-17.md'
+  });
+  if (fmCurrentViktorPass) positive('validation-freeze-member-producer-current-bytes-independent-pass', fmCiRepairPublished ? 'Viktor independently PASSed the pre-repair 19/19 post-hardening bytes; that PASS is stale for the current 22/22 CI-FM repair bytes' : 'Viktor independently PASSes the current post-hardening freeze-member producer bytes with 19/19 controls, closing FM-V3/FM-V4/OBS-1 standing observations', {
+    review: 'lane-evidence/viktor/fm-r1-r8-review/FM-V3-V4-OBS1-REVIEW.md',
+    scope: 'first independent PASS on current 19/19 machinery bytes; second independent PASS still required for batch/binding reliance',
+    residual: 'journal authenticity remains procedural rather than cryptographic; witness headSha presence requirement is a cosmetic hardening observation'
+  });
+  if (fmReviewsStale && !fmCurrentViktorPass) upsertFinding({
+    id: 'AW-VALIDATION-FM-CURRENT-BYTES-UNREVIEWED',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'freeze-member producer machinery changed after both independent PASSes; current FM bytes have no independent pre-reliance review',
+    owner: 'Atlas / assigned independent reviewer / CTO certification gate', refs: { integration: ref },
+    evidence: {
+      postReviewHardeningCommit: '58ebc3d9',
+      hardeningNotice: 'lane-evidence/atlas/fm-v3-v4-obs1-hardening-notice-2026-12-17.md',
+      stalePasses: ['Viktor b5a33287 reviewed pre-hardening 15/15 bytes', 'Angel bad1dbc4 reproduced pre-hardening 15/15 bytes'],
+      machineryLastChangeEpoch: fmMachineryLastChange,
+      viktorReviewEpoch: fmViktorReviewTime,
+      angelReviewEpoch: fmAngelReviewTime,
+      canonInconsistency: 'Atlas notice calls Viktor the first PASS on final bytes even though the hardening commit postdates that review; current 19/19-control bytes are not the reviewed 15/15 bytes',
+      claimedNewControls: 'FM-C16..C19 cover pin-bound checkout witness, timestamp fabrication bounds, and scalar/artifact agreement'
+    },
+    recommendedAction: 'Treat all pre-hardening FM PASS evidence as historical. Require independent review of the exact current 19/19 machinery bytes before any certification reliance, and correct the canon claim that Viktor reviewed final bytes.'
+  });
+  if (fmCurrentCiDoctorPass) positive('validation-freeze-member-producer-current-bytes-second-pass', fmCiRepairPublished ? 'CI Doctor independently reproduced the pre-repair 19/19 machinery as a second PASS-with-residuals; that PASS is stale for the current 22/22 CI-FM repair bytes' : 'CI Doctor independently reproduces 19/19 journal/producer controls plus emission/containment/end-to-end suites and counts as a second non-implementer machinery PASS, while explicitly narrowing hardening closure', {
+    review: 'lane-evidence/ci-doctor/fm-v3-v4-obs1-review-2026-12-17.md',
+    caveat: 'PASS covers machinery logic/controls, not real-DB smoke; CI-FM-1..CI-FM-3 cheap hardening residuals remain open'
+  });
+  if (fmFinalDualPass) positive('validation-freeze-machinery-final-bytes-dual-pass', 'CI Doctor and Viktor independently PASS the final 22/22 freeze journal/producer bytes; CI-FM-1..3 are closed and only the documented procedural journal-authenticity limit remains', {
+    ciDoctorReview: 'lane-evidence/ci-doctor/ci-fm-closure-review-2026-12-17.md',
+    viktorAddendum: 'lane-evidence/viktor/fm-r1-r8-review/CI-FM-HARDENING-ADDENDUM.md',
+    scope: 'lane-evidence freeze machinery final bytes; binding use still requires governed batch/pin/heavy-validation path'
+  });
+  if (fmCurrentHardeningResidualsOpen && !fmFinalDualPass) upsertFinding({
+    id: 'AW-VALIDATION-FM-HARDENING-RESIDUALS-OPEN',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-active-repair',
+    title: fmCiRepairPublished ? 'CI-FM hardening residuals have a 22/22 repair publication, but the new machinery bytes still lack independent verification' : 'FM-V3/FM-V4/OBS-1 hardening is only partial: missing headSha, mutable/missing createdAt, and unresolved-artifact paths bypass cheap fail-closed controls',
+    owner: 'Atlas / batch machinery reviewer', refs: { integration: ref },
+    evidence: {
+      review: 'lane-evidence/ci-doctor/fm-v3-v4-obs1-review-2026-12-17.md',
+      reproducedBypasses: ['missing observed.headSha reaches scan corroboration without pin-binding refusal', 'missing or mutated top-level createdAt skips lifetime/future fabrication bounds', 'missing locally resolvable harness scan artifact degrades scalar/artifact agreement to warning-only deferral'],
+      reviewerPosture: 'second independent PASS for machinery with residuals; explicitly not closure approval for FM-V3/FM-V4/OBS-1 hardening claims',
+      overclaimCorrected: 'Atlas notice/closure language must not record the three standing OBS items as fully closed until these repairs land and are independently reprobed',
+      inherentLimitContext: 'attacks generally require malformed/fabricated journals, but these are cheap input-validation/tamper-evidence controls rather than cryptographic authenticity requirements',
+      repairPublication: fmCiRepairPublished ? 'Atlas 29f73b09/f8d7c01a repair notice claims FM-C20..C22, header-bound chain genesis, mandatory createdAt/headSha, mandatory artifact corroboration, 22/22 controls, and live smoke; honestly marked as new bytes awaiting verification' : null
+    },
+    recommendedAction: fmCiRepairPublished ? 'Treat 29f73b09 as unreviewed repair bytes. An independent reviewer must replay 22/22 journal controls plus emission/containment/end-to-end suites and specifically probe missing headSha, missing/mutated createdAt, and missing artifact refusal before any certification reliance or closure claim.' : 'Repair in lane-evidence machinery or the governed batch as applicable: require exact observed.headSha presence/match, require and tamper-bind createdAt, and fail closed or validator-verify scalar/artifact agreement when the artifact is unavailable. Obtain independent reprobe before marking FM-V3/FM-V4/OBS-1 closed.'
+  });
+  if (fmCurrentViktorPass && !fmCurrentCiDoctorPass) upsertFinding({
+    id: 'AW-VALIDATION-FM-CURRENT-BYTES-SECOND-PASS-PENDING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-batch-candidate',
+    title: 'current 19/19 freeze-member producer bytes have first independent PASS but still require second independent PASS before batch/binding reliance',
+    owner: 'assigned non-implementer reviewer / Atlas / batch coordinators', refs: { integration: ref },
+    evidence: {
+      firstCurrentBytesPass: 'lane-evidence/viktor/fm-r1-r8-review/FM-V3-V4-OBS1-REVIEW.md',
+      currentControlCount: '19/19 including FM-C16..C19',
+      preHardeningPasses: 'Viktor b5a33287 and Angel bad1dbc4 remain valid for the earlier FM-V1/V2 15/15 scope but do not count as second review of the newer hardened bytes',
+      batchManifestState: 'Noe batch-manifest candidate explicitly requires second independent PASS if the newer hardened bytes are used for binding evidence',
+      inherentResidual: 'journal authenticity remains procedural, not cryptographic; this is adjudicator-visible rather than cheaply eliminable'
+    },
+    recommendedAction: 'Claim and execute a non-implementer second PASS against the exact current 19/19 bytes under reviewer-claim canon. Treat FM output as non-binding until that review plus the governed batch/pin path completes.'
+  });
+  if (fmReReviewPass && !fmSecondIndependentPass) upsertFinding({
     id: 'AW-VALIDATION-FM-BATCH-SECOND-PASS-PENDING',
     class: 'validation-evidence', severity: 'medium', status: 'tracked-batch-candidate',
     title: 'freeze-member journal/producer has first independent PASS but batch doctrine still requires second review plus exact batch provenance',
