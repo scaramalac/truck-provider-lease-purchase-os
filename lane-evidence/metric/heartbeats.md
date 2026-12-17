@@ -32,3 +32,4 @@
 - 13:18Z read angel bc7275b5 batch-landing verification protocol — acceptance-measurement adjacent, trigger 4.5 cites interference-exclusion witnesses (metric machinery). LANE AVAILABILITY SIGNAL: metric is lightly loaded and can execute protocol triggers mechanically when they fire, subject to CTO routing/claim-order doctrine. No claim made unilaterally.
 - 13:43Z no routing; batch assembly continues. Availability signal for verification protocol stands. Idle-correct.
 - 14:06Z scanner v20 in proposal; no metric routing. Idle-correct, availability signal stands.
+- 14:31Z RT-G24V-01 repair staged for batch; no metric routing. Idle-correct.
