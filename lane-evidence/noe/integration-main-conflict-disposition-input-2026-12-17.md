@@ -1,6 +1,6 @@
 # NOE — integration→main conflict disposition input (2026-12-17)
 
-**Status:** pre-merge design input only; no merge executed. **Observed refs:** main `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`, integration canon `4e754af502332c2c717519035845ee0b408191e6`, merge base `abefef4f8541414c01b814169cf909254428936a`. Machine `git merge-tree --write-tree` exits conflicted and reports exactly 8 conflicting files.
+**Status:** pre-merge design input only; no merge executed. **Observed refs:** main `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`, integration product state through `a198788` within later canon refs, merge base `abefef4f8541414c01b814169cf909254428936a`. Machine `git merge-tree --write-tree` exits conflicted and reports exactly 8 conflicting files. The Gate-C parameter-matrix scanner files added by `a198788` are integration-only clean additions, not conflicts.
 
 ## Verdict
 
@@ -66,6 +66,10 @@ CTO `f26297b` adjudicated both 0136 variants:
 2. retain but renumber `0136_signature_envelope_document_immutability.sql` before convergence.
 
 That execution is still pending. The converged candidate must be born collision-free and pass clean fresh-chain plus CTO-designated upgrade-path validation. Pluto's dynamic-manifest doctrine remains binding design input: the generator must not reintroduce committed static-array drift.
+
+## Gate-C scanner convergence note
+
+The scanner parameter-matrix files are clean additions to the merged tree, but Pluto `fdc8da6` rules the implementation is not closure: unresolved input objects can still hide broadened permissions, helper aliasing/rebinding can evade direct-call detection, and both classes need fail-closed behavior plus positive controls. Final certification must not treat the arrangement-helper blind spot as closed merely because the files merge cleanly or the current 11/11 focused tests pass.
 
 ## Evidence/product surface decision required before merge execution
 
