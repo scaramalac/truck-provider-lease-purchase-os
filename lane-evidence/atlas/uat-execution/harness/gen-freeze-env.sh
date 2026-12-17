@@ -75,20 +75,46 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
 # outside-repo doctrine enforced, not merely promised: the output root must not
 # resolve inside the repository, or rehearsal/freeze residue becomes
 # structurally reachable from the validation tree.
-OUT_REAL=$(realpath -m "$UAT_HOST_OUTPUT_ROOT" 2>/dev/null || echo "$UAT_HOST_OUTPUT_ROOT")
-REPO_REAL=$(realpath -m "$REPO_ROOT" 2>/dev/null || echo "$REPO_ROOT")
-case "$OUT_REAL" in
-  "$REPO_REAL"|"$REPO_REAL"/*)
+# ARMAN-CI-CN-2/3: canonicalization must be spelling-independent. realpath -m
+# preserves Windows drive-letter spellings ('C:/...') while the repo root
+# canonicalizes to posix form ('/c/...'), so a naive prefix compare never fires
+# for drive-letter input — and relative roots would emit unresolved, making
+# evidence location dependent on consumer cwd. both inputs are therefore
+# canonicalized through one helper (absolutize + drive-letter normalization +
+# lowercase for case-insensitive comparison) and the CANONICAL ABSOLUTE forms
+# are what the environment emits.
+canonpath() {
+  # absolutize against cwd, then normalize a leading drive letter 'X:/...' or
+  # 'X:\...' to posix '/x/...' so both spellings of one location compare equal.
+  local p
+  p=$(realpath -m -- "$1" 2>/dev/null || printf '%s' "$1")
+  p=$(printf '%s' "$p" | sed -E 's|^([A-Za-z]):[\\/]|/\L\1/|')
+  printf '%s' "$p"
+}
+cmp_lower() { printf '%s' "$1" | tr 'A-Z' 'a-z'; }
+OUT_CANON=$(canonpath "$UAT_HOST_OUTPUT_ROOT")
+STORE_CANON=$(canonpath "$UAT_HOST_STORAGE_ROOT")
+REPO_REAL=$(canonpath "$REPO_ROOT")
+case "$(cmp_lower "$OUT_CANON")" in
+  "$(cmp_lower "$REPO_REAL")"|"$(cmp_lower "$REPO_REAL")"/*)
     echo "gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT resolves inside the repository — freeze output must be outside the repo so residue is structurally unreachable" >&2
     exit 2
     ;;
+esac
+case "$OUT_CANON" in
+  /*) : ;;
+  *) echo "gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT did not canonicalize to an absolute path ('$OUT_CANON') — evidence location must never depend on consumer cwd" >&2; exit 2 ;;
+esac
+case "$STORE_CANON" in
+  /*) : ;;
+  *) echo "gen-freeze-env fails closed: UAT_HOST_STORAGE_ROOT did not canonicalize to an absolute path ('$STORE_CANON')" >&2; exit 2 ;;
 esac
 q() { printf '%q' "$1"; }
 cat <<EOF
 export UAT_RC_SHA=$(q "$PIN")
 export UAT_RUN_ID=$(q "$UAT_RUN_ID")
 export UAT_DB_NAME=$(q "lease_purchase_os_rc_${SHORT}_${RUNTAG}")
-export UAT_OUTPUT_DIR=$(q "$UAT_HOST_OUTPUT_ROOT/freeze-rc-${SHORT}-${RUNTAG}/driver-outputs")
+export UAT_OUTPUT_DIR=$(q "$OUT_CANON/freeze-rc-${SHORT}-${RUNTAG}/driver-outputs")
 export UAT_OWNER_PW_FILE=$(q "$REPO_ROOT/scratch/owner-pw")
 export UAT_CONTRACTOR_PW_FILE=$(q "$REPO_ROOT/scratch/contractor-pw")
 export UAT_CONTROLLER_PW=$(q "Ctrl-Test-2026!")
@@ -97,7 +123,7 @@ export PGPASSWORD=$(q "rob-synth-pg-2026")
 export AUTH_SECRET=$(q "57921ddf8a03f79f103c9d8d6d1d45529ae5d06a38725a04c54e74a823490bba")
 export UAT_SERVER_LOG=$(q "$REPO_ROOT/scratch/server-rc.log")
 export DATABASE_URL_CONTRACTOR=$(q "postgresql://lpos_runtime_contractor:rob-local-only@localhost:5432/harness-rewrites-db-name")
-export PRIVATE_STORAGE_ROOT=$(q "$UAT_HOST_STORAGE_ROOT")
+export PRIVATE_STORAGE_ROOT=$(q "$STORE_CANON")
 EOF
 if [ -n "${UAT_PSQL_BIN:-}" ]; then
   printf 'export UAT_PSQL_BIN=%q\n' "$UAT_PSQL_BIN"
