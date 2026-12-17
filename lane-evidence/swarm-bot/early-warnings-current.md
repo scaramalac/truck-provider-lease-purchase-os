@@ -1,14 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-17T13:49:42.175Z)
+# SWARM BOT early warnings — current (2026-12-17T13:55:00.839Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T13:28:19.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-17T13:29:11.000Z |
-| warning | noe | idle | 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T13:23:32.000Z |
-| critical | security-reviewer | no-signal | 7h 14m | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | technical-writer | idle | 23m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-17T13:25:56.000Z |
+| warning | noe | idle | 31m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T13:23:32.000Z |
+| warning | pluto | idle | 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T13:33:18.000Z |
+| critical | security-reviewer | no-signal | 7h 20m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)

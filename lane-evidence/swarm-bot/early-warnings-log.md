@@ -440,3 +440,9 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-17T13:25:56.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-17T13:25:17.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T13:55:00.839Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `pluto` entered idle (was active), age 21m, last activity 2026-12-17T13:33:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
