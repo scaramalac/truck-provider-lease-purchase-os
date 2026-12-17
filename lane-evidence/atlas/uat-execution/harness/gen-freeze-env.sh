@@ -2,8 +2,23 @@
 # gen-freeze-env.sh — pin-parameterized freeze environment generator.
 # Usage: gen-freeze-env.sh <full-40-hex-pin-sha> > scratch/uat-rc-env.sh
 # Fail-closed: refuses anything but a lowercase 40-hex pin. The pin is the sole
-# input — db name, output root, and run identity derive deterministically so
-# two freeze attempts can never collide or share residue.
+# positional input — db name, output root, and run identity derive deterministically
+# so two freeze attempts can never collide or share residue.
+#
+# Host independence (pluto 8025543b residual repair): this generator carries NO
+# host-specific paths. Machine-specific roots are explicit operator environment
+# inputs, never literals baked into validation machinery:
+#   UAT_HOST_OUTPUT_ROOT   required — machine-local root for freeze driver outputs
+#                          (must be outside the repo so rehearsal residue is
+#                          structurally unreachable; created fresh-empty per run)
+#   UAT_HOST_STORAGE_ROOT  required — machine-local root for private storage
+#   UAT_PSQL_BIN           optional passthrough — operator's psql executable;
+#                          omitted honestly when unset (producer/witnesses demand
+#                          it explicitly at use time anyway)
+# The repo root is derived from this script's own location, never assumed.
+# Credential values are synthetic development-only constants shared uniformly
+# across the harness (scan:secrets allowlisted); they authorize nothing outside
+# the disposable local freeze database/server.
 # Synthetic development evidence tooling only — authorizes nothing.
 set -euo pipefail
 PIN="${1:-}"
@@ -11,19 +26,34 @@ if ! echo "$PIN" | grep -qE '^[0-9a-f]{40}$'; then
   echo "gen-freeze-env fails closed: pin must be full lowercase 40-hex, got '${PIN}'" >&2
   exit 2
 fi
+if [ -z "${UAT_HOST_OUTPUT_ROOT:-}" ]; then
+  echo "gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT unset — machine-local output root is an explicit operator input, never a baked-in host path" >&2
+  exit 2
+fi
+if [ -z "${UAT_HOST_STORAGE_ROOT:-}" ]; then
+  echo "gen-freeze-env fails closed: UAT_HOST_STORAGE_ROOT unset — machine-local storage root is an explicit operator input" >&2
+  exit 2
+fi
 SHORT=$(echo "$PIN" | cut -c1-8)
+# repo root derived from this script's own location (harness -> execution -> atlas -> lane-evidence -> repo)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
 cat <<EOF
 export UAT_RC_SHA=$PIN
 export UAT_DB_NAME=lease_purchase_os_rc_$SHORT
-export UAT_OUTPUT_DIR=/c/Users/scara/lane-work/uat-output/freeze-rc-$SHORT/driver-outputs
-export UAT_PSQL_BIN="C:/Users/scara/lane-work/pgsql16/extracted/pgsql/bin/psql.exe"
-export UAT_OWNER_PW_FILE="C:/Users/scara/lane-work/atlas/scratch/owner-pw"
-export UAT_CONTRACTOR_PW_FILE="C:/Users/scara/lane-work/atlas/scratch/contractor-pw"
+export UAT_OUTPUT_DIR=$UAT_HOST_OUTPUT_ROOT/freeze-rc-$SHORT/driver-outputs
+export UAT_OWNER_PW_FILE="$REPO_ROOT/scratch/owner-pw"
+export UAT_CONTRACTOR_PW_FILE="$REPO_ROOT/scratch/contractor-pw"
 export UAT_CONTROLLER_PW="Ctrl-Test-2026!"
 export BASE_URL=http://127.0.0.1:3110
 export PGPASSWORD=rob-synth-pg-2026
 export AUTH_SECRET=57921ddf8a03f79f103c9d8d6d1d45529ae5d06a38725a04c54e74a823490bba
-export UAT_SERVER_LOG=/c/Users/scara/lane-work/atlas/scratch/server-rc.log
+export UAT_SERVER_LOG=$REPO_ROOT/scratch/server-rc.log
 export DATABASE_URL_CONTRACTOR="postgresql://lpos_runtime_contractor:rob-local-only@localhost:5432/harness-rewrites-db-name"
-export PRIVATE_STORAGE_ROOT="C:/Users/scara/lane-work/uat-storage"
+export PRIVATE_STORAGE_ROOT="$UAT_HOST_STORAGE_ROOT"
 EOF
+if [ -n "${UAT_PSQL_BIN:-}" ]; then
+  echo "export UAT_PSQL_BIN=\"$UAT_PSQL_BIN\""
+else
+  echo "# UAT_PSQL_BIN intentionally omitted — set it explicitly before db witnesses/member production"
+fi
