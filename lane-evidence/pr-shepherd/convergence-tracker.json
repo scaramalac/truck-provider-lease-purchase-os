@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T06:20:26Z",
+  "maintainedBy": "pr-shepherd",
+  "repository": "scaramalac/truck-provider-lease-purchase-os",
+  "branch": "devin/phase11-ancillary-election-consent",
+  "observedRefsAtGeneration": {
+    "integrationHead": "d98fa3737d89192c86a51b376c4c2ee758c79998",
+    "originIntegration": "d98fa3737d89192c86a51b376c4c2ee758c79998",
+    "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
+  },
+  "evidenceBaseline": {
+    "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+    "orphanAdjudicationMainRef": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+    "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
+    "registerTimestamp": "2026-12-17 03:50 UTC",
+    "latestCtoRulingsRead": [
+      "lane-evidence/cto/main-surface-doctrine-ruling-2026-12-17.md",
+      "lane-evidence/cto/re-pin-and-freeze-ruling-2026-12-17.md",
+      "lane-evidence/cto/freeze-exemption-and-0136-adjudication-2026-12-17.md",
+      "lane-evidence/cto/collapse-authorization-ruling-2026-12-17.md",
+      "lane-evidence/cto/polling-cadence-ruling-2026-12-17.md"
+    ],
+    "latestCurrentStateInputs": [
+      "lane-evidence/arsen/migration-drift-disposition-package-2026-12-17.md",
+      "lane-evidence/arsen/heartbeat-20261216-2222.md"
+    ]
+  },
+  "integrationToMainReadiness": {
+    "status": "BLOCKED",
+    "summary": "Not ready. CTO has adopted the convergence shape and re-pin procedure, but freeze-critical validation, scanner, collector, migration-drift ratification, semantic-merge, extraction, UAT, and final re-pin blockers remain open.",
+    "convergenceShape": "Main is product-only: preserve exact pre-merge integration tip as immutable evidence ref, exclude lane-evidence/** from main tree while keeping integration as merge parent, machine-verify every non-lane-evidence path, and record evidence-ref SHA plus extraction manifest.",
+    "freezeWindow": {
+      "productCodeFreezeOpen": true,
+      "openedBy": "lane-evidence/cto/re-pin-and-freeze-ruling-2026-12-17.md",
+      "rule": "No product-code commits on integration during the binding-RC window; lane-evidence commits remain unrestricted. Validation-infrastructure hardening is exempt only with independent pre-landing PASS."
+    },
+    "pinSelection": {
+      "status": "ATLAS_SELECTING_OR_VALIDATING_PIN",
+      "ctoRule": "Atlas selects the first commit at/after the 2026-12-17 05:00 UTC ruling carrying fresh heavy validation green at that exact commit; final tag must be unique immutable rc-pin-<full-sha>."
+    },
+    "openCriticalPathItems": [
+      {
+        "item": "settlement-overlap product-test isolation patch",
+        "status": "awaiting CTO/reviewer adjudication before landing",
+        "blocks": "exact heavy validation remains probabilistically red"
+      },
+      {
+        "item": "Release Tester collector residuals and freeze disposition",
+        "status": "open",
+        "blocks": "collector/CLI/CI certification path not closed"
+      },
+      {
+        "item": "exact heavy validation at chosen final candidate",
+        "status": "open",
+        "blocks": "final candidate cannot bind without green exact validation"
+      },
+      {
+        "item": "Atlas scriptEvidence SE-R3 containment and deterministic/hash-bound artifact resolution",
+        "status": "open freeze-critical",
+        "blocks": "freeze-package evidence cannot certify"
+      },
+      {
+        "item": "Gate-C arrangement-helper scanner residuals",
+        "status": "open",
+        "blocks": "scanner evasion classes remain unresolved"
+      },
+      {
+        "item": "product/evidence scanner v4 adjudication and remaining semantic/dataflow/allowlist/witness closure",
+        "status": "packaged for pre-landing review",
+        "blocks": "evidence extraction and product-only main surface cannot be machine-certified"
+      },
+      {
+        "item": "integration→main semantic conflict implementation",
+        "status": "design complete, execution not authorized",
+        "blocks": "convergence merge not executable"
+      },
+      {
+        "item": "migration-drift disposition ratification",
+        "status": "Arsen package posted: upgrade replay PASS from proposed pre-collision 0135 baseline; H1/H2a/H2b canon-wins resolutions machine-verified; H2c migration_data_evidence intent requires CTO adjudication",
+        "blocks": "converged migration chain and upgrade-replay baseline cannot be final until CTO ratifies the baseline and dispositions H2c"
+      },
+      {
+        "item": "evidence/product extraction execution",
+        "status": "ruled, not executed",
+        "blocks": "main cannot yet satisfy zero lane-evidence tree requirement"
+      },
+      {
+        "item": "binding UAT/final re-pin",
+        "status": "blocked by above items",
+        "blocks": "final integration→main readiness and close-after-consolidation gate"
+      }
+    ],
+    "requiredFinalSequence": [
+      "CTO/reviewer adjudicates settlement-overlap product-test isolation patch before landing.",
+      "CTO dispositions Release Tester 6ac16f7 retroactively under freeze rule; Release Tester repairs remaining collector residuals under pre-landing PASS review.",
+      "Exact heavy validation completes green at the chosen final candidate containing all approved validation/test repairs.",
+      "Atlas repairs SE-R3 freeze-package containment and deterministic/hash-bound artifact resolution, then exact re-probe.",
+      "Gate-C scanner owner closes indirect/global eval and alias/dataflow-aware mutation residuals; hash-only/range-tolerant registry migration proceeds only under approved validation-infra review.",
+      "Pluto/CTO adjudicate packaged product/evidence scanner v4 patch; remaining scanner closure covers semantic/parseability, cross-file/dataflow, allowlist legitimacy, argv/env witness recording, and exact final execution.",
+      "Only then execute integration→main convergence semantic merge, exact final validation, binding UAT, and final re-pin."
+    ]
+  },
+  "orphanCloseGate": {
+    "status": "PREPARED_NOT_AUTHORIZED",
+    "prs": [
+      42,
+      44,
+      55,
+      72,
+      77,
+      105,
+      114,
+      132,
+      136
+    ],
+    "closeAfter": "integration→main convergence completion, unless CTO explicitly overrides Angel's close-after-consolidation caveat in canon",
+    "executionPlan": "lane-evidence/pr-shepherd/orphan-close-execution-plan.json",
+    "exactComments": "lane-evidence/pr-shepherd/orphan-close-comments.md",
+    "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale."
+  },
+  "humanApprovalMergeCheck": {
+    "status": "NOT_APPLICABLE_CLOSE_ONLY",
+    "standingRule": "No merge is authorized by this tracker. If a PR becomes a merge candidate, PR Shepherd must check current human approvals and ask the author before merging."
+  }
+}
