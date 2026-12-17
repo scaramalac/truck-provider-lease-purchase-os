@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "ci-doctor-gate-c-hash-only-tip-validation/v1",
+  "generatedAt": "2026-12-17T08:55:13.555Z",
+  "baseCommit": "8394b27a0f7875d6d5e8de4a34f5c4f4ebc6b3d1",
+  "candidatePatch": {
+    "file": "hash-only-matching-ci-doctor-v1.patch",
+    "sha256": "2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c",
+    "appliedCleanly": true,
+    "landed": false,
+    "sha256Scope": "canonical LF git blob; Windows CRLF working-copy checkout may hash differently"
+  },
+  "validation": {
+    "gitDiffCheck": "pass",
+    "typecheck": {
+      "exitCode": 0
+    },
+    "lint": {
+      "exitCode": 0
+    },
+    "positiveControlsFocusedVitest": {
+      "exitCode": 0,
+      "testFilesPassed": 1,
+      "testsPassed": 1,
+      "testsSkipped": 16,
+      "durationMs": 13320
+    },
+    "migrationListUnit": {
+      "exitCode": 0,
+      "testFilesPassed": 1,
+      "testsPassed": 7,
+      "durationMs": 4290
+    },
+    "scanTiming": {
+      "baselineLinePinnedElapsedMs": 22079,
+      "candidateTwoRunElapsedMs": 55865
+    },
+    "baselineLinePinnedScanCore": {
+      "canonicalJsonSha256": "e863289a2d08574252ec6550d0e3489f08a9410e70b79f8145ebc9b3b2400533",
+      "rows": 474,
+      "violationCount": 0,
+      "positiveControlsMatrixStatus": "pass",
+      "positiveControlCount": 59,
+      "evaluationCounts": {
+        "approved_runtime_lane_exact_target_access_count": 12,
+        "conformance_oracle_dml_count": 0,
+        "physical_wrapper_unproven_count": 0,
+        "post_behavior_evidence_in_migration_fixture_count": 0,
+        "runtime_exact_target_dml_count": 0,
+        "runtime_lane_exact_target_access_count": 12,
+        "sensitive_evidence_output_count": 0,
+        "sign_in_arrangement_secret_ciphertext_readback_count": 0,
+        "stale_or_unmatched_exemption_count": 0,
+        "unclassified_exact_target_access_count": 0,
+        "unjustified_target_free_migration_fixture_callback_count": 0,
+        "unresolved_interpolated_sql_count": 0,
+        "unresolved_sql_count": 0
+      }
+    },
+    "candidateScanCore": {
+      "canonicalJsonSha256": [
+        "090c8879de9dca11fb8da34fee1d8ac3d3ade6b81e1251c9b170e123cecc1293",
+        "090c8879de9dca11fb8da34fee1d8ac3d3ade6b81e1251c9b170e123cecc1293"
+      ],
+      "byteIdentical": true,
+      "rows": 474,
+      "violationCount": 0,
+      "positiveControlsMatrixStatus": "pass",
+      "positiveControlCount": 66,
+      "failedPositiveControls": [],
+      "evaluationCounts": {
+        "approved_runtime_lane_exact_target_access_count": 12,
+        "conformance_oracle_dml_count": 0,
+        "physical_wrapper_unproven_count": 0,
+        "post_behavior_evidence_in_migration_fixture_count": 0,
+        "runtime_exact_target_dml_count": 0,
+        "runtime_lane_exact_target_access_count": 12,
+        "sensitive_evidence_output_count": 0,
+        "sign_in_arrangement_secret_ciphertext_readback_count": 0,
+        "stale_or_unmatched_exemption_count": 0,
+        "unclassified_exact_target_access_count": 0,
+        "unjustified_target_free_migration_fixture_callback_count": 0,
+        "unresolved_interpolated_sql_count": 0,
+        "unresolved_sql_count": 0
+      },
+      "zeroCountScanProperties": {
+        "all_eight_target_tables_configured": true,
+        "exemption_identity_hash_file_sql_wrapper_table_operation_cardinality": true,
+        "exemption_line_drift_tolerance_hash_only": true,
+        "oracle_exemption_narrowed_to_physical_migrationDb_conformance_suite": true,
+        "positive_controls_required_in_same_artifact": true,
+        "sql_shape_coverage_fail_closed": true,
+        "sql_shape_coverage_positive_controls": [
+          {
+            "detected": true,
+            "id": "sql-shape-comment-inline-select"
+          },
+          {
+            "detected": true,
+            "id": "sql-shape-comment-prefixed-select"
+          },
+          {
+            "detected": true,
+            "id": "sql-shape-truncate-target"
+          },
+          {
+            "detected": true,
+            "id": "sql-shape-copy-target"
+          },
+          {
+            "detected": true,
+            "id": "sql-shape-quoted-identifiers"
+          },
+          {
+            "detected": true,
+            "id": "sql-shape-spaced-qualified-and-only"
+          }
+        ]
+      }
+    },
+    "comparison": {
+      "sameRowCount": true,
+      "evaluationCountsIdentical": true,
+      "baselineOnlyViolations": [],
+      "candidateIntroducedViolations": [],
+      "violationsIdentical": true
+    },
+    "cardinality": {
+      "schemaVersion": "ci-doctor-gate-c-cardinality/v2",
+      "queryRegistryRequiredEntries": 351,
+      "queryRowsScanned": 474,
+      "queryDuplicateEntrySemanticGroups": 25,
+      "queryEntriesInDuplicateSemanticGroups": 64,
+      "queryEntrySemanticGroups": 312,
+      "queryEntrySemanticGroupsExactCardinality": 312,
+      "queryEntrySemanticGroupsCardinalityMismatch": [],
+      "fixtureCallbackRegistryRequiredEntries": 38,
+      "fixtureCallbacksScanned": 206,
+      "fixtureCallbackEntryGroups": 38,
+      "fixtureCallbackEntryGroupsExactCardinality": 38,
+      "fixtureCallbackEntryGroupsCardinalityMismatch": []
+    }
+  },
+  "sequencingNote": "The candidate is behavior-preserving on the current zero-count Gate-C tip, but landing any scanner-semantics patch before pin cut remains a validation-surface change requiring the CTO/reviewer prelanding sequencing decision."
+}
