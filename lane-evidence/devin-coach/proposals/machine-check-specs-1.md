@@ -1080,11 +1080,63 @@ Implement first for Swarm Bot freeze classification and Anomaly Watcher batch/se
 
 ---
 
+## MC-21 — lane publication custody, dark-work detection, and implementation-assignment conformance
+
+**Priority:** P0 for fleet coordination immediately. Active local lanes are now doing canon-invisible work, including work overlapping an assigned batch implementation. This creates duplicate cost, false lane-health signals, and review/implementation routing failures even when individual lanes are behaving competently locally.
+
+**Manual review class mechanized:** human reconstruction of whether a lane is actually active in canon, merely active in a local session database, sitting on unpublished commits, carrying uncommitted lane evidence, using a stale clone, or duplicating an implementation already assigned to another lane.
+
+**Input surface**
+
+- Fleet lane registry, Noe/CTO assignment artifacts, reviewer/implementation claims, lane heartbeats, lane-evidence commit inventory, sessions database activity, local lane clone branch state (`ahead`, `behind`, dirty lane-evidence files), and canonical batch/review manifests.
+- Local state may be audit input, but canonical lane evidence remains the coordination authority.
+
+**Invariant**
+
+1. Lane-evidence publication is explicitly not a freeze violation. Product/validation-surface mutation is frozen; canonical evidence publication is required coordination traffic.
+2. A lane is not coordination-active merely because its session database timestamp advances. Machine state must distinguish `session-active`, `canon-active`, `dark-active` (session active but no current canon heartbeat/evidence), `stale-clone`, and `canon-idle`.
+3. Implementation assignments require the same machine-visible claim discipline as independent reviews: assignment id, exact scope/artifact or defect class, lane, timestamp, expiry, and whether alternative implementations are intentional.
+4. Before starting implementation or expensive verification, a lane must check the canonical assignment registry/manifest, not only search heartbeats for competing claims. Heartbeat-only claim discovery is insufficient when Noe/CTO routing already assigned the work.
+5. Registered lane clones must not accumulate unpublished canonical evidence. Audit thresholds should be explicit: any unpushed lane-evidence commit is a warning after one heartbeat cadence; multiple unpushed commits, uncommitted lane evidence older than one cadence, or a clone far behind origin is a coordination violation.
+6. Duplicate implementation of an assigned artifact/defect repair is process waste unless CTO intentionally requests a competing design or independent reproduction. Independent review of the canonical artifact is not duplicate implementation.
+7. Surge-capacity lanes must publish identity, canon inventory, assignment source, claim, and first heartbeat before doing expensive execution. Self-assignment is permissible only when the machine-readable queue shows the item unassigned and the lane publishes that basis.
+
+**Fail-closed behavior**
+
+- Active session with no canonical heartbeat/evidence inside the cadence window: mark `dark-active`, not `active`.
+- Unpushed lane-evidence commits or dirty lane evidence persist beyond one publication cadence: lane-custody warning; escalation after a second cadence.
+- Lane clone behind origin beyond a defined threshold while session remains active: `stale-clone` warning; do not count its local observations as current-state evidence without re-anchor proof.
+- Implementation begins on work already assigned in canonical routing without an explicit supersession claim: duplicate-work coordination violation.
+- A lane interprets freeze as prohibiting lane-evidence pushes: doctrine conformance failure requiring immediate correction.
+- Lane-health output counts dark-active lanes as available capacity: monitor conformance failure.
+
+**Positive control**
+
+- Dana's initial heartbeat publishes identity, canon-read list, assignment understanding, exact claim, freeze posture, and first work item in canon before expensive output is claimed.
+- Ariel's initial heartbeat similarly publishes canon inventory, bounded pre-staging claim, expiration, and no-PASS boundaries.
+- A lane rebases, pushes lane evidence within cadence, and its canonical heartbeat hash matches the lane registry/session row.
+
+**Negative control**
+
+- At the 2026-12-17 ~17:20 UTC observation, `code-reaper` had no canonical lane directory at origin but its local clone was five commits ahead with scan-365/366 disposition artifacts and additional dead-code patch work; meanwhile CI Doctor canonically published the combined scan-365/366/373 correction assigned to CI Doctor. That is overlapping implementation made invisible by non-publication.
+- `arman` had no canonical lane directory at origin during the initial dark window but was three local commits ahead with additional uncommitted CI-CN confirmation artifacts; its local heartbeat explicitly interpreted freeze posture as “no pushing.” Arman later canonized the work, and the eventual artifact was high quality, but the fleet spent the routing-relevant interval unable to see the claim or execution.
+- `space` had no canonical lane directory at origin while locally ahead with finance-invariant baseline evidence. `dana` and `ariel` had canonical initial heartbeats but additional uncommitted probe/prestage artifacts. `pablo` was ahead 22 and behind 863 with no dirty evidence while still counted session-active. These states have different severity, but none should be presentationally identical to canon-active capacity.
+
+**Output**
+
+Schema-versioned lane-custody report: lane, assignment source, canonical evidence state, session state, clone ahead/behind counts, dirty lane-evidence inventory, last canonical heartbeat, claim/expiry, duplicate-assignment collisions, stale-clone verdict, freeze-doctrine misunderstanding flags, and recommended routing. Human summary separates true idle lanes, active canonical lanes, dark-active lanes, stale clones, and unpublished-but-valuable work.
+
+**Rollout note**
+
+Implement first as a Swarm Bot/local audit read-only report; do not auto-delete or mutate lane clones. Noe/CTO must immediately broadcast that lane-evidence pushes are required and freeze-compliant. Add implementation claims to the machine-readable assignment registry before further surge-lane expansion. For the current collision, CTO should adjudicate code-reaper's unpublished scan-365/366 work against CI Doctor's canonical combined v2 artifact before any additional implementation effort continues.
+
+---
+
 ## Recommended adoption order
 
 1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check. Cycle-3 additions make validator freshness, committed reproducibility, and report-vs-enforce exit semantics explicit.
 2. Implement MC-15 as the immediate G0 merge-train observer/conformance control. It does not override the CTO's explicit risk acceptance; it makes that acceptance machine-visible, prevents intermediate integration state from being confused with certification evidence, and carries independent-verdict debt forward.
-3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing. Implement MC-18 with them so every hash-bound artifact declares canonical byte provenance before the hard-freeze batch or binding UAT relies on it. Implement MC-19 before batch assembly so scope cut, dependency ordering, reviewer claims, and staged-to-landed byte identity are machine-visible. Implement MC-20 alongside MC-16/MC-19 so the monitors feeding freeze and batch decisions are themselves versioned, reviewable, and cadence-conformant.
+3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing. Implement MC-18 with them so every hash-bound artifact declares canonical byte provenance before the hard-freeze batch or binding UAT relies on it. Implement MC-19 before batch assembly so scope cut, dependency ordering, reviewer claims, and staged-to-landed byte identity are machine-visible. Implement MC-20 alongside MC-16/MC-19 so the monitors feeding freeze and batch decisions are themselves versioned, reviewable, and cadence-conformant. Implement MC-21 immediately with them so lane health, implementation ownership, and unpublished local work are machine-visible before further surge-capacity expansion or batch assembly.
 4. Treat MC-12 and MC-13 as immediate freeze-resume prerequisites: the current RC-G24 validator/assembler is strong in isolation, but the driver-output interface and immutable freeze-authority injection must be rehearsed before binding UAT resumes.
 5. Complete MC-10 end-to-end rather than duplicating it: validator/assembler implementation has landed and been adversarially reviewed; the remaining item is real-driver integration plus freeze-time use.
 6. Implement MC-14 audit-first for historical evidence and enforce-first for the new freeze package. Run MC-11 aggregation alongside it so volume policy and retrievability policy are decided together.

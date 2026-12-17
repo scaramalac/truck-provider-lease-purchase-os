@@ -1,0 +1,68 @@
+{
+  "candidate": "lane-evidence/code-health/matrix-gmr3-v5.patch",
+  "candidate_sha256": "ad5ff3a08900d239f6591554bf1c95ba1da9c8dca89aa21434f4cdc14d4d31ca",
+  "reviewer": "ci-doctor",
+  "reviewed_at": "2026-12-17",
+  "canonical_integration_head_at_review_start": "a27bd0c5",
+  "verdict": "FAIL-do-not-land-v5",
+  "validation": {
+    "artifact_sha256_verified": true,
+    "apply_check": "pass",
+    "forward_apply": "pass",
+    "diff_check": "pass",
+    "reverse_apply": "pass",
+    "product_tree_restored": "pass",
+    "vitest_default": {
+      "exit": 0,
+      "tests_passed": 53,
+      "tests_total": 53,
+      "duration_seconds": 57.66
+    },
+    "typecheck_exit": 0,
+    "positive_controls": {
+      "template_capability": "detected",
+      "exact_constructor_literal": "detected",
+      "string_literal_computed_key": "detected"
+    }
+  },
+  "blocking_findings": [
+    {
+      "id": "CI-GMR3V5-1",
+      "title": "destructured constructor reaches Function with zero findings",
+      "probe": "v5-destructured-constructor-zero-finding-probe",
+      "zero_interesting_findings": true,
+      "runtime_reaches_function": true,
+      "runtime_evaluates_return_one": true
+    },
+    {
+      "id": "CI-GMR3V5-2",
+      "title": "simple-identifier computed keys remain an unbounded dynamic-capability channel",
+      "zero_finding_probes": [
+        "v5-mixed-concat-constructor-key-zero-finding-probe",
+        "v5-array-join-constructor-key-zero-finding-probe",
+        "v5-slice-constructor-key-zero-finding-probe",
+        "v5-charcode-constructor-key-zero-finding-probe",
+        "v5-replace-constructor-key-zero-finding-probe"
+      ],
+      "runtime_reaches_function": true,
+      "runtime_evaluates_return_one": true
+    }
+  ],
+  "ci_health_observation": {
+    "baseline_evaluate_ms": 1205,
+    "candidate_evaluate_ms": 11538,
+    "approximate_slowdown_factor": 9.6,
+    "note": "secondary observation; not the primary verdict basis"
+  },
+  "evidence_sha256": {
+    "lane-evidence/ci-doctor/matrix-gmr3-v5-targeted-probes-2026-12-17.ts": "bc701542d6c6c5b7320c982407c1401e978a1926676f4053d7a3ff5d5297e364",
+    "lane-evidence/ci-doctor/matrix-gmr3-v5-targeted-probes-2026-12-17.jsonl": "2ee64b16e8cfa9f1a18b8c9cd3ca977f82b2c32a3aa53f104c6c2b8dbc696cb1",
+    "lane-evidence/ci-doctor/matrix-gmr3-v5-runtime-corroboration-2026-12-17.txt": "5a3f55405cfa83f35971fcda506d07edbeff67c78bc2b4e7be0d9b003c78261a",
+    "lane-evidence/ci-doctor/matrix-gmr3-v5-validation-2026-12-17.txt": "3c38fbf53fda19586b3b19d17e5b055c98c34a09dac426307b1920b9c7ba6000",
+    "lane-evidence/ci-doctor/matrix-gmr3-v5-validation-extended-timeout-2026-12-17.txt": "2c18c0fbd480936169356b3f39705a84c57679a36747d8d2e7b57d176d2e8054",
+    "lane-evidence/ci-doctor/matrix-gmr3-v5-typecheck-2026-12-17.txt": "facc8715c324be6b844c7ce6f212b9a9a094b6e16ba947faf8356f192f01471e",
+    "lane-evidence/ci-doctor/matrix-gmr3-v5-baseline-evaluate-timing-2026-12-17.txt": "23568c0f5b067b1973da43687063830ff183270d2702361f64b3f79365055ad7",
+    "lane-evidence/ci-doctor/matrix-gmr3-v5-candidate-evaluate-timing-2026-12-17.txt": "3151bede9f185fb5f0f6bc178c64e176219ce26212ec7a8f6ed77ba1fa7a3089",
+    "lane-evidence/ci-doctor/matrix-gmr3-v5-baseline-timing-2026-12-17.txt": "8b2d2e661bb8f8203373a971d889d56198e4d899909b672947447b4806cf0051"
+  }
+}

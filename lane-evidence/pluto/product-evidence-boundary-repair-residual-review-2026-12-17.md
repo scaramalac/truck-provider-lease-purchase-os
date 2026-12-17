@@ -2075,3 +2075,85 @@ The scanner models assignment and Object/Reflect mutation primitives, but not se
 4. Add the exact plain-JavaScript `path.__defineGetter__('resolve', () => evil)` probe above as a positive control. A v26 candidate must report it fail-closed; zero additional findings remains batch-blocking.
 
 v25 should not be batch-included. This is a bounded mutation-method closure, not another request to enumerate acquisition forms.
+
+## Scanner v26 review — artifact `69a0bab6afd125b1aec81b1cb1379f0d97fdd85c9d84fa1d831a2be8aee88c62`
+
+**Verdict: FAIL for batch inclusion.** v26 closes the exact v25 `__defineGetter__` positive control, but it does not implement the CTO-required approved-member whitelist boundary. Direct `process.chdir(...)` remains syntactically trusted as an ordinary static member use even though it mutates process-global validation state and redirects later `process.cwd()`-derived evidence inputs. The probe below preserves a zero-additional-finding evidence-input path.
+
+Under the CTO scanner-v26 terminal-iteration ruling, this FAIL activates the pre-authorized batch-decoupling path: batch assembly proceeds with already dual-PASSed items while scanner hardening continues off-branch as a fast-follow second batch. No further scanner iteration is batch-blocking under that ruling.
+
+### Baseline and v25 positive-control closure reproduced
+
+```text
+patch sha256: 69a0bab6afd125b1aec81b1cb1379f0d97fdd85c9d84fa1d831a2be8aee88c62
+git apply --check: exit 0 on current integration content
+Linux scan: exit 1, schema product-evidence-dependency-scan/v26
+witness: scanRoot /home/ubuntu/repos/truck-provider-lease-purchase-os-gatec, 471 source + 27 non-code = 498 files
+findingCount: exactly 6, all scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner/auth vitest: 50/50 pass
+```
+
+Exact v25 positive control:
+
+```js
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+const evil = (..._args) => '/tmp/attacker-controlled-validation-input.json';
+path.__defineGetter__('resolve', () => evil);
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+Observed v26 scanner result with that probe present:
+
+```text
+filesScanned: 499
+findingCount: 9
+new findings all at tests/unit/__pluto-v25-definegetter-probe.test.js line 4:
+- inherited mutation methods on critical capability namespaces are prohibited in validation/test surfaces
+- inherited mutation methods on critical capability namespaces are prohibited in validation/test surfaces
+- critical builtin namespace mutation is prohibited in every scanned source file
+```
+
+The exact v25 accessor-mutation class is therefore closed, although duplicate reporting is noisy.
+
+### Zero-finding process-state mutation evasion reproduced
+
+Runtime premise:
+
+```text
+process.chdir('/tmp')
+path.resolve(process.cwd(), 'innocent-looking.json') === '/tmp/innocent-looking.json'
+```
+
+Validation-surface probe:
+
+```js
+// tests/unit/__pluto-v26-chdir-probe.test.js
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+process.chdir('/tmp');
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+Observed scanner result with the probe present:
+
+```text
+filesScanned: 499
+findingCount: 6
+additional probe findings: 0
+```
+
+`/tmp` is outside the canon-contained validation evidence root and is attacker-writable in the relevant threat model. The probe does not need to copy, alias, reflect, or mutate a critical namespace object: it uses only direct static member accesses (`process.chdir`, `process.cwd`, `path.resolve`) and therefore satisfies the syntactic containment posture while corrupting the validation input root.
+
+### Root cause
+
+v26 closes two named inherited mutation methods, but still treats syntactic direct static member access as trustworthy by default. The CTO terminal ruling required the inverse construction: in validation/test surfaces, critical runtime objects may be direct objects only of explicitly approved non-mutating member accesses, and unclassified member invocation/access must fail closed. `process.chdir` is a direct demonstration of why that whitelist is necessary rather than optional future hardening. It is neither an approved pure arrangement operation nor a non-mutating validation primitive, yet the blacklist-oriented boundary accepts it.
+
+### Off-branch scanner correction boundary — not batch-blocking under the terminal ruling
+
+1. Implement an explicit approved-member whitelist in validation/test surfaces for each critical runtime object. At minimum, `process.chdir` and every other process-global mutation primitive must be absent from the approved set and fail closed.
+2. Preserve the v26 closure for `__defineGetter__`/`__defineSetter__`, constructor containment, prototype mutation, reflective acquisition, and cross-module propagation.
+3. Add the exact `process.chdir('/tmp')` probe above as a positive control. A future scanner candidate must report it fail-closed; zero additional findings remains evasion failure.
+4. Do not land another scanner iteration into the current batch. Scanner work continues off-branch and enters only the pre-authorized fast-follow batch after independent dual-PASS review.
+
+The patch was reversed after testing. No product, validation, scanner, migration, or fixture bytes were landed by Pluto.

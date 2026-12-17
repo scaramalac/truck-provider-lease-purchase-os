@@ -1,0 +1,26 @@
+command: npx vitest run tests/unit/settlement-protected-floor-waterfall.test.ts --reporter=verbose
+utc: 2026-12-17T17:29:04Z
+head: 72b052ea403831147996df1dce8efda8474860ab
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > orders deductions deterministically before applying the floor 249ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > collects tax and filing obligations before contractor-owned reserve contributions 17ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > partially defers carrier-controlled deductions to preserve the exact 10 percent cash floor 6ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > skips reserve contributions rather than deferring them or creating carryforward debt 7ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > recoups prior deferrals only up to 25 percent of the positive amount above the floor 6ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > does not let post-waterfall adjustment credits create deduction capacity 6ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > does not let post-waterfall adjustment credits create recoupment capacity 6ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > fails tractor pass-through closed when exact payment cannot preserve the protected floor 104ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > does not recoup deferrals in a week without accepted revenue-producing work 23ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > freezes disputed chargebacks instead of collecting or deferring them 57ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > does not floor-protect fraud, intentional damage, or finally determined contractor-caused chargebacks 19ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > requires explicit protection classification for manual chargeback-like debits 3ms
+ ✓ tests/unit/settlement-protected-floor-waterfall.test.ts > protected settlement floor waterfall > rejects prohibited security-escrow deduction inputs fail-closed 5ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  09:29:53
+   Duration  28.40s (transform 43%, import 32%, tests 16%, worker 9%)
+
+exit:0

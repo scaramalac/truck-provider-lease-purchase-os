@@ -60,6 +60,34 @@ if grep -q 'lease_purchase_os_rc_01234567_aaaa1111bbbb' "$SCRATCH/env8.sh"; then
   ok 'CN-E8: canonical db name composition correct'
 else bad CN-E8 'canonical db name malformed'; fi
 
+# CN-E9: Windows drive-letter spelling of inside-repo refuses (ARMAN-CI-CN-2)
+REPO_WIN=$(printf '%s' "$REPO_ROOT" | sed -E 's|^/([a-z])/|\U\1:/|')
+# \U is gnu-sed case conversion; if unsupported the drive letter stays lower —
+# either spelling must refuse, so the control is valid both ways.
+if UAT_RUN_ID=$RID UAT_HOST_OUTPUT_ROOT="$REPO_WIN/scratch/x" UAT_HOST_STORAGE_ROOT="$SCRATCH/store" bash "$GEN" "$PIN" >/dev/null 2>&1; then
+  bad CN-E9 "drive-letter inside-repo spelling accepted: $REPO_WIN/scratch/x"
+else ok 'CN-E9: drive-letter inside-repo spelling refuses — spelling-independent containment'; fi
+
+# CN-E10: relative root canonicalizes to absolute in emission (ARMAN-CI-CN-3)
+mkdir -p "$SCRATCH/relbase"
+( cd "$SCRATCH/relbase" && UAT_RUN_ID=$RID UAT_HOST_OUTPUT_ROOT='../relout' UAT_HOST_STORAGE_ROOT="$SCRATCH/store" bash "$GEN" "$PIN" > "$SCRATCH/env10.sh" 2>/dev/null )
+EMITTED=$(grep 'UAT_OUTPUT_DIR' "$SCRATCH/env10.sh" 2>/dev/null || true)
+case "$EMITTED" in
+  export\ UAT_OUTPUT_DIR=/*)
+    if printf '%s' "$EMITTED" | grep -q '\.\.'; then
+      bad CN-E10 "relative segments remain in emitted path: $EMITTED"
+    else ok 'CN-E10: relative root emitted canonical-absolute, never cwd-dependent'; fi
+    ;;
+  '') bad CN-E10 'no output emitted for valid outside-repo relative root' ;;
+  *) bad CN-E10 "emitted path not absolute: $EMITTED" ;;
+esac
+
+# CN-E11: drive-letter outside-repo root normalizes to posix spelling in emission
+UAT_RUN_ID=$RID UAT_HOST_OUTPUT_ROOT='C:/tmp/cn-e11-out' UAT_HOST_STORAGE_ROOT="$SCRATCH/store" bash "$GEN" "$PIN" > "$SCRATCH/env11.sh" 2>/dev/null
+if grep -q 'cn-e11-out' "$SCRATCH/env11.sh" && ! grep -q 'UAT_OUTPUT_DIR=.C:' "$SCRATCH/env11.sh"; then
+  ok 'CN-E11: drive-letter root emitted in normalized posix spelling'
+else bad CN-E11 "drive-letter emission not normalized: $(grep OUTPUT_DIR "$SCRATCH/env11.sh" 2>/dev/null | head -c 80)"; fi
+
 rm -rf "$SCRATCH"
 echo; echo "$PASS/$((PASS+FAIL)) controls pass"
 [ "$FAIL" -eq 0 ]

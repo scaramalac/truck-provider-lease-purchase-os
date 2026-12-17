@@ -40,3 +40,4 @@
 - 16:39Z no routing. Idle-correct.
 - 17:05Z RT-G24V-01 dual-PASS batch-ready; no metric routing. Idle-correct.
 - 17:31Z no routing; batch patches verified apply-clean at tip. Idle-correct.
+- 18:26Z batch-decoupling pre-authorization absorbed fleet-side; no metric routing. Idle-correct.

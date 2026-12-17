@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T18:07:04Z",
+  "generatedAt": "2026-12-17T18:36:41Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "05799359ee1954822ff395c943d73064e3a5a79a",
+    "originIntegration": "8d8757532bb61c4c3b06b6574fc3d8eff98f5161",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,8 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/management-directive-2026-12-17-canon.md",
+      "lane-evidence/cto/scanner-v26-terminal-iteration-ruling-2026-12-17.md",
       "lane-evidence/cto/scanner-v24-scope-clarification-2026-12-17.md",
       "lane-evidence/cto/scanner-v24-prohibition-by-class-directive-2026-12-17.md",
       "lane-evidence/cto/scanner-v21-capability-containment-ratification-2026-12-17.md",
@@ -73,7 +75,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "Scanner chain iterating: v24 PASSed viktor witness-scoped review (hash-verified da941f8b, +4OBS) but Pluto FAILed on cross-file residual - constructor containment was validation-surface-local while mutation exported from non-validation helper. CTO b4528df1 scope clarification: prohibition-by-class is CORPUS-WIDE, detection file-local (invalidating events always visible in file where they occur; no whole-program analysis needed); v25 = v24 + corpus-wide constructor-provenance closure + constructor-result tainting. v25 packaged (626db283) and reviewed by Pluto; angel mutation-class analysis already flags v26 direction (approved-member boundary closed-class construction, prototype-chain flag). QA prepared synthetic-email estate validator - sweep iteration advancing after FAIL_AS_UNIVERSAL_CLOSURE. Freeze 8.5h+ clean per angel. GM-R3 v6 published."
+      "batchAdjudication": "MANAGEMENT DIRECTIVE ratified (1bec45c9, binding verbatim): permanent engineering doctrine (structural class-wide solutions, explicit authorization/fail-closed, bounded remediation, component isolation, deferred work owned+tracked, live-firing evidence, exact-SHA verification). Scanner v26 TERMINAL iteration (ca62e137): exactly one iteration implementing approved-member-boundary whitelist corpus-wide. PASS enters batch via dual-PASS. FAIL triggers batch-decoupling PRE-AUTHORIZED - BUT management amendment adds assurance precondition: pluto+viktor must first publish hash-bound assurance analysis (does scanner weakness affect primary batch security/financial claims; compensating controls; restricted claims named in pin record; fast-follow integrability). ABSOLUTE: never represent unresolved security capability as fully certified. v26 packaged+ corrected (72413c5d/6279ac21), Pluto review claimed. Email sweep v2: alva semantic review PASS exact-bytes axis (pure literal rotation machine-proven) with non-closure caveat; CI Doctor + QA reviews claimed. Post-certification order pre-authorized: G0 repo consolidation + merge train FIRST - orphan-close execution context confirmed. CoreStrata readiness register established."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -112,8 +114,8 @@
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
-        "item": "product/evidence scanner v26 approved-member-boundary implementation",
-        "status": "v24 witness-PASS but Pluto corpus-scope FAIL; CTO clarified prohibition corpus-wide/detection file-local; v25 packaged+reviewed with residuals; angel analysis directs v26: approved-member boundary as closed-class construction + prototype-chain flag. Falsification criterion: PASS requires Pluto unable to construct zero-finding mutation probe against exact bytes",
+        "item": "product/evidence scanner v26 terminal whitelist iteration",
+        "status": "TERMINAL iteration per ca62e137: approved-member-boundary whitelist, exactly one iteration. Packaged (72413c5d/6279ac21); Pluto falsification review claimed. PASS enters batch via dual-PASS; FAIL triggers pre-authorized batch-decoupling subject to management assurance precondition (pluto+viktor hash-bound analysis published first)",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -138,13 +140,13 @@
       }
     ],
     "requiredFinalSequence": [
-      "Synthetic-email sweep INCOMPLETE - CI Doctor review FAIL_AS_UNIVERSAL_CLOSURE; iteration/completion required before batch composition finalizes.",
-      "RT-G24V-01 repair DUAL-PASS COMPLETE and batch-ready (hash-bound applicability derivation + CLI wiring) - binding-run blocker closed.",
-      "Scanner v18/v19 candidate passes Pluto review; FM-V3/V4 hardening second PASS if included; migration-EOL v2 independent review + authorized DB replay; scan-373 semantic adjudication.",
-      "Exactly ONE batch landing: staged branch, two independent pre-landing PASS reviews, single commit; Gate-C artifact byte-restore to dbd82d88 executed and verified post-landing.",
-      "Exact heavy validation at batch commit per Angel pre-positioned verification protocol; if green, pin candidate selected with unique immutable rc-pin-<full-sha> tag.",
-      "Binding-RC execution: Atlas reprovisions certification DB at pin with full migration transcript; synthetic estate canary verified; RT-G24V-01 repair confirmed in binding path.",
-      "Only then execute integration→main convergence semantic merge, exact final validation, binding UAT, and final re-pin."
+      "Synthetic-email sweep v2 completes reviews (alva PASS exact-bytes axis already in; CI Doctor + QA claimed) - blocking gap closing.",
+      "Scanner v26 terminal outcome: PASS enters batch via dual-PASS, OR FAIL triggers decoupled batch assembly after pluto+viktor assurance precondition publishes.",
+      "RT-G24V-01 repair DUAL-PASS COMPLETE and batch-ready - binding-run blocker closed.",
+      "Single batch landing (potentially scanner-decoupled) on staging with two independent pre-landing PASS reviews, including 59150cb4 artifact byte-restore.",
+      "Heavy validation green AT THE EXACT BATCH COMMIT with zero failures.",
+      "Pin selection by CTO/lane canon at that exact commit.",
+      "Binding certification run on post-pin migrated certification DB with migration transcript artifact, then integration-to-main convergence and authorization review; post-certification G0 repo consolidation + merge train pre-authorized - orphan-close execution follows in that context."
     ],
     "ctoConvergenceRunbook": {
       "path": "lane-evidence/cto/convergence-execution-runbook-2026-12-17.md",
@@ -193,21 +195,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T18:07:04Z",
+      "generatedAt": "2026-12-17T18:36:41Z",
       "allNineObservedOpen": true,
       "states": {
-        "105": "OPEN",
         "132": "OPEN",
+        "105": "OPEN",
         "72": "OPEN",
-        "136": "OPEN",
+        "114": "OPEN",
+        "42": "OPEN",
         "77": "OPEN",
         "55": "OPEN",
-        "42": "OPEN",
         "44": "OPEN",
-        "114": "OPEN"
+        "136": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "New CTO v24 scope clarification contains no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
+      "note": "Management directive pre-authorizes post-certification execution order (G0 repo consolidation + merge train first) but contains no direct orphan-close authorization; closes still execute only after binding + freeze release per canon. #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {

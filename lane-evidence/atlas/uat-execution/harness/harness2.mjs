@@ -237,6 +237,41 @@ export function measureEnvironment(extra = {}) {
 }
 
 // ---------- beginUatRun: the ONLY canonical driver entrypoint (blueprint section 2 item 5 / section 3) ----------
+// ARMAN-CI-CN-1: rc-database-name validation is compositional, never shape-only.
+// Two admitted forms, each validated for what it claims:
+//   compositional (binding executions): lease_purchase_os_rc_<pin8>_<runtag12>
+//     — pin8 must equal rcSha.slice(0,8); runtag12 must equal the first 12
+//     hex of the hyphen-stripped runId. anything less lets a database pose as
+//     belonging to an execution it has no relationship with.
+//   legacy (pre-binding rehearsal): lease_purchase_os_rc_<hex8-40>
+//     — the hex portion must be a genuine prefix of rcSha (the original
+//     shape-only regex never even checked that).
+// exported pure so positive controls exercise the exact production logic.
+export function validateRcDbName(dbName, rcSha, runId) {
+  const comp = /^lease_purchase_os_rc_([0-9a-f]{8})_([0-9a-f]{12})$/.exec(dbName);
+  if (comp) {
+    if (!rcSha || comp[1] !== rcSha.slice(0, 8)) {
+      return `compositional db name pin component '${comp[1]}' does not match UAT_RC_SHA prefix '${(rcSha || '').slice(0, 8)}' — database does not belong to this commit`;
+    }
+    if (!runId || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(runId)) {
+      return 'compositional db name requires UAT_RUN_ID set (lowercase uuid) — the runtag must derive from the single execution identity';
+    }
+    const expected = runId.replace(/-/g, '').slice(0, 12);
+    if (comp[2] !== expected) {
+      return `compositional db name runtag '${comp[2]}' does not derive from UAT_RUN_ID (expected '${expected}') — database identity and execution identity are not the same run`;
+    }
+    return null;
+  }
+  const legacy = /^lease_purchase_os_rc_([0-9a-f]{8,40})$/.exec(dbName);
+  if (legacy) {
+    if (!rcSha || rcSha.slice(0, legacy[1].length) !== legacy[1]) {
+      return `legacy db name hex '${legacy[1]}' is not a prefix of UAT_RC_SHA — database does not belong to this commit`;
+    }
+    return null;
+  }
+  return `mutating runs require a fresh disposable database named lease_purchase_os_rc_<pin8>_<runtag12> (binding) or lease_purchase_os_rc_<sha8+> (legacy rehearsal); got '${dbName}'`;
+}
+
 // mutating:true hard-requires exact commit match, clean tree, fresh rc-named database, exact
 // migration-manifest hash equality, synthetic canaries, build provenance, server-environment
 // attestation, loopback readiness, and an outside-repository output directory.
@@ -260,9 +295,8 @@ export async function beginUatRun({ name, mutating, mode = '' }) {
     else if (c.rcSha !== env.commit) failures.push(`UAT_RC_SHA ${c.rcSha} != HEAD ${env.commit}`);
     if (env.treeState !== 'clean') failures.push('working tree is not clean - RC evidence requires exact committed state');
     if (!env.buildId) failures.push('.next/BUILD_ID missing - no build provenance');
-    if (!/^lease_purchase_os_rc_[0-9a-f]{8,40}$/.test(c.dbName)) {
-      failures.push(`mutating runs require a fresh disposable database named lease_purchase_os_rc_<sha8+>; got '${c.dbName}'`);
-    }
+    const dbNameError = validateRcDbName(c.dbName, c.rcSha, process.env.UAT_RUN_ID || '');
+    if (dbNameError) failures.push(dbNameError);
     if (c.dbName === 'lease_purchase_os_atlas') failures.push('lease_purchase_os_atlas is explicitly forbidden for mutating RC runs');
   }
   if (!c.outputDir) failures.push('UAT_OUTPUT_DIR is required for every canonical run, mutating or not');
