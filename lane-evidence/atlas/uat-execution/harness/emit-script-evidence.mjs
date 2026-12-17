@@ -136,7 +136,9 @@ function baseEvidence(output, scriptId, family, title, assertions, objectIds, op
       evidenceFiles: opts.evidenceFiles || [],
       nonAuthorizationWordingPresent: true,
       secretsScanPassed: true
-    }
+    },
+    scopeWordingExact: 'This freeze attests execution-gate lifecycle controls, synthetic boundary preservation, controlled legal exports, and database-enforced consequential mutation gates.',
+    scopePassConsumptionBoundaryExact: 'A clean pass under this narrow doctrine is not broad product-completeness proof and must never be consumed as production authorization, legal approval, or evidence of the excluded surfaces.'
   };
   if (output.subjectsObserved) evidence.subjectsObserved = output.subjectsObserved;
   if (opts.extraBlocks) Object.assign(evidence, opts.extraBlocks);
