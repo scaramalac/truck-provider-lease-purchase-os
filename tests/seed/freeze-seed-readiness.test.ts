@@ -10,38 +10,34 @@ const requiredPortalContractors = [
 ] as const;
 
 describe('freeze seed readiness', () => {
-  it('seeds at least four active consent-clean portal contractor subjects', async () => {
+  it('seeds enough distinct active consent-clean portal subjects for all three chain modes plus a spare', async () => {
     const organizationId = await firstOrganization();
+    const chainModes = ['complete', 'decline', 'suspend-then-consent'] as const;
+    const minimumPortalSubjects = chainModes.length + 1;
     const portalRows = await systemDb(async (db) => db.query<{
+      contractor_id: string;
       legal_name: string;
       contractor_email: string;
       portal_status: string;
       user_id: string;
       consent_count: string;
     }>(
-      `select distinct on (c.legal_name)
-              c.legal_name,c.email contractor_email,cu.portal_status,cu.user_id::text,count(ecr.id)::text consent_count
+      `select c.id::text contractor_id,c.legal_name,c.email contractor_email,cu.portal_status,cu.user_id::text,count(ecr.id)::text consent_count
          from contractors c
          join contractor_users cu on cu.contractor_id=c.id and cu.organization_id=c.organization_id
          left join electronic_consent_records ecr on ecr.contractor_id=c.id and ecr.organization_id=c.organization_id
         where c.organization_id=$1
-          and c.legal_name in ('Synthetic Contractor 1 LLC','Synthetic Contractor 2 LLC','Synthetic Contractor 3 LLC','Synthetic Contractor 4 LLC')
-        group by c.id,c.legal_name,c.email,cu.portal_status,cu.user_id,cu.created_at
-        order by c.legal_name,cu.created_at`,
+          and c.status='active'
+          and c.synthetic
+          and cu.portal_status='active'
+          and c.legal_name not like 'UAT-%'
+        group by c.id,c.legal_name,c.email,cu.portal_status,cu.user_id,c.created_at
+       having count(ecr.id)=0
+        order by c.created_at,c.id`,
       [organizationId]
     ));
 
-    expect(portalRows.rows).toHaveLength(4);
-    for (const [rowIndex, [index]] of requiredPortalContractors.entries()) {
-      expect(portalRows.rows[rowIndex]).toMatchObject({
-        legal_name: `Synthetic Contractor ${index} LLC`,
-        contractor_email: `synthetic.contractor${index}@example.invalid`,
-        portal_status: 'active',
-        consent_count: '0'
-      });
-    }
-    expect(new Set(portalRows.rows.map((row) => row.user_id)).size).toBe(4);
-
+    const candidateUserIds = [...new Set(portalRows.rows.map((row) => row.user_id))];
     const identities = await withDbContext({ actorType: 'system', organizationId }, async (db) => db.query<{
       user_id: string;
       email: string;
@@ -50,19 +46,41 @@ describe('freeze seed readiness', () => {
     }>(
       `select user_id::text,email,full_name,status
          from auth_identity_user_projection(null::text,$1,$2::uuid[],true,true)`,
-      [organizationId, portalRows.rows.map((row) => row.user_id)]
+      [organizationId, candidateUserIds]
     ));
-    const identityByEmail = new Map(identities.rows.map((row) => [row.email, row]));
-    const portalByEmail = new Map(portalRows.rows.map((row) => [row.contractor_email, row]));
-    expect(identities.rows).toHaveLength(4);
+    const identityByUserId = new Map(identities.rows.map((row) => [row.user_id, row]));
+    const activePortalRows = portalRows.rows.filter((row) => identityByUserId.get(row.user_id)?.status === 'active');
+
+    expect(activePortalRows.length).toBeGreaterThanOrEqual(minimumPortalSubjects);
+    expect(new Set(activePortalRows.map((row) => row.contractor_id)).size).toBeGreaterThanOrEqual(minimumPortalSubjects);
+    expect(new Set(activePortalRows.map((row) => row.user_id)).size).toBeGreaterThanOrEqual(minimumPortalSubjects);
+    const selectedContractorIds = new Set<string>();
+    const selectedUserIds = new Set<string>();
+    for (const mode of chainModes) {
+      const subject = activePortalRows.find((row) => !selectedContractorIds.has(row.contractor_id) && !selectedUserIds.has(row.user_id));
+      expect(subject, `${mode} chain mode requires a distinct consent-clean subject`).toBeDefined();
+      if (subject) {
+        selectedContractorIds.add(subject.contractor_id);
+        selectedUserIds.add(subject.user_id);
+      }
+    }
+    expect(selectedContractorIds.size).toBe(chainModes.length);
+    expect(selectedUserIds.size).toBe(chainModes.length);
+
     for (const [index, ordinal] of requiredPortalContractors) {
       const email = `synthetic.contractor${index}@example.invalid`;
-      const identity = identityByEmail.get(email);
+      const subject = activePortalRows.find((row) => row.legal_name === `Synthetic Contractor ${index} LLC` && row.contractor_email === email);
+      expect(subject, `missing active consent-clean portal subject ${email}`).toBeDefined();
+      expect(subject).toMatchObject({
+        portal_status: 'active',
+        consent_count: '0'
+      });
+      const identity = subject ? identityByUserId.get(subject.user_id) : undefined;
       expect(identity).toMatchObject({
+        email,
         full_name: `Synthetic Contractor ${ordinal}`,
         status: 'active'
       });
-      expect(identity?.user_id).toBe(portalByEmail.get(email)?.user_id);
     }
   });
 });
