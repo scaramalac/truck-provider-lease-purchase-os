@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T06:38:36Z",
+  "generatedAt": "2026-12-17T06:44:37Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "integrationHead": "5fe446cf31f014d2d28ac10c3f50fd7d552d317a",
-    "originIntegration": "c56f91242e5bd40b77358028bc521c0c10386826",
+    "integrationHead": "2d3f950ef2cb09f811042a52ca6ef2f5cb9d0d6b",
+    "originIntegration": "5e92a328d03585b9425409b1fdc87fef5c616866",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
   },
   "evidenceBaseline": {
@@ -31,7 +31,8 @@
       "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v5-proposal-2026-12-17.md",
       "lane-evidence/angel/freeze-window-compliance-timeline-2026-12-17.md",
       "lane-evidence/qa-engineer/migration-list-governance-ci-wiring-proposal-2026-12-17.md",
-      "lane-evidence/qa-engineer/migration-list-governance-verification.md"
+      "lane-evidence/qa-engineer/migration-list-governance-verification.md",
+      "lane-evidence/atlas/se-r3-end-to-end-machinery-proof-2026-12-17.md"
     ]
   },
   "integrationToMainReadiness": {
@@ -71,8 +72,8 @@
       },
       {
         "item": "Atlas scriptEvidence SE-R3 containment and deterministic/hash-bound artifact resolution",
-        "status": "open freeze-critical",
-        "blocks": "freeze-package evidence cannot certify"
+        "status": "repair claimed and machinery reproven by Atlas: containment, deterministic/hash-bound artifact resolution, scanner run-id validation, location-aware artifact binding, and one-command end-to-end fixture proof are posted; independent verification and binding execution with real member records remain required",
+        "blocks": "freeze-critical binding evidence still cannot certify until independent review accepts the repair and real pinning/binding execution replaces fixture-inherent failures"
       },
       {
         "item": "Gate-C arrangement-helper scanner residuals",
@@ -81,8 +82,8 @@
       },
       {
         "item": "product/evidence scanner v5 adjudication and remaining semantic/dataflow/allowlist/witness closure",
-        "status": "v5 patch packaged for pre-landing review after Pluto FAILed v3/v4; v5 claims repair of v4 export/access, cross-file helper, env-form, non-code dynamic-construction, and granular-allowance classes; exotic dynamic/injected cross-file evasions, full non-code evaluator semantics, scanner-self hash-binding, artifact-backed input legitimacy, argv/env witness recording, and exact final execution remain open",
-        "blocks": "evidence extraction and product-only main surface cannot be machine-certified until v5 or successor passes independent pre-landing review and exact final execution"
+        "status": "v5 pre-landing review FAIL: v5 closes exact v4 reproductions but fails its own live scan on the current integration tree and retains cross-file reachability plus unresolved dynamic non-code construction evasions; a v6/successor patch is required before landing",
+        "blocks": "evidence extraction and product-only main surface cannot be machine-certified until a corrected scanner patch passes independent pre-landing review and exact final execution"
       },
       {
         "item": "integration→main semantic conflict implementation",
@@ -109,9 +110,9 @@
       "CTO/reviewer adjudicates settlement-overlap product-test isolation patch before landing.",
       "CTO dispositions Release Tester 6ac16f7 and post-clarification 1b2a6b1 retroactively under the freeze rule; Pluto or another independent reviewer reprobes the claimed atomic/trust-pinned/semantic collector repairs.",
       "Exact heavy validation completes green at the chosen final candidate containing all approved validation/test repairs; treat 078f7c3f run 49991876235 as stronger-but-nonfinal pending completion and residual disposition.",
-      "Atlas repairs SE-R3 freeze-package containment and deterministic/hash-bound artifact resolution, then exact re-probe.",
+      "Independent reviewer verifies Atlas SE-R3 containment/determinism repair and end-to-end machinery proof; binding execution still must supply real member records and fresh driver capture.",
       "Gate-C scanner owner closes indirect/global eval and alias/dataflow-aware mutation residuals; hash-only/range-tolerant registry migration proceeds only under approved validation-infra review.",
-      "Pluto/CTO adjudicate the packaged product/evidence scanner v5 patch before landing; remaining scanner closure covers exotic dynamic/injected cross-file evasions, full non-code evaluator semantics, artifact-backed input legitimacy, certification argv/env witness recording, and exact final execution.",
+      "Noe/scanner owner prepares a v6/successor product-evidence scanner patch after Pluto FAILed v5; Pluto/CTO adjudicate before landing, then close remaining exotic dynamic/injected cross-file evasions, full non-code evaluator semantics, artifact-backed input legitimacy, certification argv/env witness recording, and exact final execution.",
       "Only then execute integration→main convergence semantic merge, exact final validation, binding UAT, and final re-pin."
     ]
   },

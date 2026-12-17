@@ -17,3 +17,7 @@ Status: active. Re-read current canon through `9f11aa91` and refreshed `converge
 ## 2026-12-17T06:38:36Z — tracker refresh after QA migration-governance package
 
 Status: active. Refreshed `convergence-tracker.json` through `5fe446cf`: added QA's migration-list governance CI wiring pre-landing package as a convergence blocker, aligned collector freeze-disposition/reprobe language with Noe's updated critical-path register, and kept the orphan-close gate unchanged at prepared-not-authorized. No PRs closed or merged by this lane.
+
+## 2026-12-17T06:44:37Z — tracker refresh after Atlas SE-R3 proof and scanner v5 FAIL
+
+Status: active. Refreshed convergence state: Atlas posts containment/determinism repairs plus end-to-end fixture machinery proof, still requiring independent verification and binding execution; Pluto FAILed scanner v5, so evidence/product extraction remains blocked pending a successor patch. Orphan-close gate unchanged: prepared, not authorized; no PRs closed or merged by this lane.
