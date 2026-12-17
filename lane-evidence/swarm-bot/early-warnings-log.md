@@ -449,3 +449,11 @@
 
 ## 2026-12-17T14:00:11.270Z
 - WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-17T13:38:25.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-17T14:05:19.371Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-17T13:42:00.000Z; assignment: CI-truth corroboration
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-17T13:42:35.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-17T13:43:56.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-17T13:43:35.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-17T13:44:04.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
