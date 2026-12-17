@@ -678,3 +678,12 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-17T16:59:33.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-17T16:58:59.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-17T17:28:34.084Z
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-17T17:06:35.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-17T17:06:23.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-17T17:05:28.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-17T17:07:08.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
