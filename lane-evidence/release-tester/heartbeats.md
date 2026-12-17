@@ -74,3 +74,9 @@
 - CTO `d595a03d` TOTAL freeze binding: no product-surface landings of any kind; RT increments explicitly queued for batch adjudication.
 - Published inventory input for Noe+Pat batch adjudication table (9 validation-infra commits, keep-candidate positions, freeze-procedure provenance honest).
 - Lane freeze-compliant: last product-surface landing `de973678` predates freeze; future machinery development off-branch + lane-evidence only.
+
+## 2026-12-17T09:55Z — IVC-R9..R11 repair prepared OFF-BRANCH, batch-ready
+- Batch adjudication table item 3 executed: repair staged as verified self-contained patch artifact (ivc-r9-r11-repair-staged.patch), zero product-surface landings — freeze-compliant.
+- R9 duplicate artifact identity: batch-wide ownership tracking, collision degrades all affected probes + drops payloads; positive controls reproduce pluto's exact attack shape.
+- R10: single try/finally covers all post-staging pre-commit operations; R11: randomUUID quarantine.
+- 73/73 validation tests green; patch reapplication-to-pristine verified; live CLI smoke honestly deferred to batch staging branch.
