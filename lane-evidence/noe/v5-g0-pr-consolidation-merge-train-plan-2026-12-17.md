@@ -188,3 +188,26 @@ Highest-risk shared or repeatedly mutated paths:
 4. Rule on provenance-manifest extraction versus strict git-ancestry preservation.
 5. Assign Arsen migration-steward disposition of numbering/omitted-`0136` hazards before migration-heavy batches.
 6. Keep escrow `0248` outside consolidation pressure: repair, live-fire probe, heavy green, then re-pin before final certification-sensitive batches are accepted.
+
+## 6. Pluto doctrine review incorporation and live train-control addendum
+
+Pluto's review (`lane-evidence/pluto/v5-g0-consolidation-doctrine-review-2026-12-17.md`, canon commit `c9f0c01`) is accepted and incorporated:
+
+1. Evidence exclusion from product `main` is acceptable only with durable immutable evidence custody. Before cleanup, create/verify remote archive refs or tags for the integration tip and relevant checkpoint SHAs, record full SHAs in the acceptance register, and keep the original integration branch read-only until custody is proven.
+2. Provenance-manifest extraction is acceptable as **derived provenance**. It must never be represented as original first-parent ancestry.
+3. Strict direct checkpoint ancestry in `main` is not required. Original ancestry belongs in archive refs, not in giant evidence-bearing product diffs.
+4. Blanket exclusion of `lane-evidence/` is unsafe. `npm run scan:uat-harness` currently machine-reads `lane-evidence/atlas/uat-execution/harness`; extraction must either include the minimal active harness/canon-input subset or relocate it to a product-controlled path with scanner updates. A path-filtered extraction that cannot run current CI is invalid.
+5. Extraction manifests must be machine-verifiable: exact source/base/extraction SHAs, include/exclude pathspec, source and extracted tree hashes, empty-diff proof for included product pathspec, per-file or deterministic file hashes, excluded-class counts, commit-range/authorship rule, generator identity/date, and exact extracted-commit validation status.
+6. Original small-chain PRs must not be merged mechanically if they resurrect omitted/superseded migration variants or other noncanonical content. Correct final product tree and one authoritative migration queue supersede numeric chain completeness.
+
+### Live rehearsal and branch-rewrite observations at 00:16 UTC
+
+Using current remote PR heads fetched after the train started, virtual merge rehearsal from `main` `707dd0a5bc1b85ce8741334ca5dad0614f054961` predicts:
+
+- #10 through #26 currently merge cleanly in sequence.
+- First predicted hard stop is **#27 “Harden signature webhook intake”** with conflicts in 7 paths: `app/(authenticated)/contractors/[id]/page.tsx`, `app/api/webhooks/signature/[provider]/[organizationId]/route.ts`, `docs/PHASE11_REQUIREMENTS_TRACEABILITY.md`, `lib/legal-workflow/reports.ts`, `lib/legal-workflow/signature-service.ts`, `tests/unit/auth-security.test.ts`, and `tests/unit/database-foundation.test.ts`.
+- This rehearsal is volatile because downstream branches are actively changing; re-run immediately before execution.
+
+A second train-control issue requires immediate CTO ruling: the automation is not merely merging bottom-up; it is systematically rewriting downstream PR branches by cherry-pick/rebase. Seventeen of #10–#26 changed head SHA after the initial inventory, and in every checked case the old head is **not** an ancestor of the new head. Example: #10 moved from `a6e7edcffb4064d34cc98318f53bcc5ce01070f7` to `c01b750c830a1f3fa40d2ce080f2207ef7fd5b3f`, whose parent is current `main` `707dd0a5bc1b85ce8741334ca5dad0614f054961`. That is a non-fast-forward branch rewrite, not a merge-only update. It explains the repo-wide validation flood: every rewritten branch triggers fresh push/pull-request validation while exact `main` merge validations remain queued.
+
+If the no-destructive-rebase constraint is strict, the auto-rewrite portion of the train should pause now and switch to merge-only stack maintenance or extraction PRs. If CTO/owner intentionally authorizes non-fast-forward downstream branch maintenance as non-destructive because original commits remain retrievable, that authorization must be explicit and recorded before relying on rewritten heads as canonical lineage.
