@@ -3,10 +3,12 @@
 Evidence-only review package. **No scanner/product/validation code is committed or landed by this proposal.**
 
 - Patch artifact: `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v7-2026-12-17.patch`
-- Patch sha256: `87efadae6ecaaf3a3f4ab7cde257b4c27ceabd6a54f6ba5d7f8723df3cb69d17`
+- Patch sha256: `583496471f8b77ac061727f88f68e8b92c5fe26855175df2f8d7354425563b30`
 - Reviewed base: integration product/validation content at current tip before this evidence commit (through Release Tester `1b2a6b1` plus the unreviewed validation-witness landing `2d3f950e`)
 - Schema after patch: `product-evidence-dependency-scan/v7`
 - Supersedes v3/v4/v5/v6; addresses Pluto canon `f0e429b`, `9fff9ec`, `8fc2f59`, and `6e469617`
+
+This corrective artifact supersedes the initially published v7 hash `87efadae6ecaaf3a3f4ab7cde257b4c27ceabd6a54f6ba5d7f8723df3cb69d17`; the correction strengthens dynamic-import closure before review rather than waiting for a verbatim repro.
 
 ## Scope note — validation-witness legitimacy repair included
 
@@ -31,16 +33,16 @@ This repair is itself validation machinery and requires the same independent pre
 
 ## v7 closure claims beyond v6
 
-1. Dynamically imported local helpers are resolved into the cross-file namespace map: `const helper = await import('./zzv6helper'); helper.loadArtifact(process.env.X)` produces a finding.
+1. Dynamically imported local helpers are resolved into the cross-file namespace map: assigned/awaited imports and inline `(await import('./zzv6helper')).loadArtifact(process.env.X)` both produce findings; unresolved/computed dynamic imports fail closed when they receive environment-controlled validation input.
 2. Process capability aliases are resolved without treating every `process` object as a path input: `const proc=process; const env=proc.env; readFileSync(env.X)` produces a finding.
 3. Nested environment destructuring fails closed: `const { env: { X } } = process; readFileSync(X)` produces a finding.
-4. Constant-folded split evidence paths are detected: `'lane-' + 'evidence/release-tester/probes.json'` produces a filesystem finding.
+4. Constant-folded split evidence paths are detected: direct `'lane-' + 'evidence/...'` and local constant variable/template concatenations produce filesystem findings.
 5. Child-process options objects are no longer misclassified as path inputs: `{ env: process.env }` remains lawful when the executable/arguments themselves are not environment-controlled evidence paths.
 6. Prior v5/v6 closures preserved: transitive static helper chains, unresolved dynamic lane/evidence-adjacent non-code construction, executable surfaces, export/re-export forms, environment spelling forms, granular hash-bound allowances, and legitimate opaque runtime paths outside validation/certification surfaces.
 
 ## Explicit residual limitations
 
-1. Dynamic-import resolution currently covers local statically string-literal imports assigned/awaited into namespace variables; reflection, computed specifiers, dependency injection, package-boundary helpers, and direct inline dynamic-import member calls remain open unless independently probed closed.
+1. Dynamic-import resolution covers local statically string-literal imports assigned/awaited into namespace variables and direct inline member calls; computed/unresolved imports fail closed on validation input. Reflection, dependency injection, promise-chain-only use, and package-boundary helpers remain open unless independently probed closed.
 2. Process/environment analysis remains heuristic source dataflow, not full JavaScript runtime semantics; exotic proxy/getter/rebinding shapes remain open.
 3. Non-code scanning is still not a full shell/Make/YAML evaluator; unresolved lane/evidence-adjacent dynamic construction fails closed rather than emulating all semantics.
 4. Scanner self allowances are pattern-granular but not self-hash-bound.
