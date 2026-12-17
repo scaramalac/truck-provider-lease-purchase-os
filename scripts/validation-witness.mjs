@@ -26,7 +26,7 @@ for (const k of need) if (!args.get(k)) { console.error(`missing --${k}`); proce
 
 const psql = args.get('psql-bin') || process.env.PSQL_BIN || 'psql';
 function sql(db, q) {
-  return execFileSync(psql, ['-h', args.get('host'), '-p', args.get('port'), '-U', args.get('user'), '-d', db, '-tAc', q], { encoding: 'utf8', env: { ...process.env, PGPASSWORD: process.env.PGPASSWORD || 'lpos' } }).trim();
+  return execFileSync(psql, ['-h', args.get('host'), '-p', args.get('port'), '-U', args.get('user'), '-d', db, '-tAc', q], { encoding: 'utf8', env: process.env }).trim();
 }
 
 // interference signatures per pluto doctrine: administrative termination, cancellation,
