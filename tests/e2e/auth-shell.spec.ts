@@ -1,3 +1,4 @@
+import bcrypt from 'bcryptjs';
 import { expect, test, type Page } from '@playwright/test';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
@@ -12,13 +13,13 @@ function ownerPassword() {
   return password;
 }
 
-async function signInOwner(page: Page) {
+async function signInManagementUser(page: Page, email: string, destination: RegExp = /dashboard/) {
   const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(
-    `select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [ownerEmail]
+    `select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [email]
   ));
-  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [ownerEmail]));
+  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
   await page.goto('/login');
-  await page.locator('input[name="email"]').fill(ownerEmail);
+  await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(ownerPassword());
   if (enrollment.rows[0]) {
     await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
@@ -31,7 +32,11 @@ async function signInOwner(page: Page) {
     await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
     await page.getByRole('button', { name: 'Confirm MFA' }).click();
   }
-  await page.waitForURL(/dashboard/);
+  await page.waitForURL(destination);
+}
+
+async function signInOwner(page: Page) {
+  await signInManagementUser(page, ownerEmail);
 }
 
 test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation shell', async ({ page }) => {
@@ -46,6 +51,10 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   }
   await expect(page.getByText('Synthetic data', { exact: false }).first()).toBeVisible();
   await expect(page.getByText('Production enrollment/execution/posting', { exact: false }).first()).toBeVisible();
+  await expect(page.getByText('15% carrier operating-margin target')).toBeVisible();
+  await expect(page.getByText('Carrier operating profit')).toBeVisible();
+  await expect(page.locator('svg.recharts-surface').first()).toBeVisible();
+  await expect(page.getByText('Latest operating KPI evidence')).toBeVisible();
 
   await page.getByRole('link', { name: 'Contractors' }).click();
   await expect(page.getByRole('heading', { name: 'Contractor lifecycle management' })).toBeVisible();
@@ -87,6 +96,16 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
     expect(response?.status()).toBeLessThan(500);
     await expect(page.getByText(/Application error|column .* does not exist/i)).toHaveCount(0);
   }
+});
+
+test('financial controller dashboard does not expose restricted operating KPI values', async ({ page }) => {
+  const controllerEmail = 'synthetic.controller@example.invalid';
+  await systemDb(async (db) => db.query('update users set password_hash=$1 where email=$2', [await bcrypt.hash(ownerPassword(), 10), controllerEmail]));
+  await signInManagementUser(page, controllerEmail);
+  await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
+  await expect(page.getByText('KPI values require operations.kpi.read permission and are not exposed on this dashboard.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open KPI workspace' })).toHaveCount(0);
+  await expect(page.getByText('Median weekly contractor operating earnings')).toHaveCount(0);
 });
 
 test('unauthenticated protected page redirects to login', async ({ page }) => {
