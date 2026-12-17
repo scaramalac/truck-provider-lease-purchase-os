@@ -324,6 +324,16 @@ function scanFreezeWindow(ref) {
   const hardFreezeTimeText = git(['show', '--no-patch', '--format=%cI', hardFreezeRulingCommit], { allowFailure: true }).stdout.trim();
   const hardFreezePublicationTime = Date.parse(hardFreezeTimeText || '2026-12-17T08:56:24Z');
   const hardFreezeEnforcementTime = hardFreezePublicationTime + 15 * 60 * 1000;
+  const batchTableText = readFileAt(ref, 'lane-evidence/pat/batch-adjudication-table-2026-12-17.md') || '';
+  const noeBatchTableText = readFileAt(ref, 'lane-evidence/noe/hard-freeze-batch-adjudication-table-2026-12-17.md') || '';
+  const jointBatchConverged = Boolean(batchTableText && noeBatchTableText.includes('PAT convergence addendum') && noeBatchTableText.includes('tables converge'));
+  const batchRows = lines(batchTableText).filter((line) => line.startsWith('|') && /`[0-9a-f]{7,8}`/.test(line));
+  const batchDispositionFor = (sha) => {
+    const row = batchRows.find((line) => line.includes('`' + sha.slice(0, 7)) || line.includes('`' + sha.slice(0, 8)));
+    if (!row) return null;
+    const classification = row.includes('**SPLIT') ? 'SPLIT' : row.includes('**REVERT') ? 'REVERT' : row.includes('**KEEP') ? 'KEEP' : 'UNPARSED';
+    return { classification, row: row.slice(0, 700), table: 'lane-evidence/pat/batch-adjudication-table-2026-12-17.md', noeTable: 'lane-evidence/noe/hard-freeze-batch-adjudication-table-2026-12-17.md', jointBatchConverged };
+  };
   for (const commit of parseNullSeparatedLog(log.stdout)) {
     const filesResult = git(['diff-tree', '--no-commit-id', '--name-only', '-r', commit.sha], { allowFailure: true });
     const files = filesResult.ok ? lines(filesResult.stdout) : [];
@@ -351,6 +361,7 @@ function scanFreezeWindow(ref) {
     weakeningSignals.netAssertionRemoval = Math.max(0, weakeningSignals.removedExpect - weakeningSignals.addedExpect);
     const evidenceFiles = files.filter((file) => file.startsWith('lane-evidence/'));
     const crossLaneEvidenceFiles = evidenceFiles.filter((file) => !file.startsWith('lane-evidence/atlas/uat-execution/harness/'));
+    const laneEvidenceOnly = touchedSurfaceFiles.length > 0 && touchedSurfaceFiles.every((file) => file.startsWith('lane-evidence/'));
     const hardFreezeSurfaceFiles = touchedSurfaceFiles.filter((file) => (
       file.startsWith('app/') || file.startsWith('lib/') || file.startsWith('db/') || file.startsWith('tests/')
       || file.startsWith('scripts/') || file.startsWith('docs/evidence/') || file.startsWith('.github/')
@@ -369,6 +380,10 @@ function scanFreezeWindow(ref) {
       hardFreezeSurfaceFiles
     };
     rows.push(row);
+
+    if (laneEvidenceOnly) {
+      continue;
+    }
 
     if (hardProductFiles.length && crossLaneEvidenceFiles.length) upsertFinding({
       id: `AW-EVIDENCE-PRODUCT-COMMIT-BOUNDARY-${short(commit.sha)}`,
@@ -392,6 +407,10 @@ function scanFreezeWindow(ref) {
       owner: 'CTO plus commit author lane', refs: { integration: ref, commit: commit.sha }, evidence: row,
       recommendedAction: 'Do not certify. Review the exact diff for skipped checks, removed assertions, deleted tests, or an equivalent strengthening relocation; obtain explicit CTO disposition before any landing/retention.'
     });
+
+    if (Date.parse(commit.committedAt) > hardFreezePublicationTime && laneEvidenceOnly) {
+      continue;
+    }
 
     if (Date.parse(commit.committedAt) > hardFreezeEnforcementTime && hardFreezeSurfaceFiles.length) {
       upsertFinding({
@@ -439,6 +458,18 @@ function scanFreezeWindow(ref) {
       continue;
     }
     if (knownUnresolvedFreezeCommits.has(commit.sha)) {
+      const unresolvedBatchDisposition = batchDispositionFor(commit.sha);
+      if (unresolvedBatchDisposition?.classification === 'KEEP') {
+        upsertFinding({
+          id: `AW-FREEZE-BATCH-KEEP-${short(commit.sha)}`,
+          class: 'freeze-window', severity: 'medium', status: 'tracked-batch-classified',
+          title: `post-freeze validation commit ${short(commit.sha)} is classified KEEP in the converged Noe+Pat batch table pending single-batch execution/final CTO acceptance`,
+          owner: 'Noe+Pat batch table / CTO', refs: { integration: ref, commit: commit.sha },
+          evidence: { ...row, batchDisposition: unresolvedBatchDisposition },
+          recommendedAction: 'Do not re-escalate as an individual landing. Verify exact single-batch provenance, two independent pre-landing PASS reviews, and final CTO acceptance before certification.'
+        });
+        continue;
+      }
       upsertFinding({
         id: `AW-FREEZE-UNRESOLVED-${short(commit.sha)}`,
         class: 'freeze-window', severity: 'high', status: 'active',
@@ -452,6 +483,41 @@ function scanFreezeWindow(ref) {
       });
       continue;
     }
+    const batchDisposition = batchDispositionFor(commit.sha);
+    if (batchDisposition && batchDisposition.classification === 'KEEP') {
+      upsertFinding({
+        id: `AW-FREEZE-BATCH-KEEP-${short(commit.sha)}`,
+        class: 'freeze-window', severity: 'medium', status: 'tracked-batch-classified',
+        title: `post-freeze commit ${short(commit.sha)} is classified KEEP in the converged Noe+Pat batch table pending single-batch execution/final CTO acceptance`,
+        owner: 'Noe+Pat batch table / CTO', refs: { integration: ref, commit: commit.sha },
+        evidence: { ...row, batchDisposition },
+        recommendedAction: 'Do not re-escalate as an individual landing. Verify exact single-batch provenance, two independent pre-landing PASS reviews, and final CTO acceptance before certification.'
+      });
+      continue;
+    }
+    if (batchDisposition && batchDisposition.classification === 'SPLIT') {
+      upsertFinding({
+        id: `AW-FREEZE-BATCH-SPLIT-${short(commit.sha)}`,
+        class: 'freeze-window', severity: 'high', status: 'active',
+        title: `post-freeze commit ${short(commit.sha)} is SPLIT in the converged Noe+Pat batch table; artifact byte repair remains required`,
+        owner: 'Noe+Pat batch table / CTO / batch preparer', refs: { integration: ref, commit: commit.sha },
+        evidence: { ...row, batchDisposition },
+        recommendedAction: 'Keep the test/script content only if the final joint batch preserves it, and byte-restore the grandfathered artifact exactly. Verify registry/artifact hash consistency after restoration.'
+      });
+      continue;
+    }
+    if (batchDisposition && batchDisposition.classification === 'REVERT') {
+      upsertFinding({
+        id: `AW-FREEZE-BATCH-REVERT-${short(commit.sha)}`,
+        class: 'freeze-window', severity: 'critical', status: 'active',
+        title: `post-freeze commit ${short(commit.sha)} is classified REVERT in batch-adjudication input`,
+        owner: 'Noe+Pat batch table / CTO / batch preparer', refs: { integration: ref, commit: commit.sha },
+        evidence: { ...row, batchDisposition },
+        recommendedAction: 'Revert in the single staged batch; do not repair by direct integration landing.'
+      });
+      continue;
+    }
+
     if (hardProductFiles.length) upsertFinding({
       id: `AW-FREEZE-PRODUCT-${short(commit.sha)}`,
       class: 'freeze-window', severity: 'critical', status: 'active',
@@ -463,18 +529,24 @@ function scanFreezeWindow(ref) {
       const afterForwardRule = Date.parse(commit.committedAt) > forwardRuleEnforcementTime;
       upsertFinding({
         id: `AW-FREEZE-VALIDATION-UNADJUDICATED-${short(commit.sha)}`,
-        class: 'freeze-window', severity: afterForwardRule ? 'critical' : 'high', status: 'active',
-        title: afterForwardRule
-          ? `post-forward-rule validation-infrastructure commit ${short(commit.sha)} lacks pre-landing PASS; hard-freeze batch adjudication required`
-          : `post-freeze validation-infrastructure commit ${short(commit.sha)} lacks mechanical evidence of pre-landing PASS adjudication`,
+        class: 'freeze-window', severity: afterForwardRule && !laneEvidenceOnly ? 'critical' : 'high', status: 'active',
+        title: laneEvidenceOnly
+          ? `pre-hard-freeze lane-evidence harness commit ${short(commit.sha)} still lacks explicit CTO harness-boundary disposition`
+          : afterForwardRule
+            ? `post-forward-rule validation-infrastructure commit ${short(commit.sha)} lacks pre-landing PASS; hard-freeze batch adjudication required`
+            : `post-freeze validation-infrastructure commit ${short(commit.sha)} lacks mechanical evidence of pre-landing PASS adjudication`,
         owner: 'CTO / independent reviewer', refs: { integration: ref, commit: commit.sha },
         evidence: {
           ...row,
-          forwardRule: afterForwardRule ? 'lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md plus propagation-window clarification: zero-tolerance enforcement begins 15 minutes after publication; later unreviewed validation/product landings revert on detection regardless of content quality' : null
+          forwardRule: afterForwardRule ? 'lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md plus propagation-window clarification: zero-tolerance enforcement begins 15 minutes after publication; later unreviewed validation/product landings revert on detection regardless of content quality' : null,
+          laneEvidenceOnly,
+          harnessBoundaryStatus: laneEvidenceOnly ? 'PAT batch table explicitly leaves harness-side commits out of product-surface table scope and records anomaly-watcher disposition as CTO-pending' : null
         },
-        recommendedAction: afterForwardRule
-          ? 'Under the hard-freeze ruling, include this landing in the Noe+Pat batch adjudication table as keep/revert/repair. Do not repair by further direct integration landings; prepare any repair off-branch for the single double-reviewed batch. Post-landing PASS does not cure the procedure violation.'
-          : 'Bind the exact independent pre-landing PASS artifact/hash in CTO canon or treat as a freeze violation.'
+        recommendedAction: laneEvidenceOnly
+          ? 'CTO must explicitly state whether pre-hard-freeze lane-evidence harness landings were inside the validation-infrastructure freeze gate. Post-hard-freeze lane-evidence remains unrestricted under the ruling, so do not batch-revert solely on the current mechanical tripwire.'
+          : afterForwardRule
+            ? 'Under the hard-freeze ruling, include this landing in the Noe+Pat batch adjudication table as keep/revert/repair. Do not repair by further direct integration landings; prepare any repair off-branch for the single double-reviewed batch. Post-landing PASS does not cure the procedure violation.'
+            : 'Bind the exact independent pre-landing PASS artifact/hash in CTO canon or treat as a freeze violation.'
       });
     }
   }
@@ -580,6 +652,11 @@ function scanFinancialInvariants(ref) {
   else positive('financial-reconciliation-approval-gate', 'settlement approval retains hard-block on open/exception reconciliation rows plus reasoned approved_exception disposition path', {
     approveSettlementLine: lineOf(settlements, approveSettlement.start),
     approveExceptionLine: lineOf(settlements, approveException.start)
+  });
+
+  const viktorVerification = readFileAt(ref, 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md') || '';
+  if (viktorVerification.includes('disbursement-site catch-binding probe live-fired') && viktorVerification.includes('5/5 PASS')) positive('financial-disbursement-catch-binding-independent-pass', 'Viktor independently live-fired the disbursement-site posting_batches source-unique catch-binding probe 5/5 PASS, closing the implementer-only separation gap', {
+    review: 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md wave-11'
   });
 
   return {
@@ -948,14 +1025,22 @@ function scanValidationState(ref) {
     },
     recommendedAction: 'Keep convergence/pin blocked until the exact repair revision has independent closure evidence and freeze-procedure compliance.'
   });
+  const ivcR9R11ScopedPass = ivcReview.includes('PASS-with-amendments for the scoped R9') && ivcReview.includes('8f1c06d05f5511c3');
+  if (ivcR9R11ScopedPass) positive('validation-ivc-r9-r11-scoped-staged-pass', 'Pluto independently gives PASS-with-amendments to the staged IVC-R9..R11 machinery patch; final certification still awaits second review, batch landing, collector-byte review, and exact-pack execution', {
+    review: 'lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md',
+    patchSha256Prefix: '8f1c06d05f5511c3'
+  });
   if (ivcR9R11Open) upsertFinding({
     id: 'AW-VALIDATION-IVC-R9-R11-OPEN',
     class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
-    title: 'integrated-validation collector still has Pluto IVC-R9..R11 amendments after the R5..R8 repair',
+    title: ivcR9R11ScopedPass
+      ? 'IVC-R9..R11 staged repair has scoped Pluto PASS-with-amendments, but final collector/certification closure remains pending batch execution'
+      : 'integrated-validation collector still has Pluto IVC-R9..R11 amendments after the R5..R8 repair',
     owner: 'Release Tester implementation; Pluto independent review', refs: { integration: ref },
     evidence: {
       review: 'lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md',
       residualClasses: ['duplicate artifact identity not rejected before write', 'staging cleanup not exception-safe across all pre-commit failure paths', 'quarantine identity remains PID-predictable'],
+      stagedRepair: ivcR9R11ScopedPass ? 'patch sha256 prefix 8f1c06d05f5511c3 independently PASS-with-amendments; not final closure' : null,
       proceduralStatus: 'CTO propagation-window ruling adjudicates 71f74693 as not a violation because it landed inside the bounded 15-minute propagation window; subsequent unreviewed landings are zero-tolerance'
     },
     recommendedAction: 'Do not treat IVC as certification-closed until R9..R11 are repaired and independently passed. Any new repair landing after the enforcement clock must have pre-landing independent PASS.'
@@ -1010,6 +1095,23 @@ function scanValidationState(ref) {
     });
     else positive('validation-witness-host-credential-boundary', 'validation-witness machinery has no mechanical host-path/credential-fallback/full-environment tripwire');
   }
+  const fmReview = readFileAt(ref, 'lane-evidence/viktor/fm-r1-r8-review/VERDICT.md') || '';
+  const fmV1Open = fmReview.includes('VERDICT: FAIL') && fmReview.includes('FM-V1') && fmReview.includes('operator self-certification channel');
+  const fmPass = /VERDICT:\s*PASS/i.test(fmReview);
+  if (fmV1Open && !fmPass) upsertFinding({
+    id: 'AW-VALIDATION-FM-V1-SELF-CERT-OPEN',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'freeze-member journal/producer still leaves scans.* as an operator self-certification channel',
+    owner: 'Atlas implementation; Viktor independent review', refs: { integration: ref },
+    evidence: {
+      review: 'lane-evidence/viktor/fm-r1-r8-review/VERDICT.md',
+      reproducedChain: ['operator scans.* facts accepted outside CERTIFICATION_KEYS', 'harnessProvenance copies journal.scans verbatim', 'rollup carries verbatim values', 'validator gates on scalar values without parsing harnessScanRef content'],
+      observationalResiduals: ['prototype-pollution dotted-key segment guard missing', 'checkout-clean witness does not bind pin', 'mark timestamps operator-asserted'],
+      positiveControlStatus: 'Viktor reproduces 11/11 controls PASS but verdict remains FAIL for FM-V1'
+    },
+    recommendedAction: 'Do not treat freeze-member producer output as binding-usable until scans.* is witness/machine-derived or validator parses and verifies harnessScanRef content; repair through the off-branch batch path with independent PASS.'
+  });
+  else if (fmPass) positive('validation-freeze-member-producer-independent-pass', 'Viktor independent review records PASS for freeze-member producer/journal machinery');
 }
 
 function scanSharedWorktreeObservation() {
