@@ -113,3 +113,8 @@
 - WARNING: `noe` entered idle (was active), age 20m, last activity 2026-12-17T09:12:37.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T09:38:25.967Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-17T09:17:36.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
