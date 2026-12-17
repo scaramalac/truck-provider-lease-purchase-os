@@ -77,16 +77,18 @@ No universal latency budget exists in canon yet. The first patch should propose 
 
 Only after Track A measurement, evaluate the following as one small migration batch. These are clearer indexing gaps with bounded write cost:
 
-1. `freight_transactions(organization_id,settlement_statement_id,freight_date)` for statement-detail reads at `app/(authenticated)/settlements/[id]/page.tsx:15` and `app/portal/settlements/[id]/page.tsx:15`.
-2. `escrow_transactions(organization_id,reversal_of_id)` partial where non-null for the duplicate-reversal check at `lib/actions/escrow.ts:552`.
-3. `escrow_interest_postings(organization_id,escrow_transaction_id,posting_type,created_at)` for reversal/payment lookups at `lib/actions/escrow.ts:258-263` and `:565-568`.
+1. `freight_transactions(organization_id,settlement_statement_id,freight_date)` for statement-detail reads at `app/(authenticated)/settlements/[id]/page.tsx:15` and `app/portal/settlements/[id]/page.tsx:15`. The same access shape is also on the posting/reversal write path at `lib/actions/settlements.ts:995-1009` and `:1447`, which raises its priority relative to a read-only detail index.
+2. `journal_entries(organization_id,reversal_of_id,status,created_at desc)` partial where `reversal_of_id is not null` for the recognition-reversal lookup at `lib/actions/settlements.ts:910-912`. This is low-frequency but a clean foreign-key lookup shape.
+3. `escrow_transactions(organization_id,reversal_of_id)` partial where non-null for the duplicate-reversal check at `lib/actions/escrow.ts:552`.
+4. `escrow_interest_postings(organization_id,escrow_transaction_id,posting_type,created_at)` for reversal/payment lookups at `lib/actions/escrow.ts:258-263` and `:565-568`.
 
-Then, only if recency feeds are measured hot at scale:
+Then, only if the corresponding paths are measured hot at scale:
 
-4. `freight_transactions(organization_id,created_at desc,id desc)`;
-5. `settlement_statements(organization_id,created_at desc,id desc)`;
-6. `settlement_lines(organization_id,created_at desc,id desc)`;
-7. `reconciliation_records(organization_id,created_at desc)`.
+5. `freight_transactions(organization_id,contractor_id,contract_instance_id,status,freight_date)` or a partial unassigned-only variant for draft creation at `lib/actions/settlements.ts:106-114`. Because this is a write hot path, measure lock-time/write amplification as well as read latency; do not add it solely from static shape.
+6. `freight_transactions(organization_id,created_at desc,id desc)`;
+7. `settlement_statements(organization_id,created_at desc,id desc)`;
+8. `settlement_lines(organization_id,created_at desc,id desc)`;
+9. `reconciliation_records(organization_id,created_at desc)`.
 
 The recency indexes should not be justified from the current small synthetic smoke alone. They are scale-sensitive list endpoints and need the larger fixture evidence.
 

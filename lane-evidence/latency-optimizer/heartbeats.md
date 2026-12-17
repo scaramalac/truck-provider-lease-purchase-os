@@ -1,3 +1,4 @@
 # Latency Optimizer heartbeats
 
 - 2026-12-17T06:45Z — resumed lane at integration `d98fa373`; CTO freeze/cadence canon reread. Completed migration-chain explicit-index regression replay (0 missing/changed, 29 net effective additions), settlement/escrow/audit/journal hot-path matrix, and CI runtime analysis from three green validate runs. Evidence drafts written under `lane-evidence/latency-optimizer/`; preparing evidence-only publish. No product-code files touched.
+- 2026-12-17T07:52Z — second-pass settlement mutation/write-path audit completed. Result: core duplicate/overlap/approval/posting checks are largely covered, while the existing `freight_transactions.settlement_statement_id` gap is confirmed to affect posting/reversal writes as well as detail reads; two bounded candidates added (`journal_entries.reversal_of_id`, plus measurement-gated draft freight selection). `index-gap-analysis.md` and `optimization-proposals.md` updated; no product-code files touched.

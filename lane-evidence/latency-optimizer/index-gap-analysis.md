@@ -155,6 +155,28 @@ The general-ledger export at `app/api/finance/general-ledger.csv/route.ts:11-21`
 
 **Verdict:** **structural aggregation/reporting problem**, not a simple missing btree. Candidate designs are a covering index, a pre-aggregated balance table/materialization, or a rewritten reporting query. These are post-freeze design items and need `EXPLAIN (ANALYZE, BUFFERS)` evidence on lifecycle-scale and larger synthetic fixtures.
 
+### 3.6 Settlement mutation/write-path hot surface
+
+The first pass above emphasized page reads. A second static pass over settlement mutations shows stronger coverage in several correctness-critical paths, but it also reinforces the freight-statement gap and adds two write-path candidates.
+
+| Query/action | Pattern | Existing coverage | Verdict |
+|---|---|---|---|
+| duplicate/reissue statement check, `lib/actions/settlements.ts:79-85` | org + contractor + exact period + source-reference prefix | foundation unique `(organization_id,contractor_id,period_start,period_end,source_reference)` at `db/migrations/0001_foundation.sql:859` | **covered** |
+| overlapping-period precheck, `lib/actions/settlements.ts:87-94` | active org/contractor overlapping date range | exclusion constraint on org, contractor, daterange re-created at `db/migrations/0244_protected_floor_lifecycle_repair.sql:235-244` | **covered** |
+| draft freight selection, `lib/actions/settlements.ts:106-114` | org + contractor + contract + approved status + date range + unassigned-only, ordered by freight date | existing window index is `(organization_id,contractor_id,freight_date,status)` at `db/migrations/0041_settlement_freight_contract_reconciliation.sql:39-40`; it helps contractor/date but not contract equality, status ordering, or unassigned-only selectivity | **partial; write-path scale candidate** |
+| ancillary authorized-charge selection, `lib/actions/settlements.ts:171-186` | org + contractor + authorized status + service-date range/order | contractor/service-date index at `db/migrations/0069_performance_indexes.sql:54-58`; status is residual but date ordering is supported | **mostly covered** |
+| open protected-floor deferral sweep, `lib/actions/settlements.ts:195-205` | org + contractor open balances ordered by deferral creation | contractor/created index at `db/migrations/0242_protected_floor_waterfall.sql:59-62` plus deferral-event index at `:94-98` | **covered** |
+| approval-time staging-line validation, `lib/actions/settlements.ts:401-418` | org + statement + line type | statement-leading settlement-line index at `db/migrations/0069_performance_indexes.sql:11-12` | **covered** |
+| approval-time premature recoupment check, `lib/actions/settlements.ts:420-433` | org + statement + event type plus anti-exists reversal | statement index at `db/migrations/0242_protected_floor_waterfall.sql:96-98` and reversal index at `db/migrations/0246_pfres_erratum_pairing_ordering_activation.sql:52-54` | **covered** |
+| unresolved reconciliation check, `lib/actions/settlements.ts:437-442` | org + statement + open/exception status | exact leading statement index at `db/migrations/0043_reconciliation_settlement_linkage.sql:11` | **covered** |
+| posting-time settlement-line load, `lib/actions/settlements.ts:1265` | org + statement | exact statement-line index | **covered** |
+| posting-time freight state transition, `lib/actions/settlements.ts:1447`; reversal-time reopen at `lib/actions/settlements.ts:995-1009` | update rows by org + settlement_statement_id | no index on `freight_transactions.settlement_statement_id` | **uncovered; same gap as detail reads but on write path** |
+| ancillary recognition reversal lookup, `lib/actions/settlements.ts:910-912` | org + journal `reversal_of_id` + posted status ordered by created_at | existing journal-entry indexes at `db/migrations/0069_performance_indexes.sql:14-18` are org/date/status shaped; no reversal-of index | **uncovered; low-frequency but clear FK lookup gap** |
+| purchase installment state load, `lib/lifecycle/purchase-payment-allocation.ts:62-99` | installments by org+schedule ordered by installment number; applications by payment event | implicit unique `(organization_id,purchase_schedule_id,installment_number)` at `db/migrations/0033_contractor_equipment_ownership_lifecycle.sql:170`; application unique/index shapes at `db/migrations/0234_purchase_settlement_payment_linkage.sql:414-423` | **covered** |
+| unreconciled purchase-payment probe, `lib/lifecycle/purchase-payment-allocation.ts:121-137` | payment events by org+schedule plus anti-exists applications | schedule/date payment index at `db/migrations/0069_performance_indexes.sql:36-40` and payment-event-leading application uniqueness at `db/migrations/0234_purchase_settlement_payment_linkage.sql:414` | **covered** |
+
+The highest-value additional write-path design is therefore not a broad settlement-write index program. It is the same missing `freight_transactions(organization_id,settlement_statement_id,...)` shape already identified for detail reads, plus a narrowly scoped draft-selection index if larger tenants accumulate substantial historical freight per contractor/period.
+
 ## 4. Highest-confidence gaps, ranked
 
 ### P0 — directly tied to the CTO-acknowledged `/settlements` hotspot
@@ -166,27 +188,29 @@ The general-ledger export at `app/api/finance/general-ledger.csv/route.ts:11-21`
 ### P1 — clear hot-path missing indexes
 
 4. `freight_transactions` statement detail: add/design `(organization_id,settlement_statement_id,freight_date)` for `app/(authenticated)/settlements/[id]/page.tsx:15` and `app/portal/settlements/[id]/page.tsx:15`.
-5. `freight_transactions` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:24`.
-6. `settlement_statements` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:25-29`.
-7. `settlement_lines` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:30`; optionally extend/replace statement-line index with `(organization_id,settlement_statement_id,created_at)` for detail ordering if measurement justifies it.
-8. `escrow_transactions.reversal_of_id`: add/design partial `(organization_id,reversal_of_id)` where non-null for `lib/actions/escrow.ts:552`.
-9. `escrow_interest_postings` by transaction: add/design `(organization_id,escrow_transaction_id,posting_type,created_at)` for `lib/actions/escrow.ts:565-568` and the interest-payment join at `:258-263`.
+5. `freight_transactions` draft-selection write path: evaluate `(organization_id,contractor_id,contract_instance_id,status,freight_date)` or a partial unassigned-only variant for `lib/actions/settlements.ts:106-114`; choose partial vs non-partial only after measuring update/write amplification.
+6. `journal_entries.reversal_of_id`: evaluate partial `(organization_id,reversal_of_id,status,created_at desc)` where non-null for `lib/actions/settlements.ts:910-912`.
+7. `freight_transactions` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:24`.
+8. `settlement_statements` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:25-29`.
+9. `settlement_lines` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:30`; optionally extend/replace statement-line index with `(organization_id,settlement_statement_id,created_at)` for detail ordering if measurement justifies it.
+10. `escrow_transactions.reversal_of_id`: add/design partial `(organization_id,reversal_of_id)` where non-null for `lib/actions/escrow.ts:552`.
+11. `escrow_interest_postings` by transaction: add/design `(organization_id,escrow_transaction_id,posting_type,created_at)` for `lib/actions/escrow.ts:565-568` and the interest-payment join at `:258-263`.
 
 ### P2 — ordering refinements and selective-report indexes
 
-10. Org-wide escrow transaction feed: extend/design `(organization_id,transaction_date desc,sequence_number desc)` for `app/(authenticated)/escrow-reserves/page.tsx:29-33`; evaluate replacing rather than duplicating `escrow_transactions_org_date_idx`.
-11. Org-wide escrow interest periods: `(organization_id,period_end desc)` for `app/(authenticated)/escrow-reserves/page.tsx:35`.
-12. Contractor statement CSV: `(organization_id,contractor_id,period_end desc)` or a combined `(period_end desc,period_start desc)` shape for `app/portal/statement.csv/route.ts:10`.
-13. Reconciliation recency feed: `(organization_id,created_at desc)` for `app/(authenticated)/settlements/page.tsx:31` and escrow-flavored reconciliation feeds.
-14. Entity-filtered audit search: evaluate `(organization_id,entity_type,created_at desc)`; do not add blindly because `entity_id` lookups already use the existing shape.
-15. Audit date filters: rewrite date predicates to half-open timestamp ranges rather than `created_at::date` comparisons; evaluate before adding indexes.
-16. Action contains-search: prefer exact action selection or a controlled trigram index design if free-text contains-search is a real operator requirement.
+12. Org-wide escrow transaction feed: extend/design `(organization_id,transaction_date desc,sequence_number desc)` for `app/(authenticated)/escrow-reserves/page.tsx:29-33`; evaluate replacing rather than duplicating `escrow_transactions_org_date_idx`.
+13. Org-wide escrow interest periods: `(organization_id,period_end desc)` for `app/(authenticated)/escrow-reserves/page.tsx:35`.
+14. Contractor statement CSV: `(organization_id,contractor_id,period_end desc)` or a combined `(period_end desc,period_start desc)` shape for `app/portal/statement.csv/route.ts:10`.
+15. Reconciliation recency feed: `(organization_id,created_at desc)` for `app/(authenticated)/settlements/page.tsx:31` and escrow-flavored reconciliation feeds.
+16. Entity-filtered audit search: evaluate `(organization_id,entity_type,created_at desc)`; do not add blindly because `entity_id` lookups already use the existing shape.
+17. Audit date filters: rewrite date predicates to half-open timestamp ranges rather than `created_at::date` comparisons; evaluate before adding indexes.
+18. Action contains-search: prefer exact action selection or a controlled trigram index design if free-text contains-search is a real operator requirement.
 
 ### P3 — structural reporting designs, not first index patch
 
-17. Escrow full-tenant balance rollup: measure whether `(organization_id,escrow_account_id) include (principal_effect_cents,interest_effect_cents)` yields index-only scans, or whether a maintained balance rollup is the correct design.
-18. Journal balance aggregation: benchmark covering index vs pre-aggregated reporting model. Do not treat the 52.54ms synthetic smoke number as proof of a production incident; it is a relative hot-spot signal under the documented small synthetic scale.
-19. Classification candidate scan: if legacy-classification review remains common, design a selective provenance/recency index or a dedicated queue table rather than repeatedly scanning charge events.
+19. Escrow full-tenant balance rollup: measure whether `(organization_id,escrow_account_id) include (principal_effect_cents,interest_effect_cents)` yields index-only scans, or whether a maintained balance rollup is the correct design.
+20. Journal balance aggregation: benchmark covering index vs pre-aggregated reporting model. Do not treat the 52.54ms synthetic smoke number as proof of a production incident; it is a relative hot-spot signal under the documented small synthetic scale.
+21. Classification candidate scan: if legacy-classification review remains common, design a selective provenance/recency index or a dedicated queue table rather than repeatedly scanning charge events.
 
 ## 5. Required post-freeze measurement protocol
 
