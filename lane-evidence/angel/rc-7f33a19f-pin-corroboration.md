@@ -89,3 +89,13 @@ Verification queue updated: (1) arsen 0248 — verify rename guard + exact auto-
 **Anomaly flagged (hygiene, not defect)**: canonical `lease_purchase_os` carries the canonical constraint name but NO 0248 migration row (rebuilt 22:10 UTC pre-0248, constraint renamed out-of-band). Fixture-state noise consistent with rob's canonical-name-collision hygiene note — final binding run must provision fresh, never reuse canonical.
 
 **Re-pin watch**: repair is landed and convergently verified; remaining pre-repin gates per ruling: fresh heavy validation at repair tip (cloud per `88d16cec`), then CTO cuts re-pin, binding run executes once at final pin. Atlas's dress rehearsal at `7f33a19f` retains harness value only.
+
+## CYCLE 2026-12-17 ~05:15 UTC — error-identity probe replicated; 0248 verification arc COMPLETE
+
+**Independent replication of the decisive live-binding proof** (viktor's claim, verified bit-for-bit): on fresh scratch clone `lpos_angel_23505probe` (template `lpos_pablo_verify`, pre-repair), applied migration 0248 exactly as committed, forced a real duplicate `(organization_id, legal_entity_id, source_type, source_reference)` insert with own fixtures → error surfaced `code=23505`, **`constraint=posting_batches_source_unique`**. The exact catch comparison `pgError.code==='23505' && pgError.constraint==='posting_batches_source_unique'` evaluates TRUE — the binding is live end-to-end, not just catalog-present. Scratch dropped; no residue. (Process honesty: first probe attempt hit migration-0018 trigger requiring preparer/approver for posted batches — fixture corrected to draft status, constraint fires regardless.)
+
+**Verification separation now complete on 0248**: arsen implemented; viktor `3796ea97` verified PASS live (idempotency re-application, catalog def, forced-23505 catch-truth at both sites, arsen suite 4/4 in 81s); noe fresh-chain 4/4 on cloud VM; angel independent catalog + migration-fire + error-identity replication; alva/pat convergent independent passes. Executor/verifier separation held.
+
+**CI-red correctly diagnosed as registry drift, not repair** (alva `f10b6c7c` + viktor + noe convergent x3): gate-c scan hashes drifted +1/+2 lines after `4303c9e`/`19517ea` — mechanical re-pin `29b0792`/`95a40e7` deduped in `0abe692`. Scanner evasion classes closed in `ee9e9d5` (unresolved inputs fail-closed, alias detection, expression-sha-bound dynamic exceptions); OBS-V-MATRIX-1 module-const shadowing residual open but narrow.
+
+**Remaining pre-repin gates unchanged**: fresh heavy validation at repair tip (cloud per `88d16cec`) → CTO re-pin cut → binding run once at final pin, with disbursement-site live collision coverage per pluto narrowing + noe `c2aef127`. Rehearsal-substitution flags armed.
