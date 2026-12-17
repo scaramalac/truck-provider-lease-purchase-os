@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
 import { cancelSyntheticSignatureEnvelope, declineSyntheticEnvelopeRecipient, expireEmbeddedSigningSessions, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
-import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
+import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, reconcileSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
 import { firstOrganization, firstUser } from './helpers';
 import { createGeneratedSignatureFixture } from './legal-signature-fixture';
@@ -73,6 +73,61 @@ describe('Phase 11 lifecycle exception operations', () => {
         [organizationId,envelope.signatureEnvelopeId,contractorRecipient.id,contractorRecipient.signatory_id,`direct-terminal-${Date.now()}`]
       )).rejects.toThrow(/terminal/);
     });
+  });
+
+  it('locks envelope document membership and hashes after preparation and terminal outcomes', async () => {
+    const organizationId = await firstOrganization();
+    const setup = await systemDb(async (db) => {
+      const fixture = await createGeneratedSignatureFixture(db, organizationId);
+      const envelope = await envelopeForFixture(db, organizationId, fixture);
+      const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
+      await recordPackageIntent(db, {
+        organizationId,
+        signatureRequestId: envelope.signatureRequestId,
+        signatoryId: contractorRecipient.signatory_id,
+        documentInstanceIds: [fixture.required_document_instance_id],
+        typedLegalName: 'Synthetic Contractor Signer',
+        affirmativePackageIntent: true,
+        identityAssertion: true,
+        intentTextVersion: 'synthetic-package-intent-v1',
+        authenticationMethod: 'contractor_portal_authenticated_session',
+        actorType: 'contractor'
+      });
+      await createEmbeddedSigningSession(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId, signatureEnvelopeRecipientId: contractorRecipient.id, contractorId: fixture.contractor_id });
+      const evidence = await db.query<{ id: string; status: string; other_document_id: string }>(
+        `select sed.id,se.status,other.id other_document_id
+           from signature_envelope_documents sed
+           join signature_envelopes se on se.id=sed.signature_envelope_id and se.organization_id=sed.organization_id
+           join legal_required_document_instances other on other.organization_id=sed.organization_id and other.workflow_instance_id=se.workflow_instance_id and other.id<>sed.required_document_instance_id
+          where sed.organization_id=$1 and sed.signature_envelope_id=$2 limit 1`,
+        [organizationId,envelope.signatureEnvelopeId]
+      );
+      expect(evidence.rows[0]!.status).toBe('sent');
+      return { envelopeId: envelope.signatureEnvelopeId, envelopeDocumentId: evidence.rows[0]!.id, otherDocumentId: evidence.rows[0]!.other_document_id };
+    });
+
+    const insertAttempt = () => systemDb(async (db) => db.query(
+      `insert into signature_envelope_documents(organization_id,signature_envelope_id,required_document_instance_id,document_hash)
+       values($1,$2,$3,repeat('e',64))`,
+      [organizationId,setup.envelopeId,setup.otherDocumentId]
+    ));
+    await expect(insertAttempt()).rejects.toThrow(/immutable after envelope preparation/);
+    await expect(systemDb(async (db) => db.query(
+      `update signature_envelope_documents set document_hash=repeat('f',64) where organization_id=$1 and id=$2`,
+      [organizationId,setup.envelopeDocumentId]
+    ))).rejects.toThrow(/immutable after envelope preparation/);
+    await expect(systemDb(async (db) => db.query(
+      `delete from signature_envelope_documents where organization_id=$1 and id=$2`,
+      [organizationId,setup.envelopeDocumentId]
+    ))).rejects.toThrow(/immutable after envelope preparation/);
+
+    await systemDb(async (db) => cancelSyntheticSignatureEnvelope(db, { organizationId, signatureEnvelopeId: setup.envelopeId, reason: 'terminal immutability regression' }));
+    await expect(insertAttempt()).rejects.toThrow(/immutable after envelope preparation/);
+    const preserved = await systemDb(async (db) => db.query<{ count: string; hashes: string }>(
+      `select count(*)::text count,count(distinct document_hash)::text hashes from signature_envelope_documents where organization_id=$1 and signature_envelope_id=$2`,
+      [organizationId,setup.envelopeId]
+    ));
+    expect(preserved.rows[0]).toMatchObject({ count: '1', hashes: '1' });
   });
 
   it('cancels an incomplete synthetic package without touching completed evidence', async () => {
@@ -200,6 +255,117 @@ describe('Phase 11 lifecycle exception operations', () => {
       })).rejects.toThrow(/terminal envelope/);
       const recipientState = await db.query<{ status: string }>(`select status from signature_envelope_recipients where organization_id=$1 and id=$2`, [organizationId,contractorRecipient.id]);
       expect(recipientState.rows[0]!.status).not.toBe('signed');
+    });
+  });
+
+  it('serializes concurrent decline and completion so terminal state cannot be resurrected', async () => {
+    const organizationId = await firstOrganization();
+    const setup = await systemDb(async (db) => {
+      const fixture = await createGeneratedSignatureFixture(db, organizationId);
+      await recordAffirmativeElectronicConsent(db, {
+        organizationId,
+        contractorId: fixture.contractor_id,
+        consentDocumentVersion: 'synthetic-consent-v1',
+        typedLegalName: 'Synthetic Contractor Signer',
+        affirmativeConsent: true,
+        affirmativeIntent: true,
+        identityAssertion: true
+      });
+      const recipients = [{ key: 'contractor', role: 'contractor', fullName: 'Synthetic Contractor Signer', email: 'contractor-single@example.invalid', signingOrder: 1, authenticationLevel: 'standard' as const }];
+      const envelope = await createNonproductionSignatureEnvelope(db, {
+        organizationId,
+        workflowInstanceId: fixture.workflow_instance_id,
+        requestType: 'synthetic_preview',
+        provider: 'synthetic',
+        signingMode: 'embedded',
+        documentInstanceIds: [fixture.required_document_instance_id],
+        recipients,
+        fields: [{ documentKey: fixture.required_document_instance_id, recipientKey: 'contractor', fieldType: 'signature' as const, pageNumber: 1, xPosition: 72, yPosition: 72, width: 180, height: 32, required: true }]
+      });
+      const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
+      await recordPackageIntent(db, {
+        organizationId,
+        signatureRequestId: envelope.signatureRequestId,
+        signatoryId: contractorRecipient.signatory_id,
+        documentInstanceIds: [fixture.required_document_instance_id],
+        typedLegalName: 'Synthetic Contractor Signer',
+        affirmativePackageIntent: true,
+        identityAssertion: true,
+        intentTextVersion: 'synthetic-package-intent-v1',
+        authenticationMethod: 'contractor_portal_authenticated_session',
+        actorType: 'contractor'
+      });
+      const session = await createEmbeddedSigningSession(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId, signatureEnvelopeRecipientId: contractorRecipient.id, contractorId: fixture.contractor_id });
+      return { fixture, envelope, contractorRecipient, session };
+    });
+
+    const results = await Promise.allSettled([
+      systemDb(async (db) => declineSyntheticEnvelopeRecipient(db, {
+        organizationId,
+        signatureEnvelopeId: setup.envelope.signatureEnvelopeId,
+        signatureEnvelopeRecipientId: setup.contractorRecipient.id,
+        reason: 'concurrent contractor decline',
+        actorType: 'contractor',
+        contractorId: setup.fixture.contractor_id
+      })),
+      systemDb(async (db) => completeSyntheticEmbeddedSession(db, {
+        organizationId,
+        embeddedSigningSessionId: setup.session.embeddedSigningSessionId,
+        typedLegalName: 'Synthetic Contractor Signer',
+        affirmativeSignatureIntent: true,
+        identityAssertion: true,
+        contractorId: setup.fixture.contractor_id,
+        actorType: 'contractor'
+      }))
+    ]);
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
+    expect(results.filter((result) => result.status === 'rejected')).toHaveLength(1);
+
+    const finalState = await systemDb(async (db) => db.query<{ envelope_status: string; recipient_status: string }>(
+      `select se.status envelope_status,ser.status recipient_status
+         from signature_envelopes se join signature_envelope_recipients ser on ser.signature_envelope_id=se.id and ser.organization_id=se.organization_id
+        where se.organization_id=$1 and se.id=$2 and ser.id=$3`,
+      [organizationId,setup.envelope.signatureEnvelopeId,setup.contractorRecipient.id]
+    ));
+    if (results[0]!.status === 'fulfilled') {
+      expect(finalState.rows[0]).toMatchObject({ envelope_status: 'declined', recipient_status: 'declined' });
+    } else {
+      expect(finalState.rows[0]).toMatchObject({ envelope_status: 'completed', recipient_status: 'signed' });
+    }
+  });
+
+  it('does not allow direct provider reconciliation to regress a terminal envelope and completes reconciliation evidence', async () => {
+    const organizationId = await firstOrganization();
+    await systemDb(async (db) => {
+      const fixture = await createGeneratedSignatureFixture(db, organizationId);
+      const envelope = await envelopeForFixture(db, organizationId, fixture);
+      const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
+      await declineSyntheticEnvelopeRecipient(db, {
+        organizationId,
+        signatureEnvelopeId: envelope.signatureEnvelopeId,
+        signatureEnvelopeRecipientId: contractorRecipient.id,
+        reason: 'terminal reconciliation protection test',
+        actorType: 'contractor',
+        contractorId: fixture.contractor_id
+      });
+      const providerState = await reconcileSignatureEnvelope(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId });
+      expect(providerState.providerEnvelope?.status).toBe('created');
+      const evidence = await db.query<{ envelope_status: string; run_status: string; mismatch_type: string; completed: boolean }>(
+        `select se.status envelope_status,rr.status run_status,rr.mismatch_type,(rr.completed_at is not null) completed
+           from signature_envelopes se join signature_reconciliation_runs rr on rr.signature_envelope_id=se.id and rr.organization_id=se.organization_id
+          where se.organization_id=$1 and se.id=$2 order by rr.started_at desc limit 1`,
+        [organizationId,envelope.signatureEnvelopeId]
+      );
+      expect(evidence.rows[0]).toMatchObject({ envelope_status: 'declined', run_status: 'mismatch', mismatch_type: 'provider_conflicts_with_terminal_state', completed: true });
+
+      await db.query(`update signature_envelopes set provider_envelope_id=$3 where organization_id=$1 and id=$2`, [organizationId,envelope.signatureEnvelopeId,`synthetic-missing-${envelope.signatureEnvelopeId}`]);
+      const providerError = await reconcileSignatureEnvelope(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId });
+      expect(providerError.reconciliationStatus).toBe('provider_error');
+      const errorEvidence = await db.query<{ run_status: string; mismatch_type: string; completed: boolean }>(
+        `select status run_status,mismatch_type,(completed_at is not null) completed from signature_reconciliation_runs where organization_id=$1 and signature_envelope_id=$2 order by started_at desc limit 1`,
+        [organizationId,envelope.signatureEnvelopeId]
+      );
+      expect(errorEvidence.rows[0]).toMatchObject({ run_status: 'provider_error', mismatch_type: 'provider_reconciliation_error', completed: true });
     });
   });
 

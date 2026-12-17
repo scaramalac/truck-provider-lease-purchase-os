@@ -18,5 +18,5 @@ export async function GET() {
       ...payments.rows.map((row) => [row.payment_date, row.amount_cents, row.principal_cents, row.interest_cents, row.fee_cents, row.source_reference])
     ];
   });
-  return new Response(rowsToCsv(rows), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="synthetic-contractor-account-statement.csv"', 'x-content-type-options': 'nosniff' } });
+  return new Response(rowsToCsv(rows), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="synthetic-contractor-account-statement.csv"', 'cache-control': 'private,no-store', 'x-content-type-options': 'nosniff' } });
 }

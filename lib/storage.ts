@@ -1,4 +1,6 @@
 import crypto from 'crypto';
+import { createReadStream } from 'node:fs';
+import type { Readable } from 'node:stream';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -64,6 +66,8 @@ export type StoredObject = {
 export interface PrivateObjectStorageBackend {
   putObject(organizationId: string, bytes: Buffer): Promise<StoredObject>;
   getObject(storageKey: string): Promise<Buffer>;
+  createObjectReadStream(storageKey: string): Readable;
+  deleteUncommittedObject(storageKey: string, expectedSha256: string): Promise<void>;
 }
 
 class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
@@ -80,11 +84,27 @@ class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
     };
   }
 
-  async getObject(storageKey: string): Promise<Buffer> {
+  private objectPath(storageKey: string) {
     const normalized = path.normalize(storageKey).replace(/^([.][.][/\\])+/, '');
     const fullPath = path.join(/* turbopackIgnore: true */ storageRoot, normalized);
     if (!fullPath.startsWith(storageRoot)) throw new Error('Invalid document storage key');
-    return fs.readFile(fullPath);
+    return fullPath;
+  }
+
+  async getObject(storageKey: string): Promise<Buffer> {
+    return fs.readFile(this.objectPath(storageKey));
+  }
+
+  createObjectReadStream(storageKey: string): Readable {
+    return createReadStream(this.objectPath(storageKey));
+  }
+
+  async deleteUncommittedObject(storageKey: string, expectedSha256: string): Promise<void> {
+    const objectPath = this.objectPath(storageKey);
+    const bytes = await fs.readFile(objectPath);
+    const actualSha256 = crypto.createHash('sha256').update(bytes).digest('hex');
+    if (actualSha256 !== expectedSha256) throw new Error('Uncommitted object cleanup integrity mismatch');
+    await fs.rm(objectPath);
   }
 }
 
@@ -102,4 +122,20 @@ export async function storeDocumentBytes(organizationId: string, bytes: Buffer) 
 
 export async function readDocumentBytes(storageKey: string) {
   return getPrivateObjectStorageBackend().getObject(storageKey);
+}
+
+export function createDocumentObjectReadStream(storageKey: string) {
+  return getPrivateObjectStorageBackend().createObjectReadStream(storageKey);
+}
+
+export async function deleteUncommittedDocumentObject(storageKey: string, expectedSha256: string) {
+  return getPrivateObjectStorageBackend().deleteUncommittedObject(storageKey, expectedSha256);
+}
+
+export async function hashDocumentObject(storageKey: string) {
+  const hash = crypto.createHash('sha256');
+  for await (const chunk of createDocumentObjectReadStream(storageKey)) {
+    hash.update(chunk);
+  }
+  return hash.digest('hex');
 }

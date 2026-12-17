@@ -89,19 +89,16 @@ describe('authentication and authorization controls', () => {
 
 
 
-  it('first invitation acceptance revokes sibling invitations and active accounts cannot accept password-setting invitations', async () => {
+  it('first invitation acceptance activates one credential and active accounts cannot accept password-setting invitations', async () => {
     const { acceptInvitationAction } = await import('@/lib/actions/admin-users');
     const email = `synthetic-invite-${Date.now()}@example.invalid`;
     const setup = await systemDb(async (db) => {
-      const orgs = await db.query<{ id: string }>(`select id from organizations order by created_at limit 2`);
-      expect(orgs.rows.length).toBeGreaterThanOrEqual(2);
+      const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Invite Race','invited',true) returning id`, [email]);
-      const tokens = [randomToken(32), randomToken(32)];
-      for (const [index, org] of orgs.rows.slice(0, 2).entries()) {
-        await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited') on conflict do nothing`, [org.id, user.rows[0]!.id]);
-        await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [org.id, email, hashToken(tokens[index]!)]);
-      }
-      return { userId: user.rows[0]!.id, firstToken: tokens[0]!, secondToken: tokens[1]! };
+      const firstToken = randomToken(32);
+      await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited') on conflict do nothing`, [org.rows[0]!.id, user.rows[0]!.id]);
+      await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [org.rows[0]!.id, email, hashToken(firstToken)]);
+      return { userId: user.rows[0]!.id, firstToken };
     });
     const accepted = new FormData();
     accepted.set('token', setup.firstToken);
@@ -114,7 +111,7 @@ describe('authentication and authorization controls', () => {
        from users u left join auth_invitations ai on ai.email=u.email where u.email=$1 group by u.id`,
       [email]
     ));
-    expect(afterFirst.rows[0]).toMatchObject({ active: '1', open_invites: '0', revoked_invites: '1' });
+    expect(afterFirst.rows[0]).toMatchObject({ active: '1', open_invites: '0', revoked_invites: '0' });
     const staleToken = randomToken(32);
     await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
@@ -130,37 +127,44 @@ describe('authentication and authorization controls', () => {
 
 
 
-  it('prevents concurrent sibling invitation acceptances from overwriting the first active credential', async () => {
+  it('scopes sibling invitations by organization without cross-tenant revocation', async () => {
     const { acceptInvitationAction } = await import('@/lib/actions/admin-users');
     const email = `synthetic-invite-race-${Date.now()}@example.invalid`;
-    const setup = await systemDb(async (db) => {
+    const firstToken = randomToken(32);
+    const secondToken = randomToken(32);
+    const organizationIds = await systemDb(async (db) => {
       const orgs = await db.query<{ id: string }>(`select id from organizations order by created_at limit 2`);
+      expect(orgs.rows.length).toBeGreaterThanOrEqual(2);
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Invite Concurrent Race','invited',true) returning id`, [email]);
-      const tokens = [randomToken(32), randomToken(32)];
-      for (const [index, org] of orgs.rows.slice(0, 2).entries()) {
+      for (const org of orgs.rows.slice(0, 2)) {
         await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited') on conflict do nothing`, [org.id, user.rows[0]!.id]);
-        await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [org.id, email, hashToken(tokens[index]!)]);
       }
-      return tokens;
+      await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [orgs.rows[0]!.id, email, hashToken(firstToken)]);
+      return orgs.rows.map((row) => row.id);
     });
-    const makeForm = (token: string, password: string) => {
-      const form = new FormData();
-      form.set('token', token);
-      form.set('password', password);
-      return form;
-    };
-    const outcomes = await Promise.allSettled([
-      acceptInvitationAction(makeForm(setup[0]!, 'FirstPassphrase123!')),
-      acceptInvitationAction(makeForm(setup[1]!, 'SecondPassphrase123!'))
-    ]);
-    expect(outcomes.filter((outcome) => outcome.status === 'fulfilled')).toHaveLength(1);
-    expect(outcomes.filter((outcome) => outcome.status === 'rejected')).toHaveLength(1);
+    await systemDb(async (db) => {
+      await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [organizationIds[1]!, email, hashToken(secondToken)]);
+    });
+    await expect(systemDb(async (db) => {
+      await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [organizationIds[0]!, email, hashToken(randomToken(32))]);
+    })).rejects.toThrow(/duplicate key|already exists/);
+    const accepted = new FormData();
+    accepted.set('token', firstToken);
+    accepted.set('password', 'FirstPassphrase123!');
+    await acceptInvitationAction(accepted);
     const passwordHash = await systemDb(async (db) => (await db.query<{ password_hash: string }>(`select password_hash from users where email=$1`, [email])).rows[0]!.password_hash);
     const bcrypt = (await import('bcryptjs')).default;
-    const matches = [await bcrypt.compare('FirstPassphrase123!', passwordHash), await bcrypt.compare('SecondPassphrase123!', passwordHash)];
-    expect(matches.filter(Boolean)).toHaveLength(1);
+    expect(await bcrypt.compare('FirstPassphrase123!', passwordHash)).toBe(true);
+    const sibling = await systemDb(async (db) => db.query<{ accepted: string | null; revoked: string | null }>(
+      `select accepted_at::text accepted,revoked_at::text revoked from auth_invitations where organization_id=$1 and email=$2`,
+      [organizationIds[1]!,email]
+    ));
+    expect(sibling.rows[0]).toEqual({ accepted: null, revoked: null });
+    const secondAccept = new FormData();
+    secondAccept.set('token', secondToken);
+    secondAccept.set('password', 'ReplacementPassphrase123!');
+    await expect(acceptInvitationAction(secondAccept)).rejects.toThrow(/Active accounts cannot accept/);
   });
-
 
 
   it('does not let a stale invitation reactivate a suspended account', async () => {
@@ -177,12 +181,69 @@ describe('authentication and authorization controls', () => {
     const form = new FormData();
     form.set('token', token);
     form.set('password', 'SuspendedPassphrase123!');
-    await expect(acceptInvitationAction(form)).rejects.toThrow(/invalid or expired/);
+    await expect(acceptInvitationAction(form)).rejects.toThrow(/Only invited accounts/);
     const status = await systemDb(async (db) => (await db.query<{ status: string }>(`select status from users where email=$1`, [email])).rows[0]!.status);
     expect(status).toBe('suspended');
     const revoked = await systemDb(async (db) => (await db.query<{ revoked_at: string | null }>(`select revoked_at from auth_invitations where email=$1`, [email])).rows[0]!.revoked_at);
-    expect(revoked).toBeTruthy();
+    expect(revoked).toBeNull();
   });
+
+  it('carries client-generated one-time request keys in administrative identity forms', () => {
+    expect(readFileSync('components/forms/invite-user-form.tsx', 'utf8')).toContain('name="idempotencyKey"');
+    expect(readFileSync('components/forms/reset-request-form.tsx', 'utf8')).toContain('name="idempotencyKey"');
+  });
+
+  it('does not rotate an unconfirmed MFA secret during page rendering', () => {
+    const source = readFileSync('app/mfa-setup/page.tsx', 'utf8');
+    expect(source).toContain('on conflict(user_id) do nothing');
+    expect(source).not.toContain('on conflict(user_id) do update');
+  });
+
+
+  it('reuses exact password-reset retries, distinguishes terminal duplicates, and validates tenant authorization atomically', async () => {
+    const { issuePasswordResetToken } = await import('@/lib/auth/token-issuance');
+    const email = `synthetic-reset-${Date.now()}@example.invalid`;
+    const actorEmail = `synthetic-reset-actor-${Date.now()}@example.invalid`;
+    const fixture = await systemDb(async (db) => {
+      const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+      const organizationId = organization.rows[0]!.id;
+      const target = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required,password_hash) values($1,'Synthetic Reset Race','active',true,'not-a-real-hash') returning id`, [email]);
+      const actor = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required,password_hash) values($1,'Synthetic Reset Actor','active',true,'not-a-real-hash') returning id`, [actorEmail]);
+      await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active'),($1,$3,'active')`, [organizationId,target.rows[0]!.id,actor.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId,actor.rows[0]!.id]);
+      return { organizationId, actorUserId: actor.rows[0]!.id, targetUserId: target.rows[0]!.id };
+    });
+    const issue = (idempotencyKey: string) => systemDb(async (db) => issuePasswordResetToken(db, { organizationId: fixture.organizationId, actorUserId: fixture.actorUserId, email, idempotencyKey }));
+    const exactKey = `reset-${Date.now()}-exact`;
+    const exactRetries = await Promise.all([issue(exactKey), issue(exactKey)]);
+    expect(exactRetries.map((result) => result.status).sort()).toEqual(['created', 'duplicate']);
+    const created = exactRetries.find((result) => result.status === 'created');
+    expect(created?.status).toBe('created');
+    if (created?.status !== 'created') throw new Error('expected one created reset token');
+    const afterDuplicate = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
+    expect(Number(afterDuplicate.rows[0]!.count)).toBe(1);
+
+    await systemDb(async (db) => db.query(`update password_reset_tokens set expires_at=now()-interval '1 minute' where id=$1`, [created.passwordResetTokenId]));
+    const terminalRetry = await issue(exactKey);
+    expect(terminalRetry.status).toBe('terminal_duplicate');
+
+    const concurrent = await Promise.all([
+      issue(`reset-${Date.now()}-left`),
+      issue(`reset-${Date.now()}-right`)
+    ]);
+    expect(concurrent.some((result) => result.status === 'created')).toBe(true);
+    const afterConcurrent = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
+    expect(Number(afterConcurrent.rows[0]!.count)).toBe(1);
+
+    await systemDb(async (db) => db.query(`update organization_memberships set membership_status='removed' where organization_id=$1 and user_id=$2`, [fixture.organizationId,fixture.targetUserId]));
+    expect((await issue(`reset-${Date.now()}-removed`)).status).toBe('unavailable');
+    await systemDb(async (db) => {
+      await db.query(`update organization_memberships set membership_status='active' where organization_id=$1 and user_id=$2`, [fixture.organizationId,fixture.targetUserId]);
+      await db.query(`update user_roles set revoked_at=now() where organization_id=$1 and user_id=$2`, [fixture.organizationId,fixture.actorUserId]);
+    });
+    expect((await issue(`reset-${Date.now()}-unauthorized`)).status).toBe('unauthorized');
+  });
+
 
   it('dispatcher role lacks sensitive financial, complaint, escrow, litigation, and profitability permissions', async () => {
     await systemDb(async (db) => {

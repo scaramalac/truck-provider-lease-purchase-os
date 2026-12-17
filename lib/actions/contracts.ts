@@ -207,16 +207,14 @@ export async function saveContractTransactionInputAction(formData: FormData) {
   const context = await requireManagementContext('contracts.draft');
   let failure = '';
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    try {
-      const built = await buildTransactionPayload(db, context.organizationId, contractInstanceId, formData);
-      const saved = await saveTransactionInput(db, { organizationId: context.organizationId, contractInstanceId, contractorId: built.contractorId, programOptionId: built.programOptionId, tractorEquipmentUnitId: built.tractorId, trailerEquipmentUnitId: built.trailerId, payload: built.payload, userId: context.session.userId });
-      await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.transaction_input_saved', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: saved.hash, afterReference: { transactionInputId: saved.id, synthetic: true } }, db);
-      return saved;
-    } catch (error) {
-      failure = error instanceof Error ? error.message.slice(0, 500) : 'invalid transaction input';
-      return null;
-    }
-  }).catch(() => null);
+    const built = await buildTransactionPayload(db, context.organizationId, contractInstanceId, formData);
+    const saved = await saveTransactionInput(db, { organizationId: context.organizationId, contractInstanceId, contractorId: built.contractorId, programOptionId: built.programOptionId, tractorEquipmentUnitId: built.tractorId, trailerEquipmentUnitId: built.trailerId, payload: built.payload, userId: context.session.userId });
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.transaction_input_saved', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: saved.hash, afterReference: { transactionInputId: saved.id, synthetic: true } }, db);
+    return saved;
+  }).catch((error) => {
+    failure = 'invalid-transaction-input';
+    return null;
+  });
   if (!result) redirect(`/lease-agreements/${contractInstanceId}/prepare?error=${encodeURIComponent(failure || 'invalid transaction input')}`);
   redirect(`/lease-agreements/${contractInstanceId}/prepare?saved=1`);
 }
@@ -227,15 +225,13 @@ export async function assembleContractPackageAction(formData: FormData) {
   const context = await requireManagementContext('contracts.generate');
   let failure = '';
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    try {
-      const generated = await generatePopulatedContractPackage(db, { organizationId: context.organizationId, contractInstanceId, userId: context.session.userId });
-      await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.transaction_package_generated', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: generated.zipHash, afterReference: { assemblyId: generated.assemblyId, documentObjectId: generated.documentObjectId, documentCount: generated.documentCount, transactionInputHash: generated.transactionInputHash, synthetic: true } }, db);
-      return generated;
-    } catch (error) {
-      failure = error instanceof Error ? error.message.slice(0, 500) : 'unable to generate transaction package';
-      return null;
-    }
-  }).catch(() => null);
+    const generated = await generatePopulatedContractPackage(db, { organizationId: context.organizationId, contractInstanceId, userId: context.session.userId });
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.transaction_package_generated', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: generated.zipHash, afterReference: { assemblyId: generated.assemblyId, documentObjectId: generated.documentObjectId, documentCount: generated.documentCount, transactionInputHash: generated.transactionInputHash, duplicate: generated.duplicate, synthetic: true } }, db);
+    return generated;
+  }).catch((error) => {
+    failure = 'generation-failed';
+    return null;
+  });
   if (!result) redirect(`/lease-agreements/${contractInstanceId}/prepare?error=${encodeURIComponent(failure || 'unable to generate transaction package')}`);
   redirect(`/lease-agreements?assembled=1&documents=${result.documentCount}`);
 }

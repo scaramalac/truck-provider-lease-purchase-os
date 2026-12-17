@@ -1,10 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import type { PoolClient } from 'pg';
 import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
-import { consumeDocumentDownloadToken } from '@/lib/documents/access';
-import { hashToken } from '@/lib/crypto';
 
 
 async function financialActors(db: PoolClient, organizationId: string, tag: string) {
@@ -97,7 +95,7 @@ describe('PostgreSQL foundation controls', () => {
     expect(visible.rows.some((row) => row.storage_key.includes('a-internal.txt'))).toBe(false);
   });
 
-  it('enforces explicit sharing and scan state before contractor download-token issuance', async () => {
+  it('enforces explicit sharing and scan state before contractor document sharing', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
     const ids = await systemDb(async (db) => {
@@ -119,21 +117,13 @@ describe('PostgreSQL foundation controls', () => {
       );
       return { contractorId: contractor.rows[0]!.id, sharedId: shared.rows[0]!.id, internalId: internal.rows[0]!.id, pendingId: pending.rows[0]!.id };
     });
-    await withDbContext({ actorType: 'contractor', organizationId, contractorId: ids.contractorId }, async (db) => {
-      await db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.sharedId, hash64(`${tag}-shared-token`)]);
-      await expect(db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.internalId, hash64(`${tag}-internal-token`)])).rejects.toThrow(/row-level security|violates row-level security|download token document must belong/);
-    });
-    await systemDb(async (db) => {
-      await expect(db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.pendingId, hash64(`${tag}-pending-token`)])).rejects.toThrow(/clean or not-required malware scan/);
-    });
     await systemDb(async (db) => {
       await expect(db.query(`insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status) values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'infected')`, [organizationId, ids.contractorId, `test/${tag}/bad.txt`, 'bad.txt', hash64(`${tag}-bad-doc`)])).rejects.toThrow(/bad_scan_requires_quarantine/);
     });
-    const revokedToken = `revoked-token-${tag}`;
-    await systemDb(async (db) => {
-      await db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at,revoked_at) values($1,$2,$3,now()+interval '5 minutes',now())`, [organizationId, ids.sharedId, hashToken(revokedToken)]);
-    });
-    await expect(consumeDocumentDownloadToken(revokedToken)).resolves.toBeNull();
+    const retiredTokenTable = await systemDb(async (db) => db.query<{ present: string | null }>(`select to_regclass('public.document_download_tokens')::text present`));
+    expect(retiredTokenTable.rows[0]!.present).toBeNull();
+    const retiredTokenFunction = await systemDb(async (db) => db.query<{ present: string | null }>(`select to_regprocedure('public.enforce_document_download_token_scan_state()')::text present`));
+    expect(retiredTokenFunction.rows[0]!.present).toBeNull();
   });
 
   it('enforces contractor-scoped weekly operating records through RLS', async () => {
@@ -533,9 +523,8 @@ describe('PostgreSQL foundation controls', () => {
     const tag = suffix();
     const setup = await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
-      const dayOffset = parseInt(tag.slice(0, 6), 16) % 1000;
-      const insertedPeriod = await db.query<{ id: string }>(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status,closed_at,closed_by) values($1,$2,date '2025-01-01' + $4::int,date '2025-01-31' + $4::int,'closed',now(),$3) on conflict do nothing returning id`, [organizationId, entity.rows[0]!.id, userId, dayOffset]);
-      const periodId = insertedPeriod.rows[0]?.id ?? (await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start=date '2025-01-01' + $3::int`, [organizationId, entity.rows[0]!.id, dayOffset])).rows[0]!.id;
+      const insertedPeriod = await db.query<{ id: string }>(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status,closed_at,closed_by) values($1,$2,date '2099-01-01',date '2099-01-31','closed',now(),$3) on conflict do nothing returning id`, [organizationId, entity.rows[0]!.id, userId]);
+      const periodId = insertedPeriod.rows[0]?.id ?? (await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start=date '2099-01-01' and period_end=date '2099-01-31'`, [organizationId, entity.rows[0]!.id])).rows[0]!.id;
       return { entityId: entity.rows[0]!.id, periodId };
     });
     await expect(systemDb(async (db) => {
@@ -545,7 +534,7 @@ describe('PostgreSQL foundation controls', () => {
       const actors = await financialActors(db, organizationId, tag);
       const batchId = await approvedPostingBatch(db, organizationId, setup.entityId, `closed-${tag}`, actors);
       const lines = JSON.stringify([{ ledger_account_id: expense, debit_cents: 1000 },{ ledger_account_id: cash, credit_cents: 1000 }]);
-      const entryDate = new Date(Date.UTC(2025, 0, 16 + (parseInt(tag.slice(0, 6), 16) % 1000))).toISOString().slice(0, 10);
+      const entryDate = '2099-01-16';
       await db.query(`select post_journal_entry($1,$2,$3,$4,$7::date,'closed period',$5::jsonb,$6)`, [organizationId, setup.entityId, batchId, setup.periodId, lines, actors.poster, entryDate]);
     })).rejects.toThrow(/closed accounting period/);
   });

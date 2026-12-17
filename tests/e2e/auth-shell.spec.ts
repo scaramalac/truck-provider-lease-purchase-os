@@ -128,13 +128,11 @@ test('owner can upload/download a private document and validate/approve a synthe
   expect(download.suggestedFilename()).toBe('evidence.pdf');
   const documentId = await systemDb(async (db) => db.query<{ id: string }>(`select id from document_objects where original_filename='evidence.pdf' order by created_at desc limit 1`));
   const issueResponse = await page.request.get(`/api/documents/${documentId.rows[0]!.id}/download`, { maxRedirects: 0 });
-  expect(issueResponse.status()).toBe(303);
-  const signedPath = issueResponse.headers().location;
-  expect(signedPath).toContain('/api/documents/token/');
-  const firstUse = await page.request.get(signedPath!);
-  expect(firstUse.status()).toBe(200);
-  const replayUse = await page.request.get(signedPath!);
-  expect(replayUse.status()).toBe(403);
+  expect(issueResponse.status()).toBe(200);
+  expect(issueResponse.headers().location).toBeUndefined();
+  expect(issueResponse.headers()['cache-control']).toBe('private,no-store');
+  expect(issueResponse.headers()['x-content-type-options']).toBe('nosniff');
+  expect((await issueResponse.body()).toString()).toContain('synthetic test pdf');
 
   await page.goto('/legal-documents');
   await page.locator('input[name="file"]').setInputFiles({ name: 'active-content.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n/JavaScript /OpenAction\n%%EOF') });
@@ -384,4 +382,29 @@ test('contractor portal requires MFA verification when MFA becomes required mid-
       await db.query('update auth_sessions set mfa_verified=true where user_id=(select id from users where email=$1) and revoked_at is null', [contractorEmail]);
     });
   }
+});
+
+test('administration identity forms persist one-time reset idempotency keys', async ({ page }) => {
+  await signInOwner(page);
+  await page.goto('/administration');
+  await expect(page.getByRole('heading', { name: 'Administration' })).toBeVisible();
+  const inviteKey = await page.locator('form[data-testid="invite-user-form"] input[name="idempotencyKey"]').inputValue();
+  const resetKey = await page.locator('form[data-testid="password-reset-request-form"] input[name="idempotencyKey"]').inputValue();
+  expect(inviteKey.length).toBeGreaterThanOrEqual(16);
+  expect(resetKey.length).toBeGreaterThanOrEqual(16);
+  expect(resetKey).not.toBe(inviteKey);
+
+  const resetForm = page.locator('form[data-testid="password-reset-request-form"]');
+  await resetForm.locator('input[name="email"]').fill(ownerEmail);
+  await resetForm.getByRole('button', { name: 'Request reset' }).click();
+  await expect(page.getByText('Development reset link ready')).toBeVisible();
+  const persisted = await systemDb(async (db) => db.query<{ count: string }>(
+    `select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.idempotency_key=$2`,
+    [ownerEmail, resetKey]
+  ));
+  expect(Number(persisted.rows[0]!.count)).toBe(1);
+  await systemDb(async (db) => db.query(
+    `delete from password_reset_tokens prt using users u where prt.user_id=u.id and u.email=$1 and prt.idempotency_key=$2`,
+    [ownerEmail, resetKey]
+  ));
 });

@@ -3,10 +3,11 @@
 import { z } from 'zod';
 import bcrypt from 'bcryptjs';
 import { requirePermission } from '@/lib/auth/guard';
-import { query, systemDb, withDbContext } from '@/lib/db';
-import { hashToken, randomToken } from '@/lib/crypto';
+import { systemDb, withDbContext } from '@/lib/db';
+import { hashToken, pseudonymizeEmail, randomToken } from '@/lib/crypto';
 import { auditLog } from '@/lib/audit';
 import { getEnv } from '@/lib/env';
+import { issuePasswordResetToken } from '@/lib/auth/token-issuance';
 
 export type InviteState = { status: 'idle' | 'error' | 'success'; message: string; inviteUrl?: string };
 
@@ -19,45 +20,81 @@ function assertCanAssignRole(context: { permissions: Set<string> }, roleCode: st
   }
 }
 
+const idempotencyKeySchema = z.string().min(16).max(128).regex(/^[A-Za-z0-9_-]+$/);
+
 const inviteSchema = z.object({
   email: z.string().email(),
   fullName: z.string().min(2).max(200),
   roleCode: z.string().min(2),
-  contractorId: z.string().uuid().optional().or(z.literal(''))
+  contractorId: z.string().uuid().optional().or(z.literal('')),
+  idempotencyKey: idempotencyKeySchema
 });
 
 export async function inviteUserAction(_previous: InviteState, formData: FormData): Promise<InviteState> {
+  let auditContext: { organizationId: string; actorUserId: string } | null = null;
   try {
     const context = await requirePermission('users.manage');
-    const parsed = inviteSchema.parse({ email: formData.get('email'), fullName: formData.get('fullName'), roleCode: formData.get('roleCode'), contractorId: formData.get('contractorId') });
+    auditContext = { organizationId: context.organizationId, actorUserId: context.session.userId };
+    const parsed = inviteSchema.parse({ email: formData.get('email'), fullName: formData.get('fullName'), roleCode: formData.get('roleCode'), contractorId: formData.get('contractorId'), idempotencyKey: formData.get('idempotencyKey') });
     assertCanAssignRole(context, parsed.roleCode);
     if (parsed.roleCode === 'contractor' && !parsed.contractorId) throw new Error('Contractor invitations require a contractor scope');
     if (parsed.roleCode !== 'contractor' && parsed.contractorId) throw new Error('Only contractor invitations may include contractor scope');
 
     const token = randomToken(32);
     const inviteUrl = `${getEnv().APP_URL}/accept-invite?token=${token}`;
-    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-      const existingUser = await db.query<{ id: string; status: string }>('select id,status from users where email=$1 limit 1', [parsed.email.toLowerCase()]);
-      if (existingUser.rows[0]?.status === 'active') throw new Error('Active users must receive role changes through controlled role assignment, not a new invitation');
-      const user = await db.query<{ id: string }>(
-        `insert into users(email,full_name,status,mfa_required)
-         values($1,$2,'invited',true)
-         on conflict(email) do update set full_name=excluded.full_name
-         returning id`,
-        [parsed.email.toLowerCase(), parsed.fullName]
+    const issuance = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const duplicateRow = async () => db.query<{ id: string; terminal: boolean }>(
+        `select id,(accepted_at is not null or revoked_at is not null or expires_at<=now()) terminal
+           from auth_invitations where organization_id=$1 and idempotency_key=$2`,
+        [context.organizationId, parsed.idempotencyKey]
       );
-      const userId = user.rows[0]!.id;
+      const duplicateResult = async (row: { id: string; terminal: boolean }) => {
+        await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: row.terminal ? 'user.invite_terminal_duplicate_retry' : 'user.invite_duplicate_retry', entityType: 'auth_invitation', entityId: row.id }, db);
+        return { duplicate: true as const, terminal: row.terminal, invitationId: row.id };
+      };
+      const existingDuplicate = await duplicateRow();
+      if (existingDuplicate.rows[0]) return duplicateResult(existingDuplicate.rows[0]);
+
+      await db.query('select pg_advisory_xact_lock(hashtextextended($1,0))', [parsed.email.toLowerCase()]);
+      const existingUser = await db.query<{ id: string; status: string }>('select id,status from users where email=$1 for update', [parsed.email.toLowerCase()]);
+      if (existingUser.rows[0] && existingUser.rows[0].status !== 'invited') {
+        throw new Error('Existing active, suspended, or disabled accounts must use controlled organization linking, role assignment, or account recovery rather than a new password-setting invitation');
+      }
+      let userId = existingUser.rows[0]?.id;
+      if (!userId) {
+        const user = await db.query<{ id: string }>(
+          `insert into users(email,full_name,status,mfa_required)
+           values($1,$2,'invited',true) returning id`,
+          [parsed.email.toLowerCase(), parsed.fullName]
+        );
+        userId = user.rows[0]!.id;
+      }
       await db.query('insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,$3) on conflict do nothing', [context.organizationId, userId, 'invited']);
+      const duplicateAfterUserLock = await duplicateRow();
+      if (duplicateAfterUserLock.rows[0]) return duplicateResult(duplicateAfterUserLock.rows[0]);
       await db.query('update auth_invitations set revoked_at=now() where organization_id=$1 and email=$2 and accepted_at is null and revoked_at is null', [context.organizationId, parsed.email.toLowerCase()]);
       const invitation = await db.query<{ id: string }>(
-        `insert into auth_invitations(organization_id,email,role_code,contractor_id,token_hash,invited_by,expires_at)
-         values($1,$2,$3,$4,$5,$6,now() + interval '72 hours') returning id`,
-        [context.organizationId, parsed.email.toLowerCase(), parsed.roleCode, parsed.contractorId || null, hashToken(token), context.session.userId]
+        `insert into auth_invitations(organization_id,email,role_code,contractor_id,token_hash,invited_by,expires_at,idempotency_key)
+         values($1,$2,$3,$4,$5,$6,now() + interval '72 hours',$7) returning id`,
+        [context.organizationId, parsed.email.toLowerCase(), parsed.roleCode, parsed.contractorId || null, hashToken(token), context.session.userId, parsed.idempotencyKey]
       );
       await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'user.invited', entityType: 'auth_invitation', entityId: invitation.rows[0]!.id }, db);
+      return { duplicate: false as const, terminal: false as const, invitationId: invitation.rows[0]!.id };
     });
+    if (issuance.duplicate) {
+      if (issuance.terminal) return { status: 'error', message: 'The original invitation request is expired, accepted, or revoked. Submit a new request so it receives a fresh one-time key.' };
+      return { status: 'success', message: 'Duplicate invitation request already processed. Use the original invitation link; no second invitation was created.' };
+    }
     return { status: 'success', message: 'Invitation created. Copy this one-time development link; production email delivery is not configured.', inviteUrl };
   } catch (error) {
+    if ((error as { code?: string }).code === '23505') {
+      try {
+        if (auditContext) await auditLog({ organizationId: auditContext.organizationId, actorUserId: auditContext.actorUserId, actorType: 'management', action: 'user.invite_conflict_rejected', entityType: 'auth_invitation', afterReference: { emailPseudonym: pseudonymizeEmail(String(formData.get('email') ?? '').toLowerCase()) } });
+      } catch {
+        // Conflict evidence must not mask the user-safe rejection.
+      }
+      return { status: 'error', message: 'Invitation conflicts with an existing active or duplicate request. Use the original invitation link or revoke the existing invitation before reissuing.' };
+    }
     return { status: 'error', message: error instanceof Error ? error.message : 'Invitation failed' };
   }
 }
@@ -92,7 +129,6 @@ export async function acceptInvitationAction(formData: FormData) {
     const passwordHash = await bcrypt.hash(password, 12);
     const activated = await db.query<{ id: string }>(`update users set password_hash=$1,status='active',updated_at=now() where email=$2 and status='invited' returning id`, [passwordHash, row.email]);
     if (!activated.rows[0]) throw new Error('Only invited accounts can accept a password-setting invitation; active, suspended or disabled accounts require controlled organization linking or account recovery');
-    await db.query(`update auth_invitations set revoked_at=now() where email=$1 and id<>$2 and accepted_at is null and revoked_at is null`, [row.email, row.id]);
     await db.query(`update organization_memberships set membership_status='active' where organization_id=$1 and user_id=(select id from users where email=$2)`, [row.organization_id, row.email]);
     await db.query(
       `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id)
@@ -142,40 +178,40 @@ export async function revokeUserRoleAction(formData: FormData) {
 
 export type ResetState = { status: 'idle' | 'error' | 'success'; message: string; resetUrl?: string };
 
-async function createPasswordReset(email: string) {
-  const user = await query<{ id: string }>('select id from users where email=$1 and status=$2', [email, 'active']);
-  if (!user.rows[0]) return null;
-  const recent = await query<{ count: string }>("select count(*)::text count from password_reset_tokens where user_id=$1 and created_at>now() - interval '1 hour'", [user.rows[0].id]);
-  if (Number(recent.rows[0]?.count ?? 0) >= 5) return null;
-  const token = randomToken(32);
-  await query('update password_reset_tokens set revoked_at=now() where user_id=$1 and used_at is null and revoked_at is null', [user.rows[0].id]);
-  await query('insert into password_reset_tokens(user_id,token_hash,expires_at) values($1,$2,now() + interval \'30 minutes\')', [user.rows[0].id, hashToken(token)]);
-  return token;
-}
-
 export async function requestPasswordResetAction(_previous: ResetState, formData: FormData): Promise<ResetState> {
   const context = await requirePermission('users.manage');
   const email = String(formData.get('email') ?? '').trim().toLowerCase();
+  const idempotencyKey = String(formData.get('idempotencyKey') ?? '');
   if (!email) return { status: 'error', message: 'Email is required' };
-  const authorization = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const target = await db.query<{ id: string }>(
-      `select u.id from users u join organization_memberships om on om.user_id=u.id
-        where u.email=$1 and u.status='active' and om.organization_id=$2 and om.membership_status='active' limit 1`,
-      [email, context.organizationId]
-    );
-    if (!target.rows[0]) return { allowed: false, reason: 'not-found' as const, roles: [] as string[] };
-    const roles = await db.query<{ role_code: string }>('select role_code from user_roles where organization_id=$1 and user_id=$2 and revoked_at is null', [context.organizationId, target.rows[0].id]);
-    return { allowed: true, reason: null, roles: roles.rows.map((row) => row.role_code) };
-  });
-  if (!authorization.allowed) return { status: 'error', message: 'No active account belongs to this organization for that email' };
-  if (authorization.roles.includes('company_owner') && !context.roles.includes('company_owner')) {
-    return { status: 'error', message: 'Only a company owner can initiate a reset for another company owner' };
+  if (!idempotencyKeySchema.safeParse(idempotencyKey).success) return { status: 'error', message: 'A valid one-time request key is required' };
+  let issuance;
+  try {
+    issuance = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const result = await issuePasswordResetToken(db, { organizationId: context.organizationId, actorUserId: context.session.userId, email, idempotencyKey });
+      if (result.status === 'duplicate' || result.status === 'terminal_duplicate') {
+        await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: result.status === 'terminal_duplicate' ? 'auth.password_reset_terminal_duplicate_retry' : 'auth.password_reset_duplicate_retry', entityType: 'password_reset_token', entityId: result.passwordResetTokenId }, db);
+      }
+      return result;
+    });
+  } catch (error) {
+    if ((error as { code?: string }).code === '23505') {
+      try {
+        await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'auth.password_reset_conflict_rejected', entityType: 'password_reset_token', afterReference: { emailPseudonym: pseudonymizeEmail(email) } });
+      } catch {
+        // Conflict evidence must not mask the user-safe rejection.
+      }
+      return { status: 'error', message: 'Reset request conflicts with an existing active or duplicate request. Use the original reset link before requesting another.' };
+    }
+    throw error;
   }
-  if (authorization.roles.some((role) => privilegedRoles.has(role)) && !context.permissions.has('users.assign_privileged')) {
-    return { status: 'error', message: 'Resetting privileged or launch-gate-critical roles requires users.assign_privileged' };
-  }
-  const token = await createPasswordReset(email);
   const isNonProduction = getEnv().APP_ENV !== 'production';
+  if (issuance.status === 'unavailable') return { status: 'error', message: 'No active account belongs to this organization for that email, or the reset request limit has been reached' };
+  if (issuance.status === 'unauthorized') return { status: 'error', message: 'Password-reset authorization is no longer valid for this account' };
+  if (issuance.status === 'terminal_duplicate') return { status: 'error', message: 'The original reset request is expired, used, or revoked. Submit a new request so it receives a fresh one-time key.' };
+  if (issuance.status === 'duplicate') {
+    return { status: 'success', message: 'Duplicate reset request already processed. Use the original reset link; no second reset token was created.' };
+  }
+  const token = issuance.status === 'created' ? issuance.token : null;
   return {
     status: 'success',
     message: isNonProduction ? 'Development reset link ready. Production email delivery is not configured.' : 'If the account exists, reset instructions have been sent through the configured email channel.',

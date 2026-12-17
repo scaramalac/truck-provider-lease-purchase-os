@@ -1,9 +1,18 @@
 import JSZip from 'jszip';
 
-export function csvEscape(value: unknown) {
+export function spreadsheetSafeText(value: unknown) {
   const raw = String(value ?? '');
-  const text = /^[=+\-@]/.test(raw) ? `'${raw}` : raw;
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  const withoutUnsafeControls = raw.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '');
+  return /^\s*[=+\-@]/.test(withoutUnsafeControls) ? `'${withoutUnsafeControls}` : withoutUnsafeControls;
+}
+
+export function xmlSpreadsheetText(value: unknown) {
+  return spreadsheetSafeText(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+
+export function csvEscape(value: unknown) {
+  const text = spreadsheetSafeText(value);
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
 export function rowsToCsv(rows: unknown[][]) {
@@ -11,7 +20,7 @@ export function rowsToCsv(rows: unknown[][]) {
 }
 
 function xmlEscape(value: unknown) {
-  return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return xmlSpreadsheetText(value);
 }
 
 function columnName(index: number) {

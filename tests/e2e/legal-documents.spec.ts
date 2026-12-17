@@ -39,6 +39,22 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
   await page.getByRole('link', { name: 'Security Escrow Agreement' }).click();
   await expect(page.getByRole('heading', { name: 'Security Escrow Agreement' })).toBeVisible();
   await expect(page.locator('iframe[title="Security Escrow Agreement preview"]')).toBeVisible();
+  const htmlArtifactResponse = await page.evaluate(async () => {
+    const src = document.querySelector<HTMLIFrameElement>('iframe[title="Security Escrow Agreement preview"]')?.src;
+    const response = await fetch(src!);
+    return { status: response.status, csp: response.headers.get('content-security-policy'), frame: response.headers.get('x-frame-options'), cacheControl: response.headers.get('cache-control') };
+  });
+  expect(htmlArtifactResponse.status).toBe(200);
+  expect(htmlArtifactResponse.csp).toContain("default-src 'none'");
+  expect(htmlArtifactResponse.frame).toBe('SAMEORIGIN');
+  expect(htmlArtifactResponse.cacheControl).toBe('private,no-store');
+  const missingArtifactResponse = await page.evaluate(async () => {
+    const response = await fetch('/api/legal-documents/version/00000000-0000-0000-0000-000000000000/html');
+    return { status: response.status, csp: response.headers.get('content-security-policy'), cacheControl: response.headers.get('cache-control') };
+  });
+  expect(missingArtifactResponse.status).toBe(404);
+  expect(missingArtifactResponse.csp).toContain("default-src 'none'");
+  expect(missingArtifactResponse.cacheControl).toBe('private,no-store');
   await expect(page.frameLocator('iframe[title="Security Escrow Agreement preview"]').getByText('Optional security escrow terms')).toBeVisible();
   await expect(page.getByText('Required inputs', { exact: true })).toBeVisible();
   await expect(page.getByText('Execution readiness status')).toBeVisible();

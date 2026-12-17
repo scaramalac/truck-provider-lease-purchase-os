@@ -1,6 +1,7 @@
 import PDFDocument from 'pdfkit';
 import JSZip from 'jszip';
 import type { PoolClient } from 'pg';
+import { csvEscape as sharedCsvEscape, xmlSpreadsheetText } from '@/lib/finance/exporters';
 import { pdfBoldFont, pdfRegularFont } from '@/lib/pdf-fonts';
 
 export type LegalReportType = 'inventory' | 'dependency_matrix' | 'readiness' | 'audit';
@@ -15,13 +16,11 @@ const reportTitles: Record<LegalReportType, string> = {
 };
 
 function csvEscape(value: unknown) {
-  const raw = String(value ?? '');
-  const text = /^[=+\-@]/.test(raw) ? `'${raw}` : raw;
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  return sharedCsvEscape(value);
 }
 
 function xml(value: unknown) {
-  return String(value ?? '').replace(/[<>&'"]/g, (char) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[char]!);
+  return xmlSpreadsheetText(value);
 }
 
 function columnName(index: number) {
@@ -47,7 +46,7 @@ export async function legalRowsToXlsx(rows: LegalReportRow[], sheetName: string)
   const matrix = [keys, ...rows.map((row) => keys.map((key) => row[key]))];
   const sheetRows = matrix.map((row, rowIndex) => `<row r="${rowIndex + 1}">${row.map((value, cellIndex) => {
     const reference = `${columnName(cellIndex)}${rowIndex + 1}`;
-    return typeof value === 'number' ? `<c r="${reference}"><v>${value}</v></c>` : `<c r="${reference}" t="inlineStr"><is><t>${xml(value)}</t></is></c>`;
+    return typeof value === 'number' && Number.isFinite(value) ? `<c r="${reference}"><v>${value}</v></c>` : `<c r="${reference}" t="inlineStr"><is><t>${xml(value)}</t></is></c>`;
   }).join('')}</row>`).join('');
   const safeSheetName = sheetName.replace(/[\\/?*\[\]:]/g, ' ').slice(0, 31) || 'Legal export';
   const zip = new JSZip();
