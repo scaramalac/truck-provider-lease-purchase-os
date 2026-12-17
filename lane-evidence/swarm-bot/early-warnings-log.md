@@ -565,3 +565,9 @@
 - WARNING: `pat` entered idle (was active), age 24m, last activity 2026-12-17T15:18:58.000Z; assignment: V5 conformance review
 - RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-17T15:49:56.615Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-17T15:26:44.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`

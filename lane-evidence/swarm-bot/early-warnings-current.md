@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-17T15:43:52.614Z)
+# SWARM BOT early warnings — current (2026-12-17T15:49:56.615Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-17T15:23:08.000Z |
-| info | arsen | idle | 32m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T15:11:29.000Z |
-| warning | cto | idle | 20m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T15:23:03.000Z |
-| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-17T15:22:56.000Z |
-| warning | noe | idle | 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T15:19:00.000Z |
-| warning | pat | idle | 24m | foremost-balance | V5 conformance review | 2026-12-17T15:18:58.000Z |
-| critical | security-reviewer | no-signal | 9h 8m | cloud/evidence-only | Security review/verdict relay | never observed |
+| info | arsen | idle | 38m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T15:11:29.000Z |
+| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T15:23:03.000Z |
+| warning | noe | idle | 30m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T15:19:00.000Z |
+| warning | release-tester | idle | 23m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-17T15:26:44.000Z |
+| critical | security-reviewer | no-signal | 9h 14m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
