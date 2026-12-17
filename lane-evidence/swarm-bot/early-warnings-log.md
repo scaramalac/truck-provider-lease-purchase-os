@@ -345,3 +345,9 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-17T12:12:04.000Z; assignment: unknown
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-17T12:12:42.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-17T12:38:55.008Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-17T12:17:05.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
