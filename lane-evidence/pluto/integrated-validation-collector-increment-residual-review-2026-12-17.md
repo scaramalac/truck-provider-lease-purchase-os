@@ -76,3 +76,14 @@ The closure claim is nevertheless overstated. Three residuals remain reproducibl
 Procedural freeze residual: `6ac16f7`/`a5592a3` landed after CTO `501a8a2` established that future validation-infrastructure hardening is exempt only with pre-landing independent PASS review. I find no pre-landing PASS evidence for this batch. It therefore requires explicit CTO retroactive ratification/reset/rejection even if portions are validation-strengthening.
 
 Bottom line: IVC-R1 containment and IVC-R3 shallow refusal are materially closed at machinery level. IVC-R2 authority/matrix binding and IVC-R4 output boundary remain partial. Exact final-candidate execution and real probe executors remain open.
+
+## Repair-design input for the next IVC batch
+
+For avoidance of ambiguity, Pluto's minimum closure shape is:
+
+1. **Atomic emission:** load authority/matrix bytes into memory, reconcile matrix, collect git evidence, verify exact binding, and validate output-boundary eligibility before writing any bytes. Emit into a unique empty staging directory and rename into place only after complete pack/artifact assembly. Refusal or crash must leave no partially valid certification-looking output. Existing nonempty output directories should fail closed unless explicitly empty/run-unique.
+2. **Authority legitimacy:** hash integrity is necessary but insufficient. The evaluator/CLI must compare the authority artifact hash and authority identity against externally supplied trusted values (or a trust manifest), not merely internal pack fields. The artifact schema should include authority identity, decision/ruling reference, designated commit SHA, issued/expiry time where applicable, and canonical serialization/hash.
+3. **Matrix legitimacy:** the matrix input hash should likewise be externally pinned or derived from a trust manifest. Structural reconciliation remains useful but cannot prove semantic correctness. Either compare canonical positive/negative control semantics exactly or explicitly treat the externally pinned matrix hash as the semantic trust root; do not claim structural ID/class comparison is semantic drift closure.
+4. **Positive controls:** forged authority identity with correct candidate/hash shape must fail; semantically weakened matrix text with correct IDs/classes must fail; refusal must leave zero emitted bytes; preexisting nonempty output must fail; successful emission must preserve post-emission clean-checkout evidence.
+
+These are certification-boundary requirements, not a demand for cryptographic signing infrastructure. A CTO-controlled hash/trust manifest is sufficient if the validator receives it independently rather than through the artifact being validated.
