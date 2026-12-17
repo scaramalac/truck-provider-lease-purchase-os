@@ -38,7 +38,7 @@ This is implementation-complete evidence only. Closure still requires Pluto/Secu
 
 Pluto independently verified `ee9e9d5` closes the original IIFE/factory/alias and line-only dynamic-exception defects, but reproduced two remaining zero-violation evasions:
 
-- **GM-R1:** module-const permission arrays can be mutated after initialization (`push`/index write) while the scanner certifies only the initializer expression;
+- **GM-R1:** module-const permission arrays can be mutated after initialization (`push`/index write) while the scanner certifies only the initializer expression; Pluto/Viktor also proved lexical shadowing of the module const is misresolved to the module initializer with zero violations;
 - **GM-R2:** direct lexical `eval` bypasses the direct call-site model entirely.
 
-Closure therefore remains open. Required positive controls must prove post-initializer array mutation and direct lexical eval fail closed or are prohibited in scanned arrangement-helper surfaces.
+Closure therefore remains open. Required positive controls must prove post-initializer array mutation, lexical shadowing/misresolution, and direct lexical eval fail closed or are prohibited in scanned arrangement-helper surfaces. Closure must be scope-aware and mutation-aware, or prohibit indirect arrays unless immutable and unshadowed.
