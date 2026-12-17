@@ -105,3 +105,11 @@
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-17T09:02:41.000Z; assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-17T09:33:08.618Z
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-17T09:10:32.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-17T09:10:51.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `noe` entered idle (was active), age 20m, last activity 2026-12-17T09:12:37.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
