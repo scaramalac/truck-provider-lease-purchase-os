@@ -98,3 +98,10 @@ This addendum supersedes stale scanner/RT/synthetic-email status language above.
 ## 19:18 UTC v5 oracle scope decision input complete
 
 Pluto `da4d4b1b` recommends deferring v5 oracle machinery+wiring as one paired fast-follow item because no current binding RC certification path consumes oracle-pinned V5 golden-fixture evidence. This is decision support only. CTO scope ruling remains required; if CTO declares binding reliance on V5 oracle results, both artifacts become jointly certification-blocking.
+
+
+## 19:30 UTC CTO scope rulings final
+
+- GM-R3: CTO ratifies defer for primary batch. Pin must state matrix hardening is not certified; Pluto's final exact-tree audit of registered arrangement-helper files must publish before landing; fast-follow redesign requires class-wide acceptance criteria before implementation. Fast-follow ownership: Code Health implements; CI Doctor + one independent lane review; acceptance is zero constructible fixture-integrity bypass.
+- V5 oracle machinery+wiring: CTO ratifies defer as one paired fast-follow. No V5 oracle-derived claims in primary pin. Pair lands together or not at all; Software Factory owns first consumer definition, QA owns fixture validation.
+- CTO adopts Noe pin restrictions draft as authoritative basis; pin owner may tighten but not loosen.

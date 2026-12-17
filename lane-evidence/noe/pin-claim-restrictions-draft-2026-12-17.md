@@ -1,6 +1,6 @@
 # NOE — draft pin-record restricted/deferred claims (2026-12-17 ~19:12 UTC)
 
-Status: evidence-only drafting aid for CTO/pin owner. **Not a pin record, not batch assembly, not landing approval, not production authorization.** Batch assembly remains held for Viktor scanner-decoupling corroboration. This draft consolidates already-published independent decision inputs so the eventual pin does not omit required claim boundaries.
+Status: evidence-only drafting aid for CTO/pin owner. CTO `gmr3-v5oracle-defer-rulings-2026-12-17.md` adopts this draft as the authoritative basis; pin owner may tighten but not loosen. **Not a pin record, not batch assembly, not landing approval, not production authorization.** Batch assembly remains held for Viktor scanner-decoupling corroboration. This draft consolidates already-published independent decision inputs so the eventual pin does not omit required claim boundaries.
 
 ## 1. Scanner decoupling restrictions required by Pluto primary assurance `19293a88`
 
