@@ -22,3 +22,5 @@ All other angel protocol steps executed verbatim. Standing falsification posture
 - `54247d2c` (audit/signing-order traceability): CLEAN — self-aware commit explicitly requests review, asserts no pin/cert/green claims; implementation-truth prose only. Compliant.
 - Prior `fc39bf26`, `3a01c230`: reviewed clean in earlier cycles (angel e49fd809 concurred).
 - `032313a5` (executed-artifact validation status): CLEAN — self-aware review request; content reduces overclaiming (clarifies validated-status is workflow-assigned, not independently verified).
+- `6b964dd6` (production approval gate semantics): CLEAN — self-disclaimed, no cert signals.
+- Merge sweep (12 merges): zero non-lane-evidence/non-docs files — freeze clean.
