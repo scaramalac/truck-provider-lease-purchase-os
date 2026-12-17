@@ -104,6 +104,10 @@ Per Pluto `7a44963`, the owner/CTO decision must explicitly cover the evidence-c
 5. confidentiality boundary — what may never enter public repo history;
 6. validation boundary — which evidence artifacts are certification inputs even when absent from the product tree.
 
+## Integrated-validation machinery convergence blocker
+
+Release Tester `6bfb797` is repair-forward on inconclusive semantics and registry integrity, but its product unit test directly reads `lane-evidence/noe/integrated-validation-probe-matrix-2026-12-17.json`. Under the product-only-main ruling, that input cannot exist in the final main tree. Noe `ba81880` and Pluto `24d7859` independently agree this is convergence-blocking. Repair must preserve fail-closed drift enforcement through collector/certification-side external immutable/hash-bound matrix input or a product-neutral certification lock artifact; skip-if-missing behavior is fail-open and unacceptable.
+
 ## Required final-validation additions implied by this conflict map
 
 The exact final candidate must include non-vacuous probes for:

@@ -189,8 +189,8 @@
       "id": "product-evidence-surface-separation",
       "class": "provenance/surface",
       "required": true,
-      "positiveControl": "release-candidate product tree contains zero lane-evidence paths; exact pre-merge integration evidence tip is preserved by immutable archive/ref; extraction manifest and evidence-ref SHA reconcile to merge evidence; lane evidence continuation remains on integration only per CTO main-surface ruling 70727c4",
-      "negativeControl": "any lane-evidence path in main tree, missing archive provenance, evidence continuation attempted on main, or public-artifact scan failure fails closed",
+      "positiveControl": "release-candidate product tree contains zero lane-evidence paths and no product runtime/test/build input depends on lane-evidence paths; exact pre-merge integration evidence tip is preserved by immutable archive/ref; extraction manifest and evidence-ref SHA reconcile to merge evidence; lane evidence continuation remains on integration only per CTO main-surface ruling 70727c4",
+      "negativeControl": "any lane-evidence path in main tree, product test/build/runtime dependency on lane-evidence input, missing archive provenance, evidence continuation attempted on main, or public-artifact scan failure fails closed",
       "artifactKey": "productEvidenceSurfaceSeparation"
     },
     {
@@ -435,5 +435,10 @@
     "finalCatalogRequirement": "bind exact constraint columns/definition, not name alone",
     "disbursementRequirement": "live collision evidence or distinct two-site machine wiring pin",
     "freshChainOutputRule": "final-candidate fresh-chain evidence must be unambiguous machine-green, not prose around nonzero cleanup exits"
+  },
+  "evidenceDependencySurfaceRule20261217": {
+    "source": "Noe ba81880 + Pluto 24d7859",
+    "rule": "product tests/build/runtime must not read lane-evidence paths; certification-side machinery may consume matrix/evidence only as explicit immutable hash-bound external inputs or through a product-neutral certification lock artifact",
+    "failOpenForbidden": "skip-if-missing behavior is not acceptable for drift enforcement"
   }
 }
