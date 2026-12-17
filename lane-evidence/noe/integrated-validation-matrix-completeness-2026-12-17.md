@@ -18,7 +18,7 @@ Counts are shape inputs only, not pass/fail constants; Arsen's 0248+ repair may 
 
 ## Matrix expansion
 
-The matrix now has 31 probes. Newly added coverage includes:
+The matrix now has 32 probes. Newly added coverage includes:
 
 - integration merge composition reconciliation;
 - migration dynamic-manifest governance;

@@ -288,6 +288,14 @@
       "artifactKey": "settlementReconciliationExceptionDisposition"
     },
     {
+      "id": "migration-immutability-hash-lineage",
+      "class": "schema-integrity",
+      "required": true,
+      "positiveControl": "canonical migration filenames and byte sha256 values reconcile exactly with steward-approved immutable lineage; semantic evolution occurs only in new forward migrations",
+      "negativeControl": "in-place historical migration byte mutation, schema_migrations filename/sha256 mismatch, unadjudicated main-line mutated variant, or silent substitution of same-number different-content migration fails closed",
+      "artifactKey": "migrationImmutabilityHashLineage"
+    },
+    {
       "id": "uat-harness-machine-input-presence",
       "class": "validation-infrastructure",
       "required": true,
