@@ -57,3 +57,11 @@ Residual: OBS-V-MATRIX-1 (module-const shadow misresolution) remains open — na
 - Migration-chain repair in flight: 0136 collision (two files on PR-35/36 train) resolved at integration as 0136=index + 0155=immutability per steward `c9dfc41`; `sync-migration-list.mjs` generator added (`d204dcb`/`e0c1fe1`, steward-empirically verified). OBS: resolution depends on train rebase handling — train branches still carry `0136_signature_envelope...`; merging without rename reintroduces the collision (fail-loud via duplicate-token check, but needs owner awareness).
 - `095270f` integrated-validation collector: **PASS** — verifyCollectorBinding fail-closed (HEAD==candidate, clean tree, authority designation match, matrix count==registry canon), bidirectional registry/matrix drift reconciliation, inconclusive-as-non-evidence with witness artifacts, hash-bound provenance.
 - `36ebfa2` external candidate identity binding: PASS (reviewed prior).
+
+## 6. Wave-3 sweep (tip 334e1e0e)
+
+- `4ce7e702` GM-R1/GM-R2 closure: **PASS with narrow residuals** — scope-aware `resolveScopedBinding` closes the shadowing evasion (my OBS-V-MATRIX-1 + pluto corroboration); mutation/escape scan + `Object.freeze` exemption + `mutable_security_const`/`dynamic_code_primitive` violation kinds; positional non-static args now exception-bindable. Residuals for Queue-4: `Function('...')` call-form (only `new Function` covered), string-eval surfaces (`setTimeout('code')`, `vm.*`, dynamic `import()`), for-of/catch-variable shadowing not in scopeStatements walk.
+- `efb16112`+`3b4d3fda`: CTO adjudicated 0155 monotonicity — train-window DBs ephemeral, reprovision doctrine, 0155 stands; convergence must drop `0136_signature_envelope_document_immutability.sql` (steward watch item).
+- `6ac16f72` collector IVC-R1..R4: PASS — shallow-history refusal, authority/matrix binding, output boundary.
+- `277f1530`: evidence-dependency scanner wired into ci.yml — product/evidence boundary now CI-enforced.
+- Immutable pin tag doctrine adopted (noe `184b0309`, pluto `0b4bfc4f`).
