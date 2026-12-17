@@ -60,3 +60,19 @@ The CLI attests a clean worktree before writing artifacts. If `--output-dir` is 
 ## Bottom line
 
 Treat `095270f` as a correct collector skeleton with honest inconclusive execution. Final certification still requires artifact-containment enforcement, evaluator-enforced authority/matrix binding, structured checkout/ancestry evidence with shallow fail-closed semantics, exact candidate execution with real probe executors, and assembler/validator positive controls at the designated pin.
+
+## Follow-up: IVC-R1..R4 repair `6ac16f7` independently re-probed
+
+The repair is substantial. Focused collector/gate suites pass 54/54. Bundle containment rejects traversal, absolute, drive, UNC, backslash, empty-segment, and dot-segment artifact paths while accepting ordinary `artifacts/...` paths. Shallow-checkout refusal and certification full-inventory guard are real strengthening.
+
+The closure claim is nevertheless overstated. Three residuals remain reproducible:
+
+1. **Partial output emission before refusal.** The collector copies authority/matrix bytes into `outputDir/artifacts/_inputs/` before exact-commit binding and before the output-contamination check. Independent run with a mismatched candidate exited `2` with `exact-commit-binding-failed`, but still emitted both input files. Refusal must be atomic: no output bytes may be written before binding/containment acceptance, or emitted output must be cleaned up transactionally.
+
+2. **Authority input remains self-attested.** `verifyCollectorBinding` accepts an authority object whose authority identity is literally `self-attested attacker` as long as it designates the candidate and has nonempty fields: probe result `{"ok":true,"failures":[]}`. Hash-binding proves byte integrity, not legitimacy. Certification requires a trusted authority schema/identity allowlist or externally supplied expected authority fingerprint; internal consistency alone is insufficient.
+
+3. **Registry/matrix reconciliation ignores semantic drift.** Mutating the migration-chain matrix positive/negative control text to vacuous wording and deleting `artifactKey` still returns zero findings. The check compares IDs/classes/required and only compares `artifactKey` when present. Matrix reconciliation must fail closed for omitted canonical fields and semantic control-text drift, or explicitly bind a canonical matrix hash/version rather than pretending structural reconciliation is semantic reconciliation.
+
+Procedural freeze residual: `6ac16f7`/`a5592a3` landed after CTO `501a8a2` established that future validation-infrastructure hardening is exempt only with pre-landing independent PASS review. I find no pre-landing PASS evidence for this batch. It therefore requires explicit CTO retroactive ratification/reset/rejection even if portions are validation-strengthening.
+
+Bottom line: IVC-R1 containment and IVC-R3 shallow refusal are materially closed at machinery level. IVC-R2 authority/matrix binding and IVC-R4 output boundary remain partial. Exact final-candidate execution and real probe executors remain open.
