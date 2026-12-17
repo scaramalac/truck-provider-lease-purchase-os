@@ -71,6 +71,10 @@ A document is never fully executed merely because an image or typed name appears
 
 Hard server/database gates are required for contract execution, financing activation, equipment delivery, dispatch eligibility, deduction authorization, optional-service activation, reassignment, title transfer and final closeout. Gates must never block nonwaivable payments, refunds or legal rights.
 
+Consequential financial mutations use canonical input validation and database-enforced retry correlation rather than trusting browser-hidden keys. Purchase payments require strict ISO dates, non-negative safe-integer cent allocations within the configured synthetic business maximum, canonical source references, schedule-row serialization, and either an external source reference or a one-time idempotency key. Migration normalization of append-only financial rows must fail closed on unresolved duplicate/control-character source references and preserve immutable before/after row-hash evidence; production use still requires separate dual-control migration approval.
+
+Uploaded legal evidence uses organization-scoped one-time idempotency keys constrained in the database. Exact retries return the original `document_objects` row without a second scan or upload audit; duplicate/conflict retry evidence is append-only. Committed keyed upload rows, tenant/object identity, and identity/idempotency metadata are database-immutable. The action prechecks retries before object storage where possible and uses an integrity-verified uncommitted-object cleanup primitive when a race or transaction failure makes newly stored bytes unreferenced; production object storage still requires orphan/reconciliation controls because object bytes cannot participate in the database transaction.
+
 ## Electronic signature architecture
 
 The application will use a provider-neutral adapter boundary:
@@ -102,11 +106,15 @@ Electronic execution requires separate consent and affirmative document/package-
 
 Identity assurance levels are configurable: authenticated account plus secure invitation at standard assurance; OTP/MFA/representative verification at enhanced assurance; government/certificate/notary-level verification only where legally required or approved. Sensitive identity evidence is minimized.
 
+Identity tenancy model: user identity is global by email, while pending invitations are organization-scoped. Invitation issuance may revoke only a prior unresolved invitation in the same organization and must not mutate another tenant's invitation or global profile fields. Acceptance atomically activates only an account still in `invited` status; active, suspended, or disabled accounts require controlled organization linking, role assignment, or account recovery rather than another password-setting invitation. Because user status is global, status changes must not silently revoke another tenant's pending invitation; unused invitations remain subject to expiration and explicit same-organization revocation. Exact issuance retries return the original outcome while the credential is unresolved and unexpired; terminal retries return explicit expired/used/revoked outcomes, and deliberate reissuance requires a new one-time key.
+
 ## Transaction-specific generation and field validation
 
 Generated documents must reuse the existing authoritative transaction input/template snapshot/generated-document engine. Cross-document validation compares legal entity names, contractor/entity names, VIN/unit identifiers, pricing, financing terms, compensation percentages, trailer charges, escrow/reserve obligations, service elections and effective dates.
 
 Unresolved placeholders, inconsistent amounts, conflicting provisions, missing required fields or unapproved template versions invalidate signing readiness. Material changes require regeneration and renewed review.
+
+Generation claims the transaction input atomically before rendering; once locked, the complete input row is immutable. Concurrent or repeated generation returns the original package assembly bound to that input rather than creating a second assembly or document set, and only after validating the transaction-input hash, generated-document count, every manifest HTML/DOCX/PDF document hash, and stored ZIP hash. Immutable legal versions cannot regress their immutable flag or mutate HTML/DOCX/PDF content or hashes; legal approval decisions and package assemblies are append-only evidence rather than editable history. Legacy transaction-input backfills must be preflighted and preserve aggregate before/after migration evidence; production use still requires separate dual-control approval. Generation errors are reported through fixed operator-safe categories rather than raw exception text in URLs.
 
 ## User experience
 

@@ -7,7 +7,8 @@ import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 import { allocateLevelPayment } from '@/lib/lifecycle';
 import { financingRateEquivalentPercent } from '@/lib/finance/equipment-group';
-import { postEquipmentFinancingOriginationJournal, postEquipmentFinancingPaymentJournal } from '@/lib/finance/equipment-group-accounting';
+import { postEquipmentFinancingOriginationJournal } from '@/lib/finance/equipment-group-accounting';
+import { isIsoDateString, MAX_PURCHASE_PAYMENT_CENTS, recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
 
 const uuid = z.string().uuid();
 const optionalUuid = z.preprocess((value) => value === '' || value === null ? undefined : value, z.string().uuid().optional());
@@ -241,19 +242,48 @@ export async function createPurchaseScheduleAction(formData: FormData) {
 
 export async function recordPurchasePaymentAction(formData: FormData) {
   const context = await requirePermission('purchase.manage');
-  const parsed = z.object({ purchaseScheduleId: uuid, paymentDate: z.string().min(8), amountCents: z.coerce.number().int().min(0), principalCents: z.coerce.number().int().min(0), interestCents: z.coerce.number().int().min(0).default(0), feeCents: z.coerce.number().int().min(0).default(0), sourceReference: z.string().max(120).optional() }).parse(Object.fromEntries(formData));
+  const parsedResult = z.object({
+    purchaseScheduleId: uuid,
+    paymentDate: z.string().refine(isIsoDateString, 'payment date must be a valid ISO YYYY-MM-DD date'),
+    amountCents: z.coerce.number().int().min(0).max(MAX_PURCHASE_PAYMENT_CENTS),
+    principalCents: z.coerce.number().int().min(0).max(MAX_PURCHASE_PAYMENT_CENTS),
+    interestCents: z.coerce.number().int().min(0).max(MAX_PURCHASE_PAYMENT_CENTS).default(0),
+    feeCents: z.coerce.number().int().min(0).max(MAX_PURCHASE_PAYMENT_CENTS).default(0),
+    sourceReference: z.string().max(120).optional(),
+    idempotencyKey: z.string().min(16).max(128).regex(/^[A-Za-z0-9_-]+$/)
+  }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect('/ownership-progress?error=payment-invalid');
+  const parsed = parsedResult.data;
   if (parsed.principalCents + parsed.interestCents + parsed.feeCents !== parsed.amountCents) redirect('/ownership-progress?error=payment-allocation');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const schedule = await db.query<{ in_house_financing: boolean; agreed_equipment_value_cents: string; initial_payment_cents: string; contractor_id: string }>(`select ps.in_house_financing,ps.agreed_equipment_value_cents::text,ps.initial_payment_cents::text,ci.contractor_id from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ps.organization_id=$1 and ps.id=$2`, [context.organizationId, parsed.purchaseScheduleId]);
-    if (!schedule.rows[0]) throw new Error('purchase schedule not found in organization');
-    const priorPrincipal = await db.query<{ total: string }>(`select coalesce(sum(principal_cents),0)::text total from purchase_payment_events where organization_id=$1 and purchase_schedule_id=$2`, [context.organizationId, parsed.purchaseScheduleId]);
-    const maximumPrincipal = Number(schedule.rows[0]!.agreed_equipment_value_cents) - Number(schedule.rows[0]!.initial_payment_cents);
-    if (parsed.principalCents + Number(priorPrincipal.rows[0]!.total) > maximumPrincipal) throw new Error('principal payment exceeds outstanding financed principal');
-    const inserted = await db.query<{ id: string }>(`insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference) values($1,$2,$3::date,$4,$5,$6,$7,$8) returning id`, [context.organizationId, parsed.purchaseScheduleId, parsed.paymentDate, parsed.amountCents, parsed.principalCents, parsed.interestCents, parsed.feeCents, parsed.sourceReference || null]);
-    if (schedule.rows[0]!.in_house_financing) await postEquipmentFinancingPaymentJournal(db, { organizationId: context.organizationId, actorUserId: context.session.userId, paymentId: inserted.rows[0]!.id, paymentDate: parsed.paymentDate, contractorId: schedule.rows[0]!.contractor_id, amountCents: parsed.amountCents, principalCents: parsed.principalCents, financingIncomeCents: parsed.interestCents + parsed.feeCents });
-    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'purchase.payment_recorded', entityType: 'purchase_payment_event', entityId: inserted.rows[0]!.id, afterHash: objectHash(parsed) }, db);
-  });
-  redirect('/ownership-progress');
+  const sourceReference = parsed.sourceReference?.trim() || null;
+  let outcome;
+  try {
+    outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => recordPurchasePayment(db, {
+      organizationId: context.organizationId,
+      actorUserId: context.session.userId,
+      purchaseScheduleId: parsed.purchaseScheduleId,
+      paymentDate: parsed.paymentDate,
+      amountCents: parsed.amountCents,
+      principalCents: parsed.principalCents,
+      interestCents: parsed.interestCents,
+      feeCents: parsed.feeCents,
+      sourceReference,
+      idempotencyKey: parsed.idempotencyKey
+    }));
+  } catch (error) {
+    if ((error as { code?: string }).code === '23505') {
+      try {
+        await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'purchase.payment_conflict_rejected', entityType: 'purchase_payment_event', afterHash: objectHash({ purchaseScheduleId: parsed.purchaseScheduleId, idempotencyKey: parsed.idempotencyKey }) });
+      } catch {
+        // Conflict evidence must not mask the user-safe rejection.
+      }
+      redirect('/ownership-progress?error=payment-conflict');
+    }
+    throw error;
+  }
+  if (outcome.status === 'duplicate') redirect('/ownership-progress?duplicate=payment');
+  if (outcome.status === 'conflict') redirect('/ownership-progress?error=payment-idempotency-conflict');
+  redirect('/ownership-progress?recorded=payment');
 }
 
 export async function recordTitleTransferEventAction(formData: FormData) {

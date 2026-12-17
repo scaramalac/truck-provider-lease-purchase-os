@@ -1,11 +1,24 @@
 import type { PoolClient } from 'pg';
 import { createHash, createHmac } from 'node:crypto';
 import { createSignatureProviderAdapter, sha256Hex, SyntheticSignatureProviderAdapter, type ProviderWebhookInput, type SignatureEnvelopeInput, type SignatureProviderName } from './signature-provider';
+import { activeEnvelopeStatuses, terminalEnvelopeStatuses } from './envelope-status';
 
 type Db = Pick<PoolClient, 'query'>;
 
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.entries(value as Record<string, unknown>).sort(([left], [right]) => left.localeCompare(right)).map(([key, entry]) => `${JSON.stringify(key)}:${canonicalJson(entry)}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+function sortCanonically<T>(values: T[]) {
+  return [...values].sort((left, right) => canonicalJson(left).localeCompare(canonicalJson(right)));
+}
+
 function hashJson(value: unknown) {
-  return createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  return createHash('sha256').update(canonicalJson(value)).digest('hex');
 }
 
 export async function recordAffirmativeElectronicConsent(db: Db, input: {
@@ -109,7 +122,48 @@ export async function createNonproductionSignatureEnvelope(db: Db, input: {
   );
   if (consent.rows[0]?.action !== 'granted' || consent.rows[0]?.intent_confirmed !== true) throw new Error('current affirmative electronic signature consent and intent are required before creating a signing envelope');
 
-  const idempotencyKey = hashJson({ workflowInstanceId: input.workflowInstanceId, documentInstanceIds: [...input.documentInstanceIds].sort(), recipients: input.recipients.map((recipient) => recipient.email).sort(), provider: input.provider });
+  const idempotencyKey = hashJson({
+    workflowInstanceId: input.workflowInstanceId,
+    requestType: input.requestType,
+    signingMode: input.signingMode,
+    documentInstanceIds: [...input.documentInstanceIds].sort(),
+    recipients: sortCanonically(input.recipients.map((recipient) => ({ email: recipient.email, role: recipient.role, signingOrder: recipient.signingOrder, authenticationLevel: recipient.authenticationLevel }))),
+    fields: sortCanonically(input.fields.map((field) => ({ documentKey: field.documentKey, recipientKey: field.recipientKey, fieldType: field.fieldType, pageNumber: field.pageNumber, xPosition: field.xPosition, yPosition: field.yPosition, width: field.width, height: field.height, required: field.required }))),
+    provider: input.provider
+  });
+  await db.query(
+    `select id from legal_required_document_instances where organization_id=$1 and id=any($2::uuid[]) order by id for update`,
+    [input.organizationId,input.documentInstanceIds]
+  );
+  const existingRequest = await db.query<{ id: string }>(
+    `select id from signature_requests where organization_id=$1 and idempotency_key=$2`,
+    [input.organizationId,idempotencyKey]
+  );
+  if (existingRequest.rows[0]) {
+    const existingEnvelope = await db.query<{ id: string; provider: SignatureProviderName; provider_envelope_id: string; status: string; provider_status_payload: unknown }>(
+      `select id,provider,provider_envelope_id,status,provider_status_payload from signature_envelopes where organization_id=$1 and signature_request_id=$2 order by created_at desc limit 1`,
+      [input.organizationId,existingRequest.rows[0].id]
+    );
+    const existing = existingEnvelope.rows[0];
+    if (existing && activeEnvelopeStatuses.includes(existing.status)) {
+      return {
+        signatureRequestId: existingRequest.rows[0].id,
+        signatureEnvelopeId: existing.id,
+        providerEnvelope: { provider: existing.provider, providerEnvelopeId: existing.provider_envelope_id, status: existing.status, raw: existing.provider_status_payload as Record<string, unknown> }
+      };
+    }
+    if (existing) throw new Error('prior signature envelope is terminal; use the amendment/correction workflow rather than creating a replacement');
+  }
+  const overlappingActiveEnvelope = await db.query<{ id: string }>(
+    `select se.id
+       from signature_envelopes se
+       join signature_envelope_documents sed on sed.signature_envelope_id=se.id and sed.organization_id=se.organization_id
+      where se.organization_id=$1 and se.workflow_instance_id=$2 and sed.required_document_instance_id=any($3::uuid[])
+        and se.status=any($4::text[])
+      limit 1`,
+    [input.organizationId,input.workflowInstanceId,input.documentInstanceIds,activeEnvelopeStatuses]
+  );
+  if (overlappingActiveEnvelope.rows[0]) throw new Error('an active authoritative signature envelope already exists for one or more documents; use amendment/correction before replacement');
   const adapter = createSignatureProviderAdapter(input.provider);
   const providerInput: SignatureEnvelopeInput = {
     idempotencyKey,
@@ -135,7 +189,7 @@ export async function createNonproductionSignatureEnvelope(db: Db, input: {
     [input.organizationId,request.rows[0]!.id,input.provider,providerEnvelope.providerEnvelopeId,providerEnvelope.status,providerInput.signingOrderMode,JSON.stringify(providerEnvelope.raw)]
   );
   const documentIds = new Map<string,string>();
-  for (const row of documents.rows) {
+  for (const row of [...documents.rows].sort((left, right) => left.id.localeCompare(right.id))) {
     const inserted = await db.query<{ id: string }>(
       `insert into signature_envelope_documents(organization_id,signature_envelope_id,required_document_instance_id,generated_document_id,provider_document_id,document_hash)
        values($1,$2,$3,$4,$5,$6) returning id`,
@@ -240,6 +294,11 @@ export async function createEmbeddedSigningSession(db: Db, input: {
   authenticatedUserId?: string | null;
   expiresMinutes?: number;
 }) {
+  const envelopeLock = await db.query<{ id: string }>(
+    `select id from signature_envelopes where organization_id=$1 and id=$2 for update`,
+    [input.organizationId,input.signatureEnvelopeId]
+  );
+  if (!envelopeLock.rows[0]) throw new Error('signature envelope not found');
   const recipient = await db.query<{ id: string; signature_envelope_id: string; signatory_id: string; status: string; signature_request_id: string; workflow_instance_id: string; provider: string; envelope_status: string }>(
     `select ser.id,ser.signature_envelope_id,ser.signatory_id,ser.status,se.signature_request_id,se.workflow_instance_id,se.provider,se.status envelope_status
        from signature_envelope_recipients ser
@@ -282,11 +341,19 @@ async function finalizeSyntheticEnvelopeIfComplete(db: Db, input: { organization
     [input.organizationId,input.signatureEnvelopeId]
   );
   if (Number(incomplete.rows[0]!.count) > 0) {
-    await db.query(`update signature_envelopes set status='partially_signed',updated_at=now() where organization_id=$1 and id=$2`, [input.organizationId,input.signatureEnvelopeId]);
+    const partial = await db.query<{ id: string }>(
+      `update signature_envelopes set status='partially_signed',updated_at=now() where organization_id=$1 and id=$2 and status=any($3::text[]) returning id`,
+      [input.organizationId,input.signatureEnvelopeId,activeEnvelopeStatuses]
+    );
+    if (!partial.rows[0]) throw new Error('signature envelope became terminal during completion');
     return { completed: false as const };
   }
 
-  await db.query(`update signature_envelopes set status='completed',updated_at=now() where organization_id=$1 and id=$2`, [input.organizationId,input.signatureEnvelopeId]);
+  const completedEnvelope = await db.query<{ id: string }>(
+    `update signature_envelopes set status='completed',updated_at=now() where organization_id=$1 and id=$2 and status=any($3::text[]) returning id`,
+    [input.organizationId,input.signatureEnvelopeId,activeEnvelopeStatuses]
+  );
+  if (!completedEnvelope.rows[0]) throw new Error('signature envelope became terminal during completion');
   const envelope = await db.query<{ workflow_instance_id: string; provider_envelope_id: string }>(
     `select workflow_instance_id,provider_envelope_id from signature_envelopes where organization_id=$1 and id=$2`,
     [input.organizationId,input.signatureEnvelopeId]
@@ -311,7 +378,11 @@ async function finalizeSyntheticEnvelopeIfComplete(db: Db, input: { organization
     `select id,signatory_id from signature_package_intent_records where organization_id=$1 and signature_request_id=(select signature_request_id from signature_envelopes where organization_id=$1 and id=$2) and action='affirmed'`,
     [input.organizationId,input.signatureEnvelopeId]
   );
-  if (sessions.rows.length < signerEvidence.rows.length || intents.rows.length < signerEvidence.rows.length) throw new Error('synthetic execution evidence is incomplete');
+  const missingRecipientEvidence = signerEvidence.rows.filter((recipient) =>
+    !sessions.rows.some((session) => session.signature_envelope_recipient_id === recipient.id)
+    || !intents.rows.some((intentRecord) => intentRecord.signatory_id === recipient.signatory_id)
+  );
+  if (missingRecipientEvidence.length || sessions.rows.length < signerEvidence.rows.length || intents.rows.length < signerEvidence.rows.length) throw new Error('synthetic execution evidence is incomplete');
   new SyntheticSignatureProviderAdapter().markSyntheticEnvelopeCompleted(envelope.rows[0]!.provider_envelope_id);
 
   for (const document of documents.rows) {
@@ -369,11 +440,21 @@ export async function completeSyntheticEmbeddedSession(db: Db, input: {
   actorType: 'contractor' | 'management';
 }) {
   if (!input.affirmativeSignatureIntent || !input.identityAssertion) throw new Error('signature intent and identity assertion must be separate affirmative acts at completion');
+  const initialSession = await db.query<{ signature_envelope_id: string }>(
+    `select signature_envelope_id from embedded_signing_sessions where organization_id=$1 and id=$2`,
+    [input.organizationId,input.embeddedSigningSessionId]
+  );
+  if (!initialSession.rows[0]) throw new Error('embedded signing session not found');
+  const lockedEnvelope = await db.query<{ id: string }>(
+    `select id from signature_envelopes where organization_id=$1 and id=$2 for update`,
+    [input.organizationId,initialSession.rows[0].signature_envelope_id]
+  );
+  if (!lockedEnvelope.rows[0]) throw new Error('signature envelope not found for embedded signing session');
   const session = await db.query<{
     id: string; status: string; expires_at: string; signatory_id: string; contractor_id: string | null; authenticated_user_id: string | null;
-    signature_envelope_recipient_id: string; signature_envelope_id: string; signature_request_id: string; envelope_status: string; recipient_status: string; evidence: { packageIntentRecordId?: string };
+    signature_envelope_recipient_id: string; signature_envelope_id: string; signature_request_id: string; envelope_status: string; recipient_status: string; recipient_signing_order: number; signing_order_mode: string; evidence: { packageIntentRecordId?: string };
   }>(
-    `select ess.id,ess.status,ess.expires_at,ess.signatory_id,ess.contractor_id,ess.authenticated_user_id,ess.signature_envelope_recipient_id,ess.signature_envelope_id,se.signature_request_id,se.status envelope_status,ser.status recipient_status,ess.evidence
+    `select ess.id,ess.status,ess.expires_at,ess.signatory_id,ess.contractor_id,ess.authenticated_user_id,ess.signature_envelope_recipient_id,ess.signature_envelope_id,se.signature_request_id,se.status envelope_status,ser.status recipient_status,ser.signing_order recipient_signing_order,se.signing_order_mode,ess.evidence
        from embedded_signing_sessions ess join signature_envelopes se on se.id=ess.signature_envelope_id and se.organization_id=ess.organization_id
        join signature_envelope_recipients ser on ser.id=ess.signature_envelope_recipient_id and ser.organization_id=ess.organization_id
       where ess.organization_id=$1 and ess.id=$2`,
@@ -392,9 +473,24 @@ export async function completeSyntheticEmbeddedSession(db: Db, input: {
     [input.organizationId,row.evidence?.packageIntentRecordId ?? '']
   );
   if (!intent.rows[0] || intent.rows[0].typed_name_sha256 !== sha256Hex(input.typedLegalName.trim())) throw new Error('typed legal name does not match the package-specific intent evidence');
+  if (row.signing_order_mode === 'sequential') {
+    const priorIncomplete = await db.query<{ count: string }>(
+      `select count(*)::text count from signature_envelope_recipients where organization_id=$1 and signature_envelope_id=$2 and signing_order<$3 and status <> 'signed'`,
+      [input.organizationId,row.signature_envelope_id,row.recipient_signing_order]
+    );
+    if (Number(priorIncomplete.rows[0]!.count) > 0) throw new Error('sequential signing order requires prior recipients to sign first');
+  }
 
-  await db.query(`update embedded_signing_sessions set status='completed',first_used_at=coalesce(first_used_at,now()),evidence=evidence||$3::jsonb where organization_id=$1 and id=$2`, [input.organizationId,input.embeddedSigningSessionId,JSON.stringify({ completedAt: new Date().toISOString(), completionActorType: input.actorType })]);
-  await db.query(`update signature_envelope_recipients set status='signed',updated_at=now() where organization_id=$1 and id=$2`, [input.organizationId,row.signature_envelope_recipient_id]);
+  const completedSession = await db.query<{ id: string }>(
+    `update embedded_signing_sessions set status='completed',first_used_at=coalesce(first_used_at,now()),evidence=evidence||$3::jsonb where organization_id=$1 and id=$2 and status in ('created','opened') returning id`,
+    [input.organizationId,input.embeddedSigningSessionId,JSON.stringify({ completedAt: new Date().toISOString(), completionActorType: input.actorType })]
+  );
+  if (!completedSession.rows[0]) throw new Error('embedded signing session is no longer active');
+  const signedRecipient = await db.query<{ id: string }>(
+    `update signature_envelope_recipients set status='signed',updated_at=now() where organization_id=$1 and id=$2 and status in ('created','invited','viewed') returning id`,
+    [input.organizationId,row.signature_envelope_recipient_id]
+  );
+  if (!signedRecipient.rows[0]) throw new Error('signature recipient is already terminal or signed');
   await db.query(
     `insert into signature_events(organization_id,signature_envelope_id,signature_envelope_recipient_id,provider,event_type,actor_type,actor_identifier,provider_event_identifier,payload_hash,occurred_at,synthetic)
      values($1,$2,$3,'synthetic','signed',$4,$5,$6,$7,now(),true)
@@ -528,7 +624,7 @@ export async function ingestSignatureWebhook(db: Db, input: {
   }
 
   const envelope = event ? await db.query<{ id: string; status: string }>(
-    `select id,status from signature_envelopes where organization_id=$1 and provider=$2 and provider_envelope_id=$3`,
+    `select id,status from signature_envelopes where organization_id=$1 and provider=$2 and provider_envelope_id=$3 for update`,
     [input.organizationId,input.provider,event.providerEnvelopeId]
   ) : { rows: [] as { id: string; status: string }[] };
   const envelopeRow = envelope.rows[0];
@@ -575,17 +671,35 @@ export async function ingestSignatureWebhook(db: Db, input: {
       [input.organizationId,envelopeRow.id,input.provider,event.eventType,event.providerEventIdentifier,event.payloadHash,event.occurredAt]
     );
     const normalizedStatus = ['sent','delivered','completed','declined','voided','expired','cancelled'].includes(event.eventType) ? event.eventType : event.eventType === 'signed' ? 'partially_signed' : null;
+    let statusApplication = 'not_applicable';
     if (normalizedStatus) {
-      const currentRank = envelopeStatusRank[envelopeRow.status] ?? 0;
-      const nextRank = envelopeStatusRank[normalizedStatus] ?? 0;
-      if (nextRank > currentRank || (nextRank === currentRank && normalizedStatus === 'partially_signed' && envelopeRow.status !== 'completed')) {
-        await db.query(`update signature_envelopes set status=$1,updated_at=now() where organization_id=$2 and id=$3`, [normalizedStatus,input.organizationId,envelopeRow.id]);
+      const latestEvent = await db.query<{ latest: string | null }>(
+        `select max(occurred_at)::text latest from signature_events where organization_id=$1 and signature_envelope_id=$2 and provider=$3 and event_type in ('sent','delivered','signed','completed','declined','voided','expired','cancelled')`,
+        [input.organizationId,envelopeRow.id,input.provider]
+      );
+      const staleEvent = latestEvent.rows[0]?.latest && new Date(event.occurredAt).getTime() < new Date(latestEvent.rows[0].latest).getTime();
+      if (terminalEnvelopeStatuses.includes(envelopeRow.status)) {
+        statusApplication = 'ignored_existing_terminal';
+      } else if (staleEvent) {
+        statusApplication = 'ignored_stale_event';
+      } else if (terminalEnvelopeStatuses.includes(normalizedStatus)) {
+        await db.query(`update signature_envelopes set status=$1,updated_at=now() where organization_id=$2 and id=$3 and status <> all($4::text[])`, [normalizedStatus,input.organizationId,envelopeRow.id,terminalEnvelopeStatuses]);
+        statusApplication = 'terminal_applied';
+      } else {
+        const currentRank = envelopeStatusRank[envelopeRow.status] ?? 0;
+        const nextRank = envelopeStatusRank[normalizedStatus] ?? 0;
+        if (nextRank > currentRank || (nextRank === currentRank && normalizedStatus === 'partially_signed')) {
+          await db.query(`update signature_envelopes set status=$1,updated_at=now() where organization_id=$2 and id=$3 and status <> all($4::text[])`, [normalizedStatus,input.organizationId,envelopeRow.id,terminalEnvelopeStatuses]);
+          statusApplication = 'progress_applied';
+        } else {
+          statusApplication = 'ignored_nonprogressing_event';
+        }
       }
     }
     await db.query(
       `insert into signature_reconciliation_runs(organization_id,signature_envelope_id,run_type,status,provider_payload,completed_at)
-       values($1,$2,'webhook_confirmation','running',$3::jsonb,null)`,
-      [input.organizationId,envelopeRow.id,JSON.stringify({ providerEventIdentifier: event.providerEventIdentifier, eventType: event.eventType })]
+       values($1,$2,'webhook_confirmation','completed',$3::jsonb,now())`,
+      [input.organizationId,envelopeRow.id,JSON.stringify({ providerEventIdentifier: event.providerEventIdentifier, eventType: event.eventType, statusApplication, requiresDirectProviderReconciliation: true })]
     );
     await db.query(`update signature_webhook_intake set processing_status='processed',processed_at=now() where organization_id=$1 and id=$2`, [input.organizationId,intakeId]);
     await db.query(
@@ -605,16 +719,53 @@ export async function ingestSignatureWebhook(db: Db, input: {
 }
 
 export async function reconcileSignatureEnvelope(db: Db, input: { organizationId: string; signatureEnvelopeId: string }) {
-  const result = await db.query<{ provider: SignatureProviderName; provider_envelope_id: string }>(
-    `select provider,provider_envelope_id from signature_envelopes where organization_id=$1 and id=$2`,
+  const result = await db.query<{ provider: SignatureProviderName; provider_envelope_id: string; status: string }>(
+    `select provider,provider_envelope_id,status from signature_envelopes where organization_id=$1 and id=$2`,
     [input.organizationId,input.signatureEnvelopeId]
   );
   const row = result.rows[0];
   if (!row?.provider_envelope_id) throw new Error('signature envelope has no provider identifier');
-  const providerEnvelope = await createSignatureProviderAdapter(row.provider).reconcile(row.provider_envelope_id);
-  await db.query(
-    `update signature_envelopes set status=$1,provider_status_payload=$2::jsonb,updated_at=now() where organization_id=$3 and id=$4`,
-    [providerEnvelope.status,JSON.stringify(providerEnvelope.raw),input.organizationId,input.signatureEnvelopeId]
+  const run = await db.query<{ id: string }>(
+    `insert into signature_reconciliation_runs(organization_id,signature_envelope_id,run_type,status,provider_payload)
+     values($1,$2,'manual_review','running','{}'::jsonb) returning id`,
+    [input.organizationId,input.signatureEnvelopeId]
   );
-  return providerEnvelope;
+  try {
+    const providerEnvelope = await createSignatureProviderAdapter(row.provider).reconcile(row.provider_envelope_id);
+    const locked = await db.query<{ status: string }>(
+      `select status from signature_envelopes where organization_id=$1 and id=$2 for update`,
+      [input.organizationId,input.signatureEnvelopeId]
+    );
+    const current = locked.rows[0];
+    if (!current) throw new Error('signature envelope disappeared during reconciliation');
+    const currentIsTerminal = terminalEnvelopeStatuses.includes(current.status);
+    const providerIsTerminal = terminalEnvelopeStatuses.includes(providerEnvelope.status);
+    const currentRank = envelopeStatusRank[current.status] ?? 0;
+    const providerRank = envelopeStatusRank[providerEnvelope.status] ?? 0;
+    const applyProviderStatus = !currentIsTerminal && (providerIsTerminal || providerRank > currentRank || (providerRank === currentRank && providerEnvelope.status === 'partially_signed'));
+    let runStatus = 'matched';
+    let mismatchType: string | null = null;
+    if (applyProviderStatus) {
+      await db.query(
+        `update signature_envelopes set status=$1,provider_status_payload=$2::jsonb,updated_at=now() where organization_id=$3 and id=$4 and status <> all($5::text[])`,
+        [providerEnvelope.status,JSON.stringify(providerEnvelope.raw),input.organizationId,input.signatureEnvelopeId,terminalEnvelopeStatuses]
+      );
+      runStatus = 'completed';
+    } else if (providerEnvelope.status !== current.status) {
+      runStatus = 'mismatch';
+      mismatchType = currentIsTerminal ? 'provider_conflicts_with_terminal_state' : 'provider_status_not_progressing';
+    }
+    await db.query(
+      `update signature_reconciliation_runs set status=$1,mismatch_type=$2,provider_payload=$3::jsonb,completed_at=now() where organization_id=$4 and id=$5`,
+      [runStatus,mismatchType,JSON.stringify({ providerStatus: providerEnvelope.status, localStatusBeforeProviderCall: row.status, localStatusAtApplication: current.status, applied: applyProviderStatus, raw: providerEnvelope.raw }),input.organizationId,run.rows[0]!.id]
+    );
+    return { providerEnvelope, reconciliationStatus: runStatus, applied: applyProviderStatus };
+  } catch (error) {
+    await db.query(
+      `update signature_reconciliation_runs set status='provider_error',mismatch_type='provider_reconciliation_error',provider_payload=$1::jsonb,completed_at=now() where organization_id=$2 and id=$3`,
+      [JSON.stringify({ errorType: error instanceof Error ? error.name : 'unknown_error' }),input.organizationId,run.rows[0]!.id]
+    );
+    return { providerEnvelope: null, reconciliationStatus: 'provider_error' as const, errorType: error instanceof Error ? error.name : 'unknown_error' };
+  }
 }
+

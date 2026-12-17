@@ -383,3 +383,28 @@ test('contractor portal requires MFA verification when MFA becomes required mid-
     });
   }
 });
+
+test('administration identity forms persist one-time reset idempotency keys', async ({ page }) => {
+  await signInOwner(page);
+  await page.goto('/administration');
+  await expect(page.getByRole('heading', { name: 'Administration' })).toBeVisible();
+  const inviteKey = await page.locator('form[data-testid="invite-user-form"] input[name="idempotencyKey"]').inputValue();
+  const resetKey = await page.locator('form[data-testid="password-reset-request-form"] input[name="idempotencyKey"]').inputValue();
+  expect(inviteKey.length).toBeGreaterThanOrEqual(16);
+  expect(resetKey.length).toBeGreaterThanOrEqual(16);
+  expect(resetKey).not.toBe(inviteKey);
+
+  const resetForm = page.locator('form[data-testid="password-reset-request-form"]');
+  await resetForm.locator('input[name="email"]').fill(ownerEmail);
+  await resetForm.getByRole('button', { name: 'Request reset' }).click();
+  await expect(page.getByText('Development reset link ready')).toBeVisible();
+  const persisted = await systemDb(async (db) => db.query<{ count: string }>(
+    `select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.idempotency_key=$2`,
+    [ownerEmail, resetKey]
+  ));
+  expect(Number(persisted.rows[0]!.count)).toBe(1);
+  await systemDb(async (db) => db.query(
+    `delete from password_reset_tokens prt using users u where prt.user_id=u.id and u.email=$1 and prt.idempotency_key=$2`,
+    [ownerEmail, resetKey]
+  ));
+});

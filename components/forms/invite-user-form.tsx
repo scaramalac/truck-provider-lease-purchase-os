@@ -6,9 +6,10 @@ import { buttonClass, Field, inputClass } from '@/components/ui/primitives';
 
 const initial: InviteState = { status: 'idle', message: '' };
 
-export function InviteUserForm({ roles, contractors }: { roles: { code: string; name: string }[]; contractors: { id: string; legal_name: string }[] }) {
+export function InviteUserForm({ roles, contractors, idempotencyKey }: { roles: { code: string; name: string }[]; contractors: { id: string; legal_name: string }[]; idempotencyKey: string }) {
   const [state, action] = useActionState(inviteUserAction, initial);
   return <form action={action} className="space-y-4" data-testid="invite-user-form">
+    <input type="hidden" name="idempotencyKey" value={idempotencyKey} />
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       <Field label="Email"><input className={inputClass} name="email" type="email" required /></Field>
       <Field label="Full name"><input className={inputClass} name="fullName" required /></Field>

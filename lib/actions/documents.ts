@@ -1,10 +1,11 @@
 'use server';
 
+import crypto from 'node:crypto';
 import { redirect } from 'next/navigation';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { auditLog } from '@/lib/audit';
-import { scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
+import { deleteUncommittedDocumentObject, scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
+import { checkDocumentUploadRetry, processDocumentUpload, type DocumentUploadRecordInput } from '@/lib/documents/upload';
 
 const documentClassifications = new Set(['public','internal','confidential','restricted','legal_hold']);
 
@@ -20,22 +21,51 @@ export async function uploadDocumentAction(formData: FormData) {
   if (contractorVisible && !contractorSharedPurpose) throw new Error('A contractor-visible document requires an explicit shared purpose');
   if (contractorSharedPurpose.length > 500) throw new Error('Contractor shared purpose must not exceed 500 characters');
   if (!(file instanceof File)) throw new Error('File is required');
+  const idempotencyKey = String(formData.get('idempotencyKey') ?? '');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey)) throw new Error('A valid one-time upload request key is required');
   const bytes = Buffer.from(await file.arrayBuffer());
   validateDocumentFile(file.type, bytes.byteLength, file.name, bytes);
-  const stored = await storeDocumentBytes(context.organizationId, bytes);
   const scan = scanDocumentBytesLocally(file.type, bytes);
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, contractorId }, async (db) => {
-    const document = await db.query<{ id: string }>(
-      `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,uploaded_by,malware_scan_status,malware_scan_completed_at,quarantined_at,scan_evidence_reference,contractor_visible,contractor_shared_purpose)
-       values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,now(),case when $12 in ('suspicious','infected') then now() else null end,$13,$14,$15) returning id`,
-      [context.organizationId, contractorId, contractorId ? 'contractor' : 'organization', contractorId ?? context.organizationId, stored.storageKey, file.name, file.type, bytes.byteLength, stored.sha256, classification, context.session.userId, scan.status, scan.evidenceReference, contractorVisible, contractorSharedPurpose || null]
-    );
-    await db.query(
-      `insert into document_scan_events(organization_id,document_object_id,scanner_adapter,scan_status,evidence_reference,detail,sha256)
-       values($1,$2,'local_heuristic_development_scanner',$3,$4,$5,$6)`,
-      [context.organizationId, document.rows[0]!.id, scan.status, scan.evidenceReference, scan.detail, stored.sha256]
-    );
-    await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: scan.status === 'clean' ? 'document.uploaded' : 'document.uploaded_quarantined', entityType: 'document_object', entityId: document.rows[0]!.id, afterHash: stored.sha256, afterReference: { malwareScanStatus: scan.status, scanEvidenceReference: scan.evidenceReference } }, db);
-  });
+  const inputWithoutStorage = {
+    organizationId: context.organizationId,
+    contractorId,
+    ownerType: contractorId ? 'contractor' : 'organization',
+    ownerId: contractorId ?? context.organizationId,
+    storageKey: 'pending-storage',
+    originalFilename: file.name,
+    contentType: file.type,
+    sizeBytes: bytes.byteLength,
+    sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+    classification,
+    uploadedBy: context.session.userId,
+    malwareScanStatus: scan.status,
+    scanEvidenceReference: scan.evidenceReference,
+    contractorVisible,
+    contractorSharedPurpose: contractorSharedPurpose || null,
+    idempotencyKey
+  } satisfies Omit<DocumentUploadRecordInput, 'storageKey'> & { storageKey: string };
+  const preliminary = await withDbContext({ actorType: 'management', organizationId: context.organizationId, contractorId }, async (db) => checkDocumentUploadRetry(db, inputWithoutStorage));
+  if (preliminary.status === 'duplicate') redirect('/legal-documents?duplicate=upload');
+  if (preliminary.status === 'conflict') redirect('/legal-documents?error=upload-idempotency-conflict');
+
+  const stored = await storeDocumentBytes(context.organizationId, bytes);
+  if (stored.sha256 !== inputWithoutStorage.sha256) {
+    await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
+    throw new Error('Stored document integrity evidence mismatch');
+  }
+  let upload;
+  try {
+    upload = await withDbContext({ actorType: 'management', organizationId: context.organizationId, contractorId }, async (db) => processDocumentUpload(db, {
+      ...inputWithoutStorage,
+      storageKey: stored.storageKey,
+      scanDetail: scan.detail
+    }));
+  } catch (error) {
+    await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
+    throw error;
+  }
+  if (upload.status !== 'created') await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
+  if (upload.status === 'conflict') redirect('/legal-documents?error=upload-idempotency-conflict');
+  if (upload.status === 'duplicate') redirect('/legal-documents?duplicate=upload');
   redirect('/legal-documents?uploaded=1');
 }

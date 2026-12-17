@@ -110,7 +110,8 @@ describe('Phase 11 synthetic signing lifecycle', () => {
       expect(providerArtifacts).toHaveLength(1);
       expect(providerArtifacts[0]!.sha256).toMatch(/^[0-9a-f]{64}$/);
       const reconciled = await reconcileSignatureEnvelope(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId });
-      expect(reconciled.status).toBe('completed');
+      expect(reconciled.providerEnvelope?.status).toBe('completed');
+      expect(reconciled.reconciliationStatus).toBe('matched');
     });
   });
 });

@@ -1,4 +1,5 @@
 import '../load-env-helper';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
 import { systemDb } from '@/lib/db';
@@ -234,9 +235,153 @@ describe('transaction-specific contract generation', () => {
       expect(validateApprovalExecutionStatusManifest(manifest)).toEqual([]);
       return { organizationId: org.rows[0]!.id, contractId, userId: user.rows[0]!.id, generated };
     });
-    await expect(systemDb(async (db) => generatePopulatedContractPackage(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }))).rejects.toThrow('locked');
+    const duplicate = await systemDb(async (db) => generatePopulatedContractPackage(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }));
+    expect(duplicate.duplicate).toBe(true);
+    expect(duplicate.assemblyId).toBe(generatedResult.generated.assemblyId);
+    expect(duplicate.documentCount).toBe(generatedResult.generated.documentCount);
+    const counts = await systemDb(async (db) => db.query<{ assemblies: string; generated_documents: string }>(
+      `select
+         (select count(*)::text from contract_package_assemblies where organization_id=$1 and contract_instance_id=$2) assemblies,
+         (select count(*)::text from contract_generated_documents where organization_id=$1 and contract_instance_id=$2) generated_documents`,
+      [generatedResult.organizationId, generatedResult.contractId]
+    ));
+    expect(Number(counts.rows[0]!.assemblies)).toBe(1);
+    expect(Number(counts.rows[0]!.generated_documents)).toBe(generatedResult.generated.documentCount);
     await expect(systemDb(async (db) => db.query(`update contract_generated_documents set html_content='mutated' where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('immutable');
+    await expect(systemDb(async (db) => db.query(`update contract_transaction_inputs set payload='{}'::jsonb where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('immutable');
+    await expect(systemDb(async (db) => db.query(`update contract_transaction_inputs set locked_at=null where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('immutable');
+    await expect(systemDb(async (db) => db.query(`delete from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('cannot be deleted');
+    await expect(systemDb(async (db) => db.query(`update contract_package_assemblies set manifest='{}'::jsonb where organization_id=$1 and id=$2`, [generatedResult.organizationId, generatedResult.generated.assemblyId]))).rejects.toThrow(/append-only|cannot be UPDATE/);
+    await expect(systemDb(async (db) => db.query(`delete from contract_package_assemblies where organization_id=$1 and id=$2`, [generatedResult.organizationId, generatedResult.generated.assemblyId]))).rejects.toThrow(/append-only|cannot be DELETE/);
+    await systemDb(async (db) => db.query(
+      `insert into contract_generated_documents(organization_id,contract_instance_id,transaction_input_id,template_snapshot_id,package_assembly_id,document_identifier,slug,title,applicability_reason,populated_sections,html_content,html_sha256,docx_bytes,docx_sha256,pdf_bytes,pdf_sha256,generated_by,unresolved_fields)
+       select organization_id,contract_instance_id,transaction_input_id,template_snapshot_id,package_assembly_id,document_identifier || '-evidence-extra',slug || '-evidence-extra',title,applicability_reason,populated_sections,html_content,html_sha256,docx_bytes,docx_sha256,pdf_bytes,pdf_sha256,generated_by,unresolved_fields
+         from contract_generated_documents
+        where organization_id=$1 and contract_instance_id=$2 and package_assembly_id=$3
+        limit 1`,
+      [generatedResult.organizationId, generatedResult.contractId, generatedResult.generated.assemblyId]
+    ));
+    await expect(systemDb(async (db) => generatePopulatedContractPackage(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }))).rejects.toThrow('generated package evidence integrity mismatch');
   }, 120_000);
+
+  it('serializes concurrent package generation and returns the original assembly exactly once', async () => {
+    const fixture = await systemDb(async (db) => {
+      const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
+      const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
+      const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
+      const program = await db.query<{ id: string; code: string; label: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string; config_version: string; config_hash: string }>(
+        `select po.id,po.code,po.label,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,bcv.id config_version_id,bcv.version config_version,bcv.config_hash
+           from program_options po join business_config_versions bcv on bcv.id=po.config_version_id and bcv.organization_id=po.organization_id
+          where po.organization_id=$1 and po.code='B_STANDARD' limit 1`,
+        [org.rows[0]!.id]
+      );
+      const contract = await db.query<{ id: string }>(
+        `insert into contract_instances(organization_id,contractor_id,program_option_id,config_version_id,contract_package_version,transaction_type,status,input_hash,executable,synthetic)
+         values($1,$2,$3,$4,'concurrency-package','counsel_unresolved','draft',repeat('c',64),false,true) returning id`,
+        [org.rows[0]!.id,contractor.rows[0]!.id,program.rows[0]!.id,program.rows[0]!.config_version_id]
+      );
+      const contractId = contract.rows[0]!.id;
+      await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id);
+      const payload = basePayload({
+        contractorLegalName: contractor.rows[0]!.legal_name,
+        contractorEmail: contractor.rows[0]!.email ?? 'contractor@example.invalid',
+        tractorUnitId: tractor.rows[0]!.id,
+        tractorUnitNumber: tractor.rows[0]!.unit_number,
+        tractorVin: tractor.rows[0]!.vin,
+        tractorYearMakeModel: `${tractor.rows[0]!.model_year} ${tractor.rows[0]!.make} ${tractor.rows[0]!.model}`,
+        trailerUnitId: trailer.rows[0]!.id,
+        trailerUnitNumber: trailer.rows[0]!.unit_number,
+        trailerVin: trailer.rows[0]!.vin,
+        trailerYearMakeModel: `${trailer.rows[0]!.model_year} ${trailer.rows[0]!.make} ${trailer.rows[0]!.model}`,
+        compensationProgramCode: program.rows[0]!.code,
+        contractorPercent: Number(program.rows[0]!.contractor_percent),
+        carrierPercent: Number(program.rows[0]!.gross_pool_percent),
+        weeklyTrailerRentCents: program.rows[0]!.weekly_trailer_rent_cents,
+        trailerRentalElection: true,
+        businessConfigurationSnapshot: {
+          configVersionId: program.rows[0]!.config_version_id,
+          configVersion: program.rows[0]!.config_version,
+          configHash: program.rows[0]!.config_hash,
+          programCode: program.rows[0]!.code,
+          programLabel: program.rows[0]!.label,
+          contractorPercent: Number(program.rows[0]!.contractor_percent),
+          grossPoolPercent: Number(program.rows[0]!.gross_pool_percent),
+          weeklyTrailerRentCents: program.rows[0]!.weekly_trailer_rent_cents,
+          ordinaryTrailerTiresIncluded: false,
+          tractorTiresIncluded: false
+        }
+      });
+      await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.rows[0]!.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
+      return { organizationId: org.rows[0]!.id, contractId, userId: user.rows[0]!.id };
+    });
+    const generationInput = { organizationId: fixture.organizationId, contractInstanceId: fixture.contractId, userId: fixture.userId };
+    const results = await Promise.all([
+      systemDb(async (db) => generatePopulatedContractPackage(db, generationInput)),
+      systemDb(async (db) => generatePopulatedContractPackage(db, generationInput))
+    ]);
+    expect(results.filter((result) => result.duplicate).length).toBe(1);
+    expect(results.filter((result) => !result.duplicate).length).toBe(1);
+    expect(results[0]!.assemblyId).toBe(results[1]!.assemblyId);
+    const created = results.find((result) => !result.duplicate)!;
+    const counts = await systemDb(async (db) => db.query<{ assemblies: string; generated_documents: string }>(
+      `select
+         (select count(*)::text from contract_package_assemblies where organization_id=$1 and contract_instance_id=$2) assemblies,
+         (select count(*)::text from contract_generated_documents where organization_id=$1 and contract_instance_id=$2) generated_documents`,
+      [fixture.organizationId,fixture.contractId]
+    ));
+    expect(Number(counts.rows[0]!.assemblies)).toBe(1);
+    expect(Number(counts.rows[0]!.generated_documents)).toBe(created.documentCount);
+  }, 120_000);
+
+  it('protects immutable legal version artifacts and append-only approval evidence', async () => {
+    const fixture = await systemDb(async (db) => {
+      const version = await db.query<{ id: string; template_id: string; organization_id: string }>(
+        `select id,template_id,organization_id from legal_document_versions where immutable=true order by created_at limit 1`
+      );
+      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      expect(version.rows[0]).toBeTruthy();
+      const approval = await db.query<{ id: string }>(
+        `insert into legal_document_approvals(organization_id,template_id,version_id,approval_type,status,approver_user_id,decision_text,decided_at)
+         values($1,$2,$3,'technical','approved',$4,'synthetic append-only approval test',now()) returning id`,
+        [version.rows[0]!.organization_id,version.rows[0]!.template_id,version.rows[0]!.id,user.rows[0]!.id]
+      );
+      return { versionId: version.rows[0]!.id, organizationId: version.rows[0]!.organization_id, approvalId: approval.rows[0]!.id };
+    });
+    for (const statement of [
+      `update legal_document_versions set immutable=false where organization_id='${fixture.organizationId}' and id='${fixture.versionId}'`,
+      `update legal_document_versions set pdf_bytes=null where organization_id='${fixture.organizationId}' and id='${fixture.versionId}'`,
+      `update legal_document_versions set pdf_sha256=null where organization_id='${fixture.organizationId}' and id='${fixture.versionId}'`,
+      `delete from legal_document_versions where organization_id='${fixture.organizationId}' and id='${fixture.versionId}'`
+    ]) {
+      await expect(systemDb(async (db) => db.query(statement))).rejects.toThrow(/immutable|cannot be deleted/);
+    }
+    await expect(systemDb(async (db) => db.query(`update legal_document_approvals set decision_text='mutated' where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be UPDATE/);
+    await expect(systemDb(async (db) => db.query(`delete from legal_document_approvals where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be DELETE/);
+    const migrationEvidence = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from migration_data_evidence where migration_name='0140_legal_generation_immutability' and table_name='contract_package_assemblies'`
+    ));
+    expect(Number(migrationEvidence.rows[0]!.count)).toBeGreaterThanOrEqual(1);
+    let deletionDenied = false;
+    try {
+      const deleted = await systemDb(async (db) => db.query(`delete from migration_data_evidence where migration_name='0140_legal_generation_immutability'`));
+      deletionDenied = deleted.rowCount === 0;
+    } catch (error) {
+      deletionDenied = /append-only|update or delete|violates row-level security/.test((error as Error).message);
+    }
+    expect(deletionDenied).toBe(true);
+  });
+
+  it('uses fixed operator-safe generation error categories instead of reflected exception text', () => {
+    const actions = readFileSync('lib/actions/contracts.ts', 'utf8');
+    const page = readFileSync('app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx', 'utf8');
+    expect(actions).toContain("failure = 'invalid-transaction-input'");
+    expect(actions).toContain("failure = 'generation-failed'");
+    expect(actions).not.toContain('error.message.slice');
+    expect(page).toContain('errorMessage');
+    expect(page).not.toContain('{query.error}</div>');
+  });
 
   it('generates representative rendered packages for all four programs and the walk-away financing structure', async () => {
     await systemDb(async (db) => {
