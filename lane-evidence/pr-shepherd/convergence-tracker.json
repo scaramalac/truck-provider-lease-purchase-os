@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T06:20:26Z",
+  "generatedAt": "2026-12-17T06:30:19Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "integrationHead": "d98fa3737d89192c86a51b376c4c2ee758c79998",
-    "originIntegration": "d98fa3737d89192c86a51b376c4c2ee758c79998",
+    "integrationHead": "f6ac479e98ef07e9e63d34a458214432d0a3f568",
+    "originIntegration": "f6ac479e98ef07e9e63d34a458214432d0a3f568",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
   },
   "evidenceBaseline": {
@@ -23,7 +23,11 @@
     ],
     "latestCurrentStateInputs": [
       "lane-evidence/arsen/migration-drift-disposition-package-2026-12-17.md",
-      "lane-evidence/arsen/heartbeat-20261216-2222.md"
+      "lane-evidence/arsen/heartbeat-20261216-2222.md",
+      "lane-evidence/release-tester/ivc-reprobe-residual-closure-2026-12-17.md",
+      "lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md",
+      "lane-evidence/devin-coach/fleet-analysis-6.md",
+      "lane-evidence/avatar/freeze-window-load-shedding-2026-12-17.md"
     ]
   },
   "integrationToMainReadiness": {
@@ -36,8 +40,9 @@
       "rule": "No product-code commits on integration during the binding-RC window; lane-evidence commits remain unrestricted. Validation-infrastructure hardening is exempt only with independent pre-landing PASS."
     },
     "pinSelection": {
-      "status": "ATLAS_SELECTING_OR_VALIDATING_PIN",
-      "ctoRule": "Atlas selects the first commit at/after the 2026-12-17 05:00 UTC ruling carrying fresh heavy validation green at that exact commit; final tag must be unique immutable rc-pin-<full-sha>."
+      "status": "PIN_NOT_YET_VALID",
+      "ctoRule": "Atlas selects the first commit at/after the 2026-12-17 05:00 UTC ruling carrying fresh heavy validation green at that exact commit; final tag must be unique immutable rc-pin-<full-sha>.",
+      "currentEvidenceNote": "Exact heavy greens exist at e0c1fe1, 4ce7e70, and a5592a3, but Devin Coach cycle 6 and Noe register both conclude re-pin remains premature while freeze disposition, settlement-test repair, scanner residuals, exact-pin tag procedure, and collector residual closure are incomplete."
     },
     "openCriticalPathItems": [
       {
@@ -47,8 +52,8 @@
       },
       {
         "item": "Release Tester collector residuals and freeze disposition",
-        "status": "open",
-        "blocks": "collector/CLI/CI certification path not closed"
+        "status": "partially closed: atomic refusal, externally pinned authority/matrix trust, and semantic-matrix reconciliation closed in Release Tester ivc-reprobe; CTO retroactive freeze disposition still open; real probe executors, fetch-provenance strengthening, and CI binding remain",
+        "blocks": "collector/CLI/CI certification path still cannot bind final candidate until remaining executors/provenance/CI work and freeze disposition close"
       },
       {
         "item": "exact heavy validation at chosen final candidate",
@@ -67,8 +72,8 @@
       },
       {
         "item": "product/evidence scanner v4 adjudication and remaining semantic/dataflow/allowlist/witness closure",
-        "status": "packaged for pre-landing review",
-        "blocks": "evidence extraction and product-only main surface cannot be machine-certified"
+        "status": "v4 pre-landing review FAIL: v4 closes exact v3 reproductions but remains unlandable for export/access opaque-input evasions, non-code dynamic construction, and file-granular certification-consumer suppression",
+        "blocks": "evidence extraction and product-only main surface cannot be machine-certified until a revised scanner patch passes pre-landing review and exact final execution"
       },
       {
         "item": "integration→main semantic conflict implementation",
@@ -117,7 +122,8 @@
     "closeAfter": "integration→main convergence completion, unless CTO explicitly overrides Angel's close-after-consolidation caveat in canon",
     "executionPlan": "lane-evidence/pr-shepherd/orphan-close-execution-plan.json",
     "exactComments": "lane-evidence/pr-shepherd/orphan-close-comments.md",
-    "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale."
+    "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
+    "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; fleet analysis reports 10 open PRs total, with #41 as the active integration-line tracking PR and the other nine as stale orphan inventory."
   },
   "humanApprovalMergeCheck": {
     "status": "NOT_APPLICABLE_CLOSE_ONLY",
