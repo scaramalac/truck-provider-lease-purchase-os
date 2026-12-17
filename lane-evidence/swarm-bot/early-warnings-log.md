@@ -247,3 +247,9 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-17T11:09:18.000Z; assignment: V5 conformance review
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-17T11:37:21.990Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-17T11:17:15.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
