@@ -16,6 +16,8 @@ The Phase-10 performance-intelligence schema is indexed primarily for **subject-
 
 This is not an integration regression: no later migration removed these indexes. It is an original schema/query-shape mismatch exposed by the integrated performance surfaces.
 
+> **Measurement reconciliation update:** `performance-index-measurement-reconciliation.md` supersedes the priority ordering in this note where they conflict. Measured PG16 evidence shows that PostgreSQL already uses the existing observation and snapshot-uniqueness btrees on key paths; the first confirmed performance costs are structural write round trips, join fan-out, scan breadth, and correlated subqueries. Treat the matrix below as a static candidate map, not as proof that every mismatched path needs an index.
+
 ## 2. Existing performance-index baseline
 
 Relevant explicit indexes:
@@ -36,7 +38,7 @@ Important absence evidence: the foundation table definitions for `performance_sa
 | Query | Shape | Existing coverage | Verdict |
 |---|---|---|---|
 | latest period, `app/(authenticated)/performance/page.tsx:83` | org + subject + period_type; `max(period_end)` | `performance_snapshots_subject_idx` at `db/migrations/0098_performance_intelligence_foundation.sql:767` supports only org+subject prefix; the uniqueness btrees at `db/migrations/0098_performance_intelligence_foundation.sql:568` and `db/migrations/0099_performance_schema_refinements.sql:58-68` also interpose contractor/driver/policy-version before period_type/period_end | **partial; fleet-scale gap** |
-| selected-period snapshot list, `app/(authenticated)/performance/page.tsx:91-94` | org + subject + period_type + exact period_end, then final-score/legal-name sort | same org+subject-only prefix | **partial; exact period not index-leading** |
+| selected-period snapshot list, `app/(authenticated)/performance/page.tsx:91-94` | org + subject + period_type + exact period_end, then final-score/legal-name sort | static shape mismatch versus the explicit subject btree, but measured PG16 evidence shows the planner using the plain snapshot uniqueness btree with contractor/period_type/period_end in the index condition | **static partial; not a proven index bottleneck** |
 | 24-period trend, `app/(authenticated)/performance/page.tsx:104-109` | org + subject + period_type, group/order period_end | same | **partial; scans all period types for the subject class** |
 | safety count, `app/(authenticated)/performance/page.tsx:114` | same exact-period shape plus rating-status residual | same | **partial** |
 | distinct period list, `app/(authenticated)/performance/page.tsx:115` | org + subject + period_type order period_end desc limit 12 | same | **partial** |
@@ -48,7 +50,7 @@ Important absence evidence: the foundation table definitions for `performance_sa
 | category rows by snapshot ids, `app/(authenticated)/performance/page.tsx:97-102` | org + `snapshot_id = any(...)` group category | exact `(organization_id,snapshot_id,category_code)` at `db/migrations/0098_performance_intelligence_foundation.sql:768` | **covered** |
 | snapshot metric detail, `app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx:33-35` and portal metric detail `app/portal/performance/page.tsx:21-23` | org + exact snapshot, order category/metric | exact snapshot-leading index; metric_code ordering residual | **covered enough for bounded detail rows** |
 
-**Design direction:** do not blindly add a second wide snapshot btree. First benchmark replacing `performance_snapshots_subject_idx` with:
+**Design direction:** do not blindly add a second wide snapshot btree, and do not treat this reshape as proven by static shape alone. If exact current plans show a real latest/trend/movement scan problem, benchmark replacing `performance_snapshots_subject_idx` with:
 
 ```sql
 (organization_id, subject_type, period_type, contractor_id, driver_id, period_end)
@@ -60,11 +62,11 @@ That shape preserves contractor/driver drill-down selectivity while making `peri
 
 | Query | Shape | Existing coverage | Verdict |
 |---|---|---|---|
-| calculation source observations, `lib/performance/calculation-service.ts:255-270` | org + source `period_type`, optional period_end bound/equality and optional subject, ordered by subject/contractor/driver/period_end/metric | observation btree at `db/migrations/0100_performance_metric_observations.sql:45-46` starts org/subject/contractor/driver and cannot use period_type as an equality column unless contractor/driver are also constrained | **uncovered for batch calculation** |
-| trailing-window aggregation contract, `lib/performance/calculation-service.ts:252-283` | rolling/quarter/YTD/lifetime periods read source `calendar_month` observations up to requested end | same as above; the post-`d98fa373` trailing-window change increases the importance of range scans | **gap amplified** |
+| calculation source observations, `lib/performance/calculation-service.ts:255-270` | org + source `period_type`, optional period_end bound/equality and optional subject, ordered by subject/contractor/driver/period_end/metric | observation btree at `db/migrations/0100_performance_metric_observations.sql:45-46` starts org/subject/contractor/driver, so period_type is not a leftmost equality column; measured PG16 evidence nevertheless shows the planner using this btree with org+period_type in the index condition | **shape mismatch; not proven uncovered** |
+| trailing-window aggregation contract, `lib/performance/calculation-service.ts:252-283` | rolling/quarter/YTD/lifetime periods read source `calendar_month` observations up to requested end | same as above; point-in-time rolling scans currently lack a lower bound even though rolling windows are capped at 12 months | **scan-breadth rewrite before index proof** |
 | seed-time repeated calculations, `scripts/performance-seed.ts:1333-1337` | calls `calculatePerformanceSnapshots` for eight period types serially | each call repeats an observation scan | **structural multiplier, not solely an index problem** |
 | backtest latest month, `lib/performance/policy-backtest.ts:139-145` | org + subject + calendar_month max period_end | existing index uses org+subject prefix, but period_type remains after contractor/driver | **partial** |
-| backtest rolling source scan, `lib/performance/policy-backtest.ts:148-155` | org + subject + calendar_month + period_end upper bound across contractors | same | **partial-to-uncovered depending subject cardinality** |
+| backtest rolling source scan, `lib/performance/policy-backtest.ts:148-155` | org + subject + calendar_month + unbounded period_end upper bound across contractors | same shape mismatch; scan is broader than the capped rolling window it later combines | **scan-breadth rewrite before index proof** |
 | active policy selection, `lib/performance/calculation-service.ts:219-224` | org + approved statuses, ordered effective_from/version desc limit 1 | policy-version table has only `(organization_id,policy_id,version_number)` uniqueness visible at `db/migrations/0098_performance_intelligence_foundation.sql:74-76` | **uncovered but low priority; tiny configuration table** |
 | metric definitions, `lib/performance/calculation-service.ts:229-234` and backtest `lib/performance/policy-backtest.ts:114-118` | org + exact policy_version + enabled, ordered display/metric | `(organization_id,policy_version_id,metric_code)` uniqueness at `db/migrations/0098_performance_intelligence_foundation.sql:99-101` supports equality prefix | **covered enough at configuration scale** |
 | safety-gate windows in calculation, `lib/performance/calculation-service.ts:302-307`; backtest `lib/performance/policy-backtest.ts:178-183` | org + activated_at upper bound + resolved/open overlap | no safety-gates secondary index in foundation index block | **uncovered; probably low cardinality** |
@@ -157,35 +159,44 @@ The portal and detail queries do not consistently constrain driver_id, so placin
 
 ## 4. Ranked post-freeze candidates
 
-### Batch P-A: highest confidence, validate first
+### Batch P-A: measurement and structural prerequisites, validate first
 
-1. **Snapshot read-shape redesign.** Benchmark replacing `performance_snapshots_subject_idx` with `(organization_id,subject_type,period_type,contractor_id,driver_id,period_end)`. Validate command-center latest/trend/movement, portal history, and snapshot-detail history before deciding whether any complementary period-end-leading index is justified.
-2. **Observation scan redesign.** Benchmark replacing or complementing `performance_metric_observations_subject_period_idx` with the grouping/order-shaped and range-first period-type-leading variants in section 3.2. This is the strongest batch-calculation candidate because the seed invokes eight calculation passes serially at `scripts/performance-seed.ts:1333-1337`.
-3. **Resolve observation grain semantics before indexing command-center metric rates.** Add the intended `period_type='calendar_month'` predicate or otherwise document/encode the grain contract at `app/(authenticated)/performance/page.tsx:124-130`; then measure against the redesigned observation index.
-4. **Remove the snapshot-history expression mismatch.** Rewrite `coalesce(driver_id::text,'')=coalesce($4::text,'')` at `app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx:36-38` into null-safe uuid-compatible logic aligned with the schema expression index, or use separate contractor/driver query shapes. Do not create a text-cast expression index as the first response.
+1. **Capture exact current plans and calculation phase timing.** Re-run `EXPLAIN (ANALYZE,BUFFERS)` for the exact current bounded/unbounded calculation scans, command-center list, full operational summary, profitability query, and operations feeds. Instrument the rolling_365 recompute into observation fetch, synthesis/composite calculation, snapshot writes, metric-result writes, and gate prefetch. This precedes every index decision.
+2. **Cross-snapshot write batching design.** Current code performs one snapshot insert per group (`lib/performance/calculation-service.ts:368-374`) and one multi-row metric-result insert per inserted snapshot (`lib/performance/calculation-service.ts:431-440`). Metric lane measured 768 rolling_365 snapshots / 16,896 results in 121.5s at tip versus 525.6s pre-P1 with identical output (`lane-evidence/metric/edge1-scale-remeasurement.md:9-16`); the next structural target is the remaining 1,536-statement write loop. Guardrails: identical stable output hash, idempotency counts, and conflict semantics.
+3. **Observation join fan-out rewrite.** The measured pre-P1 plan used the existing observation btree but removed 417,384 rows by join filter (`lane-evidence/metric/explain-raw.txt:8-20`). Compare driver-prefetch/application-memory join and alternate SQL join formulations before assuming an index answer.
+4. **Point-in-time rolling scan lower bounds.** Rolling calculation/backtest scans currently use only `period_end <=` even though rolling windows are capped at 12 months (`lib/performance/calculation-service.ts:261-281`, `lib/performance/policy-backtest.ts:148-160`). Measure a lower-bound rewrite before deciding whether a range-first index is justified.
+5. **Command-center correlated-subquery consolidation.** The exact-period snapshot lookup is already indexed efficiently in measured Q9; the cost is the per-row driver/equipment subplans. Rewrite the subqueries at `app/(authenticated)/performance/page.tsx:86-90` into grouped joins/aggregates and verify identical display values.
+6. **Resolve observation grain semantics before indexing command-center metric rates.** Add the intended `period_type='calendar_month'` predicate or otherwise document/encode the grain contract at `app/(authenticated)/performance/page.tsx:124-130`; then measure against whatever observation index shape survives the experiments.
+7. **Remove the snapshot-history expression mismatch.** Rewrite `coalesce(driver_id::text,'')=coalesce($4::text,'')` at `app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx:36-38` into null-safe uuid-compatible logic aligned with the schema expression index, or use separate contractor/driver query shapes. Do not create a text-cast expression index as the first response.
 
-### Batch P-B: org-time reporting indexes, selectively validated
+### Batch P-B: index replacement/consolidation experiments, not additive defaults
 
-5. `performance_canonical_events(organization_id,occurred_at)` for command-center incident windows and any org-wide event recency.
-6. `performance_roadside_inspections(organization_id,inspection_date)` for inspection/violation windows and the operations violations feed.
-7. `performance_equipment_incidents(organization_id,incident_date)` for operations and profitability repair rollups.
-8. `performance_load_offers(organization_id,offered_at)` for operations and profitability load-rate windows.
-9. `performance_financial_obligations(organization_id,due_date,status)` for operations recency and overdue windows.
-10. `performance_telematics_events(organization_id,occurred_at)` for the operations feed, only after write-amplification measurement because telematics is likely the highest-volume append surface.
-11. `performance_complaints(organization_id,complaint_date)` and `performance_compliance_records(organization_id,due_at)` if those operations feeds remain hot after query batching/pagination decisions.
+8. **Snapshot read-shape replacement/consolidation.** Benchmark replacing `performance_snapshots_subject_idx` with `(organization_id,subject_type,period_type,contractor_id,driver_id,period_end)` only after exact latest/trend/movement plans show a real scan/buffer problem. Include the overlapping plain/nullsafe uniqueness btrees in the same write-amplification review; do not add another wide snapshot btree by default.
+9. **Observation read-shape replacement/complement.** Benchmark the grouping/order-shaped and range-first period-type-leading variants in section 3.2 after join/lower-bound rewrites are measured. The measured use of the current btree means this is a shape optimization experiment, not a proven missing-index fix.
+10. **Metric-result/snapshot write-index consolidation review.** Inventory primary keys, uniqueness constraints, foreign-key-required composite uniqueness, explicit read indexes, and insert amplification. Remove or reshape only non-constraint redundant coverage proven unused by exact plans; never weaken uniqueness semantics.
 
-### Batch P-C: detail/support indexes, only if measured
+### Batch P-C: org-time reporting indexes, selectively validated
 
-12. Subject recency indexes for coaching, disputes, and data-quality detail rows.
-13. A single safety-gate index shaped for the dominant measured workload, not duplicate calculation/detail indexes by default.
-14. `(organization_id,created_at)` on ingestion runs if the latest-ingestion probe becomes measurable.
-15. Alert-events ordering remains a query-design problem because severity ordering is a custom `case` expression; a plain btree cannot solve the complete ordering.
+11. `performance_canonical_events(organization_id,occurred_at)` for command-center incident windows and any org-wide event recency.
+12. `performance_roadside_inspections(organization_id,inspection_date)` for inspection/violation windows and the operations violations feed.
+13. `performance_equipment_incidents(organization_id,incident_date)` for operations and profitability repair rollups.
+14. `performance_load_offers(organization_id,offered_at)` for operations and profitability load-rate windows.
+15. `performance_financial_obligations(organization_id,due_date,status)` for operations recency and overdue windows.
+16. `performance_telematics_events(organization_id,occurred_at)` for the operations feed, only after write-amplification measurement because telematics is likely the highest-volume append surface.
+17. `performance_complaints(organization_id,complaint_date)` and `performance_compliance_records(organization_id,due_at)` if those operations feeds remain hot after query batching/pagination decisions.
+
+### Batch P-D: detail/support indexes, only if measured
+
+18. Subject recency indexes for coaching, disputes, and data-quality detail rows.
+19. A single safety-gate index shaped for the dominant measured workload, not duplicate calculation/detail indexes by default.
+20. `(organization_id,created_at)` on ingestion runs if the latest-ingestion probe becomes measurable.
+21. Alert-events ordering remains a query-design problem because severity ordering is a custom `case` expression; a plain btree cannot solve the complete ordering.
 
 ### Do not index first
 
 - Policy versions, metric definitions, and alert rules: configuration-scale tables; measure only if real row counts invalidate the assumption.
 - Availability org-wide aggregation and the seven-count operations block: these are aggregate/selectivity design questions. Partial indexes may help only if status distributions are highly selective.
-- Financial correlation as a whole: if org-time indexes do not suffice, compare composite indexes against a pre-aggregated reporting mart instead of assuming btree is the correct endpoint.
+- Financial correlation as a whole: if query consolidation does not suffice, compare composite indexes against a pre-aggregated reporting mart instead of assuming btree is the correct endpoint.
 
 ## 5. Required measurement protocol
 
@@ -195,8 +206,8 @@ Under the CTO heavy-validation placement ruling, do not run lifecycle-scale or l
 2. `EXPLAIN (ANALYZE, BUFFERS)` before/after for the exact query shapes cited above, not simplified approximations.
 3. Planner choice, shared hit/read blocks, execution time, sort method/memory, and rows removed by filter.
 4. Write amplification for batch inserts into observations, canonical events, telematics, load offers, equipment incidents, obligations, and snapshots.
-5. One-variable-at-a-time index batches: P-A first, then only the P-B indexes proven by planner evidence. Do not combine index replacement, query rewrite, and structural aggregation redesign in a single non-factorial patch.
+5. One-variable-at-a-time experiments: structural rewrites first, then only the index replacement/consolidation candidates proven necessary by exact planner evidence. Do not combine index replacement, query rewrite, and structural aggregation redesign in a single non-factorial patch.
 
 ## 6. Bottom line
 
-The performance-intelligence domain has real index gaps, but they are mostly **shape mismatches**, not missing indexes in the naive sense. Subject-centric indexes are appropriate for portal/detail evidence and should not be duplicated indiscriminately. The first post-freeze work should be a measured replacement/complement decision for the snapshot and observation indexes, plus a small validated org-time recency batch for the operations/reporting tables. Several apparent gaps are query-semantic issues first: observation grain selection and the snapshot-history nullsafe driver expression must be corrected before their index design can be evaluated honestly.
+The performance-intelligence domain has real index-shape mismatches, but measured evidence does not support starting with additive indexes. Subject-centric indexes are appropriate for portal/detail evidence and should not be duplicated indiscriminately; key measured paths already use existing snapshot/observation btrees. The first post-freeze work should be exact current-plan capture, calculation phase instrumentation, cross-snapshot write batching, join/scan-breadth rewrites, and command-center correlated-subquery consolidation. Snapshot/observation index replacement or consolidation and org-time recency indexes remain deliberate second-stage experiments. Several apparent gaps are query-semantic issues first: observation grain selection and the snapshot-history nullsafe driver expression must be corrected before their index design can be evaluated honestly.

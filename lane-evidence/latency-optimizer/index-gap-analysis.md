@@ -179,15 +179,17 @@ The highest-value additional write-path design is therefore not a broad settleme
 
 ### 3.7 Performance-intelligence domain follow-up
 
-A dedicated follow-up audit now covers the Phase-10 performance-intelligence schema and query surfaces in `lane-evidence/latency-optimizer/performance-index-gap-analysis.md`. The central finding is a shape mismatch rather than an integration regression: performance tables are indexed primarily for subject-centric drill-downs, while several integrated surfaces execute fleet-wide period, recency, and reporting queries.
+A dedicated follow-up audit covers the Phase-10 performance-intelligence schema and query surfaces in `lane-evidence/latency-optimizer/performance-index-gap-analysis.md`; `lane-evidence/latency-optimizer/performance-index-measurement-reconciliation.md` then reconciles that static matrix with Metric lane EXPLAIN/scale evidence. The central finding remains a shape mismatch rather than an integration regression, but the measured evidence changes the ordering: PostgreSQL already uses existing snapshot/observation btrees on key paths, while the confirmed costs are structural write round trips, join fan-out, scan breadth, and correlated subqueries.
 
-Highest-confidence design-only candidates from that follow-up:
+Revised design-only priority candidates from that reconciliation:
 
-- benchmark replacing `performance_snapshots_subject_idx` with a period-type-aware shape before adding any overlapping snapshot index;
-- benchmark replacing or complementing `performance_metric_observations_subject_period_idx` with a period-type-leading shape because calculation/backtest scans filter by period type before subject;
-- clarify the missing observation `period_type` predicate in the command-center metric-rate aggregate before indexing it;
-- rewrite the snapshot-history `coalesce(driver_id::text,'')` expression mismatch before considering any new driver-history index;
-- validate a small org-time recency batch for canonical events, inspections, telematics, load offers, equipment incidents, obligations, complaints, and compliance records rather than landing all eight blindly.
+- capture exact current plans and instrument calculation phases before any performance-domain index experiment;
+- design cross-snapshot write batching for the remaining per-group snapshot/metric-result insert loop, guarded by bit-identical output and idempotency counts;
+- rewrite the observation driver join fan-out and add lower bounds for point-in-time rolling calculation/backtest scans before assuming a period-type-leading index is needed;
+- consolidate command-center driver/equipment correlated subqueries before reshaping snapshot indexes;
+- clarify the missing observation `period_type` predicate in the command-center metric-rate aggregate and rewrite the snapshot-history `coalesce(driver_id::text,'')` expression mismatch before indexing around them;
+- treat snapshot/observation index reshaping as replacement/consolidation experiments with write-cost guardrails, not additive defaults;
+- validate org-time recency indexes selectively for canonical events, inspections, telematics, load offers, equipment incidents, obligations, complaints, and compliance records only after exact current plans show need.
 
 These are post-freeze measurement/design items only; none is part of the `/settlements` P0 remediation ordering below.
 
