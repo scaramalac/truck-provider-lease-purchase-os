@@ -63,3 +63,9 @@
 - Non-vacuous self-probe pattern: pure detectors shared between positive and negative control — negative control proves the detector fires when the protected shape is removed.
 - CLI wired with real git runner; DB-backed probes remain honest inconclusive on host surface per CTO 88d16ce.
 - Verification: 10/10 executor tests green; tsc clean. Fixture-coherence lesson recorded: harness inputs are themselves lane-evidence paths — detector correctly fired on incoherent fixture (test failure was the machinery working).
+
+## 2026-12-17T08:50Z — RT-G24V-01 materiality evidence produced: 6/37 EG scripts G14-applicable
+- Machine derivation from eg-meta canon: EG-01/02/04/15/16/33 applicable — Option B vacuity escape foreclosed; strengthens case for Option A repair or explicit eyes-open caveat.
+- Derivation ambiguity documented as canon repair input (prose effect strings → machine effect-class declarations needed).
+- Recommended repair shape published (hash-bound external applicability input + non-optional production injection + P1a/P1b non-vacuity + machine disposition wiring).
+- Evidence: lane-evidence/release-tester/rt-g24v-01-materiality-evidence-2026-12-17.md + g14-applicability-derivation.json.

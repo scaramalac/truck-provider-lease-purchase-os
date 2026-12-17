@@ -1,0 +1,272 @@
+{
+  "schema": "g14-applicability-derivation/v1",
+  "derivedAt": "2026-12-17T08:45:00Z",
+  "derivedBy": "release-tester",
+  "sourceCanon": {
+    "path": "lane-evidence/atlas/uat-execution/harness/eg-meta.json",
+    "sha256": "cef6bc660d57fcc42270cd22c966b98464dccd1cfdf1bb51e368c2680778ce5d",
+    "scriptCount": 37
+  },
+  "derivationMethod": "substring match of G14_CROSS_REFERENCE_EFFECTS classes (lib/rc-g24-uat-rollup.ts:318) against eg-meta.json per-script effect strings",
+  "g14CrossReferenceEffects": [
+    "contract_execution",
+    "contractor_activation",
+    "equipment_assignment_activation",
+    "settlement_posting",
+    "settlement_deduction",
+    "ancillary_authorization",
+    "title_transfer"
+  ],
+  "scripts": [
+    {
+      "scriptId": "EG-01",
+      "effect": "contract_execution_equipment_delivery_dispatch_and_activation",
+      "matchedClasses": [
+        "contract_execution"
+      ],
+      "g14Applicable": true
+    },
+    {
+      "scriptId": "EG-02",
+      "effect": "contract_execution_settlement_compensation_and_activation",
+      "matchedClasses": [
+        "contract_execution"
+      ],
+      "g14Applicable": true
+    },
+    {
+      "scriptId": "EG-03",
+      "effect": "progression_to_binding_execution",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-04",
+      "effect": "truth_in_leasing_completion_contract_execution_and_activation",
+      "matchedClasses": [
+        "contract_execution"
+      ],
+      "g14Applicable": true
+    },
+    {
+      "scriptId": "EG-05",
+      "effect": "qualification_completion",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-06",
+      "effect": "program_selection_completion",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-07",
+      "effect": "equipment_delivery_dispatch_and_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-08",
+      "effect": "financing_activation_equipment_delivery_and_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-09",
+      "effect": "progression_to_equipment_financing_execution",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-10",
+      "effect": "equipment_financing_execution_and_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-11",
+      "effect": "equipment_purchase_execution_and_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-12",
+      "effect": "financing_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-13",
+      "effect": "financing_approval_and_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-14",
+      "effect": "walkaway_option_availability_and_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-15",
+      "effect": "illinois_contract_execution_and_activation",
+      "matchedClasses": [
+        "contract_execution"
+      ],
+      "g14Applicable": true
+    },
+    {
+      "scriptId": "EG-16",
+      "effect": "settlement_deduction_authorization_and_activation",
+      "matchedClasses": [
+        "settlement_deduction"
+      ],
+      "g14Applicable": true
+    },
+    {
+      "scriptId": "EG-17",
+      "effect": "maintenance_reserve_deduction_authorization",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-18",
+      "effect": "tire_reserve_deduction_authorization",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-19",
+      "effect": "security_escrow_deduction_authorization",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-20",
+      "effect": "dispatch_eligibility_and_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-21",
+      "effect": "optional_fuel_toll_or_advance_service_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-22",
+      "effect": "optional_service_selection_completion",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-23",
+      "effect": "elected_ancillary_service_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-24",
+      "effect": "ifta_service_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-25",
+      "effect": "supplemental_insurance_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-26",
+      "effect": "trailer_assignment_and_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-27",
+      "effect": "equipment_possession_activation",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-28",
+      "effect": "maintenance_compliance_evidence",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-29",
+      "effect": "chargeback_processing",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-30",
+      "effect": "termination_closeout",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-31",
+      "effect": "equipment_return_closeout",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-32",
+      "effect": "final_administrative_closeout_not_payment",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-33",
+      "effect": "title_transfer",
+      "matchedClasses": [
+        "title_transfer"
+      ],
+      "g14Applicable": true
+    },
+    {
+      "scriptId": "EG-34",
+      "effect": "production_launch_authorization",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-35",
+      "effect": "internal_policy_governance",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-36",
+      "effect": "none_informational_workflow_form",
+      "matchedClasses": [],
+      "g14Applicable": false
+    },
+    {
+      "scriptId": "EG-37",
+      "effect": "none_not_used",
+      "matchedClasses": [],
+      "g14Applicable": false
+    }
+  ],
+  "applicableScriptIds": [
+    "EG-01",
+    "EG-02",
+    "EG-04",
+    "EG-15",
+    "EG-16",
+    "EG-33"
+  ],
+  "materiality": "MATERIAL \u2014 6/37 EG scripts applicable; Option B vacuity escape foreclosed",
+  "ambiguityCaveats": [
+    "substring matching is the best machine reading of current prose effect strings; canon lacks exact per-script effect-class declarations",
+    "EG-07/08/10/11 equipment delivery/activation effects do not substring-match equipment_assignment_activation \u2014 possible false negatives if those classes are intended",
+    "EG-17/18/19 reserve deduction authorizations do not substring-match settlement_deduction \u2014 possible false negatives",
+    "EG-21/23 ancillary service activation does not substring-match ancillary_authorization \u2014 possible false negative",
+    "derivation ambiguity is itself evidence: canon needs exact machine-readable per-script effect-class declarations (recommended repair shape for Option A)"
+  ]
+}
