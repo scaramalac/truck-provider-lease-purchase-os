@@ -59,3 +59,23 @@ Per the adjudications, exact SQL hashes do not bind:
 ## Typecheck corroboration
 
 `tsc --noEmit` over the tree including the new modules: see `tsc-matrix-corroboration.txt` (artifact committed alongside).
+
+## Extension pass 1 (same day, `618e6ce`) — full createSessionUser arrangement family
+
+Inventory scan (`arrangement-helper-inventory-2026-12-17.txt`) revealed the arrangement-helper surface is far wider than the adjudicated sample: **59 arrangement-candidate functions**, with `createSessionUser` copy-pasted across **13+ test files** in divergent variants — the duplication family that makes machine pinning essential, since manual review cannot track the grant surface across independent copies.
+
+Matrix extended to **19 entries** (zero violations at pushed tip, verbatim check output: `MATRIX entries: 19 violations at pushed tip: 0`):
+
+- 15 `createSessionUser` variants across the permission-boundary / lifecycle / purchase / settlement / escrow / rob-validation test files
+- `createGovernanceSession` wrapper, `createContractFreightFixture`, `createBaseFixture` (original scope)
+- `createStageRole` — bespoke single-permission role factory, pinned to close the one dynamic-argument chain
+
+Scanner enhancements in the same pass:
+
+1. **Positional-parameter extraction** — variants taking `createSessionUser(db, permissionsArray)` positional arguments are now extracted (parameter-name-driven, exact).
+2. **Module-const resolution** — `createSessionUser(db, PERMISSIONS)` resolves through module-scope const arrays (depth-1, fail-closed beyond). Verified live: `rob-validation-guards-hardening` resolves its full static 8-permission list through the `PERMISSIONS` constant.
+3. **Approved-dynamic exceptions** — exactly one genuinely dynamic call exists in the tree: `correction-action-permission-boundary.test.ts:147` passes a fixture-generated bespoke role. Mechanism: exact-line exception with mandatory justification, bidirectional staleness detection (`stale_dynamic_exception` fires when the exception no longer matches a dynamic observation). The exception chain closes through the `createStageRole` pin: the generated role carries only the static literal `financial.approval.prepare`.
+
+**Security-relevant observations surfaced by the matrix** (facts, not verdicts — arrangement-only, assertions run outside the fixture lane per doctrine): `company_owner` is granted to synthetic actors in correction-action (×3), lifecycle-transition (×3), purchase-credit (×1), settlement-tractor-payment (×1); `rob-validation-guards-2` arranges a 12-permission synthetic session (worst-case validation fixture). These are now machine-pinned exactly — any expansion, however small, fails closed.
+
+Remaining coverage boundary: the inventory lists arrangement helpers beyond the createSessionUser family (seed.ts main, simulate-lifecycle, e2e fixtures, conformance fixtures, insertUser/insertRole micro-helpers). The same machinery extends to them mechanically; prioritization is a Security/CTO adjudication call since each entry binds exact lines and therefore exacts re-pinning cost on file churn.
