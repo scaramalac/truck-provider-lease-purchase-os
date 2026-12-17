@@ -545,3 +545,8 @@
 ## 2026-12-17T15:27:45.790Z
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-17T15:07:41.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-17T15:33:13.113Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-17T15:11:29.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-17T15:11:31.000Z; assignment: Independent wave verification; note stale heavy-green caveat
