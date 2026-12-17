@@ -639,3 +639,10 @@
 ## 2026-12-17T16:54:31.044Z
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-17T16:34:22.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-17T16:59:55.862Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-17T16:37:02.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-17T16:37:36.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-17T16:37:09.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path

@@ -1,12 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-17T16:54:31.044Z)
+# SWARM BOT early warnings — current (2026-12-17T16:59:55.862Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 1h 12m | cloud/evidence-only | — | 2026-12-17T15:41:35.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-17T16:34:22.000Z |
-| critical | security-reviewer | no-signal | 10h 19m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-17T16:37:02.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-17T16:37:36.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-17T16:37:09.000Z |
+| critical | security-reviewer | no-signal | 10h 24m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
