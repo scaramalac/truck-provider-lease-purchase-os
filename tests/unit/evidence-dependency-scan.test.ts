@@ -46,4 +46,58 @@ describe('evidence dependency scanner', () => {
     const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
     expect(findings.map((finding) => finding.kind)).toContain('evidence-filesystem-read');
   });
+
+  it('negative: indirect path variables and concatenation fail closed', () => {
+    const source = `
+      const prefix = 'lane-evidence/';
+      const artifactPath = prefix + 'release-tester/probes.json';
+      const artifact = readFileSync(artifactPath, 'utf8');
+    `;
+    const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
+    expect(findings.map((finding) => finding.kind)).toContain('evidence-filesystem-read');
+  });
+
+  it('negative: imported, destructured, and property-assigned filesystem aliases fail closed', () => {
+    const source = `
+      import { readFileSync as rf } from 'node:fs';
+      const rf2 = fs.readFileSync;
+      const { existsSync: evidenceExists } = require('node:fs');
+      rf('lane-evidence/release-tester/probes.json', 'utf8');
+      rf2('lane-evidence/release-tester/probes.json', 'utf8');
+      evidenceExists('lane-evidence/release-tester/probes.json');
+    `;
+    const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
+    expect(findings.filter((finding) => finding.kind === 'evidence-filesystem-read')).toHaveLength(3);
+  });
+
+  it('negative: fs.promises methods fail closed', () => {
+    const source = `
+      const artifactPath = 'lane-evidence/release-tester/probes.json';
+      await fs.promises.access(artifactPath);
+      await fs.promises.readdir(artifactPath);
+    `;
+    const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
+    expect(findings.filter((finding) => finding.kind === 'evidence-filesystem-read')).toHaveLength(2);
+  });
+
+  it('negative: dynamic imports through direct and indirect inputs fail closed', () => {
+    const source = `
+      const evidenceModule = 'lane-evidence/release-tester/probes.json';
+      await import('lane-evidence/direct/probes.json');
+      await import(evidenceModule);
+    `;
+    const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
+    expect(findings.filter((finding) => finding.kind === 'evidence-import')).toHaveLength(2);
+  });
+
+  it('negative: child-process invocation using lane evidence fails closed', () => {
+    const source = `
+      import { execFileSync as runFile } from 'node:child_process';
+      const evidencePath = 'lane-evidence/release-tester/probes.json';
+      execSync(` + '`cat lane-evidence/release-tester/probes.json`' + `);
+      runFile('cat', [evidencePath]);
+    `;
+    const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
+    expect(findings.filter((finding) => finding.kind === 'evidence-process-invocation')).toHaveLength(2);
+  });
 });
