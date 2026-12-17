@@ -102,10 +102,26 @@ export function verifyCollectorBinding(input: {
   gitEvidence: CollectorGitEvidence;
   authority: CollectorAuthorityInput;
   matrix: CollectorMatrixInput;
+  expectedAuthoritySha256: string;
+  expectedMatrixSha256: string;
 }): CollectorBindingResult {
   const failures: string[] = [];
   if (!/^[0-9a-f]{40}$/.test(input.expectedCandidateSha)) {
     failures.push('expected candidate SHA is not a 40-hex commit SHA');
+  }
+  // Authority/matrix LEGITIMACY: hash-binding alone proves byte integrity, not
+  // provenance. The externally supplied expected hashes are the trust pin —
+  // the certification runner takes them from CTO-canonized pin-designation
+  // evidence. A self-attested or substituted authority/matrix cannot match.
+  if (!/^[0-9a-f]{64}$/.test(input.expectedAuthoritySha256)) {
+    failures.push('expected authority sha256 missing or invalid — authority legitimacy pin absent');
+  } else if (input.authority.sha256 !== input.expectedAuthoritySha256) {
+    failures.push('authority artifact hash does not match the externally pinned trust hash — legitimacy unproven');
+  }
+  if (!/^[0-9a-f]{64}$/.test(input.expectedMatrixSha256)) {
+    failures.push('expected matrix sha256 missing or invalid — matrix legitimacy pin absent');
+  } else if (input.matrix.sha256 !== input.expectedMatrixSha256) {
+    failures.push('matrix input hash does not match the externally pinned trust hash — semantic matrix drift control');
   }
   if (input.gitEvidence.headSha !== input.expectedCandidateSha) {
     failures.push(`checkout HEAD ${input.gitEvidence.headSha} is not the designated candidate ${input.expectedCandidateSha}`);
@@ -155,8 +171,19 @@ export function reconcileRegistryMatrix(matrixRaw: unknown): string[] {
       continue;
     }
     if (registered.class !== probe.class) findings.push(`class drift for ${String(probe.id)}`);
-    if (probe.artifactKey !== undefined && registered.artifactKey !== probe.artifactKey) {
+    // artifactKey omission is drift, not absence-of-evidence: a matrix entry
+    // missing canonical fields is a weakened matrix and fails closed.
+    if (probe.artifactKey === undefined) {
+      findings.push(`artifactKey omitted in matrix for ${String(probe.id)} — weakened matrix input`);
+    } else if (registered.artifactKey !== probe.artifactKey) {
       findings.push(`artifactKey drift for ${String(probe.id)}`);
+    }
+    const matrixProbe = probe as { positiveControl?: unknown; negativeControl?: unknown };
+    if (typeof matrixProbe.positiveControl !== 'string' || matrixProbe.positiveControl.trim().length === 0) {
+      findings.push(`positiveControl missing/vacuous in matrix for ${String(probe.id)} — weakened matrix input`);
+    }
+    if (typeof matrixProbe.negativeControl !== 'string' || matrixProbe.negativeControl.trim().length === 0) {
+      findings.push(`negativeControl missing/vacuous in matrix for ${String(probe.id)} — weakened matrix input`);
     }
     if (probe.required !== true) findings.push(`matrix probe not required: ${String(probe.id)}`);
   }

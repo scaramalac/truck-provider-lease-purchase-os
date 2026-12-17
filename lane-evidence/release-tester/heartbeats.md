@@ -42,3 +42,10 @@
 - IVC-R4: output inside checkout refused unless git-ignored; post-emission cleanliness verified, contamination fails run.
 - Certification-mode guard: --probes subset requires --development-mode true.
 - Positive controls added per residual; 54/54 tests pass; tsc clean.
+
+## 2026-12-17T22:20Z — pluto reprobe residuals repaired: atomic emission, trust pins, semantic matrix reconciliation
+- Residual 1 closed: bundle copies no longer precede refusal — atomic staged emission (staging dir + exactly-one rename), nonempty-output refusal, pre-commit cleanliness gate, zero output bytes on any refusal/crash path.
+- Residual 2 closed: authority/matrix LEGITIMACY via externally-pinned trust hashes — new required CLI inputs --expected-authority-sha256/--expected-matrix-sha256; self-attested or substituted inputs cannot match the CTO-canonized pin.
+- Residual 3 closed: matrix reconciliation hardened — artifactKey omission and vacuous/missing control text fail closed as weakened-matrix input; semantic pinning proper via matrix trust hash.
+- Positive controls: forged authority, substituted matrix, artifactKey omission, vacuous control text — 58/58 tests green, tsc clean.
+- Freeze-procedure note: per pluto, collector batches require CTO retroactive ratification / pre-landing PASS review — flagged for CTO in evidence; repairs landed under fleet review loop pending adjudication.

@@ -4,3 +4,4 @@
 2026-12-16T19:05Z — portal/e2e specialist: binder verification + G1 inventory committed (4303c9e), completion-progress numerator fix pushed; lane DB lease_purchase_os_avatar2 lost in pg restart, rebuilt + migrating for e2e validation
 2026-12-16T20:05Z — completion-progress regression e2e GREEN 3/3 on rebuilt lane DB; portal regression watch: zero portal-touching train segments since fix; evidence updated
 2026-12-17T04:45Z — regression watch checkpoint: zero app/ drift since 4303c9e (structural CLEAN); migration renumber makes lane DBs non-patchable (governance correct), rebuild needed for runtime verification; postgres unstable on host, retrying
+2026-12-17T06:20Z — load-shedding posture: runtime verification deferred until freeze window clears (Atlas resource-blocker canon); static regression watch CLEAN at 49a7259; zero portal findings in re-pin evidence stream
