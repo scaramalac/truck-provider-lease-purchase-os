@@ -88,6 +88,10 @@ lines = [
     f"g1 entity-contract probe observed exit code: {read_exit('g1-entity-contract-probe-exit.txt')}",
     'g1 entity-contract review validation command: python lane-evidence/compliance/validate-g1-entity-contract-canon-review.py > lane-evidence/compliance/g1-entity-contract-review-validation-run.txt 2> lane-evidence/compliance/g1-entity-contract-review-validation-stderr-run.txt',
     f"g1 entity-contract review validation observed exit code: {read_exit('g1-entity-contract-review-validation-exit.txt')}",
+    'g1 design-suite currentness command series: recorded with exact commands in lane-evidence/compliance/g1-design-suite-currentness-2026-12-17.txt',
+    f"g1 design-suite currentness observed exit code: {read_exit('g1-design-suite-currentness-exit.txt')}",
+    'hybrid/G1 design-suite matrix validation command: python lane-evidence/compliance/validate-hybrid-g1-design-suite-matrix.py > lane-evidence/compliance/hybrid-g1-design-suite-matrix-validation-run.txt 2> lane-evidence/compliance/hybrid-g1-design-suite-matrix-validation-stderr-run.txt',
+    f"hybrid/G1 design-suite matrix validation observed exit code: {read_exit('hybrid-g1-design-suite-matrix-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]

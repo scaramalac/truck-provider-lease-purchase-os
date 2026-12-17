@@ -1,0 +1,43 @@
+Compliance G1/design-suite currentness evidence — 2026-12-17 UTC
+integration head: fca28e7881779e8dba5b390b90555f90a09d777c
+remote head: fca28e7881779e8dba5b390b90555f90a09d777c
+off-integration g1 branch: 9ffd968868fa30f5e53b64409ef507e34e8fefce
+
+command: git diff --name-only HEAD -- app lib db tests scripts docs/evidence docs/legal-package docs/contract-generation-inventory.json
+exit=0
+
+command: git status --short -- app lib db tests scripts docs/evidence docs/legal-package docs/contract-generation-inventory.json
+exit=0
+
+command: git grep -n 'relatedPartyMatrix' HEAD -- app lib db tests scripts
+git_grep_exit=1
+
+command: git grep -n 'financingElection' HEAD -- app lib db tests scripts
+git_grep_exit=1
+
+command: git grep -n 'materialBlank' HEAD -- app lib db tests scripts
+git_grep_exit=1
+
+command: git grep -n 'packageApplicability' HEAD -- app lib db tests scripts
+git_grep_exit=1
+
+command: git grep -n 'ancillaryElectionEvidence' HEAD -- app lib db tests scripts
+git_grep_exit=1
+
+command: git grep -n 'acceleratedOwnershipEconomics' HEAD -- app lib db tests scripts
+git_grep_exit=1
+
+command: git grep -n 'walkAwayLeaseTerms' HEAD -- app lib db tests scripts
+git_grep_exit=1
+
+command: git grep -n TP-LP-048 HEAD -- app lib db tests scripts
+HEAD:scripts/generate-phase11-legal-manifest.ts:264:  'TP-LP-048': {
+HEAD:tests/fixtures/certification/eg-meta.json:108:      "TP-LP-048"
+HEAD:tests/unit/legal-parity.test.ts:1166:    // (a) TP-LP-048 contractor-facing, execution-blocking, fact-neutral.
+HEAD:tests/unit/legal-parity.test.ts:1169:    expect(rpa.document_id).toBe('TP-LP-048');
+HEAD:tests/unit/legal-parity.test.ts:1187:    expect(i49).toContain('TP-LP-048 Related-Party Disclosure Attachment');
+HEAD:tests/unit/legal-parity.test.ts:1190:    // X-5: referencing docs resolve to the exact TP-LP-048 title.
+HEAD:tests/unit/legal-parity.test.ts:1194:      expect(sourceText(document.sections)).toContain('TP-LP-048 Related-Party Disclosure Attachment');
+git_grep_exit=0
+
+interpretation: TP-LP-048 hits are pre-existing legal parity/manifest references, not implementation of the H-0 canon-remediation artifact contract.
