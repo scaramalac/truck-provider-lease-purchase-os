@@ -39,3 +39,4 @@
 - 16:12Z no routing; scanner v22 review claimed. Idle-correct.
 - 16:39Z no routing. Idle-correct.
 - 17:05Z RT-G24V-01 dual-PASS batch-ready; no metric routing. Idle-correct.
+- 17:31Z no routing; batch patches verified apply-clean at tip. Idle-correct.
