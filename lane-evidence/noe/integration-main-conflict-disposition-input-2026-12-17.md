@@ -46,17 +46,29 @@ Main changed 28 files since the merge base. Besides the 8 textual conflicts, 13 
 - `scripts/seed.ts`
 - `tests/unit/legal-lifecycle-operations.test.ts`
 
-Five additional main-only changes auto-win because integration did not change those paths after the base:
+Five additional main-only changes mechanically auto-win because integration did not change those paths after the base, but the two migration cases must **not** be treated as accepted merely because Git selects them:
 
 - `app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx`
-- `db/migrations/0138_identity_token_idempotency.sql` — org-scoped pending-invitation uniqueness and removal of cross-tenant global revocation trigger
-- `db/migrations/0140_legal_generation_immutability.sql` — expanded backfill evidence/preflight/append-only assembly control
+- `db/migrations/0138_identity_token_idempotency.sql` — main mutated this migration in place for org-scoped pending invitations; integration canon preserves original `0138` and expresses the same doctrine as immutable-evolution migration `0238_org_scoped_pending_invitations.sql`
+- `db/migrations/0140_legal_generation_immutability.sql` — main mutated this migration in place to add `migration_data_evidence`/backfill machinery; integration canon still has the original `0140`, so any retained enhancement must be re-expressed as a new forward migration after steward adjudication
 - `docs/PHASE11_REQUIREMENTS_TRACEABILITY.md`
 - `lib/crypto.ts` — HMAC email pseudonymization helper
 
-The two 0136 migrations are also main-only additions but are superseded by CTO renumber/adjudication execution. Auto-winning content still requires compatibility validation against later integration control-plane/auth/legal migrations; it is not proof of semantic convergence.
+The two 0136 migrations are also main-only additions but are superseded by CTO renumber/adjudication execution. Auto-winning non-migration content still requires compatibility validation against later integration control-plane/auth/legal migrations; it is not proof of semantic convergence. Migration auto-selection is explicitly unsafe until the steward resolves hash-chain divergence.
 
 Machine spot-check of the write-tree output found representative markers from both sides present in every one of those 13 clean overlaps: secure-download anchors, dynamic document counts, payment/title-event status surfaces, row-version concurrency fields, fixed generation error categories, 49-template expectations, idempotency keys, evidence-integrity mismatch validation, scoped legal-event CTE, provider-neutral signature slots, fixture migration helpers, and signature-envelope immutability probes. This means the clean overlaps are plausible unions, not obviously lossy text merges. It is still only a static spot-check: compile, migration application, seed, unit, and live behavioral validation remain mandatory.
+
+## Migration immutability/hash-chain divergence
+
+Code-health hygiene baseline `c03f2fa` exactly identifies three shared-migration blob divergences:
+
+| Migration | Main blob state | Integration-canon state | Required convergence treatment |
+|---|---|---|---|
+| `0027_backup_search_path_hardening.sql` | pre-fix variant | fixed fresh-provisioning variant | Take integration-canon fixed variant; validate fresh provisioning |
+| `0138_identity_token_idempotency.sql` | mutated in place with org-scoped invitation semantics | original `0138` preserved; equivalent semantics expressed in `0238` | Do not blindly auto-take main mutation; steward must preserve immutable migration/hash-chain doctrine and reconcile any database that applied the mutated hash |
+| `0140_legal_generation_immutability.sql` | mutated in place with migration-data-evidence/backfill machinery | original `0140` preserved; machinery absent from canon migrations | Steward must decide whether the machinery is canon; if yes, reintroduce as a new forward migration, not as an in-place historical mutation |
+
+This means textual merge output cannot be accepted mechanically even when clean. Final migration validation must compare filename+sha256 lineage against the steward-approved canonical chain and explicitly disposition databases/probes that observed the mutated main variants.
 
 ## Migration-chain preconditions
 
