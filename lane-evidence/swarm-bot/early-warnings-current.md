@@ -1,10 +1,24 @@
-# SWARM BOT early warnings — current (2026-12-17T18:03:00.484Z)
+# SWARM BOT early warnings — current (2026-12-17T18:08:23.985Z)
 
-Fleet alerts: **0**; lane alerts: **1**; freeze alerts: **11**.
+Fleet alerts: **1**; lane alerts: **13**; freeze alerts: **11**.
+
+- **CRITICAL** fleet-wide session silence: 16/30 local sessions idle >20m; possible rate-limit/process death recurrence
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | security-reviewer | no-signal | 11h 28m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | alva | idle | 22m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-17T17:45:44.000Z |
+| warning | anomaly-watcher | idle | 23m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-17T17:45:16.000Z |
+| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-17T17:46:32.000Z |
+| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-17T17:46:03.000Z |
+| warning | ci-doctor | idle | 23m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-17T17:45:22.000Z |
+| warning | code-reaper | idle | 23m | adjoining-fanatic | — | 2026-12-17T17:45:11.000Z |
+| warning | dana | idle | 22m | silk-field | — | 2026-12-17T17:45:38.000Z |
+| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-17T17:46:26.000Z |
+| warning | devin-coach | idle | 23m | uttermost-sail | — | 2026-12-17T17:45:04.000Z |
+| warning | latency-optimizer | idle | 23m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-17T17:45:15.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-17T17:45:50.000Z |
+| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-17T17:45:36.000Z |
+| critical | security-reviewer | no-signal | 11h 33m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
