@@ -134,11 +134,12 @@ Do not optimize only the smoke query if the production export has a different sh
 Detailed evidence is in `ci-runtime-analysis.md`. The concrete order is:
 
 1. instrument per-test Playwright durations and classify shared-state risk, using `e2e-parallel-safety-census.md` as the initial static risk register;
-2. isolate authentication/fixture identity first, then build tenant-isolated parallel-safe E2E lanes; keep mutation-heavy specs serial;
-3. only then increase workers gradually or trial matrix sharding;
-4. prototype split validation jobs on a non-binding branch, measuring wall clock **and** runner-minutes;
-5. consolidate duplicate evidence-scan execution without weakening docs-only scan coverage or heavy per-SHA doctrine;
-6. profile seed batching separately.
+2. use `e2e-parallel-execution-design.md` for the isolation decision: run a measured two-shard database-per-shard pilot first because it does not require rewriting singleton-tenant fixtures;
+3. use the pilot's hot-file and cost data to implement authentication/tenant isolation incrementally, then build tenant-isolated parallel-safe E2E lanes; keep mutation-heavy specs serial until isolated;
+4. only then increase workers or shard count gradually, measuring wall clock **and** runner-minutes;
+5. prototype split validation jobs on a non-binding branch, measuring wall clock **and** runner-minutes;
+6. consolidate duplicate evidence-scan execution without weakening docs-only scan coverage or heavy per-SHA doctrine;
+7. profile seed batching separately.
 
 Do not remove the intentional lifecycle replay or migration repeatability checks; both are cheap relative to their correctness value.
 

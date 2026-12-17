@@ -143,7 +143,7 @@ Two possible shard designs:
    - runner-minute cost: much lower;
    - correctness complexity: higher fixture design work.
 
-Prefer worker-level tenant isolation first. Use matrix sharding only if database/server CPU becomes the limiting factor after isolation.
+The follow-up decision design in `e2e-parallel-execution-design.md` refines this ordering: use a measured two-shard database-per-shard pilot as the near-term correctness-preserving proof because it does not require rewriting singleton-tenant fixtures; use organization-scoped tenant lanes as the longer-term runner-minute-efficient architecture. Use larger matrix/worker counts only after measured isolation, cost, and flake gates pass.
 
 ### CI-4 — consolidate evidence-scan execution without weakening docs-only coverage
 
