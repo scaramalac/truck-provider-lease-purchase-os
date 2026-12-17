@@ -367,18 +367,19 @@
   },
   "integrationMergerShape20261217": {
     "mainRef": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
-    "integrationRef": "66d78c1c1e6792a6665a0ad0bb8fd0eddbfb809d",
+    "integrationRef": "3042c75f3db3a9735dcabbbedc7f59f721583868",
     "migrationCounts": {
       "mainThrough40": 159,
-      "integrationCanon": 241,
-      "unionBeforeRepair": 243,
-      "intersection": 157
+      "integrationCanonAfter0248": 242,
+      "unionBeforeRenumberRepair": 244,
+      "intersection": 157,
+      "expectedFinalAfter0136Renumber": 244
     },
     "mainOnlyMigrations": [
       "0136_legal_audit_export_event_index.sql",
       "0136_signature_envelope_document_immutability.sql"
     ],
-    "integrationOnlyMigrationCount": 84,
+    "integrationOnlyMigrationCount": 85,
     "numericIdShape": {
       "trueCollisionRequiringAdjudication": [
         136
@@ -401,9 +402,13 @@
     },
     "surfaceShape": {
       "laneEvidenceFilesInMain": 0,
-      "laneEvidenceFilesInIntegration": 811
+      "laneEvidenceFilesInIntegration": 811,
+      "observedAt": "baseline before later fleet evidence churn; exact final validation must recompute"
     },
-    "shapeUse": "input shape for final validation planning only; do not hard-code 159/241/243 as pass counts because Arsen 0248+ repair may rename/add migrations"
+    "shapeUse": "input shape for final validation planning only; exact final validation must recompute counts/refs at the candidate and must not hard-code historical totals as pass counts",
+    "integrationRefAtShapeRefresh": "3042c75f3db3a9735dcabbbedc7f59f721583868",
+    "post0248Shape": "integration canon now includes 0248; final merger still must add legal 0136 unchanged and signature immutability renumbered forward, expected final count 244",
+    "baselineIntegrationRef": "66d78c1c1e6792a6665a0ad0bb8fd0eddbfb809d"
   },
   "executionPlacementDoctrine": {
     "source": "CTO heavy validation placement ruling 88d16ce (2026-12-17)",
