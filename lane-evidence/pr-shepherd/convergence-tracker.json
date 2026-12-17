@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T17:39:55Z",
+  "generatedAt": "2026-12-17T18:07:04Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "e07867c847580eb672a3e507a0ecf12dfb48d9c1",
+    "originIntegration": "05799359ee1954822ff395c943d73064e3a5a79a",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,7 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/scanner-v24-scope-clarification-2026-12-17.md",
       "lane-evidence/cto/scanner-v24-prohibition-by-class-directive-2026-12-17.md",
       "lane-evidence/cto/scanner-v21-capability-containment-ratification-2026-12-17.md",
       "lane-evidence/cto/freeze-classifier-semantic-gap-ruling-2026-12-17.md",
@@ -72,7 +73,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "RT-G24V-01 batch-ready. Scanner v24 prohibition-by-class boundary hardening PACKAGED by Noe (b22dd97d); Pluto claimed adversarial review. Synthetic-email sweep review by CI Doctor: FAIL_AS_UNIVERSAL_CLOSURE - the sole blocking gap remains OPEN pending sweep completion/iteration. CI-CN emission machinery STILL NOT end-to-end closed: arman independent probes 5/8 with FAILs - Windows drive-letter containment bypass, relative output-root cwd-dependent, live driver canonical-name rejection. GM-R3 v6 published (destructuring + enumeration-primitive acquisition closures). Release-tester verified patches apply-clean at tip. New lanes arman/gino active."
+      "batchAdjudication": "Scanner chain iterating: v24 PASSed viktor witness-scoped review (hash-verified da941f8b, +4OBS) but Pluto FAILed on cross-file residual - constructor containment was validation-surface-local while mutation exported from non-validation helper. CTO b4528df1 scope clarification: prohibition-by-class is CORPUS-WIDE, detection file-local (invalidating events always visible in file where they occur; no whole-program analysis needed); v25 = v24 + corpus-wide constructor-provenance closure + constructor-result tainting. v25 packaged (626db283) and reviewed by Pluto; angel mutation-class analysis already flags v26 direction (approved-member boundary closed-class construction, prototype-chain flag). QA prepared synthetic-email estate validator - sweep iteration advancing after FAIL_AS_UNIVERSAL_CLOSURE. Freeze 8.5h+ clean per angel. GM-R3 v6 published."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -111,8 +112,8 @@
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
-        "item": "product/evidence scanner v24 prohibition-by-class implementation",
-        "status": "CTO c581f5de prohibition-by-class directive implemented in v24 boundary hardening package (b22dd97d); Pluto claimed adversarial review - convergence test: Pluto can no longer construct a zero-finding mutation probe",
+        "item": "product/evidence scanner v26 approved-member-boundary implementation",
+        "status": "v24 witness-PASS but Pluto corpus-scope FAIL; CTO clarified prohibition corpus-wide/detection file-local; v25 packaged+reviewed with residuals; angel analysis directs v26: approved-member boundary as closed-class construction + prototype-chain flag. Falsification criterion: PASS requires Pluto unable to construct zero-finding mutation probe against exact bytes",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -192,21 +193,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T17:39:55Z",
+      "generatedAt": "2026-12-17T18:07:04Z",
       "allNineObservedOpen": true,
       "states": {
         "105": "OPEN",
+        "132": "OPEN",
         "72": "OPEN",
         "136": "OPEN",
         "77": "OPEN",
-        "44": "OPEN",
         "55": "OPEN",
-        "114": "OPEN",
         "42": "OPEN",
-        "132": "OPEN"
+        "44": "OPEN",
+        "114": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "No new CTO ruling since scanner-v24 directive. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
+      "note": "New CTO v24 scope clarification contains no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
