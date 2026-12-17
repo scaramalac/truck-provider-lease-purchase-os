@@ -71,7 +71,24 @@ test('owner can review ancillary catalog, economics, compliance and profitabilit
 });
 
 test('contractor portal exposes safe optional-service disclosures without internal economics', async ({ page }) => {
-  await systemDb(async (db) => db.query(`delete from contractor_service_elections where contractor_id in (select id from contractors where legal_name='Synthetic Contractor 1 LLC') and service_catalog_id in (select id from ancillary_service_catalog where service_key='additional_equipment_rental')`));
+  await systemDb(async (db) => {
+    await db.query(`delete from contractor_service_elections where contractor_id in (select id from contractors where legal_name='Synthetic Contractor 1 LLC') and service_catalog_id in (select id from ancillary_service_catalog where service_key='additional_equipment_rental')`);
+    const context = await db.query<{ organization_id: string; user_id: string; service_id: string }>(
+      `select o.id organization_id,u.id user_id,s.id service_id from organizations o cross join users u join ancillary_service_catalog s on s.organization_id=o.id
+       where u.email=$1 and s.service_key='additional_equipment_rental' order by o.created_at limit 1`, [ownerEmail]
+    );
+    const row = context.rows[0];
+    if (!row) throw new Error('ancillary portal fixture missing');
+    const evidence = await db.query<{ id: string }>(
+      `insert into document_objects(organization_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,retention_class,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference)
+       values($1,'organization',$1,$2,'synthetic ancillary activation evidence.txt','text/plain',42,$3,'restricted','legal_evidence',$4,'clean',now(),'synthetic-browser-fixture') returning id`,
+      [row.organization_id, `ancillary-browser-${crypto.randomUUID()}`, '0'.repeat(64), row.user_id]
+    );
+    await db.query(
+      `update ancillary_service_catalog set active=true,legal_approval_status='approved',legal_evidence_document_id=$1,management_approved_by=$2,management_approved_at=now() where id=$3 and organization_id=$4`,
+      [evidence.rows[0]!.id, row.user_id, row.service_id, row.organization_id]
+    );
+  });
   await page.goto('/login');
   await page.locator('input[name="email"]').fill('synthetic.contractor1@example.invalid');
   await page.locator('input[name="password"]').fill(password());
