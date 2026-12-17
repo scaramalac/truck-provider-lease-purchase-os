@@ -74,3 +74,10 @@ This addendum supersedes stale scanner/RT/synthetic-email status language above.
 - Management canon `1bec45c9` blocks decoupled batch assembly until Pluto primary assurance and Viktor independent corroboration publish hash-bound evidence addressing scanner-weakness impact, compensating assurance, explicitly restricted/deferred claims, and fast-follow integration regression risk.
 - Synthetic-email sweep v2 is the active candidate (`cf9ab0dc27b51a816938cf16c3e48f0faaf44c2574489172e9f4905620937431`); QA claim active. Sweep v1 exact rotation is independently correct but not universal closure.
 
+
+
+## 19:05 UTC assurance/binding-path state
+
+- Pluto primary scanner-decoupling assurance is complete at commit `19293a88` with CONDITIONAL PASS. Viktor independent corroboration remains the sole assurance precondition before any decoupled batch assembly/staging/final scope freeze/exact pack rerun.
+- CTO ruled Viktor ARMAN-CN-4 batch-included/binding-path-critical. Noe v1 repair was superseded before review; current candidate is compositional-only v2 patch sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb` with exact-archive 50/50 focused tests/typecheck/eslint green. Dual independent PASS remains required.
+- Scanner v27 remains fast-follow only, now under Pluto adversarial review after assurance.
