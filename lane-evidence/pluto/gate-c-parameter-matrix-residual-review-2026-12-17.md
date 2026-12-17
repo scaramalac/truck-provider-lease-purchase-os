@@ -154,3 +154,21 @@ local-shadow-module-const-misresolution 0
 ```
 
 This is the same initializer-vs-runtime binding class as GM-R1 and strengthens the closure requirement: const resolution must be scope-aware and mutation-aware, or indirect permission arrays must be prohibited unless machine-proven immutable and unshadowed.
+
+## Follow-up: GM-R1/GM-R2 repair `4ce7e70` independently re-probed
+
+The repair is substantial. Focused suites pass 30/30; live scan has zero violations and positive controls pass. The exact original mutable push/index and local-shadowing probes now fail closed, and direct `eval`/`new Function` are prohibited.
+
+GM-R1/GM-R2 are still only partially closed because independent evasions remain:
+
+```text
+indirect eval paren 0
+globalThis eval 0
+alias push mutation 2 unapproved_call_site,missing_approved_call_site (no mutable_security_const)
+```
+
+The first two zero-violation results mean `(0,eval)(...)` and `globalThis.eval(...)` remain outside the dynamic-code primitive model even though they are semantically eval. Dynamic-code detection must cover indirect/global eval forms or prohibit unresolved callee shapes in pinned helper files.
+
+The alias mutation result shows `const PERMISSIONS_ALIAS = PERMISSIONS; PERMISSIONS_ALIAS.push(...)` is not recognized as mutation of the resolved permission array. Line drift is detected in that particular insertion, but the mutation itself is not; a no-line-shift variant can therefore hide broadening. Closure requires alias/dataflow-aware mutation tracking or machine prohibition of aliasing security arrays.
+
+This does not reverse the verified progress: original direct mutation, index mutation, splice/escape controls, local shadowing, direct eval, and direct `new Function` are closed. Procedural freeze note: `4ce7e70` is another post-freeze product/validation-machinery commit and requires the same explicit CTO freeze exception/ratification as `277f153`.
