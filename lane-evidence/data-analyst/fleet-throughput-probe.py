@@ -14,7 +14,7 @@ import re
 import statistics
 import subprocess
 
-LANES = 'alva|angel|arsen|atlas|avatar|code-health|compliance|cto|data-analyst|devin-coach|gino|metric|noe|pat|pluto|product-engineer|qa-engineer|release-tester|rob|viktor'
+LANES = 'alva|angel|anomaly-watcher|arsen|atlas|avatar|ci-doctor|code-health|compliance|cto|data-analyst|devin-coach|gino|latency-optimizer|metric|noe|pablo|pat|pluto|pr-shepherd|product-engineer|qa|qa-engineer|release-tester|rob|security-reviewer|software-factory|swarm-bot|technical-writer|viktor'
 LANE_RE = re.compile(r'lane-evidence\(([^)]+)\)|evidence\(([^)]+)\)|\b(' + LANES + r')\b', re.I)
 
 def git(repo, *args):
@@ -30,7 +30,8 @@ def parse_window_log(text):
         if line.startswith('COMMIT '):
             parts = line.split('\t')
             if len(parts) >= 3:
-                cur = {'sha': parts[0].split(' ', 1)[1], 'committedAt': parts[1], 'subject': '\t'.join(parts[2:]), 'files': []}
+                committed_at = parse_time(parts[1]).astimezone(dt.timezone.utc).isoformat().replace('+00:00', 'Z')
+                cur = {'sha': parts[0].split(' ', 1)[1], 'committedAt': committed_at, 'subject': '\t'.join(parts[2:]), 'files': []}
                 commits.append(cur)
         elif cur is not None and line.strip():
             cur['files'].append(line.strip())
@@ -116,7 +117,7 @@ def main():
             'byKind': dict(by_kind),
             'byLaneKind': {lane: dict(c) for lane, c in sorted(lane_kind.items())},
             'hourly': {hour: dict(hourly[hour]) for hour in sorted(hourly)},
-            'method': 'lane inferred from explicit lane prefixes first, then exactly-one touched evidence lane; unattributed implementation remains shared/unknown',
+            'method': 'lane inferred from explicit lane prefixes first, then exactly-one touched evidence lane; unattributed implementation remains shared/unknown; hourly buckets normalized to UTC; merge commits without first-order file lists are reported separately as no-file-list',
         },
         'githubPrThroughput': {
             'totalPullsObserved': len(pulls),

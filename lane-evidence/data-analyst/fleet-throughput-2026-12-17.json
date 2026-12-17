@@ -1,75 +1,79 @@
 {
-  "generatedAtUtc": "2026-12-17T06:19:24.141294Z",
+  "generatedAtUtc": "2026-12-17T08:01:41.894946Z",
   "inputs": {
     "repo": "C:\\Users\\scara\\lane-work\\data-analyst-clean",
-    "integrationRef": "HEAD",
-    "integrationSha": "71f06d49b59e04af6c93810161dfbff8f449061e",
-    "since": "2026-12-16T06:16:42Z",
-    "metricReport": "C:\\Users\\scara\\lane-work\\data-analyst-clean\\lane-evidence\\data-analyst\\metric-daily-report-input-2026-12-17T061838Z.json",
-    "metricReportGeneratedAt": "2026-12-17T06:17:23.066Z",
-    "githubPrCapture": "C:\\Users\\scara\\lane-work\\data-analyst-clean\\lane-evidence\\data-analyst\\github-pr-inventory-2026-12-17T061642Z.json",
-    "githubCapturedAtUtc": "2026-12-17T06:16:42.160296Z"
+    "integrationRef": "edcb21887663513e87d296969acd279984d30147",
+    "integrationSha": "edcb21887663513e87d296969acd279984d30147",
+    "since": "2026-12-16T07:43:28Z",
+    "metricReport": "C:\\Users\\scara\\lane-work\\data-analyst-clean\\lane-evidence\\data-analyst\\metric-daily-report-input-2026-12-17T074347Z.json",
+    "metricReportGeneratedAt": "2026-12-17T07:43:45.596Z",
+    "githubPrCapture": "C:\\Users\\scara\\lane-work\\data-analyst-clean\\lane-evidence\\data-analyst\\github-pr-inventory-2026-12-17T074328Z.json",
+    "githubCapturedAtUtc": "2026-12-17T07:43:28.276933Z"
   },
   "integrationBranchVelocity": {
-    "commitsInWindow": 924,
-    "commitsPerHour": 38.49992857193808,
+    "commitsInWindow": 942,
+    "commitsPerHour": 39.249874194613305,
     "byLane": {
       "noe": 245,
-      "pluto": 110,
-      "shared/unknown": 105,
-      "atlas": 84,
-      "angel": 79,
+      "pluto": 116,
+      "shared/unknown": 98,
+      "atlas": 83,
+      "angel": 74,
       "cto": 55,
+      "alva": 38,
+      "viktor": 37,
       "arsen": 37,
-      "viktor": 35,
-      "alva": 32,
-      "code-health": 22,
+      "qa": 23,
       "metric": 20,
-      "release-tester": 13,
-      "gino": 12,
-      "data-analyst": 12,
-      "qa": 12,
-      "devin-coach": 11,
-      "qa-engineer": 11,
+      "release-tester": 16,
+      "gino": 16,
+      "code-health": 14,
+      "pr-shepherd": 11,
+      "data-analyst": 11,
+      "compliance": 9,
+      "devin-coach": 9,
       "product-engineer": 9,
-      "compliance": 8,
-      "pat": 5,
-      "avatar": 5,
-      "rob": 2
+      "pat": 7,
+      "avatar": 6,
+      "swarm-bot": 4,
+      "rob": 2,
+      "software-factory": 1,
+      "latency-optimizer": 1
     },
     "byKind": {
-      "evidence-only": 749,
-      "mixed-product-and-evidence": 50,
-      "product-or-repo-only": 125
+      "evidence-only": 778,
+      "mixed-product-and-evidence": 53,
+      "no-file-list": 10,
+      "product-or-repo-only": 101
     },
     "byLaneKind": {
       "alva": {
-        "evidence-only": 31,
+        "evidence-only": 37,
         "mixed-product-and-evidence": 1
       },
       "angel": {
-        "evidence-only": 79
+        "evidence-only": 74
       },
       "arsen": {
-        "evidence-only": 30,
-        "mixed-product-and-evidence": 7
+        "evidence-only": 31,
+        "mixed-product-and-evidence": 6
       },
       "atlas": {
-        "evidence-only": 72,
+        "evidence-only": 71,
         "mixed-product-and-evidence": 11,
         "product-or-repo-only": 1
       },
       "avatar": {
-        "evidence-only": 3,
-        "mixed-product-and-evidence": 2
+        "evidence-only": 5,
+        "mixed-product-and-evidence": 1
       },
       "code-health": {
-        "evidence-only": 12,
-        "mixed-product-and-evidence": 2,
-        "product-or-repo-only": 8
+        "evidence-only": 11,
+        "mixed-product-and-evidence": 1,
+        "product-or-repo-only": 2
       },
       "compliance": {
-        "evidence-only": 6,
+        "evidence-only": 7,
         "product-or-repo-only": 2
       },
       "cto": {
@@ -77,203 +81,162 @@
         "product-or-repo-only": 3
       },
       "data-analyst": {
-        "evidence-only": 12
-      },
-      "devin-coach": {
         "evidence-only": 11
       },
+      "devin-coach": {
+        "evidence-only": 9
+      },
       "gino": {
-        "evidence-only": 12
+        "evidence-only": 16
+      },
+      "latency-optimizer": {
+        "evidence-only": 1
       },
       "metric": {
-        "evidence-only": 12,
-        "mixed-product-and-evidence": 2,
-        "product-or-repo-only": 6
+        "evidence-only": 13,
+        "mixed-product-and-evidence": 5,
+        "product-or-repo-only": 2
       },
       "noe": {
         "evidence-only": 239,
         "mixed-product-and-evidence": 6
       },
       "pat": {
-        "evidence-only": 5
+        "evidence-only": 7
       },
       "pluto": {
-        "evidence-only": 107,
+        "evidence-only": 113,
         "mixed-product-and-evidence": 3
+      },
+      "pr-shepherd": {
+        "evidence-only": 8,
+        "no-file-list": 3
       },
       "product-engineer": {
         "evidence-only": 9
       },
       "qa": {
-        "evidence-only": 12
-      },
-      "qa-engineer": {
-        "mixed-product-and-evidence": 10,
-        "evidence-only": 1
+        "evidence-only": 13,
+        "mixed-product-and-evidence": 10
       },
       "release-tester": {
-        "evidence-only": 9,
-        "mixed-product-and-evidence": 4
+        "evidence-only": 10,
+        "mixed-product-and-evidence": 6
       },
       "rob": {
         "mixed-product-and-evidence": 2
       },
       "shared/unknown": {
-        "product-or-repo-only": 105
+        "no-file-list": 7,
+        "product-or-repo-only": 91
+      },
+      "software-factory": {
+        "mixed-product-and-evidence": 1
+      },
+      "swarm-bot": {
+        "evidence-only": 4
       },
       "viktor": {
-        "evidence-only": 35
+        "evidence-only": 37
       }
     },
     "hourly": {
-      "2026-12-15T22:00Z": {
-        "total": 18,
-        "mixed-product-and-evidence": 3,
-        "product-or-repo-only": 4,
-        "evidence-only": 11
-      },
-      "2026-12-15T23:00Z": {
-        "total": 58,
-        "evidence-only": 31,
-        "product-or-repo-only": 26,
-        "mixed-product-and-evidence": 1
-      },
-      "2026-12-16T00:00Z": {
-        "total": 34,
-        "product-or-repo-only": 7,
-        "evidence-only": 26,
-        "mixed-product-and-evidence": 1
-      },
-      "2026-12-16T01:00Z": {
-        "total": 22,
-        "evidence-only": 20,
-        "product-or-repo-only": 1,
-        "mixed-product-and-evidence": 1
-      },
-      "2026-12-16T02:00Z": {
-        "total": 28,
-        "evidence-only": 21,
-        "mixed-product-and-evidence": 2,
-        "product-or-repo-only": 5
-      },
-      "2026-12-16T03:00Z": {
-        "total": 20,
-        "evidence-only": 16,
-        "mixed-product-and-evidence": 3,
-        "product-or-repo-only": 1
-      },
-      "2026-12-16T04:00Z": {
-        "total": 24,
-        "evidence-only": 17,
-        "mixed-product-and-evidence": 4,
-        "product-or-repo-only": 3
-      },
-      "2026-12-16T05:00Z": {
-        "total": 33,
-        "evidence-only": 30,
-        "mixed-product-and-evidence": 2,
-        "product-or-repo-only": 1
-      },
-      "2026-12-16T06:00Z": {
-        "total": 32,
-        "evidence-only": 25,
-        "product-or-repo-only": 5,
-        "mixed-product-and-evidence": 2
-      },
       "2026-12-16T07:00Z": {
-        "total": 38,
-        "mixed-product-and-evidence": 4,
-        "evidence-only": 27,
-        "product-or-repo-only": 7
+        "total": 34,
+        "product-or-repo-only": 16,
+        "evidence-only": 17,
+        "mixed-product-and-evidence": 1
       },
       "2026-12-16T08:00Z": {
-        "total": 56,
-        "evidence-only": 41,
-        "product-or-repo-only": 11,
-        "mixed-product-and-evidence": 4
+        "total": 63,
+        "product-or-repo-only": 17,
+        "evidence-only": 45,
+        "mixed-product-and-evidence": 1
       },
       "2026-12-16T09:00Z": {
-        "total": 55,
+        "total": 49,
+        "product-or-repo-only": 9,
         "evidence-only": 39,
-        "product-or-repo-only": 14,
-        "mixed-product-and-evidence": 2
+        "mixed-product-and-evidence": 1
       },
       "2026-12-16T10:00Z": {
-        "total": 33,
-        "evidence-only": 28,
-        "product-or-repo-only": 5
+        "total": 52,
+        "evidence-only": 40,
+        "mixed-product-and-evidence": 2,
+        "product-or-repo-only": 10
       },
       "2026-12-16T11:00Z": {
-        "total": 32,
-        "evidence-only": 25,
-        "product-or-repo-only": 7
+        "total": 51,
+        "evidence-only": 40,
+        "mixed-product-and-evidence": 3,
+        "product-or-repo-only": 8
       },
       "2026-12-16T12:00Z": {
-        "total": 38,
-        "evidence-only": 34,
-        "product-or-repo-only": 4
+        "total": 56,
+        "evidence-only": 45,
+        "mixed-product-and-evidence": 4,
+        "product-or-repo-only": 7
       },
       "2026-12-16T13:00Z": {
-        "total": 26,
-        "evidence-only": 24,
-        "mixed-product-and-evidence": 1,
-        "product-or-repo-only": 1
+        "total": 54,
+        "evidence-only": 50,
+        "product-or-repo-only": 2,
+        "mixed-product-and-evidence": 2
       },
       "2026-12-16T14:00Z": {
-        "total": 36,
-        "evidence-only": 35,
-        "product-or-repo-only": 1
+        "total": 49,
+        "evidence-only": 44,
+        "product-or-repo-only": 3,
+        "mixed-product-and-evidence": 2
       },
       "2026-12-16T15:00Z": {
-        "total": 22,
-        "evidence-only": 21,
-        "product-or-repo-only": 1
+        "total": 37,
+        "product-or-repo-only": 1,
+        "evidence-only": 32,
+        "mixed-product-and-evidence": 4
       },
       "2026-12-16T16:00Z": {
-        "total": 25,
-        "mixed-product-and-evidence": 1,
-        "evidence-only": 19,
-        "product-or-repo-only": 5
+        "total": 46,
+        "product-or-repo-only": 6,
+        "evidence-only": 36,
+        "mixed-product-and-evidence": 4
       },
       "2026-12-16T17:00Z": {
-        "total": 7,
-        "evidence-only": 6,
-        "product-or-repo-only": 1
+        "total": 35,
+        "evidence-only": 26,
+        "product-or-repo-only": 7,
+        "mixed-product-and-evidence": 2
       },
       "2026-12-16T18:00Z": {
         "total": 24,
-        "mixed-product-and-evidence": 2,
-        "evidence-only": 22
+        "evidence-only": 24
       },
       "2026-12-16T19:00Z": {
-        "total": 32,
-        "evidence-only": 23,
-        "mixed-product-and-evidence": 6,
-        "product-or-repo-only": 3
+        "total": 3,
+        "evidence-only": 3
       },
       "2026-12-16T20:00Z": {
-        "total": 33,
-        "evidence-only": 27,
-        "mixed-product-and-evidence": 3,
-        "product-or-repo-only": 3
+        "total": 6,
+        "evidence-only": 6
       },
       "2026-12-16T21:00Z": {
-        "total": 21,
-        "evidence-only": 19,
-        "mixed-product-and-evidence": 2
+        "total": 11,
+        "evidence-only": 10,
+        "mixed-product-and-evidence": 1
       },
       "2026-12-16T22:00Z": {
-        "total": 1,
-        "evidence-only": 1
+        "total": 7,
+        "evidence-only": 7
       },
       "2026-12-16T23:00Z": {
-        "total": 4,
-        "evidence-only": 4
+        "total": 10,
+        "evidence-only": 10
       },
       "2026-12-17T00:00Z": {
-        "total": 21,
-        "evidence-only": 20,
-        "product-or-repo-only": 1
+        "total": 27,
+        "evidence-only": 25,
+        "product-or-repo-only": 1,
+        "mixed-product-and-evidence": 1
       },
       "2026-12-17T01:00Z": {
         "total": 24,
@@ -281,27 +244,41 @@
         "product-or-repo-only": 1
       },
       "2026-12-17T02:00Z": {
-        "total": 25,
-        "evidence-only": 25
+        "total": 34,
+        "mixed-product-and-evidence": 2,
+        "evidence-only": 32
       },
       "2026-12-17T03:00Z": {
-        "total": 37,
-        "evidence-only": 31,
-        "mixed-product-and-evidence": 4,
-        "product-or-repo-only": 2
+        "total": 67,
+        "evidence-only": 52,
+        "mixed-product-and-evidence": 10,
+        "product-or-repo-only": 5
       },
       "2026-12-17T04:00Z": {
-        "total": 36,
-        "product-or-repo-only": 5,
-        "evidence-only": 29,
-        "mixed-product-and-evidence": 2
+        "total": 69,
+        "product-or-repo-only": 8,
+        "evidence-only": 56,
+        "mixed-product-and-evidence": 5
       },
       "2026-12-17T05:00Z": {
-        "total": 29,
-        "evidence-only": 29
+        "total": 51,
+        "evidence-only": 49,
+        "mixed-product-and-evidence": 2
+      },
+      "2026-12-17T06:00Z": {
+        "total": 41,
+        "evidence-only": 35,
+        "no-file-list": 4,
+        "mixed-product-and-evidence": 2
+      },
+      "2026-12-17T07:00Z": {
+        "total": 42,
+        "evidence-only": 32,
+        "mixed-product-and-evidence": 4,
+        "no-file-list": 6
       }
     },
-    "method": "lane inferred from explicit lane prefixes first, then exactly-one touched evidence lane; unattributed implementation remains shared/unknown"
+    "method": "lane inferred from explicit lane prefixes first, then exactly-one touched evidence lane; unattributed implementation remains shared/unknown; hourly buckets normalized to UTC; merge commits without first-order file lists are reported separately as no-file-list"
   },
   "githubPrThroughput": {
     "totalPullsObserved": 137,
@@ -317,8 +294,8 @@
     },
     "mergeTrainSince20261217T000000Z": {
       "merged": 34,
-      "elapsedHoursAtCapture": 6.278377859999999,
-      "mergesPerElapsedHour": 5.415411553454988,
+      "elapsedHoursAtCapture": 7.724521370277778,
+      "mergesPerElapsedHour": 4.401567213060521,
       "medianIntermergeMinutes": 0.6833333333333333,
       "meanIntermergeMinutes": 3.841919191919192,
       "maxIntermergeMinutes": 33.95,
@@ -569,74 +546,134 @@
       {
         "pr": 41,
         "title": "Bind ancillary elections to exact disclosed consent",
-        "base": "devin/phase11-evidence-approval-primitives",
-        "head": "devin/phase11-ancillary-election-consent"
+        "base": {
+          "ref": "devin/phase11-evidence-approval-primitives",
+          "sha": "abefef4f8541414c01b814169cf909254428936a"
+        },
+        "head": {
+          "ref": "devin/phase11-ancillary-election-consent",
+          "sha": "95c35dcda5cd1eb5365674dd84d7d5fe1b246cd3"
+        }
       },
       {
         "pr": 42,
         "title": "Add Phase 12 release audit and functional assurance architecture",
-        "base": "devin/phase11-ancillary-election-consent",
-        "head": "devin/phase12-release-audit"
+        "base": {
+          "ref": "devin/phase11-ancillary-election-consent",
+          "sha": "a091fd71a1d3e0d64b9cc786e311fda7e7896b63"
+        },
+        "head": {
+          "ref": "devin/phase12-release-audit",
+          "sha": "f2ebb40cc257f47b845583efef26b804f52f234d"
+        }
       },
       {
         "pr": 44,
         "title": "Reconcile Equipment Group portfolio snapshots",
-        "base": "devin/1797101697-phase12-integration-lifecycle",
-        "head": "devin/1797102253-phase12-portfolio-snapshot"
+        "base": {
+          "ref": "devin/1797101697-phase12-integration-lifecycle",
+          "sha": "4627b7ad95a3874f064c200fc7efbfdefdee884d"
+        },
+        "head": {
+          "ref": "devin/1797102253-phase12-portfolio-snapshot",
+          "sha": "c30953c4311140d95aea8db6ab6104079a53c0d4"
+        }
       },
       {
         "pr": 55,
         "title": "Add independent assurance review register",
-        "base": "devin/phase11-ancillary-election-consent",
-        "head": "devin/1797109185-independent-assurance-register"
+        "base": {
+          "ref": "devin/phase11-ancillary-election-consent",
+          "sha": "8ba5ac8d9dbdb305c01981897802660890da84b0"
+        },
+        "head": {
+          "ref": "devin/1797109185-independent-assurance-register",
+          "sha": "e7ee76e91bcc178402370ac2ffda34b7d2ed83d5"
+        }
       },
       {
         "pr": 72,
         "title": "Add synthetic pilot rollout drill validation",
-        "base": "devin/1770000000-pilot-operations-drill",
-        "head": "devin/1797150000-pilot-rollout-drill"
+        "base": {
+          "ref": "devin/1770000000-pilot-operations-drill",
+          "sha": "33698adc55a1f77f94da9bd502e5096e0a1916fc"
+        },
+        "head": {
+          "ref": "devin/1797150000-pilot-rollout-drill",
+          "sha": "683c1482664b95a2dfb1e023b9422122f8318131"
+        }
       },
       {
         "pr": 77,
         "title": "Add bounded performance fixture scale controls",
-        "base": "devin/1797126982-performance-concurrency-evidence",
-        "head": "devin/1797128862-performance-scale-fixture"
+        "base": {
+          "ref": "devin/1797126982-performance-concurrency-evidence",
+          "sha": "e907bdf53dabe79c79b08491520824009703d7d4"
+        },
+        "head": {
+          "ref": "devin/1797128862-performance-scale-fixture",
+          "sha": "f41b0373af23ba15a5b072c8a3c0bb84959b71c1"
+        }
       },
       {
         "pr": 105,
         "title": "Add administration identity console projection",
-        "base": "devin/1797142300-cut-admin-governed-functions",
-        "head": "devin/1797238860-auth-admin-console-projection"
+        "base": {
+          "ref": "devin/1797142300-cut-admin-governed-functions",
+          "sha": "c3a558bed81d4f94171662583bffa9919124053c"
+        },
+        "head": {
+          "ref": "devin/1797238860-auth-admin-console-projection",
+          "sha": "121146daf7988a087c4325c6ffd2e7deeb2bf257"
+        }
       },
       {
         "pr": 114,
         "title": "Add forced RLS prerequisite for auth control plane",
-        "base": "devin/phase11-ancillary-election-consent",
-        "head": "devin/1797161066-auth-rls-prerequisite"
+        "base": {
+          "ref": "devin/phase11-ancillary-election-consent",
+          "sha": "9f26b23003010ef519ce48681d7b45f0341ca5fb"
+        },
+        "head": {
+          "ref": "devin/1797161066-auth-rls-prerequisite",
+          "sha": "14ac5ccc5f2a6cf0f153492d505b85b973826cf3"
+        }
       },
       {
         "pr": 132,
         "title": "Add external runtime RLS conformance harness",
-        "base": "devin/phase11-ancillary-election-consent",
-        "head": "devin/1797165369-runtime-conformance-harness"
+        "base": {
+          "ref": "devin/phase11-ancillary-election-consent",
+          "sha": "b527b4ec5c5a09f01deefc2c14498cb13f5daf1b"
+        },
+        "head": {
+          "ref": "devin/1797165369-runtime-conformance-harness",
+          "sha": "2836d4e6dfb95b47e4f3c19defac173bbeba7dbc"
+        }
       },
       {
         "pr": 136,
         "title": "Correct external runtime conformance harness",
-        "base": "devin/phase11-ancillary-election-consent",
-        "head": "devin/1797165369-runtime-conformance-correction-local"
+        "base": {
+          "ref": "devin/phase11-ancillary-election-consent",
+          "sha": "78516abd3559f7e28ad6e7535f1650d4d691070b"
+        },
+        "head": {
+          "ref": "devin/1797165369-runtime-conformance-correction-local",
+          "sha": "3b984583ea586893ee3d170e9c0bb8820989a4e0"
+        }
       }
     ]
   },
   "metricLaneSignals": {
-    "verificationArtifactsFilenamePatternCount": 340,
+    "verificationArtifactsFilenamePatternCount": 257,
     "utilization": {
-      "lanes": 20,
-      "active": 14,
+      "lanes": 25,
+      "active": 19,
       "stale": 5,
       "silent": 1
     },
-    "blockerLineCount": 13,
+    "blockerLineCount": 14,
     "currentGate": "G0"
   },
   "interpretationGuards": [
