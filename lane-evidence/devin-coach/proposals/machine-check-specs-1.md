@@ -1031,11 +1031,60 @@ Implement immediately as a JSON/YAML manifest plus audit script; do not wait for
 
 ---
 
+## MC-20 — observability/control-plane machinery change control and cadence conformance
+
+**Priority:** P1 immediately; P0 for any monitor whose output feeds freeze, batch, pin, or certification decisions. Monitoring machinery is itself control-plane code: silent semantic changes can create false violations, hide real ones, or make otherwise correct human review appear machine-consumed.
+
+**Manual review class mechanized:** human reconstruction of when monitor semantics changed, whether a health snapshot merely observed state or also changed the observer, whether a manual review machine-cleared a flag, whether classifier output is a true violation/heuristic hold/human-reviewed false positive/scanner artifact, and whether canon-publication cadence complies with CTO cost doctrine.
+
+**Input surface**
+
+- Swarm/Anomaly/PAT monitor source files, generated health JSON/Markdown, monitor-state files, scanner version or heuristic identifiers, commit subjects, diffs, timestamps, warning transitions, manual-review artifacts, and CTO cadence rulings.
+- Freeze-classifier inputs, candidate-file selection logic, classification states, exemption/adjudication sources, and review-feedback linkage.
+
+**Invariant**
+
+1. Control-plane machinery changes must be separate, explicit commits or clearly delimited sections with rationale, semantic diff, positive/negative controls, and rollout time. Routine health snapshots must not silently carry semantic monitor edits.
+2. Monitor outputs must carry a machinery version/hash or rule revision sufficient to reproduce why a classification was emitted.
+3. Semantic freeze classifications must distinguish at least `confirmed-violation`, `heuristic-manual-hold`, `manual-review-clean`, `manual-review-violation`, `batch-adjudicated`, and `compliant`. A lexical false positive must not be presentationally identical to a confirmed violation.
+4. Human manual reviews must be machine-ingestible when they clear or uphold a heuristic hold. If the monitor does not consume them, output must say so explicitly rather than implying clearance.
+5. Candidate scoping must be exact: a rule for non-lane-evidence content must not classify a commit because unrestricted lane evidence contains certification keywords. Scanner tests must include this boundary.
+6. Routine canon publication follows CTO cadence. Higher-frequency local scanning is allowed; higher-frequency canon publication requires a named urgent transition, material state change, or active-wait window with deadline/reason.
+
+**Fail-closed behavior**
+
+- Monitor source changes inside a routine snapshot without changelog/control evidence: audit finding; outputs across the transition are non-comparable until normalized.
+- Missing machinery version or inability to explain a classification transition: manual hold on monitor-derived compliance claims.
+- Heuristic lexical hit presented as confirmed violation, or human review not represented in machine state: classification conformance failure.
+- Candidate-scanning diff includes lane-evidence or other explicitly excluded files when attributing non-lane-evidence certification claims: critical monitor defect.
+- Routine publication interval materially below CTO cadence without urgent-transition metadata: cost/cadence violation.
+
+**Positive control**
+
+- Anomaly Watcher's semantic-classifier escalation explicitly discloses what was encoded, how pre-ruling cases are discharged, which future signals become freeze cases, and which prose remains manual-review rather than automatic violation.
+- A monitor transition report that says “classification changed because machinery revision R2 replaced full-diff scanning with candidate-file scanning,” with before/after output for the same commit, is valid evidence.
+- Swarm local scans every five minutes but publishes routine canon summaries at fifteen minutes, with immediate publication only when a lane goes dead, a new violation appears, or a named active-wait condition exists.
+
+**Negative control**
+
+- Swarm `ddd03ccc` widened semantic-classifier behavior inside a routine health-snapshot commit; its first implementation scanned the full commit diff. That caused Technical Writer lane-evidence validation text to make `3a01c230` appear as a hard-freeze violation even though the candidate docs diff did not itself match the strict certification heuristic. `9e915c23` then corrected candidate-file scanning inside another routine snapshot. The correction was useful, but the semantic change and false-positive cause were not explicit operator-visible changelog evidence.
+- A manual review marked clean in prose while the monitor continues to show the same commit as a critical violation is not a functioning review-feedback loop.
+
+**Output**
+
+Schema-versioned observability-conformance report: monitor identity, machinery revision/hash, source-change commits, semantic diffs, classification transitions with causes, manual-review ingestion state, candidate-scoping controls, publication cadence, urgent-publication justifications, false-positive/false-negative incidents, and conformance verdicts. Human summary separates true fleet state from observer artifacts.
+
+**Rollout note**
+
+Implement first for Swarm Bot freeze classification and Anomaly Watcher batch/semantic scans. Require machinery revision in generated JSON immediately, add candidate-scoping positive controls, and make routine publication cadence machine-auditable. Do not block useful monitoring while the control is built; label transitional output as observability machinery in transition.
+
+---
+
 ## Recommended adoption order
 
 1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check. Cycle-3 additions make validator freshness, committed reproducibility, and report-vs-enforce exit semantics explicit.
 2. Implement MC-15 as the immediate G0 merge-train observer/conformance control. It does not override the CTO's explicit risk acceptance; it makes that acceptance machine-visible, prevents intermediate integration state from being confused with certification evidence, and carries independent-verdict debt forward.
-3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing. Implement MC-18 with them so every hash-bound artifact declares canonical byte provenance before the hard-freeze batch or binding UAT relies on it. Implement MC-19 before batch assembly so scope cut, dependency ordering, reviewer claims, and staged-to-landed byte identity are machine-visible.
+3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing. Implement MC-18 with them so every hash-bound artifact declares canonical byte provenance before the hard-freeze batch or binding UAT relies on it. Implement MC-19 before batch assembly so scope cut, dependency ordering, reviewer claims, and staged-to-landed byte identity are machine-visible. Implement MC-20 alongside MC-16/MC-19 so the monitors feeding freeze and batch decisions are themselves versioned, reviewable, and cadence-conformant.
 4. Treat MC-12 and MC-13 as immediate freeze-resume prerequisites: the current RC-G24 validator/assembler is strong in isolation, but the driver-output interface and immutable freeze-authority injection must be rehearsed before binding UAT resumes.
 5. Complete MC-10 end-to-end rather than duplicating it: validator/assembler implementation has landed and been adversarially reviewed; the remaining item is real-driver integration plus freeze-time use.
 6. Implement MC-14 audit-first for historical evidence and enforce-first for the new freeze package. Run MC-11 aggregation alongside it so volume policy and retrievability policy are decided together.
