@@ -730,6 +730,50 @@ function scanMergeShape(tips) {
   }
 }
 
+
+function scanBindingRcState(ref) {
+  const ctoAdjudication = readFileAt(ref, 'lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md') || '';
+  const viktorVerification = readFileAt(ref, 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md') || '';
+  const seedSource = readFileAt(ref, 'scripts/seed.ts') || '';
+  const atlasFiles = listFilesAt(ref, 'lane-evidence/atlas');
+  const reprovisionTranscripts = atlasFiles.filter((file) => /reprovision[-_]transcript|migration[-_]transcript/i.test(file));
+  const provisioningRulePresent = ctoAdjudication.includes('reprovision') && ctoAdjudication.includes('complete migration transcript');
+  const provisioningDefectCorroborated = viktorVerification.includes('Provisioning freshness FAIL') && viktorVerification.includes('0246+0247');
+  if (provisioningRulePresent && provisioningDefectCorroborated && reprovisionTranscripts.length === 0) upsertFinding({
+    id: 'AW-RC-BINDING-PROVISIONING-STALE',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'binding certification database is corroborated stale against pin migrations 0246/0247 and no reprovision transcript artifact is present',
+    owner: 'Atlas; CTO certification gate', refs: { integration: ref },
+    evidence: {
+      ctoAdjudication: 'lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md',
+      viktorVerification: 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md',
+      permanentRule: 'binding certification DB must be provisioned or migrated-forward at the pin with complete migration transcript preserved as certification evidence',
+      missingPinMigrations: ['0246', '0247'],
+      reprovisionTranscripts
+    },
+    recommendedAction: 'Do not treat any binding-RC run as certification evidence until the database is reprovisioned/migrated forward at the exact pin and the complete transcript is preserved in lane evidence.'
+  });
+  else if (provisioningRulePresent && reprovisionTranscripts.length) positive('rc-binding-reprovision-transcript-present', 'binding reprovision/migration transcript artifact is present', { reprovisionTranscripts });
+
+  const realDomainSeeds = ['info@truckprovider.com'].filter((needle) => seedSource.includes(needle));
+  const purityRulePresent = ctoAdjudication.includes('every email at every tier is @example.invalid') && ctoAdjudication.includes('no exceptions');
+  if (purityRulePresent && realDomainSeeds.length) upsertFinding({
+    id: 'AW-RC-SYNTHETIC-EMAIL-PURITY-OPEN',
+    class: 'forbidden-pattern', severity: 'high', status: 'active',
+    title: 'synthetic estate still seeds a real-domain owner email despite the permanent no-exemption purity rule',
+    owner: 'product-engineer sweep owner; QA verifies canary', refs: { integration: ref },
+    evidence: {
+      ctoAdjudication: 'lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md',
+      seedSource: 'scripts/seed.ts',
+      realDomainSeeds,
+      permanentRule: 'in synthetic estates every email at every tier is @example.invalid; violations are defects, not configuration choices',
+      canary: 'produce-freeze-members.mjs syntheticEmailDomainOnly structural check'
+    },
+    recommendedAction: 'Sweep all synthetic-estate real-domain references to example.invalid and re-prove the canary end to end; do not exempt the owner identity.'
+  });
+  else if (purityRulePresent) positive('rc-synthetic-email-purity-source-clean', 'canon seed source no longer contains the adjudicated real-domain owner email');
+}
+
 function scanValidationState(ref) {
   const plutoReview = readFileAt(ref, 'lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md') || '';
   const v4Failed = plutoReview.includes('Verdict: FAIL for the exact v4 patch artifact');
@@ -742,19 +786,26 @@ function scanValidationState(ref) {
   const v8InitialFailedHash = '8bd06919c9725e514907d5f39e6b0858298c1aa35a2f00d14426521b5adeff3d';
   const v8CorrectedFailed = Boolean(v8CurrentHash && plutoReview.includes(`artifact \`${v8CurrentHash}\``) && plutoReview.includes('Scanner-evasion verdict: FAIL'));
   const v8RebasedPendingReview = Boolean(v8Failed && v8CurrentHash && v8CurrentHash !== v8InitialFailedHash && !v8CorrectedFailed);
-  const v9Proposal = readFileAt(ref, 'lane-evidence/noe/product-evidence-boundary-scanner-hardening-v9-proposal-2026-12-17.md') || '';
-  const v9CurrentHash = (v9Proposal.match(/Patch sha256:\s*`([0-9a-f]{64})`/) || [])[1] || null;
-  const v9ReviewedFail = Boolean(v9CurrentHash && plutoReview.includes(v9CurrentHash) && /v9[\s\S]{0,500}verdict:\s*FAIL/i.test(plutoReview));
-  const v9PendingReview = Boolean(v9CurrentHash && !plutoReview.includes(v9CurrentHash));
-  const scannerVersion = v9CurrentHash ? 'v9' : v8Failed ? 'v8' : v7Failed ? 'v7' : v6Failed ? 'v6' : 'v5';
+  const scannerProposalFiles = listFilesAt(ref, 'lane-evidence/noe')
+    .map((file) => ({ file, version: (file.match(/product-evidence-boundary-scanner-hardening-v(\d+)-proposal-/) || [])[1] }))
+    .filter((row) => row.version)
+    .sort((a, b) => Number(a.version) - Number(b.version));
+  const latestScannerProposalFile = scannerProposalFiles.at(-1)?.file || null;
+  const latestScannerProposal = latestScannerProposalFile ? (readFileAt(ref, latestScannerProposalFile) || '') : '';
+  const latestScannerVersion = latestScannerProposalFile ? `v${scannerProposalFiles.at(-1).version}` : null;
+  const latestScannerHash = (latestScannerProposal.match(/Patch sha256:\s*`([0-9a-f]{64})`/) || [])[1] || null;
+  const latestReviewedFail = Boolean(latestScannerVersion && latestScannerHash && plutoReview.includes(latestScannerHash) && new RegExp(`${latestScannerVersion}[\s\S]{0,900}verdict:\s*FAIL`, 'i').test(plutoReview));
+  const latestReviewedPass = Boolean(latestScannerVersion && latestScannerHash && plutoReview.includes(latestScannerHash) && new RegExp(`${latestScannerVersion}[\s\S]{0,900}verdict:\s*PASS`, 'i').test(plutoReview));
+  const latestPendingReview = Boolean(latestScannerHash && !plutoReview.includes(latestScannerHash));
+  const scannerVersion = latestScannerVersion || (v8Failed ? 'v8' : v7Failed ? 'v7' : v6Failed ? 'v6' : 'v5');
   const v5Proposal = readFileAt(ref, 'lane-evidence/noe/product-evidence-boundary-scanner-hardening-v5-proposal-2026-12-17.md') || '';
   if (v4Failed || v5Failed || v6Failed || v7Failed || v8Failed) upsertFinding({
     id: 'AW-VALIDATION-EVBOUNDARY-SCANNER-OPEN',
     class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
-    title: v9PendingReview
-      ? `product/evidence boundary scanner v9 artifact ${v9CurrentHash.slice(0, 12)} is published after the v8 FAIL but still lacks independent pre-landing PASS`
-      : v9ReviewedFail
-        ? 'product/evidence boundary scanner v9 failed independent pre-landing review; certification boundary remains open'
+    title: latestPendingReview
+      ? `product/evidence boundary scanner ${scannerVersion} artifact ${latestScannerHash.slice(0, 12)} is published after prior-review FAILs but still lacks independent pre-landing PASS`
+      : latestReviewedFail
+        ? `product/evidence boundary scanner ${scannerVersion} failed independent pre-landing review; certification boundary remains open`
         : v8RebasedPendingReview
           ? `product/evidence boundary scanner v8 was regenerated after the initial artifact FAIL; current artifact ${v8CurrentHash.slice(0, 12)} still lacks independent pre-landing PASS`
           : `product/evidence boundary scanner ${scannerVersion} failed independent pre-landing review; certification boundary remains open`,
@@ -770,11 +821,14 @@ function scanValidationState(ref) {
       v8CurrentHash,
       v8CorrectedFailed,
       v8RebasedPendingReview,
-      v9CurrentHash,
-      v9PendingReview,
-      v9ReviewedFail,
-      validationEvidenceInconsistency: v9PendingReview ? 'corrected v8 failed independent evasion review; v9 claims closure of those repro classes but has not yet received independent pre-landing PASS, and its deliberate collector-red/witness/Gate-C blockers remain certification-bearing' : v9ReviewedFail ? 'v9 failed independent evasion review' : v8CorrectedFailed ? 'corrected v8 applies cleanly and its deliberate collector-red state is reproduced, but Pluto independently reproduced remaining scanner-evasion zero-finding classes plus witness symlink/atomicity gaps' : v8RebasedPendingReview ? 'initial v8 exact patch artifact failed because it did not apply cleanly to the moved integration base; Noe then published a rebased v8 artifact whose deliberate collector-red legitimacy behavior and evasion closure claims still lack independent pre-landing review' : v8Failed ? 'v8 exact patch artifact does not apply cleanly to the moved integration base, so claimed patched-tree validation is not evidence for the current candidate; validation-witness legitimacy remains incomplete' : v7Failed ? 'v7 exact patched-tree scans are green but Pluto reproduced zero-finding evasion classes; validation-witness artifact legitimacy/freeze disposition remains open' : v5Failed ? 'v5 proposal claimed live-scan green, but Pluto independent replay at the exact reviewed base exited 1 with 8 findings; even diagnostic hash substitution left 3 findings' : null,
-      reproducedClasses: v9PendingReview ? ['v8 blockers addressed only as unreviewed v9 claims', 'deliberate collector artifact-legitimacy red state', 'witness freeze/legitimacy disposition unresolved', 'Gate-C/177121a heavy regression unresolved'] : v9ReviewedFail ? ['v9 independent review FAIL; inspect Pluto canon for exact residual classes'] : v8CorrectedFailed ? ['variable-bound array-joined evidence construction', 'object-wrapped process capability flow', 'destructured direct promise dynamic import', 'chained promise dynamic import', 'witness symlink containment bypass', 'witness overwrite publication not atomic'] : v8Failed ? ['patch artifact validity failure on current base', 'stale validation-witness context despite ee7e8cb partial repair', 'artifact legitimacy incomplete'] : v7Failed ? ['variable-split static lane/evidence construction', 'inline dynamic-import member call bypass', 'computed dynamic-import specifier silent pass', 'process capability passed as parameter', 'validation-witness artifact legitimacy incomplete'] : v5Failed ? ['self-scan red at exact reviewed base', 'transitive cross-file helper-chain reachability', 'unresolved dynamic non-code lane/evidence construction'] : ['cross-file helper validation-input reachability', 'export/default/alias binding forms', 'bracket/globalThis/spread environment access', 'dynamic non-code lane/evidence construction', 'whole-file opaque-input suppression in registered consumers']
+      latestScannerProposalFile,
+      latestScannerVersion,
+      latestScannerHash,
+      latestReviewedPass,
+      latestPendingReview,
+      latestReviewedFail,
+      validationEvidenceInconsistency: latestPendingReview ? 'the prior reviewed revision failed independent evasion review; the latest proposal claims closure of those repro classes but has not yet received independent pre-landing PASS, and its deliberate collector-red/witness/Gate-C blockers remain certification-bearing' : latestReviewedFail ? 'latest scanner revision failed independent evasion review' : v8CorrectedFailed ? 'corrected v8 applies cleanly and its deliberate collector-red state is reproduced, but Pluto independently reproduced remaining scanner-evasion zero-finding classes plus witness symlink/atomicity gaps' : v8RebasedPendingReview ? 'initial v8 exact patch artifact failed because it did not apply cleanly to the moved integration base; Noe then published a rebased v8 artifact whose deliberate collector-red legitimacy behavior and evasion closure claims still lack independent pre-landing review' : v8Failed ? 'v8 exact patch artifact does not apply cleanly to the moved integration base, so claimed patched-tree validation is not evidence for the current candidate; validation-witness legitimacy remains incomplete' : v7Failed ? 'v7 exact patched-tree scans are green but Pluto reproduced zero-finding evasion classes; validation-witness artifact legitimacy/freeze disposition remains open' : v5Failed ? 'v5 proposal claimed live-scan green, but Pluto independent replay at the exact reviewed base exited 1 with 8 findings; even diagnostic hash substitution left 3 findings' : null,
+      reproducedClasses: latestPendingReview ? ['prior-version blockers addressed only as unreviewed latest-proposal claims', 'deliberate collector artifact-legitimacy red state', 'witness freeze/legitimacy disposition unresolved', 'Gate-C/177121a heavy regression unresolved'] : latestReviewedFail ? ['latest scanner revision independent review FAIL; inspect Pluto canon for exact residual classes'] : v8CorrectedFailed ? ['variable-bound array-joined evidence construction', 'object-wrapped process capability flow', 'destructured direct promise dynamic import', 'chained promise dynamic import', 'witness symlink containment bypass', 'witness overwrite publication not atomic'] : v8Failed ? ['patch artifact validity failure on current base', 'stale validation-witness context despite ee7e8cb partial repair', 'artifact legitimacy incomplete'] : v7Failed ? ['variable-split static lane/evidence construction', 'inline dynamic-import member call bypass', 'computed dynamic-import specifier silent pass', 'process capability passed as parameter', 'validation-witness artifact legitimacy incomplete'] : v5Failed ? ['self-scan red at exact reviewed base', 'transitive cross-file helper-chain reachability', 'unresolved dynamic non-code lane/evidence construction'] : ['cross-file helper validation-input reachability', 'export/default/alias binding forms', 'bracket/globalThis/spread environment access', 'dynamic non-code lane/evidence construction', 'whole-file opaque-input suppression in registered consumers']
     },
     recommendedAction: 'Do not treat product/evidence separation as closed. Any regenerated scanner validation-infrastructure landing requires an exact clean-applying artifact, independent pre-landing PASS under freeze doctrine, and exact final-candidate execution.'
   });
@@ -928,6 +982,7 @@ const financial = scanFinancialInvariants(tips.integration);
 scanForbiddenPatterns(tips.integration);
 scanMergeShape(tips);
 scanValidationState(tips.integration);
+scanBindingRcState(tips.integration);
 scanSharedWorktreeObservation();
 if (!isAncestor(freezeCommit, tips.integration)) upsertFinding({
   id: 'AW-FREEZE-RULING-NOT-ANCESTOR', class: 'freeze-window', severity: 'critical', status: 'active',
