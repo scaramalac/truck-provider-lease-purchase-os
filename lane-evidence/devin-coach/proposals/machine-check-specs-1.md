@@ -974,11 +974,68 @@ Implement first as an evidence audit over existing patch artifacts, migration ma
 
 ---
 
+
+## MC-19 — batch composition, scope-cut, and review-claim conformance
+
+**Priority:** P0 before the hard-freeze batch is assembled or reviewed. The batch is now the only certification path; an ambiguous markdown queue, uncontrolled scope accretion, or duplicate expensive review execution can recreate the treadmill without any product-surface landing.
+
+**Manual review class mechanized:** human reconstruction of which exact patch bytes are in the batch, in what order they compose, which items are certification-blocking versus elective hardening, which dependency edges require sequencing, who is reviewing what, whether duplicate independent execution was intentional, and whether reviewed bytes are byte-identical to landed bytes.
+
+**Input surface**
+
+- CTO hard-freeze/batch rulings, Noe/PAT adjudication tables, batch queue updates, staged patch artifacts, canonical artifact hashes, apply-check transcripts, composition-order evidence, dependency resolutions, reviewer assignments/claims/PASS artifacts, and final staging-branch/landing hashes.
+- Schema-versioned coordination trackers such as `lane-evidence/pr-shepherd/convergence-tracker.json`.
+- Reviewer lane heartbeats and execution transcripts sufficient to distinguish planned redundancy from accidental duplication.
+
+**Invariant**
+
+1. Exactly one current schema-versioned batch manifest exists. It carries batch id, schema version, base commit, cutoff time, item ids, artifact paths, canonical byte-basis hashes, touched paths, dependency edges, composition order, scope class (`certification-blocking`, `required-repair`, `small-truth-correction`, `elective-hardening`, `deferred-next-batch`), owner, reviewer requirements, review state, and explicit exclusions.
+2. Markdown tables may explain the manifest but are not the authority unless hash-linked to it. A queue item not present in the manifest is not batch material; a manifest item without exact canonical bytes and apply evidence is not review-ready.
+3. Batch scope cut is explicit. Certification-blocking and required-repair items may enter the single batch. Elective hardening or new validation capability requires a CTO-scope inclusion reason; otherwise it is deferred to the next batch with an owner so it is owned but not lost.
+4. Dependency edges are machine-visible. Items whose invariant keys, byte identity, or generated artifacts interact must declare ordering or proven independence; “no ordering requirement” must be evidenced, not implied.
+5. Expensive review execution requires a canonical claim artifact before work begins: assignment id, item id, exact artifact hash, reviewer lane, claimed-at time, lease expiry, and whether redundancy is intentional. First valid claim wins by canon order. A second reviewer may proceed only when redundancy is explicit or the lease expired.
+6. PASS artifacts count only when they name the exact artifact canonical hash, composition base, reviewer lane, independent status, execution evidence, and scope/non-scope. Implementer self-review never counts.
+7. Staged-review bytes and final landed bytes must be machine-comparable. Any mutation after final pre-landing PASS invalidates affected PASSes unless the mutation is a separately reviewed additive amendment.
+8. Deferral is a first-class disposition with owner and next-batch carryforward, not silent omission.
+
+**Fail-closed behavior**
+
+- No current batch manifest, multiple conflicting manifests, missing schema version/base/cutoff, or item hash ambiguity: batch assembly/manual hold.
+- A patch enters review or assembly without exact canonical byte identity, applicability evidence, or dependency classification: not review-ready.
+- CTO scope-cut missing and elective items accrete into the batch: manual hold; do not treat queue growth as batch completeness.
+- Duplicate expensive review starts after a valid unexpired claim without an intentional-redundancy flag: coordination violation; the duplicate evidence may still be useful but must not be counted as planned independence.
+- Reviewer claim, PASS, or amendment references different bytes/base than the manifest: nonbinding review.
+- Staged artifact hash differs from landed batch bytes without a reviewed amendment linkage: affected PASSes invalid.
+- Missing deferral owner/carryforward for excluded work: coordination audit finding.
+
+**Positive control**
+
+- CI Doctor's Gate-C artifact/hash-only sequencing resolution is machine-ingestible dependency evidence: it states unconditional byte restore, no required relative ordering, regeneration prohibition, and exact verification commands.
+- Release Tester's fetch-provenance strengthening note is correct scope control: it records a real residual, explains why it is deferred, and prevents churning already triple-PASSed bytes before batch assembly.
+- A small claim artifact such as `review-claim:<batch>:<item>:<lane>` with exact artifact hash and lease, followed by a matching PASS, composes into a valid independent-review chain.
+
+**Negative control**
+
+- Angel and Alva both executed the same “first available” IVC-R9..R11 second-PASS assignment because there was no claim/lease artifact. The resulting triple coverage was useful, but the redundancy was accidental rather than deliberately purchased.
+- A markdown-only queue that is updated before a scanner FAIL but not immediately after it leaves downstream readers with stale batch state even when every individual review artifact is accurate.
+- A batch that keeps adding well-validated but non-blocking hardening items because they exist is scope diffusion; it delays exact heavy validation and recreates treadmill economics inside the batch.
+- A PASS over base patch bytes that silently omits a later cleanup/amendment delta is not a PASS over the final batch bytes.
+
+**Output**
+
+Schema-versioned batch-conformance report: manifest identity/hash, base, cutoff, item inventory, scope classes, dependency graph, composition order, apply results, reviewer claims/leases, intentional redundancy flags, independent PASS chain, amendments, deferrals, byte-identity status, and violations. Human summary separates certification blockers, elective scope growth, stale queue state, duplicate review cost, and byte-provenance failures.
+
+**Rollout note**
+
+Implement immediately as a JSON/YAML manifest plus audit script; do not wait for full automation. Noe or the batch preparer should own the manifest, PAT/anomaly-watcher should independently validate it, and CTO should ratify the scope cut. The first version can reference existing markdown reviews by path/hash while requiring new reviews and claims to use machine fields.
+
+---
+
 ## Recommended adoption order
 
 1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check. Cycle-3 additions make validator freshness, committed reproducibility, and report-vs-enforce exit semantics explicit.
 2. Implement MC-15 as the immediate G0 merge-train observer/conformance control. It does not override the CTO's explicit risk acceptance; it makes that acceptance machine-visible, prevents intermediate integration state from being confused with certification evidence, and carries independent-verdict debt forward.
-3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing. Implement MC-18 with them so every hash-bound artifact declares canonical byte provenance before the hard-freeze batch or binding UAT relies on it.
+3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing. Implement MC-18 with them so every hash-bound artifact declares canonical byte provenance before the hard-freeze batch or binding UAT relies on it. Implement MC-19 before batch assembly so scope cut, dependency ordering, reviewer claims, and staged-to-landed byte identity are machine-visible.
 4. Treat MC-12 and MC-13 as immediate freeze-resume prerequisites: the current RC-G24 validator/assembler is strong in isolation, but the driver-output interface and immutable freeze-authority injection must be rehearsed before binding UAT resumes.
 5. Complete MC-10 end-to-end rather than duplicating it: validator/assembler implementation has landed and been adversarially reviewed; the remaining item is real-driver integration plus freeze-time use.
 6. Implement MC-14 audit-first for historical evidence and enforce-first for the new freeze package. Run MC-11 aggregation alongside it so volume policy and retrievability policy are decided together.
