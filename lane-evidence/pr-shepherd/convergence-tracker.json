@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T07:20:00Z",
+  "generatedAt": "2026-12-17T07:25:01Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "integrationHead": "856c9a0caaf9159cd76791b5db5e7248a5c121e2",
-    "originIntegration": "3e34cacedce451832380423a15ca09646af477c3",
+    "integrationHead": "a1f76f4e66d7a88505827edff9d8b82429e9e592",
+    "originIntegration": "39251765d6dd88e220c2ab53afb260110fb8833f",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
   },
   "evidenceBaseline": {
@@ -36,7 +36,10 @@
       "lane-evidence/atlas/se-r3-end-to-end-machinery-proof-2026-12-17.md",
       "lane-evidence/noe/integration-main-conflict-disposition-input-2026-12-17.md",
       "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v7-proposal-2026-12-17.md",
-      "lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md"
+      "lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md",
+      "lane-evidence/arsen/a3-migration-immutability-adjudication-2026-12-17.md",
+      "lane-evidence/pluto/escrow-0248-probe-methodology-review-2026-12-17.md",
+      "lane-evidence/atlas/uat-execution/harness/emit-freeze-script-evidence.mjs"
     ]
   },
   "integrationToMainReadiness": {
@@ -76,7 +79,7 @@
       },
       {
         "item": "Atlas scriptEvidence SE-R3 containment and deterministic/hash-bound artifact resolution",
-        "status": "open after independent FAIL: Atlas repairs were real progress and Pluto independently reproduces 8/8 positive controls, but Pluto 8025543b reproduces direct/final-output merging into nonempty output, partial bytes after refusal, missing-driver acceptance, invalid runId acceptance, nonreproducible host-local proof inputs, host-specific freeze env generator paths, and missing freeze disposition",
+        "status": "open after independent FAIL (Pluto 8025543b residuals); Atlas has now published canonical freeze emission orchestrator emit-freeze-script-evidence.mjs (freeze-root containment, pin equality, shared run identity) but independent re-probe of Pluto residuals is still required",
         "blocks": "freeze-critical binding evidence cannot certify until those residuals are repaired and independently reprobed, then binding execution supplies real member records"
       },
       {
@@ -86,7 +89,7 @@
       },
       {
         "item": "product/evidence scanner v7 adjudication and remaining semantic/dataflow/allowlist/witness closure",
-        "status": "v7 patch packaged for pre-landing review after Pluto FAILed v3/v4/v5/v6; v7 claims dynamic-import, process-alias, nested-env, constant-folding, and validation-witness legitimacy repairs, but exotic dynamic-import/injection/non-code evaluator evasions, scanner-self hash-binding, artifact-backed input legitimacy, argv/env witness recording, independent review, and exact final execution remain open",
+        "status": "first v7 artifact 87efadae FAILed by Pluto (SCN-V7-1 variable-split concatenation, SCN-V7-2 inline dynamic-import member call, SCN-V7-3 computed specifier not failing closed, SCN-V7-4 process-as-parameter dataflow, SCN-V7-5 validation-witness legitimacy gaps); Noe published corrective v7 artifact sha256 583496471f8b77ac061727f88f68e8b92c5fe26855175df2f8d7354425563b30 strengthening dynamic-import closure and constant-variable concatenation folding; independent pre-landing review of the corrected artifact is now required",
         "blocks": "evidence extraction and product-only main surface cannot be machine-certified until v7 or successor passes independent pre-landing review, lands lawfully, and executes exactly at the final candidate"
       },
       {
@@ -95,9 +98,9 @@
         "blocks": "convergence merge cannot start before A1-A5 complete and B1-B3 governed semantic repairs land post-freeze-lift"
       },
       {
-        "item": "migration-drift disposition ratification",
-        "status": "open: Arsen upgrade-replay PASS from proposed pre-collision 0135 baseline and H1/H2a/H2b canon-wins analysis are posted, but H2c/0140 migration_data_evidence intent requires CTO/steward adjudication and hash-chain lineage documentation under runbook A3",
-        "blocks": "converged migration chain cannot be final until 0138/0140 divergence is explicitly rejected or re-expressed as forward migrations"
+        "item": "migration-drift disposition (runbook A3)",
+        "status": "CLOSED by binding steward adjudication (Arsen a3-migration-immutability-adjudication-2026-12-17.md): 0138 canon byte-exact wins with enhancement already in 0238; 0140 mutation explicitly rejected, not re-expressed; post-convergence byte-equality invariant specified",
+        "blocks": "none remaining for A3; downstream C2 test-union executor must drop migration_data_evidence assertions per adjudication coupling note"
       },
       {
         "item": "evidence/product extraction execution",
@@ -127,7 +130,7 @@
           "items": {
             "A1-freeze-residuals": "OPEN - IVC-R5..R8, SE-R3 independent FAIL residuals, Gate-C-eval, SEM, and settlement-patch adjudication remain open",
             "A2-repin-binding-rc": "OPEN - 078f7c3f heavy validation is green but non-final; pin cut and binding RC run not complete",
-            "A3-migration-drift-adjudication": "OPEN - 0140 migration_data_evidence intent still requires CTO/steward disposition; hash-chain lineage not final",
+            "A3-migration-drift-adjudication": "CLOSED - Arsen binding steward adjudication published: 0138 canon-complete (enhancement already in canon 0238, zero loss), 0140 migration_data_evidence machinery explicitly REJECTED (zero product consumers, enforcement already in canon original, preflights vacuous under fresh-provision doctrine); hash-chain lineage documented; C2 test-union coupling flagged (migration_data_evidence assertions must not survive union)",
             "A4-collector-input-decoupling": "OPEN - external immutable/hash-bound matrix input or certification lock artifact not closed",
             "A5-gate-c-scanner-closure": "OPEN - fail-closed scanner residuals remain"
           }
