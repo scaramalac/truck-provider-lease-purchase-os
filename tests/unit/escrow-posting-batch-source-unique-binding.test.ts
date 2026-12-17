@@ -133,13 +133,15 @@ async function periodIdFor(organizationId: string, accountId: string) {
 }
 
 describe('posting_batches_source_unique catch binding (migration 0248)', () => {
-  it('catalog: the governed constraint name exists and the generated name is gone', async () => {
-    const rows = await systemDb(async (db) => db.query<{ conname: string }>(
-      `select conname from pg_constraint where conrelid='posting_batches'::regclass and contype='u' order by 1`
+  it('catalog: the governed constraint name and exact key definition exist and the generated name is gone', async () => {
+    const rows = await systemDb(async (db) => db.query<{ conname: string; definition: string }>(
+      `select conname,pg_get_constraintdef(oid) definition from pg_constraint where conrelid='posting_batches'::regclass and contype='u' order by 1`
     ));
     const names = rows.rows.map((row) => row.conname);
     expect(names).toContain('posting_batches_source_unique');
     expect(names).not.toContain('posting_batches_organization_id_legal_entity_id_source_type_key');
+    expect(rows.rows.find((row) => row.conname === 'posting_batches_source_unique')?.definition)
+      .toBe('UNIQUE (organization_id, legal_entity_id, source_type, source_reference)');
   });
 
   it('deterministic live firing: a conflicting committed batch redirects idempotency-conflict, never raw 23505', async () => {
@@ -244,6 +246,9 @@ describe('posting_batches_source_unique catch binding (migration 0248)', () => {
     // ruling requires; this pin exists so a future regression of the literal
     // is caught even without the database.
     const source = readFileSync('lib/actions/escrow.ts', 'utf8');
-    expect(source).toContain("pgError.constraint === 'posting_batches_source_unique'");
+    const catchBindings = source.match(/pgError\.constraint === 'posting_batches_source_unique'/g) ?? [];
+    expect(catchBindings).toHaveLength(2);
+    expect(source).toContain('error=interest-payment-idempotency-conflict');
+    expect(source).toContain('error=maintenance-disbursement-idempotency-conflict');
   });
 });
