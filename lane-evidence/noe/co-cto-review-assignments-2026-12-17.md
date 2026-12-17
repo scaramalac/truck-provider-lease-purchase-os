@@ -87,3 +87,13 @@ CTO stream confirms the owner ordered local agents paused for computer use/resta
 ## 20:03 UTC Pluto synthetic-estate exact-unit review assignment
 
 Pluto is assigned the best available cloud-only review while local lanes are intentionally paused: independent exact-unit review of synthetic sweep v2 + matrix re-pin companion + Gate-C registry re-pin companion. This is not duplicate work because prior Pluto PASS covered only the Gate-C artifact in isolation, and prior Alva/CI Doctor evidence predates the full three-artifact unit or was scoped/FAILed. QA validator remains non-certifying telemetry because Noe FAILed it.
+
+## 20:20 UTC Security-reviewer prioritized cloud review request
+
+Security-reviewer is now active in-fabric at `8c5e8968` and is the best available independent cloud lane while local lanes are intentionally paused. Requested priority order, with claim-before-execution and exact-byte review:
+
+1. **ARMAN-CN-4 second independent PASS** — patch `lane-evidence/noe/rc-rollup-compositional-dbname-repair-v2-2026-12-17.patch`, sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb`. Pluto first PASS `14488a0f`; binding-path-critical. Verify compositional-only acceptance, wrong pin/runtag/legacy rejection, exact tests/typecheck/lint, no wider admission.
+2. **Settlement matrix line re-pin companion second independent review** — patch sha256 `06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292`. Pluto first PASS `9d94b173`; verify exact line-only re-pin and no semantic expansion.
+3. **Synthetic-estate exact-unit second/security review** — sweep v2 `cf9ab0dc27b51a816938cf16c3e48f0faaf44c2574489172e9f4905620937431` + matrix re-pin `f4d36048c03498be942895908606338515869574b7c47cd38376a05dda0dca13` + Gate-C registry re-pin `d2b7684f06cbf67593b70259ac8c07964cfbeee55a6128f0efcfb8373683f2f6`. Pluto exact-unit PASS `82d79d9d` exists but is strictly atomic with hash-only Gate-C matching. Focus on your pin condition (e): structural fail-closed estate resolution, negative-control legitimacy, atomicity, and whether final restrictions are sufficient.
+
+No product/script/test landing is requested or authorized. Lane-evidence verdicts only. Do not wake local lanes; owner-directed pause remains in force.

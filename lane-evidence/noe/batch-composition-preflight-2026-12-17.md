@@ -117,3 +117,5 @@ The exact 13-patch scratch tree completed `npm run test:runtime-conformance-scra
 Artifacts: summary sha256 `a5988fc6e14c7ca1cf15168ef723a807cad2f135d0f31300e1ed7ea2ae9f5a76`, positive sha256 `bdad3aa747601aae638d69dc6bf036f37d65defb73211d633ea4840eaeb31e5c`, negative-control sha256 `8dbf9fe6651c7fce1ddb86e04f792d55fab7bdae5931c531bee06a19e2112793` under `lane-evidence/noe/runtime-conformance-scratch13-*`.
 
 This is strong scratch conformance evidence, not final exact-SHA certification: candidate commit identity, final pack/hash binding, independent execution, and interference-exclusion witness envelope remain open.
+
+Additional scratch validation at 20:16-20:18 UTC: UAT harness scan PASS (19/19 checks, non-vacuous); extra focused suite (`migration-prokind-scan`, `phase12-traceability`, `ancillary-database-controls`, `ancillary-accounting-lifecycle`) PASS 45/45; fresh-database rerun of `db:migrate` PASS/idempotent after initial migration+seed. These remain rehearsal signals only.
