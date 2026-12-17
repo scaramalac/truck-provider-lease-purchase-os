@@ -1,14 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-17T13:20:42.133Z)
+# SWARM BOT early warnings — current (2026-12-17T13:25:55.415Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-17T12:58:14.000Z |
-| warning | pluto | idle | 41m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T12:39:03.000Z |
-| warning | pr-shepherd | idle | 22m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-17T12:58:10.000Z |
-| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-17T12:58:17.000Z |
-| critical | security-reviewer | no-signal | 6h 45m | cloud/evidence-only | Security review/verdict relay | never observed |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T13:05:55.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-17T13:05:09.000Z |
+| warning | pluto | idle | 46m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T12:39:03.000Z |
+| critical | security-reviewer | no-signal | 6h 50m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
