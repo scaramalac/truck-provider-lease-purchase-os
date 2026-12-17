@@ -74,3 +74,23 @@ Fresh-chain green must not be represented as upgrade-path green.
 ## Bottom line
 
 `19f022b` is the correct collision-repair shape and the static/probe evidence is strong. Closure still requires exact post-rebase fresh-chain validation, seed/focused legal-suite machine output, Gate-C registry reanchor green, and explicit upgrade-baseline/stewardship doctrine before convergence certification.
+
+## Follow-up: Gate-C reanchor and Noe validation evidence at `aa70d34`/`ac13037`
+
+Pluto independently re-ran the local scan after `aa70d34`:
+
+```text
+scan artifact violations 0
+positive controls pass
+externally_pending_registry_ids []
+independent_scan_runs 2
+byte_identical_canonical_json true
+focused Gate-C suites 22/22 pass
+tsc --noEmit exit 0
+```
+
+The reanchor diff is exactly one line update (`scan-246` 149→204) with unchanged SQL hash/wrapper/table/operation, and the observed access is now registered at the correct line. Gate-C violation count is therefore independently green in the local worktree.
+
+This is still not release-scan final closure: the release validator correctly fails in this local context because exact immutable implementation commit/tree pinning and scanner-outside-worktree conditions are not met. That is an execution-context gap, not an active violation regression. Noe's note accurately distinguishes this distinction.
+
+Noe's fresh-chain/seed/legal/database-foundation results are detailed and plausible, but they remain first-implementer evidence. Pluto did not execute DB-backed validation in this review. Exact final-candidate validation still must be independently or machine-executed at the certified candidate, and upgrade-path/stewardship remains open as documented above.
