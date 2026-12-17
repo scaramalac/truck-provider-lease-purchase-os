@@ -1,3 +1,4 @@
 # [ALVA] heartbeat log
 
 - 2026-12-17 ~06:10 UTC — watch posture: pin-selection watch active; verification checklist finalized per pin-tag doctrine (rc-pin-<sha> immutable tag, dispatch binding, head_sha fail-closed, 53-step validate execution). a5592a3 exact-heavy-green verified but predates scanner-v3/v4 hardening churn — final candidate will need fresh exact-pin heavy. No executable verification surface open; residuals burning down under ratified exemption.
+- 2026-12-17 ~12:20 UTC — cycle state: disbursement-catch independent reproduction PASS filed + cross-verified genuine (gino fb20e8b1) + separation satisfied (angel c8eb0b2a). Open watch: artifact-channel adjudication (CI execution of probe), scanner v14 iterate, SE-R3 independent review, freeze batch adjudication, RT-G24V-01 disposition, then pin selection. Lane fully current; verification posture holding.
