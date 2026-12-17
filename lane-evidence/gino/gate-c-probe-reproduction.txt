@@ -1,0 +1,20 @@
+analysis keys: file,text,rows,fixtureCallbacks,functionDefs,callSites,imports,exportedConstants,wrapperProofs
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: A1 element-access
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: A4 call-shape
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: A6 bind-shape
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: A7 reflect-apply
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: A12 comma-shape
+VIOLATIONS [unresolved_sql] res=unresolved,targets=[] :: B local-reassign
+VIOLATIONS [unresolved_sql] res=unresolved,targets=[] :: B derived-const
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: C1 quoted-table
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: C2 quoted-qualified
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: C3 join-quoted
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: C4 update-quoted
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: C6 spaced-dot
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: C8 select-only
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: C9 update-only
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: C-add parens
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: C-add mixed-schema
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: C-add only-parens
+VIOLATIONS [sign_in_arrangement_secret_ciphertext_readback,physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[mfa_enrollments] :: C-SECRET ciphertext-quoted
+VIOLATIONS [physical_wrapper_unproven,unregistered_runtime_exact_target_access] res=static,targets=[users] :: CONTROL bare users
