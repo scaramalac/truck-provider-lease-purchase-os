@@ -1,8 +1,8 @@
 Compliance evidence command manifest
-generated_utc: 2026-12-17T04:13:55Z
+generated_utc: 2026-12-17T05:03:06Z
 branch: compliance/phase11-audit
-local_head_before_evidence_commit: decde3c5c7e19b761bd1e5a28b73ab4abb85f85b
-audited_integration_head: 29b0792397e0fca6358b0bea9079cf65dec1d89a
+local_head_before_evidence_commit: 9db64cc30703350734855f5b0892674af7446657
+audited_integration_head: 7835cdfaae3b792c1a56b007c5e0ac3ab5e2624b
 probe command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/compliance-probe.ts > lane-evidence/compliance/compliance-probe-output.txt 2> lane-evidence/compliance/compliance-probe-stderr.txt
 probe observed exit code: 0
 audit scan command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/audit-coverage-scan.ts > lane-evidence/compliance/audit-coverage-scan.txt 2> lane-evidence/compliance/audit-coverage-scan-stderr.txt
@@ -33,6 +33,10 @@ v5 harness focused-test attempted command: npx vitest run tests/unit/v5-golden-f
 v5 harness focused-test observed status: inconclusive-terminated-host-saturation
 v5 fixture canon review validation command: python lane-evidence/compliance/validate-v5-fixture-canon-review.py > lane-evidence/compliance/v5-fixture-canon-review-validation.txt 2> lane-evidence/compliance/v5-fixture-canon-review-validation-stderr.txt
 v5 fixture canon review validation observed exit code: 0
+signature-envelope currentness command series: recorded with exact commands in lane-evidence/compliance/signature-envelope-review-currentness-2026-12-17.txt
+signature-envelope currentness observed exit code: 0
+signature-envelope canon review validation command: python lane-evidence/compliance/validate-signature-envelope-canon-review.py > lane-evidence/compliance/signature-envelope-canon-review-validation.txt 2> lane-evidence/compliance/signature-envelope-canon-review-validation-stderr.txt
+signature-envelope canon review validation observed exit code: 0
 note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.
 
 lane-evidence/compliance/ancillary-consent-evidence.txt: bytes=112974 sha256=123c76680691744f3cb1604b2f7dac1ddfdbfdd0c71e2cb72822bf3a64c140e7
@@ -46,7 +50,7 @@ lane-evidence/compliance/citation-validation-exit.txt: bytes=1 sha256=5feceb66ff
 lane-evidence/compliance/citation-validation-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 lane-evidence/compliance/citation-validation.txt: bytes=223 sha256=a70c8cb5eb557c5766d8ab305148cb9809262f658caff904ee240821862a73f7
 lane-evidence/compliance/compliance-audit.md: bytes=207068 sha256=56173a273f5cd6e7fbf4dc6d265b114ca26f396fda9e7e24f2e9bdd1abbca111
-lane-evidence/compliance/compliance-currentness-diff-2026-12-17.txt: bytes=1933 sha256=8832454a9d50cb38358e270abbd706e25f1fe89630485fb31721a2a87f07e4d5
+lane-evidence/compliance/compliance-currentness-diff-2026-12-17.txt: bytes=1966 sha256=785874c3a06367927c8da0e9f48d8bf95f06933781256597835fff71ea83c5e5
 lane-evidence/compliance/compliance-currentness-diff-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
 lane-evidence/compliance/compliance-probe-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
 lane-evidence/compliance/compliance-probe-output.txt: bytes=35350 sha256=4a318463e2dd83ab378f1088d3460fb8b957ef091f159bac2f5488b9d68daa04
@@ -63,6 +67,7 @@ lane-evidence/compliance/contract-remediation-citation-validation-stderr.txt: by
 lane-evidence/compliance/contract-remediation-citation-validation.txt: bytes=253 sha256=e5026fec6e24ca6bc494396ab28912c66923f404733ee1da620a74e21b109577
 lane-evidence/compliance/cto-evidence-report-compliance-resume-v5-fixture-review-2026-12-17.md: bytes=4525 sha256=63b33801b37109ce56432f16dcb2718fcdc18d6fd9d3b968bdc1f979336d880d
 lane-evidence/compliance/cto-evidence-report-illinois-v5-analysis-2026-12-17.md: bytes=6340 sha256=25cb715b75b0fcea0a6c12405bf5efda0f49a06c70195882c4b676e7659cc94d
+lane-evidence/compliance/cto-evidence-report-signature-envelope-canon-review-2026-12-17.md: bytes=3250 sha256=d32ea74befc91aaac5fef59087f6211da9651891f80f049f35534f6b3e5474eb
 lane-evidence/compliance/cto-report-delivery-failure-2026-12-16.md: bytes=4965 sha256=f53f9fe605b33946f5529ac428fda421f1858c30a51891e71bc722f0001fe42c
 lane-evidence/compliance/economics-canon-machine-evidence.txt: bytes=63687 sha256=c62e9bd764bdbb7c9594d96f359bdfaedbfbc28b6e3c96371e950750044b789a
 lane-evidence/compliance/escrow-accounting-evidence.txt: bytes=70061 sha256=857ab263a1dac2f9954270d364aed1112dbd712f258d624f3aefd98e27404db9
@@ -99,6 +104,12 @@ lane-evidence/compliance/protected-floor-test-output.txt: bytes=209 sha256=407de
 lane-evidence/compliance/protected-floor-test-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 lane-evidence/compliance/settlement-deduction-evidence.txt: bytes=367031 sha256=6ce1cd18bb6661d5952b61c9c0e0eba656ed4afc7556a0cebc3846a86ae1fca0
 lane-evidence/compliance/signature-consent-evidence.txt: bytes=53557 sha256=2fb9872709297bf8e5fbb45d0b2869d7316ae2667631bb49f611fac7b52e370e
+lane-evidence/compliance/signature-envelope-canon-review-validation-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/signature-envelope-canon-review-validation-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/signature-envelope-canon-review-validation.txt: bytes=55 sha256=5dc22696241f8140d46dfbfad445793ea23031479fb265f26f11b098ba788405
+lane-evidence/compliance/signature-envelope-immutability-canon-review-2026-12-17.md: bytes=11121 sha256=e6d10b8721ff61106a30daaf603188833324f944f7714f04b42958b857307984
+lane-evidence/compliance/signature-envelope-review-currentness-2026-12-17.txt: bytes=1466 sha256=721cf7f8d6a51af5d32af599380165e8e8fa341133e3ff20e2ac4429e2a96996
+lane-evidence/compliance/signature-envelope-review-currentness-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
 lane-evidence/compliance/v5-fixture-canon-review-validation-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
 lane-evidence/compliance/v5-fixture-canon-review-validation-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 lane-evidence/compliance/v5-fixture-canon-review-validation.txt: bytes=264 sha256=d1886f59f36fcf792f8ce10ed10f0af461954907d70fc950281f544fe8aed5b4
@@ -117,5 +128,6 @@ lane-evidence/compliance/v5-reference-fixture-official-validation.txt: bytes=121
 lane-evidence/compliance/validate-compliance-citations.py: bytes=4290 sha256=749568dd0570308b86ae4fe128b045766931438bc70a2895df0302650419d328
 lane-evidence/compliance/validate-contract-remediation-citations.py: bytes=3692 sha256=3728a969e97a41db4cce2075e7a47cffef675961f43478e1630b2f4a476791fd
 lane-evidence/compliance/validate-illinois-v5-artifacts.py: bytes=7464 sha256=c3445c3414af0d1aa9731c75edbb3979ba9be5b8bf6f1791459d4944c2bf82db
+lane-evidence/compliance/validate-signature-envelope-canon-review.py: bytes=2994 sha256=aebd3e8724950adb87959b321266f42b86dc4c09dc09464cb088d74ab44e0d58
 lane-evidence/compliance/validate-v5-fixture-canon-review.py: bytes=4461 sha256=943a052f44f8934459746496029a89d0fafa84d215a20a74396dec4626aac04c
-lane-evidence/compliance/write-evidence-manifest.py: bytes=6820 sha256=4223c1d12d3b75cc68ef80363b888dc46dbed97a9cedc54619145b773732a9c0
+lane-evidence/compliance/write-evidence-manifest.py: bytes=7538 sha256=f1deca1cf0f97b2c3b1f0b4aedd97896feb883b776fdc8cbe175d8336b3ca87b

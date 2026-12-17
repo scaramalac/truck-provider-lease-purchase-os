@@ -48,6 +48,10 @@ lines = [
     f"v5 harness focused-test observed status: {read_exit('v5-golden-fixture-harness-test-exit.txt')}",
     'v5 fixture canon review validation command: python lane-evidence/compliance/validate-v5-fixture-canon-review.py > lane-evidence/compliance/v5-fixture-canon-review-validation.txt 2> lane-evidence/compliance/v5-fixture-canon-review-validation-stderr.txt',
     f"v5 fixture canon review validation observed exit code: {read_exit('v5-fixture-canon-review-validation-exit.txt')}",
+    'signature-envelope currentness command series: recorded with exact commands in lane-evidence/compliance/signature-envelope-review-currentness-2026-12-17.txt',
+    f"signature-envelope currentness observed exit code: {read_exit('signature-envelope-review-currentness-exit.txt')}",
+    'signature-envelope canon review validation command: python lane-evidence/compliance/validate-signature-envelope-canon-review.py > lane-evidence/compliance/signature-envelope-canon-review-validation.txt 2> lane-evidence/compliance/signature-envelope-canon-review-validation-stderr.txt',
+    f"signature-envelope canon review validation observed exit code: {read_exit('signature-envelope-canon-review-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
