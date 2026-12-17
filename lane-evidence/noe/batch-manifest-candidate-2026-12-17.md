@@ -16,7 +16,7 @@ Inputs: Noe/Pat adjudication tables, CI Doctor composition input `ci-validation-
 | 6 | migration-list CI wiring | `lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch` | `610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56` | one independent PASS (CI Doctor) | second independent PASS required; workflow-surface classification acknowledged controlled |
 | 7 | Gate-C hash-only matching | `lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch` | `2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c` | code-health PASS published | one further independent PASS required |
 | 8 | scan-373 justification correction | `lane-evidence/ci-doctor/scan-373-text-correction-ci-doctor-v1.patch` | `e533b5cda229c661b250c10df89a42b78bc4ca41d45808b6595952b558f00ccf` | implementer validation only | Security/reviewer semantic adjudication plus batch PASS required |
-| 9 | product/evidence scanner + witness hardening | `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v18-2026-12-17.patch` | `9c08a88de6ae324a886d059c28096848ccf1be4a832597752ab9273139cb38f8` | under Pluto review; v16/v17 FAILs closed containment/execution-shape gaps | include only if exact v18 receives independent PASS; witness portion also needs explicit independent PASS. If FAILed, do not land partial scanner/witness content without a split reviewed artifact |
+| 9 | product/evidence scanner + witness hardening | `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v19-2026-12-17.patch` | `76638cb1b02c895a5be4dabe7eda0a8648010290b77e34ba00cc65e70423922b` | under Pluto review; v16/v17/v18 FAILs closed containment, execution-shape, and lexical-provenance gaps | include only if exact v19 receives independent PASS; witness portion also needs explicit independent PASS. If FAILed, do not land partial scanner/witness content without a split reviewed artifact |
 
 ## 2. Scope-cut decision required before manifest freeze
 
@@ -25,7 +25,7 @@ Inputs: Noe/Pat adjudication tables, CI Doctor composition input `ci-validation-
 | v5 oracle-manifest wiring | `lane-evidence/qa-engineer/v5-oracle-manifest-product-wiring-2026-12-17.patch` | `462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb` | mechanically composable but not automatically in scope; CTO must classify certification-blocking or defer |
 | GM-R3 matrix v2 | `lane-evidence/code-health/matrix-gmr3-v2.patch` | `afccd753674fc7390d7788f5d731dd27aca4e80364478193769d09b67e2dd8f0` | promising prohibition-based redesign but zero independent review on exact v2 bytes; prefer defer unless CTO rules it certification-blocking and review completes without delaying critical repairs |
 | synthetic-email universal `@example.invalid` sweep | no reviewed patch artifact yet | TBD | certification-blocking before binding RC, but not batch-ready; must be implemented off-branch, reviewed, then either join this batch before assembly freeze or explicitly sequence next batch |
-| RT-G24V-01 dead `g14_cross_reference` production-path control | no repair artifact yet | TBD | certification-critical decision required: repair with external immutable/hash-bound applicability input or explicit narrow waiver only if zero G14-applicable scripts are machine-proven. Silent waiver unacceptable |
+| RT-G24V-01 dead `g14_cross_reference` production-path control | no repair artifact yet | **CTO ruling `92b0dc2b`: repair required, waiver rejected** | canon/hash-bound applicability derivation plus production-path positive controls required; prefer current-batch inclusion if composition has not frozen, otherwise next batch while binding run remains gated |
 
 ## 3. Review-complete readiness inputs, not product patch-chain items
 
@@ -64,6 +64,13 @@ CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-
 | second independent PASS for migration-list CI wiring | first available non-implementer reviewer | claim-before-execute |
 | second independent PASS for Gate-C hash-only | first available non-implementer reviewer other than code-health | claim-before-execute |
 | semantic adjudication of scan-373 correction | Security or delegated reviewer | claim-before-execute |
-| scanner v18 review | Pluto already assigned/running; second reviewer only after Pluto verdict | pair-claim allowed because batch PASS requirement |
+| scanner v19 review | Pluto already assigned/running; second reviewer only after Pluto verdict | pair-claim allowed because batch PASS requirement |
 | synthetic-email sweep implementation | Product Engineer/QA implementation lane TBD | no patch exists; do not start product edits outside batch staging authority |
-| RT-G24V-01 applicability fact production | Alva/Release Tester/QA | machine-check whether any of 52 scripts are G14-applicable before CTO waiver/repair decision |
+| RT-G24V-01 repair design/implementation owner | CTO to assign Product Engineer/Release Tester/validation owner | applicability fact is established; waiver rejected; repair requires hash-bound applicability artifact and positive production CLI controls |
+
+
+## CTO disposition update — 13:20 UTC
+
+CTO `92b0dc2b` disposes RT-G24V-01: waiver is rejected and repair is required before the binding RC run. Repair must use canon/hash-bound applicability derivation from the same eg-meta bytes consumed by the binding run, include production-path fail/pass positive controls, and make compound-effect mapping part of the hash-bound applicability input. Prefer current-batch inclusion if composition has not frozen; otherwise next batch with binding execution gated.
+
+Scanner note: v18 was superseded before approval. v19 (`76638cb1b02c895a5be4dabe7eda0a8648010290b77e34ba00cc65e70423922b`, evidence commit `cfe40646`) is the current scanner/witness batch candidate pending Pluto/independent review.
