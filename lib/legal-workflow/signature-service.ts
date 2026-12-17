@@ -1,5 +1,5 @@
 import type { PoolClient } from 'pg';
-import { createHash } from 'node:crypto';
+import { createHash, createHmac } from 'node:crypto';
 import { createSignatureProviderAdapter, sha256Hex, SyntheticSignatureProviderAdapter, type ProviderWebhookInput, type SignatureEnvelopeInput, type SignatureProviderName } from './signature-provider';
 
 type Db = Pick<PoolClient, 'query'>;
@@ -421,6 +421,43 @@ function redactHeaders(headers: ProviderWebhookInput['headers']) {
   return Object.fromEntries(Object.entries(headers).filter(([key]) => !/authorization|cookie|secret|token|api[-_]?key/i.test(key)).map(([key, value]) => [key.toLowerCase(), Array.isArray(value) ? value.join(',') : value ?? null]));
 }
 
+export const SIGNATURE_WEBHOOK_MAX_BODY_BYTES = 64 * 1024;
+
+export async function consumeSignatureWebhookRateLimit(db: Db, rateKey: string, limit = 60) {
+  const result = await db.query<{ request_count: string }>(
+    `insert into signature_webhook_rate_limits(rate_key,window_started_at,request_count,updated_at)
+     values($1,now(),1,now())
+     on conflict(rate_key) do update set
+       request_count=case when signature_webhook_rate_limits.window_started_at <= now() - interval '60 seconds' then 1 else signature_webhook_rate_limits.request_count + 1 end,
+       window_started_at=case when signature_webhook_rate_limits.window_started_at <= now() - interval '60 seconds' then now() else signature_webhook_rate_limits.window_started_at end,
+       updated_at=now()
+     returning request_count`,
+    [rateKey]
+  );
+  return Number(result.rows[0]!.request_count) <= limit;
+}
+
+export async function getSignatureWebhookConfiguration(db: Db, input: { organizationId: string; provider: SignatureProviderName }) {
+  const result = await db.query<{ id: string; status: string; webhook_secret_ref: string | null; webhook_endpoint_identifier: string | null; environment: string }>(
+    `select id,status,webhook_secret_ref,webhook_endpoint_identifier,environment
+       from signature_provider_configurations
+      where organization_id=$1 and provider=$2 and environment=$3`,
+    [input.organizationId,input.provider,input.provider === 'synthetic' ? 'synthetic' : 'sandbox']
+  );
+  return result.rows[0] ?? null;
+}
+
+export function resolveWebhookSecretReference(secretRef: string | null | undefined, context: { organizationId: string; provider: SignatureProviderName; endpointIdentifier: string }) {
+  if (!secretRef?.startsWith('secret:env:')) return null;
+  const variableName = secretRef.slice('secret:env:'.length);
+  if (!/^[A-Z][A-Z0-9_]*$/.test(variableName)) return null;
+  const masterSecret = process.env[variableName];
+  if (!masterSecret) return null;
+  return createHmac('sha256', masterSecret)
+    .update(`${context.organizationId}:${context.provider}:${context.endpointIdentifier}`)
+    .digest('hex');
+}
+
 export async function ingestSignatureWebhook(db: Db, input: {
   organizationId: string;
   provider: SignatureProviderName;
@@ -429,11 +466,16 @@ export async function ingestSignatureWebhook(db: Db, input: {
   secret?: string;
 }) {
   const rawBodySha256 = sha256Hex(input.rawBody);
+  const rawBodyBytes = Buffer.byteLength(input.rawBody, 'utf8');
   let parsedBody: Record<string, unknown> = {};
   let verificationStatus = 'malformed';
   let event: ReturnType<typeof validateProviderWebhook> | null = null;
   let validationError: string | null = null;
-  try { parsedBody = JSON.parse(input.rawBody) as Record<string, unknown>; } catch { validationError = 'webhook body is invalid JSON'; }
+  if (rawBodyBytes > SIGNATURE_WEBHOOK_MAX_BODY_BYTES) {
+    validationError = 'webhook body exceeds maximum size';
+  } else {
+    try { parsedBody = JSON.parse(input.rawBody) as Record<string, unknown>; } catch { validationError = 'webhook body is invalid JSON'; }
+  }
   if (!validationError) {
     try {
       event = validateProviderWebhook(input.provider, { headers: input.headers, rawBody: input.rawBody, secret: input.secret });
@@ -452,11 +494,19 @@ export async function ingestSignatureWebhook(db: Db, input: {
   const processingStatus = verificationStatus !== 'verified' ? 'quarantined' : envelopeRow ? 'pending' : 'quarantined';
   const deadLetterReason = verificationStatus !== 'verified' ? validationError : envelopeRow ? null : 'unknown provider envelope';
 
+  const persistFullPayload = verificationStatus === 'verified' && Boolean(envelopeRow);
+  const persistedBody = persistFullPayload ? parsedBody : {
+    redacted: true,
+    retentionClass: 'quarantined_metadata_only',
+    rawBodySha256,
+    rawBodyBytes,
+    boundary: 'quarantined webhook payload bytes are not retained; verified matching-envelope payloads are retained for nonproduction audit evidence only'
+  };
   const intake = await db.query<{ id: string }>(
     `insert into signature_webhook_intake(organization_id,provider,provider_event_identifier,signature_envelope_id,headers_redacted,raw_body,raw_body_sha256,verification_status,processing_status,dead_letter_reason,claimed_provider_envelope_id)
      values($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8,$9,$10,$11)
      on conflict(organization_id,provider,provider_event_identifier) do nothing returning id`,
-    [input.organizationId,input.provider,event?.providerEventIdentifier ?? null,envelopeRow?.id ?? null,JSON.stringify(redactHeaders(input.headers)),JSON.stringify(parsedBody),rawBodySha256,verificationStatus,processingStatus,deadLetterReason,typeof parsedBody.envelopeId === 'string' ? parsedBody.envelopeId : null]
+    [input.organizationId,input.provider,event?.providerEventIdentifier ?? null,envelopeRow?.id ?? null,JSON.stringify(redactHeaders(input.headers)),JSON.stringify(persistedBody),rawBodySha256,verificationStatus,processingStatus,deadLetterReason,typeof parsedBody.envelopeId === 'string' ? parsedBody.envelopeId : null]
   );
   if (!intake.rows[0]) return { duplicate: true, accepted: false, reason: 'duplicate provider event identifier' };
   const intakeId = intake.rows[0].id;
@@ -512,3 +562,4 @@ export async function reconcileSignatureEnvelope(db: Db, input: { organizationId
   );
   return providerEnvelope;
 }
+
