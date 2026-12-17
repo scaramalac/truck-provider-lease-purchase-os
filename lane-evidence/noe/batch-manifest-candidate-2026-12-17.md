@@ -21,6 +21,10 @@ Inputs: Noe/Pat adjudication tables, CI Doctor composition input `ci-validation-
 
 Noe independently FAILed GM-R3 v7 (`2e6e7907f326ec2caac06e9dfc77f219ffc5fcdb2dda3e3f541f8372b0df5b9f`) for a zero-finding computed-destructuring acquisition probe: `const { [k]: c1 } = []` then `const { [k]: F } = c1` acquires Array constructor then Function constructor while `evaluateParameterMatrix` returns no violations. v7 therefore must not batch. CTO scope decision remains required: defer GM-R3 entirely from this batch or require a v8 closing all computed property-name surfaces in destructuring/binding positions. Do not duplicate review of v7; the exact probe and correction boundary are in `lane-evidence/noe/matrix-gmr3-v7-independent-review-2026-12-17.md`.
 
+## 0d. Synthetic-email validator review state — 19:05 UTC
+
+Noe independently FAILed QA's synthetic-email estate validator (`7a9a3be5cbefd4749824d771c0a2b9b705d90b0ddfc53ab88587d3558722080d`) because a multiline `insert into users` ordinary `@example.com` identity evades the fixed context-window heuristic and the validator still reports pass/0 violations. The validator is not batch/certification-ready in current form. This does not invalidate the narrow matrix re-pin companion itself, but final synthetic-estate verification requires either a corrected validator or independently specified direct scans/database evidence sufficient without it.
+
 ## 1. Recommended first-batch inclusion set
 
 | order | item | exact artifact / operation | sha256 | current review state | inclusion gate |
