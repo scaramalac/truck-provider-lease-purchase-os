@@ -1,0 +1,48 @@
+# NOE — non-authoritative batch composition preflight (2026-12-17 ~19:45 UTC)
+
+Status: scratch rehearsal evidence only. **Not final assembly, not a staging application, not composed-tree dual-PASS, not landing authorization.** Exact validation must be rerun on the final base/tree after scope freeze.
+
+## Base and composition
+
+Approximate base: integration evidence commit `a944cff1` product/tree state. Because lane evidence advanced concurrently, this is not a final exact-tree claim.
+
+The scratch tree first restored the immutable Gate-C artifact bytes from canonical git object:
+
+```sh
+git show ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b:docs/evidence/gate-c-final-zero-count-scan.json \
+  > docs/evidence/gate-c-final-zero-count-scan.json
+```
+
+Post-restore sha256 verified exactly: `dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5`.
+
+Then these artifacts applied in order, each `git apply --check` + forward apply PASS:
+
+1. `ivc-r9-r11-repair-staged.patch` — `8f1c06d05f5511c39e83a6a6fee503c2ef3f0ac06a40e3a284caa9b0d7833828`
+2. `ivc-cleanup-surfacing-amendment-staged.patch` — `ac1a82a9e748ea8b349268db108c1d7a48a7643a31f6031267f218861ea05916`
+3. `settlement-overlap-test-isolation-repair-2026-12-17.patch` — `f84071c570cac96075bde5274332e39295acb2c564925f226687ff41e75bd679`
+4. `migration-eol-canonical-hash-hardening-ci-doctor-v2.patch` — `2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3`
+5. `migration-list-governance-ci-wiring-2026-12-17.patch` — `610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56`
+6. `hash-only-matching-ci-doctor-v1.patch` — `2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c`
+7. `scan-365-366-373-text-correction-ci-doctor-v2.patch` — `f37082d5c26c4f08da725cc7ae7c433c441e6fcf40ba467b40cec560c522ed75`
+8. `rt-g24v-01-repair-staged.patch` — `26d65d1d389a5cfb88d0391be219368992ebbdcd0b867e035193ff0c71e2eefb`
+9. `rc-rollup-compositional-dbname-repair-v2-2026-12-17.patch` — `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb`
+10. `synthetic-email-universal-sweep-v2-2026-12-17.patch` — `cf9ab0dc27b51a816938cf16c3e48f0faaf44c2574489172e9f4905620937431`
+11. `synthetic-email-matrix-repin-companion-2026-12-17.patch` — `f4d36048c03498be942895908606338515869574b7c47cd38376a05dda0dca13`
+12. `settlement-matrix-line-repin-companion-2026-12-17.patch` — `06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292`
+
+## Results on the scratch composed tree
+
+- focused matrix/rollup: PASS, 81/81;
+- focused Gate-C scan validation + matrix after byte restore: PASS, 30/30;
+- `npm run typecheck`: PASS, exit 0;
+- `npm run validate:migration-list`: PASS, dynamic reconciliation conformant, 244 migrations, canonical manifest sha256 `aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81`;
+- `npm run scan:evidence-dependencies`: exit 0, schema v2, `findingCount: 0` both before and after byte restore;
+- exact active-surface scan: zero `truckprovider.com`, zero `@synthetic.test`;
+- broader non-DB validation-focused suite: 128/130 pass; only the two `nonproduction-fixture-db` setup cases failed because migration-owner database authority/environment was absent. Those are inconclusive host-surface non-evidence, not pass/fail product adjudication.
+
+## Interpretation boundaries
+
+1. Scanner green is only the current narrow v2 scanner signal, not adversarial-completeness evidence.
+2. This rehearsal does not supply DB-backed execution, exact-SHA heavy validation, exact pack collection, interference-exclusion witnesses, final arrangement-helper audit, or binding-run evidence.
+3. The settlement matrix line re-pin companion is mandatory in this composition. Without it, the matrix fails with correction-action call-site/dynamic-exception drift.
+4. Technical Writer documentation changes landed after the approximate base; they do not overlap the patch surfaces mechanically, but final exact-tree validation must use the true final base.
