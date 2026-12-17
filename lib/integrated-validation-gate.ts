@@ -227,10 +227,23 @@ export function evaluateIntegratedValidationPack(input: {
         detail: defect.detail
       });
     } else if (isRecord(disposition)) {
-      if (!isNonEmptyString(disposition.resolution) || !isNonEmptyString(disposition.authority) || !isNonEmptyString(disposition.dispositionArtifactRef)) {
-        addFinding(state, 'IV-KNOWNDEFECTS', 'fail', `machinery defect ${defect.id} disposition incomplete (requires resolution, authority, dispositionArtifactRef)`, {
+      if (!isNonEmptyString(disposition.resolution) || !isNonEmptyString(disposition.authority)) {
+        addFinding(state, 'IV-KNOWNDEFECTS', 'fail', `machinery defect ${defect.id} disposition incomplete (requires resolution and authority)`, {
           defectId: defect.id
         });
+      }
+      if (!isRecord(disposition.dispositionArtifactRef) || !isNonEmptyString(disposition.dispositionArtifactRef.path) || !isHex(disposition.dispositionArtifactRef.sha256, 64)) {
+        addFinding(state, 'IV-KNOWNDEFECTS', 'fail', `machinery defect ${defect.id} disposition artifact reference malformed (requires path + 64-hex sha256)`, {
+          defectId: defect.id
+        });
+      } else {
+        const dispositionRef = disposition.dispositionArtifactRef;
+        const recomputed = input.artifactHashProbe(dispositionRef.path as string);
+        if (!recomputed) {
+          addFinding(state, 'IV-KNOWNDEFECTS', 'fail', `machinery defect ${defect.id} disposition artifact unreadable: ${dispositionRef.path}`, { defectId: defect.id });
+        } else if (recomputed.sha256 !== dispositionRef.sha256) {
+          addFinding(state, 'IV-KNOWNDEFECTS', 'fail', `machinery defect ${defect.id} disposition artifact hash mismatch`, { defectId: defect.id });
+        }
       }
     }
   }
@@ -304,13 +317,27 @@ export function evaluateIntegratedValidationPack(input: {
       probeStatusById.set(probeId, 'invalid');
     } else {
       const positive = rawResult.positiveControl as ProbeControlShape;
-      if (positive.status === 'fail' && rawResult.status === 'pass') {
-        addFinding(state, 'IV-CONTROLS', 'fail', `probe ${probeId} reports pass while its positive control failed — reachability unproven`, {
-          probeId
+      if (positive.status === 'fail') {
+        addFinding(state, 'IV-CONTROLS', 'fail', `probe ${probeId} positive control failed — reachability unproven and probe outcome is non-evidence`, {
+          probeId,
+          probeStatus: rawResult.status
         });
       }
-      if (!isRecord(positive.witnessArtifactRef) && !isNonEmptyString(positive.witnessArtifactRef)) {
-        addFinding(state, 'IV-CONTROLS', 'fail', `probe ${probeId} positive control lacks a witness artifact reference`, { probeId });
+      if (!isRecord(positive.witnessArtifactRef) || !isNonEmptyString(positive.witnessArtifactRef.path) || !isHex(positive.witnessArtifactRef.sha256, 64)) {
+        addFinding(state, 'IV-CONTROLS', 'fail', `probe ${probeId} positive control witness artifact reference is malformed (requires path + 64-hex sha256)`, { probeId });
+      } else {
+        const recomputed = input.artifactHashProbe(positive.witnessArtifactRef.path as string);
+        if (!recomputed) {
+          addFinding(state, 'IV-CONTROLS', 'fail', `probe ${probeId} positive control witness artifact unreadable for independent hash recomputation`, {
+            probeId,
+            path: positive.witnessArtifactRef.path
+          });
+        } else if (recomputed.sha256 !== positive.witnessArtifactRef.sha256) {
+          addFinding(state, 'IV-CONTROLS', 'fail', `probe ${probeId} positive control witness artifact hash mismatch`, {
+            probeId,
+            path: positive.witnessArtifactRef.path
+          });
+        }
       }
     }
 
@@ -356,7 +383,23 @@ export function evaluateIntegratedValidationPack(input: {
               probeId
             });
           }
-          // Non-vacuity artifact refs must reference real artifact entries.
+          const nvArtifactRefs = nonVacuity.artifactRefs;
+          if (!Array.isArray(nvArtifactRefs) || nvArtifactRefs.length === 0) {
+            addFinding(state, 'IV-NONVACUITY', 'fail', `probe ${probeId} non-vacuity evidence lacks hash-bound artifact references`, { probeId });
+          } else {
+            for (const ref of nvArtifactRefs) {
+              if (!isRecord(ref) || !isNonEmptyString(ref.path) || !isHex(ref.sha256, 64)) {
+                addFinding(state, 'IV-NONVACUITY', 'fail', `probe ${probeId} non-vacuity artifact reference malformed (requires path + 64-hex sha256)`, { probeId });
+                continue;
+              }
+              const recomputed = input.artifactHashProbe(ref.path as string);
+              if (!recomputed) {
+                addFinding(state, 'IV-NONVACUITY', 'fail', `probe ${probeId} non-vacuity artifact unreadable for independent hash recomputation: ${ref.path}`, { probeId, path: ref.path });
+              } else if (recomputed.sha256 !== ref.sha256) {
+                addFinding(state, 'IV-NONVACUITY', 'fail', `probe ${probeId} non-vacuity artifact hash mismatch`, { probeId, path: ref.path });
+              }
+            }
+          }
         }
         if (negative.status === 'fail' && rawResult.status === 'pass') {
           addFinding(state, 'IV-CONTROLS', 'fail', `probe ${probeId} reports pass while its negative control failed`, { probeId });
@@ -455,14 +498,17 @@ export function evaluateIntegratedValidationPack(input: {
         addFinding(state, 'IV-WAIVERS', 'fail', `waiver ${waiverId} missing machine-checkable field: ${field}`, { waiverId, field });
       }
     }
-    if (isNonEmptyString(rawWaiver.expiry) && isRfc3339(rawWaiver.expiry)) {
-      if (Date.parse(rawWaiver.expiry) <= validationTime) {
-        addFinding(state, 'IV-WAIVERS', 'fail', `waiver ${waiverId} expired at validation time`, {
-          waiverId,
-          expiry: rawWaiver.expiry,
-          validatedAt
-        });
-      }
+    if (!isNonEmptyString(rawWaiver.expiry) || !isRfc3339(rawWaiver.expiry)) {
+      addFinding(state, 'IV-WAIVERS', 'fail', `waiver ${waiverId} expiry missing or not RFC3339`, {
+        waiverId,
+        expiry: rawWaiver.expiry
+      });
+    } else if (Date.parse(rawWaiver.expiry) <= validationTime) {
+      addFinding(state, 'IV-WAIVERS', 'fail', `waiver ${waiverId} expired at validation time`, {
+        waiverId,
+        expiry: rawWaiver.expiry,
+        validatedAt
+      });
     }
     if (rawWaiver.productionInferenceForbidden !== true) {
       addFinding(state, 'IV-WAIVERS', 'fail', `waiver ${waiverId} lacks productionInferenceForbidden: true`, { waiverId });
@@ -471,7 +517,9 @@ export function evaluateIntegratedValidationPack(input: {
       addFinding(state, 'IV-WAIVERS', 'fail', `waiver ${waiverId} lacks a hash-bound decision artifact reference`, { waiverId });
     } else {
       const decisionRef = rawWaiver.decisionArtifactRef;
-      if (isNonEmptyString(decisionRef.path) && isHex(decisionRef.sha256, 64)) {
+      if (!isNonEmptyString(decisionRef.path) || !isHex(decisionRef.sha256, 64)) {
+        addFinding(state, 'IV-WAIVERS', 'fail', `waiver ${waiverId} decision artifact reference malformed (requires path + 64-hex sha256)`, { waiverId });
+      } else {
         const recomputed = input.artifactHashProbe(decisionRef.path as string);
         if (!recomputed) {
           addFinding(state, 'IV-WAIVERS', 'fail', `waiver ${waiverId} decision artifact unreadable: ${decisionRef.path}`, { waiverId });

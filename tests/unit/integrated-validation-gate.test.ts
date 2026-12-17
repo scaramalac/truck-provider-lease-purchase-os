@@ -43,7 +43,7 @@ function buildProbeResult(probeId: string, overrides: Record<string, unknown> = 
       reasonCodeAllowlisted: true,
       postStateEvidence: { rowCounts: { target: 5 }, stateHash: HASH_A },
       isolationSemantics: 'transaction rollback after destructive fixture',
-      artifactRefs: [artifactRef(`artifacts/${probeId}/negative-raw.json`).path]
+      artifactRefs: [artifactRef(`artifacts/${probeId}/negative-raw.json`)]
     };
   }
   return { ...base, ...overrides };
@@ -72,7 +72,7 @@ function buildValidPack(overrides: Record<string, unknown> = {}) {
         defectId: 'RT-G24V-01',
         resolution: 'canon applicability injection wired into production CLI in commit deadbeef',
         authority: 'CTO',
-        dispositionArtifactRef: 'lane-evidence/release-tester/rc-g24-certification-machinery-verification.md'
+        dispositionArtifactRef: artifactRef('artifacts/rt-g24v-01-disposition.json')
       }
     ],
     probeResults: INTEGRATED_PROBES.map((probe) => buildProbeResult(probe.id)),
@@ -255,6 +255,106 @@ describe('integrated-validation-gate evaluator', () => {
     const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-WAIVERS');
+  });
+
+
+  it('negative: malformed waiver expiry fails closed', () => {
+    const probeId = 'output-download-export-security';
+    const waiver = {
+      waiverId: 'WV-BAD-EXPIRY',
+      probeIds: [probeId],
+      scope: 'cosmetic export formatting only',
+      expiry: 'not-a-date',
+      owner: 'fleet-security-lead',
+      applicability: 'exact candidate only',
+      decisionArtifactRef: artifactRef('artifacts/waiver-decision.json'),
+      productionInferenceForbidden: true
+    };
+    const pack = buildValidPack({ waivers: [waiver] });
+    pack.probeResults = (pack.probeResults as Record<string, unknown>[]).map((result) =>
+      result.probeId === probeId ? { ...result, status: 'fail' } : result
+    );
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-WAIVERS');
+  });
+
+  it('negative: malformed waiver decision artifact reference fails closed', () => {
+    const probeId = 'output-download-export-security';
+    const waiver = {
+      waiverId: 'WV-BAD-DECISION-REF',
+      probeIds: [probeId],
+      scope: 'cosmetic export formatting only',
+      expiry: '2027-01-17T00:00:00.000Z',
+      owner: 'fleet-security-lead',
+      applicability: 'exact candidate only',
+      decisionArtifactRef: {},
+      productionInferenceForbidden: true
+    };
+    const pack = buildValidPack({ waivers: [waiver] });
+    pack.probeResults = (pack.probeResults as Record<string, unknown>[]).map((result) =>
+      result.probeId === probeId ? { ...result, status: 'fail' } : result
+    );
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-WAIVERS');
+  });
+
+  it('negative: non-vacuity artifact reference not hash-bound fails closed', () => {
+    const probe = buildProbeResult('rls-cross-tenant-isolation');
+    (probe.nonVacuity as Record<string, unknown>).artifactRefs = ['artifacts/rls-cross-tenant-isolation/negative-raw.json'];
+    const pack = mutateProbe(buildValidPack(), 'rls-cross-tenant-isolation', { nonVacuity: probe.nonVacuity });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-NONVACUITY');
+  });
+
+  it('negative: unreadable positive-control witness fails closed', () => {
+    const probe = buildProbeResult('auth-control-plane-forced-rls');
+    (probe.positiveControl as Record<string, unknown>).witnessArtifactRef = artifactRef('missing/positive-witness.json');
+    const pack = mutateProbe(buildValidPack(), 'auth-control-plane-forced-rls', { positiveControl: probe.positiveControl });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-CONTROLS');
+  });
+
+  it('negative: failed probe with failed positive control cannot be waived to conditional', () => {
+    const probeId = 'output-download-export-security';
+    const probe = buildProbeResult(probeId);
+    probe.status = 'fail';
+    (probe.positiveControl as Record<string, unknown>).status = 'fail';
+    const pack = buildValidPack({
+      waivers: [{
+        waiverId: 'WV-NONEVIDENCE',
+        probeIds: [probeId],
+        scope: 'cosmetic export formatting only',
+        expiry: '2027-01-17T00:00:00.000Z',
+        owner: 'fleet-security-lead',
+        applicability: 'exact candidate only',
+        decisionArtifactRef: artifactRef('artifacts/waiver-decision.json'),
+        productionInferenceForbidden: true
+      }]
+    });
+    pack.probeResults = (pack.probeResults as Record<string, unknown>[]).map((result) =>
+      result.probeId === probeId ? probe : result
+    );
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-CONTROLS');
+  });
+
+  it('negative: malformed machinery-defect disposition artifact reference fails closed', () => {
+    const pack = buildValidPack({
+      machineryDefectDispositions: [{
+        defectId: 'RT-G24V-01',
+        resolution: 'canon applicability injection wired',
+        authority: 'CTO',
+        dispositionArtifactRef: {}
+      }]
+    });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-KNOWNDEFECTS');
   });
 
   it('negative: non-goals deviation fails closed (green scope containment)', () => {
