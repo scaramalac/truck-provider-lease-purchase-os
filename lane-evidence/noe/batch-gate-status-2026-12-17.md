@@ -19,3 +19,7 @@ Authoritative Co-CTO working snapshot. Detailed citations live in the critical-p
 | exact pack/heavy validation/pin/binding run | **PENDING** | after landed exact batch commit and required evidence. |
 
 Immediate critical path: ARMAN second PASS + sweep/companions re-review + matrix companion second PASS + Gate-C registry companion review → Release Tester staging assembly → composed dual PASS → single landing → exact pack/heavy validation/audit → pin.
+
+## 19:57 UTC external pause overlay
+
+Owner-directed local fleet pause is in effect for computer use/restart. Local lane non-response is intentional and must not count as liveness failure or review refusal. Batch assembly is additionally blocked because Release Tester is local; no staging write may begin during the pause.

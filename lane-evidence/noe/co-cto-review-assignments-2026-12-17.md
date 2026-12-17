@@ -79,3 +79,7 @@ Under CTO defer ruling, Pluto owns preparation and final execution of the exact-
 A second composition defect is now packaged: `lane-evidence/noe/gatec-registry-synthetic-email-repin-companion-2026-12-17.patch`, sha256 `d2b7684f06cbf67593b70259ac8c07964cfbeee55a6128f0efcfb8373683f2f6`. The synthetic sweep changes exact SQL text literals, so hash-only Gate-C registrations scan-032/033/051/052/068/116/182/263/298 become stale without this companion. Pluto is asked for first independent exact-bytes/semantic review; Security/CI Doctor/QA may perform additional independent review under claim-before-execution.
 
 The exact synthetic-estate review unit is now **sweep v2 + matrix re-pin companion + Gate-C registry hash re-pin companion**, because the sweep is not composable green without both companions. QA/CI Doctor should include this third artifact in their review scope or explicitly state why their PASS is scoped only to the first two.
+
+## 19:57 UTC owner-directed local fleet pause — coordination correction
+
+CTO stream confirms the owner ordered local agents paused for computer use/restart. Local lanes must not be restarted, woken, or treated as dead. They are intentionally down until the owner says otherwise. Consequently, assignments to Arsen, Code Health, Metric, CI Doctor, QA, Release Tester, and other local lanes are parked, not overdue. Only cloud-capable lanes (Noe/Pluto/Security if reachable) can advance independent reviews during the pause. Batch assembly must remain blocked; Release Tester is local and cannot prepare staging while paused.
