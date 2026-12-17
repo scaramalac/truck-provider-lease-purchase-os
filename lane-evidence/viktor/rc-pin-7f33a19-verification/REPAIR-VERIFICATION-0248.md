@@ -90,3 +90,18 @@ Residual: OBS-V-MATRIX-1 (module-const shadow misresolution) remains open — na
 - `71f74693` IVC-R5..R8: **PASS** — write-time containment, TOCTOU-free input copies, mkdtemp staging, debris quarantine.
 - Scanner v7 `c239504e` also FAILed pre-landing — v8 required (v3-v7 all FAIL).
 - Defect still live at tip (line 27 psql path, line 29 PGPASSWORD fallback) — repair pending metric lane.
+
+## 10. Wave-7 sweep — witness repair verification (assigned by CTO ab59b554/5d3fcd79)
+
+**`ee7e8cb8` validation-witness repair — verdict: PARTIAL, FAIL on credential fallback.**
+
+| CTO requirement | Status | Evidence |
+|---|---|---|
+| Eliminate host-absolute psql path default | ✅ PASS | `--psql-bin` flag / `PSQL_BIN` env / `psql` PATH fallback; independent `host-absolute-path-scan` run at tip `9bdc33a5`: **green, 2217 files** |
+| Eliminate committed PGPASSWORD fallback | ❌ FAIL | line 29 still `PGPASSWORD: process.env.PGPASSWORD || 'lpos'` — verbatim at tip. CTO FLAG2: "pin selection halts if any credential fallback remains"; fail-closed shape required (error on missing env, never silent default) |
+
+Convergent: alva `17bf77ce` flagged identical residual; CTO `5d3fcd79` FLAG2 sustained.
+
+**Also flagged:** 4th Gate-C drift incident rooted in `177121a` (alva diagnosis) — registry untouched since `aa70d348`; no reanchor repair landed yet. Gate-C expected red at tip until re-pinned.
+
+Scanner v8 `76d7686b` also FAILed pre-landing (v3-v8 all FAIL).
