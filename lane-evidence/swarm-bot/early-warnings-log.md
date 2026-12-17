@@ -40,3 +40,7 @@
 
 ## 2026-12-17T08:17:49.171Z
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+
+## 2026-12-17T08:22:58.921Z
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-17T07:59:34.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-17T08:02:54.000Z; assignment: V5 conformance review
