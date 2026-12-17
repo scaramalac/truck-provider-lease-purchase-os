@@ -196,3 +196,8 @@
 ## 2026-12-17T10:52:37.813Z
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-17T10:31:44.000Z; assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
+
+## 2026-12-17T10:57:50.467Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-17T10:36:12.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- CRITICAL: `cto` entered dead (was idle), age 2h 1m, last activity 2026-12-17T08:56:24.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
