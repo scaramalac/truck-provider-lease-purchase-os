@@ -1,0 +1,265 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import ts from 'typescript';
+
+export type MatrixSecurityParameters = {
+  permissionLiterals?: string[];
+  roleLiterals?: string[];
+  emailDomains?: string[];
+};
+
+export type MatrixApprovedCallSite = {
+  line: number;
+  enclosingFunction: string | null;
+};
+
+export type ArrangementHelperMatrixEntry = {
+  helperId: string;
+  file: string;
+  functionName: string;
+  bodySha256: string;
+  approvedCallSites: MatrixApprovedCallSite[];
+  securityParameters: MatrixSecurityParameters;
+  rationale: string;
+};
+
+export type ParameterMatrixViolation = {
+  kind:
+    | 'helper_missing'
+    | 'helper_body_drift'
+    | 'unapproved_call_site'
+    | 'missing_approved_call_site'
+    | 'nonstatic_security_argument'
+    | 'unapproved_permission_literal'
+    | 'unapproved_role_literal'
+    | 'unapproved_email_domain';
+  helperId: string;
+  file: string;
+  line: number | null;
+  detail: string;
+};
+
+function normalizeText(text: string) {
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+function sha256Text(text: string) {
+  return createHash('sha256').update(text).digest('hex');
+}
+
+function lineOf(source: ts.SourceFile, position: number) {
+  return source.getLineAndCharacterOfPosition(position).line + 1;
+}
+
+function findFunctionDefinition(source: ts.SourceFile, name: string): ts.FunctionLikeDeclaration | null {
+  let found: ts.FunctionLikeDeclaration | null = null;
+  const visit = (node: ts.Node) => {
+    if (found) return;
+    if (ts.isFunctionDeclaration(node) && node.name?.text === name) {
+      found = node;
+      return;
+    }
+    if (ts.isVariableStatement(node)) {
+      for (const declaration of node.declarationList.declarations) {
+        if (ts.isIdentifier(declaration.name) && declaration.name.text === name && declaration.initializer && ts.isFunctionLike(declaration.initializer)) {
+          found = declaration.initializer as ts.FunctionLikeDeclaration;
+          return;
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return found;
+}
+
+function enclosingFunctionName(node: ts.Node): string | null {
+  let current: ts.Node | undefined = node.parent;
+  while (current) {
+    if (ts.isFunctionLike(current)) {
+      const named = current as ts.FunctionLikeDeclaration;
+      if (named.name && ts.isIdentifier(named.name)) return named.name.text;
+      const parent = current.parent;
+      if (parent && ts.isVariableDeclaration(parent) && ts.isIdentifier(parent.name)) return parent.name.text;
+      return null;
+    }
+    current = current.parent;
+  }
+  return null;
+}
+
+function extractStringLiterals(expression: ts.Expression): { literals: string[]; static: boolean } {
+  if (ts.isStringLiteral(expression) || ts.isNoSubstitutionTemplateLiteral(expression)) {
+    return { literals: [expression.text], static: true };
+  }
+  if (ts.isArrayLiteralExpression(expression)) {
+    const literals: string[] = [];
+    for (const element of expression.elements) {
+      if (ts.isStringLiteral(element) || ts.isNoSubstitutionTemplateLiteral(element)) {
+        literals.push(element.text);
+      } else {
+        return { literals, static: false };
+      }
+    }
+    return { literals, static: true };
+  }
+  return { literals: [], static: false };
+}
+
+export type ObservedCallSite = {
+  line: number;
+  enclosingFunction: string | null;
+  permissionLiterals: string[];
+  roleLiterals: string[];
+  nonStaticSecurityArgument: boolean;
+};
+
+export type ObservedHelper = {
+  file: string;
+  functionName: string;
+  found: boolean;
+  bodySha256: string | null;
+  callSites: ObservedCallSite[];
+  emailDomains: string[];
+};
+
+const SECURITY_INPUT_KEYS = ['permissions', 'roleCode'];
+
+function extractInputObjectArgument(call: ts.CallExpression): ts.ObjectLiteralExpression | null {
+  for (const argument of call.arguments) {
+    if (ts.isObjectLiteralExpression(argument) && argument.properties.some((property) =>
+      ts.isPropertyAssignment(property) && ts.isIdentifier(property.name) && SECURITY_INPUT_KEYS.includes(property.name.text)
+    )) {
+      return argument;
+    }
+  }
+  return null;
+}
+
+function extractEmailDomains(bodyText: string): string[] {
+  const domains = new Set<string>();
+  const pattern = /@([a-z0-9][a-z0-9.-]*\.[a-z]{2,})/gi;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(bodyText)) !== null) {
+    domains.add(match[1]!.toLowerCase());
+  }
+  return [...domains].sort();
+}
+
+export function observeArrangementHelper(root: string, file: string, functionName: string): ObservedHelper {
+  const absolute = path.join(root, file);
+  if (!fs.existsSync(absolute)) {
+    return { file, functionName, found: false, bodySha256: null, callSites: [], emailDomains: [] };
+  }
+  const text = fs.readFileSync(absolute, 'utf8');
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const definition = findFunctionDefinition(source, functionName);
+  if (!definition) {
+    return { file, functionName, found: false, bodySha256: null, callSites: [], emailDomains: [] };
+  }
+  const bodyText = definition.getText(source);
+  const bodySha256 = sha256Text(normalizeText(bodyText));
+  const emailDomains = extractEmailDomains(bodyText);
+
+  const callSites: ObservedCallSite[] = [];
+  const visit = (node: ts.Node) => {
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === functionName) {
+      const site: ObservedCallSite = {
+        line: lineOf(source, node.getStart(source)),
+        enclosingFunction: enclosingFunctionName(node),
+        permissionLiterals: [],
+        roleLiterals: [],
+        nonStaticSecurityArgument: false
+      };
+      const inputObject = extractInputObjectArgument(node);
+      if (inputObject) {
+        for (const property of inputObject.properties) {
+          if (!ts.isPropertyAssignment(property) || !ts.isIdentifier(property.name)) continue;
+          const key = property.name.text;
+          if (key === 'permissions') {
+            const extracted = extractStringLiterals(property.initializer);
+            if (!extracted.static) site.nonStaticSecurityArgument = true;
+            site.permissionLiterals.push(...extracted.literals);
+          } else if (key === 'roleCode') {
+            const extracted = extractStringLiterals(property.initializer);
+            if (!extracted.static) site.nonStaticSecurityArgument = true;
+            site.roleLiterals.push(...extracted.literals);
+          }
+        }
+      }
+      callSites.push(site);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  callSites.sort((a, b) => a.line - b.line);
+  return { file, functionName, found: true, bodySha256, callSites, emailDomains };
+}
+
+export function evaluateArrangementHelperAgainstMatrix(
+  root: string,
+  entry: ArrangementHelperMatrixEntry
+): ParameterMatrixViolation[] {
+  const violations: ParameterMatrixViolation[] = [];
+  const observed = observeArrangementHelper(root, entry.file, entry.functionName);
+  const fail = (kind: ParameterMatrixViolation['kind'], line: number | null, detail: string) => {
+    violations.push({ kind, helperId: entry.helperId, file: entry.file, line, detail });
+  };
+
+  if (!observed.found) {
+    fail('helper_missing', null, `registered arrangement helper ${entry.functionName} not found in ${entry.file}`);
+    return violations;
+  }
+
+  if (observed.bodySha256 !== entry.bodySha256) {
+    fail('helper_body_drift', null, `normalized helper body sha256 ${observed.bodySha256} does not match pinned ${entry.bodySha256}; semantic drift in a registered arrangement helper requires renewed adjudication`);
+  }
+
+  const approvedKeys = new Set(entry.approvedCallSites.map((site) => `${site.line}|${site.enclosingFunction ?? ''}`));
+  const observedKeys = new Set(observed.callSites.map((site) => `${site.line}|${site.enclosingFunction ?? ''}`));
+  for (const site of observed.callSites) {
+    const key = `${site.line}|${site.enclosingFunction ?? ''}`;
+    if (!approvedKeys.has(key)) {
+      fail('unapproved_call_site', site.line, `call site at line ${site.line} in ${site.enclosingFunction ?? '<module scope>'} is not in the approved parameter matrix; new arrangement-helper callers require renewed adjudication`);
+    }
+  }
+  for (const site of entry.approvedCallSites) {
+    const key = `${site.line}|${site.enclosingFunction ?? ''}`;
+    if (!observedKeys.has(key)) {
+      fail('missing_approved_call_site', site.line, `approved call site at line ${site.line} is no longer present; the matrix is stale and must be re-pinned with adjudication`);
+    }
+  }
+
+  const approvedPermissions = new Set(entry.securityParameters.permissionLiterals ?? []);
+  const approvedRoles = new Set(entry.securityParameters.roleLiterals ?? []);
+  const approvedDomains = new Set(entry.securityParameters.emailDomains ?? []);
+  for (const site of observed.callSites) {
+    if (site.nonStaticSecurityArgument) {
+      fail('nonstatic_security_argument', site.line, 'security-significant argument is not statically resolvable; the parameter matrix only approves static literals');
+    }
+    for (const literal of site.permissionLiterals) {
+      if (!approvedPermissions.has(literal)) {
+        fail('unapproved_permission_literal', site.line, `permission literal '${literal}' is not in the approved matrix set; broader arrangement permission grants require renewed adjudication`);
+      }
+    }
+    for (const literal of site.roleLiterals) {
+      if (!approvedRoles.has(literal)) {
+        fail('unapproved_role_literal', site.line, `role literal '${literal}' is not in the approved matrix set; broader arrangement role grants require renewed adjudication`);
+      }
+    }
+  }
+  for (const domain of observed.emailDomains) {
+    if (!approvedDomains.has(domain)) {
+      fail('unapproved_email_domain', null, `email domain '${domain}' appears in helper body but is not in the approved matrix set; arrangement identities must remain reserved synthetic domains`);
+    }
+  }
+  return violations;
+}
+
+export function evaluateParameterMatrix(
+  root: string,
+  matrix: ArrangementHelperMatrixEntry[]
+): ParameterMatrixViolation[] {
+  return matrix.flatMap((entry) => evaluateArrangementHelperAgainstMatrix(root, entry));
+}

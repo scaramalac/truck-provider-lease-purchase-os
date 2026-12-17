@@ -1,0 +1,109 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { gateCArrangementParameterMatrix } from '@/scripts/gate-c-parameter-matrix';
+import { evaluateParameterMatrix, type ParameterMatrixViolation } from '@/scripts/gate-c-parameter-matrix-scan';
+
+const ADMIN_ENTRY = gateCArrangementParameterMatrix.find((entry) => entry.helperId === 'admin-optimistic-concurrency.createSessionUser')!;
+const ESCROW_ENTRY = gateCArrangementParameterMatrix.find((entry) => entry.helperId === 'escrow-interest-concurrency.createSessionUser')!;
+
+function scratchRoot(mutate: (source: string) => string, file = ADMIN_ENTRY.file) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gatec-matrix-'));
+  const target = path.join(root, file);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  const source = fs.readFileSync(file, 'utf8');
+  fs.writeFileSync(target, mutate(source));
+  return root;
+}
+
+function kinds(violations: ParameterMatrixViolation[]) {
+  return violations.map((violation) => violation.kind);
+}
+
+describe('Gate-C arrangement parameter matrix', () => {
+  it('holds with zero violations against the current repository tree', () => {
+    const violations = evaluateParameterMatrix(process.cwd(), gateCArrangementParameterMatrix);
+    expect(violations).toEqual([]);
+  });
+
+  it('negative control: an unmutated helper copy produces no violations', () => {
+    const root = scratchRoot((source) => source);
+    expect(evaluateParameterMatrix(root, [ADMIN_ENTRY])).toEqual([]);
+  });
+
+  it('positive control: a broadened permission literal at an approved call site is detected', () => {
+    const root = scratchRoot((source) => source.replace(
+      "permissions: ['governance.manage']",
+      "permissions: ['governance.manage', 'auth.control_plane.admin']"
+    ));
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('unapproved_permission_literal');
+    expect(violations.find((violation) => violation.kind === 'unapproved_permission_literal')?.detail).toContain('auth.control_plane.admin');
+  });
+
+  it('positive control: a new call site of the shared helper is detected', () => {
+    const root = scratchRoot((source) => source + "\nasync function extraCaller(db: never) { await createSessionUser(db, { organizationId: 'x', tag: 'y', label: 'z', permissions: ['governance.manage'] }); }\n");
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('unapproved_call_site');
+  });
+
+  it('positive control: a non-statically-resolvable permission argument fails closed', () => {
+    const root = scratchRoot((source) => source.replace(
+      "permissions: ['governance.manage']",
+      'permissions: dynamicPermissions'
+    ));
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('nonstatic_security_argument');
+  });
+
+  it('positive control: helper body drift is detected even when SQL text is unchanged', () => {
+    const root = scratchRoot((source) => source.replace(
+      'Optimistic concurrency synthetic',
+      'Optimistic concurrency drifted'
+    ));
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('helper_body_drift');
+  });
+
+  it('positive control: a realistic email domain inside the helper body is detected', () => {
+    const root = scratchRoot((source) => source.replace('example.invalid', 'contractors.realworldops.com'));
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('unapproved_email_domain');
+    expect(kinds(violations)).toContain('helper_body_drift');
+  });
+
+  it('positive control: removal of an approved call site is detected as stale-matrix drift', () => {
+    const root = scratchRoot((source) => source.replace(
+      "return migrationFixtureDb(async (db) => createSessionUser(db, { organizationId, tag, label, permissions: ['governance.manage'] }));",
+      'throw new Error("removed");'
+    ));
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('missing_approved_call_site');
+  });
+
+  it('positive control: a broadened role literal in the escrow variant is detected', () => {
+    const root = scratchRoot((source) => source.replace(
+      "roleCode: 'financial_controller'",
+      "roleCode: 'company_owner'"
+    ), ESCROW_ENTRY.file);
+    const violations = evaluateParameterMatrix(root, [ESCROW_ENTRY]);
+    expect(kinds(violations)).toContain('unapproved_role_literal');
+    expect(violations.find((violation) => violation.kind === 'unapproved_role_literal')?.detail).toContain('company_owner');
+  });
+
+  it('positive control: a missing helper fails closed rather than vacuously passing', () => {
+    const root = scratchRoot((source) => source.replace('async function createSessionUser', 'async function renamedSessionUser'));
+    const violations = evaluateParameterMatrix(root, [ADMIN_ENTRY]);
+    expect(kinds(violations)).toContain('helper_missing');
+  });
+
+  it('matrix entries are mechanically well-formed', () => {
+    for (const entry of gateCArrangementParameterMatrix) {
+      expect(entry.bodySha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(entry.approvedCallSites.length).toBeGreaterThan(0);
+      expect(entry.file).toMatch(/^(tests|scripts)\//);
+      expect(entry.rationale.length).toBeGreaterThan(40);
+    }
+  });
+});

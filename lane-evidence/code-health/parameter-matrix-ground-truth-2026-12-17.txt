@@ -1,0 +1,40 @@
+=== tests/unit/admin-optimistic-concurrency.test.ts :: createSessionUser
+found=true bodySha256=2bdd7936867c590e2db12d6d17f67fb1bab17fb4605f7d047f7af01b4e9c33d2
+emailDomains=["example.invalid"]
+  call line=64 enclosing=<module> perms=["governance.manage"] roles=[] nonstatic=false
+  call line=299 enclosing=<module> perms=["finance.scenario.approve","finance.scenario.archive","finance.scenario.delete"] roles=[] nonstatic=false
+  call line=345 enclosing=<module> perms=["operations.kpi.manage"] roles=[] nonstatic=false
+=== tests/unit/admin-optimistic-concurrency.test.ts :: createGovernanceSession
+found=true bodySha256=86cd0fdfc597bb4e3537fbcf86369676245221a6e6b9385da3a5ecb8026820cf
+emailDomains=[]
+  call line=71 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=139 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=193 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=251 enclosing=<module> perms=[] roles=[] nonstatic=false
+=== tests/unit/escrow-interest-concurrency.test.ts :: createSessionUser
+found=true bodySha256=9ffffc4eadadfb386bc39d53f528555b6456d5d7b783e25ea8ea4644ba715db0
+emailDomains=["example.invalid"]
+  call line=104 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=105 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=106 enclosing=<module> perms=[] roles=["accounting","financial_controller"] nonstatic=false
+  call line=107 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+=== tests/unit/settlement-floor-lifecycle-actions.test.ts :: createContractFreightFixture
+found=true bodySha256=1db836d14d602cf74d4cdaa1ec8b4fac9bf4487579014bfea1d0838124afdeff
+emailDomains=["synthetic.test"]
+  call line=141 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=183 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=234 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=295 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=307 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=329 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=393 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=476 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=499 enclosing=<module> perms=[] roles=[] nonstatic=false
+=== tests/unit/general-ledger-export.test.ts :: createBaseFixture
+found=true bodySha256=02c38edf18bca109ce7e18547464a115a3d4688d620a76c716cfb90cb547e766
+emailDomains=["example.invalid"]
+  call line=128 enclosing=createStandardLedgerFixture perms=[] roles=[] nonstatic=false
+  call line=214 enclosing=createCapFixture perms=[] roles=[] nonstatic=false
+  call line=360 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=383 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=425 enclosing=<module> perms=[] roles=[] nonstatic=false
