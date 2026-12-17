@@ -72,3 +72,7 @@
 ## 2026-12-17T08:49:05.098Z
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-17T08:28:43.000Z; assignment: V5 conformance review
+
+## 2026-12-17T08:56:25.329Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-17T08:35:42.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
