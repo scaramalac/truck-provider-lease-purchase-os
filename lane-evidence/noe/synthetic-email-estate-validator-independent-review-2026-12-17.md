@@ -26,19 +26,15 @@ I added this ordinary synthetic user insertion probe under `tests/unit/__noe-syn
 ```ts
 await db.query(
   `insert into users(
-     organization_note,
-     lifecycle_note,
-     audit_note,
-     compliance_note,
-     operational_note,
      email,
      full_name,
-     status
+     status,
+     mfa_required
    ) values(
-     'x','x','x','x','x',
      'ordinary.actor@example.com',
      'Synthetic ordinary actor',
-     'active'
+     'active',
+     false
    )`,
   []
 );
@@ -55,7 +51,7 @@ occurrenceCount 2
 violationCount 0
 ```
 
-The probe occurrence was not even counted. Root cause: non-`example.invalid` identity detection fires only when `insert into users` appears within approximately four preceding lines or when a narrow local email-binding regex matches. Spacing the column list/values across more lines evades the context window without changing runtime semantics.
+The probe occurrence was not even counted. Root cause: non-`example.invalid` identity detection fires only when `insert into users` appears within approximately four preceding lines or when a narrow local email-binding regex matches. Using ordinary realistic column formatting with the email several lines after `insert into users` evades the context window without changing runtime semantics.
 
 ## Why this blocks certification use
 
