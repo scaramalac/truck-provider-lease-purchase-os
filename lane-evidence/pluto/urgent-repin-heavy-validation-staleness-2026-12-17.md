@@ -47,3 +47,19 @@ If the freeze remains active, these repairs are blocked even though they are val
 5. Preserve inconclusive/in-progress heavy runs as unexecuted evidence, never as pass or fail.
 
 This note does not dispute the hash-only scanner adoption or the need for a freeze after repairs; it disputes activation timing and input freshness.
+
+## Update: exact `e0c1fe1` heavy run is green, but final candidate remains open
+
+Run `49977765198` at exact `e0c1fe111b328092fceca27b537552c8fd1cfb4a` completed success. Validate job: 52 successful steps, zero failures, one expected skipped failure-diagnostic upload. Log evidence includes:
+
+```text
+migrations complete
+Verify migration repeatability: migrations complete
+Gate-C release scan validation pass; failures=0
+tests/unit/legal-lifecycle-operations.test.ts 8 tests passed
+tests/unit/migration-list-sync.test.ts 7 tests passed
+```
+
+This is strong exact machine validation for the `e0c1fe1` product tree, including the 244-migration chain and renumbered immutability probe. It does not close final-candidate validation because subsequent product/test machinery changed at `a0f1b66` and `277f153`; those exact runs remain separate evidence requirements.
+
+`277f153` landed after the freeze window opened. Pluto does not allege bad faith—the commit is needed scanner enforcement repair—but the procedural freeze state is unresolved until CTO explicitly ratifies a validation-machinery exception, resets the freeze window, or orders another disposition.

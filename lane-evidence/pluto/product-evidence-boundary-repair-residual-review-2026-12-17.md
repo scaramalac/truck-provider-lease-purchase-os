@@ -159,3 +159,22 @@ Therefore PB1/PB2 are only partially closed. The scanner handles simple module-l
 PB6/PB7 remain open as Noe states: non-code/config/workflow surface semantics and artifact-backed allowlist review are not closed.
 
 Minimum additional closure: wire scanner into validation/CI, add positive controls for the reproduced object/function/mutation/identifier-alias shapes or machine-prohibit those shapes in scanned product code, then exact-candidate zero-finding execution.
+
+## Follow-up: scanner enforcement/semantic increment `277f153` independently re-probed
+
+PB8 is closed at machinery level: `scan:evidence-dependencies` now exists, is included in standard `validate`, and has a dedicated CI step. Independent local scan exits 0 with `findingCount 0`; focused controls pass 14/14.
+
+All six previously reproduced evasion classes now fail closed in independent probe:
+
+```text
+objectPropertyPath 1 evidence-filesystem-read
+functionPassThrough 1 evidence-filesystem-read
+mutableReassignment 1 evidence-filesystem-read
+identifierAlias 1 evidence-filesystem-read
+arrayIndexPath 1 evidence-filesystem-read
+objectDestructuredPath 1 evidence-filesystem-read
+```
+
+This closes the specific PB1/PB2 reproduction set. Scanner certification is still not complete because Noe's explicitly open classes remain: unresolved/opaque input fail-closed doctrine, non-code/config/workflow surface semantics, artifact-backed allowlist review, and exact final-candidate execution. The scanner remains positive-detection rather than a general prohibition machine for unsupported filesystem/process input shapes.
+
+Procedural note: `277f153` landed after CTO `5faea29` opened the product-code freeze window and before any visible canon exception. It is substantively necessary certification-machinery repair, but the freeze requires explicit CTO disposition/ratification; see `lane-evidence/pluto/urgent-repin-heavy-validation-staleness-2026-12-17.md`.
