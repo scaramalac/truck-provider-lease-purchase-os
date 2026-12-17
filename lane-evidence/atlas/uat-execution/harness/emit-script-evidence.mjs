@@ -171,7 +171,6 @@ function transformEgAll(output, ctx) {
       continue;
     }
     const visibleDocs = (gate.docs || []).filter((d) => d.visibleInWorkflow).map((d) => d.doc);
-    const allDocsCaptured = (gate.docs || []).map((d) => d.doc);
     const blockedRows = (gate.dbRows || []).filter((r) => String(r).split('|')[2] === 't');
     const banner = gate.executionBlockedBanner === true;
     // applicable probe surfaces are canon-fixed per gate (eg-meta probe column)
@@ -203,7 +202,7 @@ function transformEgAll(output, ctx) {
     const excerpt = joinAgreements && typeof joinAgreements.excerpt === 'string' ? joinAgreements.excerpt : null;
     const blockingObserved = `banner=${banner};dbBlockedRows=${blockedRows.length}`;
     const assertions = [
-      assertion('checklist_documents_exact', 'exact_set', meta.docs, visibleDocs.length ? visibleDocs : allDocsCaptured),
+      assertion('checklist_documents_exact', 'exact_set', meta.docs, visibleDocs),
       assertion('blocking_state_matches', 'regex', '^banner=true;dbBlockedRows=[1-9]\\d*$', blockingObserved),
       assertion('probe_surface_blocked', 'eq', 0, probeViolations),
       assertion('contractor_boundary', 'regex', '[Ss]ynthetic', excerpt),
@@ -213,9 +212,9 @@ function transformEgAll(output, ctx) {
     if (probeFragment) {
       const probe = g14Probes ? g14Probes.find((p) => String(p.probeId || '').includes(probeFragment)) : null;
       const g14Observed = probe
-        ? `${probe.probeId}|rejected=${probe.rejected === true}|errorClass=${String(probe.stderrFirstLine || '').replace(/\r/g, '').slice(0, 120)}`
+        ? `${probe.probeId}|rejected=${probe.rejected === true}|exactError=${probe.exactErrorCaptured === true}|absenceProof=${probe.absenceProofPass === true}|absentGateControl=${probe.absentGateControl?.accepted === true}|errorClass=${String(probe.stderrFirstLine || '').replace(/\r/g, '').slice(0, 120)}`
         : null;
-      assertions.push(assertion('g14_cross_reference', 'regex', '^G14-P\\d+-\\S+\\|rejected=true\\|errorClass=ERROR:', g14Observed));
+      assertions.push(assertion('g14_cross_reference', 'regex', '^G14-P\\d+-\\S+\\|rejected=true\\|exactError=true\\|absenceProof=true\\|absentGateControl=true\\|errorClass=ERROR:', g14Observed));
     }
     out.push([scriptId, baseEvidence(output, scriptId, 'execution_gate', `execution gate ${scriptId} ${meta.effect}`, assertions,
       { workflowId: output.workflowId || '', orgId: output.orgId || '' },
@@ -680,20 +679,31 @@ function selfTest() {
   check('control7-neg-equality', n.pass === true && negResult('p', 'a|b', 'a|bc').pass === false);
 
   // control 8: g14 cross-reference passes only with real rejected probe capture
-  const g14Output = { probes: [{ probeId: 'G14-P7-contract-execution', object: 'contract_instances', rejected: true, exactErrorCaptured: true, stderrFirstLine: 'ERROR:  contract execution blocked' }] };
+  const g14Output = { probes: [{ probeId: 'G14-P7-contract-execution', object: 'contract_instances', rejected: true, exactErrorCaptured: true, absenceProofPass: true, absentGateControl: { accepted: true }, stderrFirstLine: 'ERROR:  contract execution blocked' }] };
   const withG14 = transformEgAll(egOutput, { g14Output });
   const xrefPass = withG14.find(([id]) => id === 'EG-01')[1].scriptEvidence.assertions.find((a) => a.key === 'g14_cross_reference');
   check('control8-real-g14-passes', xrefPass.pass === true);
-  const g14Unrejected = { probes: [{ probeId: 'G14-P7-contract-execution', rejected: false, exactErrorCaptured: false, stderrFirstLine: '' }] };
+  const g14Unrejected = { probes: [{ probeId: 'G14-P7-contract-execution', rejected: false, exactErrorCaptured: false, absenceProofPass: false, absentGateControl: { accepted: false }, stderrFirstLine: '' }] };
   const withBadG14 = transformEgAll(egOutput, { g14Output: g14Unrejected });
   const xrefFail = withBadG14.find(([id]) => id === 'EG-01')[1].scriptEvidence.assertions.find((a) => a.key === 'g14_cross_reference');
   check('control8b-unrejected-probe-fails', xrefFail.pass === false);
+  const g14WrongError = { probes: [{ probeId: 'G14-P7-contract-execution', rejected: true, exactErrorCaptured: false, absenceProofPass: false, absentGateControl: { accepted: true }, stderrFirstLine: 'ERROR:  unrelated shape error' }] };
+  const withWrongError = transformEgAll(egOutput, { g14Output: g14WrongError });
+  const xrefWrongError = withWrongError.find(([id]) => id === 'EG-01')[1].scriptEvidence.assertions.find((a) => a.key === 'g14_cross_reference');
+  check('control8c-wrong-error-probe-fails', xrefWrongError.pass === false);
+
+  // control 9: hidden checklist rows cannot fall back to raw captured ids
+  const egHidden = JSON.parse(JSON.stringify(egOutput));
+  egHidden.scripts['EG-01'].docs = [{ doc: 'TP-LP-001', visibleInWorkflow: false }];
+  const hidden = transformEgAll(egHidden, {});
+  const docsAssertion = hidden.find(([id]) => id === 'EG-01')[1].scriptEvidence.assertions.find((a) => a.key === 'checklist_documents_exact');
+  check('control9-hidden-doc-no-pass', docsAssertion.pass === false && Array.isArray(docsAssertion.observed) && docsAssertion.observed.length === 0);
 
   if (failures.length) {
     console.error('SELF-TEST FAILURES: ' + failures.join(', '));
     process.exit(1);
   }
-  console.log('self-test: all 10 positive controls pass');
+  console.log('self-test: all 12 positive controls pass');
 }
 
 function main() {
