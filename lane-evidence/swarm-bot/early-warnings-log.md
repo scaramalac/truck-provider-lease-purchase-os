@@ -99,3 +99,9 @@
 - WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-17T08:56:24.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-17T08:56:18.000Z; assignment: V5 conformance review
 - WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-17T08:54:25.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-17T09:22:47.141Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-17T09:01:31.000Z; assignment: Merge-train regression watch
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-17T09:02:41.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation

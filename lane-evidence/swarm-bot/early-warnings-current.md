@@ -1,13 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-17T09:17:33.259Z)
+# SWARM BOT early warnings — current (2026-12-17T09:22:47.141Z)
 
 Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
-| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-17T08:56:18.000Z |
-| critical | security-reviewer | no-signal | 2h 42m | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | technical-writer | idle | 23m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-17T08:54:25.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-17T09:01:31.000Z |
+| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
+| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-17T09:02:41.000Z |
+| critical | security-reviewer | no-signal | 2h 47m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 touched validation-surface-touch during active freeze without detected ratification: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)

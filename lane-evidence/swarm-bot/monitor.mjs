@@ -255,6 +255,7 @@ function parseFreezeWindow(commits24h) {
   const conditionalRatified = new Set();
   const repairForward = new Set();
   let lifted = null;
+  let hardFreeze = null;
   for (const path of ctoFiles) {
     const content = gitShow(path);
     if (!content) continue;
@@ -272,6 +273,10 @@ function parseFreezeWindow(commits24h) {
     if (/freeze window (is|has been) (now )?lifted/i.test(content)) {
       const at = headMs;
       if (at && (!lifted || at > lifted.atMs)) lifted = { path, atMs: at, at: iso(at) };
+    }
+    if (/hard freeze/i.test(content) && /total freeze effective immediately/i.test(content)) {
+      const at = headMs;
+      if (at && (!hardFreeze || at > hardFreeze.atMs)) hardFreeze = { path, atMs: at, at: iso(at) };
     }
   }
   rulings.sort((a, b) => (b.openedAtMs ?? 0) - (a.openedAtMs ?? 0));
