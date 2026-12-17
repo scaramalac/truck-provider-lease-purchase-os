@@ -63,3 +63,13 @@ The nonproduction suite ran with local cloud-VM database environment bytes copie
 5. verify final exact staging bytes because any later sweep/source edit re-invalidates these hashes.
 
 This artifact is required if both the synthetic-email sweep and hash-only Gate-C matching remain in the same batch. It is not optional hardening.
+
+## Semantic-equivalence proof aid (19:59 UTC)
+
+To make independent review cheaper without replacing it, Noe constructed a pre-email-sweep comparison tree by reverse-applying exactly artifacts 13, 11, and 10 from the clean 13-patch scratch tree, then ran the same Gate-C scanner row extraction before/after. All nine target rows were present in both trees. For every row, file/line and target table set were unchanged; normalized SQL before became byte-identical to normalized SQL after after substituting only:
+
+```text
+info@truckprovider.com -> synthetic.owner@example.invalid
+```
+
+Machine comparison result: `emailNormalizedEqual true` for all 9 rows; `rawEqual false` for all 9 rows because the email token changed. This supports the claim that the re-pin is a narrow synthetic-email hash update, not a SQL semantic expansion. Reviewers must still independently reproduce this on exact bytes.
