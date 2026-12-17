@@ -1,8 +1,8 @@
 Compliance evidence command manifest
-generated_utc: 2026-12-17T12:21:42Z
+generated_utc: 2026-12-17T12:28:19Z
 branch: compliance/phase11-audit
-local_head_before_evidence_commit: 9247c72fe846c606a5dadd1e8ff05bde2e19acac
-audited_integration_head: 3b292ebd6a76189c0525f02622520cf56b621daf
+local_head_before_evidence_commit: b84ec55540c622d4fb3906a039091d4207eb3950
+audited_integration_head: b84ec55540c622d4fb3906a039091d4207eb3950
 probe command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/compliance-probe.ts > lane-evidence/compliance/compliance-probe-output.txt 2> lane-evidence/compliance/compliance-probe-stderr.txt
 probe observed exit code: 0
 audit scan command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/audit-coverage-scan.ts > lane-evidence/compliance/audit-coverage-scan.txt 2> lane-evidence/compliance/audit-coverage-scan-stderr.txt
@@ -59,6 +59,12 @@ g1 source-envelope canon probe command: python lane-evidence/compliance/probe-g1
 g1 source-envelope canon probe observed exit code: 0
 g1 source-envelope review validation command: python lane-evidence/compliance/validate-g1-source-envelope-canon-review.py > lane-evidence/compliance/g1-source-envelope-canon-review-validation-run.txt 2> lane-evidence/compliance/g1-source-envelope-canon-review-validation-stderr-run.txt
 g1 source-envelope review validation observed exit code: 0
+v5 oracle-manifest wiring currentness command series: recorded with exact commands in lane-evidence/compliance/v5-oracle-manifest-wiring-currentness-2026-12-17.txt
+v5 oracle-manifest wiring currentness observed exit code: 0
+v5 oracle-manifest wiring probe command: python lane-evidence/compliance/probe-v5-oracle-manifest-wiring.py > lane-evidence/compliance/v5-oracle-manifest-wiring-probe-run.txt 2> lane-evidence/compliance/v5-oracle-manifest-wiring-probe-stderr.txt
+v5 oracle-manifest wiring probe observed exit code: 0
+v5 oracle-manifest wiring review validation command: python lane-evidence/compliance/validate-v5-oracle-manifest-wiring-review.py > lane-evidence/compliance/v5-oracle-manifest-wiring-review-validation-run.txt 2> lane-evidence/compliance/v5-oracle-manifest-wiring-review-validation-stderr-run.txt
+v5 oracle-manifest wiring review validation observed exit code: 0
 note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.
 
 lane-evidence/compliance/ancillary-consent-evidence.txt: bytes=112974 sha256=123c76680691744f3cb1604b2f7dac1ddfdbfdd0c71e2cb72822bf3a64c140e7
@@ -122,7 +128,7 @@ lane-evidence/compliance/g1-source-envelope-canon-review-validation-run.txt: byt
 lane-evidence/compliance/g1-source-envelope-canon-review-validation-stderr-run.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 lane-evidence/compliance/g1-source-envelope-canon-review-validation-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 lane-evidence/compliance/g1-source-envelope-canon-review-validation.txt: bytes=50 sha256=cddd4907413de66e3da27e56d67221b476e70780882b55b70e475217bd5a57b4
-lane-evidence/compliance/g1-source-envelope-currentness-2026-12-17.txt: bytes=2408 sha256=69aa91c3cfef3a210ab05539ab2f39f5754d559d2ca2a1669167396d738aae8b
+lane-evidence/compliance/g1-source-envelope-currentness-2026-12-17.txt: bytes=2439 sha256=d1533ce945311170cada297b50f5bb99e1e6852d919ac85991d1ba2f105ce446
 lane-evidence/compliance/g1-source-envelope-currentness-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
 lane-evidence/compliance/generate-compliance-evidence.py: bytes=37887 sha256=e8cb93622872910040ec43939f1a2349b585e6ad36e5eb4a961bb3d860db7cf4
 lane-evidence/compliance/generate-illinois-v5-analysis.py: bytes=30106 sha256=7f1b8a57fcb61e0c7c9eb8758fe0ec72abe47ae0dd58ad7184fcf542d2498c46
@@ -151,8 +157,9 @@ lane-evidence/compliance/manifest-inventory.txt: bytes=7714 sha256=2821cc6101f0f
 lane-evidence/compliance/negative-search-evidence.txt: bytes=58448 sha256=b71acb34f778343840da038f79b4ffb318b62a845b69f6680e022442a2083281
 lane-evidence/compliance/operator-handbook-drift-evidence.txt: bytes=34897 sha256=edd4e3b2016ba7c87b4ec478654e49236e421509d7b8a0e9fcd602dd3f757e45
 lane-evidence/compliance/probe-g1-oracle-hardening-canon.py: bytes=19132 sha256=d248ccbbbf760555f6ec2d54d69762c19cba162ef8ac937368009ef0f9a77ef9
-lane-evidence/compliance/probe-g1-source-envelope-canon.py: bytes=13612 sha256=d0f11b3710340d91e8e8466e596665148cb5f11e094b01888b9d0d4c04178520
+lane-evidence/compliance/probe-g1-source-envelope-canon.py: bytes=13795 sha256=247b23e3dc4ddb10f2813b31036adc6820dad687cd7fc9bb6e26fe72950bbbcf
 lane-evidence/compliance/probe-v5-golden-fixture-canon.py: bytes=11258 sha256=3580e0bf3eac31e4e2478bbd91daa9b24f5bb2b9a5ee42c2e015191c5e274c66
+lane-evidence/compliance/probe-v5-oracle-manifest-wiring.py: bytes=11440 sha256=f5cf4ab45e48c3df4412f5e6c7812869c085f21fdf154a89f5498f83c00d64f5
 lane-evidence/compliance/product-corroboration-index.txt: bytes=125589 sha256=a57e29fb30ee2a4eed68ae32fec71ac68fff570d0c8fa5e8dfbea09b7ada5fa2
 lane-evidence/compliance/protected-floor-test-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
 lane-evidence/compliance/protected-floor-test-output.txt: bytes=209 sha256=407de68b6c9484dc695c982fdc054bc2f7bae712e1211328c6e76904c3eda786
@@ -188,16 +195,29 @@ lane-evidence/compliance/v5-golden-fixture-harness-test.txt: bytes=54 sha256=1c1
 lane-evidence/compliance/v5-legal-addenda-counsel-drafts-2026-12-17.md: bytes=19644 sha256=fe3f25b04037ee35f62a582e22f2a9137fd7996f135a993bcb4228ab366bf357
 lane-evidence/compliance/v5-legal-addenda-source-ready-drafts-2026-12-17.json: bytes=31335 sha256=95120fe76db7f039dc8f46dbced7a47aa914100f841f175b6a3e49a50739b33c
 lane-evidence/compliance/v5-oracle-manifest-compliance-pin-2026-12-17.json: bytes=1159 sha256=9348ffbb8805d352e32a31ccea4e1907c93b8e0484c6c1f0155092e745c2c19d
+lane-evidence/compliance/v5-oracle-manifest-wiring-canon-review-2026-12-17.md: bytes=8037 sha256=1d094815e804faee7c359abe6771334c6359406f825debae59622b104f71bc63
+lane-evidence/compliance/v5-oracle-manifest-wiring-currentness-2026-12-17.txt: bytes=1948 sha256=e94be83d0c74de1b35e257bbea9cc34d875799e10a2ce4ddb287498d3dafc21c
+lane-evidence/compliance/v5-oracle-manifest-wiring-currentness-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/v5-oracle-manifest-wiring-probe-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/v5-oracle-manifest-wiring-probe-run.txt: bytes=3535 sha256=e48266a46e4489396cb94dd8a18f8e407364a267d926ae2e3ca09d369c04316b
+lane-evidence/compliance/v5-oracle-manifest-wiring-probe-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/v5-oracle-manifest-wiring-probe.txt: bytes=3545 sha256=e1fde6afe2c019cd47143e4302ce0d86f2b39810a0881b1f97316075051f6ce7
+lane-evidence/compliance/v5-oracle-manifest-wiring-review-validation-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/v5-oracle-manifest-wiring-review-validation-run.txt: bytes=52 sha256=681212029245c81f3a5def31f1bb8703a861372f25dbe9bb1be3707af5dfffbe
+lane-evidence/compliance/v5-oracle-manifest-wiring-review-validation-stderr-run.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/v5-oracle-manifest-wiring-review-validation-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/v5-oracle-manifest-wiring-review-validation.txt: bytes=50 sha256=fff7699d2138c18013c17d0fd4206e847bc7aa54765156901479908ba01fcf06
 lane-evidence/compliance/v5-reference-fixture-official-validation-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
 lane-evidence/compliance/v5-reference-fixture-official-validation-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 lane-evidence/compliance/v5-reference-fixture-official-validation.txt: bytes=1215 sha256=4c5ae79fc654258d9072529a39a510eb363b7d08f3f0544621e92e0e1b41b65e
 lane-evidence/compliance/validate-compliance-citations.py: bytes=4290 sha256=749568dd0570308b86ae4fe128b045766931438bc70a2895df0302650419d328
 lane-evidence/compliance/validate-contract-remediation-citations.py: bytes=3692 sha256=3728a969e97a41db4cce2075e7a47cffef675961f43478e1630b2f4a476791fd
 lane-evidence/compliance/validate-g1-dom00-oracle-hardening-review.py: bytes=4339 sha256=c02f9e7a8f751ec85311adbd559eb8478e53b06d3a617e2f7461ea1cc393e9c5
-lane-evidence/compliance/validate-g1-source-envelope-canon-review.py: bytes=3743 sha256=2ba6ddf7d6d483809815e9ec164d6525d7b6d2fbbccc0a41800b3263dfd46608
+lane-evidence/compliance/validate-g1-source-envelope-canon-review.py: bytes=3824 sha256=317d0856114ed9d1a206f1e5e513b01ca85e47fd7bc1cbe4692add5bf9afe946
 lane-evidence/compliance/validate-hybrid-operating-model-canon-review.py: bytes=6599 sha256=5818fca48a1aefe433e2b806f1338ad04f91b797a378f16f13009b5d6273069f
 lane-evidence/compliance/validate-illinois-v5-artifacts.py: bytes=7464 sha256=c3445c3414af0d1aa9731c75edbb3979ba9be5b8bf6f1791459d4944c2bf82db
 lane-evidence/compliance/validate-signature-envelope-canon-review.py: bytes=2994 sha256=aebd3e8724950adb87959b321266f42b86dc4c09dc09464cb088d74ab44e0d58
 lane-evidence/compliance/validate-v5-addenda-source-ready-drafts.py: bytes=9041 sha256=64793f6733d46d11eee369406df9c2be43bff7531232c92e777e7e2b2c45e6f5
 lane-evidence/compliance/validate-v5-fixture-canon-review.py: bytes=4461 sha256=943a052f44f8934459746496029a89d0fafa84d215a20a74396dec4626aac04c
-lane-evidence/compliance/write-evidence-manifest.py: bytes=11360 sha256=0abf57bf2d583277e537cdfb9ccbe2bdeb3fcfe84413e7c81ac020589a1d1a79
+lane-evidence/compliance/validate-v5-oracle-manifest-wiring-review.py: bytes=3457 sha256=71c91f6f97b1ddfbeb4e60c55b31504bac5e7e8a443b587d342d5653577b58ed
+lane-evidence/compliance/write-evidence-manifest.py: bytes=12471 sha256=317e3fbb6bc8da9677ff29a8f0204a912a9b527fa2a376d4106b10269a80ee13

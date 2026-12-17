@@ -74,6 +74,12 @@ lines = [
     f"g1 source-envelope canon probe observed exit code: {read_exit('g1-source-envelope-canon-probe-exit.txt')}",
     'g1 source-envelope review validation command: python lane-evidence/compliance/validate-g1-source-envelope-canon-review.py > lane-evidence/compliance/g1-source-envelope-canon-review-validation-run.txt 2> lane-evidence/compliance/g1-source-envelope-canon-review-validation-stderr-run.txt',
     f"g1 source-envelope review validation observed exit code: {read_exit('g1-source-envelope-canon-review-validation-exit.txt')}",
+    'v5 oracle-manifest wiring currentness command series: recorded with exact commands in lane-evidence/compliance/v5-oracle-manifest-wiring-currentness-2026-12-17.txt',
+    f"v5 oracle-manifest wiring currentness observed exit code: {read_exit('v5-oracle-manifest-wiring-currentness-exit.txt')}",
+    'v5 oracle-manifest wiring probe command: python lane-evidence/compliance/probe-v5-oracle-manifest-wiring.py > lane-evidence/compliance/v5-oracle-manifest-wiring-probe-run.txt 2> lane-evidence/compliance/v5-oracle-manifest-wiring-probe-stderr.txt',
+    f"v5 oracle-manifest wiring probe observed exit code: {read_exit('v5-oracle-manifest-wiring-probe-exit.txt')}",
+    'v5 oracle-manifest wiring review validation command: python lane-evidence/compliance/validate-v5-oracle-manifest-wiring-review.py > lane-evidence/compliance/v5-oracle-manifest-wiring-review-validation-run.txt 2> lane-evidence/compliance/v5-oracle-manifest-wiring-review-validation-stderr-run.txt',
+    f"v5 oracle-manifest wiring review validation observed exit code: {read_exit('v5-oracle-manifest-wiring-review-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]

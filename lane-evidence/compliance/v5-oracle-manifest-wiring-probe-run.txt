@@ -1,0 +1,61 @@
+V5 oracle-manifest wiring compliance probe
+confidential values are not emitted; only control labels, counts, approved hashes, and structural facts are reported
+checks_passed: 55
+checks_failed: 0
+
+PASS: QA wiring proposal exists
+PASS: QA wiring patch exists
+PASS: QA validation artifact exists
+PASS: proposal says patch is not landed
+PASS: proposal frames patch as freeze-compliant batch input only
+PASS: proposal cites compliance canonical manifest sha
+PASS: proposal scopes approval to synthetic-validation oracle identity only
+PASS: proposal states manifest alone is inert without machinery
+PASS: proposal requires governed batch/independent review
+PASS: wiring patch canonical LF sha256 exact — 462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb
+PASS: wiring patch canonical byte length exact — 1438
+PASS: wiring patch line count exact — 34
+PASS: wiring patch targets exactly product oracle manifest path — tests/fixtures/v5/oracle-manifest.json
+PASS: wiring patch does not touch machinery source files
+PASS: wiring patch does not touch app/lib/db/legal surfaces
+PASS: wiring patch declares expected canonical blob id
+PASS: patch added-line reconstruction exists
+PASS: patch reconstruction exactly matches compliance manifest bytes
+PASS: patch reconstruction canonical sha/bytes exact
+PASS: compliance manifest canonical sha/bytes exact
+PASS: compliance manifest parses as JSON
+PASS: manifest schema/version/approval exact
+PASS: manifest has exactly two pinned oracle documents
+PASS: manifest approval owner is narrowly scoped
+PASS: manifest initial supersession lineage explicit empty
+PASS: machinery patch canonical sha exact — 1674963678e2d04964c8a874b54080dd9f6a8c461923798b4b2b46ffaac33bef
+PASS: machinery patch recognizes product manifest candidate path
+PASS: machinery patch implements required-manifest mode
+PASS: machinery patch implements manifest-version pinning
+PASS: machinery patch implements oracle sha mismatch fail-closed
+PASS: machinery patch implements oracle byteLength mismatch fail-closed
+PASS: machinery patch implements manifest version mismatch fail-closed
+PASS: wiring patch apply-check passes at reviewed tree
+PASS: machinery patch apply-check passes at reviewed tree
+PASS: combined machinery+wiring apply-check passes at reviewed tree
+PASS: product oracle manifest target absent on integration
+PASS: QA composition base is ancestor of reviewed head
+PASS: QA machine validation artifact parses
+PASS: QA artifact says exact canonical copy
+PASS: QA artifact records composition typecheck pass
+PASS: QA artifact records harness 19/19 pass
+PASS: QA artifact records required-mode validation pass
+PASS: QA artifact records wrong-version negative control
+PASS: QA artifact does not claim domain handlers
+PASS: Gino corroborates exact digest concordance
+PASS: Gino limits satisfaction to approval-chain level
+PASS: prior compliance review requires exact landing and post-landing validation
+PASS: prior compliance review identifies product manifest path
+PASS: wiring patch copies no long confidential oracle lines/descriptions — hits=0
+PASS: currentness command 1 verifies V5 fixture harness/helper controlled scope
+PASS: currentness command 2 verifies product oracle-manifest target absent
+PASS: currentness command 3 verifies contract-generation controlled scope
+PASS: currentness command 4 verifies controlled legal-package scope
+PASS: mechanical currentness scan exit zero
+PASS: currentness notes wiring remains unlanded batch input
+
