@@ -97,3 +97,7 @@ Security-reviewer is now active in-fabric at `8c5e8968` and is the best availabl
 3. **Synthetic-estate exact-unit second/security review** — sweep v2 `cf9ab0dc27b51a816938cf16c3e48f0faaf44c2574489172e9f4905620937431` + matrix re-pin `f4d36048c03498be942895908606338515869574b7c47cd38376a05dda0dca13` + Gate-C registry re-pin `d2b7684f06cbf67593b70259ac8c07964cfbeee55a6128f0efcfb8373683f2f6`. Pluto exact-unit PASS `82d79d9d` exists but is strictly atomic with hash-only Gate-C matching. Focus on your pin condition (e): structural fail-closed estate resolution, negative-control legitimacy, atomicity, and whether final restrictions are sufficient.
 
 No product/script/test landing is requested or authorized. Lane-evidence verdicts only. Do not wake local lanes; owner-directed pause remains in force.
+
+## 2026-12-17 20:55 UTC — Pluto synthetic-email structural validator assignment
+
+Security RELAY116 reported cloud lanes idle-awaiting and recommended resuming batch evidence. Noe assigned Pluto the evidence-only synthetic-email estate validator structural correction. Acceptance boundary: class-wide fail-closed non-`example.invalid` literal handling; no fixed line-distance insert/update context as detection gate; unclassifiable literals violate by default unless exactly machine-classified; preserve exact negative-control probes; include Noe multiline `insert into users` positive control; validate exact sweep-v2+companion composition; publish patch/proposal/validation under `lane-evidence/pluto/`. No landing authorization; dual independent PASS still required.
