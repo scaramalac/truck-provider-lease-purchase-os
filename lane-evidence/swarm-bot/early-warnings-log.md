@@ -778,3 +778,10 @@
 ## 2026-12-17T19:42:02.406Z
 - WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-17T19:21:23.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-17T19:20:04.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-17T19:47:24.745Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-17T19:26:17.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 24m, last activity 2026-12-17T19:23:22.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-17T19:27:07.000Z; assignment: V5 conformance review
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-17T19:24:51.000Z; assignment: Traceability union repair plus architecture current-state documentation
