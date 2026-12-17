@@ -48,3 +48,23 @@ Then these artifacts applied in order, each `git apply --check` + forward apply 
 3. The settlement matrix line re-pin companion is mandatory in this composition. Without it, the matrix fails with correction-action call-site/dynamic-exception drift. The Gate-C registry synthetic-email re-pin companion is also mandatory when sweep+hash-only compose: without it, nine exact SQL hash registrations become stale/unmatched.
 4. Technical Writer documentation changes landed after the approximate base; they do not overlap the patch surfaces mechanically, but final exact-tree validation must use the true final base.
 5. `npm run validate:gate-c-scan` is meaningful only against a generated exact immutable implementation worktree artifact and expected commit. The scratch archive is not a git commit/worktree, so its default no-input failure mode is methodological non-evidence and was not counted as a product failure. Final staging must run the real generator/validator path exactly.
+
+---
+
+## 19:56 UTC — exact 13-patch clean rehearsal supersedes the approximate rehearsal above
+
+Base: exact integration tip `ea66d26fe593cad2c969c860f699c4f0933e0a39` (`coordination: expand synthetic review unit`). This remains scratch rehearsal evidence only: not staging, not composed-tree dual-PASS, not landing authorization, and not exact final-candidate validation because the final base may advance and independent review gates remain open.
+
+A clean `git archive` scratch tree was constructed from that exact tip. Local cloud-VM `.env`/`.env.operations` bytes were copied only into scratch for DB-backed focused tests; they were not printed or committed. The immutable Gate-C artifact was restored first and verified at sha256 `dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5`.
+
+All 13 artifacts were extracted from canonical git blobs. Every artifact sha256 matched the table above exactly; every artifact passed `git apply --check` and forward apply in the listed order.
+
+Results on the clean composed scratch tree:
+
+- focused combined suite (`nonproduction-fixture-db`, `gate-c-parameter-matrix`, `rc-g24-uat-rollup`, `gate-c-scan-validation`): **PASS, 102/102**;
+- `npm run typecheck`: PASS, exit 0;
+- `npm run validate:migration-list`: PASS, dynamic reconciliation conformant, 244 migrations, manifest sha256 `aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81`;
+- `npm run scan:evidence-dependencies`: PASS, schema `product-evidence-dependency-scan/v2`, `findingCount: 0`;
+- active-surface scan in `app/ lib/ db/ scripts/ tests/`: zero `truckprovider.com`, zero `@synthetic.test`.
+
+This closes the two previously missed composition interactions in scratch: settlement matrix line pins and the nine Gate-C exact SQL hash registrations. It still does not close independent review, final exact-SHA heavy validation, exact pack collection, interference witnesses, binding-run evidence, or Pluto's final GM-R3 exact-tree audit.
