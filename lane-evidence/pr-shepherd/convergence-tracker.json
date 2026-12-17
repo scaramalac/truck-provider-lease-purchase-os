@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T11:37:57Z",
+  "generatedAt": "2026-12-17T12:04:53Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "bf44e71e7e07b0a590868ab272d917b3df5f9597",
+    "originIntegration": "d6cbe5315d39d5f8cb90a35daae18cddb1c907a0",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,7 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/migration-lf-doctrine-ruling-2026-12-17.md",
       "lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md",
       "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "lane-evidence/cto/revert-forward-enforcement-clarification-2026-12-17.md",
@@ -64,7 +65,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "Batch-readiness per PAT delta16: SE-R3 emission machinery DOUBLE-PASSed (Viktor+PAT); FM-V1/V2 forgery channel CLOSED and re-verified (Viktor 15/15, PoCs refuse); IVC-R9..R11 triple coverage (Pluto+Angel+Alva second PASSes, cleanup-surfacing nonblocking). Remaining batch inputs: scanner v16 bounded-grammar design per new CTO doctrine, witness hardening, 59150cb4 byte-restore, scan-373 text (input prepared), settlement disposition, LF canon doctrine ruling, email sweep, RT-G24V-01 disposition. Freeze held through entire residual-closure campaign."
+      "batchAdjudication": "Batch state per Noe queue refresh and PAT delta16: SE-R3 emission machinery REVIEW-COMPLETE (first fully-passed batch item, Viktor+PAT); FM-V1/V2 closed (Viktor 15/15, Angel reproduced on landed bytes); IVC-R9..R11 triple-coverage batch-eligible; migration LF doctrine RATIFIED by CTO 99ec9fc8 (normalize-once canonical LF, fail-closed certification surfaces) - LF candidate still needs CR/mixed-ending controls + second PASS; scan-373 text correction staged (e533b5cd) awaiting semantic adjudication; scanner v16 bounded-grammar candidate FAILed by Pluto on containment boundary - iteration continues; witness hardening, byte-restore, settlement disposition, email sweep, RT-G24V-01 remain."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -89,7 +90,7 @@
       },
       {
         "item": "migration-list governance CI wiring",
-        "status": "QA review-ready patch packaged but not landed: wires validate:migration-list fail-closed CI step and deterministic sync manifest into release evidence; requires freeze-exemption classification and independent pre-landing PASS [HARD FREEZE: queued for batch landing, no direct integration landings]",
+        "status": "[HARD FREEZE: batch candidate] CI Doctor PASSed migration-list CI wiring candidate; migration LF canonicality doctrine now RATIFIED by CTO 99ec9fc8 (normalize-once, identical canonical bytes to execution+hashing, fail-closed certification surfaces, lone-CR/mixed-ending refuse); LF candidate 40ccf610 doctrine blocker disposed but still needs CR/mixed-ending/multiline controls, cross-surface parity, second independent PASS before batch inclusion",
         "blocks": "exact final-candidate CI cannot execute and preserve dynamic migration-list governance evidence until the approved wiring lands"
       },
       {
@@ -99,12 +100,12 @@
       },
       {
         "item": "Gate-C arrangement-helper scanner residuals",
-        "status": "[HARD FREEZE: queued for batch landing] hash-only migration advancing: code-health independently PASS reviewed CI Doctor amended candidate 2c086a99 with replay, concurring with v1 FAIL and supersession; awaiting inclusion in batch. GM-R1/GM-R2 evasions and Metric 177121a regression repairs still pending",
+        "status": "[HARD FREEZE: batch candidate] hash-only sequencing resolved by CI Doctor; scan-373 text-correction candidate staged (sha256 e533b5cda229c661b250c10df89a42b78bc4ca41d45808b6595952b558f00ccf, users-as-control-plane justification per Security) awaiting semantic adjudication; GM-R3 matrix hardening candidate under CI Doctor review",
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
         "item": "product/evidence scanner v16 bounded-grammar design",
-        "status": "CTO ed476f81 ratified scanner acceptance boundary as doctrine: dataflow/shape-only scanning proven unsound; v16+ requires bounded evidence-input grammar or fail-closed construction; scanner revision that cannot state its accepted-input grammar in one paragraph fails review on that basis alone. v14/v15 superseded by this doctrine; design work continues off-branch",
+        "status": "v16 bounded-grammar candidate canonized at 2631747d (sha256 95940e832517b2b8d35a9e3d574859ce7259a8a0db2995ef6f7bc4841124be2f) implementing CTO grammar-first doctrine, then FAILed by Pluto (3df949b3) on containment boundary; iteration continues off-branch per adversarial design; nothing lands except via batch",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -183,21 +184,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T11:37:57Z",
+      "generatedAt": "2026-12-17T12:04:53Z",
       "allNineObservedOpen": true,
       "states": {
-        "72": "OPEN",
-        "132": "OPEN",
-        "136": "OPEN",
         "105": "OPEN",
-        "44": "OPEN",
-        "42": "OPEN",
-        "114": "OPEN",
+        "132": "OPEN",
         "77": "OPEN",
-        "55": "OPEN"
+        "136": "OPEN",
+        "72": "OPEN",
+        "114": "OPEN",
+        "55": "OPEN",
+        "42": "OPEN",
+        "44": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "New CTO scanner-boundary-and-freeze-scope ruling contains no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
+      "note": "New CTO migration-lf-doctrine ruling contains no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {

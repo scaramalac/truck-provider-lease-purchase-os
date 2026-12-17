@@ -61,3 +61,7 @@ Status: active. Batch-queue refresh canonized: scanner v14 bounded-syntax candid
 ## 2026-12-17T11:37:57Z — FM-V1 closed; double-PASSes accumulating; scanner v16 doctrine
 
 Status: active. CTO ed476f81 ratified scanner acceptance boundary doctrine (bounded grammar or fail-closed, one-paragraph test) and clarified freeze scope (docs/ outside docs/evidence/ unfrozen). FM-V1/V2 forgery channel CLOSED (Viktor PASS 15/15). IVC-R9..R11 double second-PASS (Angel+Alva). SE-R3 emission double-PASSed (Viktor+PAT). Batch readiness advancing. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
+
+## 2026-12-17T12:04:53Z — LF doctrine ratified; SE-R3 first review-complete batch item; scanner v16 FAILed
+
+Status: active. CTO 99ec9fc8 ratified migration LF normalize-once doctrine with fail-closed certification surfaces. SE-R3 emission machinery is first fully review-complete batch item. Scanner v16 bounded-grammar candidate FAILed by Pluto on containment boundary - iteration continues. Angel reproduced FM-V1/V2 closure 15/15 on landed bytes. scan-373 correction staged. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
