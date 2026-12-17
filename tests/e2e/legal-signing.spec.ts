@@ -31,10 +31,19 @@ async function signIn(page: Page, email: string, destination: RegExp) {
   await page.waitForURL(destination);
 }
 
-async function completeAffirmativeForm(page: Page, typedName: string, packageIntentName = 'packageIntent') {
-  await page.locator('input[name="typedLegalName"]').first().fill(typedName);
-  await page.locator(`input[name="${packageIntentName}"]`).first().check();
-  await page.locator('input[name="identityAssertion"]').first().check();
+async function completeAffirmativeForm(form: ReturnType<Page['locator']>, typedName: string, packageIntentName = 'packageIntent') {
+  await form.locator('input[name="typedLegalName"]').fill(typedName);
+  await form.locator(`input[name="${packageIntentName}"]`).check();
+  await form.locator('input[name="identityAssertion"]').check();
+}
+
+async function contractorRecipientId(workflowInstanceId: string) {
+  const recipient = await systemDb(async (db) => db.query<{ id: string }>(
+    `select ser.id from signature_envelope_recipients ser join signature_envelopes se on se.id=ser.signature_envelope_id and se.organization_id=ser.organization_id
+      where se.workflow_instance_id=$1 and ser.recipient_role='contractor' order by se.created_at desc limit 1`,
+    [workflowInstanceId]
+  ));
+  return recipient.rows[0]!.id;
 }
 
 test('synthetic signing wizard completes contractor signature and carrier countersignature with execution evidence', async ({ browser }: { browser: Browser }) => {
@@ -69,15 +78,17 @@ test('synthetic signing wizard completes contractor signature and carrier counte
   await expect(managementPage).toHaveURL(new RegExp(`/legal-workflows/${fixture.workflow_instance_id}`));
   await expect(managementPage.getByText(/1\/2 signers|0\/2 signers/).first()).toBeVisible();
 
+  const recipientId = await contractorRecipientId(fixture.workflow_instance_id);
   await contractorPage.goto('/portal/agreements');
   await expect(contractorPage.getByRole('heading', { name: 'Synthetic signing packages' })).toBeVisible();
-  await completeAffirmativeForm(contractorPage, 'Synthetic Contractor Signer');
-  await contractorPage.getByRole('button', { name: 'Review and sign synthetic package' }).first().click();
+  const signingForm = contractorPage.locator(`form:has(input[name="signatureEnvelopeRecipientId"][value="${recipientId}"])`);
+  await completeAffirmativeForm(signingForm, 'Synthetic Contractor Signer');
+  await signingForm.getByRole('button', { name: 'Review and sign synthetic package' }).click();
   await expect(contractorPage).toHaveURL(/\/portal\/agreements\/sign\//);
   await expect(contractorPage.getByRole('heading', { name: 'Review and sign package' })).toBeVisible();
   await expect(contractorPage.getByText('TP-LP-001').first()).toBeVisible();
   await expect(contractorPage.getByText('not production execution').first()).toBeVisible();
-  await completeAffirmativeForm(contractorPage, 'Synthetic Contractor Signer', 'signatureIntent');
+  await completeAffirmativeForm(contractorPage.locator('form:has(input[name="signatureIntent"])').first(), 'Synthetic Contractor Signer', 'signatureIntent');
   await contractorPage.getByRole('button', { name: 'Sign synthetic package' }).click();
   await expect(contractorPage).toHaveURL(/\/portal\/agreements$/);
   await expect(contractorPage.getByText('you: signed').first()).toBeVisible();
@@ -85,11 +96,11 @@ test('synthetic signing wizard completes contractor signature and carrier counte
 
   await managementPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
   await expect(managementPage.getByText(/carrier: (created|invited)/).first()).toBeVisible();
-  await completeAffirmativeForm(managementPage, 'Synthetic Carrier Countersigner');
+  await completeAffirmativeForm(managementPage.locator('form:has(input[name="packageIntent"])').first(), 'Synthetic Carrier Countersigner');
   await managementPage.getByRole('button', { name: 'Begin carrier countersignature' }).click();
   await expect(managementPage).toHaveURL(/\/legal-workflows\/sign\//);
   await expect(managementPage.getByRole('heading', { name: 'Carrier countersignature review' })).toBeVisible();
-  await completeAffirmativeForm(managementPage, 'Synthetic Carrier Countersigner', 'signatureIntent');
+  await completeAffirmativeForm(managementPage.locator('form:has(input[name="signatureIntent"])').first(), 'Synthetic Carrier Countersigner', 'signatureIntent');
   await managementPage.getByRole('button', { name: 'Countersign synthetic package' }).click();
   await expect(managementPage).toHaveURL(new RegExp(`/legal-workflows/${fixture.workflow_instance_id}`));
   await expect(managementPage.getByText('2/2 signers').first()).toBeVisible();
@@ -112,4 +123,86 @@ test('synthetic signing wizard completes contractor signature and carrier counte
   await expect(contractorPage.getByText('executed copy delivered').first()).toBeVisible();
   await contractorContext.close();
   await managementContext.close();
+});
+
+test('contractor decline creates an explicit terminal synthetic lifecycle outcome', async ({ browser }: { browser: Browser }) => {
+  test.setTimeout(180000);
+  const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
+  const ownerEmail = 'info@truckprovider.com';
+  const fixture = await systemDb(async (db) => {
+    const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+    return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
+  });
+  const contractorContext = await browser.newContext();
+  const contractorPage = await contractorContext.newPage();
+  await signIn(contractorPage, contractorEmail, /portal/);
+  await contractorPage.goto('/portal/agreements');
+  if (await contractorPage.getByRole('heading', { name: 'Electronic signature consent' }).isVisible().catch(() => false)) {
+    await contractorPage.locator('input[name="typedLegalName"]').fill('Synthetic Contractor Signer');
+    await contractorPage.locator('input[name="electronicConsent"]').check();
+    await contractorPage.locator('input[name="signatureIntent"]').check();
+    await contractorPage.locator('input[name="identityAssertion"]').check();
+    await contractorPage.getByRole('button', { name: 'Record consent' }).click();
+  }
+  const managementContext = await browser.newContext();
+  const managementPage = await managementContext.newPage();
+  await signIn(managementPage, ownerEmail, /dashboard/);
+  await managementPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
+  await managementPage.locator('input[name="syntheticReadinessAcknowledgment"]').check();
+  await managementPage.getByRole('button', { name: 'Prepare synthetic signing package' }).click();
+  await expect(managementPage).toHaveURL(new RegExp(`/legal-workflows/${fixture.workflow_instance_id}`));
+  await expect(managementPage.getByText(/0\/2 signers|1\/2 signers/).first()).toBeVisible();
+  const recipientId = await contractorRecipientId(fixture.workflow_instance_id);
+  await contractorPage.goto('/portal/agreements');
+  const signingForm = contractorPage.locator(`form:has(input[name="signatureEnvelopeRecipientId"][value="${recipientId}"])`);
+  await completeAffirmativeForm(signingForm, 'Synthetic Contractor Signer');
+  await signingForm.getByRole('button', { name: 'Review and sign synthetic package' }).click();
+  await expect(contractorPage).toHaveURL(/\/portal\/agreements\/sign\//);
+  await contractorPage.locator('textarea[name="declineReason"]').fill('Synthetic test decline: package requires correction before signing.');
+  await contractorPage.getByRole('button', { name: 'Decline package' }).click();
+  await expect(contractorPage).toHaveURL(/\/portal\/agreements/);
+  await expect(contractorPage.getByText('declined').first()).toBeVisible();
+  const state = await systemDb(async (db) => db.query<{ declined_envelopes: string; declined_documents: string }>(
+    `select count(distinct se.id)::text declined_envelopes,count(distinct rdi.id)::text declined_documents
+       from signature_envelopes se join signature_envelope_documents sed on sed.signature_envelope_id=se.id and sed.organization_id=se.organization_id
+       join legal_required_document_instances rdi on rdi.id=sed.required_document_instance_id and rdi.organization_id=sed.organization_id
+      where se.workflow_instance_id=$1 and se.status='declined' and rdi.state='declined'`,
+    [fixture.workflow_instance_id]
+  ));
+  expect(Number(state.rows[0]!.declined_envelopes)).toBeGreaterThan(0);
+  expect(Number(state.rows[0]!.declined_documents)).toBeGreaterThan(0);
+  await contractorContext.close();
+  await managementContext.close();
+});
+
+test('manual wet-signature evidence requires review before lifecycle completion evidence', async ({ browser }: { browser: Browser }) => {
+  test.setTimeout(120000);
+  const ownerEmail = 'info@truckprovider.com';
+  const fixture = await systemDb(async (db) => {
+    const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+    return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail: 'synthetic.performance.contractor1@example.invalid' });
+  });
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await signIn(page, ownerEmail, /dashboard/);
+  await page.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
+  await expect(page.getByRole('heading', { name: 'Manual, wet-signature and notarization fallback' })).toBeVisible();
+  await page.locator('select[name="requiredDocumentInstanceId"]').selectOption(fixture.required_document_instance_id);
+  await page.locator('select[name="executionMethod"]').selectOption('wet_signature');
+  await page.locator('input[name="manualExecutionFile"]').setInputFiles({ name: 'wet-signed.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n% synthetic wet signature evidence\n') });
+  await page.getByRole('button', { name: 'Submit manual evidence' }).click();
+  await expect(page).toHaveURL(new RegExp(`/legal-workflows/${fixture.workflow_instance_id}`));
+  await expect(page.getByText('pending review').first()).toBeVisible();
+  await page.locator('input[name="verificationNotes"]').fill('Rendered synthetic hash and scan evidence verified.');
+  await page.getByRole('button', { name: 'Verify manual execution' }).click();
+  await expect(page.getByText('verified').first()).toBeVisible();
+  const evidence = await systemDb(async (db) => db.query<{ state: string; execution_method: string; delivered: string }>(
+    `select rdi.state,eld.execution_method,
+      (select count(*)::text from legal_document_delivery_records d where d.organization_id=eld.organization_id and d.executed_legal_document_id=eld.id and d.status='delivered') delivered
+       from legal_required_document_instances rdi join executed_legal_documents eld on eld.required_document_instance_id=rdi.id and eld.organization_id=rdi.organization_id
+      where rdi.id=$1 order by eld.created_at desc limit 1`,
+    [fixture.required_document_instance_id]
+  ));
+  expect(evidence.rows[0]).toMatchObject({ state: 'executed_copy_delivered', execution_method: 'wet_signature', delivered: '2' });
+  await context.close();
 });
