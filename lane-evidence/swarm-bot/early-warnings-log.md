@@ -50,3 +50,10 @@
 - WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-17T08:06:04.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-17T08:33:34.017Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-17T08:13:04.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-17T08:12:05.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-17T08:12:13.000Z; assignment: Independent wave verification; note stale heavy-green caveat

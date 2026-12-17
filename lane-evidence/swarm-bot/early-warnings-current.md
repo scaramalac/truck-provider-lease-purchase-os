@@ -1,12 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-17T08:28:22.571Z)
+# SWARM BOT early warnings — current (2026-12-17T08:33:34.017Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-17T08:06:59.000Z |
-| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-17T08:06:04.000Z |
-| critical | security-reviewer | no-signal | 1h 53m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-17T08:13:04.000Z |
+| warning | cto | idle | 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:12:05.000Z |
+| critical | security-reviewer | no-signal | 1h 58m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-17T08:12:13.000Z |
 
 ## Freeze-window warnings
 - **critical** de97367 touched product-runtime-touch during active freeze without detected ratification: release-tester: first real probe executors — provenance, surface separation, harness input presence
