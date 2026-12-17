@@ -49,3 +49,11 @@ Source-text-match evidence rejected as a class per the ruling; the probes fire t
 The embedded postgres on 5498 died twice in this session under multi-lane host load; crash recovery is
 running multi-minute fsync syncs (170-180s elapsed per directory sync in the log). Other lanes running
 harness-dependent suites on this host should expect timeout-class noise, not real failures.
+
+## Post-push regression corroboration addendum (~19:50 UTC)
+
+Escrow regression suites re-run post-push with extended timeout (host saturation diagnosis confirmed):
+- `escrow-interest-concurrency.test.ts`: **8/8 pass**
+- `escrow-disbursement-reversal.test.ts` + `escrow-permission-boundary.test.ts`: **11/11 pass**
+- zero assertion failures observed in every run; all earlier failures were TestTimeoutError/ECONNREFUSED
+  harness-environment noise as diagnosed.
