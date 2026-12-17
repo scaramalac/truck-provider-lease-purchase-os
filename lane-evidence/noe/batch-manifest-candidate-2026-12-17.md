@@ -98,3 +98,7 @@ CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-
 CTO `92b0dc2b` disposes RT-G24V-01: waiver is rejected and repair is required before the binding RC run. Repair must use canon/hash-bound applicability derivation from the same eg-meta bytes consumed by the binding run, include production-path fail/pass positive controls, and make compound-effect mapping part of the hash-bound applicability input. Prefer current-batch inclusion if composition has not frozen; otherwise next batch with binding execution gated.
 
 Scanner note: v18-v23 were superseded before approval. v24 (`da941f8baa7c5205216c53e826f2450d110afa0cfb78487c7036c1a26f88c4d4`, evidence commit `b22dd97d`) is the current scanner/witness batch candidate pending Pluto/independent review. If synthetic-email sweep joins the same batch, scanner e2e allowance hashes must be adjudicated on final assembled bytes rather than refreshed prematurely.
+
+## 18:57 UTC ARMAN-CN-4 first PASS / migration-list reviewer update
+
+Pluto first independent exact-bytes review of ARMAN-CN-4 v2 is PASS for patch-level batch inclusion, canon `14488a0f`: compositional-only database-name validation, exact pin/runtag binding, legacy genuine-prefix rejection, 50/50 baseline plus adversarial probes. It is binding-path-critical but still requires second independent PASS and composed-tree dual-PASS. Migration-list second PASS is reassigned from unclaimed Alva to available Pluto to avoid idle capacity and duplicate review.

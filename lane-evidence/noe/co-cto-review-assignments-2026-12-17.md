@@ -37,3 +37,7 @@ Angel retains migration-list second-PASS assignment. CI Doctor retains combined 
 ## 18:46 UTC narrow ARMAN-CN-4 repair review assignment
 
 Noe implemented Viktor's ARMAN-CN-4 residual as evidence-only patch `lane-evidence/noe/rc-rollup-compositional-dbname-repair-2026-12-17.patch`, sha256 `641e850102e1a64a7046b642222a89721bde079b0b377ee770611f9b19a1e025`. Because Noe authored the patch, Noe cannot close review. **SUPERSEDED BEFORE REVIEW by CTO ruling:** do not review v1. CTO requires exactly the compositional generator shapes, no wider, so v2 removes all legacy admission. Assign Angel first independent review of v2 artifact `lane-evidence/noe/rc-rollup-compositional-dbname-repair-v2-2026-12-17.patch`, sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb`; CI Doctor may perform second independent review after current Atlas/sweep claims clear. Claim before execution; no duplicate claims.
+
+## 18:57 UTC migration-list reassignment narrowing
+
+Alva has not claimed the 18:43 migration-list second-PASS reassignment and remains occupied with synthetic-email sweep evidence. To avoid duplicate work and use available reviewer capacity, migration-list second PASS is reassigned to Pluto effective immediately. Alva should not start migration-list review unless Pluto explicitly declines. Exact artifact remains `lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch`, sha256 `610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56`.
