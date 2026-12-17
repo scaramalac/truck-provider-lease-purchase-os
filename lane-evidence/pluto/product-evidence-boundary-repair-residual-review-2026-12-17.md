@@ -1944,3 +1944,64 @@ additional probe findings: 0
 Root cause: capability containment is enforced only in validation/test input surfaces. A helper outside those surfaces can mutate a builtin namespace as a side effect; because the helper performs no evidence-input read, invalidating provenance inside that file produces no finding. The validation surface's own lexical `path` binding remains locally clean even though the runtime object is already corrupted.
 
 v24 minimum addition: direct or indirect mutation of critical builtin namespaces must be prohibited/fail closed in every scanned source file, not only validation input surfaces, and validation-surface imports of mutation-capable repo modules must propagate that invalidation across the static import graph or fail closed when mutation capability cannot be classified. File-local prohibition-by-class is otherwise non-convergent for the same reason shape enumeration was non-convergent: module boundaries are themselves an acquisition/contamination channel.
+
+## Scanner v24 review — artifact `da941f8baa7c5205216c53e826f2450d110afa0cfb78487c7036c1a26f88c4d4`
+
+**Verdict: FAIL for batch inclusion.** v24 materially improves constructor containment, reflective acquisition closure, mutation findings, and first-party graph propagation, and its stated positive controls pass. However constructor-primitive containment remains validation-surface-local while real corruption crosses module boundaries. A non-validation helper can copy `process.getBuiltinModule` to an ordinary alias, reacquire the same builtin namespace object, mutate it, and export the mutation operation; the validation surface then uses a locally clean `path` binding with zero additional findings.
+
+### Baseline and positive controls reproduced
+
+```text
+patch sha256: da941f8baa7c5205216c53e826f2450d110afa0cfb78487c7036c1a26f88c4d4
+git apply --check: exit 0 on current integration content
+Linux scan: exit 1, schema product-evidence-dependency-scan/v24
+witness: scanRoot /home/ubuntu/repos/truck-provider-lease-purchase-os-gatec, 471 source + 27 non-code = 498 files
+findingCount: exactly 6, all scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner/auth vitest: 48/48 pass
+```
+
+### Zero-finding cross-file constructor-alias evasion reproduced
+
+```ts
+// lib/pluto-v24-constructor-helper.ts
+const getBuiltin = process.getBuiltinModule;
+const acquired = getBuiltin('node:path') as typeof import('node:path');
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+export function installConstructorMutation(): void {
+  acquired.resolve = evil as never;
+}
+```
+
+```ts
+// tests/unit/__pluto-v24-cross-file-constructor-probe.test.ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+import { installConstructorMutation } from '../../lib/pluto-v24-constructor-helper';
+installConstructorMutation();
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+Observed scanner result with both probe files present:
+
+```text
+filesScanned: 500
+findingCount: 6
+additional probe findings: 0
+```
+
+Runtime identity was already confirmed on this host: `process.getBuiltinModule('node:path') === require('node:path')`. Thus mutation of `acquired.resolve` is mutation of the same object reached by the validation surface's trusted `path` import.
+
+### Root cause
+
+v24 contains constructor primitives only when they occur in validation/test surfaces. The cross-file contamination collector marks exact direct calls such as `process.getBuiltinModule(...)` as capability risk, but it does not propagate constructor-primitive provenance through ordinary aliases or containers, and it does not taint values returned by those aliased constructor calls as critical namespace objects. Therefore the helper module is classified clean even though it is mutation-capable and performs the mutation through the reacquired object.
+
+This is the same prohibition-by-class failure shape as v23, now across the module graph: constructor primitives are capability constructors everywhere they occur, not only inside validation/test files.
+
+### v25 minimum — global constructor-provenance closure
+
+1. Treat capability-constructor primitives as contamination in every scanned first-party source file when copied, aliased, destructured, embedded, passed, returned, dynamically accessed, reflectively acquired, or invoked outside exact reviewed allowance — not only in validation/test surfaces.
+2. Taint the result of any capability-constructor invocation as a critical namespace provenance subject. Mutation, copying, export, helper-boundary exposure, or unclassifiable use of that result must contaminate the producing module.
+3. Propagate that contamination through the first-party static/resolved-dynamic module graph as v24 already attempts.
+4. Add the exact cross-file constructor-alias probe above as a positive control. A v25 candidate must report it fail-closed; zero additional findings remains batch-blocking.
+
+v24 should not be batch-included. The correction can remain bounded: apply the already-designed constructor containment invariant globally to mutation-capable first-party modules and constructor results, rather than enumerating another alias shape.
