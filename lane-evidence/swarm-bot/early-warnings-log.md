@@ -698,3 +698,7 @@
 
 ## 2026-12-17T17:51:57.853Z
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-17T17:31:04.000Z; assignment: unknown
+
+## 2026-12-17T17:57:35.768Z
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-17T17:36:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
