@@ -1,15 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-17T15:11:22.393Z)
+# SWARM BOT early warnings — current (2026-12-17T15:16:33.237Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-17T14:48:47.000Z |
-| warning | cto | idle | 1h 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T13:38:25.000Z |
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-17T14:50:32.000Z |
-| warning | pluto | idle | 58m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T14:13:06.000Z |
-| critical | security-reviewer | no-signal | 8h 36m | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | software-factory | idle | 46m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-17T14:24:50.000Z |
+| warning | cto | idle | 1h 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T13:38:25.000Z |
+| warning | pluto | idle | 1h 3m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T14:13:06.000Z |
+| critical | security-reviewer | no-signal | 8h 41m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
