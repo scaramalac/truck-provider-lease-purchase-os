@@ -109,3 +109,7 @@ Status: active. Scanner v24 prohibition-by-class package published, Pluto claime
 ## 2026-12-17T18:07:04Z — v24 witness-PASS/corpus-scope-FAIL; v25 iterated; v26 direction set
 
 Status: active. Viktor PASSed scanner v24 witness-scoped but Pluto FAILed on cross-file residual; CTO clarified prohibition corpus-wide detection file-local. v25 packaged and reviewed; v26 direction already defined (approved-member boundary). QA prepared email estate validator. Freeze 8.5h+ clean. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-17T18:36:41Z — v26 terminal iteration ruling + management directive ratified
+
+Status: active. MAJOR canon: management directive binding (permanent doctrine, decoupling assurance precondition, post-certification order pre-authorized, CoreStrata register). v26 terminal iteration under Pluto falsification review; batch-decoupling pre-authorized with assurance precondition. Email sweep v2 closing reviews. Live watch: all nine orphan PRs OPEN. No direct close authorization yet. No PRs closed or merged by this lane.
