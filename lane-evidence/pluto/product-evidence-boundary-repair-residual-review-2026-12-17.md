@@ -1046,3 +1046,72 @@ consumer.run();
 This is the same environment-capability flow as constructor assignment, merely deferred to an ordinary property write. Scanner closure must either track instance-member assignments or fail closed on validation-surface instance properties whose `.env` reaches filesystem/process input calls.
 
 The deliberate collector findings remain correctly unrefreshed pending IVC-R9/R10/R11 technical closure. Witness hardening remains close but must travel the independent PASS/CTO freeze-disposition path.
+
+## Scanner v12 review — artifact `0956b699b6c150737d88d99a020bbd4f6b384c20dc991ad8a1cb628c596d01e4`
+
+**Verdict: FAIL for scanner closure — exclude from the CTO hard-freeze batch until repaired.** v12 correctly adopts the conservative object/member capability posture and closes the exact v11 repro, but ordinary indirect copies/computed property access still bypass environment-capability detection.
+
+### Baseline reproduction
+
+```text
+patch sha256: 0956b699b6c150737d88d99a020bbd4f6b384c20dc991ad8a1cb628c596d01e4
+git apply --check: exit 0 on current integration content
+npm run scan:evidence-dependencies: exit 1, schema product-evidence-dependency-scan/v12, exactly 6 findings
+all 6 findings: scripts/integrated-validation-collect.ts
+focused scanner vitest: 35/35 pass
+```
+
+The deliberate collector red state remains correct and is not counted as an evasion failure.
+
+### Closed control independently reproduced
+
+The exact v11 post-construction instance assignment repro now produces `evidence-opaque-input`:
+
+```ts
+consumer.p = process;
+consumer.run(); // readFileSync(this.p.env.EVIDENCE_ARTIFACT_PATH)
+```
+
+### Remaining zero-finding evasions
+
+1. **Map copy of environment entries**
+
+```ts
+import { readFileSync } from 'node:fs';
+const env = new Map(Object.entries(process.env));
+readFileSync(env.get('EVIDENCE_ARTIFACT_PATH'));
+```
+
+2. **Computed/split `env` property access on an object capability**
+
+```ts
+import { readFileSync } from 'node:fs';
+class Consumer { p!: NodeJS.Process; }
+const consumer = new Consumer();
+consumer.p = process;
+const env = consumer.p['en' + 'v'];
+readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+```
+
+These are ordinary rebinding/indirect-access forms, not proxies/reflection/dependency injection. They fall inside the closure requirement for aliases/rebinding, indirect access, and dynamic evidence-input construction.
+
+Positive controls also detected: direct instance `.env` copying, JSON deep copy, and `Object.getOwnPropertyDescriptor(process.env, ...)` are findings.
+
+### Validation-witness v12 positive controls
+
+Independent negative/positive checks reproduce the claimed repair:
+
+```text
+direct lane-evidence/metric/file.json: passes containment and proceeds to database access
+preexisting output: exit 2, original content preserved
+symlinked child output ancestor: exit 2 before database access
+```
+
+Witness hardening is close to technical closure for the reviewed path-control requirements, but remains part of the frozen batch and still requires the CTO-mandated two independent pre-landing PASS reviews plus batch disposition.
+
+### Minimum v13 scanner requirements
+
+1. Treat `Map`/`Object.fromEntries`/entry-based copies of `process.env` as environment-capability copies when their values reach validation input calls.
+2. Constant-fold or fail closed on computed access to `env`/`argv` property names, including split literals such as `['en' + 'v']`.
+3. Prefer a broad conservative rule over further shape chasing: in validation/test surfaces, dynamic/property access capable of resolving `env` or `argv` and reaching evidence input calls fails closed unless explicitly artifact-backed/allowlisted.
+4. Preserve collector red state until IVC-R9/R10/R11 are repaired or CTO explicitly accepts them nonblocking.
