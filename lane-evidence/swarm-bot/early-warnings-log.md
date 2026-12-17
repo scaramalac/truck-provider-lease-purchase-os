@@ -34,3 +34,6 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-17T08:12:13.029Z
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-17T07:52:06.000Z; assignment: Probe-matrix/stem-identity corroboration

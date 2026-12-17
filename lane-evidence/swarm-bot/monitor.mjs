@@ -29,6 +29,7 @@ const STORAGE = join(REPO, '.storage', 'swarm-bot');
 const OUT_DIR = join(STORAGE, 'out');
 const STATE_PATH = join(STORAGE, 'monitor-state.json');
 const SESSIONS_DB = args.get('sessions-db') ?? join(process.env.APPDATA ?? '', 'devin', 'cli', 'sessions.db');
+const GIT_TIMEOUT_MS = Number(args.get('git-timeout-ms') ?? 45000);
 mkdirSync(OUT_DIR, { recursive: true });
 
 function git(gitArgs, options = {}) {
@@ -37,6 +38,7 @@ function git(gitArgs, options = {}) {
     maxBuffer: 64 * 1024 * 1024,
     input: options.input,
     stdio: ['pipe', 'pipe', 'pipe'],
+    timeout: options.timeout ?? GIT_TIMEOUT_MS,
     env: options.env ? { ...process.env, ...options.env } : process.env
   });
 }
@@ -200,14 +202,14 @@ function parseCommitLine(line) {
   return { at, sha, subject: subject.join('\t') };
 }
 function readCommitsSince(sinceIso) {
-  const out = tryGit(['log', REF, '--first-parent', `--since=${sinceIso}`, '--format=@%H%x1f%cI%x1f%s', '--name-only']);
+  const out = tryGit(['log', REF, '--first-parent', `--since=${sinceIso}`, '--format=@%H%x1f%cI%x1f%P%x1f%s', '--name-only']);
   const commits = [];
   let current = null;
   for (const raw of out.split('\n')) {
     const line = raw.trimEnd();
     if (line.startsWith('@')) {
-      const [sha, committedAt, ...subject] = line.slice(1).split('\x1f');
-      current = { sha, committedAt, subject: subject.join('\x1f'), files: [] };
+      const [sha, committedAt, parentsRaw, ...subject] = line.slice(1).split('\x1f');
+      current = { sha, committedAt, parents: (parentsRaw ?? '').split(' ').filter(Boolean), subject: subject.join('\x1f'), files: [] };
       commits.push(current);
     } else if (current && line.trim()) current.files.push(line.trim());
   }
@@ -225,6 +227,26 @@ function classifyCommit(commit) {
 function hashMatches(sha, prefixes) {
   const lower = sha.toLowerCase();
   return prefixes.some((p) => lower.startsWith(p.toLowerCase()) || p.toLowerCase().startsWith(lower));
+}
+const commitFilesCache = new Map();
+function filesForCommit(sha) {
+  if (commitFilesCache.has(sha)) return commitFilesCache.get(sha);
+  const files = tryGit(['show', '--format=', '--name-only', sha], { timeout: 10000 }).split('\n').map((l) => l.trim()).filter(Boolean);
+  commitFilesCache.set(sha, files);
+  return files;
+}
+const mergeSideProductCommitsCache = new Map();
+function mergeSideProductCommits(commit) {
+  if ((commit.parents ?? []).length < 2) return [];
+  if (mergeSideProductCommitsCache.has(commit.sha)) return mergeSideProductCommitsCache.get(commit.sha);
+  const firstParent = commit.parents[0];
+  const shas = tryGit(['log', '--no-merges', '--format=%H', `${firstParent}..${commit.sha}`], { timeout: 15000 }).split('\n').map((l) => l.trim()).filter(Boolean);
+  const productTouching = shas.filter((sha) => {
+    const files = filesForCommit(sha);
+    return files.some((f) => /^(app|lib|db|tests|scripts)\//.test(f) || f.startsWith('.github/'));
+  });
+  mergeSideProductCommitsCache.set(commit.sha, productTouching);
+  return productTouching;
 }
 function parseFreezeWindow(commits24h) {
   const ctoFiles = listFiles('lane-evidence/cto').filter((f) => f.endsWith('.md') && /freeze|re-pin|lift/i.test(f));
@@ -258,9 +280,11 @@ function parseFreezeWindow(commits24h) {
     const classification = classifyCommit(c);
     let freezeStatus = 'compliant';
     if (classification === 'product-runtime-touch' || classification === 'validation-surface-touch') {
-      if (hashMatches(c.sha, [...repairForward])) freezeStatus = 'procedural-violation-repair-forward';
-      else if (hashMatches(c.sha, [...conditionalRatified])) freezeStatus = 'conditional-ratified-procedure-violation';
-      else freezeStatus = hashMatches(c.sha, [...ratified]) ? 'ratified-exemption' : classification === 'product-runtime-touch' ? 'unratified-product-touch' : 'unratified-validation-touch';
+      const sideProductCommits = mergeSideProductCommits(c);
+      const sideAll = (hashes) => sideProductCommits.length > 0 && sideProductCommits.every((sha) => hashMatches(sha, hashes));
+      if (hashMatches(c.sha, [...repairForward]) || sideAll([...repairForward])) freezeStatus = 'procedural-violation-repair-forward';
+      else if (hashMatches(c.sha, [...conditionalRatified]) || sideAll([...conditionalRatified])) freezeStatus = 'conditional-ratified-procedure-violation';
+      else freezeStatus = (hashMatches(c.sha, [...ratified]) || sideAll([...ratified])) ? 'ratified-exemption' : classification === 'product-runtime-touch' ? 'unratified-product-touch' : 'unratified-validation-touch';
     }
     return {
       sha: c.sha,
@@ -540,16 +564,20 @@ function scanAndPublish(state) {
     }
     state.lanes[row.lane] = { state: row.state, lastActivity: row.lastActivity, updatedAt: report.generatedAt };
   }
+  const freezeAttentionKeys = [...(freezeWindow.unratifiedCommits ?? []), ...(freezeWindow.proceduralCommits ?? [])].map((c) => c.sha).sort();
+  const priorFreezeAttention = new Set(state.freezeAttentionKeys ?? []);
+  const newFreezeAttention = freezeAttentionKeys.filter((sha) => !priorFreezeAttention.has(sha));
+  state.freezeAttentionKeys = freezeAttentionKeys;
   const outputs = new Map();
   outputs.set(`${OUT_PREFIX}/lane-health.json`, `${JSON.stringify(report, null, 2)}\n`);
   outputs.set(`${OUT_PREFIX}/lane-health-latest.md`, buildMarkdown(report));
   outputs.set(`${OUT_PREFIX}/early-warnings-current.md`, buildWarningsMarkdown(report));
   const existingLog = gitShow(`${OUT_PREFIX}/early-warnings-log.md`) ?? '# SWARM BOT early-warning transition log\n';
   outputs.set(`${OUT_PREFIX}/early-warnings-log.md`, appendWarningLog(existingLog, report, transitions));
-  outputs.set(`${OUT_PREFIX}/monitor-state.json`, `${JSON.stringify({ generatedAt: report.generatedAt, lanes: state.lanes, publish: state.publish ?? {}, thresholds: report.thresholds, cadence: report.cadence }, null, 2)}\n`);
+  outputs.set(`${OUT_PREFIX}/monitor-state.json`, `${JSON.stringify({ generatedAt: report.generatedAt, lanes: state.lanes, publish: state.publish ?? {}, freezeAttentionKeys, thresholds: report.thresholds, cadence: report.cadence }, null, 2)}\n`);
   try { outputs.set(`${OUT_PREFIX}/monitor.mjs`, readFileSync(fileURLToPath(import.meta.url), 'utf8')); } catch {}
   writeStageOutputs(outputs);
-  const urgent = transitions.some((t) => t.to !== 'active' && t.severity !== 'info') || warnings.some((w) => w.kind === 'fleet');
+  const urgent = transitions.some((t) => t.to !== 'active' && t.severity !== 'info') || warnings.some((w) => w.kind === 'fleet') || newFreezeAttention.length > 0;
   const lastSuccess = Date.parse(state.publish?.lastSuccessAt ?? 0) || 0;
   const nextRetry = Date.parse(state.publish?.nextRetryAt ?? 0) || 0;
   const due = now - lastSuccess >= PUBLISH_INTERVAL_SECONDS * 1000;
@@ -578,18 +606,20 @@ function scanAndPublish(state) {
 function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 }
+function runCycle() {
+  try {
+    const result = scanAndPublish(readState());
+    console.log(JSON.stringify({ generatedAt: result.report.generatedAt, lanes: result.report.summary, warnings: result.report.warnings.length, transitions: result.transitions.length, publish: result.publishResult.status, freeze: result.report.freezeWindow.status }));
+  } catch (error) {
+    console.error(JSON.stringify({ at: iso(Date.now()), scanError: error?.message ?? String(error) }));
+  }
+}
 async function main() {
-  const first = scanAndPublish(readState());
-  console.log(JSON.stringify({ generatedAt: first.report.generatedAt, lanes: first.report.summary, warnings: first.report.warnings.length, transitions: first.transitions.length, publish: first.publishResult.status, freeze: first.report.freezeWindow.status }, null, 2));
+  runCycle();
   if (ONCE) return;
   while (true) {
     await sleep(INTERVAL_SECONDS * 1000);
-    try {
-      const result = scanAndPublish(readState());
-      console.log(JSON.stringify({ generatedAt: result.report.generatedAt, lanes: result.report.summary, warnings: result.report.warnings.length, transitions: result.transitions.length, publish: result.publishResult.status, freeze: result.report.freezeWindow.status }));
-    } catch (error) {
-      console.error(JSON.stringify({ at: iso(Date.now()), error: error?.message ?? String(error) }));
-    }
+    runCycle();
   }
 }
 main().catch((error) => {
