@@ -368,3 +368,7 @@
 - WARNING: `pluto` entered idle (was active), age 21m, last activity 2026-12-17T12:39:03.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-17T12:38:15.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-17T12:39:52.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T13:05:16.490Z
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
