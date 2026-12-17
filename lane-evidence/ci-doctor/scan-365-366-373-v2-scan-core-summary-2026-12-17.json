@@ -1,0 +1,483 @@
+{
+  "evaluation": {
+    "approved_runtime_lane_exact_target_access_count": 12,
+    "conformance_oracle_dml_count": 0,
+    "physical_wrapper_unproven_count": 0,
+    "post_behavior_evidence_in_migration_fixture_count": 0,
+    "runtime_exact_target_dml_count": 0,
+    "runtime_lane_exact_target_access_count": 12,
+    "sensitive_evidence_output_count": 0,
+    "sign_in_arrangement_secret_ciphertext_readback_count": 0,
+    "stale_or_unmatched_exemption_count": 0,
+    "unclassified_exact_target_access_count": 0,
+    "unjustified_target_free_migration_fixture_callback_count": 0,
+    "unresolved_interpolated_sql_count": 0,
+    "unresolved_sql_count": 0
+  },
+  "input": {
+    "implementation_tree_sha": "20b954020bbf4020f7781cdc26093eee346492b6",
+    "input_head_sha": "9730ff26bc9ebf3da07b9bbcbb57ad8c44b1ee68",
+    "scan_root_clean": false,
+    "scan_root_mode": "local-worktree",
+    "scanner_file_hashes": [
+      {
+        "file": "scripts/gate-c-evidence-scan.ts",
+        "sha256": "94ef4de55dce11c9b5ab14aa17b75bf00b4bca48f2034ab1de0c23338cd10441"
+      },
+      {
+        "file": "scripts/gate-c-evidence-registry.ts",
+        "sha256": "0a9890fe59e4cc6d32f8fcf3b462f671a3a472257d1814b7d41af1569c054fe8"
+      },
+      {
+        "file": "scripts/gate-c-positive-controls.ts",
+        "sha256": "41322d3e900b82613f03fd60de75310264ffb4a962be064b136783708bb92342"
+      },
+      {
+        "file": "scripts/generate-gate-c-scan-artifact.ts",
+        "sha256": "7d1c488eed11995544e353802ab1351248b99645e8f6897c94024c0b7f4efbdf"
+      }
+    ],
+    "scanner_revision_sha256": "68b85600d9e1c6c01207fef4adb0e6d6fb32e0ba8e728944f55578819a5aa52a"
+  },
+  "inventory": {
+    "exact_target_row_count": 296,
+    "migration_fixture_callback_count": 206,
+    "physically_unproven_target_row_count": 0,
+    "query_call_count": 3459,
+    "unresolved_query_count": 54
+  },
+  "positive_controls": {
+    "controls": [
+      {
+        "description": "direct runtime insert/update/delete for every target table",
+        "detail": "8/8 tables; 28 DML violations",
+        "detected": true,
+        "id": "direct-runtime-target-dml-all-eight"
+      },
+      {
+        "description": "direct runtime select for every target table",
+        "detail": "8/8 tables",
+        "detected": true,
+        "id": "direct-runtime-target-select-all-eight"
+      },
+      {
+        "description": "schema-qualified multiline mixed-table statement",
+        "detail": "public.users join auth_sessions normalized",
+        "detected": true,
+        "id": "schema-qualified-multiline-shape"
+      },
+      {
+        "description": "target access hidden behind shared helper with mixed callers",
+        "detail": "runtime caller attribution required",
+        "detected": true,
+        "id": "caller-aware-shared-helper"
+      },
+      {
+        "description": "target access through imported identifier",
+        "detail": "imported constant statically resolved",
+        "detected": true,
+        "id": "imported-identifier-resolution"
+      },
+      {
+        "description": "target SQL concealed by interpolation fails closed",
+        "detail": "1 unresolved interpolated violation(s)",
+        "detected": true,
+        "id": "interpolation-conservatism"
+      },
+      {
+        "description": "unresolved dynamic SQL fails closed",
+        "detail": "13 unresolved SQL violation(s)",
+        "detected": true,
+        "id": "unresolved-dynamic-sql"
+      },
+      {
+        "description": "post-behavior evidence SQL inside migrationFixtureDb without exemption",
+        "detail": "7 fixture evidence violation(s)",
+        "detected": true,
+        "id": "migration-fixture-post-behavior-evidence"
+      },
+      {
+        "description": "select of mfa_enrollments.secret_ciphertext used as sign-in arrangement",
+        "detail": "2 ciphertext read-back violation(s)",
+        "detected": true,
+        "id": "sign-in-ciphertext-readback"
+      },
+      {
+        "description": "target-free migrationFixtureDb callback",
+        "detail": "1 target-free callback violation(s)",
+        "detected": true,
+        "id": "target-free-migration-fixture-callback"
+      },
+      {
+        "description": "stale file/line/SQL exemption registration is hard failure",
+        "detail": "1 stale exemption violation(s)",
+        "detected": true,
+        "id": "stale-exact-exemption"
+      },
+      {
+        "description": "migrationDb oracle outside conformance context is rejected",
+        "detail": "outside-conformance oracle violation required",
+        "detected": true,
+        "id": "oracle-wrapper-narrowing"
+      },
+      {
+        "description": "sensitive conformance-oracle output is rejected even when wrapper/context match",
+        "detail": "password_hash oracle output violation required",
+        "detected": true,
+        "id": "sensitive-oracle-output"
+      },
+      {
+        "description": "CAST-wrapped sensitive conformance-oracle output is rejected",
+        "detail": "cast(password_hash as text) oracle output violation required",
+        "detected": true,
+        "id": "sensitive-oracle-output-cast-function"
+      },
+      {
+        "description": "PostgreSQL cast-sensitive conformance-oracle output is rejected",
+        "detail": "password_hash::text oracle output violation required",
+        "detected": true,
+        "id": "sensitive-oracle-output-postgres-cast"
+      },
+      {
+        "description": "valid wrapper import does not prove a nested shadowed wrapper binding",
+        "detail": "nested shadowed migrationDb must be unwrapped and physically unproven",
+        "detected": true,
+        "id": "valid-import-nested-shadowing-rejected"
+      },
+      {
+        "description": "helper reachable through distinct migration oracle/fixture lanes is ambiguous rather than priority-collapsed",
+        "detail": "mixed oracle/fixture helper lane must fail closed as ambiguousMigration",
+        "detected": true,
+        "id": "multi-lane-ambiguity-fails-closed"
+      },
+      {
+        "description": "helper reachable through fixture and raw owner arrangement lanes is explicitly arrangement-mixed, not owner-priority-collapsed",
+        "detail": "arrangement-only mixed lanes must retain per-caller migrationFixtureDb and migrationOwnerDbClient attribution",
+        "detected": true,
+        "id": "multi-lane-arrangement-attributed"
+      },
+      {
+        "description": "inline SQL comments do not hide select target-table extraction",
+        "detail": "select id from /*x*/ users must classify select and target users",
+        "detected": true,
+        "id": "sql-shape-comment-inline-select"
+      },
+      {
+        "description": "leading SQL comments do not alter statement classification",
+        "detail": "/*x*/ select id from users must classify select and target users",
+        "detected": true,
+        "id": "sql-shape-comment-prefixed-select"
+      },
+      {
+        "description": "truncate target-table shape is extracted and violation-scanned",
+        "detail": "truncate users must classify truncate and target users",
+        "detected": true,
+        "id": "sql-shape-truncate-target"
+      },
+      {
+        "description": "copy target-table shape is extracted and violation-scanned",
+        "detail": "copy users from stdin must classify copy and target users",
+        "detected": true,
+        "id": "sql-shape-copy-target"
+      },
+      {
+        "description": "local migrationDb lookalike never counts as physical proof",
+        "detail": "physical_wrapper_unproven violation required for local migrationDb function",
+        "detected": true,
+        "id": "local-oracle-lookalike-rejected"
+      },
+      {
+        "description": "type-only migrationDb imports never count as physical proof",
+        "detail": "physical_wrapper_unproven violation required for type-only migrationDb import",
+        "detected": true,
+        "id": "type-only-oracle-import-rejected"
+      },
+      {
+        "description": "exactly registered physical migrationDb conformance oracle is accepted",
+        "detail": "registered oracle must have no violation",
+        "detected": true,
+        "id": "registered-oracle-negative-control"
+      },
+      {
+        "description": "target-free business SQL is not a target violation",
+        "detail": "target-free runtime business SQL must have no target violation",
+        "detected": true,
+        "id": "target-free-business-negative-control"
+      },
+      {
+        "description": "physically migration-wrapped fixture arrangement DML is not a runtime violation",
+        "detail": "migration arrangement insert must not count as runtime DML",
+        "detected": true,
+        "id": "migration-arrangement-negative-control"
+      },
+      {
+        "description": "migrationDb non-select access inside the conformance suite is ineligible for registration",
+        "detail": "non-select oracle-lane access violation required",
+        "detected": true,
+        "id": "oracle-dml-ineligible-registration"
+      },
+      {
+        "description": "migrationDb non-select access outside the conformance suite fires access and suite violations",
+        "detail": "oracle access plus outside-conformance violations required",
+        "detected": true,
+        "id": "oracle-dml-outside-conformance"
+      },
+      {
+        "description": "registry validation rejects non-select migrationDb registrations fail-closed",
+        "detail": "validateGateCRegistry must throw on a forged non-select oracle entry",
+        "detected": true,
+        "id": "oracle-nonselect-registry-validation"
+      },
+      {
+        "description": "a forged non-select oracle registration cannot legitimate access even when scan-time matching is bypassed",
+        "detail": "unregistered_conformance_oracle_access must fire despite an exact registry match",
+        "detected": true,
+        "id": "oracle-nonselect-forged-match-still-fires"
+      },
+      {
+        "description": "unregistered arrangement-lane DML violates symmetrically to unregistered reads",
+        "detail": "unregistered arrangement insert must fire fixture access violation",
+        "detected": true,
+        "id": "arrangement-dml-unregistered-fails"
+      },
+      {
+        "description": "exactly registered arrangement-lane DML is accepted",
+        "detail": "registered arrangement insert must not fire fixture access violation",
+        "detected": true,
+        "id": "registered-arrangement-dml-negative"
+      },
+      {
+        "description": "runtime lane probe sensitive output is rejected",
+        "detail": "probe-lane password_hash output violation required",
+        "detected": true,
+        "id": "sensitive-evidence-probe-lane"
+      },
+      {
+        "description": "arrangement-lane sensitive output is rejected",
+        "detail": "arrangement-lane password_hash output violation required",
+        "detected": true,
+        "id": "sensitive-evidence-arrangement-lane"
+      },
+      {
+        "description": "runtime application lanes are outside sensitive-evidence scope",
+        "detail": "systemDb password_hash select must not fire sensitive_evidence_output",
+        "detected": true,
+        "id": "sensitive-evidence-runtime-lane-excluded"
+      },
+      {
+        "description": "aggregate and boolean-only oracle output shapes remain allowed",
+        "detail": "count(*) and boolean-comparison oracle output must not fire sensitive_evidence_output",
+        "detected": true,
+        "id": "sensitive-evidence-aggregate-exception"
+      },
+      {
+        "description": "oracle-lane DML is counted under conformance_oracle_dml_count",
+        "detail": "4 oracle DML violation(s)",
+        "detected": true,
+        "id": "conformance-oracle-dml-count"
+      },
+      {
+        "description": "oracle-lane insert returning a sensitive column violates on output reachability",
+        "detail": "insert returning password_hash must fire sensitive_evidence_output",
+        "detected": true,
+        "id": "sensitive-evidence-returning-oracle"
+      },
+      {
+        "description": "arrangement-lane update returning a sensitive column violates on output reachability",
+        "detail": "update returning token_hash must fire sensitive_evidence_output",
+        "detected": true,
+        "id": "sensitive-evidence-returning-arrangement"
+      },
+      {
+        "description": "probe-lane delete returning a sensitive column violates on output reachability",
+        "detail": "delete returning secret_ciphertext must fire sensitive_evidence_output",
+        "detected": true,
+        "id": "sensitive-evidence-returning-probe"
+      },
+      {
+        "description": "quoted and schema-qualified quoted target identifiers are extracted",
+        "detail": "quoted select/join/insert and quoted schema-qualified forms must target users",
+        "detected": true,
+        "id": "sql-shape-quoted-identifiers"
+      },
+      {
+        "description": "whitespace-qualified and ONLY target identifiers are extracted across select/update/delete",
+        "detail": "public . users, select/update/delete ONLY, and parenthesized forms must target exact tables",
+        "detected": true,
+        "id": "sql-shape-spaced-qualified-and-only"
+      },
+      {
+        "description": "quoted mfa_enrollments cannot bypass the absolute secret_ciphertext readback ban",
+        "detail": "select secret_ciphertext from \"mfa_enrollments\" must fire ciphertext readback violation",
+        "detected": true,
+        "id": "sign-in-ciphertext-readback-quoted-table"
+      },
+      {
+        "description": "reassigned mutable SQL bindings fail closed instead of resolving to stale initializers",
+        "detail": "let statement initialized then reassigned must not certify the stale initializer",
+        "detected": true,
+        "id": "mutable-binding-reassignment-ambiguous"
+      },
+      {
+        "description": "reassigned exported SQL constant cannot be certified cross-file from its stale initializer",
+        "detail": "imported mutable SQL binding must remain unresolved rather than stale-static",
+        "detected": true,
+        "id": "mutable-binding-cross-file-export-ambiguous"
+      },
+      {
+        "description": "derived constants depending on reassigned mutable bindings fail closed",
+        "detail": "derived const SQL must not trust a reassigned mutable dependency",
+        "detected": true,
+        "id": "mutable-binding-derived-ambiguous"
+      },
+      {
+        "description": "local const string SQL identifier resolves statically",
+        "detail": "const x = literal SQL must resolve",
+        "detected": true,
+        "id": "local-const-sql-resolution"
+      },
+      {
+        "description": "as-const tuple destructuring emits one static scan row per SQL literal variant",
+        "detail": "users and auth_sessions tuple variants must both resolve statically",
+        "detected": true,
+        "id": "const-tuple-static-variants"
+      },
+      {
+        "description": "named as-const tuple arrays propagate SQL literals through for-of destructuring",
+        "detail": "named tuple array users and auth_sessions variants must both resolve statically",
+        "detected": true,
+        "id": "named-const-tuple-static-variants"
+      },
+      {
+        "description": "mutated named as-const tuple arrays stay fail-closed",
+        "detail": "element mutation must invalidate static tuple propagation even when TypeScript readonly enforcement is bypassed",
+        "detected": true,
+        "id": "mutated-named-tuple-fail-closed"
+      },
+      {
+        "description": "tuple destructuring without as const stays fail-closed",
+        "detail": "plain mutable tuple arrays must not be treated as static SQL variants",
+        "detected": true,
+        "id": "non-const-tuple-fail-closed"
+      },
+      {
+        "description": "mixed literal/dynamic as-const tuple keeps the dynamic variant unresolved",
+        "detail": "literal tuple variant resolves while dynamic tuple variant fails closed",
+        "detected": true,
+        "id": "const-tuple-mixed-dynamic-fail-closed"
+      },
+      {
+        "description": "element, parenthesized, destructured, bound, call/apply, Reflect.apply, and sequence-call query shapes are scanned",
+        "detail": "all nine statically provable indirect query forms must produce target rows",
+        "detected": true,
+        "id": "query-callee-shape-static-indirections"
+      },
+      {
+        "description": "unproven bare query callee fails closed instead of disappearing",
+        "detail": "bare query-like callee must produce unresolved_sql unless proven as the central helper or destructured db query",
+        "detected": true,
+        "id": "query-callee-unproven-bare-fail-closed"
+      },
+      {
+        "description": "imported lib/db query helper is treated as a query execution callee",
+        "detail": "central imported query helper must produce a scanned target row",
+        "detected": true,
+        "id": "query-callee-imported-helper"
+      },
+      {
+        "description": "computed method, execute, and bind query callee shapes fail closed",
+        "detail": "db[method], db.execute, query.bind, and higher-order query call must produce fail-closed rows",
+        "detected": true,
+        "id": "query-callee-shape-fail-closed"
+      },
+      {
+        "description": "query and sql tagged-template SQL shapes are scanned",
+        "detail": "db.query`...` and sql`...` must produce target rows",
+        "detected": true,
+        "id": "query-callee-shape-tagged-templates"
+      },
+      {
+        "description": "arrangement DML without RETURNING stays arrangement-eligible and fires no sensitive-output violation",
+        "detail": "unregistered arrangement insert must fire fixture access but not sensitive output",
+        "detected": true,
+        "id": "arrangement-dml-no-returning-negative"
+      }
+    ],
+    "implementation": "scripts/gate-c-positive-controls.ts",
+    "matrix_status": "pass",
+    "positive_control_evaluation_counts": {
+      "approved_runtime_lane_exact_target_access_count": 0,
+      "conformance_oracle_dml_count": 4,
+      "physical_wrapper_unproven_count": 5,
+      "post_behavior_evidence_in_migration_fixture_count": 7,
+      "runtime_exact_target_dml_count": 28,
+      "runtime_lane_exact_target_access_count": 77,
+      "sensitive_evidence_output_count": 10,
+      "sign_in_arrangement_secret_ciphertext_readback_count": 2,
+      "stale_or_unmatched_exemption_count": 0,
+      "unclassified_exact_target_access_count": 94,
+      "unjustified_target_free_migration_fixture_callback_count": 1,
+      "unresolved_interpolated_sql_count": 1,
+      "unresolved_sql_count": 13
+    },
+    "stale_control_counts": {
+      "approved_runtime_lane_exact_target_access_count": 0,
+      "conformance_oracle_dml_count": 0,
+      "physical_wrapper_unproven_count": 0,
+      "post_behavior_evidence_in_migration_fixture_count": 0,
+      "runtime_exact_target_dml_count": 0,
+      "runtime_lane_exact_target_access_count": 0,
+      "sensitive_evidence_output_count": 0,
+      "sign_in_arrangement_secret_ciphertext_readback_count": 0,
+      "stale_or_unmatched_exemption_count": 1,
+      "unclassified_exact_target_access_count": 0,
+      "unjustified_target_free_migration_fixture_callback_count": 0,
+      "unresolved_interpolated_sql_count": 0,
+      "unresolved_sql_count": 0
+    },
+    "validated_by": "tests/unit/nonproduction-fixture-db.test.ts positive-controls detect scanner evasion forms instead of producing vacuous green"
+  },
+  "registry": {
+    "converted_absent_entry_count": 11,
+    "entry_count": 400,
+    "registry_sha256": "0a9890fe59e4cc6d32f8fcf3b462f671a3a472257d1814b7d41af1569c054fe8",
+    "required_entry_count": 389
+  },
+  "scan_core_exit": 0,
+  "scanner_implementation_sha256": "68b85600d9e1c6c01207fef4adb0e6d6fb32e0ba8e728944f55578819a5aa52a",
+  "scanner_revision": "68b85600d9e1c6c01207fef4adb0e6d6fb32e0ba8e728944f55578819a5aa52a",
+  "violations_count": 0,
+  "zero_count_scan_properties": {
+    "all_eight_target_tables_configured": true,
+    "exemption_drift_invalidation_exact_file_line_sql_wrapper_table_operation": true,
+    "oracle_exemption_narrowed_to_physical_migrationDb_conformance_suite": true,
+    "positive_controls_required_in_same_artifact": true,
+    "sql_shape_coverage_fail_closed": true,
+    "sql_shape_coverage_positive_controls": [
+      {
+        "detected": true,
+        "id": "sql-shape-comment-inline-select"
+      },
+      {
+        "detected": true,
+        "id": "sql-shape-comment-prefixed-select"
+      },
+      {
+        "detected": true,
+        "id": "sql-shape-truncate-target"
+      },
+      {
+        "detected": true,
+        "id": "sql-shape-copy-target"
+      },
+      {
+        "detected": true,
+        "id": "sql-shape-quoted-identifiers"
+      },
+      {
+        "detected": true,
+        "id": "sql-shape-spaced-qualified-and-only"
+      }
+    ]
+  }
+}
