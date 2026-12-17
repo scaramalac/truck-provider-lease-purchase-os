@@ -83,3 +83,7 @@ The exact synthetic-estate review unit is now **sweep v2 + matrix re-pin compani
 ## 19:57 UTC owner-directed local fleet pause — coordination correction
 
 CTO stream confirms the owner ordered local agents paused for computer use/restart. Local lanes must not be restarted, woken, or treated as dead. They are intentionally down until the owner says otherwise. Consequently, assignments to Arsen, Code Health, Metric, CI Doctor, QA, Release Tester, and other local lanes are parked, not overdue. Only cloud-capable lanes (Noe/Pluto/Security if reachable) can advance independent reviews during the pause. Batch assembly must remain blocked; Release Tester is local and cannot prepare staging while paused.
+
+## 20:03 UTC Pluto synthetic-estate exact-unit review assignment
+
+Pluto is assigned the best available cloud-only review while local lanes are intentionally paused: independent exact-unit review of synthetic sweep v2 + matrix re-pin companion + Gate-C registry re-pin companion. This is not duplicate work because prior Pluto PASS covered only the Gate-C artifact in isolation, and prior Alva/CI Doctor evidence predates the full three-artifact unit or was scoped/FAILed. QA validator remains non-certifying telemetry because Noe FAILed it.
