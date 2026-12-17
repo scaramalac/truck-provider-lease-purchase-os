@@ -94,3 +94,16 @@ The reanchor diff is exactly one line update (`scan-246` 149→204) with unchang
 This is still not release-scan final closure: the release validator correctly fails in this local context because exact immutable implementation commit/tree pinning and scanner-outside-worktree conditions are not met. That is an execution-context gap, not an active violation regression. Noe's note accurately distinguishes this distinction.
 
 Noe's fresh-chain/seed/legal/database-foundation results are detailed and plausible, but they remain first-implementer evidence. Pluto did not execute DB-backed validation in this review. Exact final-candidate validation still must be independently or machine-executed at the certified candidate, and upgrade-path/stewardship remains open as documented above.
+
+## Follow-up: Noe upgrade replay input at `99c499f`
+
+Pluto independently verified the central hash-lineage fact without executing DB-backed replay:
+
+```text
+1599026^:0027_backup_search_path_hardening.sql sha256 9407a7252581db0c12de14e978f509bb7bffe1d54132971305d4e55c746fd969
+current canon 0027_backup_search_path_hardening.sql sha256 6a9e710da3eb87f128abef56cce4fccc9b36869281afe1e50b2a9e49e6f802b7
+```
+
+The diff confirms the current file adds `p.prokind = 'f'` plus explanatory text to avoid altering extension aggregates/procedures/window functions. Therefore Noe's strict historical replay failure mode is structurally credible: a database that applied the historical bytes will fail current immutable-hash validation before reaching the `0136`/`0155` question.
+
+This is a pre-existing migration-immutability divergence, not caused by the renumber. The canon-normalized replay is useful ordering evidence but is explicitly not strict historical upgrade proof. Upgrade-path closure requires CTO/migration-steward baseline disposition exactly as Noe states. Pluto did not execute the DB-backed replay; this verification is static/hash-lineage only.
