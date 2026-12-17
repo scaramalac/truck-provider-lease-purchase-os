@@ -3,8 +3,8 @@
 Evidence-only review package. **No scanner/product/validation code is committed or landed by this proposal.**
 
 - Patch artifact: `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v6-2026-12-17.patch`
-- Patch sha256: `b753bf64c74d3ec31dddf30fd603e89405c8fd0660f798fbd63384337db6923c`
-- Reviewed base: integration tip `3e6f7c9` before this evidence commit, including Release Tester `1b2a6b1`
+- Patch sha256: `8838dd8fdbc49d6942417b68f1b12f67236ab5f24d08a49626ff42c764394fb5`
+- Reviewed base: integration commit `cbc48aa` before this corrective evidence update, including Release Tester `1b2a6b1`
 - Schema after patch: `product-evidence-dependency-scan/v6`
 - Supersedes v3/v4/v5; addresses Pluto canon `f0e429b`, `9fff9ec`, and `8fc2f59`
 
@@ -12,9 +12,11 @@ Evidence-only review package. **No scanner/product/validation code is committed 
 
 1. Patch applies cleanly to the reviewed base (`git apply` succeeded before generating this artifact).
 2. `npm run scan:evidence-dependencies` exits 0 with zero findings on the exact applied tree. The prior v5 red self-scan is repaired by refreshing the `scripts/integrated-validation-collect.ts` reviewed hash to current `c12565d745a29808eb4a9b173b56cf189f5453a9940d2230352fa033380e5401` and adding explicit granular output-boundary allowances for `existsSync(resolvedOutput)` / `readdirSync(resolvedOutput)`.
-3. `npx tsc --noEmit` exits 0.
-4. `npx eslint scripts/evidence-dependency-scan.ts tests/unit/evidence-dependency-scan.test.ts` exits 0.
+3. `npx tsc --noEmit` exits 0; schema output is `product-evidence-dependency-scan/v6`.
+4. `npx eslint scripts/evidence-dependency-scan.ts tests/unit/evidence-dependency-scan.test.ts` exits 0; explicit hash-bound allowance covers the reviewed validation-witness `execFileSync(psql)` executable boundary.
 5. Focused scanner suite: 33/33 passing.
+
+This corrective artifact supersedes the initially published v6 hash `b753bf64c74d3ec31dddf30fd603e89405c8fd0660f798fbd63384337db6923c`; that first package was generated before Atlas/Metric evidence advanced the integration tip and missed the reviewed validation-witness allowance. The corrected artifact is generated and self-scanned against the current reviewed base.
 
 ## v5/v6 closure claims beyond v5
 

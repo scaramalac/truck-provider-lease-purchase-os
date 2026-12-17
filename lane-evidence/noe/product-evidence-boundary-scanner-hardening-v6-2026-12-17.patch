@@ -1,5 +1,5 @@
 diff --git a/scripts/evidence-dependency-scan.ts b/scripts/evidence-dependency-scan.ts
-index 377be24..78fc424 100644
+index 377be24..e7407ab 100644
 --- a/scripts/evidence-dependency-scan.ts
 +++ b/scripts/evidence-dependency-scan.ts
 @@ -1,9 +1,10 @@
@@ -14,7 +14,7 @@ index 377be24..78fc424 100644
    file: string;
    line: number;
    message: string;
-@@ -35,9 +36,84 @@ const PROCESS_METHODS = new Set([
+@@ -35,9 +36,89 @@ const PROCESS_METHODS = new Set([
  export const CERTIFICATION_EVIDENCE_CONSUMERS = new Map<string, string>([
    ['scripts/evidence-artifact-size-scan.ts', 'certification evidence scanner intentionally consumes lane-evidence artifacts as explicit external evidence inputs'],
    ['scripts/uat-harness-scan.ts', 'certification evidence scanner intentionally consumes Atlas harness artifacts as explicit external evidence inputs'],
@@ -31,6 +31,7 @@ index 377be24..78fc424 100644
 +  ['scripts/validate-gate-c-scan.ts', 'Gate-C validator intentionally consumes an explicitly supplied scan artifact as certification input'],
 +  ['scripts/validate-phase12-ci-gate-evidence.ts', 'Phase-12 CI evidence validator intentionally consumes externally supplied CI/evidence metadata as certification input'],
 +  ['tests/helpers/v5-golden-fixtures.ts', 'V5 golden-fixture loader intentionally supports externally supplied certification fixture inputs and emits sha256/byteLength evidence; final validation must pin those exact artifact hashes'],
++  ['scripts/validation-witness.mjs', 'validation-witness machinery intentionally uses caller-supplied database/log/output locations and a configurable psql executable as witness-execution inputs; it does not consume lane-evidence artifact contents'],
 +  ['scripts/evidence-dependency-scan.ts', 'product/evidence dependency scanner intentionally scans caller-selected repository trees as its declared validation input domain'],
 +  ['scripts/gate-c-evidence-scan.ts', 'Gate-C scanner intentionally scans caller-selected repository/evidence surfaces as its declared validation input domain'],
 +  ['scripts/gate-c-parameter-matrix-scan.ts', 'Gate-C parameter-matrix scanner intentionally scans caller-selected repository/evidence surfaces as its declared validation input domain'],
@@ -83,6 +84,10 @@ index 377be24..78fc424 100644
 +    reviewedSha256: '34691e8c7913addda79b175f8a8aa6982a7c3a6a1034e528306d0a25dfa45724',
 +    patterns: [/existsSync\(fixturePath\)/, /readFileSync\(fixturePath/]
 +  }],
++  ['scripts/validation-witness.mjs', {
++    reviewedSha256: '2be21d4269623bab1c1e4b1ed5038c5fcb1b59f87543939e6913f8fc0656f2eb',
++    patterns: [/execFileSync\(psql/]
++  }],
 +  ['scripts/evidence-dependency-scan.ts', {
 +    patterns: [/existsSync\(path\.join\(root, normalized\)\)/, /existsSync\(absoluteDirectory\)/, /readdirSync\(absoluteDirectory/, /statSync\(absolutePath\)/, /openSync\(absolutePath/, /existsSync\(path\.join\(root, entry\.name\)\)/, /readFileSync\(path\.join\(root, file\)/]
 +  }],
@@ -100,7 +105,7 @@ index 377be24..78fc424 100644
  function unwrapExpression(expression: ts.Expression): ts.Expression {
    let current = expression;
    while (ts.isAsExpression(current) || ts.isSatisfiesExpression(current) || ts.isParenthesizedExpression(current)) {
-@@ -82,6 +158,9 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -82,6 +163,9 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
    const variableInitializers = new Map<string, ts.Expression[]>();
    const filesystemAliases = new Set<string>();
    const processAliases = new Set<string>();
@@ -110,7 +115,7 @@ index 377be24..78fc424 100644
    const namedFunctions = new Map<string, ts.FunctionLikeDeclaration>();
  
    function report(kind: EvidenceDependencyFinding['kind'], node: ts.Node, message: string): void {
-@@ -143,13 +222,30 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -143,13 +227,30 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
      if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
        const moduleName = node.moduleSpecifier.text;
        const clause = node.importClause;
@@ -144,7 +149,7 @@ index 377be24..78fc424 100644
      if (ts.isVariableDeclaration(node)) {
        if (ts.isIdentifier(node.name) && node.initializer) {
          addVariableExpression(node.name.text, node.initializer);
-@@ -170,6 +266,8 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -170,6 +271,8 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
            if (moduleName && imported) addBinding(element.name.text, imported, moduleName);
            if (!moduleName && imported && FILESYSTEM_METHODS.has(imported)) filesystemAliases.add(element.name.text);
            if (!moduleName && imported) {
@@ -153,7 +158,7 @@ index 377be24..78fc424 100644
              const resolved = resolveObjectProperty(initializer, imported);
              if (resolved) addVariableExpression(element.name.text, resolved);
              else if (containsLaneEvidenceLiteral(initializer)) addVariableExpression(element.name.text, initializer);
-@@ -181,6 +279,7 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -181,6 +284,7 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
          const initializer = unwrapExpression(node.initializer);
          node.name.elements.forEach((element, index) => {
            if (!ts.isBindingElement(element) || !ts.isIdentifier(element.name)) return;
@@ -161,7 +166,7 @@ index 377be24..78fc424 100644
            const arrayLiteral = ts.isArrayLiteralExpression(initializer) ? initializer : null;
            const item = arrayLiteral?.elements[index];
            if (item && ts.isExpression(item)) addVariableExpression(element.name.text, item);
-@@ -244,6 +343,35 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -244,6 +348,35 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
      return declaration.parameters.findIndex((parameter) => ts.isIdentifier(parameter.name) && parameter.name.text === parameterName);
    }
  
@@ -197,7 +202,7 @@ index 377be24..78fc424 100644
    function parameterMayReceiveLaneEvidence(identifier: ts.Identifier, seen: Set<string>): boolean {
      const owner = nearestNamedFunction(identifier);
      if (!owner) return false;
-@@ -255,7 +383,7 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -255,7 +388,7 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
      let found = false;
      const visitCalls = (node: ts.Node): void => {
        if (found) return;
@@ -206,7 +211,7 @@ index 377be24..78fc424 100644
          const argument = node.arguments[index];
          if (argument && expressionMayResolveToLaneEvidence(argument, new Set(seen))) found = true;
        }
-@@ -327,6 +455,95 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -327,6 +460,95 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
      return false;
    }
  
@@ -302,7 +307,7 @@ index 377be24..78fc424 100644
    function isFilesystemCallee(expression: ts.Expression): string {
      const name = expressionName(expression);
      if (FILESYSTEM_METHODS.has(name) || filesystemAliases.has(name)) return name || expression.getText(source);
-@@ -335,10 +552,21 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -335,10 +557,21 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
  
    function isProcessCallee(expression: ts.Expression): string {
      const name = expressionName(expression);
@@ -324,7 +329,7 @@ index 377be24..78fc424 100644
    function visit(node: ts.Node): void {
      if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
        if (node.moduleSpecifier.text.includes('lane-evidence/')) {
-@@ -361,6 +589,10 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -361,6 +594,10 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
        if (processName && node.arguments.some((argument) => expressionMayResolveToLaneEvidence(argument))) {
          report('evidence-process-invocation', node, `${processName} invokes a command using a lane-evidence path`);
        }
@@ -335,7 +340,7 @@ index 377be24..78fc424 100644
      }
  
      if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && ts.isArrayLiteralExpression(unwrapExpression(node.initializer))) {
-@@ -376,6 +608,513 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -376,6 +613,513 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
    return findings;
  }
  
@@ -849,7 +854,7 @@ index 377be24..78fc424 100644
  function listSourceFiles(root: string): string[] {
    const results: string[] = [];
    const scanRoots = ['app', 'components', 'db', 'deploy', 'infra', 'lib', 'scripts', 'tests'];
-@@ -402,22 +1141,87 @@ function listSourceFiles(root: string): string[] {
+@@ -402,22 +1146,87 @@ function listSourceFiles(root: string): string[] {
    return [...new Set(results)].sort();
  }
  
@@ -933,7 +938,7 @@ index 377be24..78fc424 100644
    const findings = scanTreeForEvidenceDependencies(process.cwd());
    const result = {
 -    schema: 'product-evidence-dependency-scan/v2',
-+    schema: 'product-evidence-dependency-scan/v5',
++    schema: 'product-evidence-dependency-scan/v6',
      findingCount: findings.length,
      findings,
 -    allowlistedCertificationConsumers: [...CERTIFICATION_EVIDENCE_CONSUMERS.entries()].map(([file, justification]) => ({ file, justification }))
