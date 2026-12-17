@@ -34,14 +34,31 @@ if [ -z "${UAT_HOST_STORAGE_ROOT:-}" ]; then
   echo "gen-freeze-env fails closed: UAT_HOST_STORAGE_ROOT unset — machine-local storage root is an explicit operator input" >&2
   exit 2
 fi
+# Canonical-name reuse prohibition (rob incident precedent; angel
+# batch-landing protocol TRIGGER 6.1): the database/output identity must bind
+# BOTH the pin AND the per-execution journal identity. A failed binding
+# attempt disposed and retried at the same pin MUST NOT reuse the prior
+# attempt's canonical names — otherwise residue, confusion, or substitution
+# across attempts becomes structurally possible. The freeze journal UUID is
+# minted once per execution BEFORE environment generation and supplied here.
+if [ -z "${UAT_RUN_ID:-}" ]; then
+  echo "gen-freeze-env fails closed: UAT_RUN_ID unset — mint the freeze journal first and pass its runUuid so canonical names bind pin+execution" >&2
+  exit 2
+fi
+if ! echo "$UAT_RUN_ID" | grep -qE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; then
+  echo "gen-freeze-env fails closed: UAT_RUN_ID must be a lowercase UUID, got '${UAT_RUN_ID}'" >&2
+  exit 2
+fi
 SHORT=$(echo "$PIN" | cut -c1-8)
+RUNTAG=$(echo "$UAT_RUN_ID" | tr -d '-' | cut -c1-12)
 # repo root derived from this script's own location (harness -> execution -> atlas -> lane-evidence -> repo)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
 cat <<EOF
 export UAT_RC_SHA=$PIN
-export UAT_DB_NAME=lease_purchase_os_rc_$SHORT
-export UAT_OUTPUT_DIR=$UAT_HOST_OUTPUT_ROOT/freeze-rc-$SHORT/driver-outputs
+export UAT_RUN_ID=$UAT_RUN_ID
+export UAT_DB_NAME=lease_purchase_os_rc_${SHORT}_${RUNTAG}
+export UAT_OUTPUT_DIR=$UAT_HOST_OUTPUT_ROOT/freeze-rc-${SHORT}-${RUNTAG}/driver-outputs
 export UAT_OWNER_PW_FILE="$REPO_ROOT/scratch/owner-pw"
 export UAT_CONTRACTOR_PW_FILE="$REPO_ROOT/scratch/contractor-pw"
 export UAT_CONTROLLER_PW="Ctrl-Test-2026!"

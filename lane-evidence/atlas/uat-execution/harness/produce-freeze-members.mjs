@@ -156,6 +156,15 @@ for (const key of ['startedAt', 'migrationStartedAt', 'migrationFinishedAt', 'se
   if (!journal[key]) refuse(`journal.${key} missing`);
 }
 if (journalRaw.dbName && journalRaw.dbName !== args.db) refuse(`journal dbName '${journalRaw.dbName}' does not match --db '${args.db}' — journal/production mismatch`);
+// Canonical-name reuse prohibition (angel batch-landing protocol TRIGGER 6.1):
+// the execution database name must compositionally bind pin AND per-execution
+// run identity — lease_purchase_os_rc_<pin8>_<runtag12>. A name missing the
+// pin component, or binding the WRONG pin, or carrying no per-execution
+// discriminator, makes cross-attempt residue/substitution structurally
+// possible and can never certify.
+const dbm = /^lease_purchase_os_rc_([0-9a-f]{8})_([0-9a-f]{12})$/.exec(args.db);
+if (!dbm) refuse(`--db '${args.db}' does not match the canonical composition lease_purchase_os_rc_<pin8>_<runtag12> — binding-run database names bind pin+execution identity (TRIGGER 6.1)`);
+if (dbm[1] !== args.pin.slice(0, 8)) refuse(`--db pin component '${dbm[1]}' does not match --pin prefix '${args.pin.slice(0, 8)}' — database name binds a different commit than production claims`);
 for (const [ts, label] of [['startedAt', 'started'], ['migrationStartedAt', 'migration start'], ['migrationFinishedAt', 'migration finish'], ['seedFinishedAt', 'seed finish']]) {
   if (Number.isNaN(Date.parse(journal[ts]))) refuse(`journal.${ts} is not a parseable timestamp (${label})`);
 }

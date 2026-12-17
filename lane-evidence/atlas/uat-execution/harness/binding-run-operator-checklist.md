@@ -11,8 +11,12 @@ Prerequisite: re-pin selected per CTO re-pin-and-freeze-ruling-2026-12-17 (first
 export UAT_HOST_OUTPUT_ROOT=<machine-local output root outside repo>
 export UAT_HOST_STORAGE_ROOT=<machine-local storage root>
 export UAT_PSQL_BIN=<path to psql>   # explicit — host-specific fallbacks are prohibited (FM-R5)
+# execution identity FIRST — canonical names bind pin+run (angel TRIGGER 6.1:
+# canonical-name reuse prohibited; a retried attempt at the same pin mints a
+# FRESH uuid and therefore fresh database/output names, never reusing residue)
+export UAT_RUN_ID=$(node -e 'console.log(crypto.randomUUID())')
 bash lane-evidence/atlas/uat-execution/harness/gen-freeze-env.sh $PIN > scratch/uat-rc-env.sh
-source scratch/uat-rc-env.sh   # derives UAT_RC_SHA, UAT_DB_NAME, UAT_OUTPUT_DIR (fresh-empty)
+source scratch/uat-rc-env.sh   # derives UAT_RC_SHA, UAT_DB_NAME (pin8+runtag12), UAT_OUTPUT_DIR (fresh-empty)
 mkdir -p "$UAT_OUTPUT_DIR"     # MUST be empty — rehearsal outputs structurally unreachable
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs init \
   --file scratch/freeze-journal.json --pin $PIN --db $UAT_DB_NAME
