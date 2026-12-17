@@ -25,7 +25,8 @@
 | Contractor portal / identity / MFA | MEDIUM — generic SaaS identity primitives | Low-moderate | MED | RLS multi-tenant isolation pattern universal |
 | Profitability/analytics dashboards | LOW-MEDIUM — mostly transportation-specific metrics | High | HIGH | Not an extraction candidate near-term |
 | TMS/fuel/ELD integration frameworks | LOW — industry-specific by definition | Very high | HIGH | Explicitly excluded; generic adapter-skeleton pattern is the only reusable aspect |
-| Opportunity evaluation / forecasting / automation execution | NOT YET PRESENT | — | — | Directive names these as reusable candidates when built; new implementations must be industry-neutral from day one |
+| Opportunity evaluation / forecasting / automation execution | NOT YET PRESENT AS UNIVERSAL ENGINES | — | — | Directive names these as reusable candidates when built; new implementations must be industry-neutral from day one |
+| Performance intelligence scoring/policy engine (`lib/performance/*`, migrations 0098–0105) | MIXED — weighted scoring, recency, confidence, canonical-event merge, and policy-validation machinery are generic; safety categories, protected-event doctrine, and workforce/equipment vocabulary are transportation-specific | High at present: implementation embeds carrier safety and contractor-performance policy | MED | Newly integrated through #10–#15. Reusable core would be measurement/scoring/policy primitives; transportation-specific category weights, event taxonomy, protected exclusions, and legal/employment rules must remain policy configuration |
 
 ## 3. Interface stability commitments
 
@@ -51,6 +52,20 @@
 
 Industry policy packages (trucking lease-purchase canon, compensation models, deduction tier vocabularies) would plug into these via configuration, never the reverse.
 
+## 8. Milestone note — main integrated through PR #26 (2026-12-17)
+
+The controlled merge train integrated PRs #2–#26 onto `main` through commit `91876f7c`. Architecturally material additions now present on the integration surface include:
+
+- performance intelligence foundation/pipeline/interfaces/analytics (#10–#15), including weighted scoring, confidence status, canonical-event merging, policy validation, alerting, and RLS write hardening;
+- legal lifecycle architecture, workflow rules engine, provider-neutral signature foundation, operational execution gates, synthetic lifecycle evidence, controlled exports, exception operations, and tenant-isolation proof (#16–#26).
+
+Readiness assessment update:
+
+1. The performance module contains reusable measurement/scoring primitives, but its default category weights, event taxonomy, protected-event exclusions, exposure semantics, and workforce/equipment vocabulary are transportation-specific. No extraction action is authorized. Future changes should keep generic scoring arithmetic and policy-validation mechanics separable from transportation policy configuration where practical.
+2. The legal/signature execution-gate machinery strengthens the reusable release-governance/authorization pattern: operational gates, synthetic execution boundary, evidence linkage, actor control, and tenant isolation. Transportation-specific document rules and contract semantics remain outside any universal engine.
+3. No new shared production service, repository, package split, rewrite, or launch delay is implied by this note. Exact-commit release validation remains mandatory before certification.
+
 ## 7. Update log
 
 - 2026-12-16 v1 — initial register at Phase-11/12 integration milestone. Next update due at RC freeze or Phase 13 milestone, whichever first.
+- 2026-12-17 v1.1 — updated after merge-train integration of PRs #2–#26 into intermediate `main` through `91876f7c`; added performance scoring/policy engine assessment and legal execution-gate milestone note. Intermediate integration surface is not a release artifact.
