@@ -12,7 +12,8 @@ The train has already started while this plan was being assembled:
 - PR #3 merged at 00:01:49 UTC, merge commit `31cc4d58141e306a8a7095257be484480af7127a`.
 - PR #5 merged at 00:02:17 UTC, merge commit `4e59d8e1aef183b44842e85152db09d0a605b7dc`.
 - `main` therefore advanced from stale `025e2d2cd1f778920527187398831e55b19dff47` to `4e59d8e1aef183b44842e85152db09d0a605b7dc`.
-- `main` validation at `4e59d8e` was still pending when checked. **Do not merge #6 until that run is green and CTO confirms the first three merges were authorized.**
+- `main` validation at `4e59d8e` subsequently completed green. CTO stream then confirmed that Stan explicitly ordered immediate merge execution and that the automated bottom-up train was CTO-authorized. PR #6 merged at `7c7557e762bb48e0ec3197dfbcf87e6c108b00dd`, #7 at `53576035e01d81a08f81caa38f44c45960b58eba`, #8 at `c8e1d0696b2313b44bb7f18a445c93762ed55e8d`, and #9 at `707dd0a5bc1b85ce8741334ca5dad0614f054961`.
+- **Live bottleneck correction at 00:12 UTC:** exact-push validations for merge commits #6–#9 exist but were still queued. Mass base retargeting of downstream PRs triggered a repo-wide pull-request validation queue flood (15 queued PR runs and 4 in-progress PR runs in the sampled top 30). Recommended train control: do not cancel validations indiscriminately; prioritize exact main merge validation and the next candidate's validation, and avoid retargeting/revalidating all downstream PRs simultaneously unless their checks are required.
 
 Terminology correction: the structural chain is 39 PRs only when #2 and #3 are included as the prefix: `main ← #2 ← #3 ← #5 ← … ← #41`. Numerically, #5–#41 alone is 37 PRs. #2/#3 are not true orphans; they are the first two chain segments. The true orphan set is #42, #44, #55, #72, #77, #105, #114, #132, and #136.
 
@@ -181,7 +182,7 @@ Highest-risk shared or repeatedly mutated paths:
 
 ## 5. Immediate next actions requested from CTO
 
-1. Confirm whether the already-executed #2/#3/#5 merges were authorized and whether #6 may proceed after main CI green.
+1. Preserve exact-commit validation discipline for the already-authorized rapid train; the first control action is CI queue management, not re-approval of #2–#9.
 2. Approve or amend the orphan closure table.
 3. Rule on evidence exclusion versus separate evidence train.
 4. Rule on provenance-manifest extraction versus strict git-ancestry preservation.
