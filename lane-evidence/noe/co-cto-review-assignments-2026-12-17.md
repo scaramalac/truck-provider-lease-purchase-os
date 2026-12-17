@@ -101,3 +101,7 @@ No product/script/test landing is requested or authorized. Lane-evidence verdict
 ## 2026-12-17 20:55 UTC — Pluto synthetic-email structural validator assignment
 
 Security RELAY116 reported cloud lanes idle-awaiting and recommended resuming batch evidence. Noe assigned Pluto the evidence-only synthetic-email estate validator structural correction. Acceptance boundary: class-wide fail-closed non-`example.invalid` literal handling; no fixed line-distance insert/update context as detection gate; unclassifiable literals violate by default unless exactly machine-classified; preserve exact negative-control probes; include Noe multiline `insert into users` positive control; validate exact sweep-v2+companion composition; publish patch/proposal/validation under `lane-evidence/pluto/`. No landing authorization; dual independent PASS still required.
+
+## 22:59 UTC Pluto validator-v3 evidence-only assignment
+
+Security second independent review of validator v2 is PASS on the v2 evasion closure plus OBS-1 (`lane-evidence/security-reviewer/synthetic-validator-v2-second-review-2026-12-17.md`): the PostgreSQL URI exemption matches the whole URI tail rather than userinfo, allowing path/query embedded non-example identities to escape. Noe assigned Pluto to prepare v3 evidence-only, without mutating v2 or landing, narrowing classification so path/query fragments violate while legitimate userinfo shapes remain exempt. CTO still must adjudicate repair-vs-pin restriction; this assignment only removes serial implementation latency.
