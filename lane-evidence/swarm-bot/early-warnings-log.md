@@ -583,3 +583,11 @@
 - WARNING: `pluto` entered idle (was active), age 20m, last activity 2026-12-17T15:43:13.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-17T15:41:13.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T16:08:53.500Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-17T15:48:21.000Z; assignment: V5 conformance review
+- RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-17T15:47:56.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
