@@ -202,7 +202,7 @@ function parseCommitLine(line) {
   return { at, sha, subject: subject.join('\t') };
 }
 function readCommitsSince(sinceIso) {
-  const out = tryGit(['log', REF, '--first-parent', `--since=${sinceIso}`, '--format=@%H%x1f%cI%x1f%P%x1f%s', '--name-only']);
+  const out = git(['log', REF, '--first-parent', `--since=${sinceIso}`, '--format=@%H%x1f%cI%x1f%P%x1f%s', '--name-only']);
   const commits = [];
   let current = null;
   for (const raw of out.split('\n')) {
@@ -555,6 +555,7 @@ function scanAndPublish(state) {
   const sessionsByLane = new Map(fleetSessions.map((s) => [s.lane, s]));
   const laneKeys = new Set([...listLaneDirs(), ...Object.keys(registry.lanes), ...fleetSessions.map((s) => s.lane)]);
   const commits24h = readCommitsSince(new Date(now - 24 * 3600000).toISOString());
+  if (!commits24h.length) throw new Error('degraded scan: zero commits in 24h window — aborting to avoid vacuous freeze/velocity output');
   const hbPaths = heartbeatPaths();
   const lanes = {};
   for (const lane of [...laneKeys].sort()) {
@@ -703,12 +704,31 @@ function runCycle() {
     console.error(JSON.stringify({ at: iso(Date.now()), scanError: error?.message ?? String(error) }));
   }
 }
+const SCAN_CHILD_TIMEOUT_MS = Number(process.env.SWARM_SCAN_TIMEOUT_MS ?? 270000);
+const SCRIPT_PATH = fileURLToPath(import.meta.url);
+function runCycleInChild() {
+  const childArgs = [SCRIPT_PATH, ...process.argv.slice(2), '--once'];
+  try {
+    const out = execFileSync(process.execPath, childArgs, {
+      encoding: 'utf8',
+      timeout: SCAN_CHILD_TIMEOUT_MS,
+      maxBuffer: 16 * 1024 * 1024,
+      stdio: ['pipe', 'pipe', 'pipe'],
+      env: process.env
+    });
+    if (out) process.stdout.write(out);
+  } catch (error) {
+    if (error?.stdout) process.stdout.write(error.stdout);
+    if (error?.stderr) process.stderr.write(typeof error.stderr === 'string' ? error.stderr : '');
+    const kind = error?.killed || /timed out/i.test(error?.message ?? '') ? 'scan-child-timeout' : 'scan-child-exit';
+    console.error(JSON.stringify({ at: iso(Date.now()), scanError: `${kind}: ${error?.message ?? String(error)}` }));
+  }
+}
 async function main() {
-  runCycle();
-  if (ONCE) return;
+  if (ONCE) { runCycle(); return; }
   while (true) {
+    runCycleInChild();
     await sleep(INTERVAL_SECONDS * 1000);
-    runCycle();
   }
 }
 main().catch((error) => {

@@ -1,0 +1,47 @@
+{
+  "reviewer": "ci-doctor",
+  "date": "2026-12-17",
+  "candidate": "lane-evidence/noe/synthetic-email-universal-sweep-2026-12-17.patch",
+  "canonicalPatchSha256": "91a2ea7e56def3880585984f4a377955cc2b903fcdc9be7c63d20122e47bffa3",
+  "verdict": "FAIL_AS_UNIVERSAL_CLOSURE",
+  "batchReadyAsSoleRepair": false,
+  "mechanicalValidation": {
+    "apply": "PASS",
+    "diffCheck": "PASS",
+    "remainingInfoAtTruckproviderCom": 0,
+    "replacementOccurrences": 41,
+    "typecheck": "PASS",
+    "targetedAuthNegativeControl": "PASS",
+    "focusedThreeFileRun": "17/24 passed; 7 environmental prerequisite stops"
+  },
+  "blockingFindings": [
+    {
+      "id": "CI-SES-1",
+      "severity": "blocking",
+      "summary": "Ordinary synthetic-estate users remain at @synthetic.test and @example.com; deliberate negative controls are not classified.",
+      "ordinaryFixtureExamples": [
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts:72",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts:607",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts:752",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts:783",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts:795"
+      ],
+      "negativeControlCandidatesRequiringClassification": [
+        "tests/unit/auth-control-plane-foundation.test.ts:540",
+        "tests/unit/auth-control-plane-foundation.test.ts:556"
+      ]
+    }
+  ],
+  "requiredRepair": [
+    "Rotate ordinary synthetic fixture user identities to @example.invalid.",
+    "Classify deliberate violation-injection controls or rotate them.",
+    "Re-run semantic user/contractor identity-domain inventory in addition to exact-literal scanning.",
+    "Run QA fresh-seed/canary/portal/harness verification on the exact batch candidate."
+  ],
+  "evidence": {
+    "validationLog": "lane-evidence/ci-doctor/synthetic-email-sweep-validation-2026-12-17.txt",
+    "focusedNegative": "lane-evidence/ci-doctor/synthetic-email-focused-negative-2026-12-17.txt",
+    "domainInventory": "lane-evidence/ci-doctor/synthetic-email-domain-inventory-2026-12-17.json",
+    "diffContext": "lane-evidence/ci-doctor/synthetic-email-sweep-diff-context-2026-12-17.txt"
+  }
+}

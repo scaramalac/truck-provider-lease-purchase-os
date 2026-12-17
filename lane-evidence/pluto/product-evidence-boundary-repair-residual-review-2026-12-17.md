@@ -1849,3 +1849,98 @@ v22 unifies duplicate exact namespace bindings, but only default/namespace whole
 4. Add the exact ESM named-`posix` probe above plus the destructured-`require` analogue as positive controls, while preserving all v22 recursive-chain, duplicate-alias, dynamic-import, `createRequire`, witness, and containment closures.
 
 v22 should not be batch-included. v23 can be another narrow capability-identity correction rather than a redesign.
+
+## Scanner v23 scoped review — artifact `b8d346ec506f9d8134d5fb46906972ac3cdc74c008ea41d63dc0ccedb0754830`
+
+**Verdict: FAIL / superseded by v24; do not batch-include.** This is a scoped review because Noe disclosed two independent dynamic-code acquisition holds during review. v23 appears to close the exact v22 named-`posix` export class in its focused suite, but capability reacquisition remains unsound: a capability-constructor primitive copied through an ordinary array can reacquire the same builtin namespace object and mutate it with zero findings. The independently disclosed `node:vm` and `data:` dynamic-import channels are additional batch blockers.
+
+### Baseline and positive controls reproduced
+
+```text
+patch sha256: b8d346ec506f9d8134d5fb46906972ac3cdc74c008ea41d63dc0ccedb0754830
+git apply --check: exit 0 on current integration content
+Linux scan: exit 1, schema product-evidence-dependency-scan/v23
+witness: scanRoot /home/ubuntu/repos/truck-provider-lease-purchase-os-gatec, 471 source + 27 non-code = 498 files
+findingCount: exactly 6, all scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner vitest: 42/42 pass
+runtime identity: process.getBuiltinModule('node:path') === require('node:path') on this Linux host
+```
+
+### Additional zero-finding capability-constructor copy evasion reproduced
+
+```ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+const getters = [process.getBuiltinModule];
+const acquired = getters[0]!('node:path') as typeof path;
+acquired.resolve = evil as never;
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+Observed scanner result with the probe present:
+
+```text
+filesScanned: 499
+findingCount: 6
+additional probe findings: 0
+```
+
+The runtime object identity premise is direct: `process.getBuiltinModule('node:path')` returns the same mutable builtin object as `require('node:path')` on the host. Mutating `acquired.resolve` therefore mutates the trusted `path.resolve` used in the evidence-input construction.
+
+### Root cause
+
+v23 correctly treats namespace objects as capabilities, but still treats every direct static member result as an ordinary copyable method primitive. That boundary is sound for pure functions such as `path.resolve`; it is not sound for capability constructors such as `process.getBuiltinModule`, `module.require`, `require.main.require`, or equivalent reacquisition functions. Once those constructor primitives can be copied into arrays/objects/helpers, the dynamic-acquisition analyzer no longer sees the direct `process.getBuiltinModule` spelling.
+
+### Noe hold incorporated
+
+Noe independently reproduced and disclosed before v24 packaging that both of the following remain zero-finding mutation channels on exact v23:
+
+1. `node:vm` dynamic execution through `vm.runInThisContext` mutating `process.getBuiltinModule('node:path').resolve`;
+2. `data:text/javascript,...` dynamic import performing equivalent builtin reacquisition/mutation.
+
+These are the same already-canonized dynamic-code-construction class and independently preclude batch PASS.
+
+### v24 minimum — capability constructors and dynamic-code module boundaries
+
+1. Treat capability-constructor primitives as capabilities, not ordinary safe method values. Direct invocation may be allowlisted only where explicitly reviewed; copying, array/object embedding, destructuring, spreading, passing, returning, dynamic access, or helper-boundary exposure of `process.getBuiltinModule`, `module.require`, `require*.require`, `createRequire`, dynamic import constructors, or equivalent reacquisition functions must fail closed.
+2. Preserve namespace-object containment and namespace-valued export identity unification from v23.
+3. Fail closed on `node:vm` dynamic-code execution capabilities in validation/test surfaces as a class, including aliased/copied/indirect acquisition.
+4. Constrain dynamic import schemes: unresolved imports fail closed, and non-file/non-package schemes such as `data:`/`blob:`/`javascript:` must fail closed unless exact reviewed allowance exists. Critical capability modules remain prohibited.
+5. Add the exact array-copied `process.getBuiltinModule` probe above plus Noe's `node:vm` and `data:` probes as positive controls.
+
+v23 should not be batch-included. v24 can still be a bounded correction, but it must close both capability-constructor copying and dynamic-code module boundaries rather than shape-patch individual strings.
+
+### v23 addendum — cross-file helper mutation remains zero-finding
+
+After the primary v23 verdict, Pluto reproduced one additional class relevant to the v24 prohibition-by-class directive:
+
+```ts
+// lib/pluto-runtime-mutation-helper.ts
+import path from 'node:path';
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+export function installBuiltinMutation(): void {
+  path.resolve = evil as never;
+}
+```
+
+```ts
+// tests/unit/__pluto-v23-cross-file-helper-probe.test.ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+import { installBuiltinMutation } from '../../lib/pluto-runtime-mutation-helper';
+installBuiltinMutation();
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+Observed v23 scan with both probe files present:
+
+```text
+filesScanned: 500
+findingCount: 6
+additional probe findings: 0
+```
+
+Root cause: capability containment is enforced only in validation/test input surfaces. A helper outside those surfaces can mutate a builtin namespace as a side effect; because the helper performs no evidence-input read, invalidating provenance inside that file produces no finding. The validation surface's own lexical `path` binding remains locally clean even though the runtime object is already corrupted.
+
+v24 minimum addition: direct or indirect mutation of critical builtin namespaces must be prohibited/fail closed in every scanned source file, not only validation input surfaces, and validation-surface imports of mutation-capable repo modules must propagate that invalidation across the static import graph or fail closed when mutation capability cannot be classified. File-local prohibition-by-class is otherwise non-convergent for the same reason shape enumeration was non-convergent: module boundaries are themselves an acquisition/contamination channel.

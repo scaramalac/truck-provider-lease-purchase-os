@@ -1,0 +1,15 @@
+ok fixture-normalization — 9 driver outputs normalized to shared runId 8e8002ee-38e0-4e57-8872-9a52e586b7a0 and fixture pin 31c701a1
+ok fixture-output-root — 74 artifact basenames, exactly-once-per-name doctrine; g12 exports run-attributed from C:\Users\scara\lane-work\uat-output\2026-12-16-1652-d78c4fe0\export-artifacts
+ok emission — 53 script-evidence files emitted via orchestrator; emission-manifest.json present
+ok negative-matrix-aggregation — negative-matrix present: 13 probes
+ok packaging — package assembled at C:\Users\scara\lane-work\arman\scratch\e2e-fixture-proof\pkg
+ok boundary-scan — scan reports + boundary machine block written
+ok rollup-assembly — rollup.json assembled
+ok validation — verdict=fail (fixture MUST fail: rehearsal-pinned commits + fixture members); passing families: R24-SCHEMA, R24-INVENTORY, R24-NEGATIVES, R24-BOUNDARY, R24-WAIVERS, R24-MANIFEST
+PASS control E2E-P1-R24-SCHEMA — R24-SCHEMA status=pass
+PASS control E2E-P1-R24-MANIFEST — R24-MANIFEST status=pass
+PASS control E2E-P1-R24-NEGATIVES — R24-NEGATIVES status=pass
+PASS control E2E-P1-R24-BOUNDARY — R24-BOUNDARY status=pass
+PASS control E2E-N1-tamper-fails-closed — tampered uat-eg-all/artifacts/eg-probe_administration.png: findings naming it baseline=0 tampered=2 — script 'EG-34' evidenceRefs[1]: sha256 mismatch for 'runs/uat-eg-all/artifacts/eg-probe_administration.png' (r
+
+end-to-end fixture proof: 5/5 controls pass; report at C:\Users\scara\lane-work\arman\scratch\e2e-fixture-proof\fixture-proof-report.json

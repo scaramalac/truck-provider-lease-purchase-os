@@ -1,0 +1,3 @@
+# Dana lane heartbeats
+
+2026-12-17T17:02:58Z claim+identity status=active head=692eb414103c5cef55967c8bc9cc88c2b9113e3b lane=dana assignment=CO01-CO20-canon-compliance-verification-backlog claim=inventory+financial-priority-verification canon-read=hard-freeze-treadmill,scanner-boundary,migration-lf,reviewer-claim,settlement-isolation,rt-g24v-01,freeze-classifier,convergence-runbook,compliance-audit-disposition,polling-cadence,settlement-approval-enforcement,scanner-v24,v5-execution,re-pin-and-freeze freeze-posture=no commits outside lane-evidence/dana; first-work-item=CO inventory and financial-control verification backlog
