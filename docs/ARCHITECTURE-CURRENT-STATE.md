@@ -32,7 +32,7 @@ At the reviewed snapshot the repository contains approximately:
 | Operational/product scripts | 56 total files under `scripts/` (52 TypeScript/MJS automation files plus Python/fixture/configuration files) and 12 files under `deploy/scripts/` |
 | Infrastructure skeleton | provider-neutral Terraform module/staging example under `infra/terraform/`; no deployed infrastructure |
 
-Migration filenames span numeric identifiers 1 through 248. Numeric gaps currently are `210`, `216`, `217`, `218`, `219`, `220`, and `232`; documented z-suffix exceptions are `0158z`, `0181z`, and `0204z`. The current chain ends at `0248_posting_batches_source_unique_constraint_rename.sql`. The migration-list control is dynamic rather than a handwritten static array: `node scripts/sync-migration-list.mjs --check` reports `dynamic reconciliation conformant (244 migrations)` with canonical manifest SHA-256 `91f6f01e0b59e9e311dc38b7db63ab522af7701f9f7bbf700939bcf942dd324b` at this snapshot.
+Migration filenames span numeric identifiers 1 through 248. Numeric gaps currently are `210`, `216`, `217`, `218`, `219`, `220`, and `232`; documented z-suffix exceptions are `0158z`, `0181z`, and `0204z`. The current chain ends at `0248_posting_batches_source_unique_constraint_rename.sql`. The migration-list control is dynamic rather than a handwritten static array: on a fresh LF-conformant checkout, `node scripts/sync-migration-list.mjs --check` reports `dynamic reconciliation conformant (244 migrations)` with committed-blob/CI-observed manifest SHA-256 `aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81` at this snapshot. QA has identified that long-lived CRLF Windows worktrees can instead emit `91f6f01e0b59e9e311dc38b7db63ab522af7701f9f7bbf700939bcf942dd324b` because current hashing consumes raw working-tree bytes; that discrepancy is an unresolved validation-evidence canonicality defect queued for batch adjudication, not evidence of a different migration order. Host-local raw-worktree hashes should not be treated as binding cross-host evidence unless they carry LF-canonical provenance.
 
 ## Runtime topology
 
@@ -281,6 +281,7 @@ These limitations are part of the honest current architecture:
 6. **Legal lifecycle is incomplete.** Real provider execution, amendment/reissue, reminders, deadlines, completeness audits, enhanced identity proofing, and production delivery/retention are not implemented.
 7. **No production deployment exists.** Terraform and scripts are reviewable skeletons/primitives, not running infrastructure.
 8. **Fleet validation is separate from product truth.** Integration-branch certification, convergence, scanner, and release-candidate evidence remain coordination concerns; this document does not certify them.
+9. **Migration hash evidence is host-EOL-sensitive pending batch repair.** `.gitattributes` declares migration SQL LF-canonical, and fresh checkouts preserve that form, but pre-attribute CRLF working trees can produce different raw migration/manifest hashes and false immutability mismatches. The coherent normalize-versus-fail-closed doctrine across runner, ledger, release evidence, and manifest tooling remains an explicit migration-steward/CTO batch decision.
 
 ## Validation map
 
