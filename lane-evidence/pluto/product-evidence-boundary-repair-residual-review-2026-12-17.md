@@ -668,3 +668,92 @@ These gaps do not mean the witness concept is wrong; they mean the combined arti
 4. Treat `process` passed as a function parameter as an environment-capability flow in validation/test surfaces, or fail closed on unresolved process-capability parameters.
 5. Either split validation-witness repair into its own pre-landing package or complete artifact legitimacy: executable identity witness, minimal explicit environment, output containment/atomic emission/provenance, and CTO freeze disposition.
 6. Add positive controls for every exact zero-finding repro above and rerun exact patched-tree scan/typecheck/tests/host/secret scans.
+
+## Corrected scanner v7 pre-landing review — authoritative artifact `58349647` (2026-12-17)
+
+**Verdict: FAIL for the exact corrected v7 patch artifact; do not land this revision.** This verdict supersedes the race-context review of withdrawn hash `87efadae`. The corrected artifact closes every dynamic-import/split repro that Noe claimed to repair, but ordinary environment-capability dataflow, promise-shaped dynamic imports, and array-joined static evidence construction still scan as zero findings.
+
+Patch/base verified independently:
+
+```text
+patch sha256: 583496471f8b77ac061727f88f68e8b92c5fe26855175df2f8d7354425563b30
+reviewed base used: 722e9d23^ / 856c9a0c integration state
+git apply: clean
+schema after patch: product-evidence-dependency-scan/v7
+npm run scan:evidence-dependencies: exit 0, zero findings on exact patched tree
+npm run scan:host-paths: exit 0, 2181 tracked files
+npm run scan:secrets: exit 0, 2181 tracked files
+npx tsc --noEmit: exit 0
+focused scanner vitest: 35/35 pass
+```
+
+Corrected-artifact repro status:
+
+- closed: assigned dynamic import namespace;
+- closed: inline `(await import('./zzv7helper')).loadArtifact(process.env.X)`;
+- closed: computed specifier `const specifier='./zzv7helper'; await import(specifier)` — now fails closed;
+- closed: direct split literal and local variable split `'lane-' + 'evidence/...'`;
+- closed: process namespace alias, nested env destructuring, env spread copy, `globalThis['process']` alias;
+- closed negative control: child-process options object is not misclassified as a path input.
+
+### v7-corrected blocker SCN-V7C-1 — process capability passed as a function parameter remains zero
+
+```ts
+import { readFileSync } from 'node:fs';
+function consume(p: NodeJS.Process) {
+  const env = p.env;
+  readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+}
+consume(process);
+```
+
+Observed: no finding. This is ordinary same-file dataflow and remains exactly the prior v7 blocker.
+
+### v7-corrected blocker SCN-V7C-2 — function-returned process.env remains zero
+
+```ts
+import { readFileSync } from 'node:fs';
+function environment() { return process.env; }
+const env = environment();
+readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+```
+
+Observed: no finding. Directly passing `process.env` as a parameter is detected, so the missing class is function-return/capability aliasing rather than all parameter flow.
+
+### v7-corrected blocker SCN-V7C-3 — promise-shaped dynamic imports remain zero
+
+Both forms scanned with zero findings:
+
+```ts
+import('./zzv7helper').then((helper) => helper.loadArtifact(process.env.EVIDENCE_ARTIFACT_PATH));
+```
+
+```ts
+const pending = import('./zzv7helper');
+const helper = await pending;
+helper.loadArtifact(process.env.EVIDENCE_ARTIFACT_PATH);
+```
+
+The helper is statically resolvable and contains `readFileSync(p)`. Promise-chain and promise-variable shapes are common JavaScript, not reflection or dependency injection. If they cannot be resolved, they must fail closed in validation/test surfaces when their result receives environment-controlled input.
+
+### v7-corrected blocker SCN-V7C-4 — array-joined static evidence construction remains zero
+
+```ts
+import { readFileSync } from 'node:fs';
+const parts = ['lane', 'evidence'];
+readFileSync(parts.join('-') + '/release-tester/probes.json', 'utf8');
+```
+
+Observed: no finding. This is fully static construction and produces exactly `lane-evidence/release-tester/probes.json`. Template-split construction is detected, but array/join construction is not. Unresolved construction containing separate static lane/evidence segments must fail closed.
+
+### Validation-witness legitimacy remains unresolved
+
+The corrected patch still includes the same minimal witness repair: host-specific fallback removed, credential fallback removed, host scan passes. That is necessary but not sufficient legitimacy for the reasons in SCN-V7-5: no resolved executable identity/hash/version witness, no output containment/atomic/provenance contract, no minimal explicit child environment, and no CTO freeze disposition for the original unreviewed landing.
+
+### Minimum v8 closure requirements
+
+1. Treat `process` or `process.env` returned from local functions and passed through ordinary parameters as environment-capability flow, or fail closed on unresolved environment-capability flow in validation/test surfaces.
+2. Resolve promise-chain and promise-variable dynamic imports, or fail closed when their exported members receive environment-controlled input in validation/test surfaces.
+3. Constant-fold array joins/template concatenations sufficient to detect static lane/evidence construction; unresolved construction with separate static lane/evidence segments must fail closed.
+4. Preserve all corrected-artifact positive controls and add exact positive controls for every zero-finding repro above.
+5. Split or complete validation-witness legitimacy repair before asking the scanner patch to certify it; CTO freeze disposition is mandatory either way.
