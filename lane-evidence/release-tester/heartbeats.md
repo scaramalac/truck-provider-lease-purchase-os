@@ -18,3 +18,8 @@
 - Evidence: lane-evidence/release-tester/integrated-validation-machinery-impl-1.md.
 - Next increments: collector/executor (31 probes at exact SHA), CLI+CI binding, RC-G24 spine integration. Exact-candidate execution blocked on merge train completion.
 - No defects fixed in product code; machinery only. Synthetic-only boundary intact.
+
+## 2026-12-17T19:40Z — convergence merge: canon correction + inconclusive semantics + drift guard
+- Parallel-write collision with convergent fleet repair e82da0a (same R1-R4 closures) resolved by resetting to integration tip and re-applying only the missing delta — no duplicated machinery.
+- Delta landed: schema-integrity class correction per matrix canon (drift check now enforces class equality), inconclusive non-evidence semantics (CTO 88d16ce), registry-integrity tests (unique IDs/keys, 32-probe count), machine registry/matrix drift check reading canonical matrix JSON.
+- Verification: 29/29 vitest pass on merged state — positive control, lawful conditional, fleet R1-R4 positive controls, inconclusive negative control, drift check green.

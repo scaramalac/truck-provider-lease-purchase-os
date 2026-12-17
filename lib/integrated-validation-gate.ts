@@ -304,8 +304,16 @@ export function evaluateIntegratedValidationPack(input: {
       addFinding(state, 'IV-IDENTITY', 'fail', `probe ${probeId} tree hash disagrees with pack tree hash`, { probeId });
     }
 
-    if (rawResult.status !== 'pass' && rawResult.status !== 'fail') {
+    // hostTimeoutRule (executionPlacementDoctrine): timeouts/saturation are
+    // inconclusive/unexecuted — never recordable as pass or fail. Inconclusive
+    // evidence is non-evidence and fails closed in completeness reconciliation.
+    if (rawResult.status !== 'pass' && rawResult.status !== 'fail' && rawResult.status !== 'inconclusive') {
       addFinding(state, 'IV-SCHEMA', 'fail', `probe ${probeId} has invalid status`, { probeId, status: rawResult.status });
+      probeStatusById.set(probeId, 'invalid');
+    } else if (rawResult.status === 'inconclusive') {
+      addFinding(state, 'IV-COMPLETENESS', 'fail', `probe ${probeId} execution inconclusive — unexecuted/timeout evidence is non-evidence`, {
+        probeId
+      });
       probeStatusById.set(probeId, 'invalid');
     } else {
       probeStatusById.set(probeId, rawResult.status);

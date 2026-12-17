@@ -394,3 +394,56 @@ describe('integrated-validation-gate evaluator', () => {
     expect(failingCheckIds(evaluation)).toContain('IV-PROVENANCE');
   });
 });
+
+describe('inconclusive execution semantics (CTO 88d16ce placement doctrine)', () => {
+  it('inconclusive probe execution fails closed — timeout/unexecuted evidence is non-evidence', () => {
+    const pack = mutateProbe(buildValidPack(), 'migration-upgrade-path-replay', { status: 'inconclusive' });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(
+      evaluation.findings.some(
+        (finding) => finding.severity === 'fail' && finding.checkId === 'IV-COMPLETENESS'
+      )
+    ).toBe(true);
+  });
+});
+
+describe('integrated probe registry integrity', () => {
+  it('registry has no duplicate probe IDs (parallel-write collision guard)', () => {
+    const ids = INTEGRATED_PROBES.map((probe) => probe.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('registry artifact keys are unique per probe', () => {
+    const keys = INTEGRATED_PROBES.map((probe) => probe.artifactKey);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it('registry count matches canonical matrix canon (32 probes)', () => {
+    expect(INTEGRATED_PROBES.length).toBe(32);
+  });
+});
+
+describe('registry/matrix drift check (pluto residual R5)', () => {
+  it('manifest registry exactly reconciles to the canonical noe matrix probe inventory', () => {
+    // Machine drift check: matrix amendments cannot silently diverge from the
+    // registry. Reads the canonical matrix JSON from the integration tree.
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const matrixRaw = require('fs').readFileSync(
+      require('path').join(__dirname, '../../lane-evidence/noe/integrated-validation-probe-matrix-2026-12-17.json'),
+      'utf8'
+    );
+    const matrix = JSON.parse(matrixRaw) as { probes: { id: string; class: string; artifactKey?: string }[] };
+    const matrixIds = matrix.probes.map((probe) => probe.id).sort();
+    const registryIds = INTEGRATED_PROBES.map((probe) => probe.id).sort();
+    expect(registryIds).toEqual(matrixIds);
+    for (const probe of matrix.probes) {
+      const entry = INTEGRATED_PROBES.find((candidate) => candidate.id === probe.id);
+      expect(entry, `registry entry missing for matrix probe ${probe.id}`).toBeDefined();
+      expect(entry!.class).toBe(probe.class);
+      if (probe.artifactKey) {
+        expect(entry!.artifactKey).toBe(probe.artifactKey);
+      }
+    }
+  });
+});
