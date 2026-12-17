@@ -81,3 +81,10 @@ This addendum supersedes stale scanner/RT/synthetic-email status language above.
 - Pluto primary scanner-decoupling assurance is complete at commit `19293a88` with CONDITIONAL PASS. Viktor independent corroboration remains the sole assurance precondition before any decoupled batch assembly/staging/final scope freeze/exact pack rerun.
 - CTO ruled Viktor ARMAN-CN-4 batch-included/binding-path-critical. Noe v1 repair was superseded before review; current candidate is compositional-only v2 patch sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb` with exact-archive 50/50 focused tests/typecheck/eslint green. Dual independent PASS remains required.
 - Scanner v27 remains fast-follow only, now under Pluto adversarial review after assurance.
+
+## 19:02 UTC primary-batch gate movement
+
+- Migration-list CI wiring is patch-level dual-PASS complete: Pluto second independent PASS `571e34b1` joins CI Doctor. Composed-tree/CI/DB replay boundaries remain.
+- ARMAN-CN-4 compositional rollup repair has Pluto first PASS `14488a0f`; second independent PASS remains required.
+- GM-R3 v7 is FAILed by Noe for computed-destructuring zero-finding acquisition. Per bounded-remediation doctrine, Co-CTO recommendation is defer GM-R3 from the primary batch unless Pluto decision-support analysis finds a primary security/financial dependency. CTO scope decision required.
+- Scanner v27 fast-follow is FAILed by Pluto `a588963b` for overwrite-then-read filesystem effect escape. Do not iterate it ahead of primary-batch unblocking; v28 remains registered fast-follow work.
