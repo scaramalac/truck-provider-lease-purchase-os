@@ -84,3 +84,20 @@ This is stronger scratch composition evidence and directly removes the earlier s
 Pluto's exact auditor script sha256 `a84077c6707e38a884a781c501ea2ddc486acf58d130c69e574ddf08feaa34f6` was executed read-only against the clean 13-patch scratch tree as an additional rehearsal. Result: PASS, 0 findings, 19 matrix entries / 17 files, matrix sha256 `f79d3cd41e65731b989642aa516a574349879259ac117cb1b90f31f23ab522e7`, 431 witnesses. Machine output: `lane-evidence/noe/gmr3-compensating-audit-scratch13-2026-12-17.json`, sha256 `3637f43d903226cc462f1cc975e4dc738e6dbdb6335c92d4020f728c675062a7`.
 
 This is **not** the final GM-R3 audit. It lacks exact candidate commit identity and independent final execution/interpretation. Pluto must rerun/interpret on final assembled bytes under the prepared procedure.
+
+## 20:12 UTC — seed-only synthetic email estate database evidence
+
+A second fresh scratch database `noe_seedonly` was created, migrated cleanly with the exact 13-patch tree, and seeded successfully. It was not used for the broad test suite, so the email inventory reflects seed output rather than test-generated rows. Querying as migration owner (required because RLS correctly hides users from the system role outside actor context) across all public tables with email columns produced:
+
+```text
+auth_invitations|0|0|0|0|0
+auth_login_attempts|0|0|0|0|0
+contractors|35|0|0|0|0
+legal_signatories|0|0|0|0|0
+signature_envelope_recipients|0|0|0|0|0
+users|8|0|0|0|0
+```
+
+Columns are `table|total|non_example_invalid|truckprovider|synthetic_test|example_com`. Thus every seeded user/contractor email present is `@example.invalid`; production-shaped/test-domain occurrences are zero in seeded rows. Machine output: `lane-evidence/noe/synthetic-seed-email-domain-scratch13-2026-12-17.txt`, sha256 `299c53830d94f4bf732c2ab32c9a77e05f9e84cb016952aef37f543979c07f87`.
+
+Boundary: this is seed-only scratch evidence, not runtime mutation evidence, not validator certification, and not final exact-SHA authorization. The FAILed QA validator remains non-certifying telemetry.
