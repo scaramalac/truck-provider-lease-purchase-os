@@ -48,3 +48,12 @@ Residual: OBS-V-MATRIX-1 (module-const shadow misresolution) remains open — na
 - `escrow-repair-verify.tmp.mts` — flipped live-binding probe (5 checks, all PASS at repair tip + 0248)
 - `apply-0248.tmp.mts` — scratch idempotency re-application driver
 - `escrow-dead-binding.tmp.mts` — original FAIL-LIVE proof (superseded, retained for lineage)
+
+## 5. Wave-2 sweep (post-repair landings, tip 0a157f5)
+
+- **Heavy GREEN at `0abe692`** — validate success incl. Gate-C step; registry repair confirmed end-to-end.
+- `19f022b` migration pair (0136 index + 0155 signature-envelope immutability): **PASS** — guard boundary verified against status domain (draft/created = pre-send per 0224 transition), FOR UPDATE parent serialization, fail-closed missing-parent, search_path pinned, alphabetical trigger coexistence safe. Its own heavy run failed ONLY on self-inflicted registry drift (new test shifted scan-246 line 149→204) — repaired by `aa70d34`, green after.
+- **Third line-drift CI-red incident** (scan-009..012 → scan-297/298/368 → scan-246): line-pinned registry vs active test files is a systemic fragility. Re-flagging hash-only/range-tolerant matching proposal — whack-a-mole cost now demonstrated 3x.
+- Migration-chain repair in flight: 0136 collision (two files on PR-35/36 train) resolved at integration as 0136=index + 0155=immutability per steward `c9dfc41`; `sync-migration-list.mjs` generator added (`d204dcb`/`e0c1fe1`, steward-empirically verified). OBS: resolution depends on train rebase handling — train branches still carry `0136_signature_envelope...`; merging without rename reintroduces the collision (fail-loud via duplicate-token check, but needs owner awareness).
+- `095270f` integrated-validation collector: **PASS** — verifyCollectorBinding fail-closed (HEAD==candidate, clean tree, authority designation match, matrix count==registry canon), bidirectional registry/matrix drift reconciliation, inconclusive-as-non-evidence with witness artifacts, hash-bound provenance.
+- `36ebfa2` external candidate identity binding: PASS (reviewed prior).
