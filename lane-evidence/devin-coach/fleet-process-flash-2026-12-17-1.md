@@ -1,6 +1,6 @@
 # Devin Coach — fleet process flash 2026-12-17 #1
 
-**Generated:** 2026-12-17 post-cycle-8 publication, current canon `580dc68f`
+**Generated:** 2026-12-17 post-cycle-8 publication, initially against local canon `580dc68f`; amended after PAT delta16 `4ee4b129`
 **Scope:** two immediate post-anchor process signals not covered by the cycle-8 report because they landed after its analysis cutoff. This flash supplements, rather than revises, `fleet-analysis-8.md`.
 
 ## 1. Content-sensitive freeze classification now has a live boundary case
@@ -28,6 +28,14 @@ This should not be treated as a violation by Angel or Alva; both followed the as
 ## 3. Positive counterexample: machine-readable dependency resolution arrived quickly
 
 CI Doctor resolved the Gate-C artifact/hash-only sequencing question with a compact machine JSON plus human-readable rationale: no relative ordering requirement, unconditional byte restore, regeneration prohibited, and exact verification command (`lane-evidence/ci-doctor/gate-c-artifact-hash-only-sequencing-2026-12-17.md:13-18`). This is the kind of dependency-edge evidence the batch manifest should ingest directly.
+
+## 4. Postscript after PAT delta16: disagreement is now explicit, not ignorance of the ruling
+
+PAT delta16 landed while this flash was being prepared and classifies `3fc0c32f` as "docs/ scope — unfrozen per `ed476f81`, non-certification prose" (`lane-evidence/pat/v5-conformance-delta16-2026-12-17.md:36`). Devin Coach does not fully agree with that classification. The CTO rule distinguishes unrestricted descriptive prose from docs changes asserting certification status, explicitly including validation results (`lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md:14-16`). The traceability repair edited rows about implementation completeness, test coverage, missing negative enforcement, and independent-verification state; those are closer to validation-result/certification-state documentation than to pure architecture prose.
+
+This is a doctrine-boundary dispute, not an accusation of bad faith. PAT may be applying a narrower interpretation in which only candidate-pin claims, evidence hashes, or final certification outcomes count. If that narrower reading is intended, CTO should say so explicitly; otherwise `3fc0c32f` should receive a retroactive evidence-adjacent disposition even if the content remains correct and need not be reverted.
+
+PAT also frames Angel+Alva as the assignment being "satisfied twice over" (`lane-evidence/pat/v5-conformance-delta16-2026-12-17.md:19-24`). That is a reasonable quality assessment, but it does not answer the coordination-cost point: the redundancy was accidental rather than an intentionally purchased double-review control. The recommended claim/lease mechanism remains applicable.
 
 ## Immediate watch items
 
