@@ -121,6 +121,8 @@ out.workflowId = (sysq(`select id from legal_workflow_instances where contract_i
 console.log('generated docs:', out.generatedCount, 'workflow:', out.workflowId);
 if (!out.workflowId) throw new Error('no legal workflow linked to fresh contract instance');
 const WF0 = out.workflowId;
+out.orgId = (sysq(`select organization_id::text from legal_workflow_instances where id=${sqlLiteral(out.workflowId)} limit 1;`)[0] || '').trim();
+out.ownerUserId = (sysq(`select id::text from users where email=${sqlLiteral(c.ownerEmail)} limit 1;`)[0] || '').trim();
 
 // ---- G04/G05 assertions against the SAME freshly generated package (blueprint item 7) ----
 // G04: artifact integrity + regeneration idempotency + non-executable state.

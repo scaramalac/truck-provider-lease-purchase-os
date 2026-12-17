@@ -129,7 +129,7 @@ function baseEvidence(output, scriptId, family, title, assertions, objectIds, op
       startedAt: output.started,
       finishedAt: output.finished,
       objectIds: objectIds || {},
-      disposition: opts.disposition || (allPass && negs.every((n) => n.pass) ? 'PASS' : 'FAIL_OPEN'),
+      disposition: opts.disposition || (allPass && negs.every((n) => n.pass) ? 'PASS' : 'FAIL'),
       failureClass: allPass ? null : (opts.failureClass ?? 'evidence_critical'),
       assertions,
       negativeResults: negs,
@@ -218,7 +218,7 @@ function transformEgAll(output, ctx) {
     }
     out.push([scriptId, baseEvidence(output, scriptId, 'execution_gate', `execution gate ${scriptId} ${meta.effect}`, assertions,
       { workflowId: output.workflowId || '', orgId: output.orgId || '' },
-      { evidenceFiles: gateArtifacts.slice(0, 6) })]);
+      { evidenceFiles: gateArtifacts.slice(0, 6).map((p) => `runs/${output.driver || 'exec-eg-all-v2'}/artifacts/${String(p).split('/').pop()}`) })]);
   }
   return out;
 }
@@ -227,6 +227,32 @@ function transformEgAll(output, ctx) {
 function transformChain(output) {
   const mode = output.mode || '';
   const out = [];
+  // subjects machine block: assembler merges these across driver outputs into
+  // rollup.subjects. all values transcribed from driver capture; absence stays absent.
+  if (!output.subjectsObserved && output.subject && output.contractInstanceId) {
+    const chainMode = String(mode).replace(/-/g, '_');
+    output = { ...output, subjectsObserved: {
+      organizationId: output.orgId || output.organizationId || '',
+      ownerUserId: output.ownerUserId || '',
+      contractorUserId: output.subject.contractorId || output.subject.id || '',
+      contractors: [{
+        contractorId: output.subject.contractorId || output.subject.id || '',
+        legalName: output.subject.legalName || '',
+        synthetic: true,
+        discoveredAtRuntime: output.subject.selectionBasis ? true : false
+      }],
+      chains: [{
+        chainId: `${output.runId}:${chainMode}`,
+        mode: chainMode,
+        contractInstanceId: output.contractInstanceId || null,
+        workflowInstanceId: output.workflowId || null,
+        envelopeId: output.envelopeId || null,
+        recipientId: output.contractorRecipientId || null,
+        signingSessionId: output.contractorSessionId || null,
+        generatedDuringRun: true
+      }]
+    } };
+  }
   const subjects = {
     workflowId: output.workflowId || '',
     contractInstanceId: output.contractInstanceId || '',

@@ -245,7 +245,10 @@ export async function beginUatRun({ name, mutating, mode = '' }) {
   assertRunToken(name, 'driver name');
   if (mode) assertRunToken(mode, 'mode');
   const c = cfg();
-  const runId = new Date().toISOString().replace(/[:.]/g, '').replace('T', '-').slice(0, 15) + '-' + crypto.randomBytes(4).toString('hex');
+  // freeze orchestration: UAT_RUN_ID injects one shared run identity across every
+  // driver of a single freeze execution (the validator requires all script records
+  // to carry the rollup run identity). absent the override, each run self-mints.
+  const runId = process.env.UAT_RUN_ID || crypto.randomUUID();
   const failures = [];
   const facts = { mutating, checkedAt: new Date().toISOString() };
 

@@ -231,11 +231,23 @@ function main() {
 
   const boundaryScans = collectFiles(path.join(root, 'scans')).filter((file) => file.endsWith('.json'));
 
+  // The rollup runId is the freeze-execution run identity shared by every
+  // driver output — the validator requires every script record to carry it,
+  // so a random per-assembly UUID would make validation structurally
+  // unpassable. Derivation is fail-closed: divergent or absent driver runIds
+  // abort assembly rather than silently producing wrong-commit-scale evidence.
+  const distinctRunIds = [...new Set(runOutputs.map(({ output }) => output.runId).filter((id) => typeof id === 'string' && id.length > 0))];
+  if (distinctRunIds.length !== 1) {
+    console.error(`freeze run identity is not exactly one shared runId across driver outputs (found ${distinctRunIds.length}: ${distinctRunIds.slice(0, 4).join(', ')}) — assembly fails closed`);
+    process.exit(2);
+  }
+  const freezeRunId = distinctRunIds[0];
+
   const rollup = {
     schema: 'rc-g24-uat-rollup/v1',
     artifactType: 'rc-g24-uat-rollup',
     generatedAt: new Date().toISOString(),
-    runId: crypto.randomUUID(),
+    runId: freezeRunId,
     syntheticDevelopmentEvidenceOnly: true,
     productionAuthorization: false,
     freeze: {
