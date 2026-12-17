@@ -16,3 +16,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-17T18:08Z scanner-v25-prelanding-review status=complete verdict=FAIL evidence=product-evidence-boundary-repair-residual-review-2026-12-17.md; exact v24 constructor-alias probe is closed, but plain-JS `path.__defineGetter__('resolve', () => evil)` mutates trusted `path.resolve` with zero additional findings. v26 needs mutation-method closure / approved-member boundary.
 
 - 2026-12-17T18:31Z scanner-v26-prelanding-review status=claim lane=pluto assignment=scanner-v26-approved-member-boundary-review patch-sha256=69a0bab6afd125b1aec81b1cb1379f0d97fdd85c9d84fa1d831a2be8aee88c62; batch pre-landing reviews are dual-PASS exempt from dedup; claiming before execution per reviewer-claim canon.
+
+- 2026-12-17T18:40Z scanner-v26-prelanding-review status=complete verdict=FAIL evidence=product-evidence-boundary-repair-residual-review-2026-12-17.md; exact v25 defineGetter control is closed, but direct `process.chdir` mutates validation cwd and produces zero additional findings. CTO terminal ruling activates scanner batch-decoupling; scanner continues off-branch fast-follow.
