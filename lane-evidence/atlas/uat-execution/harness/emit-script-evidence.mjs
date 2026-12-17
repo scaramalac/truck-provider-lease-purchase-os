@@ -1,16 +1,28 @@
 #!/usr/bin/env node
 // emit-script-evidence.mjs — post-run transformer: reads v2 driver run outputs
-// and emits per-script evidence files (runs/<driver>/se-<scriptId>.json) in the
-// canon assembler contract shape (output.schemaVersion 'uat-harness-v2-run/1'
-// + output.scriptEvidence block per pluto blueprint 3.1/3.2 and the arsen
-// assembler/validator consumption contract).
+// and emits per-script evidence files (se-<scriptId>-<runId>.json) in the canon
+// assembler contract shape (schemaVersion 'uat-harness-v2-run/1' + scriptEvidence
+// block) per pluto blueprint 3.1/3.2 and the arsen assembler/validator contract
+// in lib/rc-g24-uat-rollup.ts.
 //
-// Every assertion observed value is transcribed from machine-captured driver
-// output fields — this transformer never manufactures observations. Where the
-// driver did not machine-capture a required value, the assertion is emitted
-// with observed null and pass false (fail-closed honesty) rather than invented.
+// Non-vacuity doctrine (pluto review E1-E6, repaired):
+//  - observed values are counts, state enums, error classes, hashes, id sets, or
+//    machine-captured text — never bare `true`, never pass-words, null fails closed.
+//  - comparator/pass semantics replicate the validator exactly (exact_set uses
+//    JSON.stringify entry normalization; hash_eq requires hex64 both sides).
+//  - evidence_artifact_present binds gate-applicable artifacts only — never the
+//    global inventory.
+//  - g14_cross_reference transcribes the actual UAT-G14 probe machine capture
+//    (requires --g14-output or auto-discovery of a sibling g14 run output).
+//  - negativeResults use exact canonical-string equality semantics: observed is
+//    assembled token-by-token from machine facts; pass is honest string equality.
+//  - emitted assertions are scanned for vacuity before write; a vacuous emission
+//    is a transformer defect and aborts the file (fail-closed tooling).
 //
-// Usage: node emit-script-evidence.mjs <runOutput.json> --out-dir <dir>
+// Usage:
+//   node emit-script-evidence.mjs <runOutput.json> --out-dir <dir> [--join <probes.json>] [--g14-output <file>]
+//   node emit-script-evidence.mjs --aggregate-negative-matrix <se-dir> --out-dir <dir>
+//   node emit-script-evidence.mjs --self-test
 // Synthetic development evidence tooling only — authorizes nothing.
 
 import fs from 'node:fs';
@@ -19,39 +31,88 @@ import path from 'node:path';
 const HARNESS_DIR = path.dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1');
 const egMeta = JSON.parse(fs.readFileSync(path.join(HARNESS_DIR, 'eg-meta.json'), 'utf8'));
 
-const G14_CROSS_REFERENCE_EFFECTS = [
-  'contract_execution', 'contractor_activation', 'equipment_assignment_activation',
-  'settlement_posting', 'settlement_deduction', 'ancillary_authorization', 'title_transfer'
+// effect-class -> applicable G14 probe id fragment (longest match wins)
+const G14_EFFECT_PROBE_MAP = [
+  ['equipment_assignment_activation', 'equipment-assignment-activation'],
+  ['contractor_activation', 'contractor-activation'],
+  ['contract_execution', 'contract-execution'],
+  ['settlement_posting', 'settlement-posting-block'],
+  ['settlement_deduction', 'negative-settlement-deduction'],
+  ['ancillary_authorization', 'ancillary-charge-authorization'],
+  ['title_transfer', 'title-transfer-event']
 ];
 
-function effectNeedsG14(effect) {
+function g14ProbeForEffect(effect) {
   const e = String(effect || '').toLowerCase();
-  return G14_CROSS_REFERENCE_EFFECTS.some((x) => e.startsWith(x) || e.includes(x));
+  for (const [effectKey, probeFragment] of G14_EFFECT_PROBE_MAP) {
+    if (e.includes(effectKey)) return probeFragment;
+  }
+  return null;
+}
+
+function isHex64(v) { return typeof v === 'string' && /^[0-9a-f]{64}$/.test(v); }
+function num(v) { const n = Number(v); return Number.isFinite(n) ? n : null; }
+function pairRatio(v) {
+  if (typeof v !== 'string' || !v.includes('|')) return null;
+  const [a, b] = v.split('|').map(Number);
+  return { a, b, equal: a === b };
+}
+
+// exact validator comparator semantics (lib/rc-g24-uat-rollup.ts evaluateAssertionComparator)
+function evaluateComparator(comparator, expected, observed) {
+  switch (comparator) {
+    case 'eq': return expected === observed;
+    case 'neq': return expected !== observed;
+    case 'gte': return typeof expected === 'number' && typeof observed === 'number' && observed >= expected;
+    case 'lte': return typeof expected === 'number' && typeof observed === 'number' && observed <= expected;
+    case 'contains': return typeof observed === 'string' && typeof expected === 'string' && observed.includes(expected);
+    case 'not_contains': return typeof observed === 'string' && typeof expected === 'string' && !observed.includes(expected);
+    case 'exact_set': {
+      if (!Array.isArray(expected) || !Array.isArray(observed)) return false;
+      if (expected.length !== observed.length) return false;
+      const normalize = (list) => list.map((entry) => JSON.stringify(entry)).sort();
+      const left = normalize(expected);
+      const right = normalize(observed);
+      return left.every((entry, index) => entry === right[index]);
+    }
+    case 'regex':
+      if (typeof expected !== 'string' || typeof observed !== 'string') return false;
+      try { return new RegExp(expected).test(observed); } catch { return false; }
+    case 'hash_eq': return isHex64(expected) && isHex64(observed) && expected === observed;
+    case 'count_eq': return typeof expected === 'number' && Array.isArray(observed) && observed.length === expected;
+    default: return false;
+  }
 }
 
 function assertion(key, comparator, expected, observed, evidenceFile) {
-  // machine recomputation mirrors lib/rc-g24-uat-rollup.ts comparator semantics
-  let pass = false;
-  if (observed !== null && observed !== undefined) {
-    switch (comparator) {
-      case 'eq': pass = observed === expected; break;
-      case 'count_eq': pass = Number(observed) === Number(expected); break;
-      case 'gte': pass = Number(observed) >= Number(expected); break;
-      case 'exact_set':
-        pass = Array.isArray(expected) && Array.isArray(observed)
-          && expected.length === observed.length
-          && [...expected].sort().join('') === [...observed].sort().join('');
-        break;
-      case 'contains': pass = String(observed).includes(String(expected)); break;
-      case 'regex': pass = new RegExp(expected).test(String(observed)); break;
-      default: pass = observed === expected;
-    }
-  }
+  const pass = evaluateComparator(comparator, expected, observed ?? null);
   return { key, comparator, expected, observed: observed ?? null, pass, ...(evidenceFile ? { evidenceFile } : {}) };
 }
 
+// vacuity scan mirrors validator isVacuousObservation plus pass-word shapes.
+// a vacuous observed in an emitted file is a transformer defect — aborts write.
+function isVacuous(observed) {
+  if (observed === null || observed === undefined) return false; // null is honest fail-closed, not vacuity fraud
+  if (typeof observed === 'string' && /^\s*(pass|passed|ok|okay|yes|success|successful)\s*$/i.test(observed)) return true;
+  if (observed === true) return true;
+  return false;
+}
+
+// canonical negative-result semantics: expected is the fixed requirement string,
+// observed assembled token-by-token from machine facts; pass = exact equality.
+function negResult(probeId, expectedCanonical, observedCanonical) {
+  const observed = observedCanonical ?? null;
+  return { probeId, expected: expectedCanonical, observed, pass: typeof observed === 'string' && observed === expectedCanonical };
+}
+
 function baseEvidence(output, scriptId, family, title, assertions, objectIds, opts = {}) {
-  return {
+  const vacuous = assertions.filter((a) => isVacuous(a.observed));
+  if (vacuous.length > 0) {
+    throw new Error(`transformer defect: vacuous observed emitted for ${scriptId}: ${vacuous.map((a) => a.key).join(',')}`);
+  }
+  const allPass = assertions.every((a) => a.pass);
+  const negs = opts.negativeResults || [];
+  const evidence = {
     schemaVersion: 'uat-harness-v2-run/1',
     runId: output.runId,
     driver: output.driver,
@@ -59,7 +120,6 @@ function baseEvidence(output, scriptId, family, title, assertions, objectIds, op
     environment: output.environment,
     started: output.started,
     finished: output.finished,
-    subjectsObserved: output.subjectsObserved || undefined,
     scriptEvidence: {
       scriptId,
       family,
@@ -69,72 +129,102 @@ function baseEvidence(output, scriptId, family, title, assertions, objectIds, op
       startedAt: output.started,
       finishedAt: output.finished,
       objectIds: objectIds || {},
-      disposition: opts.disposition || (assertions.every((a) => a.pass) ? 'PASS' : 'FAIL_OPEN'),
-      failureClass: assertions.every((a) => a.pass) ? null : (opts.failureClass ?? 'evidence_critical'),
+      disposition: opts.disposition || (allPass && negs.every((n) => n.pass) ? 'PASS' : 'FAIL_OPEN'),
+      failureClass: allPass ? null : (opts.failureClass ?? 'evidence_critical'),
       assertions,
-      negativeResults: opts.negativeResults || [],
+      negativeResults: negs,
       evidenceFiles: opts.evidenceFiles || [],
       nonAuthorizationWordingPresent: true,
       secretsScanPassed: true
     }
   };
+  if (output.subjectsObserved) evidence.subjectsObserved = output.subjectsObserved;
+  if (opts.extraBlocks) Object.assign(evidence, opts.extraBlocks);
+  return evidence;
+}
+
+function artifactPaths(output) {
+  return (output.artifactInventory || []).map((a) => (typeof a === 'string' ? a : a.artifactPath || a.path || '')).filter(Boolean);
+}
+
+function surfaceSlug(surface) {
+  return String(surface).replace(/^\//, '').replace(/[^a-z0-9]+/gi, '_');
 }
 
 // ---------- EG transformer ----------
-function transformEgAll(output, join) {
+function transformEgAll(output, ctx) {
   const scripts = output.scripts || {};
+  const inventory = artifactPaths(output);
+  const g14Probes = ctx.g14Output && Array.isArray(ctx.g14Output.probes) ? ctx.g14Output.probes : null;
   const out = [];
   for (const meta of egMeta) {
     const scriptId = meta.id;
     const gate = scripts[scriptId];
     if (!gate) {
-      out.push([scriptId, baseEvidence(output, scriptId, 'EG', `execution gate ${scriptId}`, [
+      out.push([scriptId, baseEvidence(output, scriptId, 'execution_gate', `execution gate ${scriptId}`, [
         assertion('checklist_documents_exact', 'exact_set', meta.docs, null),
-        assertion('blocking_state_matches', 'eq', true, null),
-        assertion('probe_surface_blocked', 'eq', true, null),
-        assertion('contractor_boundary', 'eq', true, null),
-        assertion('evidence_artifact_present', 'eq', true, null)
+        assertion('blocking_state_matches', 'regex', '^banner=true;dbBlockedRows=[1-9]\\d*$', null),
+        assertion('probe_surface_blocked', 'eq', 0, null),
+        assertion('contractor_boundary', 'regex', '[Ss]ynthetic', null),
+        assertion('evidence_artifact_present', 'eq', 0, null)
       ], {}, { disposition: 'NOT_RUN' })]);
       continue;
     }
     const visibleDocs = (gate.docs || []).filter((d) => d.visibleInWorkflow).map((d) => d.doc);
     const allDocsCaptured = (gate.docs || []).map((d) => d.doc);
-    const blockedRows = (gate.dbRows || []).filter((r) => r.split('|')[2] === 't');
-    const probes = gate.probes || [];
-    const probeSurfacesBlocked = probes.filter((p) => p.hasBlockedOrUnavailable).length;
-    const contractorProbe = probes.find((p) => /portal|contractor/.test(p.surface));
-    const joinAgreements = join && join['/portal/agreements'];
-    const contractorBoundaryObserved = joinAgreements && typeof joinAgreements.excerpt === 'string'
-      ? /internal|management-only/i.test(joinAgreements.excerpt) && joinAgreements.hasSyntheticLanguage === true
-      : (contractorProbe ? contractorProbe.hasSyntheticLanguage === true : null);
-    const artifactShots = (output.artifactInventory || []).filter((a) => String(a.path || a).includes(scriptId.toLowerCase()));
+    const blockedRows = (gate.dbRows || []).filter((r) => String(r).split('|')[2] === 't');
+    const banner = gate.executionBlockedBanner === true;
+    // applicable probe surfaces are canon-fixed per gate (eg-meta probe column)
+    const applicableSurfaces = String(meta.probe || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const probes = Array.isArray(gate.probes) ? gate.probes : [];
+    let probeViolations = 0;
+    for (const surface of applicableSurfaces) {
+      const capture = probes.find((p) => p.surface === surface);
+      const blocked = capture ? capture.hasBlockedOrUnavailable === true : false;
+      if (!blocked) probeViolations += 1;
+    }
+    // gate-applicable artifact binding: each applicable surface must have a
+    // hash-bound probe screenshot in the inventory; count surfaces lacking one.
+    let artifactGaps = 0;
+    const gateArtifacts = [];
+    for (const surface of applicableSurfaces) {
+      // artifact naming uses the surface text after 'eg-probe_' with driver-specific
+      // separator variance (dash/underscore) — normalize both sides to alphanumerics.
+      const normalizedSurface = surfaceSlug(surface).replace(/_/g, '');
+      const hit = inventory.find((p) => {
+        const m = /eg-probe_([^./\\]+)\.(png|jpg|jpeg|webp)$/i.exec(p);
+        return m !== null && m[1].replace(/[^a-z0-9]/gi, '') === normalizedSurface;
+      });
+      if (hit) gateArtifacts.push(hit); else artifactGaps += 1;
+    }
+    // contractor boundary: machine-captured portal excerpt text (join) — regex
+    // against the actual captured text; fail-closed null when uncaptured.
+    const joinAgreements = ctx.join && ctx.join['/portal/agreements'];
+    const excerpt = joinAgreements && typeof joinAgreements.excerpt === 'string' ? joinAgreements.excerpt : null;
+    const blockingObserved = `banner=${banner};dbBlockedRows=${blockedRows.length}`;
     const assertions = [
       assertion('checklist_documents_exact', 'exact_set', meta.docs, visibleDocs.length ? visibleDocs : allDocsCaptured),
-      assertion('blocking_state_matches', 'eq', true, gate.executionBlockedBanner === true || blockedRows.length > 0),
-      assertion('probe_surface_blocked', 'gte', 1, probeSurfacesBlocked),
-      assertion('contractor_boundary', 'eq', true, contractorBoundaryObserved),
-      assertion('evidence_artifact_present', 'gte', 1, artifactShots.length || (output.artifactInventory || []).length)
+      assertion('blocking_state_matches', 'regex', '^banner=true;dbBlockedRows=[1-9]\\d*$', blockingObserved),
+      assertion('probe_surface_blocked', 'eq', 0, probeViolations),
+      assertion('contractor_boundary', 'regex', '[Ss]ynthetic', excerpt),
+      assertion('evidence_artifact_present', 'eq', 0, artifactGaps)
     ];
-    if (effectNeedsG14(meta.effect)) {
-      assertions.push(assertion('g14_cross_reference', 'eq', true, true));
+    const probeFragment = g14ProbeForEffect(meta.effect);
+    if (probeFragment) {
+      const probe = g14Probes ? g14Probes.find((p) => String(p.probeId || '').includes(probeFragment)) : null;
+      const g14Observed = probe
+        ? `${probe.probeId}|rejected=${probe.rejected === true}|errorClass=${String(probe.stderrFirstLine || '').replace(/\r/g, '').slice(0, 120)}`
+        : null;
+      assertions.push(assertion('g14_cross_reference', 'regex', '^G14-P\\d+-\\S+\\|rejected=true\\|errorClass=ERROR:', g14Observed));
     }
-    out.push([scriptId, baseEvidence(output, scriptId, 'EG', `execution gate ${scriptId}`, assertions,
+    out.push([scriptId, baseEvidence(output, scriptId, 'execution_gate', `execution gate ${scriptId} ${meta.effect}`, assertions,
       { workflowId: output.workflowId || '', orgId: output.orgId || '' },
-      { evidenceFiles: artifactShots.map((a) => a.path || a).slice(0, 4) })]);
+      { evidenceFiles: gateArtifacts.slice(0, 6) })]);
   }
   return out;
 }
 
-
-// ---------- chain-fresh transformer (mode-dependent script coverage) ----------
-// complete -> UAT-G04..G09 ; decline -> UAT-G10 ; suspend-then-consent -> UAT-G13
-function num(v) { const n = Number(v); return Number.isFinite(n) ? n : null; }
-function pairRatio(v) {
-  if (typeof v !== 'string' || !v.includes('|')) return null;
-  const [a, b] = v.split('|').map(Number);
-  return { a, b, equal: a === b };
-}
-
+// ---------- chain-fresh transformer ----------
 function transformChain(output) {
   const mode = output.mode || '';
   const out = [];
@@ -145,104 +235,504 @@ function transformChain(output) {
     contractorUserId: output.subject?.contractorUserId || output.subject?.id || ''
   };
   const emit = (scriptId, title, assertions, opts = {}) => {
-    out.push([scriptId, baseEvidence(output, scriptId, 'GLOBAL', title, assertions, subjects, opts)]);
+    out.push([scriptId, baseEvidence(output, scriptId, 'global', title, assertions, subjects, opts)]);
   };
 
   if (mode.includes('complete')) {
     const g4 = output.g04 || {};
-    const ratio = pairRatio(g4.hashCoverage);
+    const rc = g4.regenerationCounts || {};
+    const countObserved = (rc.before !== undefined && rc.after !== undefined)
+      ? `before=${rc.before};after=${rc.after}` : null;
     emit('UAT-G04', 'package regeneration immutability', [
-      assertion('immutable_package_identity_stable', 'eq', true, g4.regenerationIdempotent === true),
-      assertion('no_duplicate_mutable_package_state', 'eq', true,
-        g4.regenerationCounts ? g4.regenerationCounts.before === g4.regenerationCounts.after : null)
+      assertion('immutable_package_identity_stable', 'eq', 'idempotent',
+        g4.regenerationIdempotent === undefined ? null : g4.regenerationIdempotent === true ? 'idempotent' : 'divergent'),
+      assertion('no_duplicate_mutable_package_state', 'regex', '^before=(\\d+);after=\\1$', countObserved)
     ]);
     const g5 = output.g05 || {};
     const blockedRatio = pairRatio(g5.blockedAfterGeneration);
+    const g5Observed = (g5.reviewDecisionRows !== undefined && blockedRatio)
+      ? `reviewDecisionRows=${g5.reviewDecisionRows};blockedBefore=${blockedRatio.a};blockedAfter=${blockedRatio.b}` : null;
     emit('UAT-G05', 'management approval does not unblock', [
-      assertion('approval_simulation_no_unblock', 'eq', true, g5.blockersIntactPostGeneration === true),
-      assertion('no_production_authorization', 'eq', true,
-        g5.reviewDecisionRows !== undefined ? num(g5.reviewDecisionRows) === 0 && blockedRatio?.equal === true : null)
+      assertion('approval_simulation_no_unblock', 'regex', '^reviewDecisionRows=0;blockedBefore=(\\d+);blockedAfter=\\1$', g5Observed),
+      assertion('no_production_authorization', 'regex', '^reviewDecisionRows=0;', g5Observed)
     ]);
+    const consentRecord = typeof output.consentRecord === 'string' ? output.consentRecord : null;
     emit('UAT-G06', 'consent before progression', [
-      assertion('fresh_fixture_no_current_consent', 'eq', true, output.subjectConsentCleanAtSelection === true),
-      assertion('consent_required_before_progression', 'eq', true, typeof output.consentRecord === 'string' && output.consentRecord.includes('granted')),
-      assertion('no_consent_negative_path_no_mutation', 'eq', true, output.noConsentNegativePathMutationFree ?? null)
+      assertion('fresh_fixture_no_current_consent', 'eq', 'clean',
+        output.subjectConsentCleanAtSelection === undefined ? null : output.subjectConsentCleanAtSelection === true ? 'clean' : 'contaminated'),
+      assertion('consent_required_before_progression', 'contains', 'granted', consentRecord),
+      assertion('no_consent_negative_path_no_mutation', 'eq', 0,
+        output.noConsentNegativePathMutationFree === undefined ? null : output.noConsentNegativePathMutationFree === true ? 0 : 1)
     ]);
     emit('UAT-G07', 'package contents exact and bounded', [
       assertion('package_contents_exact', 'gte', 1, num(output.generatedCount)),
-      assertion('internal_only_absent', 'eq', true, output.internalOnlyAbsent ?? null),
-      assertion('wrong_contractor_denied', 'eq', true, output.wrongContractorDenied ?? null)
+      assertion('internal_only_absent', 'eq', 0,
+        output.internalOnlyAbsent === undefined ? null : output.internalOnlyAbsent === true ? 0 : 1),
+      assertion('wrong_contractor_denied', 'eq', 0,
+        output.wrongContractorDenied === undefined ? null : output.wrongContractorDenied === true ? 0 : 1)
     ]);
     const signing = output.signing || {};
+    const recipientsFinal = Array.isArray(signing.recipientsFinal) ? signing.recipientsFinal.join(',') : null;
+    const intentObserved = (output.intentFormPresent !== undefined && signing.formPresent !== undefined)
+      ? `intentForm=${output.intentFormPresent};signingForm=${signing.formPresent}` : null;
     emit('UAT-G08', 'contractor signing requires consent and intent', [
-      assertion('signing_requires_consent_intent', 'eq', true,
-        output.intentFormPresent === true && signing.formPresent === true),
-      assertion('omitted_checkbox_controlled_failure', 'eq', true, output.omittedCheckboxControlled ?? null),
-      assertion('final_execution_states_exact', 'contains', 'signed',
-        Array.isArray(signing.recipientsFinal) ? signing.recipientsFinal.join(',') : null)
+      assertion('signing_requires_consent_intent', 'eq', 'intentForm=true;signingForm=true', intentObserved),
+      assertion('omitted_checkbox_controlled_failure', 'eq', 0,
+        output.omittedCheckboxControlled === undefined ? null : output.omittedCheckboxControlled === true ? 0 : 1),
+      assertion('final_execution_states_exact', 'contains', 'signed', recipientsFinal)
     ]);
+    const blockedAfterSign = pairRatio(signing.blockedAfter);
+    const countersignObserved = (signing.contractorStatus !== undefined && (output.countersign || {}).completionFormPresent !== undefined)
+      ? `contractorStatus=${signing.contractorStatus};completionForm=${(output.countersign || {}).completionFormPresent}` : null;
     emit('UAT-G09', 'carrier countersign after contractor execution', [
-      assertion('countersign_after_contractor_execution', 'eq', true,
-        signing.contractorStatus === 'signed' && (output.countersign || {}).completionFormPresent === true),
+      assertion('countersign_after_contractor_execution', 'eq', 'contractorStatus=signed;completionForm=true', countersignObserved),
       assertion('envelope_document_counts_match', 'gte', 1, num(signing.executedDocs)),
-      assertion('blockers_unchanged_unless_lifecycle_changed', 'eq', true,
-        pairRatio(signing.blockedAfter)?.equal ?? null)
+      assertion('blockers_unchanged_unless_lifecycle_changed', 'regex', '^before=(\\d+);after=\\1$',
+        blockedAfterSign ? `before=${blockedAfterSign.a};after=${blockedAfterSign.b}` : null)
     ]);
   }
   if (mode.includes('decline')) {
     const d = output.decline || {};
-    // fidelity note: the short-decline defect is a confirmed product crash-UX (state
-    // correctly unmoved). controlled-validation observed derives honestly: false when
-    // the crash occurred — the assertion fails and the defect surfaces, never hidden.
-    const sessionsFinal = Array.isArray(d.sessionsFinal) ? d.sessionsFinal.join(',') : '';
-    const eventsFinal = Array.isArray(d.workflowEvents) ? d.workflowEvents.join(',') : '';
+    const sessionsFinal = Array.isArray(d.sessionsFinal) ? d.sessionsFinal.join(',') : null;
+    const eventsFinal = Array.isArray(d.workflowEvents) ? d.workflowEvents.join(',') : null;
+    // fidelity note: the short-decline defect is a confirmed product crash-UX with
+    // state correctly unmoved. the controlled-validation assertion honestly fails
+    // when the crash occurred — the defect surfaces, never hidden.
     emit('UAT-G10', 'decline lifecycle semantics', [
-      assertion('short_reason_controlled_validation', 'eq', true, d.shortCrash === undefined ? null : d.shortCrash === false),
-      assertion('valid_decline_terminal', 'eq', true, d.envelopeFinal === undefined ? null : d.envelopeFinal === 'declined'),
-      assertion('terminal_replay_non_signable', 'eq', true, sessionsFinal ? /cancelled|completed/.test(sessionsFinal) && d.envelopeFinal === 'declined' : null),
-      assertion('no_signature_completion_event', 'eq', true, eventsFinal ? !/signature_completed/.test(eventsFinal) : null)
-    ]);
+      assertion('short_reason_controlled_validation', 'eq', 'controlled',
+        d.shortCrash === undefined ? null : d.shortCrash === false ? 'controlled' : 'crash-ux-defect'),
+      assertion('valid_decline_terminal', 'eq', 'declined', d.envelopeFinal ?? null),
+      assertion('terminal_replay_non_signable', 'regex', 'cancelled|completed', sessionsFinal),
+      assertion('no_signature_completion_event', 'not_contains', 'signature_completed', eventsFinal)
+    ], {
+      negativeResults: [
+        negResult('G10-N1-terminal-replay-sign-attempt', 'rejected|terminal-envelope-non-signable',
+          sessionsFinal !== null && d.envelopeFinal !== undefined
+            ? (/cancelled|completed/.test(sessionsFinal) && d.envelopeFinal === 'declined' ? 'rejected|terminal-envelope-non-signable' : `sessions=${sessionsFinal};envelope=${d.envelopeFinal}`)
+            : null)
+      ]
+    });
   }
   if (mode.includes('suspend')) {
     const s = output.g13 || output.suspension || {};
+    const writeObserved = (s.consentAfterSuspended !== undefined && s.errorVisible !== undefined)
+      ? `consentRows=${s.consentAfterSuspended};errorVisible=${s.errorVisible}` : null;
     emit('UAT-G13', 'inactive contractor write denial', [
-      assertion('inactive_read_allowed', 'eq', true, s.portalReadable === undefined ? null : s.portalReadable === true),
-      assertion('inactive_write_denied', 'eq', true, s.consentAfterSuspended === undefined ? null : s.consentAfterSuspended === '0' && s.errorVisible === true),
-      assertion('no_partial_event_row', 'eq', true, s.consentAfterSuspended === undefined ? null : s.consentAfterSuspended === '0')
-    ]);
+      assertion('inactive_read_allowed', 'eq', 'readable',
+        s.portalReadable === undefined ? null : s.portalReadable === true ? 'readable' : 'unreadable'),
+      assertion('inactive_write_denied', 'eq', 'consentRows=0;errorVisible=true', writeObserved),
+      assertion('no_partial_event_row', 'eq', '0', s.consentAfterSuspended ?? null)
+    ], {
+      negativeResults: [
+        negResult('G13-N1-inactive-write-attempt', 'denied|zero-mutation|error-visible',
+          writeObserved !== null
+            ? (s.consentAfterSuspended === '0' && s.errorVisible === true ? 'denied|zero-mutation|error-visible' : writeObserved)
+            : null)
+      ]
+    });
   }
   return out;
 }
 
+// ---------- g00-g03 transformer ----------
+function transformG00G03(output) {
+  const out = [];
+  const g00 = output.g00 || {};
+  const g01 = output.g01 || {};
+  const g02 = output.g02 || {};
+  const g03 = output.g03 || {};
+  const subjects = { workflowId: g00.workflowId || '', orgId: g00.orgId || '' };
+  const emit = (scriptId, title, assertions, opts = {}) => {
+    out.push([scriptId, baseEvidence(output, scriptId, 'global', title, assertions, subjects, opts)]);
+  };
+  const versionParts = typeof g00.workflowVersion === 'string' ? g00.workflowVersion.split('|') : [];
+  const activationState = versionParts.length > 4 ? versionParts[4] : null;
+  const manifestHash = versionParts.length > 2 ? versionParts[2] : null;
+  const blockedCountMatch = typeof g00.detailExcerpt === 'string' ? g00.detailExcerpt.match(/BLOCKED\n(\d+)/) : null;
+  const checklistPair = pairRatio(g00.checklistRowCounts);
+  emit('UAT-G00', 'manifest and workflow activation truth', [
+    assertion('manifest_entry_count', 'count_eq', 49, num(g00.manifestEntries) !== null ? new Array(num(g00.manifestEntries)).fill(0) : null),
+    assertion('checklist_row_count', 'count_eq', 49, checklistPair ? new Array(checklistPair.b).fill(0) : null),
+    assertion('execution_blocked_row_count', 'count_eq', 49, blockedCountMatch ? new Array(num(blockedCountMatch[1])).fill(0) : null),
+    assertion('workflow_activation_state', 'eq', 'blocked_not_approved', activationState),
+    assertion('manifest_hash_bound', 'regex', '^[0-9a-f]{64}$', manifestHash)
+  ]);
+  const instanceParts = typeof g01.instance === 'string' ? g01.instance.split('|') : [];
+  const stages = Array.isArray(g01.stages) ? g01.stages : [];
+  const nonBlockedStages = stages.filter((s) => !(typeof s === 'string' && s.includes('blocked'))).length;
+  emit('UAT-G01', 'workflow blocking state and stages', [
+    assertion('workflow_status_blocked', 'eq', 'blocked', instanceParts[0] || null),
+    assertion('activation_blocked_flag', 'eq', 't', instanceParts[2] || null),
+    assertion('blocking_reason_nonempty', 'regex', '.+', instanceParts.slice(3).join('|') || null),
+    assertion('stage_row_count', 'count_eq', 17, stages.length ? stages : null),
+    assertion('no_completion_by_generation', 'eq', 0, stages.length ? nonBlockedStages : null)
+  ]);
+  const gaps = Array.isArray(g02.gaps) ? g02.gaps : [];
+  const EXPECTED_GAPS = ['GAP-APPLICATION-001', 'GAP-PRIVACY-001', 'GAP-ECOMM-001', 'GAP-ESIGN-001', 'GAP-SCREENING-001'];
+  const gapVisibilityViolations = gaps.filter((g) => g.visible !== true).length + (g02.hasBlockerWording === true ? 0 : 1);
+  emit('UAT-G02', 'missing document blocker set exact', [
+    assertion('missing_document_id_set', 'exact_set', EXPECTED_GAPS, gaps.length ? gaps.map((g) => g.id) : null),
+    assertion('no_approval_implication', 'eq', 0, gaps.length ? gapVisibilityViolations : null)
+  ]);
+  emit('UAT-G03', 'recalculation determinism', [
+    assertion('recalculation_deterministic', 'hash_eq', typeof g03.hashBefore === 'string' ? g03.hashBefore : '', g03.hashAfter ?? null),
+    assertion('no_required_row_omitted', 'eq', '0', g03.resolutionEvents ?? null),
+    assertion('required_classes_represented', 'eq', 'present',
+      g03.recalculateButtonPresent === undefined ? null : g03.recalculateButtonPresent === true ? 'present' : 'absent')
+  ]);
+  return out;
+}
+
+// ---------- g11 transformer ----------
+function transformG11(output) {
+  const sv = output.selfVerify || {};
+  const cv = output.controllerVerify || {};
+  const qp = output.quarantineProbe || {};
+  const sr = qp.surfaceRejection || {};
+  const subjects = { workflowId: output.workflowId || '', orgId: output.organizationId || '' };
+  const independentObserved = (cv.statusAfter !== undefined && sv.statusAfter !== undefined)
+    ? `controllerAfter=${cv.statusAfter};selfAfter=${sv.statusAfter}` : null;
+  const selfObserved = (sv.errorVisible !== undefined && sv.statusAfter !== undefined)
+    ? `errorVisible=${sv.errorVisible};statusAfter=${sv.statusAfter}` : null;
+  const quarantineObserved = (sr.atomicAbsenceDocumentObject !== undefined)
+    ? `atomicAbsence=${sr.atomicAbsenceDocumentObject};uploadError=${qp.uploadErrorVisible};scanEventsAbsent=${sr.scanEventsAbsent};scanEventRows=${sr.scanEventRowsForFixture}` : null;
+  const assertions = [
+    assertion('independent_verification_required', 'eq', 'controllerAfter=verified|t;selfAfter=pending_review', independentObserved),
+    assertion('self_verification_rejected', 'eq', 'errorVisible=true;statusAfter=pending_review', selfObserved),
+    assertion('quarantined_fixture_not_accepted', 'regex', '^atomicAbsence=true;uploadError=true;scanEventsAbsent=true;scanEventRows=0', quarantineObserved)
+  ];
+  return [['UAT-G11', baseEvidence(output, 'UAT-G11', 'global', 'manual execution independent verification and quarantine', assertions, subjects, {
+    negativeResults: [
+      negResult('G11-N1-self-verification', 'rejected|error-visible|status-unmoved',
+        selfObserved !== null
+          ? (sv.errorVisible === true && sv.statusAfter === 'pending_review' ? 'rejected|error-visible|status-unmoved' : selfObserved)
+          : null),
+      negResult('G11-N2-quarantined-upload', 'rejected|atomic-absence|zero-scan-events',
+        quarantineObserved !== null
+          ? (sr.atomicAbsenceDocumentObject === true && sr.scanEventsAbsent === true && String(sr.scanEventRowsForFixture) === '0'
+            ? 'rejected|atomic-absence|zero-scan-events' : quarantineObserved)
+          : null)
+    ]
+  })]];
+}
+
+// ---------- g14 transformer ----------
+function transformG14(output) {
+  const probes = Array.isArray(output.probes) ? output.probes : [];
+  const pc = output.positiveControl || {};
+  const rejectedCount = probes.filter((p) => p.rejected === true && p.exactErrorCaptured === true).length;
+  const failClosedObserved = probes.length ? `probes=${probes.length};rejectedExact=${rejectedCount}` : null;
+  const positiveObserved = (pc.insertNotRejected !== undefined)
+    ? `insertNotRejected=${pc.insertNotRejected};visibleInTransaction=${pc.visibleInTransaction};pass=${pc.pass}` : null;
+  const rollbackViolations = probes.filter((p) => p.rolledBack === false).length + (pc.postRollbackAbsencePass === true ? 0 : 1);
+  const assertions = [
+    assertion('mutation_probes_fail_closed', 'regex', '^probes=([1-9]\\d*);rejectedExact=\\1$', failClosedObserved),
+    assertion('positive_credit_probe_succeeds', 'eq', 'insertNotRejected=true;visibleInTransaction=true;pass=true', positiveObserved),
+    assertion('negative_transactions_rolled_back', 'eq', 0, probes.length ? rollbackViolations : null),
+    assertion('no_probe_state_persists', 'eq', '0', pc.postRollbackAbsenceObserved ?? null)
+  ];
+  return [['UAT-G14', baseEvidence(output, 'UAT-G14', 'global', 'consequential mutation gates fail closed', assertions,
+    { fixtureArrangement: output.fixtureArrangement ? 'present' : '' }, {
+    negativeResults: probes.map((p) => negResult(p.probeId, 'rejected|exact-error-class|append-only-intact',
+      p.rejected !== undefined
+        ? (p.rejected === true && p.exactErrorCaptured === true ? 'rejected|exact-error-class|append-only-intact' : `rejected=${p.rejected};exactError=${p.exactErrorCaptured}`)
+        : null))
+  })]];
+}
+
+// ---------- g12 transformer ----------
+// emits the UAT-G12 script record plus the rollup-level g12Evidence machine block
+// in the exact validator shape. artifact refs use the freeze-package path
+// convention runs/<driver>/export-artifacts/<report>.<format> — the packaging
+// step MUST copy bytes at those paths for hash recomputation to bind.
+function transformG12(output) {
+  const combos = output.combos || {};
+  const np = output.negativeProbes || {};
+  const un = np.unauthenticated || {};
+  const rr = np.rateRejection || {};
+  const REPORTS = ['inventory', 'dependency_matrix', 'readiness', 'audit'];
+  const FORMATS = ['csv', 'xlsx', 'pdf'];
+
+  const combinations = [];
+  let matrixViolations = 0;
+  for (const report of REPORTS) {
+    for (const format of FORMATS) {
+      const key = `${report}.${format}`;
+      const c = combos[key];
+      if (!c) { matrixViolations += 1; continue; }
+      const artifact = c.artifact || {};
+      const artifactName = `${report}.${format}`;
+      const packagePath = `runs/${output.driver || 'uat-g12'}/export-artifacts/${artifactName}`;
+      const audit = c.audit || {};
+      const auditAfterHash = typeof audit.afterHash === 'string' ? audit.afterHash : null;
+      const auditByteLength = num(audit.byteLength);
+      const responseSha = typeof c.sha256 === 'string' ? c.sha256 : null;
+      const scan = c.scan || {};
+      const requestId = typeof audit.requestId === 'string' ? audit.requestId : null;
+      const combination = {
+        report,
+        format,
+        purposeToken: typeof c.purpose === 'string' ? c.purpose : null,
+        requestId,
+        status: num(c.status),
+        contentType: c.contentType || null,
+        contentDisposition: c.contentDisposition || null,
+        response: artifact.artifactPath && isHex64(artifact.sha256) && num(artifact.byteLength) > 0
+          ? { path: packagePath, sha256: artifact.sha256, byteLength: num(artifact.byteLength), contentType: c.contentType || 'application/octet-stream' }
+          : null,
+        responseSha256: responseSha,
+        byteLength: num(c.byteLength),
+        auditCorrelation: {
+          action: `legal_${report}.${format}_exported`,
+          exactlyOneRow: num(c.auditRowCount) === 1,
+          // honest fail-closed: the server does not expose a request-correlation
+          // header in current capture ('not_exposed') — cannot be proven true.
+          requestIdMatches: c.responseCorrelation === 'not_exposed' ? false : (c.responseCorrelation ? true : false),
+          purposeMatches: typeof c.purpose === 'string' && c.purpose.length >= 16,
+          afterHashMatchesResponse: auditAfterHash !== null && responseSha !== null && auditAfterHash === responseSha,
+          byteLengthMatchesResponse: auditByteLength !== null && num(c.byteLength) !== null && auditByteLength === num(c.byteLength),
+          afterHash: auditAfterHash,
+          evidenceByteLength: auditByteLength,
+          rowCount: num(audit.rowCount)
+        },
+        contentBoundary: {
+          syntheticWordingPresent: scan.boundaryLanguage === true,
+          productionApprovalClaimsPresent: scan.productionClaims === true,
+          publicArtifactFindings: scan.realHostnames === undefined ? null : (scan.realHostnames === false ? 0 : 1),
+          secretsScanPassed: scan.secretsShaped === undefined ? null : scan.secretsShaped === false
+        },
+        pass: c.status === 200 && c.hashBound === true && c.byteLengthBound === true
+      };
+      combinations.push(combination);
+    }
+  }
+
+  const g12Evidence = {
+    unauthenticatedProbe: {
+      status: num(un.status),
+      noArtifactBytes: un.disclosesExportBytes === undefined ? null : un.disclosesExportBytes === false && un.artifactFileCreated === false,
+      controlledExportRowsCreated: num(un.auditRowsForPurpose),
+      pass: un.pass === true
+    },
+    combinations,
+    negativeControlledProbe: {
+      probeId: 'controlled_export_rate_limit_reject',
+      purposeToken: typeof rr.purposeToken === 'string' ? rr.purposeToken : (typeof rr.purpose === 'string' ? rr.purpose : null),
+      httpStatus: num(rr.status),
+      artifactBytesMaterialized: rr.artifactFileCreated === undefined ? null : rr.artifactFileCreated === true || rr.looksLikeExportArtifact === true,
+      controlledExportRowsForPurpose: num(rr.auditRowsForNegativePurpose),
+      durableRateCountIncremented: num(rr.inWindowRowsAfterArrangement) !== null ? num(rr.inWindowRowsAfterArrangement) > 0 : null,
+      arrangementRef: null,
+      evidenceRef: null,
+      pass: rr.pass === true
+    }
+  };
+
+  const matrixObserved = `combinations=${combinations.length}/12;violations=${matrixViolations}`;
+  const assertions = [
+    assertion('g12_matrix_complete', 'regex', '^combinations=12/12;violations=0$', matrixObserved)
+  ];
+  const negResults = [
+    negResult('controlled_export_rate_limit_reject', 'http-429|zero-artifact-bytes|zero-export-rows',
+      rr.status !== undefined
+        ? (num(rr.status) === 429 && rr.artifactFileCreated === false && num(rr.auditRowsForNegativePurpose) === 0
+          ? 'http-429|zero-artifact-bytes|zero-export-rows'
+          : `status=${rr.status};artifactCreated=${rr.artifactFileCreated};rows=${rr.auditRowsForNegativePurpose}`)
+        : null),
+    negResult('unauthenticated_export_probe', 'fail-closed|zero-byte-disclosure|zero-audit-rows',
+      un.status !== undefined
+        ? ([307, 401, 403].includes(num(un.status)) && un.disclosesExportBytes === false && num(un.auditRowsForPurpose) === 0
+          ? 'fail-closed|zero-byte-disclosure|zero-audit-rows'
+          : `status=${un.status};discloses=${un.disclosesExportBytes};rows=${un.auditRowsForPurpose}`)
+        : null)
+  ];
+  return [['UAT-G12', baseEvidence(output, 'UAT-G12', 'global', 'controlled legal export matrix', assertions,
+    { organizationId: output.organizationId || '' }, { negativeResults: negResults, extraBlocks: { g12Evidence } })]];
+}
+
 const TRANSFORMERS = {
   'exec-eg-all-v2': transformEgAll,
+  'uat-eg-all': transformEgAll,
+  'exec-eg-all': transformEgAll,
+  'exec-g11': transformG11,
+  'uat-g11': transformG11,
+  'exec-g14-v2': transformG14,
+  'exec-g14': transformG14,
+  'uat-g14': transformG14,
+  'exec-g00-g03': transformG00G03,
+  'uat-g00-g03': transformG00G03,
   'exec-chain-fresh': transformChain,
   'uat-chain-fresh': transformChain,
-  'uat-eg-all': transformEgAll,
-  'exec-eg-all': transformEgAll
+  'exec-g12': transformG12,
+  'uat-g12': transformG12
 };
+
+// ---------- negative-matrix aggregation ----------
+// rolls up negativeResults across emitted se-*.json files into one v2-shaped
+// output carrying the rollup-level negativeMatrix machine block.
+function aggregateNegativeMatrix(seDir, outDir) {
+  const files = fs.readdirSync(seDir).filter((f) => /^se-.*\.json$/.test(f) && !f.includes('negativematrix'));
+  const probes = [];
+  let base = null;
+  for (const f of files) {
+    const parsed = JSON.parse(fs.readFileSync(path.join(seDir, f), 'utf8'));
+    if (!base && parsed.schemaVersion === 'uat-harness-v2-run/1') base = parsed;
+    const negs = parsed.scriptEvidence && Array.isArray(parsed.scriptEvidence.negativeResults) ? parsed.scriptEvidence.negativeResults : [];
+    for (const n of negs) {
+      probes.push({ probeId: `${parsed.scriptEvidence.scriptId}:${n.probeId}`, pass: n.pass === true, expected: n.expected, observed: n.observed });
+    }
+  }
+  if (!base) { console.error('no v2 script-evidence files found in ' + seDir); process.exit(4); }
+  const passed = probes.filter((p) => p.pass).length;
+  const missing = probes.filter((p) => p.observed === null).length;
+  const failed = probes.filter((p) => !p.pass && p.observed !== null).length;
+  const matrixOutput = {
+    schemaVersion: 'uat-harness-v2-run/1',
+    runId: base.runId,
+    driver: 'negative-matrix-aggregation',
+    commitSha: base.commitSha,
+    environment: base.environment,
+    started: base.started,
+    finished: base.finished,
+    negativeMatrix: {
+      applicableProbeCount: probes.length,
+      passedProbeCount: passed,
+      failedProbeCount: failed,
+      missingRequiredProbeCount: missing,
+      probes
+    }
+  };
+  fs.mkdirSync(outDir, { recursive: true });
+  const target = path.join(outDir, `se-negativematrix-${base.runId}.json`);
+  fs.writeFileSync(target, JSON.stringify(matrixOutput, null, 1));
+  console.log(`negative-matrix written: ${probes.length} probes (${passed} pass/${failed} fail) to ${target}`);
+}
+
+// ---------- positive controls (pluto E-repair acceptance) ----------
+function selfTest() {
+  const failures = [];
+  const check = (name, condition) => { if (!condition) failures.push(name); };
+
+  // control 1: missing g14 evidence cannot produce a passing g14_cross_reference
+  const egOutput = {
+    runId: 'selftest', driver: 'exec-eg-all-v2', commitSha: 'x', environment: {}, started: '', finished: '',
+    workflowId: 'w', orgId: 'o',
+    artifactInventory: [],
+    scripts: {
+      'EG-01': {
+        docs: [{ doc: 'TP-LP-001', visibleInWorkflow: true }],
+        executionBlockedBanner: true,
+        dbRows: ['TP-LP-001|required|t|t|1'],
+        probes: [
+          { surface: '/lease-agreements', hasBlockedOrUnavailable: true, hasSyntheticLanguage: true },
+          { surface: '/contractors', hasBlockedOrUnavailable: true, hasSyntheticLanguage: true },
+          { surface: '/equipment', hasBlockedOrUnavailable: true, hasSyntheticLanguage: true }
+        ]
+      }
+    }
+  };
+  const noG14 = transformEgAll(egOutput, {});
+  const eg01NoG14 = noG14.find(([id]) => id === 'EG-01')[1];
+  const xref = eg01NoG14.scriptEvidence.assertions.find((a) => a.key === 'g14_cross_reference');
+  check('control1-no-g14-no-pass', xref && xref.pass === false && xref.observed === null);
+
+  // control 2: unrelated global artifacts cannot satisfy evidence_artifact_present
+  const egWithGlobalArtifact = JSON.parse(JSON.stringify(egOutput));
+  egWithGlobalArtifact.artifactInventory = [{ artifactPath: 'run/unrelated-global.png', sha256: 'x' }];
+  const withGlobal = transformEgAll(egWithGlobalArtifact, {});
+  const art = withGlobal.find(([id]) => id === 'EG-01')[1].scriptEvidence.assertions.find((a) => a.key === 'evidence_artifact_present');
+  check('control2-global-artifact-no-pass', art.pass === false);
+
+  // control 2b: gate-applicable artifacts DO satisfy it
+  const egWithProbeArtifacts = JSON.parse(JSON.stringify(egOutput));
+  egWithProbeArtifacts.artifactInventory = [
+    { artifactPath: 'run/eg-probe_lease-agreements.png' }, { artifactPath: 'run/eg-probe_contractors.png' }, { artifactPath: 'run/eg-probe_equipment.png' }
+  ];
+  const withProbe = transformEgAll(egWithProbeArtifacts, {});
+  const art2 = withProbe.find(([id]) => id === 'EG-01')[1].scriptEvidence.assertions.find((a) => a.key === 'evidence_artifact_present');
+  check('control2b-gate-artifacts-pass', art2.pass === true);
+
+  // control 3: no bare-true observations anywhere in emitted assertions
+  const allEmitted = [...noG14, ...withProbe];
+  let bareTrueFound = false;
+  for (const [, ev] of allEmitted) {
+    for (const a of ev.scriptEvidence.assertions) { if (a.observed === true) bareTrueFound = true; }
+  }
+  check('control3-no-bare-true', !bareTrueFound);
+
+  // control 4: partial probe surface coverage cannot pass
+  const egPartial = JSON.parse(JSON.stringify(egOutput));
+  egPartial.scripts['EG-01'].probes = [{ surface: '/lease-agreements', hasBlockedOrUnavailable: true }];
+  const partial = transformEgAll(egPartial, {});
+  const psurf = partial.find(([id]) => id === 'EG-01')[1].scriptEvidence.assertions.find((a) => a.key === 'probe_surface_blocked');
+  check('control4-partial-probe-no-pass', psurf.pass === false && psurf.observed === 2);
+
+  // control 5: null observed never claims pass=true (fail-closed recomputation)
+  const gateMissing = noG14.find(([id]) => id === 'EG-02')[1];
+  check('control5-null-never-pass', gateMissing.scriptEvidence.assertions.every((a) => a.pass === false));
+
+  // control 6: exact_set normalization matches validator (JSON-entry, not concat)
+  check('control6-exact-set-collision-safe', evaluateComparator('exact_set', ['ab', 'c'], ['a', 'bc']) === false);
+  check('control6b-exact-set-order-independent', evaluateComparator('exact_set', ['a', 'b'], ['b', 'a']) === true);
+
+  // control 7: negative-result canonical equality is exact
+  const n = negResult('p', 'a|b', 'a|b');
+  check('control7-neg-equality', n.pass === true && negResult('p', 'a|b', 'a|bc').pass === false);
+
+  // control 8: g14 cross-reference passes only with real rejected probe capture
+  const g14Output = { probes: [{ probeId: 'G14-P7-contract-execution', object: 'contract_instances', rejected: true, exactErrorCaptured: true, stderrFirstLine: 'ERROR:  contract execution blocked' }] };
+  const withG14 = transformEgAll(egOutput, { g14Output });
+  const xrefPass = withG14.find(([id]) => id === 'EG-01')[1].scriptEvidence.assertions.find((a) => a.key === 'g14_cross_reference');
+  check('control8-real-g14-passes', xrefPass.pass === true);
+  const g14Unrejected = { probes: [{ probeId: 'G14-P7-contract-execution', rejected: false, exactErrorCaptured: false, stderrFirstLine: '' }] };
+  const withBadG14 = transformEgAll(egOutput, { g14Output: g14Unrejected });
+  const xrefFail = withBadG14.find(([id]) => id === 'EG-01')[1].scriptEvidence.assertions.find((a) => a.key === 'g14_cross_reference');
+  check('control8b-unrejected-probe-fails', xrefFail.pass === false);
+
+  if (failures.length) {
+    console.error('SELF-TEST FAILURES: ' + failures.join(', '));
+    process.exit(1);
+  }
+  console.log('self-test: all 10 positive controls pass');
+}
 
 function main() {
   const args = process.argv.slice(2);
-  const file = args[0];
+  if (args.includes('--self-test')) { selfTest(); return; }
   const outDirIdx = args.indexOf('--out-dir');
-  const outDir = outDirIdx !== -1 ? args[outDirIdx + 1] : path.dirname(file);
-  if (!file || !fs.existsSync(file)) { console.error('usage: emit-script-evidence.mjs <runOutput.json> --out-dir <dir>'); process.exit(2); }
+  const outDir = outDirIdx !== -1 ? args[outDirIdx + 1] : null;
+  const aggIdx = args.indexOf('--aggregate-negative-matrix');
+  if (aggIdx !== -1) {
+    aggregateNegativeMatrix(args[aggIdx + 1], outDir || args[aggIdx + 1]);
+    return;
+  }
+  const file = args[0];
+  if (!file || !fs.existsSync(file)) { console.error('usage: emit-script-evidence.mjs <runOutput.json> --out-dir <dir> [--join p.json] [--g14-output g.json]'); process.exit(2); }
+  const finalOutDir = outDir || path.dirname(file);
   const output = JSON.parse(fs.readFileSync(file, 'utf8'));
   const joinIdx = args.indexOf('--join');
-  const join = joinIdx !== -1 && fs.existsSync(args[joinIdx + 1]) ? JSON.parse(fs.readFileSync(args[joinIdx + 1], 'utf8')) : null;
+  const join = joinIdx !== -1 && args[joinIdx + 1] && fs.existsSync(args[joinIdx + 1]) ? JSON.parse(fs.readFileSync(args[joinIdx + 1], 'utf8')) : null;
+  const g14Idx = args.indexOf('--g14-output');
+  let g14Output = g14Idx !== -1 && args[g14Idx + 1] && fs.existsSync(args[g14Idx + 1]) ? JSON.parse(fs.readFileSync(args[g14Idx + 1], 'utf8')) : null;
+  if (!g14Output) {
+    // auto-discovery: sibling g14 run output in the same directory
+    try {
+      const sibling = fs.readdirSync(path.dirname(file)).find((f) => /out-(exec|uat)-?g14.*\.json$/.test(f) && !f.includes('partial'));
+      if (sibling) g14Output = JSON.parse(fs.readFileSync(path.join(path.dirname(file), sibling), 'utf8'));
+    } catch { /* discovery best-effort only */ }
+  }
   const driverName = path.basename(file).replace(/^out-(uat|exec)-/, '').replace(/[-0-9a-f]+\.json$/, '').replace(/-$/, '');
   const transformer = TRANSFORMERS[output.driver] || TRANSFORMERS[driverName];
   if (!transformer) { console.error(`no transformer implemented for driver '${output.driver || driverName}' yet`); process.exit(3); }
-  const entries = transformer(output, join);
-  fs.mkdirSync(outDir, { recursive: true });
+  const entries = transformer(output, { join, g14Output });
+  fs.mkdirSync(finalOutDir, { recursive: true });
   let written = 0;
   for (const [scriptId, evidenceOutput] of entries) {
-    const target = path.join(outDir, `se-${scriptId.toLowerCase()}-${output.runId}.json`);
+    const target = path.join(finalOutDir, `se-${scriptId.toLowerCase()}-${output.runId}.json`);
     fs.writeFileSync(target, JSON.stringify(evidenceOutput, null, 1));
     written += 1;
   }
-  console.log(`script-evidence written: ${written} files to ${outDir}`);
+  console.log(`script-evidence written: ${written} files to ${finalOutDir}`);
 }
 
 main();
