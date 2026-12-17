@@ -105,3 +105,15 @@ Convergent: alva `17bf77ce` flagged identical residual; CTO `5d3fcd79` FLAG2 sus
 **Also flagged:** 4th Gate-C drift incident rooted in `177121a` (alva diagnosis) — registry untouched since `aa70d348`; no reanchor repair landed yet. Gate-C expected red at tip until re-pinned.
 
 Scanner v8 `76d7686b` also FAILed pre-landing (v3-v8 all FAIL).
+
+## 11. Wave-8 sweep — binding-RC provisioning findings (CORROBORATED, BLOCKING)
+
+**A. Provisioning freshness FAIL — freeze DB stale vs pin manifest.**
+Pin `7f33a19f` tree contains migrations through 0247 (verified `git ls-tree`: 0244-0247 present, 0248 absent — consistent with "migration truth through 0247"). Atlas member-producer smoke (`7bf995b5`) against freeze db `lease_purchase_os_rc_7f33a19f` reports missing=3 (0246/0247/0248 vs HEAD manifest). Against the PIN manifest the deficit is **0246+0247 — both pinned**. The freeze DB was provisioned from a pre-0246 manifest; it does not satisfy pin migration truth. Reprovisioning or binding-time migration application with transcript evidence required.
+
+**B. Synthetic-email canary structurally red — canon seed vs R24-DB.**
+`produce-freeze-members.mjs:139-144`: `syntheticEmailDomainOnly = (users not like %@example.invalid)==0 && (contractors not like %@example.invalid)==0`. `scripts/seed.ts:107` creates owner `info@truckprovider.com` ('Vlad Ursu', active, mfa_required) — registrable real domain, non-example.invalid. Live smoke: 8 users, 7 conforming, 1 violation. A canon-seeded freeze DB can NEVER pass R24-DB. Adjudication needed: seed owner → `synthetic.owner@example.invalid` (wide blast radius — info@truckprovider.com hardcoded across e2e specs, runtime-conformance-harness, simulate-lifecycle, frontend-performance-audit, compliance-probe, harness2.mjs) OR canary exempts exactly the enumerated owner identity. Atlas takes no position; CTO+product-engineer adjudication required.
+
+**C. Gate-C 4th drift — REPAIRED this wave.** scan-304/305 reanchored 257→267, 424→434 via `scan:gate-c:reanchor` (unique candidates, identical wrapper/op/tables, sqlSha256 unchanged — pure +10 line drift from metric `177121a` comment insert; angel `6874bf92` mechanically confirmed causation). scan-371 registered: performance-trailing-window-contract.test.ts:31 users insert (METRIC-EDGE-1 fixture, Class B arrangement-of-necessity). Rescan: **0 violations**, all counters clean. Commit `04f06c37`.
+
+**D. Witness repair verdict (assigned verifier role): PARTIAL-FAIL** — path de-hardcoded + host-path scan green; `PGPASSWORD || 'lpos'` fallback persists at line 29. Pin selection halts per CTO FLAG2 until env-only fail-closed shape lands.
