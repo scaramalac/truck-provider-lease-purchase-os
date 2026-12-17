@@ -86,3 +86,16 @@ Any actual dispatch proof must record event, triggering ref, resolved `head_sha`
 Run `49980175392` at exact `4ce7e7021b0e96a8127376a4a41d26ec6506fb6e` completed success. Validate job: 53 successful steps, zero failures, one expected skipped failure-diagnostics upload. Logs include migrations complete/repeatability, unit suite 1499 passed/13 todo/zero failed, legal lifecycle 8/8, migration-list sync 7/7, and evidence-dependency controls 14/14.
 
 This is strong exact heavy validation for the tree containing scanner enforcement `277f153` plus Gate-C repair `4ce7e70`. It is still not final-candidate validation because the later IVC batch `6ac16f7`/`a5592a3` changed validation machinery, IVC residuals remain open, the batch lacks CTO retroactive freeze disposition, and exact validation for `a5592a3` was still in progress at the time of this note.
+
+## Doctrine input: controlled pin tag is the minimal exact-dispatch path
+
+Of the two corrected dispatch options, a unique immutable tag is lower-risk than modifying CI workflow behavior during the freeze. Recommended shape, subject to CTO approval:
+
+1. select the final candidate only after freeze/machine repairs are complete;
+2. create a unique tag whose name embeds the full candidate SHA, for example `rc-pin-<full-sha>`;
+3. never move/reuse/delete the tag; treat any ref mutation as certification invalidation;
+4. dispatch `ci.yml` against the tag ref, not the integration branch;
+5. binding evidence must record tag ref, tag target object/commit, dispatch inputs, triggering actor/authority, run id, `github.sha`/`head_sha`, and validate-job execution;
+6. fail closed if resolved `head_sha` differs from the candidate or the tag target cannot be independently recomputed from a fresh fetch.
+
+This uses documented branch-or-tag dispatch behavior and requires no workflow/product edit. It is still a controlled certification ref mutation and must be explicitly authorized; Pluto is not implementing it.
