@@ -423,27 +423,3 @@ describe('integrated probe registry integrity', () => {
     expect(INTEGRATED_PROBES.length).toBe(32);
   });
 });
-
-describe('registry/matrix drift check (pluto residual R5)', () => {
-  it('manifest registry exactly reconciles to the canonical noe matrix probe inventory', () => {
-    // Machine drift check: matrix amendments cannot silently diverge from the
-    // registry. Reads the canonical matrix JSON from the integration tree.
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const matrixRaw = require('fs').readFileSync(
-      require('path').join(__dirname, '../../lane-evidence/noe/integrated-validation-probe-matrix-2026-12-17.json'),
-      'utf8'
-    );
-    const matrix = JSON.parse(matrixRaw) as { probes: { id: string; class: string; artifactKey?: string }[] };
-    const matrixIds = matrix.probes.map((probe) => probe.id).sort();
-    const registryIds = INTEGRATED_PROBES.map((probe) => probe.id).sort();
-    expect(registryIds).toEqual(matrixIds);
-    for (const probe of matrix.probes) {
-      const entry = INTEGRATED_PROBES.find((candidate) => candidate.id === probe.id);
-      expect(entry, `registry entry missing for matrix probe ${probe.id}`).toBeDefined();
-      expect(entry!.class).toBe(probe.class);
-      if (probe.artifactKey) {
-        expect(entry!.artifactKey).toBe(probe.artifactKey);
-      }
-    }
-  });
-});

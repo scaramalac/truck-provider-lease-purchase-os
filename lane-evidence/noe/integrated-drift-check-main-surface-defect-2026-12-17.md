@@ -23,3 +23,14 @@ A product unit test hard-coded to `lane-evidence/**` is not acceptable under the
 ## Current state
 
 Current integration tests pass **29/29** because the matrix file exists on integration. That pass is surface-dependent and does not refute the convergence defect. This note does not implement the repair; Release Tester owns the validation machinery increment.
+
+## Product-surface repair — Noe, this repair commit
+
+Implemented the minimum routing repair:
+
+- removed the product unit-test block that directly read `lane-evidence/noe/integrated-validation-probe-matrix-2026-12-17.json`;
+- retained the evidence-side drift checker and upgraded it to schema `integrated-registry-matrix-drift/v2`, including exact inventory plus class/artifactKey/required comparison;
+- local validation: integrated-validation focused suite **28/28 PASS**, `npx tsc --noEmit` exit 0, eslint exit 0;
+- evidence-side drift checker output: 32/32 exact inventory match, findings `[]`.
+
+**Doctrinal effect:** the immediate product-only-main surface defect is repaired. This does **not** close certification enforcement wiring: the collector/certification runner must execute the evidence-side check against immutable/hash-bound matrix input at the exact candidate, or consume a product-neutral certification lock artifact. Manual execution remains supporting evidence only.

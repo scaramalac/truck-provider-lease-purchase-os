@@ -7,7 +7,7 @@ import { INTEGRATED_PROBES } from '../../../lib/integrated-validation-manifest';
 
 const matrixPath = 'lane-evidence/noe/integrated-validation-probe-matrix-2026-12-17.json';
 const matrix = JSON.parse(fs.readFileSync(matrixPath, 'utf8')) as {
-  probes: { id: string; artifactKey: string; required?: boolean }[];
+  probes: { id: string; class: string; artifactKey: string; required?: boolean }[];
 };
 
 const matrixById = new Map(matrix.probes.map((probe) => [probe.id, probe]));
@@ -19,6 +19,9 @@ for (const probe of matrix.probes) {
   if (!registered) {
     findings.push(`matrix probe missing from registry: ${probe.id}`);
     continue;
+  }
+  if (registered.class !== probe.class) {
+    findings.push(`class drift for ${probe.id}: matrix=${probe.class} registry=${registered.class}`);
   }
   if (registered.artifactKey !== probe.artifactKey) {
     findings.push(`artifactKey drift for ${probe.id}: matrix=${probe.artifactKey} registry=${registered.artifactKey}`);
@@ -32,7 +35,7 @@ for (const probe of INTEGRATED_PROBES) {
 }
 
 const result = {
-  schema: 'integrated-registry-matrix-drift/v1',
+  schema: 'integrated-registry-matrix-drift/v2',
   matrixPath,
   matrixProbeCount: matrix.probes.length,
   registryProbeCount: INTEGRATED_PROBES.length,
