@@ -1,0 +1,88 @@
+{
+ "artifactType": "arman-posix-hardening-fixture-probe-result",
+ "generatedAt": "2026-12-18T16:14:34.767Z",
+ "emitterPath": "lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs",
+ "total": 13,
+ "passed": 13,
+ "failed": 0,
+ "probes": [
+  {
+   "name": "baseline exact ipv4 tuple returns sole owner",
+   "pass": true,
+   "actual": 1234,
+   "error": null
+  },
+  {
+   "name": "same-row multiple distinct pids must refuse as ambiguous rather than select first",
+   "pass": true,
+   "actual": null,
+   "error": null
+  },
+  {
+   "name": "multiple exact rows with distinct pids must refuse as ambiguous rather than select first row",
+   "pass": true,
+   "actual": null,
+   "error": null
+  },
+  {
+   "name": "exact row with visible pid plus exact row with invisible pid must refuse as ambiguous",
+   "pass": true,
+   "actual": null,
+   "error": null
+  },
+  {
+   "name": "exact row with invisible pid plus exact row with visible pid must refuse as ambiguous",
+   "pass": true,
+   "actual": null,
+   "error": null
+  },
+  {
+   "name": "unbracketed ipv6 loopback row parses exact host",
+   "pass": true,
+   "actual": 4321,
+   "error": null
+  },
+  {
+   "name": "posix checkout anchoring must be case-sensitive — differently-cased same-text checkout is not this checkout",
+   "pass": true,
+   "actual": false,
+   "error": null
+  },
+  {
+   "name": "posix checkout anchoring accepts the exact-case checkout path",
+   "pass": true,
+   "actual": true,
+   "error": null
+  },
+  {
+   "name": "win32 checkout anchoring retains platform filesystem case folding",
+   "pass": true,
+   "actual": true,
+   "error": null
+  },
+  {
+   "name": "/proc derivation baseline USER_HZ=100 math",
+   "pass": true,
+   "actual": 1700000001000,
+   "error": null
+  },
+  {
+   "name": "/proc derivation survives spaces and parens in comm",
+   "pass": true,
+   "actual": 1700000001000,
+   "error": null
+  },
+  {
+   "name": "/proc derivation honors measured divisor rather than hardcoded units",
+   "pass": true,
+   "actual": 1700000002000,
+   "error": null
+  },
+  {
+   "name": "/proc derivation refuses missing pid",
+   "pass": true,
+   "actual": null,
+   "error": null
+  }
+ ]
+}

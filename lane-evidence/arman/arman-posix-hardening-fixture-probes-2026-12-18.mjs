@@ -53,12 +53,18 @@ probe('exact row with invisible pid plus exact row with visible pid must refuse 
     + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1234,fd=20))\n')(3110, '127.0.0.1'));
 probe('unbracketed ipv6 loopback row parses exact host', (a) => a === 4321,
   () => makeSocketFn(hdr + 'LISTEN 0 511 ::1:3110 :::* users:(("node",pid=4321,fd=20))\n')(3110, '[::1]'));
-const anchorStart = srcText.indexOf('const repoVariants');
+const anchorStart = srcText.indexOf('const caseSensitive');
 const anchorEnd = srcText.indexOf('if (!anchored)', anchorStart);
 const anchorSrc = srcText.slice(anchorStart, anchorEnd);
-const evalAnchor = new Function('REPO', 'liveCmdline', `${anchorSrc}; return anchored;`);
+const evalAnchor = new Function('process', 'REPO', 'liveCmdline', `${anchorSrc}; return anchored;`);
+const linuxProcess = { platform: 'linux' };
+const win32Process = { platform: 'win32' };
 probe('posix checkout anchoring must be case-sensitive — differently-cased same-text checkout is not this checkout', (a) => a === false,
-  () => evalAnchor('/home/build/rc-pin', 'node /HOME/BUILD/RC-PIN/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3110'));
+  () => evalAnchor(linuxProcess, '/home/build/rc-pin', 'node /HOME/BUILD/RC-PIN/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3110'));
+probe('posix checkout anchoring accepts the exact-case checkout path', (a) => a === true,
+  () => evalAnchor(linuxProcess, '/home/build/rc-pin', 'node /home/build/rc-pin/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3110'));
+probe('win32 checkout anchoring retains platform filesystem case folding', (a) => a === true,
+  () => evalAnchor(win32Process, 'C:/build/rc-pin', 'node C:/BUILD/RC-PIN/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3110'));
 
 const statFields = Array(18).fill('0'); statFields.push('100');
 const procPidStat = `1234 (node server) S ${statFields.join(' ')}\n`;

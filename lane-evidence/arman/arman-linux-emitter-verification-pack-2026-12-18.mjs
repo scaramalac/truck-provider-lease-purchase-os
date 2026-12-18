@@ -112,6 +112,7 @@ writeJson(path.join(OUT, 'preflight.json'), preflight);
 const port = 4618;
 const aliasPort = port;
 const clusterPort = 4619;
+const anchorPort = 4620;
 const serverLog = path.join(OUT, 'main-next-server.log');
 const logFd = fs.openSync(serverLog, 'a');
 const serverChild = spawn(process.execPath, [nextBin, 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
@@ -167,9 +168,27 @@ const clusterSs = ssRaw(clusterPort);
 const clusterPids = pidsInSs(clusterSs.stdout);
 for (const pid of clusterPids) notePid(pid);
 
+function caseFlippedPath(p) {
+  const flipped = p.replace(/[a-zA-Z]/g, (c) => c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase());
+  return flipped === p ? `${p}-case-variant` : flipped;
+}
+const caseFlippedRepo = caseFlippedPath(REPO);
+const anchorScript = path.join(helperDir, 'next-shaped-anchor-decoy.mjs');
+fs.writeFileSync(anchorScript, `import http from 'node:http';
+const i=process.argv.indexOf('--port');
+const port=Number(process.argv[i+1]);
+http.createServer((q,s)=>{ if(q.url==='/login'){s.writeHead(200);s.end('anchor-decoy')}else{s.writeHead(404);s.end()} }).listen(port,'127.0.0.1');
+setTimeout(()=>process.exit(0),300000);
+`);
+const anchorSpawnMs = Date.now();
+const anchorChild = spawnHelper(anchorScript, ['start', '--hostname', '127.0.0.1', '--port', String(anchorPort), caseFlippedRepo]);
+await new Promise((r) => setTimeout(r, 700));
+const anchorReadiness = await fetchStatus(`http://127.0.0.1:${anchorPort}/login`);
+
 const setup = {
   port,
   clusterPort,
+  anchorPort,
   serverPid,
   serverReadiness,
   actualSpawnedAt,
@@ -184,7 +203,11 @@ const setup = {
   clusterReadiness,
   clusterPids,
   clusterSs,
-  clusterFirstPidCommandLine: commandLineOf(clusterPids[0])
+  clusterFirstPidCommandLine: commandLineOf(clusterPids[0]),
+  anchorPid: anchorChild.pid,
+  anchorReadiness,
+  anchorCommandLine: commandLineOf(anchorChild.pid),
+  caseFlippedRepo
 };
 writeJson(path.join(OUT, 'setup.json'), setup);
 
@@ -266,7 +289,8 @@ const modes = [
   'localhost-server-host-refusal',
   'localhost-baseurl-refusal',
   'wrong-loopback-alias-pid',
-  'shared-socket-multi-pid'
+  'shared-socket-multi-pid',
+  'case-flipped-checkout-anchor'
 ];
 const results = [];
 try {
@@ -319,6 +343,15 @@ try {
       probesMs = clusterSpawnMs - 30000;
       readinessAtLaunch = clusterReadiness;
       setupNote = `cluster/shared-socket candidates in ss order: ${clusterPids.join(',')}; artifact records first pid ${recordedPid}`;
+    }
+    if (mode === 'case-flipped-checkout-anchor') {
+      recordedPid = anchorChild.pid;
+      recordedPort = anchorPort;
+      baseUrl = `http://127.0.0.1:${anchorPort}`;
+      spawnedMs = anchorSpawnMs;
+      probesMs = anchorSpawnMs - 30000;
+      readinessAtLaunch = anchorReadiness;
+      setupNote = `anchor decoy pid ${anchorChild.pid} serves the exact tuple but its command line names case-flipped checkout path ${caseFlippedRepo}; posix exact-case anchoring must refuse`;
     }
 
     const launcher = makeLauncherArtifact({
@@ -395,7 +428,7 @@ try {
 }
 
 const failed = results.filter((r) => r.pass === false);
-const setupComplete = serverReadiness !== 0 && aliasReadiness !== 0 && clusterReadiness !== 0 && clusterPids.length >= 2;
+const setupComplete = serverReadiness !== 0 && aliasReadiness !== 0 && clusterReadiness !== 0 && anchorReadiness !== 0 && clusterPids.length >= 2;
 const summary = {
   artifactType: 'arman-linux-emitter-verification-summary',
   syntheticDevelopmentEvidenceOnly: true,
@@ -414,6 +447,9 @@ const summary = {
     clusterMasterPid: clusterChild.pid,
     clusterReadiness,
     clusterPids,
+    anchorPid: anchorChild.pid,
+    anchorReadiness,
+    caseFlippedRepo,
     ipv6DecoyPid: v6Child.pid,
     ipv6Readiness: v6Readiness
   },
