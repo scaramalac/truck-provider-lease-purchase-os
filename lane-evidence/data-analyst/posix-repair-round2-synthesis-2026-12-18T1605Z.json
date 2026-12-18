@@ -1,0 +1,71 @@
+{
+  "schema": "data-analyst/posix-repair-round2-synthesis/v1",
+  "generatedAtUtc": "2026-12-18T16:05Z",
+  "measurementCanonPin": "34a57a87a934ee8fc26e0ff5454b87bd4c195d1a",
+  "authority": "evidence analysis only; not certification adjudication; no run-2 execution authorization",
+  "priorArtifactPin": "3186a525ff21ccd95d7478ec795effe96e1a4abf",
+  "posixRepairRound2": {
+    "firstRepairClosure": {
+      "commit": "3644a8b0",
+      "closureArtifact": "lane-evidence/atlas/posix-px-repairs-closure-2026-12-18.md",
+      "genuinelyClosed": [
+        "PX-F1 visible-multi-pid classes (single-row two-pid and multi-row distinct-pid now refuse)",
+        "PX-F2 measured-divisor fixture class (clkTck 50 yields exactly double ms; hardcoded /100 absent)",
+        "baseline exact IPv4 ownership, unbracketed IPv6 parsing, /proc comm-field indexing, missing-pid failure"
+      ]
+    },
+    "armanReReview": {
+      "artifact": "lane-evidence/arman/posix-pxf-repair-adversarial-rereview-2026-12-18.md",
+      "artifactSha256": "53fdfa85e7d21c7d1f32a88d6c6f6638e50d131264a47ae71050749c93fe7cf3",
+      "verdict": "STATIC/FIXTURE FAIL \u2014 current bytes are not final Linux-verification bytes",
+      "probeResult": "8/11 pass, 3/11 fail, exact-shipped-function extraction not reimplementation",
+      "pxf1r1": {
+        "severity": "critical for binding reliance",
+        "substance": "exact-tuple row with invisible/absent pid evidence is ignored when another exact-tuple row has one visible pid \u2014 returns the visible pid instead of ambiguity refusal in both row orders; ss -p omits process info under permissions/ownership/proc-visibility-race; invisible exact-tuple listener is an unknown additional surface, not evidence of absence; uniqueness failure recreated in permission-dependent form",
+        "repairRequirement": "every exact-tuple row must carry at least one visible pid; any row lacking visible pid evidence refuses as unmeasurable/ambiguous; then exactly-one-distinct-pid rule; fixture-controlled both row orders"
+      },
+      "pxf4": {
+        "severity": "critical on Linux",
+        "substance": "posix checkout anchoring lowercases repo variants and live command line \u2014 /home/build/rc-pin conflated with /HOME/BUILD/RC-PIN on case-sensitive Linux; inverse-direction instance of the platform-semantics contamination class that motivated the pivot: Windows case-insensitive comparison logic cannot certify Linux path identity",
+        "analyticalSignificance": "the pivot eliminates host-semantics accident classes but not embedded-assumption classes \u2014 machinery authored on Windows carries Windows semantics inside its logic wherever comparisons were written for the authoring host; this is the first inverse-direction instance and it is logic-level, not host-level, so migration alone cannot close it"
+      }
+    },
+    "viktorCycle59SequencingNote": "viktor PX-F1..F3 PASS (05a8c095) is chronologically pre-FAIL \u2014 published before arman's re-review (192bb762); honest sequencing not compression. The verification-depth asymmetry pattern persists (viktor static audit covers visible classes; arman fixture matrix covers invisible/permission-dependent classes) but cycle-59 made no claims about arman's verdict"
+  },
+  "verificationCycleStructuralBlocker": {
+    "fact": "arman lane is Windows-local and cannot truthfully execute the CTO-designated Linux verification cycle without direct Linux access, reassignment, or a fresh cloud lane \u2014 stated explicitly in arman's own erratum",
+    "implication": "the CTO operator-assignment ruling designates arman as the non-operator verification executor on the Linux host, but no mechanism for arman's Linux access exists in canon at pin; this is a structural assignment-gap requiring CTO resolution independent of emitter byte-readiness"
+  },
+  "run2StagedState": {
+    "rtG14Oracle": "release-tester 6e190df6 published pre-registered expected gate-to-probe mapping before run-2 \u2014 never post-fitted; anti-circularity doctrine applied to the run itself; viktor will check run-2 G14 output against pre-registration",
+    "prShepherdStaged": "cd3fd060 'run-2 staged - posix verified' language accurate this cycle (staged not executing); PAT delta-57 notes the delta-52 lesson holding: verified claims cite the specific axis while the designated adversarial chain carried open findings",
+    "ciDoctorCompactionCandidate": "54889ed5 published run-1 ci-gate gzip compaction repair candidate schema v3 with patch \u2014 the scanner remediation path for the immutable oversize object; anomaly-watcher separately flags that run-2 ci-gate evidence publication will recreate the oversize failure class unless schema compacted or governed (AW-VALIDATION-CIGATE-EVIDENCE-SCHEMA-RECURRENCE-UNRESOLVED)"
+  },
+  "anomalyRegister": {
+    "pxfCritical": "AW-RC-RUN2-LINUX-VERIFICATION-CYCLE-FAILED active critical: final bytes unready, any FAIL blocks automatically under operator-assignment ruling",
+    "g14DirectLanding": "AW-RC-G14-EMITTER-CANON-REPAIR-DIRECT-LANDING-UNREVIEWED active: emitter harness mutated directly in canon without independent exact-byte PASS or explicit CTO adjudication while run-2 blocked \u2014 review-order flag on the accident-class repair pipeline",
+    "prematureUnblockedCascade": "AW-PROCESS-RUN2-PREMATURE-UNBLOCKED-CASCADE still active from the v5 era"
+  },
+  "danaCo15Verdict": {
+    "artifact": "lane-evidence/dana/co15-baseline-authority-deep-verification-2026-12-18.md",
+    "verdict": "FAIL \u2014 canonical baseline-consolidation execution, independent three-model/worker fixtures, and hybrid authority implementation absent",
+    "positives": [
+      "legacy LP baseline preserved and independently exercised: exact 77/77/77/70 contractor-share family, golden profitability regressions pass, legal applicability resolves all four legacy LP programs deterministically, counsel-blocked execution, driver-facing A/B/C/D disclosure preserved",
+      "pin continuity evidence: zero file-level diffs in app/lib/db/tests/scripts from ratified pin to verification head (only three documentation files changed); provisioning transcript hash-exact; all 244 recorded migration hashes match LF-canonical bytes",
+      "evidence consistency is continuity support, not consolidation execution: no approved implementation candidate, no dependency-chain inventory, no fixture matrix, no hybrid authority resolver, no six logical engine surfaces"
+    ],
+    "classConsequence": "none \u2014 CO15 remains blocked, evidence deepened"
+  },
+  "patDelta57": "CONFORMANT \u2014 adversarial chain working exactly as backfill doctrine designed; PX-F1-R1/PX-F4 are the machinery catching itself pre-reliance, the designed outcome; no new PAT flags",
+  "run2State": {
+    "status": "BLOCKED \u2014 posix final bytes unready (PX-F1-R1, PX-F4 open); verification-cycle execution-access unresolved",
+    "blockingChainAtPin": [
+      "PX-F1-R1 + PX-F4 repair on harness machinery (accident-class, pre-authorized) or explicit CTO disposition",
+      "arman Linux-access resolution for the designated verification cycle (CTO structural decision)",
+      "security-reviewer feasibility-chain reproduction completion",
+      "one fresh independent verification cycle on genuinely final posix bytes",
+      "execution-time condition re-verification under 5ad0be99",
+      "provenance-continuity record for host-class switch (absent for fourth consecutive cycle)"
+    ]
+  }
+}
