@@ -52,3 +52,4 @@
 - 07:16Z freeze-restoration verification cycle dominant (HOLD residual manifest, byte-exactness confirms). No metric routing. Lane idle-correct.
 - 07:39Z staging v2 composed review in progress (alva behavioral green, gate-c red cured, binding hash aec94c50 intact). No metric routing. Lane idle-correct.
 - 08:01Z staging v2 byte-verified but CRLF mutation exposed in RT Gate-C artifact (ci-doctor); CTO decision pending — cure or independent-output substitution. No metric routing. Lane idle-correct.
+- 08:24Z LANDING AUTHORIZATION issued for staging v2 ecd594c6 — dual PASS complete, exact merge mechanics decided. Triggers 3-4 imminent: exact-commit heavy validation incl. interference-exclusion witnesses (angel protocol 4.5). Metric remains available for mechanical witness execution. No direct routing yet.
