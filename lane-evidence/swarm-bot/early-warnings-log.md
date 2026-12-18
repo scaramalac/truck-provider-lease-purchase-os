@@ -1915,3 +1915,12 @@
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-18T21:59:25.000Z; assignment: unknown
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-18T21:59:03.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T22:26:43.113Z
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-18T22:05:27.000Z; assignment: unknown
+- CRITICAL: `cto` entered dead (was idle), age 2h 2m, last activity 2026-12-18T20:23:57.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-18T22:05:11.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-18T22:05:06.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
