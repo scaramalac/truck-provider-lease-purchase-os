@@ -157,13 +157,13 @@ Equipment assignment and escrow/purchase timing rules use database constraints a
 
 ### Contracts and transaction-specific generation
 
-`lib/contracts/generation.ts` implements deterministic nonbinding contract-package generation:
+`lib/contracts/generation.ts` implements nonbinding contract-package generation:
 
 1. validate transaction input against the controlled field dictionary;
 2. capture immutable snapshots of current legal template versions;
 3. lock the transaction input before generation;
 4. select applicable documents from transaction facts;
-5. render deterministic HTML/DOCX/PDF artifacts;
+5. render HTML/DOCX/PDF artifacts; PDF bytes include time-varying creation metadata/document IDs and package manifests include generation timestamps, so artifacts are immutable once stored but not byte-reproducible across equivalent generation runs;
 6. validate cross-document consistency and unresolved-field behavior;
 7. hash artifacts and package ZIPs;
 8. store artifacts in private object storage;
