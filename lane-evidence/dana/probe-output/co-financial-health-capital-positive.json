@@ -1,0 +1,55 @@
+{
+  "generatedUtc": "2026-12-18T05:55:11.265Z",
+  "gitHead": "ee8d42a9c31b80aa6b88bf36b4ddce9dda452469",
+  "scope": "pure local CO03/CO07 financial-health and capital-formation primitives; no database behavior certified",
+  "positiveControls": {
+    "ownershipArithmetic": {
+      "exactPrincipalAllocation": true,
+      "exactFinancingAllocation": true,
+      "exactScheduledTotal": true,
+      "inconsistentRejected": true,
+      "principalPaid": true,
+      "remainingPrincipal": true,
+      "remainingContractualObligation": true,
+      "notVestedEquityControl": true,
+      "pass": true
+    },
+    "stressAndMissingDataBoundary": {
+      "insufficientDataWhenSparse": true,
+      "missingNotZeroDisclosed": true,
+      "adverseActionProhibitedDisclosed": true,
+      "noSafetyCeilingWhenAbsent": true,
+      "pass": true
+    },
+    "capitalFormationControls": {
+      "acquisitionCostExact": true,
+      "fixedMarkupDisclosed": true,
+      "profitNotRecurringRevenueDisclosed": true,
+      "zeroInterestPrincipalNotProfit": true,
+      "valuationEvidenceRequired": true,
+      "invalidTermRejected": true,
+      "pass": true
+    },
+    "portfolioRegression": {
+      "enabled": true,
+      "capitalDeployed": true,
+      "sellingValue": true,
+      "saleContribution": true,
+      "principalRecovered": true,
+      "finalPrincipalZero": true,
+      "endingReceivablesZero": true,
+      "cohortsReconcile": true,
+      "reserveExclusionControl": true,
+      "pass": true
+    },
+    "relatedPartyAndFinancingValidation": {
+      "validIndependentPayloadAccepted": true,
+      "equipmentGroupNotIndependentRejected": true,
+      "inHouseRequiresActualRelatedPartySummary": true,
+      "financingChargeExactReconciliationRequired": true,
+      "vinLengthBoundaryPresent": true,
+      "pass": true
+    }
+  },
+  "pass": true
+}
