@@ -30,3 +30,9 @@ None — load-shedding continues; runtime verification remains gated on pin + bi
 ## Addendum — v2 patch re-verification (2026-12-17T16:25Z)
 
 `synthetic-email-universal-sweep-v2-2026-12-17.patch` (33 files, up from 24): portal-critical scope **unchanged and still complete** — contractor-portal 1/1, contractor-ui 1/1, legal-signing 4/4 truckprovider rotations, zero `example.com/net/org` substitution leakage in portal specs. v2 expansion adds 8 unit-test files addressing ci-doctor's scope-completeness FAIL (non-portal synthetic estate); no portal-spec delta beyond v1. Portal verification posture carries forward unchanged.
+
+## Addendum 2 — OBS-1 legal-template identity exposure check (2026-12-17T17:40Z)
+
+CTO decision gap `2ce4bc06` (noe): `info@truckprovider.com` persists in `legal_document_versions.html_content` / `legal-package/documents/*.html` (81 occurrences across 43 documents) — the carrier self-identity inside canonical legal templates, outside sweep v2 scope pending explicit CTO doctrine disposition.
+
+**Portal spec exposure: NONE.** Verified all 4 `legal-signing.spec.ts` literals are `ownerEmail` identity-layer constants (covered by sweep v2 rotation), and zero portal/legal spec assertions inspect `html_content` or document-body emails. The signing journey renders these documents, but specs assert structural signing behavior only — any OBS-1 disposition option (exception/seed-substitution/render-substitution) is **spec-neutral** for the portal battery. No test changes required regardless of ruling.
