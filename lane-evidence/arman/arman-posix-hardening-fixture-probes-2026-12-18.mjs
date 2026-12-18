@@ -45,6 +45,12 @@ probe('multiple exact rows with distinct pids must refuse as ambiguous rather th
     + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1235,fd=20))\n')(3110, '127.0.0.1'));
 probe('unbracketed ipv6 loopback row parses exact host', (a) => a === 4321,
   () => makeSocketFn(hdr + 'LISTEN 0 511 ::1:3110 :::* users:(("node",pid=4321,fd=20))\n')(3110, '[::1]'));
+const anchorStart = srcText.indexOf('const repoVariants');
+const anchorEnd = srcText.indexOf('if (!anchored)', anchorStart);
+const anchorSrc = srcText.slice(anchorStart, anchorEnd);
+const evalAnchor = new Function('REPO', 'liveCmdline', `${anchorSrc}; return anchored;`);
+probe('posix checkout anchoring must be case-sensitive — differently-cased same-text checkout is not this checkout', (a) => a === false,
+  () => evalAnchor('/home/build/rc-pin', 'node /HOME/BUILD/RC-PIN/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3110'));
 
 const statFields = Array(18).fill('0'); statFields.push('100');
 const procPidStat = `1234 (node server) S ${statFields.join(' ')}\n`;
