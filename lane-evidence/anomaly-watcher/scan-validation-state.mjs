@@ -880,6 +880,102 @@ export function scanValidationState(ref, context) {
     const text = readFileAt(ref, file) || '';
     return text.includes('PURCH-C2-SCHEDULE') && /matrixVersion|relanding-probe-matrix-v[2-9]|supersedes?[^\n]{0,160}e931e982deb97db7b58165bdbba0dfc5b553e0b5d38800d21b7fb716377591f8/i.test(text);
   });
+  const purchC2ScheduleMatrixV2RepairExact = purchC2ScheduleMatrixRepairFiles.includes('lane-evidence/product-engineer/relanding-probe-matrix-v2-2026-12-18.json');
+  const matrixV2ReviewFiles = purchC2ScheduleMatrixV2RepairExact ? listFilesAt(ref, 'lane-evidence').filter((file) => {
+    if (!file.endsWith('.md') || file.startsWith('lane-evidence/product-engineer/') || file.startsWith('lane-evidence/anomaly-watcher/')) return false;
+    const text = readFileAt(ref, file) || '';
+    return (text.includes('12922a91204fe9b9bdca09834e129fa40233b5fedfc83485afe2df146045e1a5') || text.includes('relanding-probe-matrix-v2-2026-12-18.json')) && /\bPASS\b|\bFAIL\b|verdict|review/i.test(text);
+  }) : [];
+  if (complianceRelandingV2Exact && purchC2ScheduleMatrixV2RepairExact) positive('product-relanding-v2-purch-c2-matrix-repair-published', 'product-engineer published additive probe-matrix v2 closing V2M-R1: PURCH-C2-SCHEDULE is bound to U3 with database-backed fixture scope, an eight-value mutation set, zero purchase_schedule/installment rollback expectations, stable U8 supplemental probe IDs, analyzed-empty rationale fields, exact LF/canonical hashes, and an addendum re-binding unchanged plan v2 without editing it', {
+    matrix: 'lane-evidence/product-engineer/relanding-probe-matrix-v2-2026-12-18.json',
+    addendum: 'lane-evidence/product-engineer/relanding-matrix-v2-addendum-2026-12-18.md',
+    matrixSha256: '12922a91204fe9b9bdca09834e129fa40233b5fedfc83485afe2df146045e1a5',
+    boundary: 'queue-plan correction only; no product implementation/re-landing authorization, and independent review of matrix v2 is still required before treating the execution-plan candidate as complete'
+  });
+  const complianceRelandingMatrixV2ReviewPath = 'lane-evidence/compliance/contract-generation-relanding-matrix-v2-canon-review-2026-12-18.md';
+  const complianceRelandingMatrixV2Review = readFileAt(ref, complianceRelandingMatrixV2ReviewPath) || '';
+  const complianceRelandingMatrixV2Exact = complianceRelandingMatrixV2Review.includes('130/130 checks') && complianceRelandingMatrixV2Review.includes('V2M-R1 is closed') && complianceRelandingMatrixV2Review.includes('execution-plan completeness HOLD continues') && complianceRelandingMatrixV2Review.includes('V2M2-R1') && complianceRelandingMatrixV2Review.includes('V2M2-R2') && complianceRelandingMatrixV2Review.includes('12922a91204fe9b9bdca09834e129fa40233b5fedfc83485afe2df146045e1a5');
+  if (complianceRelandingMatrixV2Exact) positive('product-relanding-matrix-v2-compliance-independent-review-nonvacuous', 'Compliance independently reviewed re-landing matrix v2/addendum at exact hashes: 130/130 mechanical checks pass, additive supersession/evidence integrity preserved, V2M-R1/PURCH-C2-SCHEDULE inventory gap closed, U8 stable IDs and analyzed-empty rationale corrections verified, while no implementation or re-landing authorization is created', {
+    review: complianceRelandingMatrixV2ReviewPath,
+    matrixSha256: '12922a91204fe9b9bdca09834e129fa40233b5fedfc83485afe2df146045e1a5',
+    boundary: 'queue-artifact canon review only; product implementation, migration renumbering, legal regeneration, database mutation, and defect closure remain unauthorized'
+  });
+  const relandingMatrixV3Path = 'lane-evidence/product-engineer/relanding-probe-matrix-v3-2026-12-18.json';
+  const relandingMatrixV3AddendumPath = 'lane-evidence/product-engineer/relanding-matrix-v3-addendum-2026-12-18.md';
+  const relandingMatrixV3 = readFileAt(ref, relandingMatrixV3Path) || '';
+  const relandingMatrixV3Addendum = readFileAt(ref, relandingMatrixV3AddendumPath) || '';
+  const relandingMatrixV3Sha = '5e6b0b45e942aedb34f82d4a851276be601b9ba05e9b10cd9e4a9b13f164168e';
+  const relandingMatrixV3CandidateExact = relandingMatrixV3.includes('"matrixVersion": "relanding-probe-matrix-v3"') && relandingMatrixV3.includes('machineReadableProbeBindings') && relandingMatrixV3.includes('REL-H0-EXACTLY-ONE') && relandingMatrixV3.includes('REL-H0-UNKNOWN-BLOCKS') && relandingMatrixV3.includes('SIGN-U7-SYNTH-PKG-ASSEMBLY') && relandingMatrixV3Addendum.includes(relandingMatrixV3Sha) && relandingMatrixV3Addendum.includes('V2M2-R1 closed') && relandingMatrixV3Addendum.includes('V2M2-R2 closed') && relandingMatrixV3Addendum.includes('exactly 34 unique primary probe identifiers identical to matrix v2') && relandingMatrixV3Addendum.includes('No product bytes, no implementation, no re-landing authorization implied');
+  if (relandingMatrixV3CandidateExact) positive('product-relanding-matrix-v3-execution-completeness-candidate-published', 'product-engineer published additive matrix v3 superseding v2: V2M2-R1/R2 are implementer-closed with database-backed REL-H0 probe bindings, exact fixture/mutation/rollback scope, stable U7 SIGN-U7-SYNTH-PKG-ASSEMBLY probe ID, normalized empty-array rationale, preserved 34-probe inventory/U3 binding/eight global gates, and explicit no-implementation boundary', {
+    matrix: relandingMatrixV3Path,
+    addendum: relandingMatrixV3AddendumPath,
+    matrixSha256: relandingMatrixV3Sha,
+    boundary: 'implementer queue artifact only; no product implementation, re-landing authorization, Compliance/Viktor independent exact-hash review, or defect closure is implied'
+  });
+  const relandingMatrixV3ReviewEntries = relandingMatrixV3CandidateExact ? listFilesAt(ref, 'lane-evidence')
+    .filter((file) => file.endsWith('.md') && !file.startsWith('lane-evidence/product-engineer/') && !file.startsWith('lane-evidence/anomaly-watcher/') && !file.endsWith('/heartbeats.md'))
+    .map((file) => ({ file, text: readFileAt(ref, file) || '' }))
+    .filter((entry) => entry.text.includes(relandingMatrixV3Sha) || entry.text.includes('relanding-probe-matrix-v3-2026-12-18.json')) : [];
+  const relandingMatrixV3PassFiles = relandingMatrixV3ReviewEntries.filter((entry) => /Verdict:\s*PASS|PASS-WITH-WARNINGS|checks passed|canon review PASS/i.test(entry.text) && !/Verdict:\s*FAIL/i.test(entry.text)).map((entry) => entry.file);
+  const relandingMatrixV3FailFiles = relandingMatrixV3ReviewEntries.filter((entry) => /Verdict:\s*FAIL|machine-consumability FAIL|canon review FAIL/i.test(entry.text)).map((entry) => entry.file);
+  if (relandingMatrixV3CandidateExact && relandingMatrixV3FailFiles.length) upsertFinding({
+    id: 'AW-PRODUCT-RELANDING-MATRIX-V3-INDEPENDENT-REVIEW-FAILED',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-design-blocked',
+    title: 'independent exact-hash review FAILs re-landing probe matrix v3 execution-completeness candidate',
+    owner: 'product-engineer / Compliance / remediation-plan governance', refs: { integration: ref },
+    evidence: { matrix: relandingMatrixV3Path, addendum: relandingMatrixV3AddendumPath, matrixSha256: relandingMatrixV3Sha, failFiles: relandingMatrixV3FailFiles, passFiles: relandingMatrixV3PassFiles },
+    recommendedAction: 'Keep the execution plan incomplete and unauthorized. Publish a corrective additive successor and obtain fresh independent exact-hash review.'
+  });
+  else if (relandingMatrixV3CandidateExact && relandingMatrixV3PassFiles.length) positive('product-relanding-matrix-v3-independent-exact-hash-pass-published', 'independent exact-hash PASS evidence exists for re-landing probe matrix v3', {
+    matrix: relandingMatrixV3Path,
+    matrixSha256: relandingMatrixV3Sha,
+    passFiles: relandingMatrixV3PassFiles,
+    boundary: 'queue-plan review only; product implementation and re-landing authorization remain separate gates'
+  });
+  else if (relandingMatrixV3CandidateExact) upsertFinding({
+    id: 'AW-PRODUCT-RELANDING-MATRIX-V3-INDEPENDENT-REVIEW-PENDING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+    title: 're-landing probe matrix v3 execution-completeness candidate awaits independent exact-hash review',
+    owner: 'Compliance / Viktor / product-engineer remediation-plan governance', refs: { integration: ref },
+    evidence: {
+      matrix: relandingMatrixV3Path,
+      addendum: relandingMatrixV3AddendumPath,
+      matrixSha256: relandingMatrixV3Sha,
+      implementerClaims: ['V2M2-R1 REL-H0 database-backed machine bindings closed', 'V2M2-R2 U7 stable package-assembly probe ID closed', '34 primary probe identifiers preserved exactly', 'eight global gates byte-identical'],
+      boundary: 'implementer self-validation only; the v2 completeness HOLD cannot be treated as closed until non-implementer review verifies exact bytes and semantic sufficiency'
+    },
+    recommendedAction: 'Obtain Compliance/Viktor exact-hash review of matrix v3 and its addendum before treating the re-landing execution plan as complete; preserve the no-implementation/no-relanding-authorization boundary.'
+  });
+  if (complianceRelandingMatrixV2Exact && !relandingMatrixV3CandidateExact) upsertFinding({
+    id: 'AW-PRODUCT-RELANDING-MATRIX-V2-EXECUTION-COMPLETENESS-HOLD',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-active-repair',
+    title: 're-landing matrix v2 remains execution-incomplete despite closing PURCH-C2-SCHEDULE',
+    owner: 'product-engineer / Compliance / remediation-plan governance', refs: { integration: ref },
+    evidence: {
+      review: complianceRelandingMatrixV2ReviewPath,
+      closed: 'V2M-R1 closed at exact matrix hash 12922a91204fe9b9bdca09834e129fa40233b5fedfc83485afe2df146045e1a5',
+      v2m2r1: 'REL-H0-EXACTLY-ONE and REL-H0-UNKNOWN-BLOCKS are not database-backed or explicitly machine-bound to integration fixtures/mutations/rollback expectations',
+      v2m2r2: 'U7 databaseBacked still contains a prose sentence rather than a stable probe ID for the dedicated prepareSyntheticSigningPackageAction passing/tampered package probe',
+      nonBlockingObservations: ['controlled-diff surfaces remain broad classes pending exact authorized-file scope', 'U9 empty negativeMutationProbes lacks analyzed-not-applicable rationale'],
+      authorizationBoundary: 'queue-plan defect only; no product-canon re-landing, implementation, migration, legal regeneration, or closure authorization'
+    },
+    recommendedAction: 'Publish matrix v3 or an additive successor preserving the full 34-probe inventory and U3 binding, closing V2M2-R1/R2 with stable probe IDs and exact database-backed fixture/mutation/rollback scope, normalizing empty-array rationale, then obtain fresh Compliance/Viktor review before treating the execution plan as complete.'
+  });
+  if (complianceRelandingV2Exact && purchC2ScheduleMatrixV2RepairExact && !matrixV2ReviewFiles.length && !relandingMatrixV3CandidateExact) upsertFinding({
+    id: 'AW-PRODUCT-RELANDING-MATRIX-V2-INDEPENDENT-REVIEW-PENDING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+    title: 're-landing probe matrix v2 closes PURCH-C2-SCHEDULE mechanically but lacks independent review',
+    owner: 'Compliance / Viktor / product-engineer remediation-plan governance', refs: { integration: ref },
+    evidence: {
+      matrix: 'lane-evidence/product-engineer/relanding-probe-matrix-v2-2026-12-18.json',
+      addendum: 'lane-evidence/product-engineer/relanding-matrix-v2-addendum-2026-12-18.md',
+      matrixSha256: '12922a91204fe9b9bdca09834e129fa40233b5fedfc83485afe2df146045e1a5',
+      repairShape: 'additive-supersedes matrix v1 while preserving it in history; unchanged plan v2 is re-bound by addendum rather than edited in place',
+      priorReview: complianceRelandingV2ReviewPath,
+      boundary: 'queue-plan/evidence-procedure anomaly only; no product mutation or re-landing authorization is implied'
+    },
+    recommendedAction: 'Obtain non-implementer exact-hash review of matrix v2 and the addendum, including PURCH-C2-SCHEDULE fixture/mutation/rollback sufficiency and the consciously deferred controlled-diff path-class observation, before treating the re-landing execution plan as complete.'
+  });
   if (complianceRelandingV2Exact && !purchC2ScheduleMatrixRepairFiles.length) upsertFinding({
     id: 'AW-PRODUCT-RELANDING-PLAN-V2-MATRIX-PURCH-C2-SCHEDULE-MISSING',
     class: 'validation-evidence', severity: 'medium', status: 'tracked-active-repair',

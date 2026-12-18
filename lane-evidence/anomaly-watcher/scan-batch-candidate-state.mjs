@@ -790,9 +790,11 @@ export function scanBatchCandidateState(ref, context) {
     },
     recommendedAction: 'CTO must adjudicate or reverse the exact in-place mutations. Future corrections should be append-only new files or pure append diffs; executable harness mutation remains separately escalated under certification-machinery governance.'
   });
+  const processCtoGmr3RulingText = readFileAt(ref, 'lane-evidence/cto/gmr3-unsatisfiability-cig004-adjudication-2026-12-18.md') || '';
+  const processCtoGmr3ActuallyRuled = processCtoGmr3RulingText.includes('construction class is closed') && processCtoGmr3RulingText.includes('pre-implementation specification gap') && processCtoGmr3RulingText.includes('No v4 implementation cycle is authorized');
   if (postWindowCtoSubjectWithoutCtoFile.length) upsertFinding({
     id: 'AW-PROCESS-CTO-SUBJECT-WITHOUT-CTO-CANON-FILE',
-    class: 'process-integrity', severity: 'high', status: 'active',
+    class: 'process-integrity', severity: 'high', status: processCtoGmr3ActuallyRuled ? 'resolved' : 'active',
     title: 'post-window commit subjects claim CTO adjudication/decision but add no lane-evidence/cto canon file',
     owner: 'CTO / Noe / committing lane owner', refs: { integration: ref },
     evidence: {
@@ -804,22 +806,27 @@ export function scanBatchCandidateState(ref, context) {
       ].filter(Boolean),
       independentCorrection: (readFileAt(ref, 'lane-evidence/data-analyst/postcommit-canon-correction-2026-12-18T0759Z.md') || '').includes('8c1b7f25` is not a CTO decision') ? 'lane-evidence/data-analyst/postcommit-canon-correction-2026-12-18T0759Z.md correctly identified that 8c1b7f25 was not itself a CTO decision at publication time' : null,
       subsequentSubstitutionRuling: (readFileAt(ref, 'lane-evidence/cto/crlf-evidence-substitution-ruling-2026-12-18.md') || '').includes('Substitution ratified') ? 'lane-evidence/cto/crlf-evidence-substitution-ruling-2026-12-18.md subsequently cured the missing actual CTO substitution decision; this does not retroactively make the misleading 8c1b7f25 subject accurate' : null,
+      subsequentGmr3Ruling: processCtoGmr3ActuallyRuled ? 'lane-evidence/cto/gmr3-unsatisfiability-cig004-adjudication-2026-12-18.md subsequently adjudicated the GM-R3 construction class closed/permanently construction-deferred, including the pre-implementation specification gap; this cures the operational consequence of the misleading e87d6d01 subject without rewriting it' : null,
       downstreamFalseClosureObserved: 'lane-evidence/angel/assembly-window-trigger1-armed-2026-12-18.md says “GM-R3 proxy-gap adjudication (`e87d6d01`) landed”; lane-evidence/pat/v5-conformance-delta33-2026-12-18.md further states “GM-R3 proxy gap adjudicated BEFORE implementation”, demonstrating propagated false closure',
       impact: 'readers or scanners keying on commit subjects may treat decision requests as completed CTO adjudications/rulings; in the staging-v2 case this directly affects final-PASS countability and landing authorization evidence'
     },
-    recommendedAction: 'Publish immediate corrections or actual CTO rulings under lane-evidence/cto/ for any remaining unadjudicated question. The RT-cure/independent-output substitution question is now actually ruled by crlf-evidence-substitution-ruling-2026-12-18.md, but the GM-R3 import-proxy gap must still be treated as unadjudicated despite the misleading e87d6d01 subject.'
+    recommendedAction: processCtoGmr3ActuallyRuled ? 'No further operational correction is required: the misleading commit subjects remain immutable negative process evidence, while the substitution, landing-mechanics, and GM-R3 questions now have actual CTO artifacts. Consumers must key on artifact path/body/authorship rather than commit subjects.' : 'Publish immediate corrections or actual CTO rulings under lane-evidence/cto/ for any remaining unadjudicated question. The RT-cure/independent-output substitution question is now actually ruled by crlf-evidence-substitution-ruling-2026-12-18.md, but the GM-R3 import-proxy gap must still be treated as unadjudicated despite the misleading e87d6d01 subject.'
   });
+  const processRtCureIndexText = readFileAt(ref, 'lane-evidence/release-tester/staging-v2-evidence-pack/CURE-INDEX-2026-12-18.md') || '';
+  const processRtErratumText = readFileAt(ref, 'lane-evidence/release-tester/cure-pack-causation-erratum-2026-12-18.md') || '';
+  const processRtActualCurePublished = processRtCureIndexText.includes('extended-suite-serial-rerun-raw.log') && processRtCureIndexText.includes('official Gate-C report') && processRtErratumText.includes('cure-pack cross-host causation claim corrected');
   if (postWindowRtSubjectWithoutRtFile.length) upsertFinding({
     id: 'AW-PROCESS-RT-SUBJECT-WITHOUT-RT-ARTIFACT',
-    class: 'process-integrity', severity: 'high', status: 'active',
+    class: 'process-integrity', severity: 'high', status: processRtActualCurePublished ? 'resolved' : 'active',
     title: 'post-window commit subject claims Release Tester action but adds no release-tester artifact, creating false cure/status propagation risk',
     owner: 'Release Tester / Noe / committing lane owner', refs: { integration: ref },
     evidence: {
       commits: postWindowRtSubjectWithoutRtFile.map((commit) => ({ sha: commit.sha, subject: commit.subject, files: commit.files })),
       exactObservation: postWindowRtSubjectWithoutRtFile.some((commit) => commit.sha.startsWith('45ce8d00')) ? '45ce8d00 is named “release-tester: exact-byte rerun plus missing logs” but adds only lane-evidence/noe/release-tester-exact-byte-rerun-instructions-2026-12-18.md; it is a Noe instruction artifact, not an RT rerun or missing-log cure' : 'subject/artifact lane mismatch detected',
+      subsequentActualReleaseTesterArtifacts: processRtActualCurePublished ? ['lane-evidence/release-tester/staging-v2-evidence-pack/CURE-INDEX-2026-12-18.md', 'lane-evidence/release-tester/cure-pack-causation-erratum-2026-12-18.md'] : [],
       impact: 'scanners or lanes keying on commit subjects may falsely believe Release Tester has published the exact-byte rerun and missing extended-suite logs when no such RT artifacts exist'
     },
-    recommendedAction: 'Publish an immediate correction and rely only on artifact path/body/authorship. Do not count an exact-byte RT cure or missing logs until actual lane-evidence/release-tester artifacts are present and machine-verified.'
+    recommendedAction: processRtActualCurePublished ? 'No further operational correction is required: the misleading subjects remain immutable negative process evidence, while actual RT cure-pack and erratum artifacts now exist. Consumers must key on artifact path/body/authorship rather than commit subjects.' : 'Publish an immediate correction and rely only on artifact path/body/authorship. Do not count an exact-byte RT cure or missing logs until actual lane-evidence/release-tester artifacts are present and machine-verified.'
   });
   if (obs1Disposed) positive('batch-obs1-legal-template-cto-disposed', 'CTO disposed OBS-1: legal-template carrier self-identity is platform template configuration rather than synthetic estate data, so universal synthetic-estate certification is not blocked by its document-content presence; the certifiable risk is narrowed to outbound recipient sourcing', {
     ruling: 'lane-evidence/cto/obs1-legal-template-carrier-identity-ruling-2026-12-18.md',
@@ -923,8 +930,119 @@ export function scanBatchCandidateState(ref, context) {
     designCommit: 'e0ccee40c04eab35f94bbfbc01ab7a3692c0d1f0',
     boundary: 'implementer self-check only; design remains off-integration and independent QA machine-consumability review is separately scanned'
   });
+  const g1QaV09Review = readFileAt(ref, 'lane-evidence/qa-engineer/g1-apc-v09-machine-consumability-review-2026-12-18.md') || '';
+  const g1QaV09PassExact = g1QaV09Review.includes('PASS-WITH-WARNINGS') && g1QaV09Review.includes('56/56 machine-consumability checks PASS') && g1QaV09Review.includes('1,694/1,694') && g1QaV09Review.includes('zero untombstoned deletions') && g1QaV09Review.includes('edc63fd0c9b6f5e05158526fb34bda16fb3c2c9d');
+  if (g1QaV09PassExact) positive('design-g1-apc-v09-machine-consumability-independent-pass-with-warnings', 'QA independently reviewed G1 acceptance-probe v0.9 from exact off-integration design blobs and lifted the narrow machine-consumability HOLD: 56/56 checks pass, 1,694/1,694 inventory byte hashes recompute, cross-profile succession preserves 1,670/1,670 IDs with zero untombstoned deletions, stable-ID insertion proofs pass, matrix/rules/profile versions are exact, and the v0.8 vocabulary warning is closed', {
+    review: 'lane-evidence/qa-engineer/g1-apc-v09-machine-consumability-review-2026-12-18.md',
+    validationArtifact: 'lane-evidence/qa-engineer/g1-apc-v09-machine-consumability-validation-2026-12-18.json',
+    designCommit: 'edc63fd0c9b6f5e05158526fb34bda16fb3c2c9d',
+    boundary: 'evidence-only narrow machine-consumability PASS-with-warnings; it does not adopt the design, authorize implementation, or close the openly disclosed coordinated-scope residual'
+  });
+  const g1ComplianceV09ReviewPath = 'lane-evidence/compliance/g1-apc-v09-machine-consumability-canon-review-2026-12-18.md';
+  const g1ComplianceV09Review = readFileAt(ref, g1ComplianceV09ReviewPath) || '';
+  const g1ComplianceV09Exact = g1ComplianceV09Review.includes('narrow probe-machinery canonicality hardening PASS') && g1ComplianceV09Review.includes('52/52 hard checks PASS') && g1ComplianceV09Review.includes('46/46 checks passed') && g1ComplianceV09Review.includes('DS6-R1 closed') && g1ComplianceV09Review.includes('DS6-R2 closed') && g1ComplianceV09Review.includes('Compliance design adoption HOLD continues') && g1ComplianceV09Review.includes('edc63fd0c9b6f5e05158526fb34bda16fb3c2c9d');
+  if (g1ComplianceV09Exact) positive('design-g1-apc-v09-compliance-canon-narrow-pass-hold-preserved', 'Compliance independently reviewed the exact off-integration G1 APC v0.9 blobs and confirmed narrow probe-machinery canonicality hardening: 52/52 structural checks plus 46/46 compact canon checks pass, DS6-R1/DS6-R2 close, succession and controlled-token corrections are real, while design adoption remains explicitly held for DS4/DS5 and the two coordinated probe families', {
+    review: g1ComplianceV09ReviewPath,
+    designCommit: 'edc63fd0c9b6f5e05158526fb34bda16fb3c2c9d',
+    closedAtExactBytes: ['DS6-R1 machine-readable extraction-profile artifact', 'DS6-R2 machine-readable contradiction-rules artifact/registry'],
+    boundary: 'evidence-only canon review; no design adoption, implementation, batch landing, product migration, legal regeneration, or G1 closure authorization'
+  });
+  const g1V10EvidencePath = 'lane-evidence/software-factory/g1-acceptance-probe-v10-requirement-nullability-2026-12-18.md';
+  const g1V10Evidence = readFileAt(ref, g1V10EvidencePath) || '';
+  const g1V10DesignCommit = 'e23c88559b355892daa0cde50bda290abc2f24e1';
+  const g1V10ArtifactHashes = [
+    '414fac0958c107957a37b26890ac96b1703cd7e51783a1a5dd6d78ce6866f2fb',
+    'ec5bb77c51c8a446fa2a2ca7a2d149e1b7d33954d2890afecd654628ba464487',
+    'b635d00c89a564726d8424c6a2727cf8475467dd97bf7bfd4e7cfc0012efe9a4',
+    '43bfd36f271b29303faf2b0d9f9bb37c00832782d3967fb9c72c3db15e734521'
+  ];
+  const g1V10CandidateExact = g1V10Evidence.includes('HS-PROBE-CONTRACT-2026-12-18.v1.0') && g1V10Evidence.includes('HS-PROBE-COVERAGE-2026-12-18.v8') && g1V10Evidence.includes('G1-PROBE-REQUIREMENT-COVERAGE-BINDING') && g1V10Evidence.includes('G1-PROBE-EVIDENCE-NULLABILITY-CONGRUENCE') && g1V10Evidence.includes('50/50 hard checks PASS') && g1V10Evidence.includes('48 probe IDs and 110 rows') && g1V10Evidence.includes('1,200 total bindings') && g1V10Evidence.includes(g1V10DesignCommit) && g1V10ArtifactHashes.every((hash) => g1V10Evidence.includes(hash));
+  if (g1V10CandidateExact) positive('design-g1-apc-v10-requirement-nullability-candidate-published-offintegration', 'Software Factory published an additive off-integration G1 acceptance-probe v1.0 successor responsive to the v0.9 coordinated-scope warning: exact requirement-ID bindings, nullability/conditional evidence metadata, both missing probe families, 48 probes/110 rows/1,200 bindings, exact LF/canonical JSON hashes, bootstrap limits, DS4 non-closure scope, and freeze containment are implementer-disclosed', {
+    evidence: g1V10EvidencePath,
+    designCommit: g1V10DesignCommit,
+    boundary: 'implementer self-validation only; no QA/Compliance exact-hash PASS, CTO/design adoption, implementation authorization, batch input, or product-surface landing is implied'
+  });
+  const g1V10ExactnessTokens = [g1V10DesignCommit, '414fac0958c107957a37b26890ac96b1703cd7e51783a1a5dd6d78ce6866f2fb', 'ec5bb77c51c8a446fa2a2ca7a2d149e1b7d33954d2890afecd654628ba464487'];
+  const g1V10ReviewEntriesFor = (root) => listFilesAt(ref, root)
+    .filter((file) => file.endsWith('.md') && /g1-(?:apc|acceptance-probe)-v10|g1-apc-v10/i.test(file))
+    .map((file) => ({ file, text: readFileAt(ref, file) || '' }))
+    .filter((entry) => entry.text && g1V10ExactnessTokens.some((token) => entry.text.includes(token)));
+  const g1V10QaReviews = g1V10ReviewEntriesFor('lane-evidence/qa-engineer');
+  const g1V10ComplianceReviews = g1V10ReviewEntriesFor('lane-evidence/compliance');
+  const g1V10ReviewPass = (entry) => /Verdict:\s*(?:\*\*)?PASS\b|PASS-WITH-WARNINGS|canonicality hardening PASS|machine-consumability PASS|probe-machinery responsiveness PASS/i.test(entry.text) && !/Verdict:\s*(?:\*\*)?FAIL\b/i.test(entry.text);
+  const g1V10ReviewFail = (entry) => /Verdict:\s*(?:\*\*)?FAIL\b|FAIL\s+[—-]\s+\d+|machine-consumability FAIL\b|canonicality hardening FAIL\b/i.test(entry.text);
+  const g1V10QaPass = g1V10QaReviews.some(g1V10ReviewPass);
+  const g1V10QaFail = g1V10QaReviews.some(g1V10ReviewFail);
+  const g1V10CompliancePass = g1V10ComplianceReviews.some(g1V10ReviewPass);
+  const g1V10ComplianceFail = g1V10ComplianceReviews.some(g1V10ReviewFail);
+  const g1V10CtoDisposition = ctoDocs.find((doc) => doc.text.includes(g1V10DesignCommit) && /adopt|ratif|reject|defer|hold|implementation authoriz/i.test(doc.text));
+  const g1V10ComplianceCanonReviewPath = 'lane-evidence/compliance/g1-apc-v10-requirement-nullability-canon-review-2026-12-18.md';
+  const g1V10ComplianceCanonReview = readFileAt(ref, g1V10ComplianceCanonReviewPath) || '';
+  const g1V10ComplianceCanonExact = g1V10ComplianceCanonReview.includes(g1V10DesignCommit) && g1V10ComplianceCanonReview.includes('DS5 requirement/nullability probe-machinery responsiveness PASS') && g1V10ComplianceCanonReview.includes('58/58 checks PASS') && g1V10ComplianceCanonReview.includes('60/60 checks passed') && g1V10ComplianceCanonReview.includes('Compliance design adoption HOLD continues') && g1V10ComplianceCanonReview.includes('DS4-R1 through DS4-R4') && g1V10ComplianceCanonReview.includes('four upstream-design probe families');
+  if (g1V10CandidateExact && g1V10ComplianceCanonExact) positive('design-g1-apc-v10-compliance-ds5-narrow-pass-hold-preserved', 'Compliance independently reviewed the exact off-integration G1 APC v1.0 artifacts and found the DS5 requirement/nullability probe-machinery corrections responsive: 58/58 structural checks plus 60/60 compact canon checks pass at the exact design commit, while design adoption remains held for DS4-R1..R4 and the four upstream-design probe families', {
+    review: g1V10ComplianceCanonReviewPath,
+    designCommit: g1V10DesignCommit,
+    boundary: 'evidence-only narrow canon review; no design adoption, implementation, extractor/probe-harness construction, batch landing, product migration, or G1 closure authorization'
+  });
+  if (g1V10CandidateExact && (g1V10QaFail || g1V10ComplianceFail)) upsertFinding({
+    id: 'AW-DESIGN-G1-APC-V10-INDEPENDENT-REVIEW-FAILED',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-design-blocked',
+    title: 'G1 acceptance-probe v1.0 independent exact-hash review failed',
+    owner: 'software-factory / Compliance / QA / architecture / CTO', refs: { integration: ref },
+    evidence: {
+      evidence: g1V10EvidencePath,
+      designCommit: g1V10DesignCommit,
+      qaReviews: g1V10QaReviews.map((entry) => ({ file: entry.file, failed: g1V10ReviewFail(entry), passed: g1V10ReviewPass(entry) })),
+      complianceReviews: g1V10ComplianceReviews.map((entry) => ({ file: entry.file, failed: g1V10ReviewFail(entry), passed: g1V10ReviewPass(entry) })),
+      boundary: 'independent FAIL cannot be overridden by implementer self-validation; DS4 upstream-design scope remains explicitly non-closed'
+    },
+    recommendedAction: 'Keep implementation and adoption blocked. Require a corrected successor artifact set and fresh independent exact-hash QA/Compliance reviews before any CTO adoption decision.'
+  });
+  if (g1V10CandidateExact && !g1V10QaFail && !g1V10ComplianceFail && !(g1V10QaPass && g1V10CompliancePass)) upsertFinding({
+    id: 'AW-DESIGN-G1-APC-V10-INDEPENDENT-REVIEW-PENDING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+    title: 'G1 acceptance-probe v1.0 coordinated-scope successor awaits independent exact-hash QA and Compliance review',
+    owner: 'QA / Compliance / software-factory', refs: { integration: ref },
+    evidence: {
+      evidence: g1V10EvidencePath,
+      designCommit: g1V10DesignCommit,
+      implementerValidation: '50/50 hard checks PASS with one explicit expected non-closure scope warning',
+      requiredArtifacts: g1V10ArtifactHashes,
+      qaExactHashPassPresent: g1V10QaPass,
+      complianceExactHashPassPresent: g1V10CompliancePass,
+      complianceNarrowCanonReview: g1V10ComplianceCanonExact ? g1V10ComplianceCanonReviewPath : null,
+      ctoDisposition: g1V10CtoDisposition ? g1V10CtoDisposition.file : null,
+      residualScope: 'DS4-R1..R4 and the four upstream-design probe families are explicitly outside v1.0 and remain non-closed',
+      boundary: 'candidate is off-integration and design-only; implementer self-PASS is not independent closure'
+    },
+    recommendedAction: 'Run exact-hash QA machine-consumability review and Compliance canon review against the v1.0 design commit before any adoption or implementation decision; preserve the explicit DS4 non-closure boundary.'
+  });
+  if (g1V10CandidateExact && g1V10QaPass && g1V10CompliancePass) positive('design-g1-apc-v10-dual-independent-exact-hash-pass', 'G1 acceptance-probe v1.0 received exact-hash machine-consumability/canon PASS from both independent QA and Compliance lanes', {
+    designCommit: g1V10DesignCommit,
+    qaReviews: g1V10QaReviews.filter(g1V10ReviewPass).map((entry) => entry.file),
+    complianceReviews: g1V10ComplianceReviews.filter(g1V10ReviewPass).map((entry) => entry.file),
+    boundary: 'narrow machinery review only unless the reviews explicitly adopt the design; DS4 upstream-design scope still requires separate disposition'
+  });
+  const g1QaV09CoordinatedScopeOpen = g1QaV09PassExact && g1QaV09Review.includes('G1-PROBE-REQUIREMENT-COVERAGE-BINDING') && g1QaV09Review.includes('G1-PROBE-EVIDENCE-NULLABILITY-CONGRUENCE') && g1QaV09Review.includes('coordinated scope openly incomplete');
+  if (!g1V10CandidateExact && g1QaV09CoordinatedScopeOpen) upsertFinding({
+    id: 'AW-DESIGN-G1-APC-V09-COORDINATED-SCOPE-INCOMPLETE',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+    title: 'G1 acceptance-probe v0.9 is machine-consumable but still omits two coordinated probe families and DS4/DS5 scope',
+    owner: 'software-factory / Compliance / architecture / CTO', refs: { integration: ref },
+    evidence: {
+      review: 'lane-evidence/qa-engineer/g1-apc-v09-machine-consumability-review-2026-12-18.md',
+      designCommit: 'edc63fd0c9b6f5e05158526fb34bda16fb3c2c9d',
+      missingFamilies: ['G1-PROBE-REQUIREMENT-COVERAGE-BINDING', 'G1-PROBE-EVIDENCE-NULLABILITY-CONGRUENCE'],
+      presentFamilies: ['G1-PROBE-EVIDENCE-ARRAY-CANONICALITY', 'G1-PROBE-ARTIFACT-SUPERSESSION-BOUND'],
+      residualScope: 'DS4-R1..R4 and DS5-R3/R4 remain openly undisclosed-scope; zero rows carry requirement-binding fields',
+      complianceReview: g1ComplianceV09Exact ? g1ComplianceV09ReviewPath : null,
+      complianceState: g1ComplianceV09Exact ? 'Compliance narrow machinery PASS preserves design-adoption HOLD for DS4-R1..R4, DS5-R3/R4, and the same two probe families' : 'Compliance canon review not yet machine-verified by scanner',
+      boundary: 'openly disclosed warning rather than hidden machine-consumability failure; adoption/sequencing belongs to Compliance/CTO and no implementation is authorized'
+    },
+    recommendedAction: 'Keep implementation authorization gated. Compliance/CTO must sequence or explicitly defer the two remaining coordinated probe families and DS4/DS5 residual scope before treating the acceptance-probe design as complete.'
+  });
   const g1QaV04Review = readFileAt(ref, 'lane-evidence/qa-engineer/g1-apc-v04-machine-consumability-review-2026-12-18.md') || '';
-  if (g1QaV04Review.includes('FAIL — 29 of 31 checks PASS') && g1QaV04Review.includes('Continue the design HOLD')) upsertFinding({
+  if (!g1QaV09PassExact && g1QaV04Review.includes('FAIL — 29 of 31 checks PASS') && g1QaV04Review.includes('Continue the design HOLD')) upsertFinding({
     id: 'AW-DESIGN-G1-APC-V04-MACHINE-CONSUMABILITY-FAIL',
     class: 'validation-evidence', severity: 'medium', status: 'tracked-design-blocked',
     title: 'independent QA machine-consumability review FAILed G1 acceptance-probe v0.4 despite 29/31 mechanical checks passing',
@@ -1126,6 +1244,21 @@ export function scanBatchCandidateState(ref, context) {
     scratchTree: '55815f6d167867cdd0f5aff092b4ea6d08f156ca',
     boundary: 'scratch diagnostic only; integration product surfaces subsequently moved, so this tree/base cannot bind the final replacement staging bytes'
   });
+  const gateCExactByteProposal = readFileAt(ref, 'lane-evidence/ci-doctor/gate-c-exact-object-byte-hardening-proposal-2026-12-18.md') || '';
+  const gateCExactByteProposalExact = gateCExactByteProposal.includes('gate-c-exact-byte-hardening-v1.patch') && gateCExactByteProposal.includes('fafda4671e214115861e58b77a1ae0cb784633d687f3fe2286633a979cbbd7df') && gateCExactByteProposal.includes('exact_object_bytes_verified') && gateCExactByteProposal.includes('432 on staging v2') && gateCExactByteProposal.includes('negative CRLF direct scan-core');
+  const gateCExactByteReview = readFileAt(ref, 'lane-evidence/code-health/gate-c-exact-byte-hardening-prelanding-review-2026-12-18.md') || '';
+  const gateCExactByteReviewPassExact = gateCExactByteReview.includes('Verdict: PASS') && gateCExactByteReview.includes('exact_object_byte_file_count: 432') && gateCExactByteReview.includes('Negative control') && gateCExactByteReview.includes('core.autocrlf=false') && gateCExactByteReview.includes('Land through the authorized scanner/certification-machinery batch channel');
+  if (gateCExactByteProposalExact) positive('gatec-exact-byte-hardening-candidate-machine-shaped', 'CI Doctor published a bounded Gate-C exact-object-byte hardening candidate with exact patch/base/patched hashes, LF-only evidence, positive LF scan-core verification over 432 scan inputs, negative CRLF fail-closed control, typecheck, and focused scanner tests while explicitly not landing frozen scripts', {
+    proposal: 'lane-evidence/ci-doctor/gate-c-exact-object-byte-hardening-proposal-2026-12-18.md',
+    patch: 'lane-evidence/ci-doctor/gate-c-exact-byte-hardening-v1.patch',
+    patchSha256: 'fafda4671e214115861e58b77a1ae0cb784633d687f3fe2286633a979cbbd7df',
+    boundary: 'candidate evidence only; scripts/generate-gate-c-scan-artifact.ts remains unchanged on integration and authorized batch-channel landing plus any required further review remain open'
+  });
+  if (gateCExactByteReviewPassExact) positive('gatec-exact-byte-hardening-independent-prelanding-pass', 'code-health independently reviewed the exact Gate-C exact-byte hardening patch from canon blob bytes, reproduced positive determinism over 432 exact inputs, reproduced CRLF/uncommitted-input fail-closed negatives, verified semantic scope, and PASSed it for authorized batch-channel landing', {
+    review: 'lane-evidence/code-health/gate-c-exact-byte-hardening-prelanding-review-2026-12-18.md',
+    patchSha256: 'fafda4671e214115861e58b77a1ae0cb784633d687f3fe2286633a979cbbd7df',
+    boundary: 'prelanding review PASS only; it is not landing authorization, not composed-tree approval, and not evidence that integration currently has the repair'
+  });
   if (autocrlfExactByteHazard.includes('git archive` is not byte-safe') && autocrlfExactByteHazard.includes('core.autocrlf=true')) upsertFinding({
     id: 'AW-VALIDATION-WINDOWS-AUTOCRLF-EXACT-BYTE-HAZARD',
     class: 'validation-evidence', severity: 'medium', status: 'tracked-operational-control-required',
@@ -1136,6 +1269,7 @@ export function scanBatchCandidateState(ref, context) {
       exactMeasurements: 'Gate-C canonical object 4,558,301 bytes sha256 dbd82d88…85f5 versus Windows checkout/archive 4,600,320 bytes sha256 f6dcb3cc…; patch artifacts show analogous CRLF working-copy hash drift',
       falseAssuranceChannel: 'default git hash-object equals canonical blob because the clean filter normalizes CRLF, and git status can remain clean even though filesystem bytes differ',
       requiredHygiene: ['record effective core.autocrlf and git ls-files --eol', 'create validation worktrees with conversion disabled before first checkout', 'use git -c core.autocrlf=false archive or direct binary git cat-file/git show object capture', 'verify pinned patch hashes against canonical blob bytes', 'do not use default hash-object/clean status as exact-filesystem proof'],
+      repairCandidateState: gateCExactByteReviewPassExact ? 'ci-doctor exact-byte hardening patch fafda467 has code-health independent prelanding PASS but is not landed in integration scripts/; current committed Gate-C generator remains unhardened' : gateCExactByteProposalExact ? 'ci-doctor exact-byte hardening candidate published but independent prelanding PASS not detected' : 'no exact-byte hardening repair candidate detected',
       boundary: 'not a composition FAIL and not authorization to mutate staging or broaden .gitattributes during the freeze'
     },
     recommendedAction: 'Require byte-capture method disclosure in every replacement exact-SHA validation artifact. Treat naive Windows filesystem hashes or unqualified archive output as non-binding; use canonical object capture or conversion-disabled invocation.'
@@ -1907,6 +2041,30 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
       const alvaCig004MergeBubbleExact = alvaCig004Input.includes('hypothesis (b) confirmed') && alvaCig004Input.includes('not a real coverage hole') && alvaCig004Input.includes('The classifier executed correctly') && alvaCig004Input.includes('inverse direction') && alvaCig004Input.includes('2 lane-evidence files');
       const ctoCig004GateDefectPremise = ctoCig004RulingText.includes('Adjudicated as **gate defect**') && ctoCig004RulingText.includes('not validator overstrictness') && ctoCig004RulingText.includes('should have heavy-classified those merge links');
       const ctoCig004Reconciliation = ctoDocs.some((doc) => doc.file !== ctoCig004RulingPath && /CIG-004/.test(doc.text) && /merge-bubble|Alva|first-parent reconstruction/i.test(doc.text) && /supplement|correct|reconcile|amend|adjudicat/i.test(doc.text));
+      const ciDoctorCig004Amend2Path = 'lane-evidence/ci-doctor/cig004-merge-push-diff-semantics-specification-amendment-2-2026-12-18.md';
+      const ciDoctorCig004Amend2 = readFileAt(ref, ciDoctorCig004Amend2Path) || '';
+      const ciDoctorCig004SemanticHoldExact = ciDoctorCig004Amend2.includes('implementation hold — CTO supplemental semantic reconciliation required') && ciDoctorCig004Amend2.includes('nearest-first-parent reconstruction is not the actual pushed range') && ciDoctorCig004Amend2.includes('Actual pushed-range authority') && ciDoctorCig004Amend2.includes('First-parent-lineage authority') && ciDoctorCig004Amend2.includes('Hybrid prohibition') && ciDoctorCig004Amend2.includes('Exact-head integration-branch `ci` push run `50128649582` exists');
+      if (ciDoctorCig004SemanticHoldExact) positive('cig004-merge-push-semantic-hold-independent-revalidation-nonvacuous', 'CI Doctor independently revalidated all four CIG-004 merge-bubble links with exact commit geometry, GitHub Actions run identity, true integration-edge diffs, validator first-parent reconstruction boundaries, and byte-identical CSV blobs; the lane correctly holds implementation because actual-push, first-parent-lineage, and hybrid prohibition semantics cannot all be true under the current labels', {
+        amendment: ciDoctorCig004Amend2Path,
+        links: ['2570521d65bf', 'b6c812c6de8c', 'b3293ea1afd1', 'eb6ae2ade651'],
+        factualCorrection: 'Alva zero-CI-run claim for b6c812c6de8c is false under full exact-head lookup; this does not invalidate the core merge-bubble geometry argument',
+        pinBoundary: 'pin immateriality remains unaffected; semantic authority and repair target are the unresolved certification questions'
+      });
+      if (ciDoctorCig004SemanticHoldExact && !ctoCig004Reconciliation) upsertFinding({
+        id: 'AW-VALIDATION-CIG004-SEMANTIC-AUTHORITY-UNRESOLVED',
+        class: 'validation-evidence', severity: 'high', status: 'tracked-adjudication-required',
+        title: 'CIG-004 implementation is correctly held because certification own-push diff semantics remain undefined for nonlinear merge-bubble history',
+        owner: 'CTO / CI Doctor / validation governance / software-factory', refs: { integration: ref, pin: batchV2LandedMergeSha },
+        evidence: {
+          amendment: ciDoctorCig004Amend2Path,
+          coreContradiction: 'gate contract and validator both claim own-push diff, but nearest-first-parent reconstruction is not the actual pushed range for the four nonlinear merge-bubble links',
+          doctrinalChoices: ['actual pushed-range authority with validator repair/fail-closed nonlinear history', 'deliberate first-parent-lineage authority with terminology and cost acceptance', 'hybrid prohibition of merge-bubble/fast-forward pushes plus exact boundary provenance'],
+          machineFacts: 'in all four links the traceability CSV is absent from the integration-edge tree diff and byte-identical across parent/merge; validator reconstruction boundaries spuriously include it',
+          implementationState: 'base specification and amendment 1 are not implementation-ready until CTO chooses semantic authority',
+          materialityBoundary: 'does not reopen exact-pin CIG-001/002 PASS or binding pin immateriality'
+        },
+        recommendedAction: 'CTO must answer the four adjudication questions before software-factory consumes the CIG-004 specification: actual pushed range versus first-parent lineage, sufficient retrospective evidence, merge-bubble prohibition, and structured exact boundary/diff provenance in future gate output.'
+      });
       if (alvaCig004MergeBubbleExact) positive('cig004-merge-bubble-independent-machine-input-nonvacuous', 'Alva independently retrieved historical CI logs and git geometry for CIG-004: the actual pushed-range diff for decisive link 2570521d was only two lane-evidence files, the push-time gate correctly skipped heavy validation, and the validator first-parent reconstruction measured inverse merge-bubble flow', {
         input: alvaCig004InputPath,
         decisiveLog: 'ci run 50137705797 changes job: run_heavy=false evidence-only push diff (2 files)',
@@ -2002,6 +2160,13 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
         analysis: 'lane-evidence/release-tester/g14-control-binding-run1-analysis-2026-12-18.md',
         boundary: 'strong partial disposition input for R24-ASSERTIONS only; it is not a CTO family disposition and does not enumerate the other 36 findings'
       });
+      const rtG14ByteExactnessVerification = readFileAt(ref, 'lane-evidence/release-tester/g14-derivation-byte-exactness-verification-2026-12-18.md') || '';
+      const rtG14ByteExactnessExact = rtG14ByteExactnessVerification.includes('BYTE-EXACTNESS HOLDS') && rtG14ByteExactnessVerification.includes('13f556cddac0bcd65483c8df9b579212903fb246313615b795b31ad03b7204f5') && rtG14ByteExactnessVerification.includes('deterministic fresh derivation') && rtG14ByteExactnessVerification.includes('autocrlf=input');
+      if (bindingRunCompleteExact && rtG14ByteExactnessExact) positive('rt-g14-derivation-byte-exactness-chain-independent-verified', 'Release Tester independently executed fresh G14 applicability derivation at the exact pin on an autocrlf=input hardened host and verified byte-exact equality with the committed fixture plus provenance closure back to canonical eg-meta bytes', {
+        verification: 'lane-evidence/release-tester/g14-derivation-byte-exactness-verification-2026-12-18.md',
+        pin: batchV2LandedMergeSha,
+        boundary: 'closes deterministic derivation/input-byte conformity only; validator invocation repairs, independent re-review of direct harness landings, and run-2 execution remain separate gates'
+      });
       const qaFixtureHallucinationAudit = readFileAt(ref, 'lane-evidence/qa-engineer/fixture-hallucination-vector-audit-2026-12-18.md') || '';
       const qaFixtureHallucinationAuditExact = qaFixtureHallucinationAudit.includes('HV-1') && qaFixtureHallucinationAudit.includes('HV-POSITIVE-2') && qaFixtureHallucinationAudit.includes('consumer-citation discipline') && qaFixtureHallucinationAudit.includes('fixture-hallucination-vector-audit-2026-12-18.json');
       if (bindingRunCompleteExact && qaFixtureHallucinationAuditExact) positive('fixture-hallucination-vector-audit-nonvacuous', 'QA published a machine-backed fixture hallucination-vector audit with taxonomy, exact hashes, HV-1 origin classification, CRLF derivation reproduction, positive machine-produced artifact verification, and the conjunctive machine-production plus consumer-citation rule', {
@@ -2009,14 +2174,87 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
         machineArtifact: 'lane-evidence/qa-engineer/fixture-hallucination-vector-audit-2026-12-18.json',
         boundary: 'audit support only; it does not close the downstream fixture-marker enforcement residual or mutate product/fixture bytes'
       });
+      const g14CrlfCorrectiveProposalPath = 'lane-evidence/qa-engineer/g14-derivation-crlf-refusal-corrective-proposal-2026-12-18.md';
+      const g14CrlfCorrectiveProposal = readFileAt(ref, g14CrlfCorrectiveProposalPath) || '';
+      const g14CrlfCorrectiveValidationPath = 'lane-evidence/qa-engineer/g14-derivation-crlf-refusal-validation-2026-12-18.json';
+      const g14CrlfCorrectiveValidation = readFileAt(ref, g14CrlfCorrectiveValidationPath) || '';
+      const g14CrlfCorrectivePatchSha = 'b3b34791ef56bf1cb31999e3910f4e8529e51c7797484054dd050ed643793d3f';
+      const g14CrlfCorrectiveExact = g14CrlfCorrectiveProposal.includes(g14CrlfCorrectivePatchSha) && g14CrlfCorrectiveProposal.includes('RT-G24V-01 positive control surface is host-dependent today') && g14CrlfCorrectiveProposal.includes('misattributed') && g14CrlfCorrectiveProposal.includes('56/56 PASS') && g14CrlfCorrectiveProposal.includes('refuse-on-CR') && g14CrlfCorrectiveValidation.includes('"applyCheck": "pass-against-pristine-head"') && g14CrlfCorrectiveValidation.includes('"hostIndependence"');
+      const g14CrlfReferenceLines = g14CrlfCorrectiveExact ? gitGrepAt(ref, g14CrlfCorrectivePatchSha, ['lane-evidence']) : [];
+      const g14CrlfReferenceFiles = Array.from(new Set(g14CrlfReferenceLines.map((line) => {
+        const match = line.match(/^[^:]+:([^:]+):\d+:/);
+        return match ? match[1] : null;
+      }).filter(Boolean))).filter((file) => ![
+        'lane-evidence/qa-engineer/g14-derivation-crlf-refusal-corrective-proposal-2026-12-18.md',
+        'lane-evidence/qa-engineer/g14-derivation-crlf-refusal-validation-2026-12-18.json',
+        'lane-evidence/qa-engineer/g14-derivation-crlf-refusal-corrective-2026-12-18.patch'
+      ].includes(file) && !file.startsWith('lane-evidence/anomaly-watcher/'));
+      const g14CrlfIndependentReviewEntries = g14CrlfReferenceFiles.map((file) => ({ file, text: readFileAt(ref, file) || '' })).filter((entry) => !entry.file.startsWith('lane-evidence/qa-engineer/') && (/review|verdict/i.test(entry.file) || /Verdict:/.test(entry.text)));
+      const g14CrlfIndependentPassFiles = g14CrlfIndependentReviewEntries.filter((entry) => /Verdict:\s*PASS|independent.{0,100}PASS|exact-(?:hash|bytes).{0,100}PASS/i.test(entry.text) && !/Verdict:\s*FAIL/i.test(entry.text)).map((entry) => entry.file);
+      const g14CrlfIndependentFailFiles = g14CrlfIndependentReviewEntries.filter((entry) => /Verdict:\s*FAIL|independent.{0,100}FAIL|exact-(?:hash|bytes).{0,100}FAIL/i.test(entry.text)).map((entry) => entry.file);
+      const g14DerivationSource = readFileAt(ref, 'lib/rc-g24-g14-applicability.ts') || '';
+      const g14CrlfRepairLanded = g14DerivationSource.includes('CR byte') && /indexOf\(13\)|charCodeAt\([^)]*\)\s*===\s*13|\r/.test(g14DerivationSource);
+      if (g14CrlfCorrectiveExact) positive('validation-g14-derivation-crlf-refusal-corrective-batch-input-published', 'QA published a hash-bound LF-only batch corrective for HV-3: refuse-on-CR before hashing/parsing, exact byte-offset attribution, host-independent canonical fixture materialization, lib and CLI negative controls, 56/56 focused tests on the same CRLF Windows host, typecheck/lint PASS, and byte-exact non-regression from canonical LF inputs', {
+        proposal: g14CrlfCorrectiveProposalPath,
+        validation: g14CrlfCorrectiveValidationPath,
+        patchSha256: g14CrlfCorrectivePatchSha,
+        boundary: g14CrlfIndependentPassFiles.length ? 'implementer batch input plus independent non-implementer PASS; nothing product-side landed, no freeze bypass, and no batch-owner authorization' : 'implementer batch input only; nothing product-side landed, no freeze bypass, no independent review, and no batch-owner authorization'
+      });
+      if (g14CrlfCorrectiveExact && g14CrlfIndependentPassFiles.length) positive('validation-g14-derivation-crlf-refusal-independent-pass-published', 'Release Tester independently reviewed the exact HV-3 CRLF-refusal corrective patch and PASSed it: patch integrity/LF/applicability verified, canonical-input byte-exact non-regression reproduced, eg-meta/canon CR refusals exactly attributed, CLI negative control PASS, positive CLI non-regression PASS, and refuse-over-normalize endorsed', {
+        reviewFiles: g14CrlfIndependentPassFiles,
+        patchSha256: g14CrlfCorrectivePatchSha,
+        boundary: 'independent review positive only; the repair remains unlanded batch input and does not itself cure the integration-tip host-dependent control surface'
+      });
+      if (g14CrlfCorrectiveExact && g14CrlfIndependentFailFiles.length) upsertFinding({
+        id: 'AW-VALIDATION-G14-CRLF-CORRECTIVE-INDEPENDENT-REVIEW-FAILED',
+        class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+        title: 'independent review FAILs the G14 CRLF-refusal corrective batch input',
+        owner: 'QA / batch owner / validation machinery owner', refs: { integration: ref },
+        evidence: { patchSha256: g14CrlfCorrectivePatchSha, failFiles: g14CrlfIndependentFailFiles, passFiles: g14CrlfIndependentPassFiles },
+        recommendedAction: 'Do not batch-land the corrective. Repair the independently reproduced defect and obtain fresh exact-bytes review.'
+      });
+      if (g14CrlfCorrectiveExact && !g14CrlfRepairLanded) upsertFinding({
+        id: 'AW-VALIDATION-G14-DERIVATION-CRLF-HOST-DEPENDENT-CONTROL-SURFACE',
+        class: 'validation-evidence', severity: 'medium', status: 'tracked-batch-candidate',
+        title: 'RT-G24V-01 positive controls are host-dependent because G14 derivation hashes checkout bytes without CR refusal',
+        owner: 'QA / batch owner / Release Tester / validation machinery owner', refs: { integration: ref },
+        evidence: {
+          audit: 'lane-evidence/qa-engineer/fixture-hallucination-vector-audit-2026-12-18.md',
+          correctiveProposal: g14CrlfCorrectiveProposalPath,
+          machineValidation: g14CrlfCorrectiveValidationPath,
+          empiricalBaseline: 'on Windows autocrlf=true, pristine-HEAD positive CLI controls are red because rederivation hashes CRLF checkout bytes; the emitted error misattributes the failure as stale/drifted/substituted input while Linux CI remains green',
+          correctivePatchSha256: g14CrlfCorrectivePatchSha,
+          independentPassFiles: g14CrlfIndependentPassFiles,
+          independentFailFiles: g14CrlfIndependentFailFiles,
+          repairLandedAtIntegration: false,
+          boundary: 'fail-closed integrity/availability defect rather than evidence of a false PASS; QA batch input is implementer validation only'
+        },
+        recommendedAction: 'Obtain independent exact-bytes review of the refuse-on-CR corrective, then route it through the authorized batch/CTO path. Until landed, operators must use canonical blob bytes or autocrlf=input hardened checkouts and must not interpret the misattributed stale/drifted error as fixture corruption.'
+      });
+      if (g14CrlfCorrectiveExact && g14CrlfRepairLanded) positive('validation-g14-derivation-crlf-refusal-repair-landed', 'G14 derivation now refuses CR-contaminated input bytes before hashing/parsing at the integration ref, converting host-checkout provenance contamination into explicit operator error', {
+        source: 'lib/rc-g24-g14-applicability.ts',
+        patchSha256: g14CrlfCorrectivePatchSha,
+        independentPassFiles: g14CrlfIndependentPassFiles,
+        boundary: 'source-shape detection only; scanner separately tracks independent review and lawful batch provenance'
+      });
+      const ctoRun1AdjudicationPath = 'lane-evidence/cto/binding-run1-findings-adjudication-2026-12-18.md';
+      const ctoRun1Adjudication = readFileAt(ref, ctoRun1AdjudicationPath) || '';
+      const ctoRun1AdjudicationExact = ctoRun1Adjudication.includes('A1 — R24-G12 x23') && ctoRun1Adjudication.includes('findings STAND') && ctoRun1Adjudication.includes('reproduction-attribution doctrine') && ctoRun1Adjudication.includes('A2 — R24-ASSERTIONS x13') && ctoRun1Adjudication.includes('non-waivable') && ctoRun1Adjudication.includes('A3 — R24-DB x1') && ctoRun1Adjudication.includes('omission-form quarantine records') && ctoRun1Adjudication.includes('A4 — run-2 authorization: CONDITIONALLY AUTHORIZED');
+      if (bindingRunCompleteExact && ctoRun1AdjudicationExact) positive('binding-run1-a1-a3-cto-adjudication-run2-conditional-authorization', 'CTO adjudicated binding run-1 A1/A2/A3 without waiving negative evidence: all 23 G12 capture findings stand as unhardened-machinery evidence-procedure deficiencies with reproduction as the attribution test, all 13 G14 assertion findings stand as non-waivable operator-procedure deficiencies, and the DB disposal shape is an emission defect with omission-form quarantine canon required; run-2 is conditionally authorized only after exact-byte launcher re-review PASS, process prerequisites, autocrlf machine witness, and pre-start hash listing', {
+        ruling: ctoRun1AdjudicationPath,
+        closes: ['readiness register A1', 'readiness register A2', 'readiness register A3', 'readiness register A4 doctrine'],
+        boundary: 'conditional authorization is self-executing rather than open-ended; it does not satisfy B1 re-review, direct-landing adjudication, dress rehearsal, or execution-time independent verification'
+      });
       const validatorDispositionFiles = listFilesAt(ref, 'lane-evidence').filter((file) => {
-        if (file.startsWith('lane-evidence/atlas/') || file.startsWith('lane-evidence/anomaly-watcher/') || /heartbeats?\.md$/.test(file)) return false;
+        if (!file.startsWith('lane-evidence/cto/') || /heartbeats?\.md$/.test(file)) return false;
         const text = readFileAt(ref, file) || '';
         return (text.includes('2b470085') || text.includes('binding-rc-run-2b470085')) && /R24-(?:G12|ASSERTIONS|CI-GATE|HARNESS|DB|RECORDS)/.test(text) && /disposition|adjudicat|accepted|repair|waive|known-open/i.test(text);
       });
       const validatorDispositionTexts = validatorDispositionFiles.map((file) => readFileAt(ref, file) || '');
       const validatorFamiliesNeedingDisposition = ['R24-G12', 'R24-ASSERTIONS', 'R24-CI-GATE', 'R24-HARNESS', 'R24-DB', 'R24-RECORDS'];
-      const validatorFamiliesCovered = validatorFamiliesNeedingDisposition.filter((family) => validatorDispositionTexts.some((text) => text.includes(family)));
+      const ctoRun1CoveredFamilies = ctoRun1AdjudicationExact ? ['R24-G12', 'R24-ASSERTIONS', 'R24-DB'] : [];
+      const ctoCig004CoveredFamilies = ctoCig004GateDefectPremise ? ['R24-CI-GATE'] : [];
+      const validatorFamiliesCovered = Array.from(new Set([...validatorFamiliesNeedingDisposition.filter((family) => validatorDispositionTexts.some((text) => text.includes(family))), ...ctoRun1CoveredFamilies, ...ctoCig004CoveredFamilies]));
       if (bindingRunCompleteExact && validatorFamiliesCovered.length < validatorFamiliesNeedingDisposition.length) upsertFinding({
         id: 'AW-RC-BINDING-RUN-VALIDATOR-FAIL-DISPOSITIONS-PENDING',
         class: 'validation-evidence', severity: 'high', status: 'tracked-adjudication-required',
@@ -2035,6 +2273,9 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
             records: 'UAT-G14 timestamp shape'
           },
           coveredFamilies: validatorFamiliesCovered,
+          ctoRun1Adjudication: ctoRun1AdjudicationExact ? ctoRun1AdjudicationPath : null,
+          ctoCig004MaterialityRuling: ctoCig004GateDefectPremise ? ctoCig004RulingPath : null,
+          remainingAfterCtoRun1Ruling: validatorFamiliesNeedingDisposition.filter((family) => !validatorFamiliesCovered.includes(family)),
           dispositionFiles: validatorDispositionFiles,
           partialFamilyInputs: rtG14BindingAnalysisExact ? { R24_ASSERTIONS: 'lane-evidence/release-tester/g14-control-binding-run1-analysis-2026-12-18.md empirically classifies all 13 assertion findings as designed missing-probe residue with zero false positives; CTO/family disposition still required' } : {},
           whyItMatters: 'the run proves machinery end-to-end but cannot be certification evidence while any validator family is silently waived, executor-self-mapped, or left unclassified as known-open versus new defect'
@@ -2061,6 +2302,13 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
         emitterSha256,
         artifact: environmentAttestationPath,
         boundary: 'shape/provenance positive only; mid-run procedure, second independent review, harness hash-listing, and validator findings remain governed separately'
+      });
+      const arielAttestationContractVerification = readFileAt(ref, 'lane-evidence/ariel/attestation-contract-verification/VERDICT.md') || '';
+      const arielAttestationContractExact = arielAttestationContractVerification.includes('Result: 9/9 PASS') && arielAttestationContractVerification.includes('controlledCredentialsPresent') && arielAttestationContractVerification.includes('negativeStartupProbesPassed true') && arielAttestationContractVerification.includes('contract-shape conformance only');
+      if (bindingRunCompleteExact && arielAttestationContractExact) positive('environment-attestation-run1-output-contract-independent-verified', 'Ariel independently verified the run-1 environment-attestation output artifact against the exact pin producer/consumer contract shape 9/9, including loopback baseUrl, honest Windows platform, readiness 200, controlled credentials false, negative-probe flag true, exact pin commit, and zero placeholder sentinels', {
+        verification: 'lane-evidence/ariel/attestation-contract-verification/VERDICT.md',
+        artifact: environmentAttestationPath,
+        boundary: 'output contract-shape conformance only; it does not validate emitter implementation truth, process/listener ownership, same-run negative-probe execution, or the unresolved Arman FAIL/review conflict'
       });
       if (securityEmitterFirstPassExact) positive('validation-environment-attestation-emitter-first-independent-pass', 'security-reviewer performed the first exact independent emitter review and PASSed fail-closed pin/loopback/process-anchoring/credential-transcription design with no shell injection surface, while explicitly leaving the second required review seat open and separating the mid-run procedural adjudication', {
         review: 'lane-evidence/security-reviewer/env-attestation-emitter-review-2026-12-18.md',
@@ -2100,20 +2348,31 @@ ${serverLauncherSource}`);
         const text = readFileAt(ref, file) || '';
         return /7d4d9516|server-launcher architecture/i.test(text) && /owns? a loopback listener|listener ownership/i.test(text) && /\bPASS\b/i.test(text) && !/SUPERSEDED|parallel repair candidate|not a landing recommendation/i.test(text);
       });
-      if (bindingRunCompleteExact && emitterV2RepairCandidate && !v2ListenerOwnershipIndependentEvidence) upsertFinding({
+      const armanLauncherSecondReviewPath = 'lane-evidence/arman/freeze-server-launcher-second-lane-review-2026-12-18.md';
+      const armanLauncherSecondReview = readFileAt(ref, armanLauncherSecondReviewPath) || '';
+      const armanLauncherIdentityLaunderingReproduced = armanLauncherSecondReview.includes('FAIL for binding reliance') && armanLauncherSecondReview.includes('identityLaunderingReproduced: true') && armanLauncherSecondReview.includes('decoy pid `1064`') && armanLauncherSecondReview.includes('real loopback listener') && armanLauncherSecondReview.includes('forged-decoy-build');
+      if (bindingRunCompleteExact && emitterV2RepairCandidate && armanLauncherIdentityLaunderingReproduced) positive('environment-attestation-v2-decoy-listener-negative-adversarially-reproduced', 'Arman second-lane review reproduced the exact listener-ownership laundering negative against Atlas emitter v2: a non-owner decoy carrying next/port tokens was accepted while readiness 200 came from a distinct real listener, producing a green contract-shaped artifact from forged launcher evidence', {
+        review: armanLauncherSecondReviewPath,
+        probe: 'lane-evidence/arman/arman-launcher-decoy-identity-probe-2026-12-18.mjs',
+        result: 'lane-evidence/arman/arman-launcher-decoy-identity-probe-result-2026-12-18.json',
+        boundary: 'this is strong adversarial negative evidence, not a machinery PASS; it confirms the repair requirement and independently validates the risk class'
+      });
+      if (bindingRunCompleteExact && emitterV2RepairCandidate && (armanLauncherIdentityLaunderingReproduced || !v2ListenerOwnershipIndependentEvidence)) upsertFinding({
         id: 'AW-RC-ENVIRONMENT-ATTESTATION-V2-LISTENER-OWNERSHIP-UNPROVEN',
         class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
-        title: 'Atlas emitter/server-launcher v2 has no independently validated listener-ownership negative against command-line-shaped decoy processes',
+        title: armanLauncherIdentityLaunderingReproduced ? 'Atlas emitter/server-launcher v2 listener-ownership identity laundering is independently reproduced' : 'Atlas emitter/server-launcher v2 has no independently validated listener-ownership negative against command-line-shaped decoy processes',
         owner: 'Atlas / Arman / independent emitter reviewers / CTO certification-machinery governance', refs: { integration: ref, pin: batchV2LandedMergeSha },
         evidence: {
           v2Commit: '7d4d9516e2adf26a76cea1c12195c183928268d4',
+          armanSecondLaneReview: armanLauncherIdentityLaunderingReproduced ? armanLauncherSecondReviewPath : null,
+          reproducedChain: armanLauncherIdentityLaunderingReproduced ? 'real 127.0.0.1:3110 listener pid 20764; decoy pid 1064 carried only next/--port token shape; emitter accepted the decoy, emitted rc=0 readiness 200, controlled=false, negativeProbes=true, and buildId forged-decoy-build from a forged launcher artifact' : null,
           parallelEvidence: armanParallelValidationExact ? armanParallelEmitterValidationPath : null,
           adversarialPrecedent: 'Arman’s superseded parallel candidate live-negative proves the laundering class: a decoy can carry a pinned next-start command-line shape while not owning the loopback listener, so command-line plus readiness evidence can describe two different realities',
           currentV2Shape: v2ListenerOwnershipMachineryPresent ? 'some listener-ownership machinery text is present, but no independent exact-canon validation is published' : 'scan finds no listener-ownership/Get-NetTCPConnection/netstat/OwningProcess machinery or decoy control in Atlas v2 emitter, launcher, or EA-C1..C10 controls; v2 checks live pid existence plus exact --port command-line token and probes readiness at the launcher-bound URL',
           exploitationBoundary: 'the launcher records the child pid mechanically, so this is narrower than the original operator-pid transplant; the residual requires post-spawn process substitution/PID reuse/compromised launcher or race conditions, but that is precisely the process-identity adversarial class the emitter is meant to bind',
-          independentValidationFiles: 'none found binding Atlas 7d4d9516/server-launcher architecture to a listener-ownership PASS; Arman’s current artifact is explicitly superseded parallel evidence and not validation of the canon implementation'
+          independentValidationFiles: armanLauncherIdentityLaunderingReproduced ? 'negative reproduction published; no listener-ownership PASS exists' : 'none found binding Atlas 7d4d9516/server-launcher architecture to a listener-ownership PASS; Arman’s prior artifact is explicitly superseded parallel evidence and not validation of the canon implementation'
         },
-        recommendedAction: 'Before any run-2 reliance, add or independently verify listener-ownership binding in the canon launcher/emitter path: the recorded serving pid must own the exact loopback host/port listener at emission time, and a command-shaped non-owner decoy must refuse with zero output. Reproduce that negative exact-byte against Atlas 7d4d9516 or its successor in a fresh independent review.'
+        recommendedAction: 'Before any run-2 reliance, repair and independently verify listener-ownership binding in the canon launcher/emitter path: the recorded serving pid must own the exact loopback host/port listener at emission time, the live command line must bind the pinned-repo Next production server and loopback hostname, and a command-shaped non-owner decoy must refuse with zero output. Also repair shallow probe-matrix validation, build-id transcription, controlled-absence consistency, ambient process-inspection executables, and non-atomic overwrite semantics identified in the same review.'
       });
       const rtEmitterReviewPath = 'lane-evidence/release-tester/environment-attestation-emitter-independent-review-2026-12-18.md';
       const rtEmitterReview = readFileAt(ref, rtEmitterReviewPath) || '';
@@ -2466,15 +2725,54 @@ ${serverLauncherSource}`);
             patchSha256: artifactRootHardeningSha,
             boundary: 'candidate only; not landed, not independently reviewed, not usable as certification machinery yet'
           });
-          const artifactRootReviewRefs = artifactRootHardeningSha ? gitGrepAt(ref, artifactRootHardeningSha.slice(0, 16), ['lane-evidence']).map((line) => line.split(':')[1]).filter((file) => file && !file.startsWith('lane-evidence/ci-doctor/') && !/heartbeats\.md$/.test(file)) : [];
-          const artifactRootIndependentPass = artifactRootReviewRefs.some((file) => /PASS/i.test(readFileAt(ref, file) || '') && /artifact-root|bundle root|ivc/i.test(readFileAt(ref, file) || ''));
-          const artifactRootIndependentFail = artifactRootReviewRefs.some((file) => /FAIL/i.test(readFileAt(ref, file) || '') && /artifact-root|bundle root|ivc/i.test(readFileAt(ref, file) || ''));
+          const artifactRootScannerDiagnosisPath = 'lane-evidence/ci-doctor/ivc-artifact-root-failed-review-anomaly-diagnosis-2026-12-18.json';
+          const artifactRootScannerDiagnosis = readFileAt(ref, artifactRootScannerDiagnosisPath) || '';
+          const artifactRootSelfReferenceDiagnosed = artifactRootScannerDiagnosis.includes('scanner-self-reference-false-positive-no-independent-fail-review-located') && artifactRootScannerDiagnosis.includes('selfOutputNotExcluded') && artifactRootScannerDiagnosis.includes('duplicateReviewRefsAccepted') && artifactRootScannerDiagnosis.includes('fileWideTokenCooccurrenceUsedAsVerdictEvidence');
+          if (artifactRootSelfReferenceDiagnosed) positive('validation-ivc-artifact-root-review-selfreference-diagnosis-nonvacuous', 'CI Doctor machine-diagnosed the prior artifact-root failed-review anomaly as a scanner self-reference feedback loop: exact-hash citations existed only in scanner output and CI Doctor proposal material, duplicate review refs were accepted, and file-wide FAIL/PASS token co-occurrence fabricated an independent verdict', {
+            diagnosis: artifactRootScannerDiagnosisPath,
+            correctCandidateState: 'not landed, not independently reviewed, not usable in certification machinery; correct state is review-pending absent a real independent artifact',
+            scannerRepairBoundary: 'fail-closed absence-of-review blocking must remain intact while self-output is excluded'
+          });
+          const artifactRootReviewHits = artifactRootHardeningSha ? gitGrepAt(ref, artifactRootHardeningSha.slice(0, 16), ['lane-evidence']) : [];
+          const artifactRootReviewRefs = [];
+          const artifactRootReviewStates = [];
+          const artifactRootSeenRefs = new Set();
+          for (const hit of artifactRootReviewHits) {
+            const parsed = hit.match(/^[^:]+:([^:]+):(\d+):(.*)$/);
+            if (!parsed) continue;
+            const file = parsed[1];
+            if (!file || artifactRootSeenRefs.has(file)) continue;
+            if (file.startsWith('lane-evidence/ci-doctor/') || file.startsWith('lane-evidence/anomaly-watcher/') || /heartbeats\.md$/.test(file)) continue;
+            artifactRootSeenRefs.add(file);
+            const text = readFileAt(ref, file) || '';
+            if (!/artifact-root|bundle root|ivc/i.test(text)) continue;
+            artifactRootReviewRefs.push(file);
+            const textLines = text.split(/\r?\n/);
+            const citationIndexes = [];
+            textLines.forEach((lineText, index) => {
+              if (lineText.includes(artifactRootHardeningSha) || lineText.includes(artifactRootHardeningSha.slice(0, 16))) citationIndexes.push(index);
+            });
+            const windows = citationIndexes.map((index) => textLines.slice(Math.max(0, index - 24), Math.min(textLines.length, index + 25)).join('\n'));
+            const proximate = windows.join('\n');
+            const explicitVerdict = proximate.match(/(?:^|\n)\s*(?:#{1,6}\s*)?verdict\s*:\s*\**\s*([A-Za-z][A-Za-z-]*)/i);
+            const explicitToken = explicitVerdict ? explicitVerdict[1].toUpperCase() : null;
+            const fail = explicitToken ? explicitToken.startsWith('FAIL') : /(?:verdict|result|status|outcome|review)[^\n]{0,120}\bFAIL(?:ED)?\b|\bFAIL(?:ED)?\b[^\n]{0,120}(?:verdict|result|status|outcome|review)/i.test(proximate);
+            const pass = explicitToken ? explicitToken.startsWith('PASS') : /(?:verdict|result|status|outcome|review)[^\n]{0,120}\bPASS(?:-WITH-WARNINGS)?\b|\bPASS(?:-WITH-WARNINGS)?\b[^\n]{0,120}(?:verdict|result|status|outcome|review)/i.test(proximate);
+            artifactRootReviewStates.push({ file, verdict: fail ? 'FAIL' : pass ? 'PASS' : 'citation-without-proximate-verdict' });
+          }
+          const artifactRootIndependentPass = artifactRootReviewStates.some((state) => state.verdict === 'PASS');
+          const artifactRootIndependentFail = artifactRootReviewStates.some((state) => state.verdict === 'FAIL');
+          if (artifactRootIndependentPass) positive('validation-ivc-artifact-root-hardening-independent-pass-published', 'independent exact-patch review PASSes the IVC artifact-root hardening candidate with byte-exact scratch reproduction, wrong-inner-directory refusal, correct-root noninterference, nested-artifacts edge probing, and semantic confirmation that evaluator logic is unchanged', {
+            reviewStates: artifactRootReviewStates,
+            patchSha256: artifactRootHardeningSha,
+            boundary: 'PASS recommends governed batch inclusion only; it does not land the patch or make it usable certification machinery yet'
+          });
           if (artifactRootIndependentFail) upsertFinding({
             id: 'AW-VALIDATION-IVC-ARTIFACT-ROOT-HARDENING-FAILED-REVIEW',
             class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
             title: 'integrated-validation artifact-root hardening candidate has an independent FAIL review',
             owner: 'CI Doctor / independent validation reviewer / CTO', refs: { integration: ref },
-            evidence: { proposal: 'lane-evidence/ci-doctor/ivc-artifact-root-hardening-proposal-2026-12-18.md', patchSha256: artifactRootHardeningSha, reviewRefs: artifactRootReviewRefs },
+            evidence: { proposal: 'lane-evidence/ci-doctor/ivc-artifact-root-hardening-proposal-2026-12-18.md', patchSha256: artifactRootHardeningSha, reviewRefs: artifactRootReviewRefs, reviewStates: artifactRootReviewStates },
             recommendedAction: 'Do not land or use the candidate in certification machinery. Repair only through the governed validation-infrastructure channel after understanding the FAIL.'
           });
           else if (!artifactRootIndependentPass) upsertFinding({
@@ -2482,7 +2780,7 @@ ${serverLauncherSource}`);
             class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
             title: 'integrated-validation artifact-root hardening candidate is published but lacks independent prelanding review',
             owner: 'independent validation reviewer / CI Doctor / CTO batch governance', refs: { integration: ref },
-            evidence: { proposal: 'lane-evidence/ci-doctor/ivc-artifact-root-hardening-proposal-2026-12-18.md', patchSha256: artifactRootHardeningSha, implementerValidation: '75 focused tests, typecheck, eslint, correct-root and wrong-root controls green; candidate explicitly not landed' },
+            evidence: { proposal: 'lane-evidence/ci-doctor/ivc-artifact-root-hardening-proposal-2026-12-18.md', patchSha256: artifactRootHardeningSha, implementerValidation: '75 focused tests, typecheck, eslint, correct-root and wrong-root controls green; candidate explicitly not landed', reviewRefs: artifactRootReviewRefs, reviewStates: artifactRootReviewStates, selfReferenceControl: artifactRootSelfReferenceDiagnosed ? 'scanner output/ci-doctor producer artifacts excluded; duplicate citations deduplicated; verdict required in proximity to exact patch citation' : 'self-reference diagnosis unavailable; conservative exclusions still applied' },
             recommendedAction: 'Perform exact-patch independent prelanding review before any governed batch inclusion or certification reliance. Verify wrong-inner-artifacts fail-fast, correct bundle-root acceptance, LF bytes, and absence of evaluator semantic weakening.'
           });
         }

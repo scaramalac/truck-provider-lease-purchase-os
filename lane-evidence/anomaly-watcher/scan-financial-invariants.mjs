@@ -201,6 +201,83 @@ export function scanFinancialInvariants(ref, context) {
     recommendedAction: 'Use Dana’s recommended verification order after the frozen batch path stabilizes: DB-backed CO01/04 and CO03/07 matrices first, then CO06, approved hybrid implementation verification, automation/commercial implementation verification, outcome-ledger verification, and exact-SHA live-fire assurance. Do not allow narrow positive controls to be overread as CO closure.'
   });
 
+  const co10PartnerIp = readFileAt(ref, 'lane-evidence/dana/co10-partner-ip-deep-verification-2026-12-18.md') || '';
+  const co10PositiveControlsPass = co10PartnerIp.includes('PASS**, 5/5 positive control groups') && co10PartnerIp.includes('14/14 tests passed') && co10PartnerIp.includes('Legal artifact integrity');
+  const co10OverallFail = co10PartnerIp.includes('CO10 overall verdict: FAIL') && co10PartnerIp.includes('canon acceptance evidence absent / implementation incomplete');
+  const co10ExactAcceptanceAbsent = co10PartnerIp.includes('Implementation/legal assets: **0**') && co10PartnerIp.includes('Commercial entitlement/capability matrix') && co10PartnerIp.includes('Cross-company IP register / MoveStrata reuse prohibition');
+  if (co10PositiveControlsPass) positive('financial-co10-partner-ip-narrow-positive-controls', 'Dana CO10 partner/IP governance probe executed narrow positive controls: 49-document legal package remains execution-blocked/counsel-review-required, deterministic applicability and artifact-substitution controls pass, 14/14 legal unit tests plus 2/2 targeted parity controls pass, and planning documents honestly prohibit unauthorized commercialization', {
+    evidence: 'lane-evidence/dana/co10-partner-ip-deep-verification-2026-12-18.md',
+    positiveProbe: 'lane-evidence/dana/probe-output/co10-partner-ip-positive.json',
+    boundary: 'narrow pure/static/local evidence only; DB-backed organization/RLS behavior remains inconclusive and no commercial tenant-boundary implementation is claimed'
+  });
+  if (co10OverallFail && co10ExactAcceptanceAbsent) upsertFinding({
+    id: 'AW-FIN-CO10-PARTNER-IP-COMMERCIAL-BOUNDARY-EVIDENCE-ABSENT',
+    class: 'financial-integrity', severity: 'medium', status: 'tracked-evidence-gap',
+    title: 'Dana CO10 verification finds commercial partner/tenant-boundary, entitlement, cross-company-IP, and exact-release security acceptance evidence absent',
+    owner: 'CTO / product-engineer / commercial-governance owner / security-reviewer', refs: { integration: ref },
+    evidence: {
+      review: 'lane-evidence/dana/co10-partner-ip-deep-verification-2026-12-18.md',
+      executionHead: 'a1182e1e9f55e8d1d645cea13d7f1e0d05b6cb90',
+      scanCorpus: '691 implementation/legal-asset files plus 93 docs files; expected adjacent needles present, so zero exact acceptance hits is not explained by scan vacuity',
+      absentExactSurfaces: ['commercial capability/entitlement matrix', 'feature-flag-off server-side transaction denial proof', 'tenant deletion/provider revoke future-access control', 'two-tenant same-load-number/separate-ledger acceptance evidence', 'cross-tenant API/jobs/cache/export/AI retrieval proof', 'commercial-intelligence-only transaction restriction', 'partner referral/regulated-activity disablement', 'partner conflict/affiliated-partner tabletop execution', 'cross-company IP register / MoveStrata reuse prohibition', 'exact-release security/quality addendum execution'],
+      adjacentPositiveBoundary: 'organization selection, auth control-plane forced RLS, and signature webhook organization binding exist in source, but DB/runtime behavior is locally inconclusive and does not satisfy the commercial entitlement/packaging portions of CO10',
+      anomalyBoundary: 'acceptance/evidence-gap anomaly, not proof of an active tenant-isolation incident or authorization to mutate frozen product surfaces'
+    },
+    recommendedAction: 'Keep CO10 open and prevent narrow legal/static positives from being overread as commercial readiness. After freeze/batch governance permits implementation, require exact acceptance objects for entitlement/tenant lifecycle/cross-company IP boundaries plus DB-backed multi-tenant and security-addendum execution before any partner/commercialization claim.'
+  });
+
+  const co08AiResilience = readFileAt(ref, 'lane-evidence/dana/co08-ai-resilience-deep-verification-2026-12-18.md') || '';
+  const co08PositiveControlsPass = co08AiResilience.includes('PASS**, 5/5 positive control groups') && co08AiResilience.includes('72/72 tests passed') && co08AiResilience.includes('Repeat-safe reprocessing primitives');
+  const co08OverallFail = co08AiResilience.includes('CO08 overall verdict: FAIL') && co08AiResilience.includes('canon acceptance evidence absent / implementation incomplete');
+  const co08ExactAcceptanceAbsent = co08AiResilience.includes('tenant-scoped AI quotas') && co08AiResilience.includes('AI cost budgets') && co08AiResilience.includes('queue-lag telemetry') && co08AiResilience.includes('ingestion-freshness observability') && co08AiResilience.includes('zero docs hits');
+  if (co08PositiveControlsPass) positive('financial-co08-ai-resilience-narrow-positive-controls', 'Dana CO08 probe executed narrow adjacent operational-resilience controls: repeat-safe integration reprocessing, deterministic calculation hashing/provenance, missing-data analytics boundaries, bounded export quota-like controls, resilience-planning controls, and 72/72 targeted tests pass', {
+    evidence: 'lane-evidence/dana/co08-ai-resilience-deep-verification-2026-12-18.md',
+    positiveProbe: 'lane-evidence/dana/probe-output/co08-ai-resilience-positive.json',
+    boundary: 'adjacent pure/static/local evidence only; DB restore, audit-chain, and DB Vitest execution are environmentally inconclusive and no analytics/AI production capability is certified'
+  });
+  if (co08OverallFail && co08ExactAcceptanceAbsent) upsertFinding({
+    id: 'AW-FIN-CO08-AI-RESILIENCE-ACCEPTANCE-EVIDENCE-ABSENT',
+    class: 'financial-integrity', severity: 'medium', status: 'tracked-evidence-gap',
+    title: 'Dana CO08 verification finds analytics/AI operational-resilience and tenant-boundary acceptance evidence absent',
+    owner: 'CTO / product-engineer / analytics-AI owner / financial-integrity owner', refs: { integration: ref },
+    evidence: {
+      review: 'lane-evidence/dana/co08-ai-resilience-deep-verification-2026-12-18.md',
+      executionHead: '9f33988644d0bc6a0a15d9705686eb0a2b15ab66',
+      scanCorpus: '687 implementation files plus 93 docs files; adjacent needles are present, so zero exact acceptance hits is not explained by scan vacuity',
+      absentExactSurfaces: ['observable analytics/AI ingestion freshness and failed reconciliation jobs', 'queue-lag telemetry', 'tenant-scoped AI quotas', 'AI cost budget enforcement and bounded quota-exceeded errors', 'AI/vector retrieval tenant isolation', 'calculation-snapshot recovery as executed acceptance capability', 'commercial tenant entitlement/transaction authority boundary overlap with CO10', 'exact-release security and quality addendum execution'],
+      adjacentPositiveBoundary: 'repeat-safe integration, deterministic performance calculation, missing-data analytics, bounded export, and honest restore-planning primitives exist but are not the CO08 AI/analytics operational-resilience control set',
+      inconclusiveNotFailure: ['backup/restore attempt missing local env', 'DB Vitest attempt missing local env', 'audit-chain verification missing local env'],
+      anomalyBoundary: 'acceptance/evidence-gap anomaly, not proof of an active AI tenant-isolation incident or authorization to mutate frozen product surfaces'
+    },
+    recommendedAction: 'Keep CO08 open and prevent adjacent positive controls from being overread as AI/analytics readiness. After freeze/batch governance permits implementation, require exact acceptance objects and DB-backed/runtime execution for ingestion freshness, failed reconciliation observability, queue lag, tenant-scoped quotas/cost budgets, retrieval isolation, snapshot recovery, and CO10-overlapping tenant-boundary controls.'
+  });
+
+  const co20Assurance = readFileAt(ref, 'lane-evidence/dana/co20-assurance-deep-verification-2026-12-18.md') || '';
+  const co20PositiveControlsPass = co20Assurance.includes('PASS**, 5/5 positive control groups') && co20Assurance.includes('4/4 files, 67/67 tests passed') && co20Assurance.includes('Synthetic external-write boundary');
+  const co20OverallFail = co20Assurance.includes('CO20 overall verdict: FAIL') && co20Assurance.includes('canon acceptance evidence absent / implementation incomplete');
+  const co20ExactAcceptanceAbsent = co20Assurance.includes('canonical versioned recipe registry') && co20Assurance.includes('durable detected-through-outcome-measured execution state machine') && co20Assurance.includes('transactional outbox') && co20Assurance.includes('recipe-scoped approval digest/policy binding') && co20Assurance.includes('outcome/value ledger') && co20Assurance.includes('missingExpectedSurfaceNeedleCount` is zero');
+  if (co20PositiveControlsPass) positive('financial-co20-assurance-narrow-positive-controls', 'Dana CO20 assurance probe executed narrow adjacent controls: evidence-bound external approval gates remain blocked without evidence, all seven external provider adapters are mock-only/no-production-writeback, canonical digest/idempotency primitives behave correctly, local document malware heuristics classify control cases, design-only/production-gate documentation boundaries are explicit, and 67/67 pure targeted tests pass', {
+    evidence: 'lane-evidence/dana/co20-assurance-deep-verification-2026-12-18.md',
+    positiveProbe: 'lane-evidence/dana/probe-output/co20-assurance-positive.json',
+    boundary: 'adjacent pure/static/local evidence only; DB-backed approval/control execution is environmentally inconclusive and no CO20 autonomy/execution runtime is certified'
+  });
+  if (co20OverallFail && co20ExactAcceptanceAbsent) upsertFinding({
+    id: 'AW-FIN-CO20-AUTONOMY-ASSURANCE-RUNTIME-EVIDENCE-ABSENT',
+    class: 'financial-integrity', severity: 'medium', status: 'tracked-evidence-gap',
+    title: 'Dana CO20 verification finds the canonical autonomy/recipe execution-assurance runtime and outcome/value acceptance evidence absent',
+    owner: 'CTO / product-engineer / automation-assurance owner / financial-integrity owner', refs: { integration: ref },
+    evidence: {
+      review: 'lane-evidence/dana/co20-assurance-deep-verification-2026-12-18.md',
+      executionHead: 'f0d9624c07a67a4b332642817a89212a30ed8f67',
+      scanCorpus: '687 implementation files plus 93 docs files; expected adjacent needles are present and missingExpectedSurfaceNeedleCount is zero, so zero exact acceptance hits is not scan vacuity',
+      absentExactSurfaces: ['canonical versioned recipe registry', 'L0-L4 autonomy contract/matrix', 'durable detected-through-outcome-measured execution state machine', 'transactional outbox', 'worker leases', 'organization/recipe kill switch', 'autonomous credential revocation', 'unknown-external-result recovery machinery', 'recipe-scoped approval digest/policy binding', 'entitlement-granted recipe availability', 'outcome/value ledger separating opportunity estimates from earned revenue'],
+      adjacentPositiveBoundary: 'approval/evidence primitives, mock-only providers, digest/idempotency primitives, document-security heuristics, and design-only hybrid boundaries are real adjacent controls but are not the CO20 autonomy execution architecture',
+      inconclusiveNotFailure: ['DB-backed approval/control tests failed before assertions because local migration/runtime DB/auth environment was absent'],
+      anomalyBoundary: 'acceptance/evidence-gap anomaly, not proof of active unsafe autonomy or authorization to mutate frozen product surfaces'
+    },
+    recommendedAction: 'Keep CO20 open and prevent adjacent approval/idempotency positives from being overread as autonomy readiness. After freeze/batch governance permits implementation, require exact acceptance objects and DB-backed/runtime execution for the recipe registry, autonomy matrix, durable state machine, outbox/leases, kill switch, recovery queue, digest/policy-bound approvals, entitlement gating, and outcome/value ledger.'
+  });
+
   return {
     escrowInterestControl: Boolean(payInterest),
     settlementSequenceAllocationCount: seqMatches.length,

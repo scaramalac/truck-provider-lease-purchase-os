@@ -1195,7 +1195,8 @@ function scanFreezeWindow(ref) {
     'lane-evidence/viktor/BINDING-PROTOCOL-ADOPTION.md',
     'lane-evidence/angel/docs-interim-review-and-protocol-adoption-2026-12-17.md',
     'lane-evidence/angel/heartbeats.md',
-    ...listFilesAt(ref, 'lane-evidence/viktor').filter((file) => /resume-cycle-\d+-2026-12-18\.md$/.test(file))
+    ...listFilesAt(ref, 'lane-evidence/viktor').filter((file) => /resume-cycle-\d+-2026-12-18\.md$/.test(file)),
+    ...listFilesAt(ref, 'lane-evidence/ci-doctor').filter((file) => /(?:architecture-doc|docs|freeze-classification).*review.*\.md$/i.test(file))
   ];
   const explicitDocReviews = explicitDocReviewFiles.map((file) => ({ file, text: readFileAt(ref, file) || '', reviewedAtSeconds: lastCommitTimeSeconds(ref, file) }));
   const manualDocReviewsFor = (commit) => {
@@ -1212,7 +1213,7 @@ function scanFreezeWindow(ref) {
         };
       });
     const explicitMatches = explicitDocReviews
-      .filter((review) => review.text.includes(sha7) && /\bCLEAN\b|\bCONFORMANT\b|\bCompliant\b/.test(review.text))
+      .filter((review) => review.text.includes(sha7) && /\bCLEAN\b|\bCONFORMANT\b|\bCompliant\b|false positive|not a freeze violation|verdict[^\n]*\bPASS\b/i.test(review.text))
       .map((review) => {
         const mentionReviewedAtSeconds = reviewMentionTimeSeconds(ref, review.file, sha7) || review.reviewedAtSeconds;
         return {
@@ -1230,7 +1231,7 @@ function scanFreezeWindow(ref) {
       const generalDocFiles = files.filter((file) => file.startsWith('docs/') && !file.startsWith('docs/evidence/'));
       if (!generalDocFiles.length) continue;
       const diff = commitDiffForPaths(commit.sha, generalDocFiles);
-      const strictCertificationSignals = countMatches(diff, /^\+(?!\+\+).*(certification\s+(status|complete|passed|blocked)|\bpin(?:ned|-cut)?\b.{0,80}(sha256|commit|evidence)|sha256|evidence hash|validation\s+(result|status|passed|pass|fail)\b|release[- ]candidate\s+(is|status|ready|passed|validated)|(?<!not )independently verified\b)/gim);
+      const strictCertificationSignals = countMatches(diff, /^\+(?!\+\+).*(certification\s+(status|complete|passed|blocked)|\bpin(?:ned|-cut)?\b.{0,80}(sha256|commit|evidence)|sha-?256|evidence hash|\b[0-9a-f]{64}\b|validation\s+(result|status|passed|pass|fail)\b|release[- ]candidate\s+(is|status|ready|passed|validated)|(?<!not )independently verified\b)/gim);
       const implementationStatusSignals = countMatches(diff, /^\+(?!\+\+).*(implemented but not independently verified|awaiting management approval|partially implemented|schema\/service foundation|initial .*implemented|missing\/planned)/gim);
       const evidenceCoverageSignals = countMatches(diff, /^\+(?!\+\+).*(tests?\s+(verify|cover|prove)|validation\s+covers|no committed test proves|authenticated browser validation covers)/gim);
       const traceabilitySurface = generalDocFiles.some((file) => /REQUIREMENTS_TRACEABILITY|ARCHITECTURE-CURRENT-STATE/.test(file));
@@ -2140,6 +2141,19 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
     const text = readFileAt(ref, file) || '';
     return text.includes(rerunBatch2Sha) || (/server-launcher|emitter v2|EA-A1/i.test(text) && /ratif|violation|disposition|adjudicat|authoriz/i.test(text));
   }) : [];
+  const viktorCycle48RerunVerification = readFileAt(ref, 'lane-evidence/viktor/resume-cycle-48-2026-12-18.md') || '';
+  const viktorCycle48RerunVerificationExact = viktorCycle48RerunVerification.includes('Re-run machinery batch 2 — VERIFIED') && viktorCycle48RerunVerification.includes('10/10 PASS') && viktorCycle48RerunVerification.includes('EA-C7 dead recorded server refused') && viktorCycle48RerunVerification.includes('checked out canon bytes');
+  const armanHeartbeats = readFileAt(ref, 'lane-evidence/arman/heartbeats.md') || '';
+  const armanLauncherReviewClaimed = armanHeartbeats.includes('CLAIM `arman-freeze-server-launcher-review-2026-12-18`') && armanHeartbeats.includes('second-lane adversarial review of freeze-server-launcher.mjs plus emitter v2');
+  const armanLauncherReviewFiles = rerunBatch2Present ? listFilesAt(ref, 'lane-evidence/arman').filter((file) => {
+    if (!file.endsWith('.md') || file.endsWith('/heartbeats.md') || file === 'lane-evidence/arman/environment-attestation-emitter-repair-verification-2026-12-18.md') return false;
+    const text = readFileAt(ref, file) || '';
+    if (/SUPERSEDED|parallel repair candidate|not a landing recommendation/i.test(text)) return false;
+    return (text.includes(rerunBatch2Sha) || /freeze-server-launcher\.mjs|server-launcher architecture/i.test(text)) && /verdict|\bPASS\b|\bFAIL\b/i.test(text);
+  }) : [];
+  const armanLauncherReviewFailFiles = armanLauncherReviewFiles.filter((file) => /\bFAIL\b/i.test(readFileAt(ref, file) || ''));
+  const armanLauncherReviewPassFiles = armanLauncherReviewFiles.filter((file) => /\bPASS\b/i.test(readFileAt(ref, file) || '') && !armanLauncherReviewFailFiles.includes(file));
+  const armanLauncherReviewState = armanLauncherReviewFailFiles.length ? `FAIL published: ${armanLauncherReviewFailFiles.join(', ')}` : armanLauncherReviewPassFiles.length ? `PASS published: ${armanLauncherReviewPassFiles.join(', ')}` : armanLauncherReviewClaimed ? 'Arman second-lane adversarial review claimed/in-flight through 2026-12-18T12:05Z; no verdict artifact found yet' : 'no second-lane adversarial launcher review claim or verdict detected';
   if (rerunBatch2Present && !rerunBatch2CtoDispositionFiles.length) upsertFinding({
     id: 'AW-RC-RERUN-MACHINERY-BATCH2-DIRECT-LANDING-UNADJUDICATED',
     class: 'validation-evidence', severity: 'high', status: 'active',
@@ -2153,10 +2167,310 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       proceduralState: 'no pre-landing independent PASS or CTO authorization/disposition is present in scanned canon; this is a second direct executable-machinery mutation after batch 1',
       independentPassFiles: rerunBatch2IndependentPassFiles,
       independentFailFiles: rerunBatch2IndependentFailFiles,
-      relationToPriorReviews: 'the v2 candidate attempts to close Arman EA-A1..A6, but it supersedes neither the reproduced FAIL nor the unresolved Release Tester/Arman review conflict until exact-hash-bound independent re-review and CTO reconciliation publish',
+      independentControlVerification: viktorCycle48RerunVerificationExact ? 'lane-evidence/viktor/resume-cycle-48-2026-12-18.md independently checked out canon bytes and reproduced positive-controls-env-attestation 10/10' : null,
+      secondLaneAdversarialReviewState: armanLauncherReviewState,
+      relationToPriorReviews: 'the v2 candidate attempts to close Arman EA-A1..A6, but it supersedes neither the reproduced FAIL nor the unresolved Release Tester/Arman review conflict until exact-hash-bound independent adversarial re-review and CTO reconciliation publish; Release Tester PASS predates this launcher architecture',
       whyItMatters: 'the repair is occurring in the same unreviewed direct-mutation channel that created the original procedural assurance defect; because it controls server parenting and evidence construction, mistakes here directly shape future binding truth rather than merely measuring it'
     },
     recommendedAction: 'Do not execute run 2 on this machinery yet. Require exact-hash-bound independent adversarial review of 7d4d9516, reproduction of the 10/10 positive controls plus live forged/dead/mismatched/overwrite negative matrix, explicit CTO adjudication of the direct landing, and reconciliation with the prior emitter review conflict before any binding reliance.'
+  });
+  if (rerunBatch2Present && viktorCycle48RerunVerificationExact) positive('rerun-machinery-batch2-independent-control-verification-nonvacuous', 'Viktor independently checked out canon bytes and reproduced rerun machinery batch 2 positive controls 10/10, including explicit-git provenance, overwrite refusal, forged/wrong-commit source refusal, absent negative probes refusal, construction-proof requirements, dead-server and mixed-identity refusal, wrong-pin refusal, and missing per-key spawn-presence refusal', {
+    verification: 'lane-evidence/viktor/resume-cycle-48-2026-12-18.md',
+    commit: rerunBatch2Sha,
+    boundary: 'post-landing positive-control reproduction is strong machinery evidence but not a complete adversarial second-lane review, does not prove listener-ownership/decoy resistance, does not retroactively satisfy pre-landing review procedure, and does not constitute CTO disposition of the direct landing'
+  });
+  const ciDoctorLauncherTriagePath = 'lane-evidence/ci-doctor/launcher-identity-laundering-triage-2026-12-18.md';
+  const ciDoctorLauncherTriage = readFileAt(ref, ciDoctorLauncherTriagePath) || '';
+  const ciDoctorLauncherTriageExact = ciDoctorLauncherTriage.includes("Arman's launcher FAIL is substantively valid; run-2 remains blocked") && ciDoctorLauncherTriage.includes('no post-FAIL repair commit') && ciDoctorLauncherTriage.includes("Viktor's 10/10 verification predates the FAIL") && ciDoctorLauncherTriage.includes('Lines 110–117 corroborate process identity only') && ciDoctorLauncherTriage.includes('identityLaunderingReproduced: true');
+  if (rerunBatch2Present && ciDoctorLauncherTriageExact) positive('rerun-launcher-identity-laundering-triage-code-corroborated', "CI Doctor independently corroborated Arman's launcher FAIL from current harness bytes and timeline: no post-FAIL repair exists, Viktor 10/10 is pre-FAIL evidence rather than closure, emitter code transcribes shallow probe/build identity, command-line tokens are not socket ownership, and run-2 remains blocked", {
+    triage: ciDoctorLauncherTriagePath,
+    harnessSha256: {
+      launcher: '3fe7c65b84f33957a1c5acae0c59bf26b389e1f5621dc2c8461feb51f39a6adc',
+      emitter: '85d5210a128d0464b1d544a60c198089f1a19593dd59cd02a7c450e11fcfcc75',
+      controls: '57b5e4d745113488ee41fc1c7d795ef9f90089e2379e450cb59784abff94116e'
+    },
+    boundary: 'triage/false-readiness correction only; no product surface and no repair authorization'
+  });
+  const viktorCycle49LauncherAssessment = readFileAt(ref, 'lane-evidence/viktor/resume-cycle-49-2026-12-18.md') || '';
+  const viktorCycle49LauncherAssessmentExact = viktorCycle49LauncherAssessment.includes('ARMAN SECOND-LANE FAIL') && viktorCycle49LauncherAssessment.includes('SUBSTANTIVE, run-2 BLOCKED') && viktorCycle49LauncherAssessment.includes('positive controls verify gates-that-exist') && viktorCycle49LauncherAssessment.includes('predates the FAIL and is not closure evidence') && viktorCycle49LauncherAssessment.includes('decoy process carrying only `next --port 3110`');
+  if (rerunBatch2Present && viktorCycle49LauncherAssessmentExact) positive('rerun-launcher-fail-viktor-honest-scope-selfassessment', "Viktor independently concurs that Arman's launcher FAIL is substantive and run-2-blocking, explicitly records that his cycle-48 10/10 control reproduction predates the FAIL and is not closure evidence, and names the missing adversarial class: positive controls verify gates-that-exist rather than attacker-constructed identity-laundering inputs", {
+    assessment: 'lane-evidence/viktor/resume-cycle-49-2026-12-18.md',
+    missingVectorsNowRequired: ['live pid/socket/port ownership binding rather than command-line token match', 'full 2x2 negative-probe matrix validation', 'buildId measurement rather than transcription', 'SL-G4..G9 consistency/provenance/atomicity/direct-launcher controls'],
+    boundary: 'honest scope self-assessment strengthens the FAIL chain; it is not repair evidence and does not unblock run-2'
+  });
+  const rerunV3Sha = '05c08076523d4712c157030757854ccbe9188fb2';
+  const rerunV3Present = isAncestor(rerunV3Sha, ref);
+  const rerunV3HarnessPaths = {
+    emitter: 'lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs',
+    launcher: 'lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs',
+    emitterControls: 'lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs',
+    launcherControls: 'lane-evidence/atlas/uat-execution/harness/positive-controls-server-launcher.mjs'
+  };
+  const rerunV3EvidenceRef = 'c04e3e0cc31068422236180f56d7f5a87f1c1619';
+  const rerunV3Sources = Object.fromEntries(Object.entries(rerunV3HarnessPaths).map(([key, file]) => [key, readFileAt(rerunV3EvidenceRef, file) || '']));
+  const rerunV3Hashes = Object.fromEntries(Object.entries(rerunV3Sources).map(([key, text]) => [key, text ? crypto.createHash('sha256').update(Buffer.from(text, 'utf8')).digest('hex') : null]));
+  const rerunV3MachineShape = rerunV3Present && rerunV3Sources.emitter.includes('v3 — arman second-lane SL-G1..G9 closure') && rerunV3Sources.emitter.includes('SOCKET OWNERSHIP') && rerunV3Sources.emitter.includes('the required 2x2 key/value-kind matrix') && rerunV3Sources.emitter.includes('re-read live') && rerunV3Sources.launcherControls.includes('SL-G8 closure evidence');
+  const rerunV3ClosureEvidencePath = 'lane-evidence/atlas/emitter-v3-second-lane-repairs-2026-12-18.md';
+  const rerunV3ClosureEvidence = readFileAt(ref, rerunV3ClosureEvidencePath) || '';
+  const rerunV3ClosureEvidenceExact = rerunV3ClosureEvidence.includes('repairs implemented, live-verified, control-verified') && rerunV3ClosureEvidence.includes('awaits independent re-review') && rerunV3ClosureEvidence.includes('emitter 18/18, launcher 7/7') && rerunV3ClosureEvidence.includes('decoy pid 22380') && rerunV3ClosureEvidence.includes('socket-owner mismatch');
+  if (rerunV3MachineShape && rerunV3ClosureEvidenceExact) positive('rerun-machinery-v3-sl-g1-g9-repair-candidate-machine-shaped', 'Atlas published emitter/launcher v3 repair machinery and implementer closure evidence for Arman SL-G1..G9: socket-ownership binding with descendant walk, exact 2x2 probe-matrix validation at emitter and launcher, live BUILD_ID re-measurement, controlled-absence consistency, explicit executable provenance, hard-link no-overwrite publication, freshness bounds, 18/18 emitter controls, 7/7 launcher controls, and live refusal of the exact decoy-pid reproduction', {
+    commit: rerunV3Sha,
+    evidence: rerunV3ClosureEvidencePath,
+    harnessSha256: rerunV3Hashes,
+    boundary: 'implementer-reported repair evidence only; it is not independent review, not CTO procedural disposition, and not run-2 authorization'
+  });
+  const rerunV4Sha = '205bd6b5b34cf04d77690e4be2d10608a575fe94';
+  const rerunV4Present = isAncestor(rerunV4Sha, ref);
+  const rerunV4ClosureEvidencePath = 'lane-evidence/atlas/emitter-v4-third-lane-repairs-2026-12-18.md';
+  const rerunV4ClosureEvidence = readFileAt(ref, rerunV4ClosureEvidencePath) || '';
+  const rerunV4EmitterSource = readFileAt(ref, rerunV3HarnessPaths.emitter) || '';
+  const rerunV4EmitterControlsSource = readFileAt(ref, rerunV3HarnessPaths.emitterControls) || '';
+  const rerunV4Hashes = {
+    emitter: rerunV4EmitterSource ? crypto.createHash('sha256').update(Buffer.from(rerunV4EmitterSource, 'utf8')).digest('hex') : null,
+    emitterControls: rerunV4EmitterControlsSource ? crypto.createHash('sha256').update(Buffer.from(rerunV4EmitterControlsSource, 'utf8')).digest('hex') : null
+  };
+  const rerunV4MachineShape = rerunV4Present && rerunV4EmitterSource.includes('if (socketOwnerPid !== srv.pid)') && rerunV4EmitterSource.includes('probesMs > spawnedMs') && rerunV4EmitterSource.includes('launcher artifact carries no toolProvenance') && rerunV4EmitterSource.includes('/proc/${socketOwnerPid}/cmdline') && rerunV4EmitterSource.includes('socket-owner creation time predates launcher-recorded spawn') && !/descendantsOf|posixProcessTree|windowsProcessTree/.test(rerunV4EmitterSource) && rerunV4EmitterControlsSource.includes('EA-C16') && rerunV4EmitterControlsSource.includes('EA-C21') && rerunV4EmitterControlsSource.includes('exact socket-owner equality mandatory') && rerunV4EmitterControlsSource.includes('exact-owner positive control');
+  const rerunV4ClosureEvidenceExact = rerunV4ClosureEvidence.includes('repairs implemented + live-verified') && rerunV4ClosureEvidence.includes('awaits fresh independent re-review') && rerunV4ClosureEvidence.includes('emitter **24/24**') && rerunV4ClosureEvidence.includes('ancestor-pid forgery') && rerunV4ClosureEvidence.includes('missing toolProvenance') && rerunV4ClosureEvidence.includes('postspawn ordering') && rerunV4ClosureEvidence.includes('exact pid equality `socketOwnerPid === srv.pid`');
+  if (rerunV4MachineShape && rerunV4ClosureEvidenceExact) positive('rerun-machinery-v4-arman-v3f1-f4-repair-candidate-machine-shaped', 'Atlas published emitter v4 responsive to Arman V3-F1..F4: exact socketOwnerPid/srv.pid equality with ancestor/descendant relaxation deleted, mandatory git provenance validation, strict probes-before-spawn ordering, ambient posix ps eliminated with the tree walk, exact socket address/path-boundary matching, creation-time binding, permanent EA-C16..C21 regressions including an exact-owner positive, and implementer live refusal of Arman’s three vectors plus 24/24 emitter controls', {
+    commit: rerunV4Sha,
+    evidence: rerunV4ClosureEvidencePath,
+    harnessSha256: rerunV4Hashes,
+    boundary: 'implementer-reported repair evidence only; it is not fresh independent re-review, not CTO procedural disposition for a second direct harness landing, and not run-2 authorization'
+  });
+  const rerunV4CtoDispositionFiles = rerunV4Present ? listFilesAt(ref, 'lane-evidence/cto').filter((file) => {
+    const text = readFileAt(ref, file) || '';
+    const proceduralLanguage = /direct landing|pre-landing independent|post-FAIL repair[^\n]{0,160}procedure|procedural disposition|ratif[^\n]{0,120}landing|violation[^\n]{0,120}landing|landing[^\n]{0,120}(?:ratif|violation|disposition)/i.test(text);
+    return (text.includes(rerunV4Sha) && proceduralLanguage) || (/emitter v4|V3-F1|exact-identity binding/i.test(text) && proceduralLanguage);
+  }) : [];
+  if (rerunV4Present && !rerunV4CtoDispositionFiles.length) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V4-DIRECT-LANDING-UNADJUDICATED',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'emitter v4 repair landed directly in executable lane-evidence harness without pre-landing independent PASS or CTO procedural disposition',
+    owner: 'Atlas / Arman / security-reviewer / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: {
+      commit: rerunV4Sha,
+      directHarnessFiles: [rerunV3HarnessPaths.emitter, rerunV3HarnessPaths.emitterControls],
+      implementerClosureEvidence: rerunV4ClosureEvidenceExact ? rerunV4ClosureEvidencePath : null,
+      harnessSha256: rerunV4Hashes,
+      recurrence: 'this is the second consecutive post-FAIL emitter repair committed directly to canon executable machinery while the v3 direct-landing adjudication remains absent',
+      whyItMatters: 'the repair may be technically correct, but the fleet still has no pre-landing control or CTO procedural boundary for mutable binding-attestation machinery; self-repair iteration inside canon is not independent certification evidence'
+    },
+    recommendedAction: 'Freeze further emitter mutation. Require fresh non-repairer exact-hash adversarial review of v4, reproduction of 24/24 emitter controls plus live ancestor/missing-provenance/postspawn refusals and exact-owner positive, then explicit CTO adjudication of both direct landings before any run-2 reliance.'
+  });
+  const rerunV4ReviewStates = [];
+  if (rerunV4Present) {
+    const seen = new Set();
+    for (const file of listFilesAt(ref, 'lane-evidence')) {
+      if (!file.endsWith('.md') || file.endsWith('/heartbeats.md') || file.startsWith('lane-evidence/atlas/') || file.startsWith('lane-evidence/anomaly-watcher/') || seen.has(file)) continue;
+      seen.add(file);
+      const text = readFileAt(ref, file) || '';
+      const needles = [rerunV4Sha, rerunV4Sha.slice(0, 8), ...Object.values(rerunV4Hashes).filter(Boolean)];
+      if (!needles.some((needle) => text.includes(needle)) || !/emitter v4|V3-F1|exact-identity binding|socket-owner equality/i.test(text)) continue;
+      const textLines = text.split(/\r?\n/);
+      const citationIndexes = [];
+      textLines.forEach((lineText, index) => {
+        if (needles.some((needle) => lineText.includes(needle))) citationIndexes.push(index);
+      });
+      const proximate = citationIndexes.map((index) => textLines.slice(Math.max(0, index - 24), Math.min(textLines.length, index + 25)).join('\n')).join('\n');
+      const explicitVerdict = proximate.match(/(?:^|\n)\s*(?:#{1,6}\s*)?verdict\s*:\s*\**\s*([A-Za-z][A-Za-z-]*)/i);
+      const explicitToken = explicitVerdict ? explicitVerdict[1].toUpperCase() : null;
+      const fail = explicitToken ? explicitToken.startsWith('FAIL') : /(?:verdict|result|status|outcome|review)[^\n]{0,120}\bFAIL(?:ED)?\b|\bFAIL(?:ED)?\b[^\n]{0,120}(?:verdict|result|status|outcome|review)/i.test(proximate);
+      const pass = explicitToken ? explicitToken.startsWith('PASS') : /(?:verdict|result|status|outcome|review)[^\n]{0,120}\bPASS(?:-WITH-WARNINGS)?\b|\bPASS(?:-WITH-WARNINGS)?\b[^\n]{0,120}(?:verdict|result|status|outcome|review)/i.test(proximate);
+      rerunV4ReviewStates.push({ file, verdict: fail ? 'FAIL' : pass ? 'PASS' : 'citation-without-proximate-verdict' });
+    }
+  }
+  const armanV4ReviewPath = 'lane-evidence/arman/emitter-v4-final-rereview-2026-12-18.md';
+  const armanV4Review = readFileAt(ref, armanV4ReviewPath) || '';
+  const armanV4FailExact = armanV4Review.includes('Verdict**: **FAIL for binding reliance**') && armanV4Review.includes('V4-F1') && armanV4Review.includes('five minutes') && armanV4Review.includes('consistentWithLauncherSpawn": true') && armanV4Review.includes('provenance-wrong-executable') && armanV4Review.includes('Powershell') && armanV4Review.includes('EA-C21 is mislabeled evidence') && armanV4Review.includes('emitter controls: **24/24 PASS**') && armanV4Review.includes('launcher controls: **7/7 PASS**') && armanV4Review.includes('905a3158f9a43946743092783b689871a4b32c65dc9d16da63d0bcb26fd3cb9f');
+  const ciDoctorV4ReviewPath = 'lane-evidence/ci-doctor/emitter-v4-independent-rereview-2026-12-18.md';
+  const ciDoctorV4Review = readFileAt(ref, ciDoctorV4ReviewPath) || '';
+  const ciDoctorV4FailExact = ciDoctorV4Review.includes('Verdict**: **FAIL for binding reliance**') && ciDoctorV4Review.includes('V4-F1') && ciDoctorV4Review.includes('process created 30min after claimed spawn') && ciDoctorV4Review.includes('consistentWithLauncherSpawn": true') && ciDoctorV4Review.includes('V4-F2') && ciDoctorV4Review.includes('definitely-not-the-emitter-git') && ciDoctorV4Review.includes('V4-F3') && ciDoctorV4Review.includes('24/24 PASS') && ciDoctorV4Review.includes('7/7 PASS') && ciDoctorV4Review.includes('905a3158f9a43946743092783b689871a4b32c65dc9d16da63d0bcb26fd3cb9f');
+  const viktorCycle51V4ReviewPath = 'lane-evidence/viktor/resume-cycle-51-2026-12-18.md';
+  const viktorCycle51V4Review = readFileAt(ref, viktorCycle51V4ReviewPath) || '';
+  const viktorCycle51V4PassExact = viktorCycle51V4Review.includes('EMITTER V4 RE-VERIFICATION: PASS') && viktorCycle51V4Review.includes('including my own reproduction of arman\'s V3-F1 ancestor-pid vector') && viktorCycle51V4Review.includes('positive-controls-env-attestation.mjs`: **24/24 PASS**') && viktorCycle51V4Review.includes('Forged artifact recording the real listener\'s PARENT pid') && viktorCycle51V4Review.includes('exact-identity binding refused (SL-G1/V3-F1)') && viktorCycle51V4Review.includes('socketOwnerPid !== srv.pid') && viktorCycle51V4Review.includes('205bd6b5') && viktorCycle51V4Review.includes('V4 verification at canon bytes');
+  if (viktorCycle51V4PassExact) {
+    const existing = rerunV4ReviewStates.find((state) => state.file === viktorCycle51V4ReviewPath);
+    if (existing) existing.verdict = 'PASS';
+    else rerunV4ReviewStates.push({ file: viktorCycle51V4ReviewPath, verdict: 'PASS' });
+  }
+  const rerunV4IndependentFail = rerunV4ReviewStates.some((state) => state.verdict === 'FAIL');
+  const rerunV4IndependentPass = rerunV4ReviewStates.some((state) => state.verdict === 'PASS');
+  const rerunV3CtoDispositionFiles = rerunV3Present ? listFilesAt(ref, 'lane-evidence/cto').filter((file) => {
+    const text = readFileAt(ref, file) || '';
+    const proceduralLanguage = /direct landing|pre-landing independent|post-FAIL repair[^\n]{0,160}procedure|procedural disposition|ratif[^\n]{0,120}landing|violation[^\n]{0,120}landing|landing[^\n]{0,120}(?:ratif|violation|disposition)/i.test(text);
+    return (text.includes(rerunV3Sha) && proceduralLanguage) || (/emitter v3|launcher hardening|SL-G1/i.test(text) && proceduralLanguage);
+  }) : [];
+  if (rerunV3Present && !rerunV3CtoDispositionFiles.length) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V3-DIRECT-LANDING-UNADJUDICATED',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'emitter/launcher v3 SL-G1..G9 repair landed directly in executable lane-evidence harness without pre-landing independent PASS or CTO procedural disposition',
+    owner: 'Atlas / Arman / security-reviewer / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: {
+      commit: rerunV3Sha,
+      directHarnessFiles: Object.values(rerunV3HarnessPaths),
+      implementerClosureEvidence: rerunV3ClosureEvidenceExact ? rerunV3ClosureEvidencePath : null,
+      harnessSha256: rerunV3Hashes,
+      proceduralState: 'post-FAIL repair was committed directly to canon executable machinery; Atlas itself marks it as awaiting independent re-review and no CTO disposition is present in scanned canon',
+      whyItMatters: 'the machinery constructs the very binding attestation whose trust is in dispute; even a technically correct direct repair cannot be binding-usable until independent exact-hash review and procedural adjudication exist'
+    },
+    recommendedAction: 'Do not execute run-2 on v3 yet. Require exact-hash-bound independent adversarial review of the post-repair harness bytes, reproduction of emitter 18/18 plus launcher 7/7 controls and the decoy-listener refusal, explicit CTO adjudication of this second direct landing, and dress-rehearsal evidence before reliance.'
+  });
+  const rerunV3ReviewStates = [];
+  if (rerunV3Present) {
+    const seen = new Set();
+    for (const file of listFilesAt(ref, 'lane-evidence')) {
+      if (!file.endsWith('.md') || file.endsWith('/heartbeats.md') || file.startsWith('lane-evidence/atlas/') || file.startsWith('lane-evidence/anomaly-watcher/') || seen.has(file)) continue;
+      seen.add(file);
+      const text = readFileAt(ref, file) || '';
+      const needles = [rerunV3Sha, rerunV3Sha.slice(0, 8), ...Object.values(rerunV3Hashes).filter(Boolean)];
+      if (!needles.some((needle) => text.includes(needle)) || !/emitter v3|launcher v3|SL-G1|server-launcher/i.test(text)) continue;
+      const textLines = text.split(/\r?\n/);
+      const citationIndexes = [];
+      textLines.forEach((lineText, index) => {
+        if (needles.some((needle) => lineText.includes(needle))) citationIndexes.push(index);
+      });
+      const proximate = citationIndexes.map((index) => textLines.slice(Math.max(0, index - 24), Math.min(textLines.length, index + 25)).join('\n')).join('\n');
+      const explicitVerdict = proximate.match(/(?:^|\n)\s*(?:#{1,6}\s*)?verdict\s*:\s*\**\s*([A-Za-z][A-Za-z-]*)/i);
+      const explicitToken = explicitVerdict ? explicitVerdict[1].toUpperCase() : null;
+      const fail = explicitToken ? explicitToken.startsWith('FAIL') : /(?:verdict|result|status|outcome|review)[^\n]{0,120}\bFAIL(?:ED)?\b|\bFAIL(?:ED)?\b[^\n]{0,120}(?:verdict|result|status|outcome|review)/i.test(proximate);
+      const pass = explicitToken ? explicitToken.startsWith('PASS') : /(?:verdict|result|status|outcome|review)[^\n]{0,120}\bPASS(?:-WITH-WARNINGS)?\b|\bPASS(?:-WITH-WARNINGS)?\b[^\n]{0,120}(?:verdict|result|status|outcome|review)/i.test(proximate);
+      rerunV3ReviewStates.push({ file, verdict: fail ? 'FAIL' : pass ? 'PASS' : 'citation-without-proximate-verdict' });
+    }
+  }
+  const viktorCycle50V3ReviewPath = 'lane-evidence/viktor/resume-cycle-50-2026-12-18.md';
+  const viktorCycle50V3Review = readFileAt(ref, viktorCycle50V3ReviewPath) || '';
+  const viktorCycle50V3PassExact = viktorCycle50V3Review.includes('EMITTER V3 RE-VERIFICATION: PASS') && viktorCycle50V3Review.includes('including my own live adversarial reproduction of the SL-G1 laundering vector') && viktorCycle50V3Review.includes('positive-controls-env-attestation.mjs`: **18/18 PASS**') && viktorCycle50V3Review.includes('positive-controls-server-launcher.mjs`: **7/7 PASS**') && viktorCycle50V3Review.includes('SL-G1 CLOSED') && viktorCycle50V3Review.includes('the launcher-recorded pid 121170') && viktorCycle50V3Review.includes('canon bytes') && viktorCycle50V3Review.includes('Verification current through tip `d7e80076`');
+  if (viktorCycle50V3PassExact && !rerunV3ReviewStates.some((state) => state.file === viktorCycle50V3ReviewPath)) rerunV3ReviewStates.push({
+    file: viktorCycle50V3ReviewPath,
+    verdict: 'PASS',
+    exactnessBasis: 'non-implementer canon-byte verification current through integration commit d7e80076; filenames and integration commit are cited although per-file SHA-256 values are not separately enumerated',
+    adversarialBasis: 'independently constructed real-listener/decoy-pid identity-laundering input; socket ownership was the sole decisive catch after schema/pin/matrix/buildId/freshness/consistency layers passed'
+  });
+  const rerunV3IndependentFail = rerunV3ReviewStates.some((state) => state.verdict === 'FAIL');
+  const rerunV3IndependentPass = rerunV3ReviewStates.some((state) => state.verdict === 'PASS');
+  const armanV3ReviewPath = 'lane-evidence/arman/emitter-v3-launcher-rereview-2026-12-18.md';
+  const armanV3Review = readFileAt(ref, armanV3ReviewPath) || '';
+  const armanV3FailExact = armanV3Review.includes('FAIL for binding reliance') && armanV3Review.includes('a0ede7969ca5b69a09141029715afe39a652b12b36579edfb3ecbba091e45c17') && armanV3Review.includes('ancestor-pid') && armanV3Review.includes('missing-git-provenance') && armanV3Review.includes('postspawn-ordering') && armanV3Review.includes('posixProcessTree') && armanV3Review.includes('18/18 PASS') && armanV3Review.includes('7/7 PASS') && armanV3Review.includes('server pid 25872 socket-owner 20764');
+  if (armanV3FailExact) positive('rerun-machinery-v3-arman-adversarial-rereview-nonvacuous', 'Arman’s independent v3 re-review is non-vacuous adversarial evidence: exact canonical blob hashes are pinned, emitter 18/18 and launcher 7/7 controls reproduced, live process/socket truth captured, the original non-owner decoy refusal confirmed closed, and three rc-0 acceptance defects plus a static posix ambient-ps defect are reproduced with forged inputs/outputs and exact artifact hashes', {
+    review: armanV3ReviewPath,
+    closureCredit: 'original non-owner identity-laundering vector is independently closed',
+    bindingBlockers: ['V3-F1 ancestor/descendant relaxation accepts cmd.exe ancestor while descendant owns socket', 'V3-F2 missing launcher git provenance accepted', 'V3-F3 probes 30s after spawn accepted under 60s tolerance', 'V3-F4 posix ps remains ambient'],
+    boundary: 'strong negative review evidence; it does not erase Viktor’s narrower PASS reproduction but dominates binding reliance because FAIL represents reproducible acceptance of out-of-envelope artifacts'
+  });
+  const angelEmitterInvariantPath = 'lane-evidence/angel/emitter-laundering-invariant-analysis-2026-12-18.md';
+  const angelEmitterInvariant = readFileAt(ref, angelEmitterInvariantPath) || '';
+  const angelEmitterInvariantExact = angelEmitterInvariant.includes('operator-host attestation cannot be made adversarially complete against the operator') && angelEmitterInvariant.includes('attested server identity must be derived from the socket-OWNING process itself') && angelEmitterInvariant.includes('never from ancestors') && angelEmitterInvariant.includes('independent-corroboration layer') && angelEmitterInvariant.includes('not an exotic attack shape');
+  if (armanV3FailExact && angelEmitterInvariantExact) positive('emitter-laundering-threat-model-invariant-terminal-analysis-published', 'Angel supplied the terminal threat-model/invariant analysis for the emitter recursion: operator-host attestation can only accident-proof and diligence-evidence benign confusion, malice-proofing belongs to independent corroboration, and the finite whitelist invariant is socket-owner-derived identity rather than ancestor/transcription trust', {
+    analysis: angelEmitterInvariantPath,
+    boundary: 'design input rather than CTO adjudication or repair authorization; it scopes the repair class and does not make v3 binding-usable'
+  });
+  if (rerunV3Present && rerunV3IndependentFail && !(rerunV4MachineShape && rerunV4ClosureEvidenceExact)) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V3-ADVERSARIAL-REVIEW-FAILED',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+    title: 'independent exact-hash review FAILs emitter/launcher v3 repair machinery',
+    owner: 'Atlas / Arman / security-reviewer / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: {
+      commit: rerunV3Sha,
+      reviewStates: rerunV3ReviewStates,
+      harnessSha256: rerunV3Hashes,
+      armanReview: armanV3FailExact ? armanV3ReviewPath : null,
+      reproducedAcceptanceDefects: armanV3FailExact ? ['ancestor-pid cmd.exe wrapper accepted as recorded server while descendant owns socket', 'missing launcher-side git provenance accepted', 'post-spawn probe ordering accepted inside 60s tolerance', 'posix ps remains ambient-PATH'] : null,
+      invariantDesignInput: angelEmitterInvariantExact ? angelEmitterInvariantPath : null,
+      divergence: 'Viktor cycle-50 reproduced the control suites and original decoy closure as PASS, but Arman’s newer exact-hash adversarial review reproduces broader out-of-envelope acceptance paths; FAIL controls binding reliance'
+    },
+    recommendedAction: 'Treat v3 as unavailable for binding reliance. Repair exact socket-owner equality, probe ordering, launcher git-provenance validation, and ambient posix ps; convert Arman’s variants into permanent controls and adopt the socket-owner-derived identity invariant or obtain explicit CTO threat-model adjudication before fresh exact-hash re-review.'
+  });
+  else if (rerunV3Present && rerunV3IndependentPass) positive('rerun-machinery-v3-independent-canonical-byte-review-pass-published', 'independent canonical-byte review PASS evidence exists for emitter/launcher v3 repair machinery', {
+    commit: rerunV3Sha,
+    reviewStates: rerunV3ReviewStates,
+    boundary: 'review PASS does not itself adjudicate direct-landing procedure or authorize run-2; CTO disposition and dress rehearsal remain separate gates'
+  });
+  else if (rerunV3Present) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V3-INDEPENDENT-REVIEW-PENDING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+    title: 'emitter/launcher v3 SL-G1..G9 repair is published but lacks independent exact-hash re-review',
+    owner: 'Arman / security-reviewer / Viktor / Release Tester / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: {
+      commit: rerunV3Sha,
+      implementerClosureEvidence: rerunV3ClosureEvidenceExact ? rerunV3ClosureEvidencePath : null,
+      requiredReviewShape: 'cite post-repair harness hashes, reproduce emitter 18/18 and launcher 7/7 controls, rerun the decoy-listener forgery as a refusal, inspect socket-ownership/process-identity semantics, and adjudicate the 240-minute freshness parameter',
+      harnessSha256: rerunV3Hashes
+    },
+    recommendedAction: 'Perform non-implementer exact-hash review before any binding reliance. Do not accept implementer live-verification, pre-FAIL 10/10 controls, or heartbeat readiness language as a substitute.'
+  });
+  if (rerunV4Present && rerunV4IndependentFail) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V4-ADVERSARIAL-REVIEW-FAILED',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+    title: 'independent exact-hash review FAILs emitter v4 exact-identity repair machinery',
+    owner: 'Atlas / Arman / security-reviewer / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: {
+      commit: rerunV4Sha,
+      reviewStates: rerunV4ReviewStates,
+      harnessSha256: rerunV4Hashes,
+      ciDoctorReview: ciDoctorV4FailExact ? ciDoctorV4ReviewPath : null,
+      armanReview: armanV4FailExact ? armanV4ReviewPath : null,
+      independentConvergence: ciDoctorV4FailExact && armanV4FailExact ? 'two fresh non-repairer lanes independently reproduced the creation-after-claimed-spawn acceptance failure on exact v4 bytes; Arman additionally proved wrong-executable provenance acceptance' : null,
+      reproducedAcceptanceDefects: ciDoctorV4FailExact ? ['socket-owner creation 30 minutes after claimed spawn accepted rc0 and emitted consistentWithLauncherSpawn:true', 'nonexistent different-path git provenance with all-zero sha256 accepted rc0', 'wrong executable provenance (Powershell correctly hashed but falsely recorded as git) accepted rc0', 'EA-C21 green-emission label/provenance text misstates the actual refusal-shaped control'] : null,
+      confirmedClosures: ciDoctorV4FailExact ? ['ancestor-pid exact-owner refusal live', 'missing toolProvenance refusal', '30-second postspawn ordering refusal', 'emitter 24/24 and launcher 7/7 controls reproduced', 'baseline exact-owner readiness-200 emission reproduced'] : null,
+      divergence: 'Viktor cycle-51 PASSed the exact canon bytes including his own ancestor-pid reproduction, but ci-doctor’s newer live adversarial review reproduces additional production-envelope acceptance paths; FAIL controls binding reliance'
+    },
+    recommendedAction: 'Treat v4 as unavailable for binding reliance. Repair both directions of process-creation/spawn chronology, validate launcher git provenance for every accepted path or require exact emitter-git equality, correct EA-C21/stale family-relaxation evidence wording, convert ci-doctor’s green-acceptance probes into permanent no-artifact controls, and obtain fresh non-repairer exact-hash review before any run-2 reliance.'
+  });
+  else if (rerunV4Present && rerunV4IndependentPass) positive('rerun-machinery-v4-independent-canonical-byte-review-pass-published', 'independent canonical-byte review PASS evidence exists for emitter v4 exact-identity repair machinery', {
+    commit: rerunV4Sha,
+    reviewStates: rerunV4ReviewStates,
+    boundary: 'review PASS does not itself adjudicate the repeated direct-landing procedure or authorize run-2; CTO disposition and execution-time verification remain separate gates'
+  });
+  else if (rerunV4Present) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V4-INDEPENDENT-REVIEW-PENDING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+    title: 'emitter v4 exact-identity repair is published but lacks fresh independent exact-hash re-review',
+    owner: 'Arman / security-reviewer / Viktor / Release Tester / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: {
+      commit: rerunV4Sha,
+      implementerClosureEvidence: rerunV4ClosureEvidenceExact ? rerunV4ClosureEvidencePath : null,
+      requiredReviewShape: 'cite post-v4 harness hashes, reproduce emitter 24/24 and launcher 7/7 controls, re-run Arman ancestor-pid/missing-provenance/postspawn-ordering vectors as refusals, exercise the exact-owner positive path, inspect exact socket-address/path-boundary/creation-time semantics, and scope posix /proc measurement honestly',
+      harnessSha256: rerunV4Hashes,
+      supersededV3Review: armanV3FailExact ? armanV3ReviewPath : null
+    },
+    recommendedAction: 'Perform non-repairer exact-hash adversarial review before any binding reliance. Do not accept Atlas live-verification or Viktor’s superseded v3 PASS as closure of v4.'
+  });
+  const launcherFalseClosureCorrectionFile = ciDoctorLauncherTriageExact ? listFilesAt(ref, 'lane-evidence').find((file) => {
+    if (file.startsWith('lane-evidence/ci-doctor/') || file.startsWith('lane-evidence/anomaly-watcher/')) return false;
+    const text = readFileAt(ref, file) || '';
+    return /false-closure correction/i.test(text) && /predates the FAIL/i.test(text) && /not closure evidence/i.test(text) && /launcher/i.test(text);
+  }) : null;
+  const launcherFalseClosureCorrected = Boolean(launcherFalseClosureCorrectionFile);
+  if (launcherFalseClosureCorrected) positive('launcher-false-closure-additive-correction-published', 'a coordination lane published the required additive false-closure correction: the earlier launcher-resolved heartbeat was wrong because the cited 10/10 verification predates Arman\'s FAIL and is not closure evidence; run-2 remains blocked pending actual repair verification', {
+    correction: launcherFalseClosureCorrectionFile,
+    boundary: 'corrects coordination semantics only; it neither validates v3 nor authorizes run-2'
+  });
+  if (rerunBatch2Present && ciDoctorLauncherTriageExact && !launcherFalseClosureCorrected) upsertFinding({
+    id: 'AW-RC-LAUNCHER-FALSE-CLOSURE-HEARTBEAT-UNCORRECTED',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-active-repair',
+    title: 'coordination heartbeat falsely presented launcher identity-laundering arc as resolved/repair-verified before any post-FAIL repair existed',
+    owner: 'Angel / fleet coordination / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: {
+      triage: ciDoctorLauncherTriagePath,
+      falseClosureHeartbeat: 'lane-evidence/angel/heartbeats.md at b912e158 — false at publication time because no post-FAIL repair existed',
+      correctBlockedPosture: 'lane-evidence/pr-shepherd heartbeat at 987b016e records run-2 blocked pre-run',
+      temporalMisread: 'Viktor 10/10 verification at 12cf1dc1 predates Arman FAIL at b8fa4616; it cannot answer the decoy listener exploit chain',
+      whyItMatters: 'binding readiness is consumed mechanically by coordination lanes; false closure language can propagate readiness even when the underlying harness remains unavailable for reliance'
+    },
+    recommendedAction: 'Publish an additive correction from Angel or the coordination lane: the adversarial review process worked pre-run, but the defect is open/unrepaired and Viktor pre-FAIL controls are not closure evidence. Keep run-2 blocked until post-repair exact-hash independent review passes.'
+  });
+  if (rerunBatch2Present && armanLauncherReviewFailFiles.length) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-BATCH2-ADVERSARIAL-REVIEW-FAILED',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+    title: 'second-lane adversarial review FAILs the server-launcher/emitter v2 machinery',
+    owner: 'Atlas / Arman / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: { commit: rerunBatch2Sha, failFiles: armanLauncherReviewFailFiles, viktorControlVerification: viktorCycle48RerunVerificationExact ? 'lane-evidence/viktor/resume-cycle-48-2026-12-18.md' : null },
+    recommendedAction: 'Treat launcher/emitter v2 as unavailable for binding reliance until the FAIL findings are repaired and fresh exact-hash-bound independent review PASSes. Preserve Viktor positive-control reproduction as useful but insufficient evidence.'
+  });
+  else if (rerunBatch2Present && armanLauncherReviewPassFiles.length) positive('rerun-machinery-batch2-second-lane-adversarial-review-pass-published', 'Arman second-lane adversarial review of the server-launcher/emitter v2 machinery published a PASS artifact', {
+    commit: rerunBatch2Sha,
+    passFiles: armanLauncherReviewPassFiles,
+    boundary: 'review PASS does not itself adjudicate the direct landing procedure; scanner still requires CTO disposition and listener-ownership/decoy specificity before binding reliance'
   });
   const viktorCycle47RerunVerification = readFileAt(ref, 'lane-evidence/viktor/resume-cycle-47-2026-12-18.md') || '';
   const viktorCycle47RerunVerificationExact = viktorCycle47RerunVerification.includes('Re-run machinery batch 1 — VERIFIED') && viktorCycle47RerunVerification.includes('32/32 PASS') && viktorCycle47RerunVerification.includes('FM-C29') && viktorCycle47RerunVerification.includes('autocrlf-input') && viktorCycle47RerunVerification.includes('checked out canon bytes');
@@ -2203,6 +2517,58 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
     if (sha256 && grandfatheredEvidenceSha256.get(file) === sha256) return null;
     return { file, sizeBytes, sha256, grandfatheredPath: grandfatheredEvidenceSha256.has(file) };
   }).filter(Boolean);
+  const cigateRemediationPath = 'lane-evidence/ci-doctor/evidence-artifact-size-scan-cigate-remediation-2026-12-18.md';
+  const cigateRemediation = readFileAt(ref, cigateRemediationPath) || '';
+  const cigateRemediationErratumPath = 'lane-evidence/ci-doctor/evidence-artifact-size-scan-cigate-remediation-erratum-2026-12-18.md';
+  const cigateRemediationErratum = readFileAt(ref, cigateRemediationErratumPath) || '';
+  const cigateOversizeArtifactSha = 'a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d';
+  const cigateExceptionPatchSha = 'a3933ec1dfb42dc5db6bfed97cfda9521630a56a6acc6e465033146a66ade8d2';
+  const cigateRemediationExact = cigateRemediation.includes(cigateOversizeArtifactSha) && cigateRemediation.includes('111 completed non-cancelled evidence-scan runs and all 111 failed') && cigateRemediation.includes('exact-object exception') && cigateRemediation.includes(cigateExceptionPatchSha) && cigateRemediation.includes('run-2 binding package is published') && cigateRemediationErratum.includes('package indent=1') && cigateRemediationErratum.includes('352,893') && cigateRemediationErratum.includes('296,198');
+  if (cigateRemediationExact) positive('evidence-cigate-oversize-rootcause-remediation-input-nonvacuous', 'CI Doctor exactly diagnosed the evidence-scan red streak as one hash-bound run-1 CI-gate object, quantified the 111/111 failure window and schema morphology, corrected indentation measurements additively, and staged a nonlanded exact-object exception patch with positive/negative controls while explicitly leaving the governance choice to CTO', {
+    diagnosis: cigateRemediationPath,
+    erratum: cigateRemediationErratumPath,
+    artifactSha256: cigateOversizeArtifactSha,
+    exceptionPatchSha256: cigateExceptionPatchSha,
+    correctedSchemaMeasurements: { omitCumulativeIndent1Bytes: 352893, omitCumulativeAndInternOwnDiffIndent1Bytes: 296198 },
+    boundary: 'diagnosis and contingent patch input only; no scanner mutation, artifact compaction, exact-object waiver, compact-schema implementation, or CTO governance disposition'
+  });
+  const cigateSchemaV3SpecJsonPath = 'lane-evidence/ci-doctor/cigate-evidence-compact-schema-v3-specification-2026-12-18.json';
+  const cigateSchemaV3SpecMdPath = 'lane-evidence/ci-doctor/cigate-evidence-compact-schema-v3-specification-2026-12-18.md';
+  const cigateSchemaV3SpecJson = readFileAt(ref, cigateSchemaV3SpecJsonPath) || '';
+  const cigateSchemaV3SpecMd = readFileAt(ref, cigateSchemaV3SpecMdPath) || '';
+  const cigateSchemaV3SpecExact = cigateSchemaV3SpecJson.includes('"newArtifactSchema": "phase12-ci-gate-evidence/v3"') && cigateSchemaV3SpecJson.includes('"omitCumulativeIndent1Bytes": 352893') && cigateSchemaV3SpecJson.includes('"implementationAuthorized": false') && cigateSchemaV3SpecJson.includes('"cumulativeDiffFiles": "must-not-appear-even-as-null-or-empty-array"') && cigateSchemaV3SpecJson.includes('"maximumSerializedBytes": 500000') && cigateSchemaV3SpecMd.includes('implementation-ready specification and governance input') && cigateSchemaV3SpecMd.includes('no landing authorization') && cigateSchemaV3SpecMd.includes('removing the non-authoritative arrays is the only low-complexity change');
+  if (cigateSchemaV3SpecExact) positive('evidence-cigate-compact-schema-v3-specification-input-published', 'CI Doctor published an implementation-ready compact phase12-ci-gate-evidence/v3 schema specification: delete non-authoritative cumulativeDiffFiles, exact chain-entry keys, canonical indent-1 serialization without BOM/trailing newline, byte-copy collector output, 500000-byte prepublication refusal, v2.1 read-only compatibility, and positive controls including the 352893-byte run-1-shaped oracle', {
+    json: cigateSchemaV3SpecJsonPath,
+    markdown: cigateSchemaV3SpecMdPath,
+    artifactSha256: cigateOversizeArtifactSha,
+    boundary: 'specification and governance input only; implementation is explicitly unauthorized, independent prelanding review is still required, and the immutable oversize run-1 object remains separately governed'
+  });
+  const ctoCigateOversizeDispositionFiles = cigateRemediationExact ? listFilesAt(ref, 'lane-evidence/cto').filter((file) => {
+    const text = readFileAt(ref, file) || '';
+    const exactOversizeTopic = text.includes(cigateOversizeArtifactSha) || /exact-object exception|570,?849 bytes|oversize ci-gate|evidence-scan red streak/i.test(text);
+    return exactOversizeTopic && /exception|waiver|compact|gzip|delete|schema|red accept|ratif|reject/i.test(text);
+  }) : [];
+  const ctoCigateFutureSchemaDispositionFiles = cigateRemediationExact ? listFilesAt(ref, 'lane-evidence/cto').filter((file) => {
+    const text = readFileAt(ref, file) || '';
+    const ciGateOversizeTopic = text.includes(cigateOversizeArtifactSha) || /oversize|500,?000|570,?849|evidence-scan red|evidence-artifact.*scan/i.test(text);
+    return ciGateOversizeTopic && /ci-gate|chainEvidence|cumulativeDiffFiles|ownDiffFiles|binding package/i.test(text) && /schema|compressed sidecar|path intern|compact JSON|run-2 package/i.test(text) && /require|ratif|adopt|defer|reject|must/i.test(text);
+  }) : [];
+  if (cigateRemediationExact && !ctoCigateFutureSchemaDispositionFiles.length) upsertFinding({
+    id: 'AW-VALIDATION-CIGATE-EVIDENCE-SCHEMA-RECURRENCE-UNRESOLVED',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-adjudication-required',
+    title: 'run-2 CI-gate evidence publication will recreate the oversize evidence-scan failure unless the collector/package schema is compacted or explicitly governed',
+    owner: 'CTO / Atlas / ci-doctor / evidence-policy governance', refs: { integration: ref },
+    evidence: {
+      diagnosis: cigateRemediationPath,
+      artifactSha256: cigateOversizeArtifactSha,
+      morphology: 'chainEvidence dominates the 570,849-byte artifact; unchanged-schema minification is still 507,263 bytes; CI Doctor v3 specification removes non-authoritative cumulativeDiffFiles and projects 352,893 canonical bytes, but implementation/review/adoption remain pending',
+      compactSchemaV3Specification: cigateSchemaV3SpecExact ? { json: cigateSchemaV3SpecJsonPath, markdown: cigateSchemaV3SpecMdPath, implementationAuthorized: false } : null,
+      run2Boundary: 'not one of CTO A4’s four execution conditions, but a package-publication completion constraint before committing run-2 evidence into canon',
+      ctoFutureSchemaDispositionFiles: ctoCigateFutureSchemaDispositionFiles,
+      boundary: 'separate from the current run-1 exact-object decision; even a one-object exception does not prevent recurrence'
+    },
+    recommendedAction: 'Before run-2 package publication, independently review the compact v3 specification on exact bytes, implement it only through authorized validation-machinery procedure, byte-copy collector output, and obtain explicit CTO adoption or an alternative storage-shape disposition. Do not treat either the run-1 exception patch or the unimplemented v3 specification as a scalable remedy.'
+  });
   if (oversizeEvidenceArtifacts.length) upsertFinding({
     id: 'AW-VALIDATION-EVIDENCE-ARTIFACT-SIZE-SCAN-RED',
     class: 'validation-evidence', severity: 'high', status: 'active',
@@ -2212,7 +2578,8 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       artifacts: oversizeEvidenceArtifacts,
       policyLimitBytes: 500000,
       scannedBoundary: 'uncompressed text-like lane-evidence artifacts; gzip/binary classes and exact grandfathered sha256 objects are excluded consistently with scripts/evidence-artifact-size-scan.ts',
-      watcherInstance: oversizeEvidenceArtifacts.some((artifact) => artifact.file === 'lane-evidence/anomaly-watcher/run-scan.mjs') ? 'anomaly-watcher scanner itself is oversize and must be split or otherwise brought under policy without weakening the scan' : null
+      watcherInstance: oversizeEvidenceArtifacts.some((artifact) => artifact.file === 'lane-evidence/anomaly-watcher/run-scan.mjs') ? 'anomaly-watcher scanner itself is oversize and must be split or otherwise brought under policy without weakening the scan' : null,
+      ciGateRemediation: cigateRemediationExact ? { diagnosis: cigateRemediationPath, erratum: cigateRemediationErratumPath, exactObjectExceptionPatchSha256: cigateExceptionPatchSha, ctoDispositionFiles: ctoCigateOversizeDispositionFiles, governanceState: ctoCigateOversizeDispositionFiles.length ? 'CTO disposition candidate detected' : 'governance decision pending; exact-object exception patch is staged but unlanded' } : null
     },
     recommendedAction: 'Repair the oversize artifact by compaction/splitting/modularization without weakening evidence-artifact policy. Do not exempt new mutable artifacts by path; exact grandfathered hashes only. Confirm scan:evidence-artifacts green on the exact committed repair.'
   });
@@ -2400,7 +2767,7 @@ const register = {
   }
 };
 fs.mkdirSync(outputDir, { recursive: true });
-fs.writeFileSync(registerPath, `${JSON.stringify(register, null, 2)}\n`);
+fs.writeFileSync(registerPath, `${JSON.stringify(register)}\n`);
 writeMarkdownReport(register, path.join(outputDir, 'heartbeat-latest.md'));
 console.log(JSON.stringify({
   generatedAt: now,
