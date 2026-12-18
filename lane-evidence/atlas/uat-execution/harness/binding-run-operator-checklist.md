@@ -33,6 +33,25 @@ source scratch/uat-rc-env.sh   # derives UAT_RC_SHA, UAT_DB_NAME (pin8+runtag12)
 mkdir -p "$UAT_OUTPUT_DIR"     # MUST be empty — rehearsal outputs structurally unreachable
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs init \
   --file scratch/freeze-journal.json --pin $PIN --db $UAT_DB_NAME --run-id $UAT_RUN_ID
+# machinery supplementation doctrine (security-reviewer OBS-2 adjudication path):
+# the pin tree predates the re-run machinery repairs. canon-published harness
+# files that postdate the pin are copied into the checkout BEFORE the harness
+# contract is pinned — never mid-run. the harness-contract witness then
+# machine-classifies every file pin-tree-exact vs canon-supplement and hash-pins
+# the exact bytes; member production re-verifies fail-closed. supplementation
+# confined to lane-evidence/atlas/uat-execution/harness/ paths only — any product
+# surface mutation voids the run.
+cp -f /c/Users/scara/lane-work/atlas/lane-evidence/atlas/uat-execution/harness/*.mjs lane-evidence/atlas/uat-execution/harness/
+cp -f /c/Users/scara/lane-work/atlas/lane-evidence/atlas/uat-execution/harness/*.sh lane-evidence/atlas/uat-execution/harness/ 2>/dev/null || true
+# pin the harness contract machine-side — pre-execution, never mid-run:
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind harness-contract
+# autocrlf machine witness (pin-mandatory restriction): machine-records the
+# effective config AND scans every tracked text file for CR bytes. narrative
+# verification is not evidence — this witness is mandatory.
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind autocrlf-input
+# MUST witness true — false means CRLF contamination or wrong config; the run is non-certifying.
 # journal v2 doctrine: single-run artifact, append-only hash-chained entries,
 # immutable keys. a contradicting fact means the run is VOID — never edit;
 # start a new run with a new journal. verify integrity any time with:
@@ -83,12 +102,33 @@ Verify: migration count == repo file count (producer does this exactly; any mism
 ## 3. Build + serve + attest
 ```bash
 npm run build   # clear .next first if any prior killed build exists (cache-poisoning incident 2026-12-16)
-# start server loopback-only FROM THE SAME SHELL, then machine-witness the env:
+# server startup is LAUNCHER-MEDIATED (arman EA-A1..A6 repair architecture):
+# the launcher is the binding server's parent process. it executes the pin-tree
+# negative startup probes live same-run, constructs the server spawn env
+# key-by-key (controlled-credential absence = construction-direct evidence for
+# THIS server), and machine-records pid/port/spawn-time at spawn.
+node lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs \
+  --pin $PIN --port 3110 --out scratch/server-launcher-attestation.json \
+  --server-log scratch/server-rc.log \
+  --set-env APP_ENV=test \
+  --git "C:\Program Files\Git\cmd\git.exe"
+# negative probes all-passed MUST print true — false means fail-closed startup
+# unproven; the artifact records honestly and the validator fails closed.
+# controlled absence by construction MUST print true — construction proof can
+# only fail if the launcher itself is defective; STOP.
+# the journal server-app-env witness is retained as shell corroboration, but the
+# binding evidence is now the launcher's spawn-env construction record.
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
   --file scratch/freeze-journal.json --kind server-app-env
-# the witness captures the live APP_ENV of the spawning shell — it feeds the
-# appEnvProduction canary. production values fail closed downstream.
-npm run attest:request-server-env   # 15s readiness window — requires quiet window coordination
+# attestation emission consumes ONLY the launcher artifact — never a deployment
+# attestation transplanted from another process:
+node lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs \
+  --pin $PIN --launcher-attestation scratch/server-launcher-attestation.json \
+  --out scratch/environment-attestation.json \
+  --git "C:\Program Files\Git\cmd\git.exe"
+# machine-witness the emitter use (hash-listing chain for member production):
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind emitter-used --emitter emit-environment-attestation.mjs
 ```
 Quiet-window doctrine: heavy fleet jobs must be paused/coordinated per CTO heavy-validation-placement ruling. If the readiness window cannot be met, STOP — post blocker, do not degrade the window.
 
@@ -97,15 +137,29 @@ Quiet-window doctrine: heavy fleet jobs must be paused/coordinated per CTO heavy
 # UAT_RUN_ID is ALREADY the single execution identity minted in step 0 and
 # recorded in the journal header — NEVER remint it here (CI-CN-2: a second
 # mint breaks the pin+execution binding end-to-end). drivers inherit it.
-bash scratch/run-all-drivers-freeze.sh   # g11 -> chain x3 -> g00-g03 -> eg-all -> probes -> g14 -> g12 LAST
+bash scratch/run-all-drivers-freeze.sh   # chain -> decline -> suspend -> g00-g03 -> g11 -> g14-v2 -> eg-all-v2 -> eg-contractor-probes -> g12-v2 LAST
 ```
 Driver outputs land in `$UAT_OUTPUT_DIR`. Partial outputs never count — rerun the driver.
+After EACH driver completes, machine-witness its completion (drives the contributing-driver hash-listing in member production — derived, never operator-entered):
+```
+# per driver, immediately after its exit (example for exec-g11.mjs):
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind driver-complete \
+  --driver exec-g11.mjs --role database-uat-driver --exit-code $?
+# roles: chain/decline/suspend = enrollment-lifecycle-drivers; exec-g00-g03/exec-g11 = database-uat-driver;
+# exec-g14-v2 = legal-mutation-gate-probes; exec-eg-all-v2 = execution-gate-lifecycle-driver;
+# exec-eg-contractor-probes = contractor-boundary-probes; exec-g12-v2 = controlled-export-driver
+```
 
 ## 5. Emission
 ```bash
 node lane-evidence/atlas/uat-execution/harness/emit-freeze-script-evidence.mjs \
   --pin $PIN --output-root "$UAT_OUTPUT_DIR" --out-dir scratch/freeze-se \
   --journal scratch/freeze-journal.json
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind emitter-used --emitter emit-freeze-script-evidence.mjs
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind emitter-used --emitter emit-script-evidence.mjs
 ```
 Fail-closed gates: pin-exact per driver, exactly-one shared runId, 52/52 inventory, negative matrix aggregated.
 
@@ -136,7 +190,9 @@ host=github.com
 ```bash
 node lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs \
   --se-dir scratch/freeze-se --output-root "$UAT_OUTPUT_DIR" \
-  --members scratch/freeze-members --out scratch/freeze-package
+  --members scratch/freeze-members --out scratch/freeze-package \
+  --scan-evidence scratch/harness-scan-evidence.json \
+  --launcher-attestation scratch/server-launcher-attestation.json
 RUN_ID=$UAT_RUN_ID   # the single execution identity — never a fresh mint
 node lane-evidence/atlas/uat-execution/harness/scan-package-boundary.mjs \
   --package scratch/freeze-package --run-id $RUN_ID
@@ -153,6 +209,7 @@ npx tsx scripts/validate-rc-g24-uat-rollup.ts --package scratch/freeze-package \
 - Push the package + validation output as lane-evidence. RC-G24 is evidence-presence plus disposition-validity — never re-execution.
 
 ## Known open adjudications affecting the run
-- syntheticEmailDomainOnly canary vs seed `info@truckprovider.com` (lane-evidence/atlas/synthetic-email-domain-canary-finding-2026-12-17.md) — R24-DB structurally red until CTO adjudicates.
-- G12 capture decisions: request-id correlation exposure, xlsx/pdf boundary wording, negative-probe artifact refs.
-- EG probe-surface applicability adjudication (7 gates honest rehearsal failures).
+- G12 capture decisions (~23 findings in run 1): request-id correlation exposure, xlsx/pdf boundary wording, negative-probe artifact refs — adjudication open.
+- EG g14_cross_reference assertion family (~13 findings in run 1) — adjudication open.
+- CIG-004 ci-gate merge-push diff-semantics — adjudicated gate defect, certification-immaterial (CTO gmr3-unsatisfiability-cig004-adjudication); the honest FAIL artifact is included as negative evidence; repair assigned post-freeze.
+- run-1 machinery findings disposed by the re-run repairs: R24-HARNESS x7, R24-DB disposal shape, R24-RECORDS UAT-G14 timestamps, harness drift, autocrlf provenance, emitter EA-A1..A6.
