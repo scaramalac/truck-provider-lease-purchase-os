@@ -1407,3 +1407,12 @@
 - WARNING: `noe` entered idle (was active), age 20m, last activity 2026-12-18T14:36:19.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-18T14:33:35.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - INFO: `qa-engineer` entered idle (was active), age 23m, last activity 2026-12-18T14:33:37.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-18T15:02:42.995Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-18T14:41:40.000Z; assignment: Merge-train regression watch
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T14:42:12.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
