@@ -1,0 +1,66 @@
+{
+  "schema": "ci-doctor-cigate-schema-v3-highband-renumber/v1",
+  "date": "2026-12-18",
+  "lane": "ci-doctor",
+  "status": "unlanded-evidence-only-patch-candidate",
+  "patch": {
+    "path": "lane-evidence/ci-doctor/cigate-schema-v3-control-renumber-highband-v1.patch",
+    "sha256": "3d34e4f9175093e4735cf1e79745aa9ef05c457a50d92c0ad820c193b0e2e47e",
+    "bytes": 11119,
+    "cr": 0,
+    "nul": 0,
+    "numstat": "30 insertions, 30 deletions, one file"
+  },
+  "ordered_chain": [
+    "dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20",
+    "6b20eafa2b70e7b4b52c5632386d9b1366b68d948c32a497d1367feb85c9823d",
+    "47ef492c660197b9725d6528c86bc83d0e93f1a34da16ae88a3506603274eb31",
+    "d44ef376064394782dd38e6bbcf0c8fa087f370029bee674291e7ce339e95366",
+    "3d34e4f9175093e4735cf1e79745aa9ef05c457a50d92c0ad820c193b0e2e47e"
+  ],
+  "defect_reproduction": {
+    "canon": "b7c4ab2b5e86b5e5c262f12863cd7165638a383c",
+    "pre_control_count": 55,
+    "pre_duplicates": ["FM-C40", "FM-C41", "FM-C42", "FM-C43"]
+  },
+  "corrective_mapping": {
+    "FM-C40": "FM-C70",
+    "FM-C41": "FM-C71",
+    "FM-C42": "FM-C72",
+    "FM-C43": "FM-C73",
+    "FM-C44": "FM-C74",
+    "FM-C45": "FM-C75",
+    "FM-C46": "FM-C76",
+    "FM-C47": "FM-C77",
+    "FM-C48": "FM-C78",
+    "FM-C49": "FM-C79",
+    "FM-C50": "FM-C80",
+    "FM-C51": "FM-C81"
+  },
+  "validation": {
+    "mechanics_canon": "3de492929eb16fd7649815d1753a37fc3106d180",
+    "ordered_apply_cached_exit_codes": [0, 0, 0, 0, 0],
+    "final_positive_controls_blob": "5a846517824e69ac580cf871ceb9260c00299f2d",
+    "post_control_count": 55,
+    "post_duplicates": [],
+    "harness_controls": "55/55 pass",
+    "focused_vitest": "100/100 pass",
+    "tsc_noemit_exit": 0,
+    "focused_eslint_exit": 0,
+    "positive_controls_file_bytes": 61498,
+    "positive_controls_file_cr": 0,
+    "positive_controls_file_nul": 0
+  },
+  "artifacts": {
+    "review_md": "lane-evidence/ci-doctor/cigate-schema-v3-control-renumber-highband-2026-12-18.md",
+    "validation_transcript": "lane-evidence/ci-doctor/cigate-schema-v3-control-renumber-highband-validation-2026-12-18.txt",
+    "controls_output": "lane-evidence/ci-doctor/cigate-schema-v3-highband-controls-output-2026-12-18.txt",
+    "vitest_output": "lane-evidence/ci-doctor/cigate-schema-v3-highband-vitest-output-2026-12-18.txt"
+  },
+  "boundaries": [
+    "no implementation bytes landed",
+    "fresh independent non-author review required",
+    "not Linux certification evidence",
+    "final composition must be remeasured at actual batch-landing canon"
+  ]
+}

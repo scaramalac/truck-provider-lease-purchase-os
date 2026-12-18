@@ -1,0 +1,171 @@
+diff --git a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+index 0a56ce4b..5a846517 100644
+--- a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
++++ b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+@@ -792,10 +792,10 @@ function replaceCiGate(args, bytes) {
+   return args;
+ }
+ 
+-control('FM-C47', 'producer refuses legacy v2.1 CI-gate input and publishes no partial member directory', () => {
+-  const f = path.join(scratch, 'c47.json');
++control('FM-C77', 'producer refuses legacy v2.1 CI-gate input and publishes no partial member directory', () => {
++  const f = path.join(scratch, 'c77.json');
+   buildWitnessedJournal(f, PIN_A);
+-  const out = path.join(scratch, 'c47-out');
++  const out = path.join(scratch, 'c77-out');
+   const args = replaceCiGate(producerArgs(f, out), JSON.stringify({ schema: 'phase12-ci-gate-evidence/v2.1', rcCommitSha: PIN_A }, null, 1));
+   const r = run(PRODUCER, args);
+   assert(r.status !== 0, 'legacy v2.1 ci-gate input accepted for a new freeze package');
+@@ -803,10 +803,10 @@ control('FM-C47', 'producer refuses legacy v2.1 CI-gate input and publishes no p
+   assert(!fs.existsSync(out), 'partial output directory exists after schema refusal');
+ });
+ 
+-control('FM-C48', 'producer refuses non-canonical CI-gate bytes — parse-then-reserialize mutation closed', () => {
+-  const f = path.join(scratch, 'c48.json');
++control('FM-C78', 'producer refuses non-canonical CI-gate bytes — parse-then-reserialize mutation closed', () => {
++  const f = path.join(scratch, 'c78.json');
+   buildWitnessedJournal(f, PIN_A);
+-  const out = path.join(scratch, 'c48-out');
++  const out = path.join(scratch, 'c78-out');
+   const mutated = `${JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_A, chainEvidence: [] }, null, 2)}\n`;
+   const args = replaceCiGate(producerArgs(f, out), mutated);
+   const r = run(PRODUCER, args);
+@@ -815,10 +815,10 @@ control('FM-C48', 'producer refuses non-canonical CI-gate bytes — parse-then-r
+   assert(!fs.existsSync(out), 'partial output directory exists after canonicality refusal');
+ });
+ 
+-control('FM-C49', 'producer refuses over-policy CI-gate input before publication with byte/limit/schema/pin detail', () => {
+-  const f = path.join(scratch, 'c49.json');
++control('FM-C79', 'producer refuses over-policy CI-gate input before publication with byte/limit/schema/pin detail', () => {
++  const f = path.join(scratch, 'c79.json');
+   buildWitnessedJournal(f, PIN_A);
+-  const out = path.join(scratch, 'c49-out');
++  const out = path.join(scratch, 'c79-out');
+   const oversize = JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_A, pad: 'x'.repeat(500000) }, null, 1);
+   const args = replaceCiGate(producerArgs(f, out), oversize);
+   const r = run(PRODUCER, args);
+@@ -828,10 +828,10 @@ control('FM-C49', 'producer refuses over-policy CI-gate input before publication
+   assert(!fs.existsSync(out), 'partial output directory exists after size refusal');
+ });
+ 
+-control('FM-C50', 'producer requires exact CI-gate pin binding — missing or wrong rcCommitSha refuses', () => {
+-  const f = path.join(scratch, 'c50.json');
++control('FM-C80', 'producer requires exact CI-gate pin binding — missing or wrong rcCommitSha refuses', () => {
++  const f = path.join(scratch, 'c80.json');
+   buildWitnessedJournal(f, PIN_A);
+-  const out = path.join(scratch, 'c50-out');
++  const out = path.join(scratch, 'c80-out');
+   const args = replaceCiGate(producerArgs(f, out), JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_B }, null, 1));
+   const r = run(PRODUCER, args);
+   assert(r.status !== 0, 'cross-pin ci-gate evidence accepted');
+@@ -839,7 +839,7 @@ control('FM-C50', 'producer requires exact CI-gate pin binding — missing or wr
+   assert(!fs.existsSync(out), 'partial output directory exists after pin refusal');
+ });
+ 
+-control('FM-C40', 'producer emission path byte-copies ci-gate input rather than parse-then-reserializing it', () => {
++control('FM-C70', 'producer emission path byte-copies ci-gate input rather than parse-then-reserializing it', () => {
+   const src = fs.readFileSync(PRODUCER, 'utf8');
+   assert(/writeStagedBytes\('ci-gate-evidence\.json', ciGateBytes\)/.test(src), 'ci-gate member is not emitted through the exact-byte staging path');
+   assert(!/writeStaged\('ci-gate-evidence\.json'/.test(src), 'ci-gate member still uses object reserialization staging');
+@@ -903,7 +903,7 @@ public static class FakePsql {
+   return exePath;
+ }
+ 
+-control('FM-C46', 'posix shell quoting preserves apostrophe-containing fixture paths', () => {
++control('FM-C76', 'posix shell quoting preserves apostrophe-containing fixture paths', () => {
+   const apostrophe = String.fromCharCode(39);
+   const backslash = String.fromCharCode(92);
+   const quoted = posixShellQuote(`/tmp/ci${apostrophe}doctor/fake rows.txt`);
+@@ -911,10 +911,10 @@ control('FM-C46', 'posix shell quoting preserves apostrophe-containing fixture p
+   assert(quoted === expected, `posix shell quoting oracle mismatch: ${quoted}`);
+ });
+ 
+-control('FM-C42', 'producer refuses a one-byte post-collection canonicality mutation — trailing newline fails closed', () => {
+-  const f = path.join(scratch, 'c42.json');
++control('FM-C72', 'producer refuses a one-byte post-collection canonicality mutation — trailing newline fails closed', () => {
++  const f = path.join(scratch, 'c72.json');
+   buildWitnessedJournal(f, PIN_A);
+-  const out = path.join(scratch, 'c42-out');
++  const out = path.join(scratch, 'c72-out');
+   const canonical = JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_A, chainEvidence: [] }, null, 1);
+   const args = replaceCiGate(producerArgs(f, out), `${canonical}\n`);
+   const r = run(PRODUCER, args);
+@@ -923,7 +923,7 @@ control('FM-C42', 'producer refuses a one-byte post-collection canonicality muta
+   assert(!fs.existsSync(out), 'partial output directory exists after one-byte mutation refusal');
+ });
+ 
+-control('FM-C43', 'CI-gate budget constants agree across evaluator, scanner policy, and member producer', () => {
++control('FM-C73', 'CI-gate budget constants agree across evaluator, scanner policy, and member producer', () => {
+   const evaluator = fs.readFileSync(path.join(REPO, 'lib', 'phase12-ci-gate-evidence.ts'), 'utf8');
+   const scanner = fs.readFileSync(path.join(REPO, 'scripts', 'evidence-artifact-size-scan.ts'), 'utf8');
+   const producer = fs.readFileSync(PRODUCER, 'utf8');
+@@ -935,10 +935,10 @@ control('FM-C43', 'CI-gate budget constants agree across evaluator, scanner poli
+   assert(values.every((value) => value === 500000), `budget drift across ci-gate enforcement surfaces: ${values.join(',')}`);
+ });
+ 
+-control('FM-C44', 'producer refuses v3-labeled cumulativeDiffFiles inflation before publication', () => {
+-  const f = path.join(scratch, 'c44.json');
++control('FM-C74', 'producer refuses v3-labeled cumulativeDiffFiles inflation before publication', () => {
++  const f = path.join(scratch, 'c74.json');
+   buildWitnessedJournal(f, PIN_A);
+-  const out = path.join(scratch, 'c44-out');
++  const out = path.join(scratch, 'c74-out');
+   const inflated = JSON.stringify({
+     schema: 'phase12-ci-gate-evidence/v3',
+     rcCommitSha: PIN_A,
+@@ -951,8 +951,8 @@ control('FM-C44', 'producer refuses v3-labeled cumulativeDiffFiles inflation bef
+   assert(!fs.existsSync(out), 'partial output directory exists after cumulative-inflation refusal');
+ });
+ 
+-control('FM-C45', 'producer refuses type-confused v3 chain scalar provenance before publication', () => {
+-  const f = path.join(scratch, 'c45.json');
++control('FM-C75', 'producer refuses type-confused v3 chain scalar provenance before publication', () => {
++  const f = path.join(scratch, 'c75.json');
+   buildWitnessedJournal(f, PIN_A);
+   const validSkipped = { sha: 'd'.repeat(40), greenPushRunSkippedHeavy: true, ownDiffBaseSha: '9'.repeat(40), ownDiffFiles: ['docs/x.md'] };
+   const cases = [
+@@ -961,7 +961,7 @@ control('FM-C45', 'producer refuses type-confused v3 chain scalar provenance bef
+     ['numeric-ownDiffBaseSha', { ...validSkipped, ownDiffBaseSha: 1 }, /malformed own-push-diff base provenance/]
+   ];
+   for (const [tag, link, pattern] of cases) {
+-    const out = path.join(scratch, `c45-${tag}-out`);
++    const out = path.join(scratch, `c75-${tag}-out`);
+     const artifact = JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_A, chainEvidence: [link] }, null, 1);
+     const args = replaceCiGate(producerArgs(f, out), artifact);
+     const r = run(PRODUCER, args);
+@@ -971,21 +971,21 @@ control('FM-C45', 'producer refuses type-confused v3 chain scalar provenance bef
+   }
+ });
+ 
+-control('FM-C41', 'full producer success byte-copies exact CI-gate input into the six-member output', () => {
++control('FM-C71', 'full producer success byte-copies exact CI-gate input into the six-member output', () => {
+   const gitHead = spawnSync('git', ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 30000 });
+   assert(gitHead.status === 0 && /^[0-9a-f]{40}$/.test((gitHead.stdout || '').trim()), 'cannot read real checkout head for positive byte-copy control');
+   const pin = (gitHead.stdout || '').trim();
+   const dbName = `lease_purchase_os_rc_${pin.slice(0, 8)}_aaaa1111bbbb`;
+-  const f = path.join(scratch, 'c41.json');
++  const f = path.join(scratch, 'c71.json');
+   buildWitnessedJournal(f, pin, dbName);
+ 
+   const migDir = path.join(REPO, 'db', 'migrations');
+   const migrationFiles = fs.readdirSync(migDir).filter((file) => /^\d{4,}z?_[a-z0-9_]+\.sql$/.test(file)).sort();
+   const rowsText = `${migrationFiles.map((file) => `${file}|${sha256(fs.readFileSync(path.join(migDir, file), 'utf8'))}`).join('\n')}\n`;
+-  const fakePsql = compileFakePsql('c41', rowsText);
++  const fakePsql = compileFakePsql('c71', rowsText);
+ 
+-  const out = path.join(scratch, 'c41-out');
+-  const args = fullProducerArgs(f, out, 'c41', fakePsql);
++  const out = path.join(scratch, 'c71-out');
++  const args = fullProducerArgs(f, out, 'c71', fakePsql);
+   args[args.indexOf('--pin') + 1] = pin;
+   args[args.indexOf('--db') + 1] = dbName;
+   const ciPath = args[args.indexOf('--ci-gate') + 1];
+@@ -1000,7 +1000,7 @@ control('FM-C41', 'full producer success byte-copies exact CI-gate input into th
+   assert(fs.readdirSync(out).filter((name) => name.endsWith('.json')).length === 6, 'six-member output incomplete after success');
+ });
+ 
+-control('FM-C51', 'control identifiers are unique — cross-repair control-number collisions fail closed', () => {
++control('FM-C81', 'control identifiers are unique — cross-repair control-number collisions fail closed', () => {
+   const src = fs.readFileSync(path.join(HARNESS, 'positive-controls-journal-producer.mjs'), 'utf8');
+   const ids = [...src.matchAll(/control\('(FM-C\d+)'/g)].map((match) => match[1]);
+   const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
