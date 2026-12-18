@@ -1,14 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-18T11:30:04.166Z)
+# SWARM BOT early warnings — current (2026-12-18T11:35:16.437Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T09:46:21.000Z |
-| warning | noe | idle | 1h 5m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T10:24:21.000Z |
-| critical | pluto | dead | 2h 3m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-18T11:08:17.000Z |
-| warning | security-reviewer | idle | 1h 22m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | cto | idle | 1h 48m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T09:46:21.000Z |
+| warning | noe | idle | 1h 10m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T10:24:21.000Z |
+| critical | pluto | dead | 2h 8m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-18T11:14:53.000Z |
+| warning | security-reviewer | idle | 1h 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T11:13:50.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state

@@ -1145,3 +1145,8 @@
 - CRITICAL: `pluto` entered dead (was idle), age 2h 3m, last activity 2026-12-18T09:26:34.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-18T11:08:17.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-18T11:35:16.437Z
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-18T11:14:53.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-18T11:13:50.000Z; assignment: Independent wave verification; note stale heavy-green caveat
