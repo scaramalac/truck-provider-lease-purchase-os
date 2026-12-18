@@ -1038,3 +1038,6 @@
 ## 2026-12-18T09:55:25.237Z
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-18T10:00:37.478Z
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-18T09:39:43.000Z; assignment: CO baseline/provisional report corrections
