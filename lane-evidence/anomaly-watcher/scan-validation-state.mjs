@@ -69,6 +69,9 @@ export function scanValidationState(ref, context) {
   const scannerViktorCorroboration = readFileAt(ref, 'lane-evidence/viktor/scanner-assurance/DECOUPLING-CORROBORATION.md') || '';
   const pinClaimRestrictionsDraft = readFileAt(ref, 'lane-evidence/noe/pin-claim-restrictions-draft-2026-12-17.md') || '';
   const pinClaimRestrictionsDraftV3 = readFileAt(ref, 'lane-evidence/noe/pin-claim-restrictions-draft-v3-2026-12-18.md') || '';
+  const pinClaimRestrictionsDraftV4 = readFileAt(ref, 'lane-evidence/noe/pin-claim-restrictions-draft-v4-2026-12-18.md') || '';
+  const ratifiedPinRecord = readFileAt(ref, 'lane-evidence/ariel/trigger5-pin-verification-4d5fb191/pin-record.md') || '';
+  const pinRatificationRuling = readFileAt(ref, 'lane-evidence/cto/pin-ratification-and-authority-designation-2026-12-18.md') || '';
   const pinRestrictionsV3PlutoVerification = readFileAt(ref, 'lane-evidence/pluto/pin-restrictions-draft-v3-verification-2026-12-18.md') || '';
   const pinRestrictionsV3SecurityCheck = readFileAt(ref, 'lane-evidence/security-reviewer/pin-restrictions-v3-antidilution-check-2026-12-18.md') || '';
   const pinRestrictionsV3StrongBasis = pinClaimRestrictionsDraftV3.includes('de0028bf') || pinRestrictionsV3PlutoVerification.includes('de0028bfcf4b64a03f1b22e5693b81bdda7c58b2ec037e58083f68939de80aa0');
@@ -130,7 +133,37 @@ export function scanValidationState(ref, context) {
     securityAntiDilution: 'lane-evidence/security-reviewer/pin-restrictions-v3-antidilution-check-2026-12-18.md',
     caveat: 'still a drafting aid, not the operative pin record; status lines require pin-time reconciliation after final gates close'
   });
-  if (scannerAssuranceGateSatisfied && (pinRestrictionsV3Verified || pinClaimRestrictionsDraft.includes('Status: evidence-only drafting aid'))) upsertFinding({
+  const ratifiedPinRestrictionsCarried = ratifiedPinRecord.includes('Pin-cut restriction inventory') && ratifiedPinRecord.includes('product-evidence-dependency-scan') && ratifiedPinRecord.includes('legal-template carrier-fact substitution is production-activation-blocking fast-follow') && ratifiedPinRecord.includes('Full-estate validator inspection and negative-canary execution are deferred') && ratifiedPinRecord.includes('autocrlf=input enforcement verified in the execution record') && pinRatificationRuling.includes('restriction inventory is carried verbatim');
+  if (ratifiedPinRestrictionsCarried) positive('batch-pin-restrictions-carried-into-ratified-pin', 'the ratified pin record carries the pin-mandatory scanner, GM-R3, OBS-1, validator-v4, CRLF/Windows provenance, op14-exclusion, and non-goal restrictions verbatim; CTO explicitly ratified the restriction-inventory gate as satisfied', {
+    pinRecord: 'lane-evidence/ariel/trigger5-pin-verification-4d5fb191/pin-record.md',
+    ratification: 'lane-evidence/cto/pin-ratification-and-authority-designation-2026-12-18.md',
+    boundary: 'pin selection/ratification only; post-pin events can require additive restriction addenda and binding execution remains non-certifying while validator FAIL is open'
+  });
+  const pinRestrictionsV4PostRatificationCurrent = pinClaimRestrictionsDraftV4.includes('Supersedes v3') && pinClaimRestrictionsDraftV4.includes('GM-R3 construction class permanently closed') && pinClaimRestrictionsDraftV4.includes('Binding run 1 completed end-to-end with honest validator FAIL') && pinClaimRestrictionsDraftV4.includes('CRLF provenance restriction') && pinClaimRestrictionsDraftV4.includes('Not a pin record');
+  if (pinRestrictionsV4PostRatificationCurrent) positive('batch-pin-restrictions-v4-post-ratification-draft-consolidated', 'Noe v4 consolidates post-ratification restrictions: permanent GM-R3 construction-class closure, op14 exclusion, CRLF witness requirement, binding-run honest-FAIL status, harness-pinning rerun prerequisite, and CIG-004 negative-evidence boundary', {
+    draft: 'lane-evidence/noe/pin-claim-restrictions-draft-v4-2026-12-18.md',
+    boundary: 'evidence-only drafting aid, not a pin record/certification addendum; no independent anti-dilution review yet'
+  });
+  const postRatificationRestrictionAddendumFiles = listFilesAt(ref, 'lane-evidence').filter((file) => {
+    if (file === 'lane-evidence/noe/pin-claim-restrictions-draft-v4-2026-12-18.md' || file.startsWith('lane-evidence/anomaly-watcher/')) return false;
+    if (!(file.startsWith('lane-evidence/cto/') || file.startsWith('lane-evidence/ariel/'))) return false;
+    const text = readFileAt(ref, file) || '';
+    return /GM-R3 construction class permanently closed|permanent GM-R3/i.test(text) && /Binding run 1|binding run `2b470085`|2b470085/i.test(text) && /pin record|certification record|restriction addendum/i.test(text) && /authoritative|carried|ratif|addendum/i.test(text);
+  });
+  if (pinRestrictionsV4PostRatificationCurrent && !postRatificationRestrictionAddendumFiles.length) upsertFinding({
+    id: 'AW-BATCH-PIN-POST-RATIFICATION-RESTRICTION-ADDENDUM-PENDING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-pin-gap',
+    title: 'post-ratification permanent/binding-run restrictions are consolidated only in Noe draft v4; no authoritative certification-record addendum carries them yet',
+    owner: 'CTO/pin owner / Noe batch coordinators', refs: { integration: ref },
+    evidence: {
+      draft: 'lane-evidence/noe/pin-claim-restrictions-draft-v4-2026-12-18.md',
+      originalPinRecord: 'lane-evidence/ariel/trigger5-pin-verification-4d5fb191/pin-record.md',
+      missingAsAuthoritativeAddendum: ['permanent GM-R3 construction-class closure and exact-tree compensating-control boundary', 'binding run 1 honest FAIL/non-certification status', 'harness pinning plus autocrlf machine-witness rerun prerequisites', 'canonical-name reuse prohibition and fresh identity doctrine', 'CIG-004 permanent negative-evidence boundary'],
+      boundary: 'CTO may tighten but not loosen; this is additive certification-record hygiene, not a reason to rewrite the original pin selection artifact'
+    },
+    recommendedAction: 'Publish an authoritative additive pin/certification-record addendum carrying the post-ratification restrictions verbatim or stricter, or explicitly rule why the existing CTO rulings plus original pin record are already sufficient. Do not treat Noe draft v4 itself as the pin record.'
+  });
+  if (!ratifiedPinRestrictionsCarried && scannerAssuranceGateSatisfied && (pinRestrictionsV3Verified || pinClaimRestrictionsDraft.includes('Status: evidence-only drafting aid'))) upsertFinding({
     id: 'AW-BATCH-PIN-CLAIM-RESTRICTIONS-DRAFT-ONLY',
     class: 'validation-evidence', severity: 'medium', status: 'tracked-batch-candidate',
     title: pinRestrictionsV3Verified ? 'scanner/GM-R3/synthetic/V5 restricted and deferred claims have a verified v3 drafting basis, but the authoritative pin record does not yet exist' : 'scanner/GM-R3 restricted and deferred claims exist only as a draft; final pin record must carry them verbatim or stricter',
@@ -808,4 +841,61 @@ export function scanValidationState(ref, context) {
     },
     recommendedAction: 'Assign a non-implementer second reviewer for the exact post-repair bytes and carry Viktor non-blocking residuals in the batch appendix. Do not use FM output as binding evidence before the governed batch/pin path completes.'
   });
+  const parameterMatrixQualityPath = 'lane-evidence/code-health/parameter-matrix-registration-quality-2026-12-18.md';
+  const parameterMatrixQuality = readFileAt(ref, parameterMatrixQualityPath) || '';
+  const parameterMatrixQualityExact = parameterMatrixQuality.includes('Registration freshness: CLEAN') && parameterMatrixQuality.includes('0 violations') && parameterMatrixQuality.includes('38 unregistered candidates') && parameterMatrixQuality.includes('createMemberUser') && parameterMatrixQuality.includes('doctrine question');
+  if (parameterMatrixQualityExact) positive('parameter-matrix-registration-freshness-clean-completeness-inventory-published', 'code-health empirically verified all 19 Gate-C parameter-matrix registrations are fresh at the post-batch tree with zero violations under stricter v7-WIP semantics, while transparently inventorying 38 unregistered helper candidates and separating strong parameterized-grant gaps from hardcoded-literal cases', {
+    assessment: parameterMatrixQualityPath,
+    boundary: 'freshness cleanliness and inventory quality are process positives; completeness widening remains a doctrine/adjudication question, not automatic proof of a defect in all 38 candidates'
+  });
+  const parameterMatrixDoctrineDispositionFiles = listFilesAt(ref, 'lane-evidence/cto').filter((file) => {
+    const text = readFileAt(ref, file) || '';
+    return /parameter-matrix|arrangement-helper/i.test(text) && /createMemberUser|completeness widening|parameterized-grant|38 unregistered/i.test(text) && /adjudicat|disposition|ratif|scope|defer|require/i.test(text);
+  });
+  if (parameterMatrixQualityExact && !parameterMatrixDoctrineDispositionFiles.length) upsertFinding({
+    id: 'AW-VALIDATION-PARAMETER-MATRIX-COMPLETENESS-DOCTRINAL-GAP',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-adjudication-required',
+    title: 'Gate-C parameter matrix is fresh but has an unresolved completeness doctrine gap for parameterized security-grant arrangement helpers',
+    owner: 'CTO / code-health / Gate-C scanner governance', refs: { integration: ref },
+    evidence: {
+      assessment: parameterMatrixQualityPath,
+      freshness: '0 registration violations across all 19 matrix entries under working-tree v7-WIP semantics; batch-era matrix and helper bytes are internally consistent',
+      inventory: '38 mechanically discovered create*(User|Session|Fixture|Role|Contractor|Arrangement) helper candidates are unregistered',
+      strongCandidates: ['tests/unit/admin-users-cut-conformance.test.ts :: createMemberUser (parameterized roles inserted into user_roles)', 'tests/unit/admin-users-cut-conformance.test.ts :: createActor (parameterized roleCode)', 'tests/unit/admin-users-cut-conformance.test.ts :: createAuthSession (session arrangement helper)'],
+      doctrinalBoundary: 'hardcoded role literals are byte-bound by their files and may be outside current matrix scope; the open question is whether all parameterized permission/role grant flows must register',
+      caveat: 'non-exemplar strong/weak classification is heuristic, and the scanner bytes used were stricter unpublished v7-WIP rather than published scanner bytes'
+    },
+    recommendedAction: 'CTO/Gate-C owners must adjudicate completeness scope explicitly. If widening is required, register the parameterized-grant helpers through emit-matrix-observations.ts with exact bodySha256/call-site pins and independent review; if the original adjudicated surface intentionally excludes them, publish that boundary so future scans do not re-escalate it as ambiguity.'
+  });
+
+  const complianceRelandingV2ReviewPath = 'lane-evidence/compliance/contract-generation-relanding-v2-canon-review-2026-12-18.md';
+  const complianceRelandingV2Review = readFileAt(ref, complianceRelandingV2ReviewPath) || '';
+  const complianceRelandingV2Exact = complianceRelandingV2Review.includes('106/106 checks passed') && complianceRelandingV2Review.includes('PURCH-C2-SCHEDULE') && complianceRelandingV2Review.includes('CGA-R1') && complianceRelandingV2Review.includes('CGA-R2') && complianceRelandingV2Review.includes('V2M-R1') && complianceRelandingV2Review.includes('additive supersession and evidence-integrity PASS');
+  if (complianceRelandingV2Exact) positive('product-relanding-v2-evidence-procedure-independent-review-nonvacuous', 'Compliance independently verified product-engineer re-landing plan v2/probe matrix mechanically: additive supersession correct, malformed artifact preserved but nonoperative, exact hashes valid, zero controlled product/legal surfaces touched, and 106/106 probe checks passed while honestly narrowing the hold to one omitted required probe', {
+    review: complianceRelandingV2ReviewPath,
+    boundary: 'evidence-procedure positive only; Compliance expressly does not authorize re-landing, implementation, legal regeneration, production activation, or closure of C-1/C-2/C-2A/H-0'
+  });
+  const purchC2ScheduleMatrixRepairFiles = listFilesAt(ref, 'lane-evidence/product-engineer').filter((file) => {
+    if (file.startsWith('lane-evidence/anomaly-watcher/')) return false;
+    const text = readFileAt(ref, file) || '';
+    return text.includes('PURCH-C2-SCHEDULE') && /matrixVersion|relanding-probe-matrix-v[2-9]|supersedes?[^\n]{0,160}e931e982deb97db7b58165bdbba0dfc5b553e0b5d38800d21b7fb716377591f8/i.test(text);
+  });
+  if (complianceRelandingV2Exact && !purchC2ScheduleMatrixRepairFiles.length) upsertFinding({
+    id: 'AW-PRODUCT-RELANDING-PLAN-V2-MATRIX-PURCH-C2-SCHEDULE-MISSING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-active-repair',
+    title: 'product-engineer re-landing plan v2 machine matrix omits required lifecycle integration probe PURCH-C2-SCHEDULE',
+    owner: 'product-engineer / Compliance / CTO remediation-plan governance', refs: { integration: ref },
+    evidence: {
+      review: complianceRelandingV2ReviewPath,
+      reviewedPlan: 'lane-evidence/product-engineer/relanding-plan-canon-compliance-v2-2026-12-18.md',
+      reviewedMatrix: 'lane-evidence/product-engineer/relanding-probe-matrix-v1-2026-12-18.json',
+      closedResiduals: ['CGA-R1 malformed UTF-8 no longer operative', 'CGA-R2 additive supersession/evidence preservation correct'],
+      narrowedOpenResidual: 'CGA-R3 materially narrowed but open because the machine matrix omits PURCH-C2-SCHEDULE even though the v2 narrative claims the full base-specification inventory',
+      requiredProbeContent: 'database-backed lifecycle integration evidence that canonical F-ACC purchase schedules are created only when equipment, acquisition evidence, cash price, payment stream, zero residual/finance/purchase option, and exactly two-week deferral all match, with mutation rejection and no schedule/installment rows',
+      nonBlockingObservations: ['U8 lifecycle probes are prose strings rather than stable identifiers', 'some empty rollback/negative/database arrays lack rationale fields', 'controlled-diff surfaces are path classes until execution authorization binds exact files'],
+      authorizationBoundary: 'this is queue-plan correction only; no product-canon re-landing, legal redline/document regeneration, production activation, or canon-compliance defect closure is authorized'
+    },
+    recommendedAction: 'Publish an additive matrix successor binding PURCH-C2-SCHEDULE to deliberate unit ownership with exact database-backed fixture scope, mutation cases, rollback/no-row expectations, controlled-diff surfaces, and machine-readable evidence outputs. Then obtain Compliance/Viktor review before treating the re-landing plan as a complete execution-plan candidate.'
+  });
+
 }

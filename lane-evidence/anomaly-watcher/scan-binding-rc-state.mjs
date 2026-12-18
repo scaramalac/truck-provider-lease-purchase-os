@@ -10,7 +10,7 @@ export function scanBindingRcState(ref, context) {
   const viktorVerification = readFileAt(ref, 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md') || '';
   const seedSource = readFileAt(ref, 'scripts/seed.ts') || '';
   const atlasFiles = listFilesAt(ref, 'lane-evidence/atlas');
-  const reprovisionTranscripts = atlasFiles.filter((file) => /reprovision[-_]transcript|migration[-_]transcript/i.test(file));
+  const reprovisionTranscripts = atlasFiles.filter((file) => /reprovision[-_]transcript|migration[-_]transcript|provisioning[-_]transcript/i.test(file));
   const provisioningRulePresent = ctoAdjudication.includes('reprovision') && ctoAdjudication.includes('complete migration transcript');
   const provisioningDefectCorroborated = viktorVerification.includes('Provisioning freshness FAIL') && viktorVerification.includes('0246+0247');
   const bindingRunProgress = readFileAt(ref, 'lane-evidence/atlas/binding-run-execution-in-progress-2026-12-18.md') || '';
