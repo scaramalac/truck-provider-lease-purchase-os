@@ -1399,3 +1399,11 @@
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-18T14:57:14.221Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-18T14:36:24.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-18T14:34:00.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-18T14:33:36.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `noe` entered idle (was active), age 20m, last activity 2026-12-18T14:36:19.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-18T14:33:35.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `qa-engineer` entered idle (was active), age 23m, last activity 2026-12-18T14:33:37.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
