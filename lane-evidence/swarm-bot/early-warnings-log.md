@@ -1816,3 +1816,13 @@
 - RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-18T21:03:42.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-18T21:34:18.853Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-18T21:11:40.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-18T21:11:11.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-18T21:11:20.000Z; assignment: Independent wave verification; note stale heavy-green caveat

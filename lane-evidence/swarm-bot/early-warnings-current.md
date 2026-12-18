@@ -1,17 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-18T21:28:10.758Z)
+# SWARM BOT early warnings — current (2026-12-18T21:34:18.853Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 23m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-18T21:05:06.000Z |
-| info | arsen | idle | 23m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-18T21:04:58.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-18T21:07:57.000Z |
-| warning | cto | idle | 1h 4m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-18T21:07:58.000Z |
-| critical | pluto | dead | 4h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| critical | security-reviewer | dead | 2h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
-| warning | software-factory | idle | 24m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-18T21:03:42.000Z |
+| warning | cto | idle | 1h 10m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
+| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-18T21:11:40.000Z |
+| critical | pluto | dead | 4h 33m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| warning | pr-shepherd | idle | 23m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-18T21:11:11.000Z |
+| critical | security-reviewer | dead | 2h 18m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T21:11:20.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
