@@ -150,3 +150,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T06:08Z reviewer-claim assignment=composed-tree-0371ee44 lane=pluto status=started scope=independent pre-landing review of staging/batch-assembly-2026-12-18 exact commit 0371ee44c7104d5f5b28020d0f83d249e779ed06.
 
 - 2026-12-18T06:39Z reviewer-complete assignment=composed-tree-0371ee44 lane=pluto verdict=FAIL-do-not-land evidence=staging-0371-composed-tree-independent-review-2026-12-18.md; mechanical composition exact, but exact focused suite 101/102 and op14/Gate-C registry cross-patch failure; no landing authorization.
+
+- 2026-12-18T06:46Z staging-repair-decision-brief status=complete verdict=recommend-A-now-B-fast-follow evidence=staging-repair-disposition-cto-decision-brief-2026-12-18.md; op0+ops1-13 recomposition claim independently verified tree=46765b20378cf3fcbaf4fb3ab54df736eaf2ca1b, 64 files, diff-check 0, focused scratch 102/102; no staging branch writes.
