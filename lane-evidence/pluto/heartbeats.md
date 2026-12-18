@@ -152,3 +152,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T06:39Z reviewer-complete assignment=composed-tree-0371ee44 lane=pluto verdict=FAIL-do-not-land evidence=staging-0371-composed-tree-independent-review-2026-12-18.md; mechanical composition exact, but exact focused suite 101/102 and op14/Gate-C registry cross-patch failure; no landing authorization.
 
 - 2026-12-18T06:46Z staging-repair-decision-brief status=complete verdict=recommend-A-now-B-fast-follow evidence=staging-repair-disposition-cto-decision-brief-2026-12-18.md; op0+ops1-13 recomposition claim independently verified tree=46765b20378cf3fcbaf4fb3ab54df736eaf2ca1b, 64 files, diff-check 0, focused scratch 102/102; no staging branch writes.
+
+- 2026-12-18T06:53Z validator-v4-design-constraints status=complete verdict=nonauthorizing-design-note-published evidence=synthetic-email-validator-v4-design-constraints-2026-12-18.md; oracle rehome+exact registration both required, scanner/helper broadening prohibited, no implementation.
