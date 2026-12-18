@@ -100,3 +100,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T01:56Z cto-brief-v2-delta-verification status=claim lane=pluto assignment=cto-brief-v2-current-bytes-delta-review artifact=lane-evidence/noe/cto-consolidated-decision-brief-v2-2026-12-18.md; claiming before execution per reviewer-claim canon.
 
 - 2026-12-18T02:01Z cto-brief-v2-delta-verification status=complete verdict=PASS evidence=cto-consolidated-decision-brief-v2-delta-verification-2026-12-18.md artifact-sha256=1a51faabd7d55b26ada2ed86aa39b0d984e1c720c3032cd43b2d4f101a70113b; two amendments accurate, no new overstatement, B-1..B-5 closure preserved.
+
+- 2026-12-18T02:06Z gmr3-pin-producer-corroboration-review status=claim lane=pluto assignment=gmr3-pin-producer-corroboration-narrow-factual-review artifact=lane-evidence/noe/gmr3-pin-producer-rationale-corroboration-2026-12-18.md; claiming before execution per reviewer-claim canon.
