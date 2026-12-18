@@ -1,0 +1,212 @@
+{
+ "schema": "ci-doctor/cigate-evidence-schema-v3-implementation/v1",
+ "generatedAt": "2026-12-18T13:53:00Z",
+ "author": "ci-doctor",
+ "status": "implementation-patch-published-for-independent-prelanding-review-not-landed",
+ "implementationAuthorizedForLanding": false,
+ "specification": {
+  "markdown": "lane-evidence/ci-doctor/cigate-evidence-compact-schema-v3-specification-2026-12-18.md",
+  "json": "lane-evidence/ci-doctor/cigate-evidence-compact-schema-v3-specification-2026-12-18.json"
+ },
+ "base": {
+  "implementationWorktree": "C:/Users/scara/lane-work/ci-doctor-v3-work",
+  "implementationHead": "a1411f505d59ab9cb980f24b0c7443542693cec9",
+  "publicationCanonTip": "4c224e21",
+  "targetFilesChangedBetweenImplementationHeadAndPublicationTip": 0,
+  "tipApplyCheck": "pass",
+  "postApplyBytesMatchImplementationWorktree": true
+ },
+ "patch": {
+  "path": "lane-evidence/ci-doctor/cigate-evidence-schema-v3-implementation-v1.patch",
+  "sha256": "dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20",
+  "bytes": 65852,
+  "crBytes": 0,
+  "nulBytes": 0,
+  "diffstat": { "files": 9, "insertions": 733, "deletions": 70 },
+  "fileInventory": [
+   {
+    "file": "lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs",
+    "baseGitBlob": "af487df9a152065162fdf9d9e21097f3e9f9aa80",
+    "patchedGitBlob": "9a34b58d6129d2d142c851c5692016f41016806d",
+    "patchedSha256": "d8539491fd002594dd1288f35eb8c4eaec43c815a7f7e90f7a92b6fdeb04deec",
+    "baseBytes": 13426,
+    "patchedBytes": 13484
+   },
+   {
+    "file": "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs",
+    "baseGitBlob": "f48568728bde43adeabb80e36218fbb972ddc02c",
+    "patchedGitBlob": "695f6cceced550703326b4212b6581ad627fb8d3",
+    "patchedSha256": "ffad3dc17687f086051766a3328a4c782fb77df40fbb85e9343fbc2dc07ac9ae",
+    "baseBytes": 38798,
+    "patchedBytes": 50138
+   },
+   {
+    "file": "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs",
+    "baseGitBlob": "127c153ea649c7c434f0434ad846a6b863ecab4b",
+    "patchedGitBlob": "13e5936ff12df6f2c2be881879238e4602a50927",
+    "patchedSha256": "2177da5dc78b915bd725053b2375f06870ebfd351b47c9c5219bdc7c2cd286ee",
+    "baseBytes": 37761,
+    "patchedBytes": 41684
+   },
+   {
+    "file": "lib/phase12-ci-gate-evidence.ts",
+    "baseGitBlob": "8c0151ceb63d39bdca338b1be21a43e900a07e74",
+    "patchedGitBlob": "1acebf9f525f02f973c4c7f47c94264e215d33d4",
+    "patchedSha256": "986db348fc12d85ce6b8a00d5c610a562b255b847c4cce85662529bb9952df1a",
+    "baseBytes": 25069,
+    "patchedBytes": 32980
+   },
+   {
+    "file": "lib/rc-g24-uat-rollup.ts",
+    "baseGitBlob": "3bef4feab9e7bb1d279cba2ad88a063dd827bb80",
+    "patchedGitBlob": "fae089cb7c3e9ab24f8a16a027f796f612eae751",
+    "patchedSha256": "e3ba97de82e24823bbc03fdbe8e22ee91f4e8426fabec2f61bf130dc52767369",
+    "baseBytes": 76108,
+    "patchedBytes": 77230
+   },
+   {
+    "file": "scripts/assemble-rc-g24-uat-rollup.mjs",
+    "baseGitBlob": "9e7136fcc06c6a9a9bd073768aaae00530800404",
+    "patchedGitBlob": "c7a0c3d6c9bc88de725cab8f1fef061314077b68",
+    "patchedSha256": "5c2c56a47fd35ff9f135ac22dd02fb3a0eee74a762502d600ab89d82a8a13fa2",
+    "baseBytes": 18333,
+    "patchedBytes": 18827
+   },
+   {
+    "file": "scripts/validate-phase12-ci-gate-evidence.ts",
+    "baseGitBlob": "ca831dd8e1c583c6e4c4ad4a20e664b8cf7dba61",
+    "patchedGitBlob": "a861e95a41d08918e809694c5922b9fdd2d8a584",
+    "patchedSha256": "3675331b8099f4a3bc10003c23b045c1ff508f3b4c49718857a35268e60a4cca",
+    "baseBytes": 17610,
+    "patchedBytes": 17752
+   },
+   {
+    "file": "tests/unit/phase12-ci-gate-evidence.test.ts",
+    "baseGitBlob": "db7de122a96a6d6d5b206722d20cc4027e66e5a7",
+    "patchedGitBlob": "a3646aaa9f8d3b01e3b898aae7a49cd17b0b1dbb",
+    "patchedSha256": "ac04db33479dbf58539446bd40a01d5fac57aac8eedb0ef25c28758b18dd16a7",
+    "baseBytes": 26935,
+    "patchedBytes": 36796
+   },
+   {
+    "file": "tests/unit/rc-g24-uat-rollup.test.ts",
+    "baseGitBlob": "7ef1b1a91d9358e8312d065a3df91db00cbbd5d2",
+    "patchedGitBlob": "07c2ef2dd3c1f0e8019269e04d22c637c4238c9f",
+    "patchedSha256": "fbfe9c68fa8c69507387f7b82b5fbd7c4e20d38ad831ae8feed5239655d8dc7c",
+    "baseBytes": 62575,
+    "patchedBytes": 66976
+   }
+  ]
+ },
+ "validation": {
+  "logPath": "lane-evidence/ci-doctor/cigate-evidence-schema-v3-implementation-validation-2026-12-18.txt",
+  "logSha256": "f1e140351f694b064269c126839284fda4b8275daa54887cc29125a774c17f22",
+  "logBytes": 6731,
+  "vitest": {
+   "command": "npx vitest run tests/unit/phase12-ci-gate-evidence.test.ts tests/unit/rc-g24-uat-rollup.test.ts --reporter=dot",
+   "exit": 0,
+   "testFilesPassed": 2,
+   "testsPassed": 100,
+   "testsTotal": 100
+  },
+  "tscNoEmit": { "exit": 0, "stdoutStderrEmpty": true },
+  "eslintChangedFiles": { "exit": 0, "stdoutStderrEmpty": true },
+  "producerPositiveControls": {
+   "exit": 0,
+   "passed": 44,
+   "total": 44,
+   "newControls": [
+    "FM-C36 legacy v2.1 refusal",
+    "FM-C37 noncanonical byte refusal",
+    "FM-C38 over-policy refusal with byte/limit/schema/pin detail",
+    "FM-C39 exact pin binding",
+    "FM-C40 byte-copy emission path",
+    "FM-C41 full success exact byte copy",
+    "FM-C42 one-byte trailing-newline canonicality mutation refusal",
+    "FM-C43 budget constant drift guard",
+    "FM-C44 cumulativeDiffFiles inflation refusal"
+   ]
+  },
+  "patchApplication": {
+   "checkedAgainstCanonTip": "4c224e21",
+   "gitApplyCheckExit": 0,
+   "gitApplyExit": 0,
+   "allNinePostapplyFilesMatchImplementationWorktree": true
+  }
+ },
+ "oracles": {
+  "sizeBoundary": {
+   "exactly500000Bytes": "accepted by size control",
+   "exactly500001Bytes": "refused"
+  },
+  "run1CumulativeRemovalSpecificationOracle": {
+   "sourceArtifact": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+   "sourceBytes": 570849,
+   "sourceSha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+   "indent1BytesAfterCumulativeRemoval": 352893,
+   "policyHeadroomBytes": 147107
+  },
+  "strictV3RelabeledRun1ShapedMember": {
+   "bytes": 352889,
+   "sha256": "d1a072326abc80cb1c498b99c32284d5c66b04e6b65ebc2d0dec62c433e8f7dc",
+   "policyHeadroomBytes": 147111,
+   "parsePhase12CiGateArtifact": "pass"
+  },
+  "scratchScannerRehearsal": {
+   "positiveExit": 0,
+   "positiveStdout": "evidence-artifact size scan passed: 0 oversize evidence artifact(s) inspected, 1 tracked files enumerated",
+   "negativeBytes": 500001,
+   "negativeSha256": "68cf877fade92f91e635704e3ad68f76a23a34d52484f9094de833125e87cb84",
+   "negativeExit": 1,
+   "negativeFinding": "oversize-raw-evidence"
+  }
+ },
+ "specificationControlMatrix": {
+  "historicalV21Compatibility": "pass",
+  "v3SemanticEquivalence": "pass",
+  "antiInflationRejection": "pass",
+  "exactShapeRejection": "pass",
+  "skipAuthorityFailClosed": "pass-at-artifact-boundary",
+  "noHeavyLinkPayloadGrowth": "pass",
+  "deterministicPaths": "pass",
+  "provenanceConsistencyBothDirections": "pass",
+  "unknownVersionClosure": "pass",
+  "sizeBoundary": "pass",
+  "run1ShapedSizeOracle": "pass",
+  "byteIdentity": "pass-with-disclosed-preinput-mutation-boundary",
+  "atomicRefusal": "pass",
+  "rollupSchemaTranscriptionEquality": "pass",
+  "scannerRehearsal": "pass",
+  "independentReview": "pending-required-before-landing"
+ },
+ "truthfulBoundaries": [
+  "352893-byte oracle is cumulative-removal-only exactly as specified; full v3 relabeling measures 352889 bytes",
+  "run-1 transformed object is a size morphology oracle, not certification evidence; historical CIG-004 semantic defect remains separately adjudicated",
+  "byte-copying prevents producer transformation but cannot detect semantically valid pre-input mutation without an independent hash/provenance witness",
+  "adversarial-probes.json intentionally unchanged because it is direct evaluator input rather than a versioned artifact fixture",
+  "v3 does not clear the immutable run-1 oversize artifact or dispose the exact-object exception question",
+  "no CIG-004 merge-push diff semantics repair included",
+  "no self-landing; independent prelanding review required"
+ ],
+ "fleetMonitorAtPublication": {
+  "emitterV6": "repair exists; fresh non-repairer exact-byte review pending in fleet record; run-2 remains blocked",
+  "evidenceScanGovernance": "no CTO exact-object exception disposition found through 4c224e21; historical scan red unchanged",
+  "ctoCanonRead": [
+   "binding-run1-findings-adjudication-2026-12-18.md",
+   "emitter-recursion-termination-ruling-2026-12-18.md",
+   "emitter-v6-reauthorization-2026-12-18.md",
+   "v6-sequencing-adjudication-2026-12-18.md",
+   "gmr3-unsatisfiability-cig004-adjudication-2026-12-18.md",
+   "scanner-boundary-and-freeze-scope-ruling-2026-12-17.md",
+   "lane-evidence-additivity-clarification-2026-12-18.md"
+  ]
+ },
+ "nonAuthorizations": [
+  "no landing",
+  "no batch assembly",
+  "no evidence mutation",
+  "no exact-object exception approval",
+  "no CIG-004 semantic decision",
+  "no run-2 authorization"
+ ]
+}
