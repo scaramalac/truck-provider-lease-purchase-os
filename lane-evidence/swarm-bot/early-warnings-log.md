@@ -1056,3 +1056,7 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-18T10:16:21.459Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-18T09:55:37.000Z; assignment: Merge-train regression watch
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-18T09:55:57.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
