@@ -1,11 +1,13 @@
 # [ARIEL] Reproduction manifest — 2026-12-17
 
-Generated `2026-12-17T18:40:24Z` at local HEAD `47cd2b11733331df4e0d6d3915704aa773080e90`; revised `2026-12-17T19:32Z` while canon was `bea686d4061f6456f8ffff29ff735dd6f089bcb5` (evidence-only descendants may exist remotely). This manifest covers static evidence artifacts only; heartbeat files are intentionally excluded because they are append-only operational state. No artifact here certifies the batch/pin/binding run.
+Generated `2026-12-17T18:40:24Z` at local HEAD `47cd2b11733331df4e0d6d3915704aa773080e90`; revised `2026-12-18T04:47Z` while canon was `d4660374b4f3114d58532b5c45377ebafc8c0631` (evidence-only descendants may exist remotely). This manifest covers static evidence artifacts only; heartbeat files are intentionally excluded because they are append-only operational state. No artifact here certifies the batch/pin/binding run.
 
 Hashes below are sha256 of **canonical git index blob bytes**, not Windows working-copy bytes. This avoids the observed CRLF checkout hazard: after the first publication, Git materialized several artifact files with CRLF in the working copy while their canonical blobs remained LF. After publication, verify with `git show <evidence-commit>:<path> | sha256sum`.
 
 | Artifact | canonical blob sha256 | blob bytes | CR bytes |
 |---|---:|---:|---:|
+| `batch-assembly-trigger-watch-2026-12-18.md` | `9828a27df5726a98605be990f1361e7ff52a36dbd114183f8f47e4f1a23644db` | 7807 | 0 |
+| `batch-ref-scan-2026-12-18.txt` | `7a5964e7b7e9f10d611c5c8c00325e9709bfdb99e73c2102aa2cfdfd9b9fd904` | 466 | 0 |
 | `cicn-endtoend-shape-repro-2026-12-17.log` | `2fd31e42d439813211087c0a5664e81e067351fcc193c93fcceef11bacc8a21b` | 433 | 0 |
 | `containment-positive-controls-2026-12-17.log` | `a428eaba90eddfe9d56c6f44bb6149cd977d1ee279a963e4ed69ae904ef4ff79` | 695 | 0 |
 | `db-environment-probe-2026-12-17.txt` | `76a099c2c1639ef03ebe6f626c7dcf10e4617902cd79a1f735e5fcd4360ff368` | 1829 | 0 |
@@ -24,7 +26,7 @@ Hashes below are sha256 of **canonical git index blob bytes**, not Windows worki
 | `npm-ls-status-2026-12-17.txt` | `f32c534ffb9deb85a1d3362fb22f1ad747711422ea9319f18d564957134d1829` | 14 | 0 |
 | `synthetic-pdf-check-2026-12-17.log` | `581cde0d5a94ff645432c9ef31644021abe5b8430b281bea3f0b48805cc0771e` | 82 | 0 |
 | `scanner-assurance-trigger-readiness-2026-12-17.md` | `ffbba3ea402bfab6e5260ccbad0aa349693454bdf1d28b3a3f5cdbab6ce55631` | 7042 | 0 |
-| `trigger-prestage-checklist-2026-12-17.md` | `2d4d30f32655f9dbd1d5e53f7124322dd682c2d2ba358daf5454e0012cb74aba` | 14689 | 0 |
+| `trigger-prestage-checklist-2026-12-17.md` | `e2a4d9e308f600331b9718f619e37463c359a75cfc9dc2bd03d4199c0bf28bdf` | 16617 | 0 |
 | `typecheck-2026-12-17.log` | `facc8715c324be6b844c7ce6f212b9a9a094b6e16ba947faf8356f192f01471e` | 68 | 0 |
 | `uat-harness-scan-2026-12-17.log` | `773c88e80db3edf0b59a652a24990c8e6f3dcca70d89ef46401bc3fd954ffc07` | 335 | 0 |
 
@@ -45,7 +47,7 @@ node lane-evidence/atlas/uat-execution/harness/positive-controls-containment.mjs
 npm ls --depth=0
 ```
 
-Environment probes are documented in `environment-prestage-2026-12-17.md`, `db-environment-probe-2026-12-17.txt`, and `execution-path-static-readiness-2026-12-17.md`; scanner-assurance gate collation is documented in `scanner-assurance-trigger-readiness-2026-12-17.md`; token-bearing GitHub probes must keep credentials in shell memory only and must not write token values to artifacts.
+Environment probes are documented in `environment-prestage-2026-12-17.md`, `db-environment-probe-2026-12-17.txt`, and `execution-path-static-readiness-2026-12-17.md`; scanner-assurance gate collation is documented in `scanner-assurance-trigger-readiness-2026-12-17.md`; current assembly-hold/trigger state is documented in `batch-assembly-trigger-watch-2026-12-18.md` and `batch-ref-scan-2026-12-18.txt`; token-bearing GitHub probes must keep credentials in shell memory only and must not write token values to artifacts.
 
 ## Current honest result summary
 

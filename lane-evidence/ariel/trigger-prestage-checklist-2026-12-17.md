@@ -1,6 +1,6 @@
 # [ARIEL] TRIGGER 1-6 pre-staged verification checklist — 2026-12-17
 
-**Status: ARMED AS CHECKLIST; no trigger has fired in this lane and no checklist item is marked PASS by implication.** This is a derived operator aid, not canon. Authoritative sources at preparation time:
+**Status: ARMED AS CHECKLIST; no trigger has fired in this lane and no checklist item is marked PASS by implication.** This is a derived operator aid, not canon. Revised 2026-12-18 at canon `d4660374b4f3114d58532b5c45377ebafc8c0631`; assembly is explicitly held pending OBS-1/legal-template disposition and a separate CTO assembly-window opening. Authoritative/current sources:
 
 | Source | git-blob-content sha256 |
 |---|---|
@@ -8,6 +8,11 @@
 | `lane-evidence/viktor/BINDING-PROTOCOL-ADOPTION.md` | `3a062e1b650f46b1058d7bb8dd18d011f8176d49092beb35f7c014e0d9c99adc` |
 | `lane-evidence/atlas/uat-execution/harness/README.md` | `11ee49746182f4aaf1685ececc958dc9d8a05f692ba6c215dfe17e23adc9b456` |
 | `lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md` | `4300956f41105383479c27061a07da6cd8008db7373d33b8b44540f56afe4484` |
+| `lane-evidence/noe/batch-assembly-runbook-v2-2026-12-18.md` | `9df8037541a4e6faddca4b5b1fee6cb19f0cff21f1268f170b4e6724ca845ea1` |
+| `lane-evidence/pluto/batch-operation-manifest-draft-v1-2026-12-18.json` | `49e04f7a3f0ab9706a3a056f269aca87b6fe3ea0f37a0691d44427dc49be3a1d` |
+| `lane-evidence/pluto/staging-artifact-inventory-schema-specification-2026-12-18.md` | `f48191af4aa065fb053dbc9edce965ddb9909668e8d8d7ec945c1298eee2c415` |
+| `lane-evidence/noe/release-tester-assembly-hold-2026-12-18.md` | `3176f8540b118475890c1d41c325fa52ddb7e7f844142bfca904e76a92280a4d` |
+| `lane-evidence/noe/pin-claim-restrictions-draft-v3-2026-12-18.md` | `de0028bfcf4b64a03f1b22e5693b81bdda7c58b2ec037e58083f68939de80aa0` |
 
 Standing rules inherited from canon: use git blob bytes for hash comparisons; never trust a green-checkmark without job-level execution evidence; silent non-execution is failure/inconclusive, never pass; rehearsal/provenance artifacts never substitute into the binding chain; a missing capability is recorded as unexecuted.
 
@@ -30,12 +35,12 @@ Preloaded mechanical facts: Node/npm present; PostgreSQL 16.16 client/server acc
 
 | ID | Check | Mechanical command / evidence required | Status |
 |---|---|---|---|
-| T1.0 | Scanner-decoupling assurance precondition (management-directive amendment) | if scanner is decoupled, require published hash-bound Pluto primary + Viktor independent assurance before assembly: affected security/financial claims determined, compensating assurance evaluated, restricted/deferred claims explicitly named for pin record, fast-follow non-regression path assessed. Absence = assembly blocker. Canon status at 39f5b104: evidence present and coordinator gate-cleared, but not landing authorization | evidence-present; re-check at trigger |
+| T1.0 | Scanner-decoupling assurance precondition (management-directive amendment) | if scanner is decoupled, require published hash-bound Pluto primary + Viktor independent assurance before assembly: affected security/financial claims determined, compensating assurance evaluated, restricted/deferred claims explicitly named for pin record, fast-follow non-regression path assessed. Absence = assembly blocker. Scanner assurance itself is present/cleared, but 2026-12-18 canon adds two separate hard gates: explicit CTO OBS-1/legal-template disposition and a subsequent explicit CTO assembly-window opening. Release Tester hold `3176f854...` prohibits staging writes until both exist | evidence-present; assembly still held |
 | T1.1 | Identify exact staging commit/tree | `git fetch origin`; `git rev-parse "$STAGING" "$STAGING^{tree}"`; record both | armed |
-| T1.2 | Diff composition vs frozen manifest | `git diff --name-status "$INTEGRATION...$STAGING"` and `git diff --stat "$INTEGRATION...$STAGING"`; itemize every file against final manifest, nothing extra/dropped silently | armed |
-| T1.3 | Verify every patch artifact hash as blob bytes | for in-git artifacts: `git show <ref>:<artifact-path> | sha256sum`; compare exact manifest sha256; never use Windows working-copy bytes | armed |
+| T1.2 | Diff composition vs frozen manifest | `git diff --name-status "$INTEGRATION...$STAGING"` and `git diff --stat "$INTEGRATION...$STAGING"`; itemize every file against final manifest/runbook v2 + operation manifest + inventory schema, nothing extra/dropped silently. Current ratified input implies op0 byte restore plus ops1-14 unless superseded by explicit final scope | armed |
+| T1.3 | Verify every patch artifact hash as blob bytes | for in-git artifacts: `git show <ref>:<artifact-path> | sha256sum`; compare exact final manifest sha256; never use Windows working-copy bytes. Require op14 validator-v3 presence/absence to match the final CTO scope exactly; current ruling includes sha256 `05532a17fb3321a23062c7ce1914082f4598ffb6e6202757ce63d90d139cf16e` | armed |
 | T1.4 | Patch-application byte verification | scratch-reapply patch artifacts to exact base or audit assembler transcript hash-by-hash; store transcript/log sha256 | armed |
-| T1.5 | Gate-C byte restore | `git show "$STAGING":docs/evidence/gate-c-final-zero-count-scan.json | sha256sum` MUST equal `dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5` | armed |
+| T1.5 | Gate-C byte restore | `git show "$STAGING":docs/evidence/gate-c-final-zero-count-scan.json | sha256sum` MUST equal `dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5`; byte count `4,558,301`; blob id `d659bd5ae3d75a709a676b7e34f2fa364ed91e72`; no regeneration/CRLF mutation | armed |
 | T1.6 | Grandfathered artifact mutation scan | `git diff --name-only "$INTEGRATION..$STAGING" -- docs/evidence/`; expected only the byte-restored artifact | armed |
 | T1.7 | Freeze-scope lexical review of staging diff | enumerate `app/ lib/ db/ tests/ scripts/ docs/evidence/` paths and classify against manifest; docs certification-assertion heuristic applied if docs appear | armed |
 
@@ -101,7 +106,7 @@ Required output: run/job matrix with exact URLs, run ids, step conclusions, evid
 | T5.5 | Zero open undisposed freeze violations | review anomaly-watcher/CTO/pat canon at pin; any unresolved product-surface landing after freeze = blocker | armed |
 | T5.6 | Migration count/head | `git ls-tree -r --name-only "$PIN" db/migrations | grep '\.sql$' | wc -l`; compare migration manifest/head and transcript later at provisioning | armed |
 | T5.7 | LF canonicality | migration SQL blob bytes must be canonical LF; certification surfaces fail closed on lone-CR/mixed endings per CTO migration-LF doctrine | armed |
-| T5.8 | Pin-record claim restrictions | independently corroborate assurance-analysis completeness and verify every restricted/deferred certification claim is honestly named in the pin record; unresolved scanner/security capability must never be represented as fully certified. Mandatory scanner/GM-R3/V5-oracle restriction basis now exists in Noe draft + CTO `710ead1b`; actual pin record still required | armed; pin pending |
+| T5.8 | Pin-record claim restrictions | independently corroborate assurance-analysis completeness and verify every restricted/deferred certification claim is honestly named in the pin record; unresolved scanner/security capability must never be represented as fully certified. Mandatory scanner/GM-R3/V5-oracle restriction basis exists in Noe draft v3 + CTO rulings, but v3 predates later GM-R3/validator/synthetic dispositions. Verify final pin against then-current CTO rulings and any pin-time v4/final integration pass, not v3 text alone; actual pin record still required | armed; pin pending |
 
 ## TRIGGER 6 — binding run artifacts
 
@@ -109,14 +114,14 @@ Required output: run/job matrix with exact URLs, run ids, step conclusions, evid
 |---|---|---|---|
 | T6.1 | Fresh provisioning at pin | journal machine witnesses: db absent before create, started/migrationStarted/migrationFinished/seedFinished marks, db present after; complete migration/seed transcript artifacts preserved | armed |
 | T6.2 | Canonical-name freshness | `UAT_RUN_ID` minted once; db/output names include pin8+runtag12; no retry reuses a prior canonical name | armed |
-| T6.3 | Consumer acceptance of canonical identity | live harness preflight must accept generated db name compositionally (pin8 == `UAT_RC_SHA.slice(0,8)`, runtag12 == hyphen-stripped run id prefix). Original CI-CN-1 harness closure is second-lane PASSed by Arman `bfeae1fa`; re-verify exact final landed bytes. ARMAN-CN-4 rollup compositional repair remains separately gated for second independent PASS at canon time | armed |
+| T6.3 | Consumer acceptance of canonical identity | live harness preflight must accept generated db name compositionally (pin8 == `UAT_RC_SHA.slice(0,8)`, runtag12 == hyphen-stripped run id prefix). Original CI-CN-1 harness closure is second-lane PASSed by Arman `bfeae1fa`; re-verify exact final landed bytes. ARMAN-CN-4 rollup compositional repair has patch-level dual PASS (`14488a0f` + `4b52bd16`) but still requires composed exact-tree validation on final bytes | armed |
 | T6.4 | Path-domain containment | probe absolute POSIX, Windows drive-letter, relative, dot segments/trailing slash; inside-repo and relative roots must refuse/canonicalize safely. Original CI-CN-2/3 drive-letter/relative closure is second-lane PASSed by Arman `bfeae1fa`; re-verify exact final landed bytes before reliance | armed |
 | T6.5 | EG canon inputs exact | `node lane-evidence/atlas/uat-execution/harness/gen-eg-inputs.mjs --check` must exit 0. Current baseline fails only on one trailing LF byte in `eg-meta.json`; do not wave | armed |
 | T6.6 | Emitter lineage | every artifact emitted by post-repair machinery; producer/validator bytes hash-verified against reviewed-and-landed bytes, never lane-local edits | armed |
 | T6.7 | Validator independence | validating lane/codepath differs from producing lane; validator identity and hash recorded | armed |
 | T6.8 | Independent artifact hash recompute | `sha256sum` every binder artifact independently; compare manifest values using LF-canonical blob bytes | armed |
 | T6.9 | Ordered UAT/G12-last | verify execution journal/order: `g11 -> chain complete -> decline -> suspend-then-consent -> g00-g03 -> eg-all -> contractor probes -> g14 -> g12 LAST` per current operator checklist; disbursement collision probes executed in binding environment with witnesses | armed |
-| T6.10 | Synthetic-email canary | zero non-`@example.invalid` addresses in synthetic estate, including owner; no exemptions | armed |
+| T6.10 | Synthetic-email canary | zero non-`@example.invalid` addresses in synthetic estate, including owner; no exemptions unless CTO explicitly adjudicates the OBS-1 legal-template carrier-identity question. Unadjudicated `info@truckprovider.com` in legal-template estate content is a blocker/restriction, never silently waived | armed |
 | T6.11 | Rehearsal-substitution flags | any artifact tracing to pre-pin rehearsal, pre-repair emitters, or lane-local DB is non-binding; provenance-only labels mandatory | armed |
 | T6.12 | Waiver-decision soundness | enumerate every exercised waiver/exemption; each must cite a CTO canon adjudication. Unadjudicated waiver = binding defect | armed |
 | T6.13 | Server/build/environment attestation | exact commit, clean tree, loopback-only server, controlled credential absence, build ID/readiness matching, APP_ENV nonproduction; captured by machine witness, not operator prose | armed |
