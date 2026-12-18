@@ -1,10 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-18T07:01:41.922Z)
+# SWARM BOT early warnings — current (2026-12-18T07:08:21.638Z)
 
-Fleet alerts: **0**; lane alerts: **1**; freeze alerts: **18**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **18**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | security-reviewer | idle | 24m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T06:37:37.000Z |
+| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T06:45:00.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-18T06:48:03.000Z |
+| warning | security-reviewer | idle | 30m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T06:37:37.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-18T06:47:16.000Z |
 
 ## Freeze-window warnings
 - **critical** 4325b7e landed on a frozen product surface after HARD FREEZE with no exemption channel: harden generation test fixtures against shared-contractor lifecycle pollution

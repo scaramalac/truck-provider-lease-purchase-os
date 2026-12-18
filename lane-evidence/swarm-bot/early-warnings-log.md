@@ -870,3 +870,8 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-18T06:37:37.000Z; assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-18T07:08:21.638Z
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-18T06:45:00.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-18T06:48:03.000Z; assignment: unknown
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-18T06:47:16.000Z; assignment: unknown
