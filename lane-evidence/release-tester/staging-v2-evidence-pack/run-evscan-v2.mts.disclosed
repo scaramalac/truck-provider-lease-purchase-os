@@ -1,0 +1,12 @@
+// Out-of-tree exact-semantics runner for evidence-dependency-scan on staging v2 bytes.
+import { scanTreeForEvidenceDependencies, CERTIFICATION_EVIDENCE_CONSUMERS } from '../release-tester-staging-v2/scripts/evidence-dependency-scan.ts';
+const root = 'C:/Users/scara/lane-work/release-tester-staging-v2';
+const findings = scanTreeForEvidenceDependencies(root);
+const result = {
+  schema: 'product-evidence-dependency-scan/v2',
+  findingCount: findings.length,
+  findings,
+  allowlistedCertificationConsumers: [...CERTIFICATION_EVIDENCE_CONSUMERS.entries()].map(([file, justification]) => ({ file, justification }))
+};
+console.log(JSON.stringify(result, null, 2));
+if (findings.length > 0) process.exit(1);
