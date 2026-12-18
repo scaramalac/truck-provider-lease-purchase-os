@@ -148,6 +148,8 @@ Do not land all eight automatically. Telematics and canonical events are the mos
 | attributed-event detail, `app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx:40-43` | org + contractor + optional driver order occurred_at desc limit 20 | exact subject/time shape at `db/migrations/0098_performance_intelligence_foundation.sql:758` | **covered** |
 | protected availability count, `app/portal/performance/page.tsx:33` | org + contractor + scoring treatment | contractor-leading availability index helps but treatment is residual | **mostly covered at contractor scale** |
 
+**Measurement closure 2026-12-18:** `performance-detail-pages-measurement-2026-12-18.md` measured all eight detail queries and the analytics ancillary feeds with exact production texts under runtime RLS: detail serial wall 12.6-15.7ms total, every query 0.0-1.8ms. Static gaps measured-negative — subject-scoped queries are cheap regardless of secondary indexes. **No detail-evidence indexes warranted; the narrow index shapes sketched below are unnecessary.** The nullsafe-driver history wart is confirmed correctness/semantics-only (0.8ms). Performance-domain read inventory now complete.
+
 **Design direction:** these are not the first batch. If measurement shows meaningful detail-page cost, prefer narrow subject recency indexes:
 
 ```sql
