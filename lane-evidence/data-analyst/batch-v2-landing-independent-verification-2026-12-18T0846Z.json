@@ -1,0 +1,127 @@
+{
+  "schema": "data-analyst/batch-v2-landing-postverification/v1",
+  "generatedAtUtc": "2026-12-18T08:46:26Z",
+  "analysisRefs": {
+    "localMeasurementRef": "67abcae4c4f72b897862307408710a189fa10e05",
+    "originIntegrationRefAtScan": "338df65f1d9217dc7fba1da718d0dd5dff79475c",
+    "canonCorrectionRefAtSupplement": "8c16056072a58a5b0e982262e14a9b3f81fec19c"
+  },
+  "merge": {
+    "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "tree": "44b340e59e16953c88a8c7ae01603b7ad1d71e33",
+    "parents": [
+      "5f6c2b4bd5ba2a375a8c55e1b8e0a2e83f047895",
+      "ecd594c6ca0aad15d6fb74d6707d61d2261d57d6"
+    ],
+    "expectedParents": [
+      "5f6c2b4bd5ba2a375a8c55e1b8e0a2e83f047895",
+      "ecd594c6ca0aad15d6fb74d6707d61d2261d57d6"
+    ],
+    "parentsExact": true,
+    "expectedTree": "44b340e59e16953c88a8c7ae01603b7ad1d71e33",
+    "treeExact": true,
+    "firstParentDiffFileCount": 64,
+    "remoteStagingHead": "ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+    "remoteStagingHeadStillReviewed": true
+  },
+  "independentGitChecks": {
+    "reviewedStagingToLandedProductSurfaceDiffFiles": [],
+    "reviewedStagingToLandedProductSurfaceDiffEmpty": true,
+    "reviewedStagingToLandedNonLaneEvidenceDriftFiles": [
+      "docs/ARCHITECTURE-CURRENT-STATE.md",
+      "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+      "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"
+    ],
+    "reviewedStagingToLandedNonLaneEvidenceDriftCount": 3,
+    "firstParentToMergeNonLaneEvidenceFileCount": 64,
+    "mergeIsDescendantOfReviewedStaging": true
+  },
+  "githubActionsAtQuery": {
+    "successfulQueryAtUtc": "2026-12-18T08:44:50Z",
+    "runs": [
+      {
+        "id": 50256871281,
+        "name": "evidence-scan",
+        "status": "completed",
+        "conclusion": "success",
+        "createdAt": "2026-12-18T08:26:57Z",
+        "updatedAt": "2026-12-18T08:27:59Z",
+        "url": "https://github.com/scaramalac/truck-provider-lease-purchase-os/actions/runs/50256871281",
+        "jobs": [
+          {
+            "id": 155005709966,
+            "name": "scan",
+            "status": "completed",
+            "conclusion": "success",
+            "startedAt": "2026-12-18T08:27:23Z",
+            "completedAt": "2026-12-18T08:27:58Z"
+          }
+        ]
+      },
+      {
+        "id": 50256871146,
+        "name": "ci",
+        "status": "in_progress",
+        "conclusion": null,
+        "createdAt": "2026-12-18T08:26:57Z",
+        "updatedAt": "2026-12-18T08:27:24Z",
+        "url": "https://github.com/scaramalac/truck-provider-lease-purchase-os/actions/runs/50256871146",
+        "jobs": [
+          {
+            "id": 155005545518,
+            "name": "changes",
+            "status": "completed",
+            "conclusion": "success",
+            "startedAt": "2026-12-18T08:27:05Z",
+            "completedAt": "2026-12-18T08:27:17Z"
+          },
+          {
+            "id": 155005715488,
+            "name": "validate",
+            "status": "in_progress",
+            "conclusion": null,
+            "startedAt": "2026-12-18T08:27:23Z",
+            "completedAt": null
+          }
+        ]
+      }
+    ],
+    "laterRefreshAtUtc": "2026-12-18T08:46:26Z",
+    "laterRefreshError": "GitHub API unauthenticated rate limit exceeded; no contrary status observed",
+    "interpretation": "At the successful 08:44:50Z query, ci validate was still in progress and evidence-scan had completed success. No heavy-validation conclusion is inferred from in-progress status."
+  },
+  "authorityDesignationScan": {
+    "matchingPathsAtOrigin": [
+      "lane-evidence/noe/cto-landed-authority-designation-request-2026-12-18.md"
+    ],
+    "machineReadableCtoDesignationArtifactPresent": false,
+    "note": "lane-evidence/noe/cto-landed-authority-designation-request-2026-12-18.md is a request, not the requested CTO designation artifact",
+    "scanRef": "87590f3e1e22285d932858fe509579b7ed5b4674",
+    "matchingPathsAtScanRef": [
+      "lane-evidence/noe/cto-landed-authority-designation-request-2026-12-18.md"
+    ]
+  },
+  "post0846CanonResolution": {
+    "trigger4HeavyValidation": {
+      "status": "PASS reported and independently verified in integration canon",
+      "arielVerificationCommit": "4e897ea3ac8b0dcfc73fd5a727756048839fe039",
+      "alvaVerificationCommit": "544236e1531f09d5e56672a3fbe2f55e5c1fea7e",
+      "ciRun": "50256871146",
+      "validateJob": "155005715488",
+      "validateStartedAt": "2026-12-18T08:27:23Z",
+      "validateCompletedAt": "2026-12-18T08:45:41Z",
+      "validateConclusion": "success",
+      "stepCount": 55,
+      "evidenceScanRun": "50256871281",
+      "runnerClass": "GitHub-hosted Linux per lane verification artifacts",
+      "boundary": "mechanical exact-SHA execution verification; semantic validation correctness remains owned by validation design/reviewers"
+    },
+    "rcPinSelection": {
+      "atlasAnnouncementCommit": "ae47a475c1d4b39529dc6ec0b3618105b84ba161",
+      "selectedPin": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "viktorCorroborationCommit": "8c16056072a58a5b0e982262e14a9b3f81fec19c",
+      "status": "pin selected/verified with restrictions; binding run not complete"
+    },
+    "authorityDesignationStillAbsent": true
+  }
+}
