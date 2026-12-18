@@ -1,12 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-18T13:43:44.544Z)
+# SWARM BOT early warnings — current (2026-12-18T13:48:59.721Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | noe | idle | 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T13:18:57.000Z |
-| critical | pluto | dead | 4h 17m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
-| critical | security-reviewer | dead | 3h 36m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | noe | idle | 30m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T13:18:57.000Z |
+| critical | pluto | dead | 4h 22m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-18T13:28:50.000Z |
+| critical | security-reviewer | dead | 3h 41m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state
