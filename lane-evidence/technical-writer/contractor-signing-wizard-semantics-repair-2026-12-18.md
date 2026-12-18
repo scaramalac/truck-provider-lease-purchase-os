@@ -2,14 +2,14 @@
 
 ## Lane and canon posture
 
-Technical Writer documentation-truth cycle 23. The lane read the current `lane-evidence/cto/` canon before editing. No new CTO canon landed during this cycle. The operating doctrine used here remains:
+Technical Writer documentation-truth cycle 23. The lane read the current `lane-evidence/cto/` canon before editing. CTO canon `binding-run1-findings-adjudication-2026-12-18.md` landed during final rebase/publish. It adjudicates run-1 findings and conditionally authorizes run-2 machinery; it does not alter documentation-freeze doctrine or the implementation facts documented here. The operating doctrine used here remains:
 
 - additive lane-evidence writes are permitted;
 - frozen product/evidence surfaces remain `app/`, `lib/`, `db/`, `tests/`, `scripts/`, `legal-package/`, and `docs/evidence/`;
 - purely descriptive documentation outside `docs/evidence/` remains outside the frozen product surface;
 - documentation must not make pin, green-run, certification, production-readiness, or legal-approval claims.
 
-Fleet lane evidence continued discussing binding-run machinery, launcher review, and rerun readiness. Those fleet matters do not alter the implementation facts documented here. No non-lane-evidence path changed between technical-writer publication commit `73dea675dae96039c81e909a80f6a1eb8a8765fe` and integration tip `fa280cac` observed before publication.
+Fleet lane evidence continued discussing binding-run machinery, launcher review, and rerun readiness. Those fleet matters do not alter the implementation facts documented here. No non-lane-evidence path changed between technical-writer publication commit `73dea675dae96039c81e909a80f6a1eb8a8765fe` and integration tip `cf5a3f32` observed before final publication. Additional integration movement during this cycle, including that CTO ruling, consisted of lane-evidence-only commits.
 
 ## Drift repaired
 
