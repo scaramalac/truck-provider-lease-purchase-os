@@ -1,0 +1,23 @@
+{
+  "schema": "data-analyst/co01-20-witness-round2-delta/v1",
+  "generatedAtUtc": "2026-12-18T1730Z",
+  "analysisPin": "e95be70e83e0b135f419557f79bbdf813e2cf463",
+  "matrix": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "currentHorizonInapplicable": 1,
+    "blocked": 10,
+    "changedFromPreviousCycle": false
+  },
+  "newEvidence": {
+    "CO17": {
+      "verdict": "FAIL - canon acceptance evidence absent / implementation incomplete",
+      "artifact": "lane-evidence/dana/co17-recipe-library-deep-verification-2026-12-18.md",
+      "classUnchanged": "verified-gap",
+      "note": "registry-driven recipe library/builder absent; narrow adjacent positives do not satisfy the registry machinery requirement; carries forward CO16/CO19 overlaps"
+    },
+    "CO06": "latency-optimizer capstone synthesis materially deepens cost-architecture evidence: RLS policy evaluation quantified as dominant cost driver with exact mechanism; measurement-inverts-static-analysis discipline is the evidentiary standard the daily report should cite",
+    "CO20": "blocking chain state: feasibility green but final-bytes verification gates on two re-repair rounds; schedule framing unchanged - assurance-per-unit-cost continues rising"
+  },
+  "crossCutting": "PC-R1 evidence-semantics overclaim class is matrix-relevant: every CO acceptance artifact's field-level semantic honesty is now an auditable dimension; recommend the daily report track semantic-overclaim as a distinct evidence-quality signal"
+}
