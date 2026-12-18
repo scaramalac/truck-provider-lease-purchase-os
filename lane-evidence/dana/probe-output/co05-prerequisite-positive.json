@@ -1,0 +1,54 @@
+{
+  "generatedUtc": "2026-12-18T10:29:39.597Z",
+  "gitHead": "55f458129ba10ec54097d2ddc5ddad5115041dd8",
+  "scope": "pure synthetic CO05 prerequisite-interface controls; no DB persistence/RLS/browser behavior and no deferred opportunity-engine execution certified",
+  "positiveControls": {
+    "sharedFinanceEngine": {
+      "canonicalProgramBaselinesExact": true,
+      "fleetSeparationBaselinesExact": true,
+      "catalogIntegratedWithoutLegacyDoubleCount": true,
+      "entityNetSeparatedFromCarrier": true,
+      "unresolvedEntityAllocationDisclosed": true,
+      "pass": true
+    },
+    "scenarioRegistryContractPure": {
+      "validPayloadAccepted": true,
+      "exactCanonicalHash": true,
+      "hashIndependentOfKeyOrderAndName": true,
+      "canonicalJsonSortsKeys": true,
+      "unsupportedInputRejected": true,
+      "negativeInputRejected": true,
+      "prematureIndianaScenarioRejected": true,
+      "invalidEntityAllocationRejected": true,
+      "unsupportedFleetProgramRejected": true,
+      "fractionalFleetCountRejected": true,
+      "pass": true
+    },
+    "actualVsForecastAndBoundary": {
+      "favorableExact": true,
+      "unfavorableExact": true,
+      "missingActualNeverZero": true,
+      "invalidFleetCountFailsClosed": true,
+      "pass": true
+    },
+    "controlledExportEvidenceBoundary": {
+      "exactFingerprint": true,
+      "validExportAllowed": true,
+      "contractorOrganizationForbidden": true,
+      "overScopeRejected": true,
+      "rateLimitRejected": true,
+      "pass": true
+    }
+  },
+  "observations": {
+    "interpretationBoundary": "These controls verify existing prerequisite substrate only: shared finance calculations, scenario validation/hash contract, actual-vs-forecast missing-data behavior, and controlled export governance. They do not implement or certify the later CO05 opportunity engine, revenue-leakage detectors, portfolio optimization, or digital twin.",
+    "deferredCanonObjects": [
+      "business opportunity engine",
+      "revenue leakage detectors",
+      "transportation decision intelligence",
+      "portfolio optimization",
+      "digital twin"
+    ]
+  },
+  "pass": true
+}
