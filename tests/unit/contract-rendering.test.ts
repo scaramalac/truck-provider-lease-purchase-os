@@ -7,7 +7,7 @@ function payload(overrides: Partial<ContractTransactionPayload> = {}): ContractT
   return {
     transactionType: 'accelerated_lease_purchase', effectiveDate: '2026-04-01', commencementDate: '2026-04-01', endDate: '2028-03-31',
     contractorLegalName: 'Synthetic Contractor', contractorEmail: 'c@example.invalid', contractorPhone: '555', contractorStatus: 'active',
-    carrierLegalName: 'Truck Provider LLC', carrierAddress: 'Address', carrierEmail: 'info@truckprovider.com', carrierUsdot: 'USDOT', carrierMc: 'MC',
+    carrierLegalName: 'Truck Provider LLC', carrierAddress: 'Address', carrierEmail: 'synthetic.owner@example.invalid', carrierUsdot: 'USDOT', carrierMc: 'MC',
     lessorLegalName: 'Independent Lessor LLC', lessorAddress: 'Lessor Address', lessorEmail: 'lessor@example.invalid', lessorIndependenceConfirmed: true,
     financingProviderType: 'independent_financing_provider', relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.', financingChargeCents: 2260100, nominalAnnualFinancingRatePercent: 43.5789, paymentContinuationIndependentOfCarrier: true,
     tractorUnitId: 'tractor-id', tractorUnitNumber: 'T-1', tractorVin: 'TRACTORVIN1', tractorYearMakeModel: '2021 Tractor', tractorOdometerMiles: 100000,

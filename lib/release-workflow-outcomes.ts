@@ -12,6 +12,7 @@ export const requiredCiOutcomeSteps = [
   'provision_runtime_actor_roles',
   'database_migrations',
   'migration_repeatability',
+  'migration_list_governance',
   'database_seed',
   'backup_restore_verification',
   'backup_restore_evidence_upload',

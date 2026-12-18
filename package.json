@@ -23,6 +23,7 @@
     "validate:migration-list": "node scripts/sync-migration-list.mjs --check",
     "validate:integration-contracts": "tsx scripts/validate-integration-contracts.ts",
     "validate:v5-reference-fixtures": "tsx scripts/validate-v5-reference-fixtures.ts",
+    "validate:synthetic-email-estate": "tsx scripts/validate-synthetic-email-estate.ts",
     "export:public": "tsx scripts/export-public-allowlist.ts",
     "test:backup-restore": "tsx scripts/backup-restore-test.ts",
     "validate:legal": "tsx scripts/validate-legal-package.ts",

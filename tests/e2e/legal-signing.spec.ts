@@ -52,7 +52,7 @@ async function contractorRecipientId(workflowInstanceId: string) {
 test('controlled signing prerequisite failures render operator errors without crashing', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(180000);
   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
-  const ownerEmail = 'info@truckprovider.com';
+  const ownerEmail = 'synthetic.owner@example.invalid';
   const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     const created = await createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
@@ -138,7 +138,7 @@ test('controlled signing prerequisite failures render operator errors without cr
 test('synthetic signing wizard completes contractor signature and carrier countersignature with execution evidence', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(180000);
   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
-  const ownerEmail = 'info@truckprovider.com';
+  const ownerEmail = 'synthetic.owner@example.invalid';
   const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     const created = await createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
@@ -249,7 +249,7 @@ test('synthetic signing wizard completes contractor signature and carrier counte
 test('contractor decline creates an explicit terminal synthetic lifecycle outcome', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(180000);
   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
-  const ownerEmail = 'info@truckprovider.com';
+  const ownerEmail = 'synthetic.owner@example.invalid';
   const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
@@ -298,7 +298,7 @@ test('contractor decline creates an explicit terminal synthetic lifecycle outcom
 
 test('manual wet-signature evidence requires review before lifecycle completion evidence', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(120000);
-  const ownerEmail = 'info@truckprovider.com';
+  const ownerEmail = 'synthetic.owner@example.invalid';
   const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail: 'synthetic.performance.contractor1@example.invalid' });

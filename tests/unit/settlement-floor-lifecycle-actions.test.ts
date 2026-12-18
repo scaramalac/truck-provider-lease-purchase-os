@@ -69,7 +69,7 @@ async function createContractFreightFixture(tag: string, periodStart: string, fr
     );
     const actorIds: string[] = [];
     for (const role of ['prepare', 'approve', 'correct']) {
-      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`${tag}-${role}@synthetic.test`, `Synthetic ${role}`, ]);
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`${tag}-${role}@example.invalid`, `Synthetic ${role}`, ]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
       actorIds.push(user.rows[0]!.id);
@@ -604,7 +604,7 @@ describe('PF-RES-3 dispute transition action', () => {
         [organizationId, contractor.rows[0]!.id, statement.rows[0]!.id, line.rows[0]!.id, `${tag}-deferral`]
       );
       await db.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, statement.rows[0]!.id]);
-      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`dispute-${tag}@example.com`, `Dispute ${tag}`]);
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`dispute-${tag}@example.invalid`, `Dispute ${tag}`]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
       return { organizationId, contractorId: contractor.rows[0]!.id, deferralId: deferral.rows[0]!.id, correctorId: user.rows[0]!.id };
     });
@@ -749,7 +749,7 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
     const { organizationId, reconciliationId } = await insertOpenReconciliation(tag);
     const userId = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
       `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic triage actor','active',false) returning id`,
-      [`${tag}-triage@synthetic.test`]
+      [`${tag}-triage@example.invalid`]
     )).then((rows) => rows.rows[0]!.id);
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
     const state = await systemDb(async (db) => db.query<{ status: string; approved_by: string | null; approved_exception_reason: string | null; approved_exception_at: string | null }>(
@@ -780,7 +780,7 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
     const { reconciliationId } = await insertOpenReconciliation(tag);
     const userId = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
       `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic triage actor','active',false) returning id`,
-      [`${tag}-triage@synthetic.test`]
+      [`${tag}-triage@example.invalid`]
     )).then((rows) => rows.rows[0]!.id);
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
     // second triage attempt: the row is now exception, not open — refused.
@@ -792,7 +792,7 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
     const organizationId = await firstOrganization();
     const actor = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
       `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic attribution probe actor','active',false) returning id`,
-      [`${tag}-attribution-probe@synthetic.test`]
+      [`${tag}-attribution-probe@example.invalid`]
     ));
     await expect(systemDb(async (db) => db.query(
       `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status,approved_by)

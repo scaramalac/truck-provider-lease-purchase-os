@@ -1,0 +1,260 @@
+{
+  "schema": "g14-applicability/v1",
+  "derivationAlgorithm": "g14-applicability-derivation/v1",
+  "canonVersion": "2026-12-17.initial",
+  "sourceEgMetaSha256": "cef6bc660d57fcc42270cd22c966b98464dccd1cfdf1bb51e368c2680778ce5d",
+  "canonSha256": "2b31db84aee20b555b0fba0f98c6f8126fcb99bc35f3875e57e559fa9b8b64d8",
+  "perEgMapping": [
+    {
+      "id": "EG-01",
+      "effect": "contract_execution_equipment_delivery_dispatch_and_activation",
+      "g14Classes": [
+        "contract_execution",
+        "equipment_assignment_activation"
+      ]
+    },
+    {
+      "id": "EG-02",
+      "effect": "contract_execution_settlement_compensation_and_activation",
+      "g14Classes": [
+        "contract_execution",
+        "settlement_posting"
+      ]
+    },
+    {
+      "id": "EG-03",
+      "effect": "progression_to_binding_execution",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-04",
+      "effect": "truth_in_leasing_completion_contract_execution_and_activation",
+      "g14Classes": [
+        "contract_execution"
+      ]
+    },
+    {
+      "id": "EG-05",
+      "effect": "qualification_completion",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-06",
+      "effect": "program_selection_completion",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-07",
+      "effect": "equipment_delivery_dispatch_and_activation",
+      "g14Classes": [
+        "equipment_assignment_activation"
+      ]
+    },
+    {
+      "id": "EG-08",
+      "effect": "financing_activation_equipment_delivery_and_activation",
+      "g14Classes": [
+        "equipment_assignment_activation"
+      ]
+    },
+    {
+      "id": "EG-09",
+      "effect": "progression_to_equipment_financing_execution",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-10",
+      "effect": "equipment_financing_execution_and_activation",
+      "g14Classes": [
+        "contract_execution"
+      ]
+    },
+    {
+      "id": "EG-11",
+      "effect": "equipment_purchase_execution_and_activation",
+      "g14Classes": [
+        "contract_execution"
+      ]
+    },
+    {
+      "id": "EG-12",
+      "effect": "financing_activation",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-13",
+      "effect": "financing_approval_and_activation",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-14",
+      "effect": "walkaway_option_availability_and_activation",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-15",
+      "effect": "illinois_contract_execution_and_activation",
+      "g14Classes": [
+        "contract_execution"
+      ]
+    },
+    {
+      "id": "EG-16",
+      "effect": "settlement_deduction_authorization_and_activation",
+      "g14Classes": [
+        "settlement_deduction"
+      ]
+    },
+    {
+      "id": "EG-17",
+      "effect": "maintenance_reserve_deduction_authorization",
+      "g14Classes": [
+        "settlement_deduction"
+      ]
+    },
+    {
+      "id": "EG-18",
+      "effect": "tire_reserve_deduction_authorization",
+      "g14Classes": [
+        "settlement_deduction"
+      ]
+    },
+    {
+      "id": "EG-19",
+      "effect": "security_escrow_deduction_authorization",
+      "g14Classes": [
+        "settlement_deduction"
+      ]
+    },
+    {
+      "id": "EG-20",
+      "effect": "dispatch_eligibility_and_activation",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-21",
+      "effect": "optional_fuel_toll_or_advance_service_activation",
+      "g14Classes": [
+        "ancillary_authorization"
+      ]
+    },
+    {
+      "id": "EG-22",
+      "effect": "optional_service_selection_completion",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-23",
+      "effect": "elected_ancillary_service_activation",
+      "g14Classes": [
+        "ancillary_authorization"
+      ]
+    },
+    {
+      "id": "EG-24",
+      "effect": "ifta_service_activation",
+      "g14Classes": [
+        "ancillary_authorization"
+      ]
+    },
+    {
+      "id": "EG-25",
+      "effect": "supplemental_insurance_activation",
+      "g14Classes": [
+        "ancillary_authorization"
+      ]
+    },
+    {
+      "id": "EG-26",
+      "effect": "trailer_assignment_and_activation",
+      "g14Classes": [
+        "equipment_assignment_activation"
+      ]
+    },
+    {
+      "id": "EG-27",
+      "effect": "equipment_possession_activation",
+      "g14Classes": [
+        "equipment_assignment_activation"
+      ]
+    },
+    {
+      "id": "EG-28",
+      "effect": "maintenance_compliance_evidence",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-29",
+      "effect": "chargeback_processing",
+      "g14Classes": [
+        "settlement_deduction"
+      ]
+    },
+    {
+      "id": "EG-30",
+      "effect": "termination_closeout",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-31",
+      "effect": "equipment_return_closeout",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-32",
+      "effect": "final_administrative_closeout_not_payment",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-33",
+      "effect": "title_transfer",
+      "g14Classes": [
+        "title_transfer"
+      ]
+    },
+    {
+      "id": "EG-34",
+      "effect": "production_launch_authorization",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-35",
+      "effect": "internal_policy_governance",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-36",
+      "effect": "none_informational_workflow_form",
+      "g14Classes": []
+    },
+    {
+      "id": "EG-37",
+      "effect": "none_not_used",
+      "g14Classes": []
+    }
+  ],
+  "g14ApplicableScriptIds": [
+    "EG-01",
+    "EG-02",
+    "EG-04",
+    "EG-07",
+    "EG-08",
+    "EG-10",
+    "EG-11",
+    "EG-15",
+    "EG-16",
+    "EG-17",
+    "EG-18",
+    "EG-19",
+    "EG-21",
+    "EG-23",
+    "EG-24",
+    "EG-25",
+    "EG-26",
+    "EG-27",
+    "EG-29",
+    "EG-33"
+  ],
+  "syntheticDevelopmentOnly": true,
+  "nonProductionWording": "synthetic development certification machinery only — this artifact authorizes nothing and carries no production weight"
+}

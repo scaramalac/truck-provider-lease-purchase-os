@@ -35,7 +35,7 @@ const managementRoutes = [
 const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 async function signInOwner(page: Page) {
-  const ownerEmail = 'info@truckprovider.com';
+  const ownerEmail = 'synthetic.owner@example.invalid';
   const password = process.env.E2E_OWNER_PASSWORD;
   if (!password) throw new Error('E2E_OWNER_PASSWORD is required');
   await migrationFixtureDb(async (db) => {

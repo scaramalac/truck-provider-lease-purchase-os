@@ -1,0 +1,281 @@
+{
+  "schema": "g14-effect-class-canon/v1",
+  "canonVersion": "2026-12-17.initial",
+  "syntheticDevelopmentOnly": true,
+  "semantics": "Explicit per-EG declaration of applicable G14 cross-reference effect classes. Fail-safe direction is over-inclusion. Entries must exactly match the canonical eg-meta.json effect strings; the derivation tool validates consistency fail-closed.",
+  "knownClasses": [
+    "contract_execution",
+    "contractor_activation",
+    "equipment_assignment_activation",
+    "settlement_posting",
+    "settlement_deduction",
+    "ancillary_authorization",
+    "title_transfer"
+  ],
+  "entries": [
+    {
+      "id": "EG-01",
+      "effect": "contract_execution_equipment_delivery_dispatch_and_activation",
+      "g14Classes": [
+        "contract_execution",
+        "equipment_assignment_activation"
+      ],
+      "rationale": "explicit contract execution; equipment delivery/dispatch/activation IS the assignment-activation mutation"
+    },
+    {
+      "id": "EG-02",
+      "effect": "contract_execution_settlement_compensation_and_activation",
+      "g14Classes": [
+        "contract_execution",
+        "settlement_posting"
+      ],
+      "rationale": "explicit contract execution; settlement compensation activation posts compensation entries to the contractor settlement"
+    },
+    {
+      "id": "EG-03",
+      "effect": "progression_to_binding_execution",
+      "g14Classes": [],
+      "rationale": "progression gate only; execution mutation occurs at EG-01/04/15"
+    },
+    {
+      "id": "EG-04",
+      "effect": "truth_in_leasing_completion_contract_execution_and_activation",
+      "g14Classes": [
+        "contract_execution"
+      ],
+      "rationale": "explicit contract execution"
+    },
+    {
+      "id": "EG-05",
+      "effect": "qualification_completion",
+      "g14Classes": [],
+      "rationale": "qualification completion is not one of the seven consequential classes"
+    },
+    {
+      "id": "EG-06",
+      "effect": "program_selection_completion",
+      "g14Classes": [],
+      "rationale": "selection completion, no consequential mutation class"
+    },
+    {
+      "id": "EG-07",
+      "effect": "equipment_delivery_dispatch_and_activation",
+      "g14Classes": [
+        "equipment_assignment_activation"
+      ],
+      "rationale": "equipment delivery/dispatch/activation is the assignment-activation mutation"
+    },
+    {
+      "id": "EG-08",
+      "effect": "financing_activation_equipment_delivery_and_activation",
+      "g14Classes": [
+        "equipment_assignment_activation"
+      ],
+      "rationale": "equipment delivery/activation component; financing activation alone is not a G14 class"
+    },
+    {
+      "id": "EG-09",
+      "effect": "progression_to_equipment_financing_execution",
+      "g14Classes": [],
+      "rationale": "progression gate only"
+    },
+    {
+      "id": "EG-10",
+      "effect": "equipment_financing_execution_and_activation",
+      "g14Classes": [
+        "contract_execution"
+      ],
+      "rationale": "financing-instrument execution is a contract execution mutation (fail-safe inclusion)"
+    },
+    {
+      "id": "EG-11",
+      "effect": "equipment_purchase_execution_and_activation",
+      "g14Classes": [
+        "contract_execution"
+      ],
+      "rationale": "purchase-instrument execution is a contract execution mutation (fail-safe inclusion)"
+    },
+    {
+      "id": "EG-12",
+      "effect": "financing_activation",
+      "g14Classes": [],
+      "rationale": "financing activation is not contractor activation nor other G14 class"
+    },
+    {
+      "id": "EG-13",
+      "effect": "financing_approval_and_activation",
+      "g14Classes": [],
+      "rationale": "financing approval/activation not in G14 classes"
+    },
+    {
+      "id": "EG-14",
+      "effect": "walkaway_option_availability_and_activation",
+      "g14Classes": [],
+      "rationale": "option availability is informational/contractual, no G14 mutation class"
+    },
+    {
+      "id": "EG-15",
+      "effect": "illinois_contract_execution_and_activation",
+      "g14Classes": [
+        "contract_execution"
+      ],
+      "rationale": "explicit contract execution"
+    },
+    {
+      "id": "EG-16",
+      "effect": "settlement_deduction_authorization_and_activation",
+      "g14Classes": [
+        "settlement_deduction"
+      ],
+      "rationale": "exact canonical class match"
+    },
+    {
+      "id": "EG-17",
+      "effect": "maintenance_reserve_deduction_authorization",
+      "g14Classes": [
+        "settlement_deduction"
+      ],
+      "rationale": "reserve deduction authorization deducts from settlement into reserve \u2014 settlement_deduction mutation"
+    },
+    {
+      "id": "EG-18",
+      "effect": "tire_reserve_deduction_authorization",
+      "g14Classes": [
+        "settlement_deduction"
+      ],
+      "rationale": "reserve deduction authorization \u2014 settlement_deduction mutation"
+    },
+    {
+      "id": "EG-19",
+      "effect": "security_escrow_deduction_authorization",
+      "g14Classes": [
+        "settlement_deduction"
+      ],
+      "rationale": "escrow deduction authorization deducts from settlement \u2014 settlement_deduction mutation"
+    },
+    {
+      "id": "EG-20",
+      "effect": "dispatch_eligibility_and_activation",
+      "g14Classes": [],
+      "rationale": "eligibility activation is not equipment assignment nor other G14 class"
+    },
+    {
+      "id": "EG-21",
+      "effect": "optional_fuel_toll_or_advance_service_activation",
+      "g14Classes": [
+        "ancillary_authorization"
+      ],
+      "rationale": "optional fuel/toll/advance services are ancillary services; activation authorizes their billing"
+    },
+    {
+      "id": "EG-22",
+      "effect": "optional_service_selection_completion",
+      "g14Classes": [],
+      "rationale": "selection completion, not activation/authorization"
+    },
+    {
+      "id": "EG-23",
+      "effect": "elected_ancillary_service_activation",
+      "g14Classes": [
+        "ancillary_authorization"
+      ],
+      "rationale": "explicit ancillary service activation \u2014 authorization of ancillary billing"
+    },
+    {
+      "id": "EG-24",
+      "effect": "ifta_service_activation",
+      "g14Classes": [
+        "ancillary_authorization"
+      ],
+      "rationale": "IFTA reporting service is an optional ancillary service; activation authorizes it (fail-safe inclusion)"
+    },
+    {
+      "id": "EG-25",
+      "effect": "supplemental_insurance_activation",
+      "g14Classes": [
+        "ancillary_authorization"
+      ],
+      "rationale": "supplemental insurance is an ancillary service; activation authorizes it"
+    },
+    {
+      "id": "EG-26",
+      "effect": "trailer_assignment_and_activation",
+      "g14Classes": [
+        "equipment_assignment_activation"
+      ],
+      "rationale": "trailer is equipment; assignment+activation exact class match"
+    },
+    {
+      "id": "EG-27",
+      "effect": "equipment_possession_activation",
+      "g14Classes": [
+        "equipment_assignment_activation"
+      ],
+      "rationale": "possession activation is the contractor taking control of assigned equipment (fail-safe inclusion)"
+    },
+    {
+      "id": "EG-28",
+      "effect": "maintenance_compliance_evidence",
+      "g14Classes": [],
+      "rationale": "evidence submission, no mutation class"
+    },
+    {
+      "id": "EG-29",
+      "effect": "chargeback_processing",
+      "g14Classes": [
+        "settlement_deduction"
+      ],
+      "rationale": "chargebacks deduct from contractor settlement \u2014 settlement_deduction mutation (fail-safe inclusion)"
+    },
+    {
+      "id": "EG-30",
+      "effect": "termination_closeout",
+      "g14Classes": [],
+      "rationale": "closeout workflow, no G14 class mutation"
+    },
+    {
+      "id": "EG-31",
+      "effect": "equipment_return_closeout",
+      "g14Classes": [],
+      "rationale": "return/closeout, no G14 class mutation"
+    },
+    {
+      "id": "EG-32",
+      "effect": "final_administrative_closeout_not_payment",
+      "g14Classes": [],
+      "rationale": "explicitly not payment; administrative closeout"
+    },
+    {
+      "id": "EG-33",
+      "effect": "title_transfer",
+      "g14Classes": [
+        "title_transfer"
+      ],
+      "rationale": "exact canonical class match"
+    },
+    {
+      "id": "EG-34",
+      "effect": "production_launch_authorization",
+      "g14Classes": [],
+      "rationale": "launch authorization is operational governance, not a G14 mutation class"
+    },
+    {
+      "id": "EG-35",
+      "effect": "internal_policy_governance",
+      "g14Classes": [],
+      "rationale": "internal governance, no mutation class"
+    },
+    {
+      "id": "EG-36",
+      "effect": "none_informational_workflow_form",
+      "g14Classes": [],
+      "rationale": "explicitly none/informational"
+    },
+    {
+      "id": "EG-37",
+      "effect": "none_not_used",
+      "g14Classes": [],
+      "rationale": "explicitly none/not used"
+    }
+  ]
+}

@@ -1196,17 +1196,44 @@ export type GateCScanEvaluation = {
   };
 };
 
-function sameStringSet(left: readonly string[], right: readonly string[]) {
-  return JSON.stringify([...left].sort()) === JSON.stringify([...right].sort());
+function registryEntryMatchKey(entry: GateCRegistryEntry) {
+  return JSON.stringify([entry.file, entry.sqlSha256, entry.wrapper, entry.operation, [...entry.targetTables].sort()]);
 }
 
-function registryEntryMatchesRow(entry: GateCRegistryEntry, row: QueryScanRow) {
-  return entry.file === row.file
-    && entry.line === row.line
-    && entry.sqlSha256 === row.sqlSha256
-    && entry.wrapper === row.effectiveWrapper
-    && entry.operation === row.statementType
-    && sameStringSet(entry.targetTables, row.targetTables);
+function queryRowMatchKey(row: QueryScanRow) {
+  return JSON.stringify([row.file, row.sqlSha256, row.effectiveWrapper, row.statementType, [...row.targetTables].sort()]);
+}
+
+function fixtureCallbackMatchKey(callback: MigrationFixtureCallbackScan) {
+  return JSON.stringify([callback.file, callback.callbackSha256, 'migrationFixtureDb', 'fixture-callback', []]);
+}
+
+function buildOneToOneRegistryMatches<Candidate extends { line: number }>(
+  candidates: Candidate[],
+  entries: GateCRegistryEntry[],
+  candidateKey: (candidate: Candidate) => string
+) {
+  const entriesByKey = new Map<string, GateCRegistryEntry[]>();
+  const orderedEntries = [...entries].sort((left, right) => left.line - right.line || left.id.localeCompare(right.id));
+  for (const entry of orderedEntries) {
+    const key = registryEntryMatchKey(entry);
+    entriesByKey.set(key, [...(entriesByKey.get(key) ?? []), entry]);
+  }
+
+  const matches = new Map<Candidate, GateCRegistryEntry>();
+  const matchedEntries = new Set<GateCRegistryEntry>();
+  const orderedCandidates = [...candidates].sort((left, right) => left.line - right.line);
+  for (const candidate of orderedCandidates) {
+    const entry = entriesByKey.get(candidateKey(candidate))?.shift();
+    if (!entry) continue;
+    matches.set(candidate, entry);
+    matchedEntries.add(entry);
+  }
+
+  return {
+    matches,
+    unmatchedEntries: entries.filter((entry) => !matchedEntries.has(entry))
+  };
 }
 
 
@@ -1422,40 +1449,30 @@ export function evaluateMigrationFixtureCallbacks(analyses: FileAnalysis[], rows
   };
 
   const violations: GateCScanViolation[] = [];
+  const allCallbacks = analyses.flatMap((analysis) => analysis.fixtureCallbacks);
+  const requiredCallbackRegistry = registry.filter((entry) => entry.presence === 'required' && entry.operation === 'fixture-callback');
+  const callbackMatches = buildOneToOneRegistryMatches(allCallbacks, requiredCallbackRegistry, fixtureCallbackMatchKey);
   for (const analysis of analyses) {
     for (const callback of analysis.fixtureCallbacks) {
       const direct = callback.mentionsTargetTables || rows.some((row) => row.file === callback.file && row.position >= callback.start && row.position <= callback.end && row.targetTables.length > 0);
       const indirect = callback.calledFunctions.some((name) => functionContainsTarget(resolveCalleeKey(analysis, name)));
       if (direct || indirect) continue;
-      const exemption = registry.find((entry) => entry.presence === 'required'
-        && entry.operation === 'fixture-callback'
-        && entry.file === callback.file
-        && entry.line === callback.line
-        && entry.sqlSha256 === callback.callbackSha256
-        && entry.wrapper === 'migrationFixtureDb');
+      const exemption = callbackMatches.matches.get(callback);
       if (!exemption) violations.push(fixtureCallbackViolation(callback));
     }
   }
-  for (const entry of registry) {
-    if (entry.presence !== 'required' || entry.operation !== 'fixture-callback') continue;
-    const matched = analyses.some((analysis) => analysis.fixtureCallbacks.some((callback) => callback.file === entry.file
-      && callback.line === entry.line
-      && callback.callbackSha256 === entry.sqlSha256
-      && entry.wrapper === 'migrationFixtureDb'
-      && entry.targetTables.length === 0));
-    if (!matched) {
-      violations.push({
-        kind: 'stale_or_unmatched_exemption',
-        file: entry.file,
-        line: entry.line,
-        sqlSha256: entry.sqlSha256,
-        lane: 'migrationFixtureDb',
-        targetTables: [],
-        operation: 'fixture-callback',
-        reason: `registered fixture-callback exemption ${entry.id} no longer exactly matches file+line+callback hash+wrapper+operation`,
-        registryId: entry.id
-      });
-    }
+  for (const entry of callbackMatches.unmatchedEntries) {
+    violations.push({
+      kind: 'stale_or_unmatched_exemption',
+      file: entry.file,
+      line: entry.line,
+      sqlSha256: entry.sqlSha256,
+      lane: 'migrationFixtureDb',
+      targetTables: [],
+      operation: 'fixture-callback',
+      reason: `registered fixture-callback exemption ${entry.id} no longer has an unmatched same-file callback with identical callback hash, wrapper, and operation`,
+      registryId: entry.id
+    });
   }
   return violations;
 }
@@ -1464,8 +1481,9 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
   const violations: GateCScanViolation[] = [];
   const matchedRegistryIds = new Set<string>();
   const requiredRegistry = registry.filter((entry) => entry.presence === 'required' && entry.operation !== 'fixture-callback');
+  const registryMatches = buildOneToOneRegistryMatches(rows, requiredRegistry, queryRowMatchKey);
 
-  const matchFor = (row: QueryScanRow) => requiredRegistry.find((entry) => registryEntryMatchesRow(entry, row));
+  const matchFor = (row: QueryScanRow) => registryMatches.matches.get(row);
 
   for (const row of rows) {
     const match = matchFor(row);
@@ -1525,13 +1543,8 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
     }
   }
 
-  const matchedRows = new Set<number>();
-  requiredRegistry.forEach((entry, index) => {
-    const matched = rows.some((row) => registryEntryMatchesRow(entry, row));
-    if (matched) matchedRows.add(index);
-  });
-  const unmatchedRequiredRegistryIds = requiredRegistry.filter((_, index) => !matchedRows.has(index)).map((entry) => entry.id);
-  for (const entry of requiredRegistry.filter((_, index) => !matchedRows.has(index))) {
+  const unmatchedRequiredRegistryIds = registryMatches.unmatchedEntries.map((entry) => entry.id);
+  for (const entry of registryMatches.unmatchedEntries) {
     violations.push({
       kind: 'stale_or_unmatched_exemption',
       file: entry.file,
@@ -1540,7 +1553,7 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
       lane: entry.wrapper,
       targetTables: entry.targetTables,
       operation: entry.operation,
-      reason: `registered exemption ${entry.id} no longer exactly matches file+line+SQL hash+wrapper+table+operation`,
+      reason: `registered exemption ${entry.id} no longer has an unmatched same-file row with identical SQL hash, wrapper, target tables, and operation`,
       registryId: entry.id
     });
   }

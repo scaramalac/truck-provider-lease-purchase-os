@@ -1,5 +1,5 @@
 import '../load-env-helper';
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -178,6 +178,45 @@ describe('migration execution governance', () => {
 
     const rows = await databaseRows<{ filename: string }>(database.connectionString, 'select filename from schema_migrations');
     expect(rows.map((row) => row.filename)).toEqual(['0001_immutable.sql']);
+  });
+
+  it('records and revalidates canonical LF hashes for CRLF migration worktree bytes', async () => {
+    const database = await createFreshDatabase();
+    const lines = [
+      'create table crlf_canonical_evidence(id integer, payload text);',
+      'insert into crlf_canonical_evidence(id, payload) values (1, \'line-one',
+      'line-two\');'
+    ];
+    const dir = fixtureDirectory({
+      '0001_crlf_canonical.sql': lines.join('\r\n')
+    });
+
+    const firstRun = await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
+    expect(firstRun.applied).toEqual(['0001_crlf_canonical.sql']);
+    const migrations = await databaseRows<{ filename: string; sha256: string }>(database.connectionString, 'select filename, sha256 from schema_migrations');
+    expect(migrations).toEqual([{
+      filename: '0001_crlf_canonical.sql',
+      sha256: createHash('sha256').update(lines.join('\n')).digest('hex')
+    }]);
+    const payloadRows = await databaseRows<{ payload: string }>(database.connectionString, 'select payload from crlf_canonical_evidence where id = 1');
+    expect(payloadRows).toEqual([{ payload: 'line-one\nline-two' }]);
+    expect(payloadRows[0]?.payload).not.toContain('\r');
+
+    const secondRun = await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
+    expect(secondRun.applied).toEqual([]);
+    expect(secondRun.alreadyApplied).toEqual(['0001_crlf_canonical.sql']);
+  });
+
+  it('refuses lone-CR and mixed-ending migration bytes before execution', async () => {
+    const database = await createFreshDatabase();
+    const fixtures = [
+      ['0001_lone_cr.sql', 'select 1;\rselect 2;'],
+      ['0001_mixed_endings.sql', 'select 1;\nselect 2;\r\nselect 3;']
+    ] as const;
+    for (const [filename, sql] of fixtures) {
+      const dir = fixtureDirectory({ [filename]: sql });
+      await expect(runMigrations({ migrationDir: dir, connectionString: database.connectionString })).rejects.toThrow(/lone-CR or mixed LF\/CRLF content is refused/);
+    }
   });
 
   it('fails closed when a recorded applied migration file is missing', async () => {

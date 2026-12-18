@@ -9,7 +9,7 @@ import { generateTotpCode, generateTotpSecret } from '../../lib/mfa';
 import { suffix } from '../unit/helpers';
 import { createAncillaryConsentFixture } from '../unit/ancillary-consent-test-helper';
 
-const ownerEmail = 'info@truckprovider.com';
+const ownerEmail = 'synthetic.owner@example.invalid';
 const arrangedTotpSecrets = new Map<string, string>();
 
 function password() {
@@ -94,8 +94,8 @@ async function createSyntheticContract(contractorName: string) {
     const account = await db.query<{ id: string }>(`select id from escrow_accounts where organization_id=$1 and contractor_id=$2`, [organizationId, contractor.rows[0]!.id]);
     const deposit = await db.query<{ id: string }>(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-01-01',1,'deposit',100000,100000,0,'Synthetic opening principal for workflow test',true) returning id`, [organizationId, account.rows[0]!.id]);
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
-    const users = await db.query<{ email: string; id: string }>(`select email::text,id from users where email in ('info@truckprovider.com','synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`);
-    const owner = users.rows.find((row) => row.email === 'info@truckprovider.com')!.id;
+    const users = await db.query<{ email: string; id: string }>(`select email::text,id from users where email in ('synthetic.owner@example.invalid','synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`);
+    const owner = users.rows.find((row) => row.email === 'synthetic.owner@example.invalid')!.id;
     const controller = users.rows.find((row) => row.email === 'synthetic.controller@example.invalid')!.id;
     const accounting = users.rows.find((row) => row.email === 'synthetic.accounting@example.invalid')!.id;
     const accountFor = async (code: string) => (await db.query<{ id: string }>(`select la.id from ledger_accounts la join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id where la.organization_id=$1 and la.legal_entity_id=$2 and ca.code=$3 limit 1`, [organizationId, entity.rows[0]!.id, code])).rows[0]!.id;
@@ -114,7 +114,7 @@ async function createSyntheticContract(contractorName: string) {
 async function createAncillarySettlementCharges(contractorId: string, tag: string) {
   return migrationFixtureDb(async (db) => {
     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
-    const ownerId = (await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com' limit 1`)).rows[0]!.id;
+    const ownerId = (await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid' limit 1`)).rows[0]!.id;
     const createCharge = async (key: string, entityName: string, category: string, chargeCents: number, governmentCents: number, commercialCents: number, directCostCents: number) => {
       const entityId = (await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name=$2 limit 1`, [organizationId, entityName])).rows[0]!.id;
       const service = await db.query<{ id: string }>(

@@ -7,7 +7,7 @@ import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
 
-const ownerEmail = 'info@truckprovider.com';
+const ownerEmail = 'synthetic.owner@example.invalid';
 
 test.setTimeout(240_000);
 test.use({ viewport: { width: 1440, height: 900 } });

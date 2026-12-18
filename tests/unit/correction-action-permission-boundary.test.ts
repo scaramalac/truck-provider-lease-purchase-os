@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { createIsolatedContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction } from '@/lib/actions/settlements';
 
@@ -75,17 +75,8 @@ async function stateCounts(input: { organizationId: string; approvalSource: stri
 async function createPassThroughFixture(tag: string, input: { inferredLegacy?: boolean; withPostedSettlement?: boolean } = {}) {
   const organizationId = await firstOrganization();
   const ownerId = await firstUser();
+  const contractorId = await systemDb(async (db) => createIsolatedContractor(db, organizationId, tag, 'correction boundary', ownerId));
   return systemDb(async (db) => {
-    const contract = await db.query<{ id: string; contractor_id: string }>(
-      `select ci.id,ci.contractor_id
-         from contract_instances ci
-         join purchase_schedules ps on ps.organization_id=ci.organization_id and ps.contract_instance_id=ci.id
-        where ci.organization_id=$1
-        order by ci.created_at limit 1`,
-      [organizationId]
-    );
-    const contractInstanceId = contract.rows[0]!.id;
-    const contractorId = contract.rows[0]!.contractor_id;
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
     const provenance = input.inferredLegacy ? 'inferred_legacy' : 'management_asserted';
     const service = await db.query<{ id: string }>(
@@ -113,15 +104,16 @@ async function createPassThroughFixture(tag: string, input: { inferredLegacy?: b
     let settlementStatementId: string | null = null;
     let settlementLineId: string | null = null;
     if (input.withPostedSettlement) {
-      // Non-overlapping active periods per contractor are database-enforced canon:
-      // a far-past run-unique window never collides with seed occupancy or prior runs.
+      // Non-overlapping active periods per contractor are database-enforced canon.
+      // This fixture uses a per-test contractor, so windows cannot collide across
+      // test files or prior-run leftovers for any other contractor.
       const weekOffsetDays = (parseInt(tag, 16) % 200) * 7;
       const windowStart = new Date(Date.UTC(2020, 0, 6) + weekOffsetDays * 86_400_000).toISOString().slice(0, 10);
       const windowEnd = new Date(Date.UTC(2020, 0, 6) + (weekOffsetDays + 6) * 86_400_000).toISOString().slice(0, 10);
       const statement = await db.query<{ id: string }>(
-        `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,approved_by,approved_at,synthetic)
-         values($1,$2,$3,$6::date,$7::date,'posted',0,0,0,700,-700,'synthetic',$4,$5,now(),true) returning id`,
-        [organizationId, contractorId, contractInstanceId, `boundary-pass-settlement-${tag}`, ownerId, windowStart, windowEnd]
+        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,approved_by,approved_at,synthetic)
+         values($1,$2,$5::date,$6::date,'posted',0,0,0,700,-700,'synthetic',$3,$4,now(),true) returning id`,
+        [organizationId, contractorId, `boundary-pass-settlement-${tag}`, ownerId, windowStart, windowEnd]
       );
       settlementStatementId = statement.rows[0]!.id;
       const line = await db.query<{ id: string }>(

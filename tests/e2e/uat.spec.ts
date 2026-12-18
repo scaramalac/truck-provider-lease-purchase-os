@@ -28,11 +28,11 @@ async function signInUser(page: import('@playwright/test').Page, ownerEmail: str
 }
 
 async function signInOwner(page: import('@playwright/test').Page) {
-  await signInUser(page, 'info@truckprovider.com');
+  await signInUser(page, 'synthetic.owner@example.invalid');
 }
 
 test('interactive management UAT walkthrough covers twenty controlled lifecycle and performance-intelligence steps without exposing credentials', async ({ page }) => {
-  await signInUser(page, 'info@truckprovider.com');
+  await signInUser(page, 'synthetic.owner@example.invalid');
   await page.goto('/uat');
   await expect(page.getByRole('heading', { name: 'Interactive final acceptance walkthrough' })).toBeVisible();
   await expect(page.getByText('Role-specific access instructions')).toBeVisible();
@@ -78,7 +78,7 @@ test('interactive management UAT walkthrough covers twenty controlled lifecycle 
     for (const [email, fullName] of [[reviewerEmail, 'UAT Integration Reviewer'], [approverEmail, 'UAT Integration Approver']] as const) {
       const user = await db.query<{ id: string }>(
         `insert into users(email,full_name,password_hash,status,mfa_required)
-         select $1,$2,password_hash,'active',false from users where email='info@truckprovider.com' returning id`,
+         select $1,$2,password_hash,'active',false from users where email='synthetic.owner@example.invalid' returning id`,
         [email, fullName]
       );
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);

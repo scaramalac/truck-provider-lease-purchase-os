@@ -88,7 +88,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'settlement-floor-lifecycle-actions.createContractFreightFixture',
     file: 'tests/unit/settlement-floor-lifecycle-actions.test.ts',
     functionName: 'createContractFreightFixture',
-    bodySha256: '1db836d14d602cf74d4cdaa1ec8b4fac9bf4487579014bfea1d0838124afdeff',
+    bodySha256: 'bceda6369658da40b148cdbe5474800ce79c44d3aeced75f0596a8d0e0c36309',
     approvedCallSites: [
       { line: 141, enclosingFunction: null },
       { line: 183, enclosingFunction: null },
@@ -101,12 +101,12 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       { line: 499, enclosingFunction: null }
     ],
     securityParameters: {
-      emailDomains: ['synthetic.test']
+      emailDomains: ['example.invalid']
     },
     rationale:
       'Shared settlement-lifecycle fixture arranging prepare/approve/correct actors (scan-350..354). ' +
       'The company_owner role grant is hardcoded inside the SQL text and therefore hash-bound; ' +
-      'the matrix additionally pins the call surface and the synthetic.test identity domain so ' +
+      'the matrix additionally pins the call surface and the example.invalid identity domain so ' +
       'arrangement expansion or realistic-identity drift fails closed.'
   },
   {
@@ -151,21 +151,21 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createSessionUser',
     bodySha256: 'c93fd9e532d3de05568710efaadb422ecc6b83ff65ae22d5c64d932e711dd059',
     approvedCallSites: [
-      { line: 146, enclosingFunction: 'createActors' },
-      { line: 147, enclosingFunction: 'createActors' },
-      { line: 148, enclosingFunction: 'createActors' },
-      { line: 149, enclosingFunction: 'createActors' },
-      { line: 150, enclosingFunction: 'createActors' },
-      { line: 151, enclosingFunction: 'createActors' }
+      { line: 138, enclosingFunction: 'createActors' },
+      { line: 139, enclosingFunction: 'createActors' },
+      { line: 140, enclosingFunction: 'createActors' },
+      { line: 141, enclosingFunction: 'createActors' },
+      { line: 142, enclosingFunction: 'createActors' },
+      { line: 143, enclosingFunction: 'createActors' }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'company_owner', 'dispatcher'],
       emailDomains: ['example.invalid']
     },
     approvedDynamicArguments: [
-      { line: 147, parameter: 'roleCode', expressionSha256: 'a15852d197514ec0b57f7cfa2b6adfbbc5ca73add8cf17824a51ff8dd2c47555', justification: 'Fixture-generated bespoke role from createStageRole; the role carries only the static permission literal financial.approval.prepare pinned at the createStageRole call site - narrow adjudicated dynamic exception.' }
+      { line: 139, parameter: 'roleCode', expressionSha256: 'a15852d197514ec0b57f7cfa2b6adfbbc5ca73add8cf17824a51ff8dd2c47555', justification: 'Fixture-generated bespoke role from createStageRole; the role carries only the static permission literal financial.approval.prepare pinned at the createStageRole call site - narrow adjudicated dynamic exception.' }
     ],
-    rationale: 'Correction-action permission-boundary probes. Assigns pre-existing roles including company_owner for lifecycle actors; line 147 passes a fixture-generated bespoke role from createStageRole whose single permission literal financial.approval.prepare is static at the createStageRole call site - the dynamic exception is narrow and pinned exactly.'
+    rationale: 'Correction-action permission-boundary probes. Assigns pre-existing roles including company_owner for lifecycle actors; line 139 passes a fixture-generated bespoke role from createStageRole whose single permission literal financial.approval.prepare is static at the createStageRole call site - the dynamic exception is narrow and pinned exactly.'
   },
   {
     helperId: 'escrow-disbursement-reversal.createSessionUser',
@@ -388,7 +388,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createStageRole',
     bodySha256: '94cf0400255acd3bb0531726e409717cd7d14e282c1a4b1033758d627e5fef73',
     approvedCallSites: [
-      { line: 145, enclosingFunction: 'createActors' }
+      { line: 137, enclosingFunction: 'createActors' }
     ],
     securityParameters: {
       permissionLiterals: [
@@ -396,6 +396,6 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       ],
       emailDomains: []
     },
-    rationale: 'Bespoke single-permission stage-role factory for correction-action boundary probes. The role it generates is consumed by the createSessionUser line-147 approved-dynamic exception; pinning its static permission input closes that chain exactly.'
+    rationale: 'Bespoke single-permission stage-role factory for correction-action boundary probes. The role it generates is consumed by the createSessionUser line-139 approved-dynamic exception; pinning its static permission input closes that chain exactly.'
   }
 ];

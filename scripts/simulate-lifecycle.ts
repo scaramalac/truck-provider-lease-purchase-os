@@ -481,7 +481,7 @@ async function ensureEquipmentFinancingPortfolioSnapshot(db: PoolClient, input: 
 
 async function main() {
   const { owner, controller, poster } = await migrationFixtureDb(async (fixtureDb) => ({
-    owner: await one<{ id: string }>(fixtureDb, `select id from users where email='info@truckprovider.com'`, []),
+    owner: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.owner@example.invalid'`, []),
     controller: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.controller@example.invalid'`, []),
     poster: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.accounting@example.invalid'`, [])
   }));
