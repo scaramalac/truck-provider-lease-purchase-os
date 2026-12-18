@@ -1,0 +1,72 @@
+{
+  "artifact": "staging-v2-rt-cure-pack-machine-review/v1",
+  "author": "ci-doctor",
+  "generatedAtUtc": "2026-12-18T08:07:15Z",
+  "canonAtPublication": "c5dd6ecb2bee5fe2bee2fd138045fc75ee830daf",
+  "status": "urgent-additive-evidence-review-not-final-verdict",
+  "overall": "partially-valid-but-does-not-cure-pluto-hold-as-written",
+  "cure1GateC": {
+    "status": "not-cured-crlf-artifact-republished",
+    "publishedGzipBytes": 355081,
+    "publishedGzipSha256": "7d682bb417335da617dab70f03582c7f2413936627b637114fe44a2712d65cdc",
+    "decompressedRawBytes": 5878722,
+    "decompressedRawSha256": "74b1b38298cd17530ad957a889cd7e205b89163054e25dc7598826fab9a7fefc",
+    "embeddedPayloadSha256": "63d31044bda944de17bb607f44a8040a53e35f64971e2d7fcbbfca4122bdba0b",
+    "canonicalRawBytes": 5878075,
+    "canonicalRawSha256": "fa450f6f10d525bd9586c25a56e937856eecd257b0584c2f8bef83bd28f37329",
+    "canonicalPayloadSha256": "f335997e2dd94ad63f55a748ede2a307e88c7d316191db7d82975ec7a13125a2",
+    "matchesCanonical": false,
+    "absolutePathExplanationMachineFalse": true,
+    "absolutePathMarkerOccurrences": {
+      "C:/": { "rt": 0, "pluto": 0 },
+      "C-backslash": { "rt": 0, "pluto": 0 },
+      "/tmp/": { "rt": 0, "pluto": 0 },
+      "lane-work": { "rt": 0, "pluto": 0 },
+      "gate-c-scan-input": { "rt": 0, "pluto": 0 }
+    },
+    "correctRerunOracleRawSha256": "fa450f6f10d525bd9586c25a56e937856eecd257b0584c2f8bef83bd28f37329"
+  },
+  "cure2Inventory": {
+    "status": "machine-verified-valid",
+    "fileSha256": "f272488ac4ae1235aa95fe811bdb8441e3661d41b4ea44aef65ee57048afda31",
+    "rows": 64,
+    "blobMismatchesAgainstStaging": 0,
+    "recomputedInventoryHash": "9c189f19eafcdf079c01831a3b22c0985b5dce49df124c53dc38b02f2339fa3c"
+  },
+  "cure3EvidenceDependency": {
+    "status": "published-machine-readable",
+    "runnerSha256": "ce740c2a7395a002faefaead99d22e307c1579c64ccb18f3a1e8e5e092373c4f",
+    "rawOutputSha256": "6776dfc72fa16788ab8991eb03f5191dac05f8b9b9bde86090005f2d684541af",
+    "rawOutputBytes": 709,
+    "schema": "product-evidence-dependency-scan/v2",
+    "findingCount": 0,
+    "findingsLength": 0,
+    "allowlistedCertificationConsumers": 3,
+    "matchesCiDoctorExactTreeHarnessOutput": true
+  },
+  "cure4ExtendedSuites": {
+    "status": "referenced-files-absent-not-published",
+    "missingFiles": [
+      "extended-suite-initial-run-raw.log",
+      "extended-suite-serial-rerun-raw.log"
+    ],
+    "packFilesPresent": [
+      "CURE-INDEX-2026-12-18.md",
+      "evidence-dependency-scan-v2-raw-output.json",
+      "gate-c-v2-report-rt.json.gz",
+      "gate-c-v2-summary-rt.json",
+      "preparer-inventory.tsv",
+      "run-evscan-v2.mts.disclosed"
+    ]
+  },
+  "requiredCorrection": [
+    "fresh canonical LF RT rerun with correct raw hash oracle or explicit CTO substitution",
+    "publish missing extended-suite raw logs or classify those suites non-evidence"
+  ],
+  "productByteFailureDetected": false,
+  "nonAuthorizations": [
+    "not a final composed-tree verdict",
+    "not landing authorization",
+    "no staging mutation"
+  ]
+}
