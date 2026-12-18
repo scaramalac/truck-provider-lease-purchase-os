@@ -225,3 +225,7 @@ Status: active high watch. Arman FAILed v6 - V6-F1 Windows env-case accident-cla
 ## 2026-12-18T14:32:33Z — LINUX PIVOT RATIFIED; blocked on cloud billing limit - owner escalation
 
 Status: active high watch. CTO architectural ruling pivots binding execution to Linux - Windows semantics class closed by migration invariant. BLOCKED on cloud session billing limit requiring owner escalation. Posix hardening precedes verification. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T14:58:20Z — Linux feasibility GREEN machine-witnessed; billing blocker resolved; posix PD-1..3 verified
+
+Status: active high watch. CTO machine-witnessed Linux feasibility at exact pin - build+serve+db chain green, zero-cost host available. Posix PD-1..3 repairs verified 30/30 by viktor. Run-2 on Linux host next. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
