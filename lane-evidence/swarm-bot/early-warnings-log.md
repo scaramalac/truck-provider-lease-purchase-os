@@ -1680,3 +1680,9 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T18:38:23.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T19:07:29.411Z
+- CRITICAL: `pluto` entered dead (was idle), age 2h 7m, last activity 2026-12-18T17:00:27.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-18T18:46:08.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
