@@ -247,3 +247,50 @@ No unit, e2e, database-backed, build, or UAT test was executed for CR-DC-007. Th
 ### Deferred despite zero references — explicit non-candidates
 
 `createContractorAction` and `eldGpsProjectionSurfaceFor` remain zero-reference exported surface, but Code Health's inventory adjudicates the former as governed runway requiring CTO/product wiring decision and the latter as active-runway dead-export pruning deferred until the fleet consumption graph stabilizes. Code Reaper therefore does **not** stage them. This avoids duplicating or overriding another lane's canonical disposition.
+
+## Tranche 4 addendum — CR-DC-008 module-graph-preserving dead test imports (2026-12-18T06:58Z)
+
+Primary-batch posture remains unchanged: dead-code removal is excluded from the active primary batch. CR-DC-008 is a **next-batch staged candidate only**, not landing authorization. It is independent of CR-DC-007 rather than stacked on it.
+
+### Rank 8 — CR-DC-008: remove two unused runtime-test import bindings without removing module graph edges
+
+Patch: `cr-dc-008-remove-unused-test-imports-module-graph-preserving.patch`
+SHA-256: `3841256e3cc651bc64898f49674c44b717f51f12f46c582d5464a80664d8f71b`
+Shape: 2 unit-test files, 2 import-specifier removals, no production-surface file touched
+
+Removes exactly the TS6133-proven dead bindings:
+
+- unused `integrationControlTotals` import specifier — `tests/unit/integration-provider-contracts.test.ts`
+- unused `JSZip` import — `tests/unit/legal-package.test.ts`
+
+Module-graph safety rationale:
+
+1. `integrationControlTotals` is only a value specifier in the test import; the same test retains type/value imports from integration modules, and `lib/integrations/contracts.ts` remains runtime-imported indirectly through `lib/integrations/mock-providers.ts` in the same module graph.
+2. Removing direct `jszip` loading from `tests/unit/legal-package.test.ts` does not remove `jszip` from the test runtime graph because `lib/legal-parity.ts`, imported by the same test, itself imports `JSZip` and performs ZIP comparison work.
+3. No export, implementation, dependency declaration, or test assertion is changed.
+
+Validation actually executed in detached worktree `code-reaper-tip-verify` at `ca62e137308f77c625a00182858d94fcb5d0054c`:
+
+| check | exact result |
+|---|---|
+| forward `git apply --check` over clean `git show HEAD` file bytes in isolated temp tree | OK |
+| reverse `git apply -R --check` during preparation | OK |
+| `git diff --check` during preparation | OK |
+| `node node_modules/typescript/bin/tsc --noEmit --pretty false` | exit 0, empty output |
+| focused ESLint over exactly the 2 patched files | exit 0, empty output |
+| diagnostic `tsc --noEmit --noUnusedLocals --pretty false` | exit 2; 30 residual diagnostics |
+| diagnostic set comparison against original 32-line baseline | exactly the 2 targeted diagnostics removed; 0 non-target removed; 0 added |
+| final reverse apply after validation | OK |
+| verification worktree residual diff after reverse | 0 files |
+
+Machine artifacts:
+
+| artifact | sha256 |
+|---|---|
+| `raw/cr-dc-008-validation.txt` | `af719a48f28f4ba6a532582ac426e1f1cf12d79460c06bdaf400da42004367bd` |
+| `raw/cr-dc-008-tsc-normal.txt` (empty) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `raw/cr-dc-008-eslint.txt` (empty) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `raw/cr-dc-008-tsc-no-unused.txt` | `422f3ea36f0d366ecca5eab220762f420ffe08bda1fe5456a25ac6634a6e5a6d` |
+| `raw/cr-dc-008-no-unused-set-comparison.txt` | `76eb9a04becd129f9107c5941ce84be532991e37d7cd009e275b4183067abd6e` |
+
+No unit, e2e, database-backed, build, or UAT test was executed for CR-DC-008. The validation claim is exactly the apply/reverse/diff-check/typecheck/focused-eslint/diagnostic-set evidence above. This tranche is validation-complete at that stated scope, but it remains unlanded and requires the normal controlled batch/review channel.
