@@ -1,11 +1,10 @@
-# SWARM BOT early warnings — current (2026-12-18T07:42:23.392Z)
+# SWARM BOT early warnings — current (2026-12-18T07:47:41.804Z)
 
-Fleet alerts: **0**; lane alerts: **2**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **1**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T07:09:36.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T07:21:58.000Z |
+| warning | cto | idle | 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T07:09:36.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
