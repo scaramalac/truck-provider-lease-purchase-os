@@ -138,3 +138,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T05:25Z legal-template-repair-architecture status=complete verdict=design-tradeoff-matrix-published evidence=legal-template-carrier-identity-repair-architecture-2026-12-18.md; option4 clean endstate, option2 partial mitigation, no authorization.
 
 - 2026-12-18T05:33Z security-rls-v2-actor-addendum-check status=complete verdict=actor-diagnostics-closed evidence=security-rls-v2-actor-identity-addendum-consistency-2026-12-18.md; narrow RLS evidence maximal short of independent/raw-transcript proof.
+
+- 2026-12-18T05:55Z batch-operation-manifest-draft status=complete verdict=machine-readable-draft-published evidence=batch-operation-manifest-draft-v1-2026-12-18.json+md; all artifact hashes mechanically verified, no assembly authorization.
