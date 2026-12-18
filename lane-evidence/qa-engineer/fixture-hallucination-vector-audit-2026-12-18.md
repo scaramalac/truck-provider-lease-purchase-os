@@ -6,7 +6,7 @@
 **Execution head:** `4d92831bef4cac651a1322ca4eda361e2eb8239d`
 **Evidence posture:** supporting audit only. No product mutation, no certification claim, no freeze implication.
 
-Machine artifact: `fixture-hallucination-vector-audit-2026-12-18.json` (5,889 bytes, SHA-256 `c2e6d30ac59d82eee2f6c55447dd05064e7c0c65d0a05ad3fb4e3d72f8bf1f90`, LF-only).
+Machine artifact: `fixture-hallucination-vector-audit-2026-12-18.json` (5,889 bytes, SHA-256 `14cfb08324726ff5c49dd8a4e19f2c18d68d9e3e1d5c77099da6bf3c42b0bbd0`, LF-only).
 
 ## 1. Taxonomy
 
