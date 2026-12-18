@@ -12,11 +12,12 @@ Evidence posture: design-only, additive, off-integration; no implementation auth
 Software-factory resynced integration canon and read, at minimum:
 
 - CTO `pin-ratification-and-authority-designation-2026-12-18.md`;
+- CTO `gmr3-unsatisfiability-cig004-adjudication-2026-12-18.md`, which is unrelated to the G1 design line but confirms no new implementation authorization;
 - CTO freeze-violation, staging/rebuild, migration-LF, and lane-evidence-additivity rulings already controlling prior G1 work;
 - Compliance `contract-generation-remediation-spec-2026-12-16.md`;
 - Compliance `g1-ds3-v07-hardening-canon-review-2026-12-18.md`, including DS4/DS5 residual mapping and DS6-R1/DS6-R2;
 - QA `g1-apc-v08-machine-consumability-review-2026-12-18.md`, validator, and validation output;
-- product-engineer heartbeat/acknowledgement state, which remains paused and does not authorize product implementation.
+- product-engineer heartbeat/acknowledgement state, which is freeze-queued/no-product-writes and does not authorize product implementation.
 
 Controlling state used for this work:
 
