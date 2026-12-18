@@ -154,3 +154,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T06:46Z staging-repair-decision-brief status=complete verdict=recommend-A-now-B-fast-follow evidence=staging-repair-disposition-cto-decision-brief-2026-12-18.md; op0+ops1-13 recomposition claim independently verified tree=46765b20378cf3fcbaf4fb3ab54df736eaf2ca1b, 64 files, diff-check 0, focused scratch 102/102; no staging branch writes.
 
 - 2026-12-18T06:53Z validator-v4-design-constraints status=complete verdict=nonauthorizing-design-note-published evidence=synthetic-email-validator-v4-design-constraints-2026-12-18.md; oracle rehome+exact registration both required, scanner/helper broadening prohibited, no implementation.
+
+- 2026-12-18T06:58Z replacement-staging-watch status=active scope=candidate independent reviewer; CTO abort/rebuild ruling ea780a44 observed, gzip compaction verified, op13 tree 46765b20 clarified pre-compaction diagnostic only, no replacement branch visible yet.
