@@ -1,0 +1,32 @@
+
+> truck-provider-lease-purchase-os@0.1.0 verify:audit-chain
+> tsx scripts/verify-audit-chain.ts
+
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+    at getEnv (C:\Users\scara\lane-work\dana\lib\env.ts:20:20)
+    at actorConnectionString (C:\Users\scara\lane-work\dana\lib\db.ts:31:15)
+    at withDbContext (C:\Users\scara\lane-work\dana\lib\db.ts:48:32)
+    at systemDb (C:\Users\scara\lane-work\dana\lib\db.ts:70:10)
+    at main (C:\Users\scara\lane-work\dana\scripts\verify-audit-chain.ts:53:22)
+    at crypto (C:\Users\scara\lane-work\dana\scripts\verify-audit-chain.ts:120:1)
+    at Object.<anonymous> (C:\Users\scara\lane-work\dana\scripts\verify-audit-chain.ts:123:2)
+    at Module._compile (node:internal/modules/cjs/loader:1830:14)
+    at Object.transformer (C:\Users\scara\lane-work\metric\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2188)
+    at Module.load (node:internal/modules/cjs/loader:1553:32)
