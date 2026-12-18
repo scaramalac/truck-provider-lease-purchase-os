@@ -1566,3 +1566,9 @@
 - RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-18T16:41:13.000Z; assignment: V5 conformance review
 - RESOLVED: `pluto` returned to active (was dead); assignment: Independent review/probing; relay path to CTO while direct writes 403
+
+## 2026-12-18T17:06:55.218Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-18T16:45:23.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-18T16:46:40.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-18T16:46:42.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
