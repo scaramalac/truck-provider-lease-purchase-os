@@ -1503,3 +1503,8 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T16:12:55.745Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-18T15:49:57.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-18T15:52:12.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-18T15:50:43.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
