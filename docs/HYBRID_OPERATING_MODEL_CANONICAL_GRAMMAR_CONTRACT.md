@@ -1,11 +1,11 @@
 # Hybrid Operating Model Canonical Grammar Contract
 
-**Status:** G1 design contract, v0.4 — queued off-integration hardening candidate responsive to Compliance DS4-R1 through DS4-R4.
+**Status:** G1 design contract, v0.5 — queued off-integration hardening candidate responsive to Compliance DS4-R1 through DS4-R4 and correcting the controlled-vocabulary registry identity pin.
 **Date:** 2026-12-18 UTC
 **Lane:** software-factory / domain architecture
 **Companion contracts:** source-envelope/import, canonical entity topology, and dimension snapshot resolver candidates
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, resolver implementation, source adapter, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
-**Candidate relationship:** additive hardening companion. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts. It is intended to be composed into v0.2 revisions of the source-envelope, snapshot-resolver, and canonical-entity candidates. Adoption requires CTO/architecture and Compliance review under the current freeze/batch posture.
+**Candidate relationship:** additive hardening companion. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts. It is intended to be composed into v0.6 revisions of the source-envelope, snapshot-resolver, and canonical-entity candidates. Adoption requires CTO/architecture and Compliance review under the current freeze/batch posture.
 
 ## 0. Purpose
 
@@ -368,12 +368,12 @@ Registry identity for this candidate:
 
 | Property | Value |
 |---|---|
-| registry version | `HS-VOCAB-REG-2026-12-17.v1` |
+| registry version | `HS-VOCAB-REG-2026-12-18.v2` |
 | registry schema version | `HS-VOCAB-REGISTRY-SCHEMA-1` |
-| canonical LF/git-blob SHA-256 | `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` |
-| canonical LF/git-blob bytes | `164680` |
-| canonical JSON SHA-256 under `HS-CANON-JSON-1` | `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931` |
-| canonical JSON bytes | `109645` |
+| canonical LF/git-blob SHA-256 | `087151a5e80e91ebed72fcc44aa0392599d7745c3a719720d4b3ff8af2f44f2e` |
+| canonical LF/git-blob bytes | `210354` |
+| canonical JSON SHA-256 under `HS-CANON-JSON-1` | `f234f9c77eccc1d39a3d2be456eda37f14837a5a417852c3e9e5e7a10412f929` |
+| canonical JSON bytes | `141025` |
 | status | active design-candidate registry |
 
 The registry artifact is normative for initial values. It defines, for every controlled type and initial value: semantic meaning, valid use context, owning control plane, active/deprecated state, introduction version, deprecation/supersession fields, unknown-value handling, logical-vs-physical representation rules, change control, migration/restatement policy, raw-external-value preservation, and digest participation.

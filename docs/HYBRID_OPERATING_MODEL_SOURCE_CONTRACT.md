@@ -1,12 +1,12 @@
 # Hybrid Operating Model Source-Envelope and Import Contract
 
-**Status:** G1 design contract, v0.5 — queued off-integration hardening candidate responsive to Compliance DS4-R1 through DS4-R4.
+**Status:** G1 design contract, v0.6 — queued off-integration hardening candidate responsive to Compliance DS4-R1 through DS4-R4 and correcting exact grammar/registry identity congruence.
 **Date:** 2026-12-18 UTC
 **Lane:** software-factory / domain architecture
 **Controlling domain contract:** `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md`
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, production connector, activation, payroll execution, settlement posting, contract generation, worker classification, money movement, or live external write-back.
 **Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts; adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
-**Shared grammar:** this v0.5 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.4 for canonical serialization/hash, time, source-key normalization, versioned controlled vocabularies, structured scope references, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
+**Shared grammar:** this v0.6 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.5 for canonical serialization/hash, time, source-key normalization, versioned controlled vocabularies, structured scope references, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
 
 ## 0. Purpose
 
@@ -48,7 +48,7 @@ Implementation-grade interpretation of this contract uses the shared grammar con
 - `HS-UNITS-1` for exact money and measurements;
 - `HS-ARTIFACT-MATRIX-2` for artifact/review applicability.
 
-The pinned shared-grammar candidate for this v0.5 source contract is canonical LF SHA-256 `9e776fc15d52177c4834810315d944af5d1c7ec84801ef301bc5351b9f81289f`. The pinned controlled-vocabulary registry artifact is canonical LF SHA-256 `087151a5e80e91ebed72fcc44aa0392599d7745c3a719720d4b3ff8af2f44f2e` and canonical JSON SHA-256 `f234f9c77eccc1d39a3d2be456eda37f14837a5a417852c3e9e5e7a10412f929`. The pinned governance-policy registry artifact is canonical LF SHA-256 `365d476334a88c3166d2e8c1d7484e682bd1b458c3a5589ab40fd0338669eff1` and canonical JSON SHA-256 `b166993503bac558b68b4018a676e0ae436ad99a573b9d3ab7ceae6188b60497`.
+The pinned shared-grammar candidate for this v0.6 source contract is canonical LF SHA-256 `d3868a48a23f68221dec8abad41278df62a567f820deb96b2d3661322086b20f`. The pinned controlled-vocabulary registry artifact is canonical LF SHA-256 `087151a5e80e91ebed72fcc44aa0392599d7745c3a719720d4b3ff8af2f44f2e` and canonical JSON SHA-256 `f234f9c77eccc1d39a3d2be456eda37f14837a5a417852c3e9e5e7a10412f929`. The pinned governance-policy registry artifact is canonical LF SHA-256 `365d476334a88c3166d2e8c1d7484e682bd1b458c3a5589ab40fd0338669eff1` and canonical JSON SHA-256 `b166993503bac558b68b4018a676e0ae436ad99a573b9d3ab7ceae6188b60497`.
 
 Unsupported or mismatched grammar versions fail closed. Producer-supplied hashes, normalized keys, controlled-vocabulary labels, or grammar-version claims are verified inputs, never proof by themselves.
 
@@ -107,13 +107,13 @@ interface HybridSourceEnvelope {
 }
 ```
 
-Types not defined inline in this document — including `SourceObjectRefV2`, `ImmutableArtifactRefV2`, `ReviewArtifactRefV2`, relationship vocabularies, artifact vocabularies, actor/provenance types, and grammar types — are controlled by the exact successor interfaces in `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.4. They are logical type references, not permission to create a parallel vocabulary. Legacy v0.3 `SourceObjectRef`, `ImmutableArtifactRef`, and `ReviewArtifactRef` names remain only in lossless adaptation/mapping discussions and are not valid successor payload types.
+Types not defined inline in this document — including `SourceObjectRefV2`, `ImmutableArtifactRefV2`, `ReviewArtifactRefV2`, relationship vocabularies, artifact vocabularies, actor/provenance types, and grammar types — are controlled by the exact successor interfaces in `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.5. They are logical type references, not permission to create a parallel vocabulary. Legacy v0.3 `SourceObjectRef`, `ImmutableArtifactRef`, and `ReviewArtifactRef` names remain only in lossless adaptation/mapping discussions and are not valid successor payload types.
 
 Rules:
 
 - `payloadHash` is lowercase SHA-256 over the exact `HS-CANON-JSON-1` canonical bytes of the schema-valid source payload, not over presentation formatting, database JSON ordering, or producer-selected serialization. Unsupported/mismatched canonicalization versions or independently recomputed hash disagreement fail closed.
 - `sourceObjectRef` is the authoritative normalized source-key/revision/correction identity. `organizationId`, controlled source system/object/entity keys, normalized external object ID, source revision, normalization profile/version, correction chain, payload hash, receipt time, and valid time must be congruent wherever represented; duplicate or contradictory key fields fail closed. A new original revision carries `correctsSourceObjectRef=null`; corrections carry exact non-recursive predecessor identity. Unknown or unordered revision semantics may preserve evidence but cannot order corrections.
-- `vocabularyUse` must exactly identify registry version `HS-VOCAB-REG-2026-12-18.v2` and canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931` for this candidate generation, or an exact reviewed successor. Missing/mismatched registry identity fails closed before controlled values are interpreted.
+- `vocabularyUse` must exactly identify registry version `HS-VOCAB-REG-2026-12-18.v2` and canonical JSON SHA-256 `f234f9c77eccc1d39a3d2be456eda37f14837a5a417852c3e9e5e7a10412f929` for this candidate generation, or an exact reviewed successor. Missing/mismatched registry identity fails closed before controlled values are interpreted.
 - `normalizationProfile`, `normalizationVersion`, and `sourceRevisionSemantics` are mandatory for implementation-grade key comparison. Unknown normalization or unordered/unknown revision semantics cannot order corrections automatically.
 - `sourceEventAt` is when the source system recorded/emitted the event; `ingestedAt` is when HaulStrata observed it; `validFrom`/`validThrough` are the operational validity interval when known. They are never conflated.
 - `rawPayloadRef` may reference restricted raw evidence storage. Raw payload access does not weaken tenant isolation, malware/document controls, or audit lineage.
