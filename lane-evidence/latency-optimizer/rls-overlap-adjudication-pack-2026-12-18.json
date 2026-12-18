@@ -1,0 +1,97 @@
+{
+  "artifact": "rls-overlap-adjudication-pack-2026-12-18",
+  "status": "lane_evidence_additive_analysis_product_surfaces_frozen",
+  "source_integration_tip_reviewed": "b1d2ac85074baa614c8c91f577fe427cb3ac7747",
+  "publication_rule": {
+    "file": "lane-evidence/cto/lane-evidence-additivity-clarification-2026-12-18.md",
+    "lines": "24-31",
+    "summary": "additive lane-evidence writes do not invalidate staging; in-place amendment/deletion/rewrite and product-surface side channels remain frozen"
+  },
+  "validation": {
+    "method": "exhaustive three-valued SQL enumeration of policy outcomes; visible means expression is TRUE",
+    "escrow_pass_mismatches_direct_vs_helper_expanded": 0,
+    "equipment_effective_or_mismatches_vs_broad": 0
+  },
+  "escrow_accounts": {
+    "active_permissive_all_policies": [
+      "escrow_accounts_tenant_contractor_isolation",
+      "tenant_contractor_isolation"
+    ],
+    "sources": {
+      "direct": "db/migrations/0001_foundation.sql:1171-1178",
+      "dynamic_helper_loop": "db/migrations/0011_contractor_rls_hardening.sql:15-18",
+      "helper_definition": "db/migrations/0027_backup_search_path_hardening.sql:5-12"
+    },
+    "proof": "direct policy T and (N or C) exactly equals helper policy T and contractor_visible(contractor_id), because current helper expands to N or C",
+    "options": [
+      {
+        "id": "E-HELPER-CANONICAL",
+        "effect": "drop table-specific direct policy; exact current behavior preserved"
+      },
+      {
+        "id": "E-DIRECT-CANONICAL",
+        "effect": "drop generic helper policy on escrow_accounts only; exact current behavior preserved"
+      },
+      {
+        "id": "E-DEFER",
+        "effect": "retain duplicate evaluation pending scalar-pilot canonical representation"
+      }
+    ]
+  },
+  "equipment_units": {
+    "active_permissive_all_policies": [
+      "equipment_units_tenant_contractor_assignment_isolation",
+      "equipment_units_tenant_contractor_isolation"
+    ],
+    "sources": {
+      "narrow_pending_active": "db/migrations/0021_contractor_internal_access_deny.sql:24-42",
+      "broad_any_status": "db/migrations/0035_portal_child_record_rls.sql:3-17"
+    },
+    "proof": "pending/active existence implies any-status existence; therefore narrow OR broad equals broad for permissive SELECT visibility",
+    "contractor_same_org_truth_table": [
+      {
+        "pending_active": true,
+        "any_status": true,
+        "narrow": "pass",
+        "broad": "pass",
+        "current_effective": "pass"
+      },
+      {
+        "pending_active": false,
+        "any_status": true,
+        "narrow": "deny",
+        "broad": "pass",
+        "current_effective": "pass"
+      },
+      {
+        "pending_active": false,
+        "any_status": false,
+        "narrow": "deny",
+        "broad": "deny",
+        "current_effective": "deny"
+      }
+    ],
+    "options": [
+      {
+        "id": "Q-BROAD-INTENDED",
+        "effect": "drop narrow policy; semantics-preserving under current effective visibility"
+      },
+      {
+        "id": "Q-NARROW-INTENDED",
+        "effect": "remove or narrow broad policy; security tightening for terminal/historical assignments"
+      },
+      {
+        "id": "Q-DEFER",
+        "effect": "retain redundant evaluation pending security/product decision"
+      }
+    ]
+  },
+  "required_validation": [
+    "pg_policies attribute capture before and after",
+    "system/management/contractor/anonymous visibility matrix",
+    "contractor own versus other escrow account write matrix",
+    "equipment pending, active, terminal-only, and no-assignment matrix",
+    "exact visible-row hash comparison",
+    "EXPLAIN ANALYZE BUFFERS comparison separated from scalar-initplan changes"
+  ]
+}

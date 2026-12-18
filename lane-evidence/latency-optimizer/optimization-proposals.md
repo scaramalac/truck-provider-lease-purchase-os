@@ -173,7 +173,7 @@ Recommended order:
 1. keep the settlement scalar-initplan pilot separate from the recency-feed index patch;
 2. prepare canonical scalar policy templates for review using the exact R2-A settlement manifest in `rls-scalar-policy-pilot-design-2026-12-18.md`, not regex-rewritten SQL text;
 3. extend the pilot to performance read policies and high-multiplicity actor-isolation tables only after settlement/cloud evidence;
-4. send the `escrow_accounts` exact duplicate and `equipment_units` narrower/broader overlap to Security/CTO for truth-table adjudication before any policy consolidation;
+4. use `rls-overlap-adjudication-pack-2026-12-18.md` as the decision-ready input when sending the `escrow_accounts` exact duplicate and `equipment_units` narrower/broader overlap to Security/CTO for truth-table adjudication before any policy consolidation;
 5. consider corpus-wide generated migration only after SELECT and write-check matrices pass in cloud validation.
 
 Do not weaken RLS, disable forced RLS, broaden system access, hardcode deployment role names, or cache actor identity in mutable session state.
@@ -185,7 +185,7 @@ Do not weaken RLS, disable forced RLS, broaden system access, hardcode deploymen
 | `/settlements` recency-feed index + lines structural rewrite | exact lines/freight query time/buffers; route responseEnd p50/p95 | identical rows/content; no permission regression; insert/update write amplification | first implementation experiment; adopt only with same-fixture before/after evidence |
 | `/settlements` RLS scalar-initplan pilot | runtime-management query time/buffers after indexes | identical contractor/management/anonymous SELECT and write-check visibility; no weakening of 0223 role-derived authority | scratch evidence is strong; separate security-reviewed migration with cloud A/B validation, not bundled with the recency patch |
 | corpus-wide RLS scalar-template rollout | large-scan query time/buffers on settlement, performance, evidence, purchase, and floor-deferral surfaces | exact SELECT/write truth tables; no planner regression; no mutable actor authority | only after settlement pilot proof; use generated/reviewed templates, never blind regex rewriting |
-| RLS overlap adjudication/consolidation | duplicate policy evaluation on escrow/equipment reads | Security/CTO-approved truth tables; no accidental expansion or restriction of contractor visibility | escrow exact duplicate may be semantics-preserving; equipment narrower/broader pair requires security adjudication before any change |
+| RLS overlap adjudication/consolidation | duplicate policy evaluation on escrow/equipment reads | Security/CTO-approved truth tables; no accidental expansion or restriction of contractor visibility | decision matrix now published in `rls-overlap-adjudication-pack-2026-12-18.md`; escrow exact duplicate may be semantics-preserving after canonical-spelling selection, while equipment requires an explicit terminal/historical-assignment decision |
 | `/settlements` query consolidation | residual route responseEnd p50/p95 and total DB work | identical rows/content; no permission regression; pool utilization | adopt only if material residual improvement without hiding or multiplying database work |
 | approval correlation index | correlated-subquery execution time/buffers | approval insert write cost; planner stability | adopt if selected by planner and write cost bounded |
 | freight detail btree batch | detail-statement query time/buffers | freight insert/update cost | adopt if planner uses index at scale |

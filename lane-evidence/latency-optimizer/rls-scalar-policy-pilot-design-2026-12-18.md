@@ -232,8 +232,8 @@ Rollback immediately on any visibility/write mismatch, catalog drift, security-s
 
 ## 9. Explicit exclusions
 
-1. Do not consolidate `escrow_accounts` duplicate policies in this pilot. The exact duplicate candidate needs separate Security/CTO truth-table approval.
-2. Do not consolidate the `equipment_units` narrower/broader overlap in this pilot. That pair may involve actual authorization semantics, not just redundant evaluation.
+1. Do not consolidate `escrow_accounts` duplicate policies in this pilot. The exact duplicate candidate needs separate Security/CTO canonical-spelling approval; the decision-ready proof is now in `rls-overlap-adjudication-pack-2026-12-18.md`.
+2. Do not consolidate the `equipment_units` narrower/broader overlap in this pilot. That pair may involve actual authorization semantics, not just redundant evaluation; the decisive terminal/historical-assignment adjudication case is in the same overlap pack.
 3. Do not use bitmasking, role-specific policy splitting, or actor-caching in the first patch.
 4. Do not bundle the RLS pilot with settlement recency indexes or query rewrites; those need separate before/after attribution.
 

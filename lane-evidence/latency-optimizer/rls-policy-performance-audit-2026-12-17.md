@@ -67,13 +67,13 @@ This is a schema-wide authoring convention, not a one-off settlement defect. A o
 
 The active catalog contains both `escrow_accounts_tenant_contractor_isolation` and `tenant_contractor_isolation` as permissive `ALL` policies. The first was created at `db/migrations/0001_foundation.sql:1171-1178`; the dynamic contractor-hardening loop later emits the generic `tenant_contractor_isolation` for `escrow_accounts` at `db/migrations/0011_contractor_rls_hardening.sql:15-18` without dropping the table-specific policy. Because `contractor_visible(contractor_id)` expands to the same non-contractor-or-own-contractor predicate, the two active policies are logically duplicate for the normal tenant/contractor path.
 
-Performance effect: permissive policies are ORed, so rows can pay two overlapping policy expressions. Remediation is probably semantics-preserving deduplication, but it still requires a formal security truth-table review before migration design.
+Performance effect: permissive policies are ORed, so rows can pay two overlapping policy expressions. The follow-up formal adjudication pack in `rls-overlap-adjudication-pack-2026-12-18.md` proves exact duplicate equivalence under the current helper definition, including missing/null-context outcomes. Remediation is probably semantics-preserving deduplication, but Security/CTO still must select the canonical spelling before migration design.
 
 ### 4.2 `equipment_units`: narrower and broader overlapping visibility policies
 
 Migration 0021 created `equipment_units_tenant_contractor_assignment_isolation`, allowing contractor visibility only through `pending`/`active` assignments, at `db/migrations/0021_contractor_internal_access_deny.sql:24-42`. Migration 0035 later created `equipment_units_tenant_contractor_isolation`, allowing contractor visibility through any matching assignment without the status filter, at `db/migrations/0035_portal_child_record_rls.sql:3-17`; it dropped only `tenant_isolation`, not the 0021 policy.
 
-Because permissive policies are ORed, the broader any-status policy dominates select visibility and the narrower pending/active policy adds no restrictive effect under the current active pair. If the broader behavior is intended, the narrower policy is redundant evaluation cost. If the narrower behavior is intended, the broader policy is a security-semantics problem, not merely a performance problem. Latency Optimizer does not adjudicate that choice; Security/CTO must select the intended truth table before consolidation.
+Because permissive policies are ORed, the broader any-status policy dominates select visibility and the narrower pending/active policy adds no restrictive effect under the current active pair. The follow-up formal adjudication pack in `rls-overlap-adjudication-pack-2026-12-18.md` reduces this to the decisive terminal/historical-assignment truth-table row. If the broader behavior is intended, the narrower policy is redundant evaluation cost. If the narrower behavior is intended, the broader policy is a security-semantics problem, not merely a performance problem. Latency Optimizer does not adjudicate that choice; Security/CTO must select the intended truth table before consolidation.
 
 ### 4.3 Intentional role-split overlaps
 
@@ -104,7 +104,7 @@ Do not use the opaque bitmask probe as the initial production syntax. Do not reg
 1. **Settlement hot slice**: contractors, freight transactions, settlement statements, settlement lines. Already measured end-to-end.
 2. **Performance read surface**: the 0105 command-split policies, because the performance intelligence lane has large scans and many command-specific write checks.
 3. **High-multiplicity actor-isolation tables**: evidence references, purchase payment/credit, protected-floor deferrals.
-4. **Overlap adjudication**: escrow exact duplicate and equipment narrower/broader pair only after Security/CTO chooses intended truth tables.
+4. **Overlap adjudication**: escrow exact duplicate and equipment narrower/broader pair only after Security/CTO chooses intended truth tables; the decision-ready matrix is now in `rls-overlap-adjudication-pack-2026-12-18.md`.
 
 ### R3 — fleet-wide mechanical rollout only after pilot proof
 
