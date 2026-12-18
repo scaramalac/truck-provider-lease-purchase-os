@@ -1473,3 +1473,7 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T15:51:31.008Z
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-18T15:31:23.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-18T15:30:41.000Z; assignment: unknown
