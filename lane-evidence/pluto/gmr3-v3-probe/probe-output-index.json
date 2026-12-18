@@ -1,0 +1,103 @@
+{
+  "schema": "pluto-gmr3-v3-probe-output-index/v1",
+  "outputs": [
+    {
+      "artifact": "pluto-gmr3-postbatch-output.json.gz",
+      "raw_sha256": "b96d41afe08482e4161f94c2469294ec6ed8c45324b813ada167a5e295d9a7c1",
+      "raw_bytes": 170437,
+      "gzip_sha256": "11ef0b13be919fd4ee8858a53bdbb04f1aa1d0972c88ce99b645b46305b49f6f",
+      "gzip_bytes": 12260,
+      "status": "pass",
+      "finding_count": 0,
+      "witness_count": 596,
+      "candidate_commit_sha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "porcelain_empty": true,
+      "rules": []
+    },
+    {
+      "artifact": "probe-baseline.json.gz",
+      "raw_sha256": "ce8dc5081e1f0ba72fa78c6a8777d6855c8e5eb7c6e1b1af23727d7b163fb6d5",
+      "raw_bytes": 169709,
+      "gzip_sha256": "1dfdf9d61501d01b042f6bb395093a2d245ef0672edce2ec5d674b33d2369549",
+      "gzip_bytes": 11756,
+      "status": "inconclusive",
+      "finding_count": 0,
+      "witness_count": 596,
+      "candidate_commit_sha": null,
+      "porcelain_empty": null,
+      "rules": []
+    },
+    {
+      "artifact": "probe-dirty-static.json.gz",
+      "raw_sha256": "de1aa28d494ee2a8c9c182681954efef748f626f54dfac8fb12c6bc0b814d71e",
+      "raw_bytes": 170875,
+      "gzip_sha256": "a3f773449ae6763b06ac8f9f66d9fc73d9952cccc5caece410c30c039b4ae22f",
+      "gzip_bytes": 12356,
+      "status": "pass",
+      "finding_count": 0,
+      "witness_count": 597,
+      "candidate_commit_sha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "porcelain_empty": false,
+      "rules": []
+    },
+    {
+      "artifact": "probe-static-free.json.gz",
+      "raw_sha256": "7ea47e2e95e0b68b69c85626508e546e39185e5484d4439e724dffc2b2127317",
+      "raw_bytes": 170171,
+      "gzip_sha256": "9019316b2924156bffab5fffd6f201931eaa340f3aacd3c400e9623b101b6858",
+      "gzip_bytes": 11845,
+      "status": "inconclusive",
+      "finding_count": 0,
+      "witness_count": 597,
+      "candidate_commit_sha": null,
+      "porcelain_empty": null,
+      "rules": []
+    },
+    {
+      "artifact": "probe-static-process.json.gz",
+      "raw_sha256": "6d130aaa375e4198f67cffb555f3d0fbe9b85e0a4acdd8b2127502ae42ba078c",
+      "raw_bytes": 170502,
+      "gzip_sha256": "e81c94c4d8ebe80d232507c50c99f44ba3628e49d7600d7cf53ffcbb24abbae6",
+      "gzip_bytes": 11930,
+      "status": "fail",
+      "finding_count": 1,
+      "witness_count": 597,
+      "candidate_commit_sha": null,
+      "porcelain_empty": null,
+      "rules": [
+        "dependency-process-namespace-mutation"
+      ]
+    },
+    {
+      "artifact": "probe-dynamic.json.gz",
+      "raw_sha256": "8ef2330868edd985106b222752c69a9ede5ff7060cfd674f58c714366391da98",
+      "raw_bytes": 170307,
+      "gzip_sha256": "64fd7c3ff2adb04389bf72b04b225359f3b210c4f5a84ddf68bec87793a993e1",
+      "gzip_bytes": 11895,
+      "status": "fail",
+      "finding_count": 1,
+      "witness_count": 596,
+      "candidate_commit_sha": null,
+      "porcelain_empty": null,
+      "rules": [
+        "unapproved-nonregistered-dynamic-import"
+      ]
+    },
+    {
+      "artifact": "probe-setproto.json.gz",
+      "raw_sha256": "534cd2da859be1236db7e9fcb356e281e45fbb63c0f25a30ecda243d04c99a35",
+      "raw_bytes": 170386,
+      "gzip_sha256": "9f33f47f3908679f8627c57bd30937464842166c7a2b9c52a9bb80f24089c229",
+      "gzip_bytes": 11890,
+      "status": "fail",
+      "finding_count": 2,
+      "witness_count": 596,
+      "candidate_commit_sha": null,
+      "porcelain_empty": null,
+      "rules": [
+        "object-namespace-nonallowlisted-shape",
+        "reflective-or-process-capability-access"
+      ]
+    }
+  ]
+}
