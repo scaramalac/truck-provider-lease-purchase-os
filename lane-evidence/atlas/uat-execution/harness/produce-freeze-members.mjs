@@ -324,6 +324,29 @@ const harnessFiles = {
   driftVerifiedCleanAtMemberProduction: true
 };
 
+// ---------- disposal lifecycle validation (upfront — pure journal-input validation
+// must complete before any external operation per fail-fast doctrine) ----------
+// CTO binding-run1 adjudication A3: omission-form quarantine records — a
+// quarantined-not-destroyed item has no destruction event, so destroyedAt is
+// OMITTED entirely (never explicit null, never malformed). destruction-path
+// disposals carry the journaled RFC3339 destruction timestamp, mandatory.
+let disposalEvidence;
+{
+  if (!journal.disposal || typeof journal.disposal.quarantinedForReview !== 'boolean') {
+    disposalEvidence = { quarantinedForReview: false };
+  } else {
+    if (journal.disposal.quarantinedForReview === true && journal.disposal.destroyedAt != null) {
+      refuse('journal records both quarantine and a destruction timestamp — contradictory disposal lifecycle is not evidence; reconcile the journal honestly before member production');
+    }
+    const d = { quarantinedForReview: journal.disposal.quarantinedForReview };
+    if (journal.disposal.quarantinedForReview === false) {
+      if (journal.disposal.destroyedAt == null) refuse('journal records a non-quarantined (destruction-path) disposal without a destruction timestamp — destruction evidence incomplete; member production refuses');
+      d.destroyedAt = journal.disposal.destroyedAt;
+    }
+    disposalEvidence = d;
+  }
+}
+
 if (!args.migrationLog) refuse('--migration-log required — the complete migration transcript is certification evidence per CTO binding-rc-blocker adjudication; provisioning output that was never captured cannot be reconstructed');
 if (!args.seedLog) refuse('--seed-log required — same doctrine');
 
@@ -462,9 +485,9 @@ const provisioningTranscript = {
   migrationTranscript,
   seedTranscript,
   canaries,
-  disposal: journal.disposal && typeof journal.disposal.quarantinedForReview === 'boolean'
-    ? { quarantinedForReview: journal.disposal.quarantinedForReview, destroyedAt: journal.disposal.destroyedAt != null ? journal.disposal.destroyedAt : null }
-    : { quarantinedForReview: false, destroyedAt: null }
+  // CTO binding-run1 adjudication A3: omission-form quarantine records — shape
+  // validated upfront (pure input validation, fail-fast doctrine); construction here.
+  disposal: disposalEvidence
 };
 
 // ---------- harness provenance ----------

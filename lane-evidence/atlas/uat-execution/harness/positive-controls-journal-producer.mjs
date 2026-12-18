@@ -568,6 +568,90 @@ control('FM-C32', 'producer refuses journal missing the autocrlf machine witness
   assert(/autocrlfInputVerified/.test(r.stderr), `refusal does not name the autocrlf requirement: ${r.stderr.slice(0, 200)}`);
 });
 
+
+
+function fullProducerArgs(journal, out, tag) {
+  fs.writeFileSync(path.join(scratch, `${tag}-att.json`), JSON.stringify({ baseUrl: 'http://127.0.0.1:4199', nodeVersion: 'v24.15.0', platform: 'win32/x64' }));
+  fs.writeFileSync(path.join(scratch, `${tag}-ci.json`), JSON.stringify({ rcCommitSha: PIN_A }));
+  fs.writeFileSync(path.join(scratch, `${tag}-mig.log`), 'fixture migration transcript');
+  fs.writeFileSync(path.join(scratch, `${tag}-seed.log`), 'fixture seed transcript');
+  return ['--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--journal', journal,
+    '--attestation', path.join(scratch, `${tag}-att.json`), '--ci-gate', path.join(scratch, `${tag}-ci.json`),
+    '--migration-log', path.join(scratch, `${tag}-mig.log`), '--seed-log', path.join(scratch, `${tag}-seed.log`),
+    '--psql', process.execPath,
+    '--out', out];
+}
+
+control('FM-C33', 'CTO-A3: producer refuses journal recording both quarantine and destruction timestamp — contradictory lifecycle', () => {
+  const f = path.join(scratch, 'c33.json');
+  buildWitnessedJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  // append disposal entries with contradictory lifecycle, re-chaining honestly
+  const contradiction = [['disposal.quarantinedForReview', true], ['disposal.destroyedAt', new Date().toISOString()]];
+  for (const [key, value] of contradiction) {
+    const entry = {
+      seq: j.entries.length + 1, key, value, recordedAt: new Date().toISOString(),
+      prevEntryHash: j.entries[j.entries.length - 1].entryHash,
+      witness: { type: 'operator-annotation' }
+    };
+    entry.entryHash = crypto.createHash('sha256').update(JSON.stringify({
+      seq: entry.seq, key: entry.key, value: entry.value, recordedAt: entry.recordedAt,
+      prevEntryHash: entry.prevEntryHash, witness: entry.witness
+    })).digest('hex');
+    j.entries.push(entry);
+  }
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, fullProducerArgs(f, path.join(scratch, 'c33-out'), 'c33'));
+  assert(r.status !== 0, 'contradictory disposal lifecycle accepted into members');
+  assert(/contradictory disposal lifecycle/.test(r.stderr), `refusal does not name the contradiction: ${(r.stderr || '').slice(0, 160)}`);
+});
+
+control('FM-C34', 'CTO-A3: producer refuses destruction-path disposal missing the destruction timestamp — incomplete evidence', () => {
+  const f = path.join(scratch, 'c34.json');
+  buildWitnessedJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const entry = {
+    seq: j.entries.length + 1, key: 'disposal.quarantinedForReview', value: false, recordedAt: new Date().toISOString(),
+    prevEntryHash: j.entries[j.entries.length - 1].entryHash,
+    witness: { type: 'operator-annotation' }
+  };
+  entry.entryHash = crypto.createHash('sha256').update(JSON.stringify({
+    seq: entry.seq, key: entry.key, value: entry.value, recordedAt: entry.recordedAt,
+    prevEntryHash: entry.prevEntryHash, witness: entry.witness
+  })).digest('hex');
+  j.entries.push(entry);
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, fullProducerArgs(f, path.join(scratch, 'c34-out'), 'c34'));
+  assert(r.status !== 0, 'destruction-path disposal without destruction evidence accepted');
+  assert(/destruction timestamp|destruction evidence/.test(r.stderr), `refusal does not name the incompleteness: ${(r.stderr || '').slice(0, 160)}`);
+});
+
+control('FM-C35', 'CTO-A3: valid quarantine journal passes disposal validation — omission-form construction carries no null path', () => {
+  const f = path.join(scratch, 'c35.json');
+  buildWitnessedJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const entry = {
+    seq: j.entries.length + 1, key: 'disposal.quarantinedForReview', value: true, recordedAt: new Date().toISOString(),
+    prevEntryHash: j.entries[j.entries.length - 1].entryHash,
+    witness: { type: 'operator-annotation' }
+  };
+  entry.entryHash = crypto.createHash('sha256').update(JSON.stringify({
+    seq: entry.seq, key: entry.key, value: entry.value, recordedAt: entry.recordedAt,
+    prevEntryHash: entry.prevEntryHash, witness: entry.witness
+  })).digest('hex');
+  j.entries.push(entry);
+  fs.writeFileSync(f, JSON.stringify(j));
+  // ordering proof: the journal is disposal-valid, so any downstream refusal must not
+  // name the disposal lifecycle — the quarantine shape is ACCEPTED at validation.
+  const r = run(PRODUCER, fullProducerArgs(f, path.join(scratch, 'c35-out'), 'c35'));
+  assert(!/disposal lifecycle|destruction timestamp|destruction evidence/.test(r.stderr || ''), `valid quarantine form rejected at disposal validation: ${(r.stderr || '').slice(0, 200)}`);
+  // construction proof: the emission path contains no null-emitting destroyedAt — the
+  // run-1 malformed shape is impossible by construction, verified against source bytes.
+  const src = fs.readFileSync(PRODUCER, 'utf8');
+  assert(!/destroyedAt\s*:\s*null/.test(src), 'producer source still carries a null-emitting destroyedAt path');
+});
+
+
 const passed = results.filter((r) => r.pass).length;
 console.log(`\n${passed}/${results.length} controls pass`);
 fs.rmSync(scratch, { recursive: true, force: true });

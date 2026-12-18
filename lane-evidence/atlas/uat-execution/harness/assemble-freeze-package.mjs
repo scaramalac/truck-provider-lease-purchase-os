@@ -245,7 +245,7 @@ function fixtureMember(name) {
   const common = { fixtureNonBinding: true, label: 'FIXTURE member for machinery validation only — never binding evidence', generatedAt: new Date().toISOString() };
   switch (name) {
     case 'provisioning-transcript.json':
-      return { ...common, dbName: 'FIXTURE_db', freshDisposable: true, priorLifecycle: 'fixture', migrationCommandFamily: 'fixture', seedCommandFamily: 'fixture', migrationStartedAt: common.generatedAt, migrationFinishedAt: common.generatedAt, seedFinishedAt: common.generatedAt, startedAt: common.generatedAt, canaries: {}, disposal: { quarantinedForReview: true, destroyedAt: null } };
+      return { ...common, dbName: 'FIXTURE_db', freshDisposable: true, priorLifecycle: 'fixture', migrationCommandFamily: 'fixture', seedCommandFamily: 'fixture', migrationStartedAt: common.generatedAt, migrationFinishedAt: common.generatedAt, seedFinishedAt: common.generatedAt, startedAt: common.generatedAt, canaries: {}, disposal: { quarantinedForReview: true } };
     case 'migration-db-rows.json':
       return { ...common, manifest: {}, rows: [], comparison: {} };
     case 'seed-summary.json':
