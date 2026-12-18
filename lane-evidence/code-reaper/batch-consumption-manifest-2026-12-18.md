@@ -1,0 +1,51 @@
+# CODE REAPER — consolidated batch-consumption manifest (2026-12-18)
+
+Lane: code-reaper. Single-table consumption artifact for the future controlled-batch owner. This consolidates all tranches/addenda in `dead-code-removal-candidates-2026-12-17.md` (including the inventory-reconciliation correction) into one authoritative manifest. Where any older document conflicts with this manifest, **this manifest governs** — it incorporates the reconciliation correction.
+
+## Status snapshot
+
+- All 15 canonical candidates verified applicable: **zero target drift** across all 24 unique target files, pin `4d5fb191` vs origin `e92082d1` (verified 2026-12-18T17:46Z, reconfirmed code surface unchanged since pin — the only post-pin non-lane-evidence changes are 3 docs files).
+- Every patch is staged only. Nothing is landing authorization. Everything routes through the CTO-controlled batch channel.
+
+## Canonical candidate table
+
+| id | patch sha256 (prefix) | removes | target file(s) | validation executed (lane-level) | sensitivity / routing |
+|---|---|---|---|---|---|
+| CR-DC-004 | `160d2b1f…` | 8 TS6133-proven unused import specifiers (no exported API) | 3 app pages + `components/shell/app-shell.tsx` | apply/reverse exact, tsc 0, ESLint 0, composition-validated with 005/012/013/014 pre-batch; pin apply-check OK | low — UI/app owner |
+| CR-DC-005 | `4fc65b36…` | dead private `canonicalJson` (scenario-validation), unused type import `MetricObservation`, dead private `cents` helper | `lib/finance/scenario-validation.ts`, `lib/performance/policy-backtest.ts`, `lib/settlements.ts` | same as CR-DC-004 | low-medium — finance/performance owner |
+| CR-DC-007R | `3ddc0df4…` | dead type-only `Browser` import, dead module-local `signInOwner`, 2 dead `systemDb` specifiers | 4 test files (`uat.spec`, `settlement-escrow.spec`, 2 unit tests) | apply/reverse exact, tsc 0, ESLint 0, noUnusedLocals 32→28 exactly the 4 targets | low — test infra; provenance: Windows CRLF worktree (pre-clarification) — canonical-LF reproduction desirable |
+| CR-DC-008 | `3841256e…` | 2 unused runtime-test import bindings, module-graph edges preserved | `tests/unit/integration-provider-contracts.test.ts`, `tests/unit/legal-package.test.ts` | apply/reverse exact, tsc 0, ESLint 0 | low — test infra; same provenance note |
+| CR-DC-009 | `5df72244…` | dead scanner wrapper duplicates `scanQueryText`, `scanRepository` | `scripts/gate-c-evidence-scan.ts` | apply/reverse exact, tsc 0, ESLint 0, **Gate-C positive-control harness 66/66** | HIGH — certification scanner; scanner-owner/security review; **interaction hazard: scanner v7 hardening in flight may rewrite target first** |
+| CR-DC-010 | `13bf88df…` | dead `planMigrationDirectory` wrapper | `scripts/migrate.ts` | apply/reverse exact, tsc 0, ESLint 0, focused vitest migration-planning 5pass/11skip + cli 2pass/14skip | medium — migration/tooling owner |
+| CR-DC-011 | `3c2f2ac1…` | dead `createClassificationConfirmationApprovalFixture` | `tests/unit/pass-through-correction-test-helper.ts` | apply/reverse exact, tsc 0, ESLint 0, tsx import smoke | low — test infra |
+| CR-DC-012 | `a978ff96…` | dead exported `isoDatesOrdered` | `lib/validation-guards.ts` | apply/reverse exact, tsc 0, ESLint 0, tsx smoke incl. 6 pure-guard boolean checks | low-medium — validation owner. Canonical over byte-identical alias CR-DC-001 |
+| CR-DC-013 | `c6774247…` | dead `EmptyModule`/`NavLink` + consequent dead `next/link` import | `components/ui/primitives.tsx` | apply/reverse exact, tsc 0, ESLint 0, tsx smoke | medium — **design-system adjudication required**: generic reusable primitives, zero-use is weaker deadness evidence. Canonical over byte-identical alias CR-DC-002 |
+| CR-DC-014 | `e45dc24a…` | dead `loadPayloadForValidation` (misleading name — no validation performed) | `lib/contracts/generation.ts` | apply/reverse exact, tsc 0, ESLint 0, tsx smoke | HIGH — legal/contract surface. Canonical over superseded CR-DC-003 |
+| CR-DC-015 | `66e70bdd…` | dead deps `class-variance-authority`, `tailwind-merge` (zero textual + zero transitive consumers — lockfile-disappearance proof) | `package.json`, `package-lock.json` | apply/reverse exact, diff-check 0, tsc 0 with patched manifests; npm-generated lockfile mutation, zero unrelated churn | low — dependency/build owner; **batch-time obligation: `npm ci` verification + build smoke**. Canonical over superseded CR-DC-006 |
+| CR-DC-016 | `ce5e6eeb…` | dead type `LegalReportFormat` | `lib/legal-workflow/reports.ts` | per-patch apply/reverse exact, combined tsc 0, ESLint 0 | medium — legal owner |
+| CR-DC-017 | `e4a0a3b7…` | dead interface `IntegratedValidationWaiver` (unused schema shape — possible waiver-machinery runway caveat) | `lib/integrated-validation-manifest.ts` | same | HIGH — certification machinery, controlled batch; runway adjudication needed |
+| CR-DC-018 | `abd01539…` | dead interface `RollupWaiver` (same caveat) | `lib/rc-g24-uat-rollup.ts` | same + composition-verified with CR-DC-019 | HIGH — certification machinery; same-file composition with CR-DC-019 |
+| CR-DC-019 | `492f2b13…` | dead `G14_CROSS_REFERENCE_EFFECTS` constant — superseded predecessor of schema-pinned canon JSON (Code Health resolution) | `lib/rc-g24-uat-rollup.ts` | apply/reverse exact, composition with CR-DC-018 both directions, tsc 0, ESLint 0 | HIGH — certification machinery; semantic clearance: Code Health `g14-cross-reference-effects-signal-resolution-2026-12-18.md` |
+
+## Explicitly NOT candidates (do not re-raise without new evidence)
+
+- `createContractorAction` — CTO/product wiring decision.
+- `eldGpsProjectionSurfaceFor` + 6 zero-ref integration projection types — active integration runway.
+- `INTEGRATED_VALIDATION_PROBE_SCHEMA` — born-dead but two-direction wiring defect (delete vs adopt); owner decision per `integrated-validation-probe-schema-wiring-analysis-2026-12-18.md`.
+- redundant-export pruning (98 rows) — owner-adjudicated API-surface class, per-domain sign-off required first.
+- `createSessionUser` consolidation + e2e fixture arrangement duplication — controlled test-refactor batch only; matrix certification-granularity tradeoff is a doctrine decision (Code Health analysis).
+- canonicalJson cross-module consolidation — semantically divergent variants; requires canonicalization spec.
+- shallow sha256 wrappers — consolidation value-negative.
+- scan-365/366 registry candidates + original CR-DC-007 — superseded/conflicted.
+
+## Batch-time obligations and ordering notes
+
+1. CR-DC-015 requires `npm ci` + build smoke on the batch branch.
+2. CR-DC-018 and CR-DC-019 touch the same file in non-overlapping regions — composition verified one direction plus reverse; apply both before validating either if batched together.
+3. CR-DC-009 must be re-checked against scanner-v7 hardening landing order; if v7 lands first, CR-DC-009 needs regeneration or retirement.
+4. All candidates: provenance is Windows-host lane-level evidence, non-certifying per `f464c08c`. If certification-grade provenance is required, reproduce validations on the canonical-LF/Linux host — the patches are byte-exact against canonical blobs, so reproduction is mechanical.
+5. Landing order independence: candidates are independent by design (one-safe-pull-at-a-time); no ordering constraint except notes 2–3.
+
+## Honest boundary
+
+This manifest asserts applicability and lane-level validation status only. No unit/e2e/DB suite, build, scanner run, migration execution, integrated-validation/binding-run step, or UAT is claimed for any candidate beyond what each row's validation line states exactly.
