@@ -7,6 +7,8 @@
 
 ## Patch identity and scope
 
+Unless otherwise stated, sha256 values in this report are for canonical LF committed blob bytes. Windows working-tree copies can differ by CR bytes under `autocrlf=true`; those host mutations are not evidence. The initially heartbeat-reported report hash `26160224cae8ce62da4ac115e26e22a01d7de47d26d958aef5ee6ff6f2f8341b` was a pre-commit host-working-tree hash, not the canonical blob hash, and is corrected by the following heartbeat.
+
 Patch artifact: `lane-evidence/arman/witness-hardening-repair-v4-2026-12-18.patch`  
 sha256 `2bb51e66e2066ab5c964a94dcb24c6692874221d98dfafe84f6c33d5d043cda9`  
 44,371 bytes, 717 LF-terminated lines, `crlf_count=0`.
@@ -54,7 +56,7 @@ This was a real evidence-integrity defect: cookie reuse could satisfy a certific
 ### Apply check
 
 Transcript: `lane-evidence/arman/arman-v4-apply-check-transcript-2026-12-18.txt`  
-sha256 `c693e4991c3b29c003f951129b423fca468acff951153efa4569cdcfc28e8a25`
+sha256 `e82dfa41183b54c0997a15c6e340b8cf91ddfc80ccf8a886f998d0ed52c5607a`
 
 ```text
 $ git apply --check lane-evidence/arman/witness-hardening-repair-v4-2026-12-18.patch
