@@ -1,0 +1,105 @@
+{
+  "artifactType": "environment-attestation",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T10:28:47.159Z",
+  "pin": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "headSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "baseUrl": "http://127.0.0.1:3110",
+  "nodeVersion": "v24.15.0",
+  "platform": "win32/x64",
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "serverStartedAt": "2026-12-18T09:33:48.445Z",
+  "readinessStatus": 200,
+  "controlledCredentialsPresent": {
+    "DATABASE_URL_SYSTEM": false,
+    "MIGRATION_DATABASE_URL": false
+  },
+  "negativeStartupProbesPassed": true,
+  "evidence": {
+    "servingProcess": {
+      "pid": 20764,
+      "startedAt": "2026-12-18T09:33:48.445Z",
+      "inspectionMethod": "windows-cim-win32_process",
+      "commandLine": "\"node\"   \"C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\.bin\\\\..\\next\\dist\\bin\\next\" start -p 3110 -H 127.0.0.1",
+      "procEnvironmentReadbackAvailable": false,
+      "controlledEnvironmentPresence": {
+        "DATABASE_URL_SYSTEM": null,
+        "MIGRATION_DATABASE_URL": null
+      }
+    },
+    "buildOrdering": {
+      "buildIdMtime": "2026-12-18T09:12:29.497Z",
+      "serverStartedAt": "2026-12-18T09:33:48.445Z",
+      "serverStartedAfterBuildId": true
+    },
+    "evidenceExecutables": {
+      "git": {
+        "path": "C:/Program Files/Git/cmd/git.exe",
+        "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+      }
+    },
+    "actualServerReadiness": {
+      "status": 200,
+      "observedAt": "2026-12-18T10:28:33.902Z"
+    },
+    "controlledCredentialProofPath": "serving-process-readiness-plus-static-startup-guard-plus-positive-attestation",
+    "startupGuardStaticEvidencePresent": true,
+    "requestServerAttestation": {
+      "path": ".deployment-attestation/request-server-environment.json",
+      "sha256": "3c0b7f9cea26a9704e75b329132b5812237f2c9285788d8020abbfe9ddb90684",
+      "artifactType": "request-server-environment-attestation",
+      "generatedAt": "2026-12-18T09:15:19.870Z",
+      "absenceProofPath": "spawn-env-construction-plus-readiness-guard"
+    },
+    "negativeStartupProbes": {
+      "probes": [
+        {
+          "key": "DATABASE_URL_SYSTEM",
+          "valueKind": "nonempty",
+          "sawGuardEvidence": true,
+          "sawReadiness": false,
+          "leakedSecret": false,
+          "exitedBeforeProbeStop": false
+        },
+        {
+          "key": "DATABASE_URL_SYSTEM",
+          "valueKind": "empty",
+          "sawGuardEvidence": true,
+          "sawReadiness": false,
+          "leakedSecret": false,
+          "exitedBeforeProbeStop": false
+        },
+        {
+          "key": "MIGRATION_DATABASE_URL",
+          "valueKind": "nonempty",
+          "sawGuardEvidence": true,
+          "sawReadiness": false,
+          "leakedSecret": false,
+          "exitedBeforeProbeStop": false
+        },
+        {
+          "key": "MIGRATION_DATABASE_URL",
+          "valueKind": "empty",
+          "sawGuardEvidence": true,
+          "sawReadiness": false,
+          "leakedSecret": false,
+          "exitedBeforeProbeStop": false
+        }
+      ],
+      "stdoutSha256": "58f1e131be4b24c8583f69ff873e4dca9266bb79e3143a46fda351d6cc2f1708",
+      "executedAt": "2026-12-18T10:28:47.159Z"
+    },
+    "interpretationLimits": [
+      "nodeVersion/platform are emitter-runtime measurements, not values introspected from the serving process address space",
+      "controlledCredentialsPresent is derived from process environment readback when available, otherwise from exact-pin static startup-guard evidence plus observed serving readiness and positive attestation corroboration",
+      "command-line inspection binds the serving process to next start on the expected loopback host/port; it cannot cryptographically prove which build bytes the already-running process loaded"
+    ]
+  },
+  "sourceEvidenceSha256": {
+    "instrumentation": "b655f34c911c359f4605f3f854de195b857b4d17ed02202934a5499260884b50",
+    "requestServerEnvironmentGuard": "0cfdb46f875d7b73f0929adbaff627b2aecb986fbe4687f17f87412197db0ba4",
+    "negativeProbeScript": "86df14533ffb611b1b1fc2a4182a61c2058de5c93e935f2c71a6b10b414199ca",
+    "attestationScript": "4b52afe0e7d1f716ec3621622a5fd3b81a6bc537a79d9ebbf533c4fbdf2c5c6d",
+    "emitterScript": "ba11ecd145baedc865160e2a2bc5d709be45b44822efbe7542158d280e8a6fde"
+  }
+}
