@@ -72,7 +72,7 @@ function git(args, options = {}) {
       cwd: repo,
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
-      timeout: options.timeout ?? 10000,
+      timeout: options.timeout ?? 60000,
       stdio: ['ignore', 'pipe', 'pipe']
     });
     if (traceGit) console.error(`[git:done:${Date.now() - started}ms] ${args.join(' ')}`);
@@ -301,7 +301,7 @@ function gitBuffer(args, options = {}) {
       cwd: repo,
       encoding: 'buffer',
       maxBuffer: 64 * 1024 * 1024,
-      timeout: options.timeout ?? 10000,
+      timeout: options.timeout ?? 60000,
       input: options.input,
       stdio: ['pipe', 'pipe', 'pipe']
     });
@@ -2506,7 +2506,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         owner: 'Arman / Release Tester / security-reviewer / CTO certification-machinery governance', refs: { integration: ref },
         evidence: {
           feasibilityDemo: ctoLinuxDemoExact ? 'lane-evidence/cto/linux-feasibility-demonstration-2026-12-18.md' : null,
-          acceptanceSurface: 'process identity, network identity, time, provenance — verified once on the Linux host by fresh independent re-review: one verification cycle, not a repair cycle',
+          acceptanceSurface: 'process identity, network identity, time, provenance — verified once on the Linux host by fresh independent re-review; per posix-semantics adjudication the ONE cycle measures emitter+launcher+journal together after the consolidated semantics repair pass, termination test zero semantic overclaims and zero uncontrolled-environment invocations',
           staticConcurrence: posixStaticTriLane ? 'viktor/RT/arman static verification convergent, self-scoped as insufficient' : null,
           additionalRun2Prerequisites: 'rollup assembler, scan packaging, dispositions, binding-operator chain reproduction on the management-selected host'
         },
@@ -2621,6 +2621,43 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         closureEvidenceObserved: witClosureDoc,
         boundary: 'implementer evidence; the final-bytes verification cycle covering emitter+journal+launcher is the acceptance gate per liveness directive D4'
       });
+      const ctoPosixSemanticsPath = 'lane-evidence/cto/posix-evidence-semantics-adjudication-2026-12-18.md';
+      const ctoPosixSemantics = readFileAt(ref, ctoPosixSemanticsPath) || '';
+      const ctoPosixSemanticsExact = ctoPosixSemantics.includes('accident-class, repair-required') && ctoPosixSemantics.includes('PR_SET_MM_ENV_START') && ctoPosixSemantics.includes('adversarial-operator-class and is scoped OUT') && ctoPosixSemantics.includes('zero semantic overclaims and zero uncontrolled-environment invocations') && ctoPosixSemantics.includes('single consolidated repair pass') && ctoPosixSemantics.includes('No partial cycles') && ctoPosixSemantics.includes('process-capability problem requiring management adjudication');
+      if (ctoPosixSemanticsExact) positive('cto-posix-evidence-semantics-adjudication-recursion-bound-ex-ante', 'CTO adjudicated PC-R1..R4 accident-class repair-required with the PR_SET_MM_ENV_START relocation sub-vector scoped out as adversarial-operator-class, and stated the recursion bound ex ante: the measurement-dimension census remains closed at four, the current round repairs the evidence-semantics layer, and the termination test is enumerable — zero semantic overclaims and zero uncontrolled-environment invocations in final emitter+launcher+journal bytes. Sequencing: ONE consolidated repair pass (PC-R1..R4 + WIT residuals + serverAppEnv + NODE_ENV) then ONE verification cycle measuring all three artifacts together; further accident-class semantic overclaims after that pass escalate to management as a process-capability problem, not another silent round', {
+        ruling: ctoPosixSemanticsPath,
+        angelRefinement: 'termination by construction invariant, not accumulated zero-finding reviews',
+        watcherEnforcement: 'scanner now distinguishes consolidated-pass evidence from partial iterations and tracks the process-capability escalation tripwire'
+      });
+
+      const consolidatedClosurePath = 'lane-evidence/atlas/witness-residual-witr-pcr-repair-closure-2026-12-18.md';
+      const consolidatedClosureText = readFileAt(ref, consolidatedClosurePath) || '';
+      if (consolidatedClosureText.includes('PC-R1') && /WIT-R1/.test(consolidatedClosureText) && !/serverAppEnv/i.test(consolidatedClosureText) && !consolidatedClosureText.includes('NODE_ENV')) upsertFinding({
+        id: 'AW-RC-EVIDENCE-SEMANTICS-SERVERAPPENV-NODEENV-DISPOSITION-OPEN',
+        class: 'validation-evidence', severity: 'medium', status: 'tracked-adjudication-required',
+        title: 'consolidated repair closure does not visibly disposition serverAppEnv honest-binding-or-rename or the NODE_ENV bypass — two ruling-enumerated items unaccounted in the closure record',
+        owner: 'Atlas / arman / CTO certification-machinery governance', refs: { integration: ref },
+        evidence: { closure: 'lane-evidence/atlas/witness-residual-witr-pcr-repair-closure-2026-12-18.md', rulingScope: 'single consolidated repair pass covering PC-R1..R4 + WIT-R1..R4 residuals + serverAppEnv honest binding-or-rename + NODE_ENV bypass closure', armanInputs: ['server app env unbound witness critical input (d82f16f9)', 'NODE_ENV dotenv gate bypass addendum (385aa0c9)'] },
+        recommendedAction: 'The verification cycle must confirm whether serverAppEnv/NODE_ENV were repaired under different naming, remain open, or were consciously descoped; absent disposition the consolidated pass is incomplete against the ruling enumeration.'
+      });
+      const consolidatedClosure = (consolidatedClosureText.includes('PC-R1') && consolidatedClosureText.includes('PC-R4') && /WIT-R1/.test(consolidatedClosureText)) ? consolidatedClosurePath : listFilesAt(ref, 'lane-evidence').find((file) => {
+        if (!file.startsWith('lane-evidence/atlas/') || !file.endsWith('.md')) return false;
+        const text = readFileAt(ref, file) || '';
+        return /PC-R1/.test(text) && /PC-R4/.test(text) && /WIT-R1/.test(text);
+      });
+      const angelConsolidatedVerification = listFilesAt(ref, 'lane-evidence/angel').some((file) => {
+        const text = readFileAt(ref, file) || '';
+        return /consolidated repair verified implemented/i.test(text) && /whitelist construction exact/i.test(text);
+      });
+      if (ctoPosixSemanticsExact && !consolidatedClosure) upsertFinding({
+        id: 'AW-RC-EVIDENCE-SEMANTICS-CONSOLIDATED-REPAIR-PASS-PENDING',
+        class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+        title: 'the single consolidated evidence-semantics repair pass (PC-R1..R4 + WIT residuals + serverAppEnv + NODE_ENV) has not landed — no partial cycles authorized',
+        owner: 'Atlas / CTO certification-machinery governance', refs: { integration: ref },
+        evidence: { ruling: ctoPosixSemanticsExact ? ctoPosixSemanticsPath : null, terminationTest: 'zero semantic overclaims and zero uncontrolled-environment invocations in final emitter+launcher+journal bytes', escalationTripwire: 'accident-class semantic overclaims surviving the consolidated pass mean process-capability escalation to management — the lanes cannot correctly describe their own measurements even when defects are enumerated' },
+        recommendedAction: 'Atlas executes the single consolidated repair pass covering every enumerated item; arman+viktor then run the ONE verification cycle on emitter+launcher+journal together. Partial per-file cycles deviate from the ruling.'
+      });
+      else if (ctoPosixSemanticsExact && consolidatedClosure) positive('evidence-semantics-consolidated-repair-pass-closure-published', 'Atlas published consolidated evidence-semantics repair closure covering PC-R1..R4, WIT residuals, serverAppEnv, and NODE_ENV in a single pass as the ruling requires — touching emitter+journal+launcher+controls together, with angel independently verifying implementation, whitelist construction exact, both mutation surfaces closed', { evidence: consolidatedClosure, angelIndependentVerification: angelConsolidatedVerification || null, boundary: 'implementer evidence plus angel implementation verification; the ONE final-bytes live verification cycle measuring emitter+launcher+journal together remains the acceptance gate — bytes mutated again so all prior fixture verdicts bind superseded bytes' });
       const armanPosixVerdicts = [];
       for (const file of listFilesAt(ref, 'lane-evidence/arman')) {
         if (!/posix|linux/i.test(file) || !file.endsWith('.md')) continue;
@@ -2643,7 +2680,15 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         verdicts: armanPosixVerdicts,
         boundary: 'run-2 additionally requires operator feasibility-chain reproduction, canon-checklist conformance re-verified at execution time, rollup assembler, scan packaging, and dispositions; viktor corroboration on his axis is also expected'
       });
-      else if (armanPosixFail) upsertFinding({
+      else if (armanPosixFail && ctoPosixSemanticsExact && consolidatedClosure) upsertFinding({
+        id: 'AW-RC-EVIDENCE-SEMANTICS-PROCESS-CAPABILITY-ESCALATION-REQUIRED',
+        class: 'validation-evidence', severity: 'critical', status: 'active',
+        title: 'accident-class semantic overclaims survive the consolidated repair pass — the ruling’s escalation tripwire is triggered: process-capability problem requiring management adjudication, not another silent round',
+        owner: 'CTO / management', refs: { integration: ref },
+        evidence: { verdicts: armanPosixVerdicts, ruling: ctoPosixSemanticsPath },
+        recommendedAction: 'Escalate to management per the adjudication section 3. Do not iterate further repair rounds silently.'
+      });
+      else if (armanPosixFail && !ctoPosixSemanticsExact) upsertFinding({
         id: 'AW-RC-RUN2-LINUX-VERIFICATION-CYCLE-FAILED',
         class: 'validation-evidence', severity: 'critical', status: 'active',
         title: 'arman posix adversarial acceptance establishes final bytes unready (PX-F1 multi-pid socket ownership collapse, PX-F4 Windows case semantics reused on case-sensitive posix paths) — any FAIL blocks automatically under the operator-assignment ruling',

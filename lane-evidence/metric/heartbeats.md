@@ -80,3 +80,4 @@
 - 17:57Z CTO adjudication: PC-R1..R4 accident-class with adversarial carve-out; recursion bound stated ex ante — one consolidated repair then ONE verification cycle. Terminal shape visible. No metric routing. Lane idle-correct.
 - 18:23Z consolidated PC-R/WIT-R repair published (measurement environments explicit, evidence semantics honest); dana closed out CO01-CO20 verification consolidation — reinforces post-freeze CO-status wiring path in metric integration note. No metric routing. Lane idle-correct.
 - 18:48Z CTO verification transport doctrine ratified — decoupled from operator host, arman authors+analyzes, dual inert transports byte-agree, CTO host primary. Cycle unblocked. No metric routing. Lane idle-correct.
+- 19:11Z final-bytes FAIL corroborated independently — FB-F1/FB-F2 confirmed real (security-reviewer, viktor concur), escalation branch holding. Control-ID collision dispositioned non-blocking. No metric routing. Lane idle-correct.
