@@ -896,3 +896,7 @@
 - WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-18T07:09:36.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-18T07:08:04.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-18T07:37:04.597Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-18T07:16:43.000Z; assignment: Merge-train regression watch
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
