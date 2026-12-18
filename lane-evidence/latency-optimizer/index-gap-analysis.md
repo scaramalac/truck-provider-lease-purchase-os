@@ -153,7 +153,7 @@ Existing journal indexes at `db/migrations/0069_performance_indexes.sql:14-28` i
 
 The general-ledger export at `app/api/finance/general-ledger.csv/route.ts:11-21` has a related but different shape: it scans org journal lines, joins the same dimensions, and sorts by entry/line recency with `limit 5000`. This deserves a separate production-shaped benchmark before index design.
 
-**Verdict:** **structural aggregation/reporting problem**, not a simple missing btree. Candidate designs are a covering index, a pre-aggregated balance table/materialization, or a rewritten reporting query. These are post-freeze design items and need `EXPLAIN (ANALYZE, BUFFERS)` evidence on lifecycle-scale and larger synthetic fixtures.
+**Verdict:** **superseded by measurement 2026-12-18** — see `journal-reporting-rls-measurement-2026-12-18.md`. On a scaled synthetic fixture (30,347 entries / 91,032 lines) with exact production query texts: runtime-RLS aggregation 4,476ms/245,324 hits vs owner-no-RLS **138ms/2,857 hits — a 32.4× policy-evaluation multiplier**. The aggregation geometry is NOT the problem; ~97% of measured cost is direct-form RLS evaluation (journal_lines ~65%, journal_entries ~24%, every join input pays). General-ledger export shows the same class at 9.5×. Covering-index and pre-aggregated rollup designs are deprioritized to unnecessary-if-scalar-pilot-lands. The earlier smoke evidence measured runtime-policy-inclusive cost and must not be read as query-geometry evidence.
 
 ### 3.6 Settlement mutation/write-path hot surface
 
@@ -258,8 +258,8 @@ The existing observation btree was selected for the lower-bound shape, so the fi
 
 ### P3 — structural reporting designs, not first index patch
 
-22. Escrow full-tenant balance rollup: measure whether `(organization_id,escrow_account_id) include (principal_effect_cents,interest_effect_cents)` yields index-only scans, or whether a maintained balance rollup is the correct design.
-23. Journal balance aggregation: benchmark covering index vs pre-aggregated reporting model. Do not treat the 52.54ms synthetic smoke number as proof of a production incident; it is a relative hot-spot signal under the documented small synthetic scale.
+22. Escrow full-tenant balance rollup: **deprioritized 2026-12-18** — no escrow-scale fixture evidence exists, and the journal measurement shows policy evaluation dominates full-tenant scans in this domain; re-evaluate only after the scalar pilot with owner-level baselines.
+23. Journal balance aggregation: **measured and deprioritized 2026-12-18** — `journal-reporting-rls-measurement-2026-12-18.md`: owner-cost aggregation of 91k lines is 138ms (acceptable reporting cost); the 52.54ms smoke number was predominantly policy evaluation. Covering index / pre-aggregated model unnecessary if scalar pilot lands.
 24. Classification candidate scan: if legacy-classification review remains common, design a selective provenance/recency index or a dedicated queue table rather than repeatedly scanning charge events.
 
 ## 5. Required post-freeze measurement protocol
