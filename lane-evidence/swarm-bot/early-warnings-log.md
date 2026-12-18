@@ -900,3 +900,7 @@
 ## 2026-12-18T07:37:04.597Z
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-18T07:16:43.000Z; assignment: Merge-train regression watch
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-18T07:42:23.392Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T07:21:58.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
