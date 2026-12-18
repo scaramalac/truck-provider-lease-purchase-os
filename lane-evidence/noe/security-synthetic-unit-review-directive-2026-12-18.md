@@ -25,3 +25,7 @@ Do not treat static scan zero alone as certification. Composed exact-tree review
 ## 00:56 UTC routing note
 
 Settlement is closed; this synthetic-unit complementary review is now the highest-value open cloud-review gate. Please claim before execution.
+
+## 01:02 UTC visibility nudge
+
+This gate remains open. Security: please claim and execute this review before returning to standby monitoring.
