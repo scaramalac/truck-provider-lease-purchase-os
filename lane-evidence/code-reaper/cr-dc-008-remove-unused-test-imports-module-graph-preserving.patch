@@ -1,0 +1,25 @@
+diff --git a/tests/unit/integration-provider-contracts.test.ts b/tests/unit/integration-provider-contracts.test.ts
+index e3c2ac7b..4f7e72fc 100644
+--- a/tests/unit/integration-provider-contracts.test.ts
++++ b/tests/unit/integration-provider-contracts.test.ts
+@@ -1,7 +1,7 @@
+ import { createHmac } from 'node:crypto';
+ import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+-import { integrationControlTotals, type IntegrationProviderKey } from '@/lib/integrations/contracts';
++import { type IntegrationProviderKey } from '@/lib/integrations/contracts';
+ import { tmsGenericEntityReferenceMapping, tmsReferenceRealizationsFor, validateTmsReferenceConformance } from '@/lib/integrations/tms-reference-mapping';
+ import { executeIdempotentIntegrationOperation, InMemoryIntegrationIdempotencyStore } from '@/lib/integrations/idempotency';
+ import { createMockIntegrationProviderAdapter, validateSyntheticIntegrationWebhookFixture, type MockProviderFixture } from '@/lib/integrations/mock-providers';
+diff --git a/tests/unit/legal-package.test.ts b/tests/unit/legal-package.test.ts
+index 00ba97b5..7c4c7afe 100644
+--- a/tests/unit/legal-package.test.ts
++++ b/tests/unit/legal-package.test.ts
+@@ -1,7 +1,6 @@
+ import '../load-env-helper';
+ import { describe, expect, it } from 'vitest';
+ import fs from 'node:fs';
+-import JSZip from 'jszip';
+ import { systemDb, withDbContext } from '@/lib/db';
+ import { parseManagementDecisionWorkbook } from '@/lib/legal-package';
+ import { compareAllRenditions } from '@/lib/legal-parity';

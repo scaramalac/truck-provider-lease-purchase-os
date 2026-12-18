@@ -1,0 +1,15 @@
+CR-DC-008 local pre-validation only — prepared during CTO assembly write-lock/quiet window
+base=ca62e137308f77c625a00182858d94fcb5d0054c
+patch_sha256=3841256e3cc651bc64898f49674c44b717f51f12f46c582d5464a80664d8f71b
+forward_apply_check_clean_file_bytes=OK (git show HEAD bytes in isolated temp tree)
+reverse_apply_check=OK (patched detached worktree)
+diff_check=OK (patched detached worktree)
+verification_worktree_cleanup=reverse-applied; remaining diff count 0
+
+Module-graph preservation evidence mechanically inspected:
+1. tests/unit/integration-provider-contracts.test.ts retains a runtime import of createMockIntegrationProviderAdapter/validateSyntheticIntegrationWebhookFixture from @/lib/integrations/mock-providers.
+2. lib/integrations/mock-providers.ts lines 3-15 runtime-import createIntegrationRecord, integrationControlTotals, and validateIntegrationRequest from @/lib/integrations/contracts. Therefore removing the test file's unused direct integrationControlTotals specifier does not remove @/lib/integrations/contracts from the test runtime module graph.
+3. tests/unit/legal-package.test.ts retains a runtime import of compareAllRenditions from @/lib/legal-parity, used at line 48.
+4. lib/legal-parity.ts line 2 runtime-imports JSZip from jszip. Therefore removing the test file's unused direct JSZip import does not remove the jszip package from the test runtime module graph.
+
+NOT EXECUTED because CTO assembly write-lock/validation-quiet window is active: typecheck, ESLint, unit/e2e/DB/build/UAT tests, and publication. No PASS is claimed. This is a prepared local candidate pending lock lift and full validation.
