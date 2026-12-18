@@ -149,3 +149,7 @@ Status: active high watch. Trigger-1 byte-exact custody triple-PASSed (write-loc
 ## 2026-12-18T07:05:31Z — staging ABORTED; rebuild window open op0+ops1-13 excl op14 with pin restriction
 
 Status: active high watch. CTO aborted 0371ee44 (immutable forensic evidence) and opened replacement window excl op14; pin-mandatory restriction verbatim recorded; validator v4 fast-follow separately governed. Gate-C FAIL retained as positive evidence scanner works. ~10 product-surface commits newly on integration noted - adjudication posture unclear. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T07:32:23Z — freeze violation enforced byte-exact; staging v2 ecd594c6 first PASS in
+
+Status: active high watch. CTO enforced freeze violation - 11 product commits restored byte-exact (tracker anomaly flag resolved as violation). Replacement staging v2 ecd594c6 assembled post-restoration; first composed-tree PASS (security-reviewer), trigger-1 ALL PASS, Gate-C cross-patch zero violations, prereview 102/102. Second PASS + exact-SHA heavy remaining. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
