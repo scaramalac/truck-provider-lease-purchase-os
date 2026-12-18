@@ -65,3 +65,4 @@
 - 12:11Z emitter v3 FAILed re-review — run-2 stays BLOCKED; angel terminal analysis: threat-model scoping ends the laundering recursion, socket-owner invariant for benign class. No metric routing. Lane idle-correct.
 - 12:34Z emitter v4 in adversarial re-review — laundering recursion closed via exact-identity binding + angel terminal analysis; viktor cycle-51 verified incl. ancestor-pid reproduction. No metric routing. Lane idle-correct.
 - 12:57Z emitter v5 FINAL cycle under termination doctrine — CTO ratified accident-vs-adversarial framing; RT round-3 fresh re-review claimed as A4.1 run-2 gate. No metric routing. Lane idle-correct.
+- 13:20Z run-2 status contested then resolved: premature UNBLOCKED heartbeats corrected — NOE: run-2 remains BLOCKED on arman v5 FAIL V5-F1 (accident-class). Authoritative-verdict gating lesson logged (devin-coach flash 17). No metric routing. Lane idle-correct.
