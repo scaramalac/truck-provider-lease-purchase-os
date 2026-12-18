@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T04:33:15Z",
+  "generatedAt": "2026-12-18T05:07:07Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "6d9bb3ffa622929ed14079b6808c177a039cd8da",
+    "originIntegration": "99cc4bffb2fd424f2ec91816487a8b8f8c8b7d3e",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,8 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/obs1-legal-template-carrier-ruling-2026-12-18.md",
+      "lane-evidence/cto/assembly-window-authorization-2026-12-18.md",
       "lane-evidence/cto/gmr3-redesign-complementary-axis-rulings-2026-12-18.md",
       "lane-evidence/cto/gmr3-v5oracle-deferral-rulings-2026-12-17.md",
       "lane-evidence/cto/arman-cn-4-batch-inclusion-ruling-2026-12-17.md",
@@ -78,7 +80,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "CTO fc9939fc (2026-12-18) three rulings resolving batch decision gates: (1) GM-R3 exact-corpus restricted redesign APPROVED with finite hash-bound legacy pin register - exactly one implementation+review cycle, else compensating control declared unsatisfiable and restriction PERMANENT; not batch-blocking if not dual-PASS-verified before staging assembly. (2) Validator-v3 ACCEPTED complementary-axis dual verification (Noe DB+canary PASS + Security static-scan orthogonal axis, strictly stronger than same-axis) - BATCH-INCLUDED AS OPERATION 14. (3) Synthetic sweep exact-unit: Pluto exact-unit PASS + Security zero-violation static-scan accepted complementary dual coverage - sweep trio GREEN patch-level, email-sweep blocking gap CLOSED at patch level. Staging assembly STILL BLOCKED on Release Tester availability + composed-tree dual pre-landing PASS chain (non-waivable). OBS1 legal identity unresolved decision gap noted. Angel third-lane assurance corroboration CONDITIONAL PASS verified sound. Scanner v27+ fast-follow iterating off-batch."
+      "batchAdjudication": "ASSEMBLY WINDOW OPEN (CTO 935e7268 exact authorization 2026-12-18): all preconditions verified closed - doctrine/design/scope decisions closed, validator v3 ratified op-14, settlement re-pin patch-level dual PASS, OBS-1 disposed with guardrail probe PASS 1855b558, Release Tester active. Release Tester authorized to create EXACTLY ONE staging branch now; exact base freshly captured at staging start; scope runbook v2 op0 + operations 1-14 including validator v3; integration write-lock active for product surfaces; lane-evidence writes frozen except lock/emergency records until landing or abort; exactly one staging commit + dual independent composed-tree pre-landing PASS + exact-SHA heavy validation mandatory; any base/product movement or staging byte mutation after review begins aborts/restarts. Window closes automatically on: single staging commit creation + lock confirmation, OR explicit abort, OR 6 hours elapsed without staging branch formation. OBS-1 legal-template carrier identity ruled (0e6606a1): guardrail + option-5 fast-follow; alva verification 81/81/12 counts exact-reproduced. CI-CN containment closure FAILed again by CI Doctor. Scanner v27+ fast-follow iterating off-batch."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -143,9 +145,9 @@
       }
     ],
     "requiredFinalSequence": [
-      "Synthetic-email sweep CLOSED patch-level: validator-v3 batch-included operation 14, sweep trio GREEN via complementary-axis dual coverage (Noe+Security, Pluto+Security).",
-      "Assurance precondition discharged (pluto primary + angel corroboration CONDITIONAL PASS sound).",
-      "Staging assembly: blocked on Release Tester availability + composed-tree dual pre-landing PASS chain (non-waivable); GM-R3 redesign one-cycle attempt in flight, not batch-blocking.",
+      "COMPLETE: synthetic-email sweep closed patch-level (validator-v3 operation 14).",
+      "COMPLETE: assurance precondition discharged.",
+      "IN PROGRESS: assembly window OPEN - Release Tester authorized to create exactly one staging branch now (op0 + ops 1-14); exactly one staging commit + dual composed-tree pre-landing PASS + exact-SHA heavy mandatory; 6h auto-expiry.",
       "Single batch landing (potentially scanner-decoupled) on staging with two independent pre-landing PASS reviews, including 59150cb4 artifact byte-restore.",
       "Heavy validation green AT THE EXACT BATCH COMMIT with zero failures.",
       "Pin selection by CTO/lane canon at that exact commit.",
@@ -198,21 +200,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-18T04:33:15Z",
+      "generatedAt": "2026-12-18T05:07:07Z",
       "allNineObservedOpen": true,
       "states": {
-        "136": "OPEN",
-        "55": "OPEN",
         "105": "OPEN",
-        "132": "OPEN",
         "77": "OPEN",
         "44": "OPEN",
+        "136": "OPEN",
+        "132": "OPEN",
+        "55": "OPEN",
+        "42": "OPEN",
         "72": "OPEN",
-        "114": "OPEN",
-        "42": "OPEN"
+        "114": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Three-ruling batch-gate canon contains no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
+      "note": "Assembly-window authorization contains no orphan-close authorization. Close execution remains blocked behind convergence; #114 still requires Security concurrence. Pin path now actively executing."
     }
   },
   "humanApprovalMergeCheck": {

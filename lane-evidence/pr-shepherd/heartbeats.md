@@ -129,3 +129,7 @@ Status: active. CTO ratified GM-R3 matrix + V5-oracle-pair deferrals with pin re
 ## 2026-12-18T04:33:15Z — email sweep CLOSED patch-level; assembly gated on Release Tester + composed-tree dual PASS
 
 Status: active. CTO three rulings: GM-R3 exact-corpus redesign approved one-cycle, validator-v3 batch-included operation 14, synthetic sweep trio GREEN patch-level via complementary-axis coverage. Email-sweep blocking gap closed. Staging assembly blocked on Release Tester availability + composed-tree dual PASS chain. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T05:07:07Z — ASSEMBLY WINDOW OPEN: exact authorization issued
+
+Status: active. CTO opened the exact assembly window: Release Tester authorized to create exactly one staging branch now (runbook v2 op0 + ops 1-14 incl validator v3); one staging commit + dual composed-tree pre-landing PASS + exact-SHA heavy mandatory; integration write-lock active; 6h auto-expiry. The pin path is EXECUTING. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
