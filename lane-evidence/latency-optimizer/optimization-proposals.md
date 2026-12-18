@@ -164,6 +164,16 @@ Detailed evidence is in `performance-index-gap-analysis.md` and the measured-pri
 
 All heavy measurements belong in cloud validation sessions under the CTO placement ruling, not on the saturated lane host.
 
+### Freeze-violation migration-delta historical note
+
+`freeze-violation-migration-delta-index-review-2026-12-18.md` is the historical performance review of the restored-away freeze-violating migration delta. It does not ratify the landings or reopen product surfaces. Its performance-only follow-up ladder is:
+
+1. do not treat violation-introduced migration numbers as reserved; any future re-landing must use proper renumbering and authorization channels;
+2. if re-landed, review whether `generated_document_presentation_approvals_workflow_idx` has a real workflow-centric consumer before preserving it permanently;
+3. if re-landed, measure lifecycle-supplement package-assembly history before considering a partial `(organization_id,contract_instance_id,created_at) where package_kind='lifecycle_supplement'` index;
+4. independently of the violation episode, measure equipment-page runtime-RLS plans before considering `equipment_history_events(organization_id,occurred_at desc)`; include the unbounded assignment feed in the same measurement;
+5. add the reviewed approval policy to a corpus RLS catalog refresh only if it is later re-landed through proper channels.
+
 ## 7. Track R — corpus-wide RLS actor/context evaluation
 
 `rls-policy-performance-audit-2026-12-17.md` is the corpus evidence note for this track; `rls-scalar-policy-pilot-design-2026-12-18.md` is the concrete migration/validation design for the first pilot. It generalizes the settlement pilot without changing the security model: actor class remains role-derived under migration 0223, organization/contractor GUCs remain scoping inputs, and scalar subqueries only force per-query initialization of the same stable functions.

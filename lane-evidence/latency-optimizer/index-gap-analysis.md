@@ -193,6 +193,19 @@ Revised design-only priority candidates from that reconciliation:
 
 These are post-freeze measurement/design items only; none is part of the `/settlements` P0 remediation ordering below.
 
+### 3.8 Freeze-violation migration-delta historical review
+
+`lane-evidence/latency-optimizer/freeze-violation-migration-delta-index-review-2026-12-18.md` audits the preserved product bytes from freeze-violating commits `87cb4ec5` through `4325b7ea` separately from the main-versus-integration baseline. Enforcement restoration `2b46dc2f` has since removed those bytes from the canonical chain, so this is historical/re-landing input rather than current-chain evidence. Its findings are:
+
+- no immediate missing-index regression in the reviewed legal-artifact approval/generation paths;
+- the presentation-approval read is covered by the uniqueness-backed required-document/generated-document btree, while the explicit workflow-leading btree had no matching query-shape consumer in the reviewed content;
+- initial package retry and generated-document slug lookups are covered by the reviewed unique btrees;
+- lifecycle-supplement assembly history is a real but low-volume measurement-gated gap if re-landed;
+- the settlement-dispute lifecycle validation is covered by primary-key lookup;
+- independently of the violation episode, the equipment page's pre-existing organization/time recency feeds remain a canonical-chain measurement candidate.
+
+The review does not ratify the freeze violation, reopen product surfaces, or update corpus RLS counts for restored-away content.
+
 ## 4. Highest-confidence gaps, ranked
 
 ### P0 — directly tied to the CTO-acknowledged `/settlements` hotspot
