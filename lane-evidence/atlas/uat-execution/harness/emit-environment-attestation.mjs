@@ -135,9 +135,13 @@ for (const key of ['pid', 'port', 'host', 'baseUrl', 'spawnedAt', 'buildId']) {
 }
 if (!Number.isInteger(srv.pid) || srv.pid <= 0) die('launcher server.pid malformed');
 if (!Number.isInteger(srv.port)) die('launcher server.port malformed');
-if (srv.host !== '127.0.0.1' && srv.host !== 'localhost' && srv.host !== '[::1]') die(`launcher host '${srv.host}' is not loopback — binding evidence never certifies external listener surfaces`);
-if (!/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(srv.baseUrl)) die(`launcher baseUrl '${srv.baseUrl}' is not loopback-only`);
-if (!/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\]):(\d+)$/.test(srv.baseUrl) || Number(srv.baseUrl.match(/:(\d+)$/)[1]) !== srv.port) {
+// CTO v6 canon: measurements bind exactly one resolved network identity — the exact
+// connection tuple (family, address, port). hostnames ('localhost') are refused outright:
+// they carry a resolution layer (dual-stack divergence is the V5-F1 accident class), so
+// only literal IP forms certify. the launcher constructs 127.0.0.1 always.
+if (srv.host !== '127.0.0.1' && srv.host !== '[::1]') die(`launcher host '${srv.host}' is not a literal loopback IP — hostname resolution layers never certify (CTO v6 exact-tuple canon)`);
+if (!/^https?:\/\/(127\.0\.0\.1|\[::1\])(:\d+)?$/.test(srv.baseUrl)) die(`launcher baseUrl '${srv.baseUrl}' is not a literal-loopback-IP URL — hostname resolution layers never certify (CTO v6 exact-tuple canon)`);
+if (!/^https?:\/\/(127\.0\.0\.1|\[::1\]):(\d+)$/.test(srv.baseUrl) || Number(srv.baseUrl.match(/:(\d+)$/)[1]) !== srv.port) {
   die(`launcher baseUrl '${srv.baseUrl}' does not bind the recorded port ${srv.port} — mixed-identity source refused`);
 }
 // V5-F1: the baseUrl HOST must exactly equal srv.host — socket ownership is measured
@@ -146,7 +150,7 @@ if (!/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\]):(\d+)$/.test(srv.baseUrl) || 
 // different sockets, potentially different processes — arman's [::1]-decoy
 // reproduction). one network identity per attested server, exact string equality.
 {
-  const baseUrlHost = (srv.baseUrl.match(/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])/) || [])[1];
+  const baseUrlHost = (srv.baseUrl.match(/^https?:\/\/(127\.0\.0\.1|\[::1\])/) || [])[1];
   if (baseUrlHost !== srv.host) {
     die(`launcher baseUrl host '${baseUrlHost}' != server host '${srv.host}' — readiness and socket ownership must measure the SAME network identity; split-identity attestation refused (V5-F1)`);
   }

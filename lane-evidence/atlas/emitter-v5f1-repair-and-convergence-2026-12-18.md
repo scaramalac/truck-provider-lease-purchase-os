@@ -66,3 +66,13 @@ The review matrix per the termination ruling must cover both attack directions A
 - V5-F1 repaired, verified, canon-published at exact bytes listed above.
 - Executor duties otherwise complete: A2 G14 canon-driven mapping repaired (20/20 coverage verified against run-1 driver outputs), A3 omission-form disposal repaired, end-to-end fixture proof green.
 - Run-2 remains blocked pending: fresh independent re-review PASS on the exact v5+V5-F1-repair bytes (re-reviewer != repairer), subject to explicit CTO v6-cycle re-authorization per the termination ruling. No re-run authorized or imminent.
+
+## 6. Supplement — CTO v6 exact-tuple canon conformance (post-`66325fb9` hardening)
+
+After the CTO v6 re-authorization published its stricter repair canon ("exactly one resolved network identity — the exact connection tuple (address family, address, port)"), the repair was hardened beyond the initial exact-string-equality implementation:
+
+- **`localhost` and all hostname forms are now refused outright** in both `server.host` and `baseUrl` — only literal IP forms (`127.0.0.1`, `[::1]`) certify. The hostname resolution layer (the dual-stack divergence mechanism of the V5-F1 accident class) is eliminated by construction rather than constrained after the fact. The launcher constructs `127.0.0.1` literally in every field, so the genuine path is unaffected.
+- **Tuple-exactness verified end-to-end**: socket ownership measurement already matches `Get-NetTCPConnection` on exact `LocalAddress` equality with `srv.host` (family-aware literal matching); readiness executes against `${baseUrl}` verbatim, now guaranteed the same literal tuple by exact host equality; no resolution step exists anywhere in the measurement path for conforming artifacts. A listener on any other family/address for the same port can neither satisfy nor confuse the measurement — conforming exactly to the CTO canon sentence.
+- Controls **28/28 pass** after hardening, including the EA-C21 real green positive — proving the genuine path survives the strictest form of the canon.
+
+Emitter sha256 after hardening: recorded at commit time in the git log; exact bytes in canon.
