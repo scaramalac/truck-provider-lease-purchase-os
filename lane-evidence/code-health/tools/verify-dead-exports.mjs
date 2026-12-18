@@ -7,7 +7,7 @@
  */
 import fs from 'node:fs';
 
-const rows = fs.readFileSync('lane-evidence/code-health/raw/export-refcounts.tsv', 'utf8')
+const rows = fs.readFileSync('lane-evidence/code-health/raw/export-refcounts-postpin-input.tsv', 'utf8')
   .split(/\r?\n/).slice(1).filter(Boolean).map((l) => l.split('\t'));
 const zero = rows.filter((r) => r[3] === '0' && r[2] !== 'type' && r[2] !== 'interface');
 const out = [];
@@ -32,7 +32,7 @@ for (const [file, sym, kind] of zero) {
   out.push(`${file}\t${sym}\t${kind}\t${uses}`);
 }
 fs.writeFileSync(
-  'lane-evidence/code-health/raw/dead-export-internal-uses.tsv',
+  'lane-evidence/code-health/raw/dead-export-internal-uses-postpin.tsv',
   'file\tsymbol\tkind\tinternal_use_lines\n' + out.join('\n') + '\n'
 );
 const trulyDead = out.filter((r) => r.endsWith('\t0'));
