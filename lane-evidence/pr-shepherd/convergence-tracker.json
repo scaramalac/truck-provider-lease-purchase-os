@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T09:05:53Z",
+  "generatedAt": "2026-12-18T09:29:00Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "e10a938e40373cb6a638cd1ce60efc3fd2152fbf",
+    "originIntegration": "79f481ea50128dd692297b87525dc80d196b7630",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,7 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/pin-ratification-authority-designation-2026-12-18.md",
       "lane-evidence/cto/landing-authorization-staging-v2-2026-12-18.md",
       "lane-evidence/cto/crlf-evidence-substitution-ruling-2026-12-18.md",
       "lane-evidence/cto/freeze-violation-enforcement-ruling-2026-12-18.md",
@@ -85,7 +86,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "RC PIN 4d5fb191 SELECTED + heavy validation GREEN at exact SHA (PAT delta 39, TRIGGER-5 verified). Angel PIN-CUT VERIFICATION PASS: 8/8 restrictions verbatim, all pin properties independently verified at job level, trigger-6 armed. Ariel trigger-5 ALL PASS. Viktor cycle-42 pin verified, binding checklist armed. NOE pin-selection procedural assessment published, CTO ratification requested - formal ratification canon pending. Nuance: release-tester pack collection+validation rehearsal at exact landed commit - machinery green, doctrinal FAIL correct (fail-closed machinery working), disposition need surfaced. BINDING RUN NEXT: certification run on post-pin migrated certification DB with migration transcript. Then freeze release -> G0 consolidation -> orphan-close execution context."
+      "batchAdjudication": "PIN 4d5fb191 FORMALLY RATIFIED (CTO 8ff2b8ea + authority designation JSON) - procedural tension resolved; security-reviewer independent verification PASS; multi-lane verified. BINDING RC RUN EXECUTING at pin (atlas 5c8e9d11 - provisioning witnessed, drivers in flight) - certification run on post-pin migrated certification DB in progress. GM-R3 v3 probe FAILed (pluto 79bca370) - routed for CTO unsatisfiability adjudication; per fc9939fc one-cycle condition, failure means compensating control declared unsatisfiable and restriction becomes PERMANENT in pin record (already excluded from pin scope - no binding-run impact). RT-G24V-01 disposition wiring design documented circularity trap - options adjudication-ready. PAT delta 40: RT rehearsal honest FAILs surface remaining canon gaps. Post-binding sequence: freeze release -> G0 consolidation + merge train -> orphan-close execution context."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -154,8 +155,8 @@
       "COMPLETE: assurance precondition discharged.",
       "COMPLETE: batch landed as merge 4d5fb191 - byte-identical to reviewed bytes, first correct landing in program history.",
       "COMPLETE: heavy validation green at exact landing commit 4d5fb191.",
-      "PIN CUT: RC PIN 4d5fb191 selected, angel verified 8/8 restrictions verbatim; CTO formal ratification canon pending (noe procedural assessment published).",
-      "NEXT: binding certification run on post-pin migrated certification DB with migration transcript artifact, then integration-to-main convergence and freeze release; G0 consolidation pre-authorized - orphan-close execution context.",
+      "COMPLETE: PIN 4d5fb191 formally ratified by CTO with authority designation JSON; multi-lane verified.",
+      "IN PROGRESS: binding RC run executing at pin (provisioning witnessed, drivers in flight). Then freeze release -> G0 consolidation - orphan-close execution context.",
       "Binding certification run on post-pin migrated certification DB with migration transcript artifact, then integration-to-main convergence and authorization review; post-certification G0 repo consolidation + merge train pre-authorized - orphan-close execution follows in that context."
     ],
     "ctoConvergenceRunbook": {
@@ -205,21 +206,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-18T09:05:53Z",
+      "generatedAt": "2026-12-18T09:29:00Z",
       "allNineObservedOpen": true,
       "states": {
+        "132": "OPEN",
+        "72": "OPEN",
+        "136": "OPEN",
         "77": "OPEN",
         "105": "OPEN",
-        "136": "OPEN",
-        "72": "OPEN",
-        "132": "OPEN",
         "114": "OPEN",
-        "42": "OPEN",
         "55": "OPEN",
-        "44": "OPEN"
+        "44": "OPEN",
+        "42": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "PIN CUT at 4d5fb191. Binding run next, then freeze release and G0 consolidation - the orphan-close execution context. No direct close authorization yet; #114 still requires Security concurrence."
+      "note": "Pin ratified; binding run executing. G0 consolidation next after binding+freeze release. No direct close authorization yet; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
