@@ -1,0 +1,9 @@
+beginUatRun preflight FAILED - refusing to proceed:
+ - UAT_RC_SHA 0123456789abcdef0123456789abcdef01234567 != HEAD 5a16bfe86dd6a940e254670513057917e0ad2b95
+ - working tree is not clean - RC evidence requires exact committed state
+ - .next/BUILD_ID missing - no build provenance
+ - UAT_OUTPUT_DIR must be outside the repository
+ - synthetic canary query failed: spawnSync psql ENOENT
+ - organization canary failed: spawnSync psql ENOENT
+ - migration manifest verification failed: spawnSync psql ENOENT
+ - request-server attestation unreadable/invalid: ENOENT: no such file or directory, open 'C:\Users\scara\lane-work\arman\.deployment-attestation\request-server-environment.json'

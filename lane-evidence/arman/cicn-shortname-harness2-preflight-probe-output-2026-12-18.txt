@@ -1,0 +1,29 @@
+probe_started=2026-12-18T20:00:57Z
+repo_head=5a16bfe86dd6a940e254670513057917e0ad2b95
+harness2_worktree_sha256=b2bfd37be447e634a570c077abb98aa5f5ba7e6a5593d2117d65d20dd3a67268
+long_identity=dev=1076666541 ino=281474979933647
+short_identity=dev=1076666541 ino=281474979933647
+--- long-spelling control raw preflight ---
+beginUatRun preflight FAILED - refusing to proceed:
+ - UAT_RC_SHA 0123456789abcdef0123456789abcdef01234567 != HEAD 5a16bfe86dd6a940e254670513057917e0ad2b95
+ - working tree is not clean - RC evidence requires exact committed state
+ - .next/BUILD_ID missing - no build provenance
+ - UAT_OUTPUT_DIR must be outside the repository
+ - synthetic canary query failed: spawnSync psql ENOENT
+ - organization canary failed: spawnSync psql ENOENT
+ - migration manifest verification failed: spawnSync psql ENOENT
+ - request-server attestation unreadable/invalid: ENOENT: no such file or directory, open 'C:\Users\scara\lane-work\arman\.deployment-attestation\request-server-environment.json'
+--- short-alias raw preflight ---
+beginUatRun preflight FAILED - refusing to proceed:
+ - UAT_RC_SHA 0123456789abcdef0123456789abcdef01234567 != HEAD 5a16bfe86dd6a940e254670513057917e0ad2b95
+ - working tree is not clean - RC evidence requires exact committed state
+ - .next/BUILD_ID missing - no build provenance
+ - synthetic canary query failed: spawnSync psql ENOENT
+ - organization canary failed: spawnSync psql ENOENT
+ - migration manifest verification failed: spawnSync psql ENOENT
+ - request-server attestation unreadable/invalid: ENOENT: no such file or directory, open 'C:\Users\scara\lane-work\arman\.deployment-attestation\request-server-environment.json'
+PASS long-spelling inside-repo output root is rejected downstream by harness2
+FAIL short-alias downstream containment — harness2 emits NO outside-repository refusal for same-identity 8.3 alias path
+probe_finished=2026-12-18T20:01:27Z
+1/2 probes pass
+scratch_preserved_for_forensics=/tmp/tmp.a1ieGJiu04

@@ -1718,3 +1718,12 @@
 ## 2026-12-18T19:58:49.294Z
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-18T19:38:16.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-18T19:37:10.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-18T20:14:17.784Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-18T19:52:48.000Z; assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-18T19:52:11.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
