@@ -294,3 +294,18 @@ Machine artifacts:
 | `raw/cr-dc-008-no-unused-set-comparison.txt` | `76eb9a04becd129f9107c5941ce84be532991e37d7cd009e275b4183067abd6e` |
 
 No unit, e2e, database-backed, build, or UAT test was executed for CR-DC-008. The validation claim is exactly the apply/reverse/diff-check/typecheck/focused-eslint/diagnostic-set evidence above. This tranche is validation-complete at that stated scope, but it remains unlanded and requires the normal controlled batch/review channel.
+
+## Post-batch addendum — CR-DC-007R supersedes CR-DC-007 (2026-12-18T09:10Z)
+
+The first convergence batch landing modified `tests/e2e/uat.spec.ts` and `tests/e2e/settlement-escrow.spec.ts`, so original CR-DC-007 no longer applies mechanically to the landed post-batch base. CR-DC-007R is the regenerated candidate:
+
+- patch: `cr-dc-007r-remove-unused-test-imports-and-uat-helper-postbatch.patch`
+- sha256: `3ddc0df461f6034bcc95bf48760b06c305b320484f9fcda423a557c45120dcfc`
+- exact validation base: `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810`
+- validation report: `dead-code-crdc007r-validation-2026-12-18.md`, sha256 `a58ad888a3ab37a74d823e771482f403b67739733cd9da08732debc574861e02`
+
+Bounded validation actually executed at exact post-batch base: forward/reverse apply and diff-check OK; normal typecheck exit 0 with empty output; focused ESLint over exactly the four patched files exit 0 with empty output; diagnostic `noUnusedLocals` set decreased from 32 to 28 lines, exactly the four targeted diagnostics removed, zero non-target removals, zero additions. The detached verification worktree was reverse-cleaned to zero residual diff.
+
+Provenance limitation: execution was on Windows Git Bash with `core.autocrlf=true` and worktree-CRLF source files. This is honest lane-level next-batch evidence, **not** pin/binding certification evidence under CTO CRLF ruling `c454b0b1`; canonical-LF or Linux reproduction remains desirable before controlled landing if required by the reviewer. No unit, e2e, DB-backed, build, scanner, or UAT test was executed or claimed.
+
+Original CR-DC-007 is superseded for post-batch use. CR-DC-007R remains a staged patch only and is not landing authorization.

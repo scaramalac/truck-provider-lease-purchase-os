@@ -1,0 +1,33 @@
+CR-DC-007R validation in detached worktree
+base=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+patch_sha256=3ddc0df461f6034bcc95bf48760b06c305b320484f9fcda423a557c45120dcfc
+host=MINGW64_NT-10.0-26300 x86_64 (Windows Git Bash)
+node_version=v24.15.0
+typescript_version=5.9.3
+eslint_version=9.39.5
+core_autocrlf=true
+target_file_eol=i/lf w/crlf for all four patched files
+forward_apply_check=OK
+forward_apply=OK
+diff_check=OK
+tsc_normal_command=node node_modules/typescript/bin/tsc --noEmit --pretty false
+tsc_normal_exit=0
+tsc_normal_output_lines=0
+eslint_command=node node_modules/eslint/bin/eslint.js tests/e2e/settlement-escrow.spec.ts tests/e2e/uat.spec.ts tests/unit/recipient-resolution-cutover.test.ts tests/unit/rob-permission-resolvers-rls.test.ts
+eslint_exit=0
+eslint_output_lines=0
+tsc_no_unused_baseline_command=node node_modules/typescript/bin/tsc --noEmit --noUnusedLocals --pretty false
+tsc_no_unused_baseline_exit=2
+diagnostic_baseline_lines=32
+tsc_no_unused_after_exit=2
+diagnostic_after_lines=28
+diagnostic_removed_count=4
+diagnostic_target_removed_count=4
+diagnostic_nontarget_removed_count=0
+diagnostic_added_count=0
+reverse_apply_check_final=OK
+reverse_apply_final=OK
+residual_diff_count_after_reverse=0
+unit_e2e_db_build_uat_executed=no
+certification_evidence=no
+provenance_restriction=Windows autocrlf=true working tree; not offered as pin/binding certification evidence under CTO c454b0b1
