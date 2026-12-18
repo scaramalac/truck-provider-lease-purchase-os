@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T11:00:07Z",
+  "generatedAt": "2026-12-18T11:22:51Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "a1182e1e9f55e8d1d645cea13d7f1e0d05b6cb90",
+    "originIntegration": "b2e602d9f7d067d40a56274f58dc22c2db9a7df5",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -157,7 +157,7 @@
       "COMPLETE: batch landed as merge 4d5fb191 - byte-identical to reviewed bytes, first correct landing in program history.",
       "COMPLETE: heavy validation green at exact landing commit 4d5fb191.",
       "COMPLETE: PIN 4d5fb191 formally ratified by CTO with authority designation JSON; multi-lane verified.",
-      "Provenance FLAG CURED - re-run machinery verified 32/32 with autocrlf machine-witness live. Atlas repair batches 1+2 complete for independent review; launcher-mediated re-run sequence prepared. BINDING RUN-2 PENDING. Then freeze release -> G0 consolidation - orphan-close execution context.",
+      "Run-2 BLOCKED pre-run by adversarial catch: arman second-lane FAIL - launcher identity-laundering (PAT delta 45). Viktor cycle-48 launcher machinery verified 10/10 EA-A1..A6 closed, but second-lane review caught identity-laundering defect - launcher repair required before run-2. Dual-review machinery working as designed. Then freeze release -> G0 consolidation - orphan-close execution context.",
       "Binding certification run on post-pin migrated certification DB with migration transcript artifact, then integration-to-main convergence and authorization review; post-certification G0 repo consolidation + merge train pre-authorized - orphan-close execution follows in that context."
     ],
     "ctoConvergenceRunbook": {
@@ -207,21 +207,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-18T11:00:07Z",
+      "generatedAt": "2026-12-18T11:22:51Z",
       "allNineObservedOpen": true,
       "states": {
-        "105": "OPEN",
         "132": "OPEN",
         "136": "OPEN",
-        "114": "OPEN",
-        "77": "OPEN",
+        "105": "OPEN",
         "72": "OPEN",
-        "55": "OPEN",
+        "44": "OPEN",
+        "114": "OPEN",
         "42": "OPEN",
-        "44": "OPEN"
+        "77": "OPEN",
+        "55": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Provenance FLAG cured; binding run-2 pending after independent review of repair machinery. No direct close authorization yet; #114 still requires Security concurrence."
+      "note": "Run-2 blocked pre-run by arman second-lane FAIL (launcher identity-laundering). No direct close authorization yet; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {

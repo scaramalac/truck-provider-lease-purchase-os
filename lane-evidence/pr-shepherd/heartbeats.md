@@ -189,3 +189,7 @@ Status: active high watch. Atlas corrected 2/48 harness drift as CRLF measuremen
 ## 2026-12-18T11:00:07Z — provenance FLAG CURED: re-run machinery verified 32/32, run-2 pending
 
 Status: active high watch. PAT delta 44: provenance FLAG cured with verified machinery (32/32, autocrlf witness live). Atlas repair batches complete for independent review; launcher-mediated re-run prepared. Binding run-2 pending. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T11:22:51Z — run-2 blocked pre-run: launcher identity-laundering caught by second-lane review
+
+Status: active high watch. Viktor verified launcher machinery 10/10 but arman second-lane FAIL caught identity-laundering defect pre-run-2 - adversarial review working as designed. Launcher repair required before run-2. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
