@@ -23,7 +23,7 @@ The lane measured every application page surface and every hot-path query family
 - Evidence: 21.8× time / 835× buffer reduction on the exact hottest command-center subquery (`performance-command-center-fanout-measurement-2026-12-18.md`); policy evaluation is ~95–97% of runtime cost on org-wide scans; 32.4× multiplier on journal aggregation (`journal-reporting-rls-measurement-2026-12-18.md`); exact mechanism and benefit scaling law (`rls-actor-class-gradient-2026-12-18.md`: benefit = rows scanned × disjunct position × per-probe cost).
 - Write-side safety already established: no write-performance claim needed and none made (`performance-scalar-write-policy-probe-2026-12-18.md` — honest negative, write cost is FK-validation/btree dominated).
 - Scope per pilot design: generated-template whole-corpus conversion (every join input pays — cherry-picking fails, `journal-reporting-rls-measurement-2026-12-18.md` §3.2). Requires Security review + cloud A/B per pilot protocol.
-- **This is the highest-valued single lever measured in the lane by a wide margin.**
+- **This is the highest-valued single lever measured in the lane by a wide margin.** Escrow-at-scale measurement (2026-12-18, `escrow-scale-measurement-2026-12-18.md`) adds the worst absolute case in the program: the escrow accounts balance aggregation costs **8.7s / 56,551 hits per page view** at merely 27k transactions under runtime management RLS (vs 529ms/568 hits at owner cost), and because escrow transactions are append-only the cost grows linearly forever — fourth domain confirming the systemic pattern.
 
 ### Tier 2 — validated byte-exact rewrites, independent of P1
 
@@ -61,6 +61,8 @@ The lane measured every application page surface and every hot-path query family
 ### Tier 5 — semantic levers, product-decision-gated (not patchable by lane evidence alone)
 
 **P10. Profitability rollup/cache/window narrowing** — cost is inherent rolling-12-month aggregation; query geometry proven optimal (`performance-financial-correlation-measurement-2026-12-18.md`). Requires product-semantics decision on freshness/window.
+
+**P11. Escrow incremental balance rollup** — the only surface where a rollup has owner-level cost justification independent of RLS form: the scan is semantically irreducible (every transaction contributes to a balance) and append-only growth makes it unbounded (`escrow-scale-measurement-2026-12-18.md` §4). Product-semantics decision on maintained balances vs on-demand aggregation.
 
 ## 3. Explicitly do NOT do — measurement-backed prohibitions
 
