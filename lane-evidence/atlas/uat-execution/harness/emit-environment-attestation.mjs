@@ -6,7 +6,7 @@
 //
 // v3 — arman second-lane SL-G1..G9 closure on top of the v2 launcher architecture:
 //   SL-G1  server identity is bound by SOCKET OWNERSHIP: the launcher-recorded pid
-//          (or one of its descendants) must own the loopback listener socket on the
+//          must exactly own the loopback listener socket on the
 //          exact recorded host/port — command-line token matching alone is identity
 //          laundering surface (arman decoy reproduction)
 //   SL-G2  negative-probe evidence is validated non-vacuously: exit 0 plus exactly
@@ -96,13 +96,18 @@ if (!gitProv || typeof gitProv !== 'object') die('launcher toolProvenance.git mi
 if (gitProv.ambientPathFallback === true) die('launcher artifact was produced through ambient-PATH git — degraded provenance refused unconditionally (SL-G5)');
 if (typeof gitProv.path !== 'string' || (!path.isAbsolute(gitProv.path) && !/^[A-Za-z]:[\\/]/.test(gitProv.path))) die('launcher git provenance path missing or non-absolute — ambient-resolution shapes refused (V3-F2)');
 if (typeof gitProv.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(gitProv.sha256)) die('launcher git provenance sha256 missing or malformed — executable identity unverifiable (V3-F2)');
-// cross-measurement coherence: when the launcher-recorded git is the same path as
-// the emitter's explicit --git, the recorded hash MUST equal the live measurement —
-// transcription never substitutes for measurement in either direction.
-if (path.resolve(gitProv.path) === path.resolve(args.git)) {
-  const liveGitSha = crypto.createHash('sha256').update(fs.readFileSync(args.git)).digest('hex');
-  if (gitProv.sha256 !== liveGitSha) die('launcher-recorded git sha256 does not match the live executable at the same path — provenance transcription never substitutes for measurement (V3-F2)');
+// V4-F2: single-pinned-toolchain doctrine — the launcher and emitter execute in the
+// same binding run on the same host, so there is exactly ONE pinned git executable
+// per run. the launcher-recorded path must equal the emitter's explicit --git exactly;
+// any deviation is provenance substitution (arman's wrong-executable vector: truthful
+// powershell bytes falsely labeled git — measurement alone cannot prove an executable
+// is git; identity pinning can). hash equality is then enforced against live bytes.
+if (path.resolve(gitProv.path) !== path.resolve(args.git)) {
+  die(`launcher-recorded git '${gitProv.path}' is not the run-pinned emitter --git '${args.git}' — single-pinned-toolchain doctrine: one git executable per binding run, deviation is provenance substitution (V4-F2)`);
 }
+if (!fs.existsSync(gitProv.path)) die(`launcher-recorded git executable '${gitProv.path}' does not exist — unverifiable provenance never certifies (V4-F2)`);
+const measuredGitSha = crypto.createHash('sha256').update(fs.readFileSync(gitProv.path)).digest('hex');
+if (gitProv.sha256 !== measuredGitSha) die(`launcher-recorded git sha256 does not match the live bytes at '${gitProv.path}' — provenance transcription never substitutes for measurement (V3-F2/V4-F2)`);
 if (!launcher.server || typeof launcher.server !== 'object') die('launcher attestation carries no server block');
 const srv = launcher.server;
 for (const key of ['pid', 'port', 'host', 'baseUrl', 'spawnedAt', 'buildId']) {
@@ -175,7 +180,7 @@ if (ageMinutes > maxAgeMinutes) die(`launcher artifact is ${ageMinutes.toFixed(1
 
 // ---------- live server-identity corroboration: SOCKET OWNERSHIP (SL-G1) ----------
 // identity laundering resistance: the listener socket on the exact recorded
-// host/port must be owned by the launcher-recorded pid or one of its descendants.
+// host/port must be owned by exactly the launcher-recorded pid — no family relaxation exists (V3-F1).
 // command-line tokens merely corroborate — they are never the binding evidence.
 function psQuery(script) {
   const r = spawnSync(args.powershell, ['-NoProfile', '-Command', script], { encoding: 'utf8', timeout: 30000 });
@@ -248,9 +253,16 @@ if (process.platform === 'win32') {
   if (!createdRaw) die(`socket-owning pid ${socketOwnerPid} creation time unreadable — pid-identity durability unverifiable, fail closed`);
   const createdMs = Date.parse(createdRaw);
   if (!Number.isFinite(createdMs)) die('socket-owner creation timestamp unparseable');
+  // V4-F1 symmetric binding: process creation must be consistent with the launcher-
+  // recorded spawn in BOTH directions. creation long before spawn = pid reuse of a
+  // predecessor; creation AFTER spawn-return is impossible for the spawned process
+  // itself (it must exist before spawn() returns) and is the classic pid-reuse
+  // direction — original exits, replacement reuses the pid later. tolerance is
+  // documented clock granularity only, never a semantic window.
   if (createdMs < spawnedMs - 2000) die(`socket-owner creation time predates launcher-recorded spawn ${srv.spawnedAt} — pid-reuse substitution class refused: the process owning the socket is not the process the launcher spawned`);
+  if (createdMs > spawnedMs + 1000) die(`socket-owner creation time postdates launcher-recorded spawn return by ${((createdMs - spawnedMs) / 1000).toFixed(1)}s — impossible for the spawned process itself: pid-reuse substitution class refused (V4-F1)`);
   if (createdMs > nowMs + 5000) die('socket-owner creation time implausibly in the future — clock incoherence refused');
-  socketOwnerCreationVerified = { processCreatedAt: new Date(createdMs).toISOString(), consistentWithLauncherSpawn: true };
+  socketOwnerCreationVerified = { processCreatedAt: new Date(createdMs).toISOString(), spawnedAt: new Date(spawnedMs).toISOString(), deltaMs: createdMs - spawnedMs, consistentWithLauncherSpawn: true };
 }
 
 // ---------- readiness: live probe of the identity-bound URL ----------
@@ -285,7 +297,7 @@ const artifact = {
     readinessStatus: `live GET ${srv.baseUrl}/login at emission time, against the socket-ownership-bound server identity`,
     controlledCredentialsPresent: 'recomputed from launcher spawn-env per-key construction evidence with internal consistency enforced',
     negativeStartupProbesPassed: 'full 2x2 matrix machine-validated from launcher same-run execution of the pin-tree probe — never the self-asserted summary',
-    baseUrl: 'transcribed from launcher attestation after socket-ownership binding — the pid family recorded at spawn owns the listener socket on the exact host/port'
+    baseUrl: 'transcribed from launcher attestation after exact socket-ownership binding — the launcher-recorded pid itself owns the listener socket on the exact host/port, exact equality, no family relaxation'
   },
   serverIdentityCorroboration: {
     pid: srv.pid,
