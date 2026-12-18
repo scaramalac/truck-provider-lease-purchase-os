@@ -1100,3 +1100,8 @@
 
 ## 2026-12-18T10:52:59.391Z
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-18T10:32:03.000Z; assignment: V5 conformance review
+
+## 2026-12-18T10:58:27.114Z
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-18T10:35:33.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-18T10:37:50.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
