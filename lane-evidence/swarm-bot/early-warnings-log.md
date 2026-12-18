@@ -944,3 +944,9 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-18T08:08:22.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-18T08:09:05.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T08:36:29.565Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
