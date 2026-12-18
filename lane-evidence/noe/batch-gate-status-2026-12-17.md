@@ -21,6 +21,8 @@ Authoritative Co-CTO working snapshot. Detailed citations live in the critical-p
 
 CTO decision-package index v3 `9ec78a74` is non-author reviewed PASS as a coordination index; it authorizes nothing. Pluto synthetic-estate trio reviewer runbook `1d38f2ef` is non-author reviewed PASS as procedure only. CTO decision-record template set `9a900aab` is non-author reviewed PASS as blank forms only.
 
+Security synthetic complementary PASS advanced evidence, but OBS-1 legal-template residual requires CTO doctrine/repair/defer disposition before certification reliance.
+
 Immediate critical path: synthetic exact-unit full/complementary disposition + validator-v3 CTO scope decision + GM-R3 CTO design decision → owner unpauses/Release Tester staging assembly → composed dual PASS → single landing → exact pack/heavy validation/audit → pin.
 
 ## 19:57 UTC external pause overlay
