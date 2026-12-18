@@ -49,6 +49,7 @@ The lane measured every application page surface and every hot-path query family
 - Both are equality-selective access paths eliminating whole-table scans — complementary to P1, not subsumed by it.
 - **P6c `equipment_history_events(organization_id, occurred_at desc)` — VALIDATED-strong 2026-12-18** (`equipment-recency-index-validation-2026-12-18.md`): exact-multiset, planner-adopted, **95.8× hits reduction** (40,839→426) on the worst-hits query in the program; requires P3b predicate repair on `equipment/page.tsx:18`.
 - **P6d `equipment_assignments(organization_id, assigned_at desc)` — VALIDATED-strong contingent on pagination**: exact-multiset, planner-adopted, 30× hits reduction (16,700→557) with limit 100; pays only once the missing-LIMIT product decision lands. Distinct access pattern from portal-oriented P6b — both may coexist.
+- **P6e/P6f/P6g settlement-feed recency trio** (`substrate-integrity-and-settlement-feed-recency-2026-12-18.md`): `freight_transactions(org, created_at desc)` validated-strong 8,082→215 hits; `settlement_lines(org, created_at desc)` validated-strong 23,648→411 hits; `settlement_statements(org, period_end desc)` registered-candidate requiring P3b repair. Deterministic plan/hits evidence — rows-touched logic, not timing ratios.
 
 ### Tier 3 — write-path structural, honest ceilings recorded
 
