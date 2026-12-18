@@ -315,3 +315,9 @@ Original CR-DC-007 is superseded for post-batch use. CR-DC-007R remains a staged
 The detached validations for CR-DC-001 through CR-DC-008 were executed in the same Windows Git Bash verification environment now explicitly documented for CR-DC-007R: `core.autocrlf=true`, with index-LF product blobs materialized as worktree-CRLF text files. Those reports did not claim pin, binding-run, or certification evidence, but they also did not state this provenance limitation. This clarification now applies to them: they are lane-level next-batch candidate validations only, and CRLF-mutated working-tree outputs must not be cited as heavy-validation or binding-run machine evidence under CTO ruling `c454b0b1`. Canonical-LF or Linux reproduction remains desirable before controlled landing if certification-grade provenance is required.
 
 This clarification does not assert that the earlier typecheck/ESLint outcomes are wrong; it bounds their evidentiary class honestly. Mechanical patch generation/applicability checks that compared exact Git blob bytes remain exact-Git-object evidence rather than CRLF working-tree evidence.
+
+## Ratified-pin applicability addendum (2026-12-18T09:43Z)
+
+Mechanical exact-Git-blob probe at ratified pin `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810` is published in `post-pin-mechanical-inventory-2026-12-18.md`, sha256 `345e7cfd72906d81483b79f219913fb05f4da5e9214a439e65788d535a0ebcea`.
+
+Result: CR-DC-001 through CR-DC-006, CR-DC-007R, and CR-DC-008 pass `git apply --check` against exact pin target blobs. Original CR-DC-007 and both scan-365/366 registry candidates remain superseded/conflicted. This is applicability evidence only; it is not canonical-LF/Linux revalidation and not typecheck, ESLint, test, scanner, build, DB, binding-run, or UAT evidence.

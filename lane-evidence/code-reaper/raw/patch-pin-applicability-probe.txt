@@ -1,0 +1,18 @@
+Post-pin dead-code/scan patch applicability probe
+pin=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+method=extract exact target files from pin Git blobs into temporary tree; git apply --check only; no mutation of integration/staging; no typecheck/eslint/scanner/tests/build/uat
+
+cr-dc-001-remove-unused-isoDatesOrdered.patch	targets=1	extracted=1	missing=0	apply_check=OK	exit=0
+cr-dc-002-remove-unused-ui-primitives.patch	targets=1	extracted=1	missing=0	apply_check=OK	exit=0
+cr-dc-003-remove-unused-loadPayloadForValidation.patch	targets=1	extracted=1	missing=0	apply_check=OK	exit=0
+cr-dc-004-remove-unused-app-component-imports.patch	targets=4	extracted=4	missing=0	apply_check=OK	exit=0
+cr-dc-005-remove-unused-lib-definitions.patch	targets=3	extracted=3	missing=0	apply_check=OK	exit=0
+cr-dc-006-remove-zero-reference-ui-dependencies.patch	targets=2	extracted=2	missing=0	apply_check=OK	exit=0
+cr-dc-007-remove-unused-test-imports-and-uat-helper.patch	targets=4	extracted=4	missing=0	apply_check=FAIL	exit=1	error=error: patch failed: tests/e2e/uat.spec.ts:27 | error: tests/e2e/uat.spec.ts: patch does not apply
+cr-dc-007r-remove-unused-test-imports-and-uat-helper-postbatch.patch	targets=4	extracted=4	missing=0	apply_check=OK	exit=0
+cr-dc-008-remove-unused-test-imports-module-graph-preserving.patch	targets=2	extracted=2	missing=0	apply_check=OK	exit=0
+scan-327-328-365-366-control-plane-justification-root-class-v1.patch	targets=1	extracted=1	missing=0	apply_check=FAIL	exit=1	error=error: patch failed: scripts/gate-c-evidence-registry.ts:7040 | error: scripts/gate-c-evidence-registry.ts: patch does not apply
+scan-365-366-control-plane-justification-narrow-v1.patch	targets=1	extracted=1	missing=0	apply_check=FAIL	exit=1	error=error: patch failed: scripts/gate-c-evidence-registry.ts:7040 | error: scripts/gate-c-evidence-registry.ts: patch does not apply
+
+scanner_execution=no
+typecheck_eslint_tests_build_uat=no
