@@ -1,0 +1,511 @@
+{
+  "schema_version": "ci-doctor-github-actions-job-step-timing/v1",
+  "captured_at_utc": "2026-12-18T09:21:30Z",
+  "source": "GitHub Actions job API",
+  "api_rate_limit_remaining": "49",
+  "run_id": 50256871146,
+  "job_id": 155005715488,
+  "job_name": "validate",
+  "head_sha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "run_attempt": 1,
+  "job_started_at": "2026-12-18T08:27:23Z",
+  "job_completed_at": "2026-12-18T08:45:41Z",
+  "job_duration_seconds": 1098.0,
+  "steps": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:27:24Z",
+      "completed_at": "2026-12-18T08:27:25Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 2,
+      "name": "Initialize containers",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:27:25Z",
+      "completed_at": "2026-12-18T08:27:41Z",
+      "duration_seconds": 16.0
+    },
+    {
+      "number": 3,
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:27:41Z",
+      "completed_at": "2026-12-18T08:27:45Z",
+      "duration_seconds": 4.0
+    },
+    {
+      "number": 4,
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:27:45Z",
+      "completed_at": "2026-12-18T08:27:48Z",
+      "duration_seconds": 3.0
+    },
+    {
+      "number": 5,
+      "name": "Run npm ci",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:27:48Z",
+      "completed_at": "2026-12-18T08:27:57Z",
+      "duration_seconds": 9.0
+    },
+    {
+      "number": 6,
+      "name": "Run npm audit",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:27:57Z",
+      "completed_at": "2026-12-18T08:27:58Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 7,
+      "name": "Run npm run scan:secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:27:58Z",
+      "completed_at": "2026-12-18T08:27:58Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 8,
+      "name": "Run npm run scan:host-paths",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:27:58Z",
+      "completed_at": "2026-12-18T08:27:58Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 9,
+      "name": "Run npm run scan:evidence-artifacts",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:27:58Z",
+      "completed_at": "2026-12-18T08:28:07Z",
+      "duration_seconds": 9.0
+    },
+    {
+      "number": 10,
+      "name": "Run npm run scan:ci-concurrency",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:28:07Z",
+      "completed_at": "2026-12-18T08:28:08Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 11,
+      "name": "Run npm run scan:uat-harness",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:28:08Z",
+      "completed_at": "2026-12-18T08:28:08Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 12,
+      "name": "Create non-superuser CI migration database role",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:28:08Z",
+      "completed_at": "2026-12-18T08:28:08Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 13,
+      "name": "Configure ephemeral CI environment",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:28:08Z",
+      "completed_at": "2026-12-18T08:28:08Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 14,
+      "name": "Provision separated synthetic CI runtime actor roles",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:28:08Z",
+      "completed_at": "2026-12-18T08:28:09Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 15,
+      "name": "Run npm run db:migrate",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:28:09Z",
+      "completed_at": "2026-12-18T08:28:15Z",
+      "duration_seconds": 6.0
+    },
+    {
+      "number": 16,
+      "name": "Verify migration repeatability",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:28:15Z",
+      "completed_at": "2026-12-18T08:28:16Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 17,
+      "name": "Verify migration list governance",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:28:16Z",
+      "completed_at": "2026-12-18T08:28:16Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 18,
+      "name": "Run npm run db:seed",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:28:16Z",
+      "completed_at": "2026-12-18T08:29:55Z",
+      "duration_seconds": 99.0
+    },
+    {
+      "number": 19,
+      "name": "Verify freeze seed readiness before test mutation",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:29:55Z",
+      "completed_at": "2026-12-18T08:29:56Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 20,
+      "name": "Verify coordinated database and document backup restoration",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:29:56Z",
+      "completed_at": "2026-12-18T08:30:16Z",
+      "duration_seconds": 20.0
+    },
+    {
+      "number": 21,
+      "name": "Upload backup restoration evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:30:16Z",
+      "completed_at": "2026-12-18T08:30:16Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 22,
+      "name": "Verify registry-backed runtime privilege alignment",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:30:16Z",
+      "completed_at": "2026-12-18T08:30:17Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 23,
+      "name": "Verify runtime role topology and membership isolation",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:30:17Z",
+      "completed_at": "2026-12-18T08:30:17Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 24,
+      "name": "Verify aligned per-actor CI runtime privileges",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:30:17Z",
+      "completed_at": "2026-12-18T08:30:18Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 25,
+      "name": "Prove runtime conformance in isolated positive/negative scratch databases",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:30:18Z",
+      "completed_at": "2026-12-18T08:32:08Z",
+      "duration_seconds": 110.0
+    },
+    {
+      "number": 26,
+      "name": "Verify pinned Gate-C zero-count scan and positive controls",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:32:08Z",
+      "completed_at": "2026-12-18T08:32:16Z",
+      "duration_seconds": 8.0
+    },
+    {
+      "number": 27,
+      "name": "Run npm run lint",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:32:16Z",
+      "completed_at": "2026-12-18T08:32:36Z",
+      "duration_seconds": 20.0
+    },
+    {
+      "number": 28,
+      "name": "Run npm run export:public",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:32:36Z",
+      "completed_at": "2026-12-18T08:32:36Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 29,
+      "name": "Run npm run typecheck",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:32:36Z",
+      "completed_at": "2026-12-18T08:32:49Z",
+      "duration_seconds": 13.0
+    },
+    {
+      "number": 30,
+      "name": "Verify product/evidence dependency boundary",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:32:49Z",
+      "completed_at": "2026-12-18T08:32:51Z",
+      "duration_seconds": 2.0
+    },
+    {
+      "number": 31,
+      "name": "Run npm run validate:legal",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:32:51Z",
+      "completed_at": "2026-12-18T08:32:55Z",
+      "duration_seconds": 4.0
+    },
+    {
+      "number": 32,
+      "name": "Run npm run validate:phase12",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:32:55Z",
+      "completed_at": "2026-12-18T08:32:56Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 33,
+      "name": "Run npm run test",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:32:56Z",
+      "completed_at": "2026-12-18T08:34:28Z",
+      "duration_seconds": 92.0
+    },
+    {
+      "number": 34,
+      "name": "Run auth control-plane CUT suite",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:34:28Z",
+      "completed_at": "2026-12-18T08:34:34Z",
+      "duration_seconds": 6.0
+    },
+    {
+      "number": 35,
+      "name": "Run npm run build",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:34:34Z",
+      "completed_at": "2026-12-18T08:34:56Z",
+      "duration_seconds": 22.0
+    },
+    {
+      "number": 36,
+      "name": "Collect authenticated frontend performance evidence from the production build",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:34:56Z",
+      "completed_at": "2026-12-18T08:35:17Z",
+      "duration_seconds": 21.0
+    },
+    {
+      "number": 37,
+      "name": "Verify request server refuses controlled operations credentials",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:35:17Z",
+      "completed_at": "2026-12-18T08:35:27Z",
+      "duration_seconds": 10.0
+    },
+    {
+      "number": 38,
+      "name": "Attest staging-like request server environment isolation",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:35:27Z",
+      "completed_at": "2026-12-18T08:35:28Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 39,
+      "name": "Upload request server environment attestation",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:35:28Z",
+      "completed_at": "2026-12-18T08:35:29Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 40,
+      "name": "Run npx playwright install chromium",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:35:29Z",
+      "completed_at": "2026-12-18T08:35:30Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 41,
+      "name": "Run npm run test:e2e",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:35:30Z",
+      "completed_at": "2026-12-18T08:44:28Z",
+      "duration_seconds": 538.0
+    },
+    {
+      "number": 42,
+      "name": "Upload Playwright failure diagnostics",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-18T08:44:28Z",
+      "completed_at": "2026-12-18T08:44:28Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 43,
+      "name": "Verify comprehensive synthetic lifecycle simulation and idempotent replay",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:44:28Z",
+      "completed_at": "2026-12-18T08:44:52Z",
+      "duration_seconds": 24.0
+    },
+    {
+      "number": 44,
+      "name": "Upload synthetic lifecycle evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:44:52Z",
+      "completed_at": "2026-12-18T08:44:53Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 45,
+      "name": "Run database performance smoke test",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:44:53Z",
+      "completed_at": "2026-12-18T08:45:09Z",
+      "duration_seconds": 16.0
+    },
+    {
+      "number": 46,
+      "name": "Upload performance smoke evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:45:09Z",
+      "completed_at": "2026-12-18T08:45:10Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 47,
+      "name": "Verify audit-chain integrity after lifecycle simulation",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:45:10Z",
+      "completed_at": "2026-12-18T08:45:20Z",
+      "duration_seconds": 10.0
+    },
+    {
+      "number": 48,
+      "name": "Validate synthetic integration provider contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:45:20Z",
+      "completed_at": "2026-12-18T08:45:21Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 49,
+      "name": "Capture workflow step outcomes for release evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:45:21Z",
+      "completed_at": "2026-12-18T08:45:21Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 50,
+      "name": "Run Phase 12 release-candidate audit",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:45:21Z",
+      "completed_at": "2026-12-18T08:45:38Z",
+      "duration_seconds": 17.0
+    },
+    {
+      "number": 51,
+      "name": "Upload Phase 12 release-candidate audit evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:45:38Z",
+      "completed_at": "2026-12-18T08:45:38Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 100,
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:45:38Z",
+      "completed_at": "2026-12-18T08:45:39Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 101,
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:45:39Z",
+      "completed_at": "2026-12-18T08:45:39Z",
+      "duration_seconds": 0.0
+    },
+    {
+      "number": 102,
+      "name": "Stop containers",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:45:39Z",
+      "completed_at": "2026-12-18T08:45:40Z",
+      "duration_seconds": 1.0
+    },
+    {
+      "number": 103,
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:45:40Z",
+      "completed_at": "2026-12-18T08:45:40Z",
+      "duration_seconds": 0.0
+    }
+  ]
+}

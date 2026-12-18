@@ -1,0 +1,8 @@
+final patched-candidate validation
+focused vitest command: node node_modules/vitest/vitest.mjs run tests/unit/db-pool-cleanup.test.ts tests/unit/runtime-conformance-harness.test.ts --reporter=dot
+focused_exit_code=0 (2 test files, 10 tests)
+tsc_command=node node_modules/typescript/bin/tsc --noEmit
+typecheck_exit_code=0
+eslint_command=node node_modules/eslint/bin/eslint.js scripts/db-pool-cleanup.ts scripts/calculate-performance-scores.ts scripts/frontend-performance-audit.ts scripts/seed.ts scripts/performance-smoke.ts scripts/verify-audit-chain.ts scripts/release-candidate-audit.ts scripts/runtime-conformance-harness.ts tests/unit/db-pool-cleanup.test.ts
+eslint_exit_code=0
+typecheck_stdout_bytes=0 typecheck_stderr_bytes=0 eslint_stdout_bytes=0 eslint_stderr_bytes=0
