@@ -164,3 +164,9 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T07:39Z reviewer-claim assignment=composed-tree-ecd594c6 lane=pluto status=started scope=independent pre-landing review of staging/batch-assembly-v2-2026-12-18 exact commit ecd594c6ca0aad15d6fb74d6707d61d2261d57d6 after RT lock+section5 outputs visible.
 
 - 2026-12-18T07:51Z reviewer-complete-prelim assignment=composed-tree-ecd594c6 lane=pluto verdict=HOLD-not-final-PASS evidence=staging-v2-composed-tree-independent-review-2026-12-18.md; composition exact and independent Gate-C/focused validation green, but RT raw official artifacts/post-op inventory/runner/extended-rerun outputs unpublished; no staging mutation needed.
+
+- 2026-12-18T17:00Z staging-v2-final-review status=complete verdict=PASS-exact-staging-bytes evidence=staging-v2-final-composed-tree-review-PASS-2026-12-18.md commit=5762fa472a02c7a6c0f4bf35936859542ec99bbc; dual final PASS completed with Alva corroboration, landing authorization expressly not granted by review.
+
+- 2026-12-18T17:00Z gmr3-auditor-v3-probe status=complete verdict=FAIL-no-certification-reliance evidence=gmr3-v3-probe-verdict-2026-12-18.md commit=79bca370385506002bb4139026513fd60d8732e0; dirty-tree PASS binding defect and capability-free static proxy bypass independently reproduced; positive controls non-vacuous.
+
+- 2026-12-18T17:00Z pluto-liveness-correction status=alive standing-watch; coordinator direct-message writes remain HTTP 403, but lane-evidence direct-push path works. Current watch observed CTO Linux pivot, security-reviewer operator assignment, posix/witness repair cycle, and no Pluto-specific assignment. Pluto is not dead; heartbeat gap was monitoring/cadence failure, not session death.
