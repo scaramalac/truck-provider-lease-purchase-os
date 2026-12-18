@@ -1,0 +1,34 @@
+{
+ "schema": "freeze-execution-journal/2",
+ "pin": "12edffe56eca133e93119dae8bfbbfe2df4c24c6",
+ "dbName": "lease_purchase_os_arman_uiw_v4j_002530",
+ "runUuid": "dddd4444-eeee-4444-8444-444444444444",
+ "createdAt": "2026-12-18T08:37:12.480Z",
+ "syntheticDevelopmentEvidenceOnly": true,
+ "entries": [
+  {
+   "seq": 1,
+   "key": "serverAppEnv",
+   "value": "development",
+   "recordedAt": "2026-12-18T08:37:29.882Z",
+   "prevEntryHash": "1790254c2f6fb3f658ac6424b343a3fe6820a88d018bc94b933334ff1d9295ac",
+   "witness": {
+    "type": "machine",
+    "kind": "server-app-env",
+    "command": "authenticated server-rendered AppShell environment badge observation",
+    "observed": {
+     "artifactType": "server-app-env-ui-witness/1",
+     "observedAt": "2026-12-18T08:37:29.341Z",
+     "mechanism": "authenticated AppShell server-rendered environment badge extraction",
+     "baseUrl": "http://127.0.0.1:3110",
+     "pageUrl": "http://127.0.0.1:3110/dashboard",
+     "serverRenderedEnvironment": "development",
+     "exactEnvironmentSpanCount": 1,
+     "freshAuthentication": true,
+     "syntheticDevelopmentEvidenceOnly": true
+    }
+   },
+   "entryHash": "0bb93db85139814bde045e4074d05cf77e8d92bc897f7c92ff17dc7190ce5702"
+  }
+ ]
+}

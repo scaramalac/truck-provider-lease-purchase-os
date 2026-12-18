@@ -34,7 +34,7 @@ function requireGit(result, label) {
 function copyPatchedWitnessHarness(repo) {
   const target = path.join(repo, 'lane-evidence', 'atlas', 'uat-execution', 'harness');
   fs.mkdirSync(target, { recursive: true });
-  for (const file of ['freeze-journal.mjs', 'git-evidence.mjs']) {
+  for (const file of ['freeze-journal.mjs', 'git-evidence.mjs', 'witness-server-app-env-ui.mjs']) {
     const source = path.join(SOURCE_HARNESS, file);
     if (!fs.existsSync(source)) throw new Error(`patched harness source missing: ${source}`);
     fs.copyFileSync(source, path.join(target, file));
