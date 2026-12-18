@@ -1,0 +1,16 @@
+DANA CO20 completeness-audit traceability delta evidence summary
+Generated UTC: 2026-12-18T20:35:00Z
+Evidence HEAD: 87df5243bc99b4993934225a355d3d6a14e2b715
+Scope: P11-033 Completeness audits expanded traceability row only; additive lane evidence; no product mutation.
+
+Executed results:
+- positive/static probe: PASS, 4/4 groups, 42/42 controls; bounded exact-source absence scan across 684 implementation files.
+- manifest/contract-rendering pure Vitest: PASS, 2/2 files, 16/16 tests.
+- targeted legal-reports serializer, phase12 release-audit static pin, settlement documented-basis pure tests: PASS, 1+1+1 executed, skips caused only by -t filtering.
+- validate:legal: PASS with execution blockers, 49 documents, 185 decision rows. The validator rewrote build/legal-validation.json locally; Dana restored that generated non-lane file and did not commit it.
+- validate:phase12: PASS structurally, 175 requirements; structural validation only.
+- typecheck: PASS.
+- validate:migration-list: PASS, 244 migrations synchronized.
+- DB-backed legal/report/settlement attempt: INCONCLUSIVE, 7 failed / 7 passed across 3 files; every failure was ZodError for missing local DATABASE_URL/AUTH_SECRET before assertions.
+
+Boundary: Windows development/fast-follow evidence only, non-certifying under CTO Linux pivot. Zero-hit absence scans are bounded exact-vocabulary scans, not mathematical proof of absence. Continuous completeness audit remains missing; no CO01-CO20 matrix upgrade.
