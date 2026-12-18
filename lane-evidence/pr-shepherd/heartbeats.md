@@ -217,3 +217,7 @@ Status: active high watch. Emitter v5 PASS with zero accident-class findings - R
 ## 2026-12-18T13:43:44Z — v5 PASS voided (V5-F1 accident-class); v6 re-authorized, arman final re-review in flight
 
 Status: active high watch. v5 PASS honestly voided when V5-F1 accident-class surfaced. CTO re-authorized v6 with written convergence argument - measurement dimensions enumerable and closing. Viktor verified v6 28/28; arman final re-review in flight. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T14:06:52Z — v6 FAILed on Windows env-case accident; Linux host-migration pivot proposed
+
+Status: active high watch. Arman FAILed v6 - V6-F1 Windows env-case accident-class. Noe proposes structural pivot: Linux binding host escaping the Windows measurement-hazard class entirely. RT corrected G14 run-1 attribution - emission-machinery defect confirmed. Awaiting CTO disposition. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
