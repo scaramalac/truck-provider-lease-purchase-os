@@ -55,3 +55,11 @@ No typecheck, ESLint, diagnostic `noUnusedLocals` comparison, unit test, e2e tes
 - Original CR-DC-007 is superseded by CR-DC-007R for any post-batch base.
 - CR-DC-001 through CR-DC-006 and CR-DC-008 remain mechanically applicable to staging v2, but their validations are pre-batch exact-base evidence and must be reassessed under the next controlled batch channel.
 - scan-365/366 registry patch candidates remain superseded/conflicted and are not revived.
+
+## Validation completion addendum (2026-12-18T09:10Z)
+
+Detached validation has now been executed at exact post-batch base `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810`; see `dead-code-crdc007r-validation-2026-12-18.md`, sha256 `a58ad888a3ab37a74d823e771482f403b67739733cd9da08732debc574861e02`.
+
+Bounded result: forward/reverse apply and diff-check OK; normal `tsc --noEmit` exit 0; focused ESLint over the four patched files exit 0; diagnostic `tsc --noEmit --noUnusedLocals` decreased from 32 baseline lines to 28 after-patch lines, exactly the four targeted diagnostics removed, zero non-target removed, zero added. Verification worktree was reverse-cleaned to zero residual diff.
+
+The Windows/autocrlf provenance limitation is explicit in the validation report: this is lane-level next-batch evidence, **not** pin/binding certification evidence. No unit, e2e, DB-backed, build, scanner, or UAT execution is claimed.
