@@ -70,7 +70,7 @@ function copyIn(root, rel, bytes) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.seDir || !args.out) {
-    console.error('usage: --se-dir <dir> --output-root <dir> --out <pkg> [--members dir] [--fixture-members yes]');
+    console.error('usage: --se-dir <dir> --output-root <dir> --out <pkg> [--members dir] [--scan-evidence file] [--fixture-members yes]');
     process.exit(2);
   }
   const pkg = path.resolve(args.out);
@@ -181,6 +181,30 @@ function main() {
         artifactsCopied += 1;
       }
     }
+  }
+
+  // ---- harness scan evidence artifact ----
+  // the harness-provenance member references scans.harnessScanRef by package-relative
+  // path; the validator resolves that reference against package bytes and recomputes
+  // the hash. the referenced artifact must therefore be packaged exactly — supplied
+  // via --scan-evidence and copied to the referenced basename at package root.
+  if (args.scanEvidence) {
+    if (!fs.existsSync(args.scanEvidence)) {
+      console.error(`packaging fails closed: --scan-evidence '${args.scanEvidence}' missing — the scan artifact is certification evidence`);
+      process.exit(2);
+    }
+    copyIn(pkg, 'harness-scan-evidence.json', fs.readFileSync(args.scanEvidence));
+    console.log('  harness scan evidence artifact packaged');
+  }
+  // server-launcher attestation: the environment-attestation member's evidence-chain
+  // source. not validator-required, but the chain is incomplete without it — binding
+  // packages carry the full provenance chain.
+  if (args.launcherAttestation && fs.existsSync(args.launcherAttestation)) {
+    copyIn(pkg, 'server-launcher-attestation.json', fs.readFileSync(args.launcherAttestation));
+    console.log('  server launcher attestation packaged');
+  } else if (!args.fixtureMembers) {
+    console.error('packaging fails closed: --scan-evidence required for non-fixture packages — the journal-referenced scan artifact must resolve in-package or the validator fails closed');
+    process.exit(2);
   }
 
   // ---- member records ----
