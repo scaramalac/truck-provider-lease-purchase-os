@@ -1,0 +1,74 @@
+{
+ "artifactType": "arman-emitter-v4-probe-summary",
+ "syntheticDevelopmentEvidenceOnly": true,
+ "port": 4337,
+ "serverPid": 21652,
+ "socketOwnerAtSetup": 21652,
+ "serverProcessRow": {
+  "ProcessId": 21652,
+  "ParentProcessId": 27692,
+  "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\next\\dist\\bin\\next start --hostname 127.0.0.1 --port 4337"
+ },
+ "processCreatedAtObserved": "2026-12-18T12:32:36.0510954Z",
+ "actualSpawnedAt": "2026-12-18T12:32:36.055Z",
+ "readinessAtSetup": 200,
+ "emitterSha256": "905a3158f9a43946743092783b689871a4b32c65dc9d16da63d0bcb26fd3cb9f",
+ "serverLogSha256": "7a7087d4d60dc45beb20ed5c43cba659b6eee2ad2d2654a2472e2296c0861eb9",
+ "results": [
+  {
+   "mode": "baseline-exact",
+   "exitCode": 0,
+   "outputExists": true,
+   "stderr": ""
+  },
+  {
+   "mode": "ancestor-pid",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: listener socket on 127.0.0.1:4337 is owned by pid 21652, not the launcher-recorded pid 27692 — exact-identity binding refused: readiness "
+  },
+  {
+   "mode": "decoy-nonowner",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: listener socket on 127.0.0.1:4337 is owned by pid 21652, not the launcher-recorded pid 99999999 — exact-identity binding refused: readine"
+  },
+  {
+   "mode": "missing-git-provenance",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: launcher artifact carries no toolProvenance — the pin-establishment chain is unauditable, refused unconditionally (V3-F2)\n"
+  },
+  {
+   "mode": "provenance-nonexistent-path",
+   "exitCode": 0,
+   "outputExists": true,
+   "stderr": ""
+  },
+  {
+   "mode": "provenance-wrong-executable",
+   "exitCode": 0,
+   "outputExists": true,
+   "stderr": ""
+  },
+  {
+   "mode": "postspawn-ordering",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: probe execution completion postdates server spawn — the probes must establish fail-closed startup BEFORE the binding server launches; bot"
+  },
+  {
+   "mode": "creation-after-claimed-spawn",
+   "exitCode": 0,
+   "outputExists": true,
+   "stderr": ""
+  },
+  {
+   "mode": "creation-predates-claimed-spawn",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: socket-owner creation time predates launcher-recorded spawn 2026-12-18T12:32:46.055Z — pid-reuse substitution class refused: the process "
+  }
+ ],
+ "completedAt": "2026-12-18T12:32:58.204Z"
+}
