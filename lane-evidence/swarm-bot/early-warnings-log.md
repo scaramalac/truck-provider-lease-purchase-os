@@ -938,3 +938,9 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-18T08:04:35.000Z; assignment: unknown
+
+## 2026-12-18T08:30:49.273Z
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-18T08:10:30.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-18T08:08:22.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-18T08:09:05.000Z; assignment: Independent wave verification; note stale heavy-green caveat
