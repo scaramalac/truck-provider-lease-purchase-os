@@ -14,7 +14,7 @@ describe('production demo authentication isolation', () => {
     process.env.APP_ENV = 'development';
     process.env.ALLOW_PREVIEW_DEMO_MFA_BYPASS = 'true';
     expect(previewDemoMfaBypassEnabled(PREVIEW_DEMO_OWNER_EMAIL)).toBe(true);
-    expect(previewDemoMfaBypassEnabled('info@truckprovider.com')).toBe(false);
+    expect(previewDemoMfaBypassEnabled('synthetic.owner@example.invalid')).toBe(false);
   });
 
   it('rejects inherited preview exceptions and synthetic seed users in production', async () => {

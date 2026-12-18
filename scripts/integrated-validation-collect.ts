@@ -19,6 +19,7 @@
 // Synthetic certification machinery only; no production authorization.
 
 import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -228,13 +229,28 @@ async function main(): Promise<number> {
   const stagingParent = path.dirname(resolvedOutput);
   fs.mkdirSync(stagingParent, { recursive: true });
   const stagingDir = fs.mkdtempSync(path.join(stagingParent, `.ivc-staging-${process.pid}-`));
+  // IVC-R10: cleanup is exception-safe across EVERY pre-commit failure path.
+  // All operations after staging creation and before the commit rename run
+  // inside one try/finally — a throw in assemblePack, pack serialization, the
+  // pre-commit git status call, or any write still removes staging debris.
+  let emissionCommitted = false;
+  // Pluto final-hardening amendment: cleanup failure is never silent. It is
+  // captured and surfaced explicitly as non-certifying-debris operator
+  // evidence — the run already fails closed, but operators must not rely on
+  // manual inspection to discover stranded staging debris.
+  let cleanupFailureEvidence: string | null = null;
   const cleanupStaging = () => {
+    if (emissionCommitted) return;
     try {
       fs.rmSync(stagingDir, { recursive: true, force: true });
-    } catch {
-      // best-effort cleanup; failure recorded in stderr by caller path
+    } catch (error) {
+      cleanupFailureEvidence = `staging cleanup FAILED — debris at ${stagingDir} is INVALID non-certifying, must never be consumed as evidence, and requires manual removal: ${
+        error instanceof Error ? error.message : 'unknown'
+      }`;
     }
   };
+  let pack: ReturnType<typeof assemblePack>;
+  const packRelPath = 'integrated-validation-pack.json';
   try {
     // IVC-R2 closure shape: authority/matrix input bytes are copied INTO the
     // artifact bundle so provenance paths are bundle-contained and the
@@ -249,59 +265,56 @@ async function main(): Promise<number> {
     authority.path = authorityBundlePath;
     matrix.path = matrixBundlePath;
 
+    // Duplicate artifact targets must never silently overwrite — the library
+    // enforces batch-wide uniqueness before emission (IVC-R9); this write-loop
+    // guard is defense-in-depth failing the run rather than destroying bytes.
+    const writtenPaths = new Set<string>();
     for (const artifact of artifactFiles) {
+      if (writtenPaths.has(artifact.path)) {
+        throw new Error(`duplicate artifact target in write loop: ${artifact.path}`);
+      }
+      writtenPaths.add(artifact.path);
       const target = path.join(stagingDir, artifact.path);
       fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.writeFileSync(target, artifact.bytes);
     }
-  } catch (error) {
-    cleanupStaging();
-    console.error(`staging emission failed: ${error instanceof Error ? error.message : 'unknown'}`);
-    return 1;
-  }
 
-  const pack = assemblePack({
-    candidateSha,
-    candidateTreeHash,
-    probeResults: results,
-    gitEvidence,
-    authority,
-    matrix,
-    executionSurface: surface,
-    commandInventory: [`tsx scripts/integrated-validation-collect.ts ${process.argv.slice(2).join(' ')}`],
-    startedAt,
-    machineryDefectDispositions: dispositions,
-    environmentFingerprint: `${process.platform}-${process.arch}-node${process.version}-surface:${surface}`
-  });
+    pack = assemblePack({
+      candidateSha,
+      candidateTreeHash,
+      probeResults: results,
+      gitEvidence,
+      authority,
+      matrix,
+      executionSurface: surface,
+      commandInventory: [`tsx scripts/integrated-validation-collect.ts ${process.argv.slice(2).join(' ')}`],
+      startedAt,
+      machineryDefectDispositions: dispositions,
+      environmentFingerprint: `${process.platform}-${process.arch}-node${process.version}-surface:${surface}`
+    });
+    fs.writeFileSync(path.join(stagingDir, packRelPath), JSON.stringify(pack, null, 2));
 
-  const packRelPath = 'integrated-validation-pack.json';
-  const stagedPackPath = path.join(stagingDir, packRelPath);
-  try {
-    fs.writeFileSync(stagedPackPath, JSON.stringify(pack, null, 2));
-  } catch (error) {
-    cleanupStaging();
-    console.error(`pack staging failed: ${error instanceof Error ? error.message : 'unknown'}`);
-    return 1;
-  }
-
-  // Pre-commit cleanliness verification on the staging state, then exactly
-  // one rename commits the bundle. Post-rename verification is recorded in
-  // the emission evidence.
-  const preCommitDirty = git(['status', '--porcelain']).length > 0;
-  if (preCommitDirty) {
-    cleanupStaging();
-    console.error('refusal: worktree contaminated before emission commit — output boundary violated');
-    return 2;
-  }
-  try {
+    // Pre-commit cleanliness verification on the staging state, then exactly
+    // one rename commits the bundle. Post-rename verification is recorded in
+    // the emission evidence.
+    const preCommitDirty = git(['status', '--porcelain']).length > 0;
+    if (preCommitDirty) {
+      console.error('refusal: worktree contaminated before emission commit — output boundary violated');
+      return 2;
+    }
     if (fs.existsSync(resolvedOutput)) {
       fs.rmdirSync(resolvedOutput);
     }
     fs.renameSync(stagingDir, resolvedOutput);
+    emissionCommitted = true;
   } catch (error) {
-    cleanupStaging();
-    console.error(`emission commit failed: ${error instanceof Error ? error.message : 'unknown'}`);
+    console.error(`emission failed: ${error instanceof Error ? error.message : 'unknown'}`);
     return 1;
+  } finally {
+    cleanupStaging();
+    if (cleanupFailureEvidence) {
+      console.error(cleanupFailureEvidence);
+    }
   }
   const packPath = path.join(resolvedOutput, packRelPath);
   const postEmissionDirty = git(['status', '--porcelain']).length > 0;
@@ -310,7 +323,10 @@ async function main(): Promise<number> {
     // checks. If it occurs, the emitted bundle is invalid non-certifying
     // debris and is quarantined aside — it must never be consumed as evidence.
     try {
-      const quarantine = `${resolvedOutput}.invalid-noncertifying-debris-${process.pid}`;
+      // IVC-R11: quarantine identity is run-unique and unpredictable — a
+      // PID-derived path can collide across runs or be pre-created by an
+      // attacker anticipating the quarantine target.
+      const quarantine = `${resolvedOutput}.invalid-noncertifying-debris-${randomUUID()}`;
       fs.renameSync(resolvedOutput, quarantine);
       console.error(
         `refusal: worktree contaminated after emission — bundle quarantined as invalid non-certifying debris at ${quarantine}`

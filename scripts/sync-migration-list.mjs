@@ -34,6 +34,28 @@ function sha256(value) {
   return createHash('sha256').update(value).digest('hex');
 }
 
+function canonicalizeMigrationSql(value) {
+  let crlfCount = 0;
+  let bareLfCount = 0;
+  let loneCrCount = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    if (value[index] === '\r') {
+      if (value[index + 1] === '\n') {
+        crlfCount += 1;
+        index += 1;
+      } else {
+        loneCrCount += 1;
+      }
+    } else if (value[index] === '\n') {
+      bareLfCount += 1;
+    }
+  }
+  if (loneCrCount > 0 || (crlfCount > 0 && bareLfCount > 0)) {
+    throw new Error('migration SQL line endings are noncanonical: lone-CR or mixed LF/CRLF content is refused');
+  }
+  return value.replace(/\r\n/g, '\n');
+}
+
 function parseArgs(argv) {
   const result = { check: false, manifest: undefined };
   for (let index = 0; index < argv.length; index += 1) {
@@ -106,7 +128,7 @@ function buildManifest(planned) {
       filename: migration.filename,
       numericIdentifier: migration.identifier,
       legacyZSuffix: migration.legacyZSuffix,
-      sha256: sha256(contents)
+      sha256: sha256(canonicalizeMigrationSql(contents))
     };
   });
   const canonical = JSON.stringify({ schemaVersion: 'migration-list-sync/v1', ordering: 'numeric-then-documented-legacy-z', entries });

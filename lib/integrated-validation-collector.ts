@@ -246,6 +246,11 @@ export async function executeProbeInventory(input: {
   const executors = input.executors ?? PROBE_EXECUTORS;
   const results: AssembledProbeResult[] = [];
   const artifactFiles: ProbeArtifactFile[] = [];
+  // IVC-R9: artifact ownership is tracked across the entire batch so duplicate
+  // artifact identity is detected before any byte can be written — silent
+  // overwrite would destroy artifact identity downstream.
+  const artifactOwners = new Map<string, string[]>();
+  const probeArtifacts = new Map<string, ProbeArtifactFile[]>();
 
   for (const probe of INTEGRATED_PROBES) {
     if (input.probeSubset && !input.probeSubset.includes(probe.id)) continue;
@@ -287,6 +292,12 @@ export async function executeProbeInventory(input: {
       );
     }
     artifactFiles.push(...executed.artifacts);
+    probeArtifacts.set(probe.id, executed.artifacts);
+    for (const artifact of executed.artifacts) {
+      const owners = artifactOwners.get(artifact.path) ?? [];
+      owners.push(probe.id);
+      artifactOwners.set(artifact.path, owners);
+    }
     results.push({
       schema: 'integrated-validation-probe/v1',
       probeId: probe.id,
@@ -306,6 +317,59 @@ export async function executeProbeInventory(input: {
       finishedAt,
       detail: executed.detail
     });
+  }
+
+  // IVC-R9: batch-wide artifact-path uniqueness is enforced before any write.
+  // A path emitted by more than one probe (or twice by the same probe) is a
+  // machinery integrity violation: every affected probe degrades to
+  // inconclusive and ALL of its emitted artifacts are dropped, so no colliding
+  // payload ever reaches the bundle or silently overwrites a sibling.
+  const collidedPaths = new Set<string>();
+  for (const [artifactPath, owners] of artifactOwners) {
+    if (owners.length > 1) collidedPaths.add(artifactPath);
+  }
+  if (collidedPaths.size > 0) {
+    const affectedProbeIds = new Set<string>();
+    for (const artifactPath of collidedPaths) {
+      for (const owner of artifactOwners.get(artifactPath) ?? []) affectedProbeIds.add(owner);
+    }
+    const collisionDetail = [...collidedPaths].sort().join(', ');
+    for (let index = 0; index < results.length; index += 1) {
+      const result = results[index];
+      if (!result || !affectedProbeIds.has(result.probeId)) continue;
+      const probe = INTEGRATED_PROBES.find((candidate) => candidate.id === result.probeId);
+      if (!probe) continue;
+      const degraded = inconclusiveResult(
+        probe,
+        `executor-integrity-violation: duplicate artifact identity across batch — path(s) emitted by multiple probes: ${collisionDetail}`,
+        input.context
+      );
+      results[index] = {
+        schema: 'integrated-validation-probe/v1',
+        probeId: result.probeId,
+        candidateSha: input.context.candidateSha,
+        candidateTreeHash: input.context.candidateTreeHash,
+        status: degraded.status,
+        positiveControl: degraded.positiveControl,
+        artifactRefs: degraded.artifacts.map((artifact) => ({
+          path: artifact.path,
+          sha256: sha256Hex(artifact.bytes),
+          byteLength: artifact.bytes.byteLength,
+          contentType: 'application/json'
+        })),
+        startedAt: result.startedAt,
+        finishedAt: result.finishedAt,
+        detail: degraded.detail
+      };
+      // Drop the probe's original artifacts entirely; substitute the degraded
+      // witness so the bundle carries exactly what the pack references.
+      const originalArtifacts = probeArtifacts.get(result.probeId) ?? [];
+      for (const artifact of originalArtifacts) {
+        const fileIndex = artifactFiles.findIndex((file) => file.path === artifact.path && file.bytes.equals(artifact.bytes));
+        if (fileIndex >= 0) artifactFiles.splice(fileIndex, 1);
+      }
+      artifactFiles.push(...degraded.artifacts);
+    }
   }
   return { results, artifactFiles };
 }

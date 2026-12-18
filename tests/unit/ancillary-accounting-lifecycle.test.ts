@@ -2,15 +2,15 @@ import { readFileSync } from 'node:fs';
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
-import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { createIsolatedContractor, firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 
 describe('ancillary accounting lifecycle validation', () => {
   it('validates representative services through election, authorization, settlement, allocation, refund and reversal controls', async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
-    const contractorId = await firstContractor(organizationId);
     const ownerId = await firstUser();
+    const contractorId = await systemDb(async (db) => createIsolatedContractor(db, organizationId, tag, 'ancillary lifecycle', ownerId));
     const categories = ['compliance_permit', 'insurance', 'maintenance', 'equipment_rental', 'tax_registration'] as const;
 
     const results = await systemDb(async (db) => {
@@ -48,9 +48,9 @@ describe('ancillary accounting lifecycle validation', () => {
           [organizationId, election.rows[0]!.id, contractorId, service.rows[0]!.id, responsible.id, `INV-${serviceKey}`, document.rows[0]!.id, `src-${serviceKey}`]
         );
         await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [organizationId, charge.rows[0]!.id]);
-        // Non-overlapping active periods per contractor are database-enforced canon:
-        // derive a far-past unique window per run (tag) and per category (index) so the
-        // fixture never collides with seed occupancy or prior-run leftovers.
+        // Non-overlapping active periods per contractor are database-enforced canon.
+        // This fixture uses a per-test contractor, so even adjacent/repeated windows can
+        // never collide with another test file or prior-run leftover for a different contractor.
         const weekOffsetDays = ((parseInt(tag, 16) % 200) + index) * 7;
         const windowStart = new Date(Date.UTC(2020, 0, 6) + weekOffsetDays * 86_400_000).toISOString().slice(0, 10);
         const windowEnd = new Date(Date.UTC(2020, 0, 6) + (weekOffsetDays + 6) * 86_400_000).toISOString().slice(0, 10);

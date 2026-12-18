@@ -4,7 +4,7 @@ import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
 
-const ownerEmail = 'info@truckprovider.com';
+const ownerEmail = 'synthetic.owner@example.invalid';
 
 const ownerTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 

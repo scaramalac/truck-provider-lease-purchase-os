@@ -14,7 +14,7 @@ function password() {
 const ownerTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 async function signInAsOwner(page: Page) {
-  const email = 'info@truckprovider.com';
+  const email = 'synthetic.owner@example.invalid';
   await migrationFixtureDb(async (db) => {
     await db.query(
       `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)

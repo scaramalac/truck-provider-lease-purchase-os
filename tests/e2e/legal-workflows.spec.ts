@@ -33,7 +33,7 @@ async function signIn(page: Page, email: string, destination: RegExp) {
 
 test('management legal command center and workflow detail render deterministic blocked checklists', async ({ page }) => {
   test.setTimeout(120000);
-  await signIn(page, 'info@truckprovider.com', /dashboard/);
+  await signIn(page, 'synthetic.owner@example.invalid', /dashboard/);
   await page.goto('/legal-workflows');
   await expect(page.getByRole('heading', { name: 'Legal Command Center' })).toBeVisible();
   await expect(page.getByText('Mandatory missing workflow documents')).toBeVisible();
@@ -91,7 +91,7 @@ test('contractor agreement portal hides internal-only records and blocks signing
 
 test('contractor profile exposes restricted legal lifecycle link for authorized management', async ({ page }) => {
   test.setTimeout(120000);
-  await signIn(page, 'info@truckprovider.com', /dashboard/);
+  await signIn(page, 'synthetic.owner@example.invalid', /dashboard/);
   await page.goto('/contractors');
   await page.getByRole('link', { name: 'Synthetic Performance Contractor 01 LLC' }).first().click();
   await page.getByRole('link', { name: 'Legal lifecycle' }).click();

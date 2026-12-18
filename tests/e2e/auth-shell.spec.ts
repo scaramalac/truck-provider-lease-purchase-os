@@ -7,7 +7,7 @@ import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode, generateTotpSecret } from '../../lib/mfa';
 import { completePasswordVerifiedMfaSetup } from './mfa-setup-helper';
 
-const ownerEmail = 'info@truckprovider.com';
+const ownerEmail = 'synthetic.owner@example.invalid';
 const capturedTotpSecrets = new Map<string, string>();
 
 function ownerPassword() {

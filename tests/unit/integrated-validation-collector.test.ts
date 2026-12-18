@@ -389,3 +389,96 @@ describe('IVC-R5..R8 positive controls', () => {
     expect(first.detail).toContain('executor-integrity-violation');
   });
 });
+
+describe('IVC-R9 duplicate artifact identity positive controls', () => {
+  const context = {
+    candidateSha: CANDIDATE_SHA,
+    candidateTreeHash: TREE_HASH,
+    executionSurface: 'host' as const,
+    startedAt: new Date().toISOString()
+  };
+  const passControl = {
+    status: 'pass' as const,
+    witnessArtifactRef: { path: 'artifacts/x/w.json', sha256: 'a'.repeat(64), byteLength: 1 },
+    detail: 'x'
+  };
+
+  it('IVC-R9: two executors emitting the same artifact path both degrade to inconclusive; neither payload reaches the bundle', async () => {
+    const firstBytes = Buffer.from('first');
+    const secondBytes = Buffer.from('second');
+    const { results, artifactFiles } = await executeProbeInventory({
+      context,
+      executors: {
+        'exact-commit-provenance': () => ({
+          status: 'pass' as const,
+          positiveControl: passControl,
+          artifacts: [{ path: 'artifacts/shared/colliding.json', bytes: firstBytes }],
+          detail: 'first emitter'
+        }),
+        'product-evidence-surface-separation': () => ({
+          status: 'pass' as const,
+          positiveControl: passControl,
+          artifacts: [{ path: 'artifacts/shared/colliding.json', bytes: secondBytes }],
+          detail: 'second emitter'
+        })
+      },
+      probeSubset: ['exact-commit-provenance', 'product-evidence-surface-separation']
+    });
+    const provenance = results.find((result) => result.probeId === 'exact-commit-provenance');
+    const separation = results.find((result) => result.probeId === 'product-evidence-surface-separation');
+    if (!provenance || !separation) throw new Error('fixture empty');
+    expect(provenance.status).toBe('inconclusive');
+    expect(separation.status).toBe('inconclusive');
+    expect(provenance.detail).toContain('duplicate artifact identity');
+    expect(separation.detail).toContain('duplicate artifact identity');
+    // Neither colliding payload survives anywhere in the bundle — pluto's
+    // exact attack shape (first/second overwrite) is impossible.
+    expect(artifactFiles.some((artifact) => artifact.path === 'artifacts/shared/colliding.json')).toBe(false);
+    expect(artifactFiles.some((artifact) => artifact.bytes.equals(firstBytes))).toBe(false);
+    expect(artifactFiles.some((artifact) => artifact.bytes.equals(secondBytes))).toBe(false);
+  });
+
+  it('IVC-R9b: a single executor emitting the same path twice degrades to inconclusive', async () => {
+    const { results } = await executeProbeInventory({
+      context,
+      executors: {
+        'exact-commit-provenance': () => ({
+          status: 'pass' as const,
+          positiveControl: passControl,
+          artifacts: [
+            { path: 'artifacts/x/dup.json', bytes: Buffer.from('a') },
+            { path: 'artifacts/x/dup.json', bytes: Buffer.from('b') }
+          ],
+          detail: 'self-collision'
+        })
+      },
+      probeSubset: ['exact-commit-provenance']
+    });
+    const first = results[0];
+    if (!first) throw new Error('fixture empty');
+    expect(first.status).toBe('inconclusive');
+    expect(first.detail).toContain('duplicate artifact identity');
+  });
+
+  it('IVC-R9c positive: non-colliding multi-probe batch is unaffected — control non-vacuous', async () => {
+    const { results } = await executeProbeInventory({
+      context,
+      executors: {
+        'exact-commit-provenance': () => ({
+          status: 'pass' as const,
+          positiveControl: passControl,
+          artifacts: [{ path: 'artifacts/exact-commit-provenance/unique.json', bytes: Buffer.from('one') }],
+          detail: 'ok'
+        }),
+        'product-evidence-surface-separation': () => ({
+          status: 'pass' as const,
+          positiveControl: passControl,
+          artifacts: [{ path: 'artifacts/product-evidence-surface-separation/unique.json', bytes: Buffer.from('two') }],
+          detail: 'ok'
+        })
+      },
+      probeSubset: ['exact-commit-provenance', 'product-evidence-surface-separation']
+    });
+    expect(results.every((result) => result.status === 'pass')).toBe(true);
+  });
+});

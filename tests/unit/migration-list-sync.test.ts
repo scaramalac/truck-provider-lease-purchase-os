@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
+import { canonicalizeMigrationSql, sha256MigrationSql } from '@/lib/migration-manifest';
 
 const scriptPath = path.resolve('scripts/sync-migration-list.mjs');
 const dynamicTestSource = `import { readdirSync } from 'node:fs';
@@ -39,6 +40,49 @@ describe('migration-list sync governance utility', () => {
     expect(manifest.migrationCount).toBe(2);
     expect(manifest.canonicalSha256).toMatch(/^[a-f0-9]{64}$/);
     expect(manifest.entries.map((entry: { filename: string }) => entry.filename)).toEqual(['0001_first.sql', '0002_second.sql']);
+  });
+
+  it('canonicalizes CRLF migration bytes before hashing machine manifests', () => {
+    const lines = ['select 1;', 'select 2;'];
+    const lfRoot = fixtureRoot({ '0001_first.sql': lines.join('\n') });
+    const crlfRoot = fixtureRoot({ '0001_first.sql': lines.join('\r\n') });
+    const lfManifestPath = path.join(lfRoot, 'manifest.json');
+    const crlfManifestPath = path.join(crlfRoot, 'manifest.json');
+
+    expect(runSync(lfRoot, ['--manifest', lfManifestPath]).status).toBe(0);
+    expect(runSync(crlfRoot, ['--manifest', crlfManifestPath]).status).toBe(0);
+    const lfManifest = JSON.parse(fs.readFileSync(lfManifestPath, 'utf8'));
+    const crlfManifest = JSON.parse(fs.readFileSync(crlfManifestPath, 'utf8'));
+    expect(crlfManifest.entries).toEqual(lfManifest.entries);
+    expect(crlfManifest.canonicalSha256).toBe(lfManifest.canonicalSha256);
+  });
+
+  it('keeps machine-manifest canonicalization parity with the TypeScript helper and refuses noncanonical endings', () => {
+    const accepted = [
+      ['lf', 'select 1;\nselect 2;'],
+      ['uniform-crlf', 'select 1;\r\nselect 2;']
+    ] as const;
+    for (const [name, sql] of accepted) {
+      const root = fixtureRoot({ '0001_first.sql': sql });
+      const manifestPath = path.join(root, 'manifest.json');
+      const result = runSync(root, ['--manifest', manifestPath]);
+      expect(result.status, name).toBe(0);
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      expect(manifest.entries).toHaveLength(1);
+      expect(manifest.entries[0].sha256).toBe(sha256MigrationSql(sql));
+    }
+
+    const refused = [
+      ['lone-cr', 'select 1;\rselect 2;'],
+      ['mixed-endings', 'select 1;\nselect 2;\r\nselect 3;']
+    ] as const;
+    for (const [name, sql] of refused) {
+      expect(() => canonicalizeMigrationSql(sql), name).toThrow(/lone-CR or mixed LF\/CRLF content is refused/);
+      const root = fixtureRoot({ '0001_first.sql': sql });
+      const result = runSync(root, ['--check']);
+      expect(result.status, name).toBe(1);
+      expect(result.stderr).toContain('lone-CR or mixed LF/CRLF content is refused');
+    }
   });
 
   it('fails closed in check mode when a handwritten static expectation is present', () => {

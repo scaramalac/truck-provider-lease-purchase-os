@@ -116,7 +116,7 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
             <Field label="Contractor phone" name="contractorPhone" required={!data.contract.phone} defaultValue={payload?.contractorPhone ?? data.contract.phone ?? '(555) 010-0100'} />
             <Field label="Carrier legal name" name="carrierLegalName" defaultValue={payload?.carrierLegalName ?? 'Truck Provider LLC'} />
             <Field label="Carrier address" name="carrierAddress" defaultValue={payload?.carrierAddress ?? '601 N East St, Gardner, IL 60424'} />
-            <Field label="Carrier email" name="carrierEmail" type="email" defaultValue={payload?.carrierEmail ?? 'info@truckprovider.com'} />
+            <Field label="Carrier email" name="carrierEmail" type="email" defaultValue={payload?.carrierEmail ?? 'synthetic.owner@example.invalid'} />
             <Field label="Carrier USDOT" name="carrierUsdot" defaultValue={payload?.carrierUsdot ?? 'SYNTHETIC-USDOT-000'} />
             <Field label="Carrier MC" name="carrierMc" defaultValue={payload?.carrierMc ?? 'SYNTHETIC-MC-000'} />
             <Field label="Financing provider / lessor legal name" name="lessorLegalName" defaultValue={payload?.lessorLegalName ?? 'Synthetic Independent Equipment Lessor LLC'} />

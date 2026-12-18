@@ -28,6 +28,32 @@ export function sha256Text(value: string) {
   return createHash('sha256').update(value).digest('hex');
 }
 
+export function canonicalizeMigrationSql(value: string) {
+  let crlfCount = 0;
+  let bareLfCount = 0;
+  let loneCrCount = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    if (value[index] === '\r') {
+      if (value[index + 1] === '\n') {
+        crlfCount += 1;
+        index += 1;
+      } else {
+        loneCrCount += 1;
+      }
+    } else if (value[index] === '\n') {
+      bareLfCount += 1;
+    }
+  }
+  if (loneCrCount > 0 || (crlfCount > 0 && bareLfCount > 0)) {
+    throw new Error('migration SQL line endings are noncanonical: lone-CR or mixed LF/CRLF content is refused');
+  }
+  return value.replace(/\r\n/g, '\n');
+}
+
+export function sha256MigrationSql(value: string) {
+  return sha256Text(canonicalizeMigrationSql(value));
+}
+
 export type MigrationExecutionComparison = {
   missingAppliedMigrations: string[];
   unexpectedAppliedMigrations: string[];
@@ -58,7 +84,7 @@ export function buildMigrationManifest(files: MigrationFileInput[], commitSha: s
         numericPrefix: match ? Number(match[1]) : null,
         numericPrefixText: match?.[1] ?? null,
         nonstandard: !match || Boolean(match[2]),
-        sha256: sha256Text(file.contents)
+        sha256: sha256MigrationSql(file.contents)
       };
     });
   const hazards = analyzeMigrationFilenames(files.map((file) => file.filename));

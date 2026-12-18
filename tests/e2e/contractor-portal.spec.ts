@@ -40,7 +40,7 @@ async function createPostedSettlementFixture(tag: string, contractorLegalNameOve
       `select id from contract_instances where organization_id=$1 and contractor_id=$2 order by created_at limit 1`,
       [organizationId, contractorId]
     );
-    const owner = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com' limit 1`);
+    const owner = await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid' limit 1`);
     const statement = await db.query<{ id: string }>(
       `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,synthetic)
        values($1,$2,$3,date '2027-01-04',date '2027-01-10','posted',725000,125000,850000,50000,800000,'synthetic_freight',$4,$5,date '2027-01-25',true) returning id`,

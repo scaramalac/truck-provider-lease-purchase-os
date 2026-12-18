@@ -27,7 +27,6 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 // Unique-per-run correlation token, aligned with the repo idempotency-key
 // strictness doctrine (16-128 chars, no whitespace, no unicode).
 const PURPOSE_TOKEN_RE = /^[A-Za-z0-9_-]{16,128}$/;
-const RC_DB_NAME_RE = /^lease_purchase_os_rc_[0-9a-f]{8,40}$/;
 const RFC3339_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
 
 export function isHex64(value: unknown): value is string {
@@ -42,6 +41,26 @@ export function isUuid(value: unknown): value is string {
 export function isRfc3339(value: unknown): value is string {
   return typeof value === 'string' && RFC3339_RE.test(value) && !Number.isNaN(Date.parse(value));
 }
+const COMPOSITIONAL_RC_DB_NAME_RE = /^lease_purchase_os_rc_([0-9a-f]{8})_([0-9a-f]{12})$/;
+
+function rcDatabaseNameError(dbName: string, rcCommitSha: string | null, runId: unknown): string | null {
+  const compositional = COMPOSITIONAL_RC_DB_NAME_RE.exec(dbName);
+  if (!compositional) {
+    return 'database name is not exactly lease_purchase_os_rc_<pin8>_<runtag12>';
+  }
+  if (!rcCommitSha || compositional[1]! !== rcCommitSha.slice(0, 8)) {
+    return `compositional db name pin component '${compositional[1]!}' does not match the freeze commit prefix '${(rcCommitSha ?? '').slice(0, 8)}'`;
+  }
+  if (typeof runId !== 'string' || !UUID_RE.test(runId)) {
+    return 'compositional db name requires a lowercase UUID rollup runId for runtag verification';
+  }
+  const expectedRuntag = runId.replace(/-/g, '').slice(0, 12);
+  if (compositional[2]! !== expectedRuntag) {
+    return `compositional db name runtag '${compositional[2]!}' does not derive from rollup runId (expected '${expectedRuntag}')`;
+  }
+  return null;
+}
+
 export function sha256Hex(bytes: Buffer | string): string {
   return createHash('sha256').update(bytes).digest('hex');
 }
@@ -463,8 +482,9 @@ function checkDatabase(state: ValidationState, rollup: Record<string, unknown>, 
   const database = rollup.database;
   if (!isRecord(database)) return;
   if (database.hostClass !== 'loopback') addFinding(state, family, 'database hostClass is not loopback');
-  if (typeof database.dbName !== 'string' || !RC_DB_NAME_RE.test(database.dbName)) {
-    addFinding(state, family, `database name '${String(database.dbName)}' does not match the disposable run-bound pattern — long-lived/reused database names are invalid for RC`);
+  const dbNameError = typeof database.dbName === 'string' ? rcDatabaseNameError(database.dbName, freezeCommit, rollup.runId) : 'database name is not a string';
+  if (dbNameError !== null) {
+    addFinding(state, family, `database name '${String(database.dbName)}' is not a valid disposable run-bound RC database name: ${dbNameError}`);
   }
   if (database.freshDisposable !== true) addFinding(state, family, 'database is not marked freshly disposable');
   if (database.priorLifecycle !== 'created_for_this_run') addFinding(state, family, 'database priorLifecycle is not created_for_this_run');
