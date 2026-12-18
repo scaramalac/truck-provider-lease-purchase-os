@@ -166,6 +166,33 @@ producerCase('WIT-C4', (j) => {
   else record('ERROR', 'WIT-G3', `inconclusive; rc=${r.status}; ${text.slice(0, 180).replace(/\n/g, ' | ')}`);
 }
 {
+  // WIT-G5: checkout-cleanliness evidence must not inherit operator-controlled
+  // git configuration. A hostile GIT_CONFIG can otherwise hide untracked residue.
+  const repoRoot = process.cwd();
+  const probeName = '000-arman-git-env-probe';
+  const probePath = path.join(repoRoot, probeName);
+  const f = path.join(scratch, 'g5-journal.json');
+  fs.writeFileSync(probePath, 'untracked residue probe\n');
+  try {
+    run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', DB, '--run-id', RUN_ID]);
+    const r = run(JOURNAL, ['witness', '--file', f, '--kind', 'checkout-clean'], {
+      env: {
+        GIT_CONFIG_COUNT: '1',
+        GIT_CONFIG_KEY_0: 'status.showUntrackedFiles',
+        GIT_CONFIG_VALUE_0: 'no'
+      }
+    });
+    const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const entry = (j.entries || []).find((e) => e.key === 'checkoutCleanAtStart');
+    const dirtyFiles = entry && entry.witness && entry.witness.observed && Array.isArray(entry.witness.observed.dirtyFiles) ? entry.witness.observed.dirtyFiles : [];
+    if (r.status === 0 && entry && entry.value === true) record('OPEN', 'WIT-G5', 'operator git config hides untracked residue; checkout-clean witness records true');
+    else if (r.status === 0 && entry && entry.value === false && dirtyFiles.some((line) => line.includes(probeName))) record('CLOSED', 'WIT-G5', 'checkout-clean witness uses pinned/sanitized git evidence semantics and names the untracked residue');
+    else record('ERROR', 'WIT-G5', `inconclusive; rc=${r.status}; entry=${JSON.stringify(entry).slice(0, 180)}`);
+  } finally {
+    fs.rmSync(probePath, { force: true });
+  }
+}
+{
   const f = path.join(scratch, 'g4-journal.json');
   run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', DB, '--run-id', RUN_ID]);
   const g4env = {
