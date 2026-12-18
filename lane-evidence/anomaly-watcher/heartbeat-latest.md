@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-18T08:41:31.447Z
-Integration: `3460c9832481df6a18a4223d5f15f8ae9df3acd0`
+Generated: 2026-12-18T09:07:18.714Z
+Integration: `def626139e322e74fc5ad16d655bef58c3951a2f`
 Main: `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -61,7 +61,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **MEDIUM** `AW-BATCH-SCANNER-SYNTHETIC-ALLOWANCE-COMPOSITION-OPEN` — scanner candidate and synthetic-email sweep have a disclosed exact-line/hash allowance interaction that cannot be reviewed from standalone patch bytes — status `tracked-batch-candidate`; owner: Noe / Pluto scanner reviewer / batch composed-tree reviewers
 - **HIGH** `AW-BATCH-MANIFEST-REVIEW-STATE-STALE` — batch manifest candidate remains internally stale against newer review/disposition and replacement-assembly canon — status `active`; owner: Noe / CTO batch coordinators
 - **HIGH** `AW-BATCH-V2-VIKTOR-FINAL-PASS-NOT-INDEPENDENTLY-COUNTABLE` — Viktor replacement-v2 PASS is self-labeled final but Noe rules it not independently countable until raw-machine-output gaps are adjudicated — status `tracked-adjudication-required`; owner: Viktor / Noe / CTO evidence governance
-- **HIGH** `AW-BATCH-V2-LANDED-HEAVY-VALIDATION-PENDING` — authorized staging-v2 batch has landed, but exact-SHA heavy validation on the landed merge commit/tree is not yet evidenced as complete — status `tracked-validation-pending`; owner: Release Tester / exact-SHA heavy-validation operators / CTO
+- **HIGH** `AW-RC-PIN-CTO-PROCEDURAL-RATIFICATION-PENDING` — RC pin is independently verified, but explicit CTO ratification is still requested because re-pin mechanics and landing-authorization pin-gate language are in visible tension — status `tracked-adjudication-required`; owner: CTO / Noe / Atlas / certification governance
 - **HIGH** `AW-VALIDATION-EVIDENCE-DEPENDENCY-WINDOWS-ENTRYPOINT-VACUITY` — evidence-dependency scanner direct entrypoint silently no-ops on Windows, creating a false-assurance channel for section-5 validation — status `tracked-fast-follow`; owner: CI Doctor / validation tooling owner / post-batch repair lane
 - **HIGH** `AW-VALIDATION-GATEC-OUTSIDE-ROOT-COVERAGE-BOUNDARY-UNADJUDICATED` — Gate-C scanner corpus excludes 36 TypeScript/TSX files including security-relevant runtime/config/component surfaces; no CTO/Security boundary adjudication exists — status `tracked-adjudication-required`; owner: CTO / security-reviewer / validation tooling owner
 - **HIGH** `AW-RC-BINDING-PROVISIONING-STALE` — binding certification database is corroborated stale against pin migrations 0246/0247 and no reprovision transcript artifact is present — status `active`; owner: Atlas; CTO certification gate
@@ -145,7 +145,9 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `grandfathered-artifact-byte-stable-0cbe79b` — grandfathered artifact lane-evidence/release-tester/api-evidence/runs-branch-page1.json byte-matches immutable sha256
 - `grandfathered-artifact-byte-stable-0ac0064` — grandfathered artifact lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json byte-matches immutable sha256
 - `grandfathered-artifact-byte-stable-b305ee8` — grandfathered artifact docs/evidence/gate-c-final-zero-count-scan.json byte-matches immutable sha256
+- `evidence-artifact-size-policy-currently-clean` — committed lane-evidence has no uncompressed non-grandfathered text artifact over the 500000-byte evidence-artifact policy limit
 - `batch-gmr3-implementation-held-before-one-cycle-spend` — Noe explicitly instructed Code Health to hold immutable GM-R3 auditor-v3 bytes pending specification adjudication, reducing the risk of wasting the single implementation cycle on known design gaps
+- `batch-gmr3-preimplementation-adjudication-brief-published` — Pluto consolidated the GM-R3 pre-implementation dependency-registry/capability-policy amendment and review-count clarification into exact CTO decision support before immutable auditor-v3 implementation bytes are spent
 - `batch-matrix-gmr3-v1-withdrawn-v2-published` — GM-R3 matrix v1 is explicitly withdrawn; v2 replaces partial dataflow with broader prohibition-based hardening and closes the shorthand-alias hole pre-review
 - `batch-matrix-gmr3-v7-channel-closure-attempt-published` — GM-R3 matrix v7 superseded v6 and attempted structural computed-access/destructuring closure plus scan-cost repair before independent review
 - `batch-matrix-gmr3-defer-and-one-cycle-redesign-ratified` — CTO ratified GM-R3 defer with pin restrictions/final exact-tree compensating audit, then approved exactly one exact-corpus restricted redesign implementation+review cycle under finite hash-bound legacy pin register conditions
@@ -183,6 +185,9 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `batch-v2-cto-landing-authorization-issued` — CTO issued exact landing authorization for staging v2: one --no-ff merge commit preserving reviewed commit ecd594c6 as parent, zero product-surface diff versus staging, immediate SHA/tree capture, and exact-SHA heavy validation on the landed merge commit/tree
 - `batch-v2-release-tester-landed-record-exact` — Release Tester published the exact landed merge record immediately post-push; scanner independently verifies the merge is reachable, preserves reviewed staging as second parent, has the claimed tree hash, and preserves zero product-surface diff versus reviewed staging bytes
 - `post-batch-landing-product-surfaces-frozen` — scanner verifies zero product/validation-surface drift from the authorized landed merge tree through the scanned integration tip
+- `batch-v2-landed-heavy-validation-pass-evidence` — exact-SHA heavy validation evidence bound to the landed merge reports PASS/green
+- `batch-rc-pin-selection-exact-and-restricted` — Atlas selected the exact landed merge as RC pin only after exact-commit Linux heavy validation green and the pin announcement carries the required restriction inventory
+- `batch-rc-pin-cut-independent-verification-pass` — Angel and Ariel independently verified the selected pin: 8/8 restriction inventory present, exact-commit Linux heavy validation job depth green, migration/escrow/merge/ancestry properties exact, and zero product movement since landing
 - `batch-v2-canonical-gatec-exact-byte-crossenv-corroboration` — Pluto canonical LF Gate-C output is independently byte-reproduced in exact-byte Windows execution by CI Doctor and bitwise corroborated by Alva with validator pass; this is the triple-convergent substitution corpus for the CRLF evidence dispute
 - `batch-v2-cto-crlf-evidence-substitution-ratified` — CTO has ratified canonical-LF independent reproductions as official substitution evidence and classified RT CRLF-mutated output artifacts non-evidence; Pluto's designated final-review seat is formally unblocked, subject to a new explicit final verdict
 - `batch-v2-pluto-hold-converted-or-passed` — Pluto previously held replacement v2 for evidence-pack gaps, but the exact-tip final PASS detector now counts Pluto as a final PASS lane
