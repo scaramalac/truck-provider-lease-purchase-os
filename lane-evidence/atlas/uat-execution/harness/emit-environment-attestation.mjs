@@ -404,10 +404,29 @@ if (process.platform === 'win32') {
   if (envPairs.NEXT_TELEMETRY_DISABLED !== '1') {
     die('live process environ lacks NEXT_TELEMETRY_DISABLED=1 — the launcher-construction positive marker is absent; this process environment was not built by the launcher, refused');
   }
+  // WIT-R5 end-to-end proof: the launcher constructs production mode; verifying it in the
+  // exec environment proves the production dotenv set was the operative loadable set —
+  // the mode-bypass class is closed at measurement, not just at construction.
+  if (envPairs.NODE_ENV !== 'production') {
+    die(`exec-time NODE_ENV '${envPairs.NODE_ENV}' is not launcher-constructed 'production' — framework mode substitution, refused (WIT-R5)`);
+  }
   const setEnvKeys = (launcher.spawnEnvironmentEvidence && launcher.spawnEnvironmentEvidence.operatorSetEnvKeys) || [];
   const missingSetEnv = setEnvKeys.filter((k) => !Object.prototype.hasOwnProperty.call(envPairs, k));
   if (missingSetEnv.length > 0) {
     die(`live process environ missing launcher-recorded set-env keys: ${missingSetEnv.join(', ')} — environment continuity with the launcher construction broken, refused`);
+  }
+  // SAE-1 strictener: exact-value corroboration for the non-secret operational parameters
+  // the launcher records. exec-time value comparison — correctly labeled per PC-R1; for
+  // server-start configuration like APP_ENV the exec-time value IS the operative one.
+  const nsp = (launcher.spawnEnvironmentEvidence && launcher.spawnEnvironmentEvidence.nonSecretOperationalParameters) || {};
+  const nonSecretValueMismatches = [];
+  for (const k of Object.keys(nsp)) {
+    if (k === 'allowlistRationale') continue;
+    if (nsp[k] === null) continue;
+    if (envPairs[k] !== nsp[k]) nonSecretValueMismatches.push(k);
+  }
+  if (nonSecretValueMismatches.length > 0) {
+    die(`exec-time values differ from launcher-constructed values for: ${nonSecretValueMismatches.join(', ')} — environment substitution between construction and exec, refused`);
   }
   let comm = '';
   try { comm = fs.readFileSync(`/proc/${socketOwnerPid}/comm`, 'utf8').trim(); } catch { /* informational only */ }
@@ -417,6 +436,8 @@ if (process.platform === 'win32') {
     controlledKeysAbsentInExecEnvironment: true,
     telemetryMarkerPresentInExecEnvironment: true,
     operatorSetEnvKeysPresentInExecEnvironment: setEnvKeys,
+    nodeEnvProductionVerifiedInExecEnvironment: true,
+    nonSecretOperationalValuesExactMatch: Object.keys(nsp).filter((k) => k !== 'allowlistRationale' && nsp[k] !== null),
     commObserved: comm,
     semantics: 'proc_pid_environ(5): /proc/pid/environ is the INITIAL exec-time environment — post-exec mutation is not reflected here and this measurement never claims otherwise. it corroborates that the process was EXEC-ed with the launcher-constructed environment. post-exec dotenv reintroduction is closed by the independent launcher dotenv gate (WIT-F3 immediate pre-spawn measurement), not by this measurement',
     note: 'environ content never recorded — presence/absence booleans only; the self-rename cannot touch the exec-time environ region'
