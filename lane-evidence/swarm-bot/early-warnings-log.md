@@ -1652,3 +1652,10 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-18T18:04:37.000Z; assignment: unknown
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-18T18:02:54.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-18T18:34:25.929Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-18T18:13:09.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T18:13:44.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
