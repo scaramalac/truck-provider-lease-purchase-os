@@ -1,0 +1,54 @@
+# Compliance completeness-audits documentation canon-review currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: 9db3f5432a7736001dedb3922027710d7029d0d3
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 86347f28735678463eaa8d30bc63048f24a5b2ed
+86347f28735678463eaa8d30bc63048f24a5b2ed
+f444cb6e879455219d96fc407a503be134e00aab
+docs(technical-writer): correct completeness-audit semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r 86347f28735678463eaa8d30bc63048f24a5b2ed
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/completeness-audits-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## controlled-surface drift check
+  $ git diff --name-only 86347f28735678463eaa8d30bc63048f24a5b2ed..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output; exit_code=0
+
+## exact occurrence boundary
+  controlled app/lib/db/tests/scripts/legal-package scan for `legal_document_exceptions`
+  db/migrations/0106_legal_workflow_foundation.sql
+  db/migrations/0114_legal_execution_operational_gates.sql
+  app/(authenticated)/legal-workflows/page.tsx
+# no other occurrence; whitespace-tolerant writer scan found zero insert/update writers; exit_code=0
+
+## compact canon probe
+$ python lane-evidence/compliance/probe-completeness-audits-docs-review.py
+completeness-audits documentation canon compact probe
+checks_passed=47/47
+# exit_code=0
+
+## static documentation validation at reviewed-head working tree
+$ npx vitest run tests/unit/phase11-legal-manifest.test.ts tests/unit/phase12-traceability.test.ts
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/compliance
+
+
+ Test Files  2 passed (2)
+      Tests  31 passed (31)
+   Start at  12:33:45
+   Duration  1.39s (import 64%, tests 19%, transform 13%, worker 5%)
+
+vitest_exit=0
+$ npx tsx scripts/validate-phase12-traceability.ts
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+phase12_exit=0
+
+## structural validator
+$ python lane-evidence/compliance/validate-completeness-audits-docs-review.py
+validation ok: completeness-audits-docs-review errors=0 required_needles=69
