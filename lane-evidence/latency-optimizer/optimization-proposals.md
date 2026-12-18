@@ -166,12 +166,12 @@ All heavy measurements belong in cloud validation sessions under the CTO placeme
 
 ## 7. Track R — corpus-wide RLS actor/context evaluation
 
-`rls-policy-performance-audit-2026-12-17.md` is the governing design note for this track. It generalizes the settlement pilot without changing the security model: actor class remains role-derived under migration 0223, organization/contractor GUCs remain scoping inputs, and scalar subqueries only force per-query initialization of the same stable functions.
+`rls-policy-performance-audit-2026-12-17.md` is the corpus evidence note for this track; `rls-scalar-policy-pilot-design-2026-12-18.md` is the concrete migration/validation design for the first pilot. It generalizes the settlement pilot without changing the security model: actor class remains role-derived under migration 0223, organization/contractor GUCs remain scoping inputs, and scalar subqueries only force per-query initialization of the same stable functions.
 
 Recommended order:
 
 1. keep the settlement scalar-initplan pilot separate from the recency-feed index patch;
-2. prepare canonical scalar policy templates for review, not regex-rewritten SQL text;
+2. prepare canonical scalar policy templates for review using the exact R2-A settlement manifest in `rls-scalar-policy-pilot-design-2026-12-18.md`, not regex-rewritten SQL text;
 3. extend the pilot to performance read policies and high-multiplicity actor-isolation tables only after settlement/cloud evidence;
 4. send the `escrow_accounts` exact duplicate and `equipment_units` narrower/broader overlap to Security/CTO for truth-table adjudication before any policy consolidation;
 5. consider corpus-wide generated migration only after SELECT and write-check matrices pass in cloud validation.

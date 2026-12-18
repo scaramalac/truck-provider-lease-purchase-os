@@ -1,0 +1,204 @@
+{
+  "artifact": "rls-scalar-policy-pilot-design-2026-12-18",
+  "generatedAt": "2026-12-18T04:45:00Z",
+  "integrationTipAtAnalysis": "09a0ed56101f2129316315fcfcd33f2d13316354",
+  "status": "design-only; no product, migration, test, script, workflow, or live database change is authorized by this artifact",
+  "basisArtifacts": [
+    "lane-evidence/latency-optimizer/settlements-rls-policy-experiment-2026-12-17.md",
+    "lane-evidence/latency-optimizer/rls-policy-performance-audit-2026-12-17.md"
+  ],
+  "securityInvariants": [
+    "preserve migration 0223 role-derived actor authority exactly; never reintroduce mutable app.actor_type as authority",
+    "do not disable row security, weaken FORCE ROW LEVEL SECURITY, broaden system access, or hardcode deployment role names",
+    "use the exact tested naive scalar-initplan forms for the first pilot, not the opaque bitmask probe",
+    "treat current behavior as the comparison oracle even where current anonymous/tenant semantics require separate security review; a performance migration must not silently fix or preserve-by-assumption authorization semantics",
+    "do not consolidate overlapping escrow/equipment policies in this pilot; those require Security/CTO truth-table adjudication"
+  ],
+  "settlementPilot": {
+    "tables": [
+      "contractors",
+      "freight_transactions",
+      "settlement_statements",
+      "settlement_lines"
+    ],
+    "policies": [
+      {
+        "table": "contractors",
+        "policy": "tenant_contractor_isolation",
+        "originalQual": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND contractor_visible(id))",
+        "originalWithCheck": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND contractor_visible(id))"
+      },
+      {
+        "table": "freight_transactions",
+        "policy": "freight_transactions_tenant_contractor_isolation",
+        "originalQual": "((app_actor_type() = 'system'::text) OR ((organization_id = app_current_organization_id()) AND ((app_actor_type() <> 'contractor'::text) OR (contractor_id = app_current_contractor_id()))))",
+        "originalWithCheck": "((app_actor_type() = 'system'::text) OR ((organization_id = app_current_organization_id()) AND ((app_actor_type() <> 'contractor'::text) OR (contractor_id = app_current_contractor_id()))))"
+      },
+      {
+        "table": "settlement_lines",
+        "policy": "settlement_lines_tenant_contractor_isolation",
+        "originalQual": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND ((app_actor_type() <> 'contractor'::text) OR (EXISTS ( SELECT 1\n   FROM settlement_statements ss\n  WHERE ((ss.id = settlement_lines.settlement_statement_id) AND (ss.organization_id = settlement_lines.organization_id) AND (ss.contractor_id = app_current_contractor_id()))))))",
+        "originalWithCheck": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND ((app_actor_type() <> 'contractor'::text) OR (EXISTS ( SELECT 1\n   FROM settlement_statements ss\n  WHERE ((ss.id = settlement_lines.settlement_statement_id) AND (ss.organization_id = settlement_lines.organization_id) AND (ss.contractor_id = app_current_contractor_id()))))))"
+      },
+      {
+        "table": "settlement_statements",
+        "policy": "settlement_statements_tenant_contractor_isolation",
+        "originalQual": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND contractor_visible(contractor_id))",
+        "originalWithCheck": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND contractor_visible(contractor_id))"
+      }
+    ],
+    "testedScalarPolicies": [
+      {
+        "table": "contractors",
+        "policy": "tenant_contractor_isolation",
+        "scalarQual": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (id = ( SELECT app_current_contractor_id() AS app_current_contractor_id))))",
+        "scalarWithCheck": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (id = ( SELECT app_current_contractor_id() AS app_current_contractor_id))))"
+      },
+      {
+        "table": "freight_transactions",
+        "policy": "freight_transactions_tenant_contractor_isolation",
+        "scalarQual": "((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR ((organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)))))",
+        "scalarWithCheck": "((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR ((organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)))))"
+      },
+      {
+        "table": "settlement_lines",
+        "policy": "settlement_lines_tenant_contractor_isolation",
+        "scalarQual": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (EXISTS ( SELECT 1\n   FROM settlement_statements ss\n  WHERE ((ss.id = settlement_lines.settlement_statement_id) AND (ss.organization_id = settlement_lines.organization_id) AND (ss.contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)))))))",
+        "scalarWithCheck": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (EXISTS ( SELECT 1\n   FROM settlement_statements ss\n  WHERE ((ss.id = settlement_lines.settlement_statement_id) AND (ss.organization_id = settlement_lines.organization_id) AND (ss.contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)))))))"
+      },
+      {
+        "table": "settlement_statements",
+        "policy": "settlement_statements_tenant_contractor_isolation",
+        "scalarQual": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id))))",
+        "scalarWithCheck": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id))))"
+      }
+    ],
+    "exactTestedAuthoringSql": "drop policy if exists settlement_lines_tenant_contractor_isolation on settlement_lines;\ncreate policy settlement_lines_tenant_contractor_isolation on settlement_lines\n  using (\n    ((select app_actor_type()) = 'system' or organization_id = (select app_current_organization_id()))\n    and ((select app_actor_type()) <> 'contractor' or exists(select 1 from settlement_statements ss where ss.id = settlement_lines.settlement_statement_id and ss.organization_id = settlement_lines.organization_id and ss.contractor_id = (select app_current_contractor_id())))\n  )\n  with check (\n    ((select app_actor_type()) = 'system' or organization_id = (select app_current_organization_id()))\n    and ((select app_actor_type()) <> 'contractor' or exists(select 1 from settlement_statements ss where ss.id = settlement_lines.settlement_statement_id and ss.organization_id = settlement_lines.organization_id and ss.contractor_id = (select app_current_contractor_id())))\n  );\n\ndrop policy if exists settlement_statements_tenant_contractor_isolation on settlement_statements;\ncreate policy settlement_statements_tenant_contractor_isolation on settlement_statements\n  using (\n    ((select app_actor_type()) = 'system' or organization_id = (select app_current_organization_id()))\n    and ((select app_actor_type()) <> 'contractor' or contractor_id = (select app_current_contractor_id()))\n  )\n  with check (\n    ((select app_actor_type()) = 'system' or organization_id = (select app_current_organization_id()))\n    and ((select app_actor_type()) <> 'contractor' or contractor_id = (select app_current_contractor_id()))\n  );\n\ndrop policy if exists freight_transactions_tenant_contractor_isolation on freight_transactions;\ncreate policy freight_transactions_tenant_contractor_isolation on freight_transactions\n  using (\n    (select app_actor_type()) = 'system'\n    or (\n      organization_id = (select app_current_organization_id())\n      and ((select app_actor_type()) <> 'contractor' or contractor_id = (select app_current_contractor_id()))\n    )\n  )\n  with check (\n    (select app_actor_type()) = 'system'\n    or (\n      organization_id = (select app_current_organization_id())\n      and ((select app_actor_type()) <> 'contractor' or contractor_id = (select app_current_contractor_id()))\n    )\n  );\n\ndrop policy if exists tenant_contractor_isolation on contractors;\ncreate policy tenant_contractor_isolation on contractors\n  using (\n    ((select app_actor_type()) = 'system' or organization_id = (select app_current_organization_id()))\n    and ((select app_actor_type()) <> 'contractor' or id = (select app_current_contractor_id()))\n  )\n  with check (\n    ((select app_actor_type()) = 'system' or organization_id = (select app_current_organization_id()))\n    and ((select app_actor_type()) <> 'contractor' or id = (select app_current_contractor_id()))\n  );\n",
+    "measuredEvidence": "see settlements-rls-policy-experiment-2026-12-17.json alternatingComparison"
+  },
+  "performancePilotExpansion": {
+    "tables": [
+      "performance_access_logs",
+      "performance_alert_events",
+      "performance_availability_records",
+      "performance_canonical_events",
+      "performance_coaching_plans",
+      "performance_complaints",
+      "performance_compliance_records",
+      "performance_data_quality_assessments",
+      "performance_driver_contractor_assignments",
+      "performance_drivers",
+      "performance_equipment_incidents",
+      "performance_event_adjudications",
+      "performance_event_source_records",
+      "performance_exposure_records",
+      "performance_financial_obligations",
+      "performance_load_offers",
+      "performance_metric_observations",
+      "performance_metric_results",
+      "performance_roadside_inspections",
+      "performance_safety_gates",
+      "performance_score_disputes",
+      "performance_score_snapshots",
+      "performance_telematics_events",
+      "performance_violations"
+    ],
+    "tableCount": 24,
+    "readTemplate": "(select app_actor_type()) = 'system' or ((select app_actor_type()) = 'management' and organization_id = (select app_current_organization_id())) or ((select app_actor_type()) = 'contractor' and organization_id = (select app_current_organization_id()) and contractor_id = (select app_current_contractor_id()))",
+    "managementWriteTemplate": "(select app_actor_type()) = 'system' or ((select app_actor_type()) = 'management' and organization_id = (select app_current_organization_id()))",
+    "source": "db/migrations/0105_performance_rls_write_hardening.sql:6-35 and 38-64",
+    "scopeNote": "24 command-split performance tables: 22 generic loop tables plus performance_score_disputes and performance_access_logs",
+    "contractorInsertTemplate": "(select app_actor_type()) = 'system' or ((select app_actor_type()) = 'management' and organization_id = (select app_current_organization_id())) or ((select app_actor_type()) = 'contractor' and organization_id = (select app_current_organization_id()) and contractor_id = (select app_current_contractor_id()))",
+    "templateWarning": "managementWriteTemplate applies only to management insert/update/delete policies; disputes/access-log contractor insert policies use the same three-branch actor shape as the read template and must remain command-specific"
+  },
+  "highMultiplicityExpansion": {
+    "threeBranchActorIsolationTables": [
+      "evidence_references",
+      "purchase_payment_method_elections",
+      "purchase_credit_accruals",
+      "purchase_credit_resolution_events",
+      "settlement_floor_deferral_dispute_events",
+      "settlement_floor_deferral_events",
+      "settlement_floor_deferrals"
+    ],
+    "managementOnlyOrInternalDenyExamples": [
+      "accounting_periods",
+      "ancillary_charge_correction_artifacts",
+      "ancillary_charge_ledger_links",
+      "ancillary_insurance_coverage_details",
+      "ancillary_service_charge_events"
+    ],
+    "scopeNote": "examples, not an exhaustive corpus manifest; every expansion target requires its own hash-pinned pg_policies manifest and semantic template",
+    "source": "db/migrations/0152_evidence_rls_approval_chain_serialization.sql:3-16; db/migrations/0234_purchase_settlement_payment_linkage.sql:379-391; db/migrations/0235_purchase_credit_deferred_application.sql:424-447; db/migrations/0242_protected_floor_waterfall.sql:428-452; db/migrations/0244_protected_floor_lifecycle_repair.sql:109-120",
+    "actorIsolationTemplate": "(select public.app_actor_type())='system' or ((select public.app_actor_type())='management' and organization_id=(select public.app_current_organization_id())) or ((select public.app_actor_type())='contractor' and organization_id=(select public.app_current_organization_id()) and contractor_id=(select public.app_current_contractor_id()))",
+    "semanticWarning": "do not normalize management-only predicates across policies: some use actor = management while others use actor <> contractor, and those differ for anonymous; scalar wrapping must preserve the original boolean test exactly"
+  },
+  "migrationGeneratorContract": [
+    "preflight capture exact pg_policies tuples (table, name, permissive, roles, cmd, qual, with_check) and fail if any target tuple differs from the reviewed manifest hash",
+    "generate each target rewrite from a reviewed semantic template or AST-preserving transformation; no textual regex replacement over arbitrary policy SQL",
+    "execute drop/create in one migration transaction so there is no externally visible policyless interval",
+    "preserve policy name, table, command, roles, permissive/restrictive kind, and using/check pairing unless an explicitly reviewed semantic change is separately approved",
+    "postflight capture pg_policies tuples and machine-diff every non-expression attribute plus target set completeness",
+    "ship exact reverse policy definitions as rollback evidence; rollback must restore expressions, not merely drop the scalar policies",
+    "measure lock acquisition and migration duration in cloud validation before production use"
+  ],
+  "validationMatrix": {
+    "roles": [
+      "system",
+      "management",
+      "contractor positive control",
+      "contractor negative/cross-tenant control",
+      "anonymous equivalence control",
+      "migration owner/forced-RLS control"
+    ],
+    "selectControls": [
+      "table-wide ordered-id count/hash per target table",
+      "route-exact query result count/hash where deterministic",
+      "cross-tenant invisibility/empty-result controls",
+      "before/after equality for every role even if current behavior is itself under separate security review"
+    ],
+    "writeControls": [
+      "insert in-tenant visible-shape row",
+      "insert cross-tenant row",
+      "insert contractor spoof row",
+      "update visible row in place",
+      "update visible row to cross-tenant/spoofed ownership",
+      "delete visible row",
+      "delete invisible row",
+      "before/after equality of allowed/denied outcome and error class"
+    ],
+    "catalogControls": [
+      "exact policy tuple diff",
+      "forced RLS still enabled",
+      "runtime_actor_role_policy unchanged",
+      "no new mutable actor authority GUC read"
+    ],
+    "testSuites": [
+      "RLS/permission boundary",
+      "contractor isolation",
+      "anonymous denial",
+      "security-definer execution registry",
+      "settlement lifecycle smoke",
+      "performance calculation smoke for expansion phase"
+    ]
+  },
+  "measurementPlan": {
+    "environment": "cloud validation, not the saturated lane host",
+    "method": "same-fixture alternating original/scalar Latin-square comparison with EXPLAIN (ANALYZE,BUFFERS), plus application route timings capturing responseStart and responseEnd",
+    "metrics": [
+      "execution time p50/p95",
+      "root shared hit/read blocks",
+      "planning time",
+      "write transaction time",
+      "route responseStart/responseEnd",
+      "pool utilization",
+      "lock wait/migration duration"
+    ],
+    "adoptionGate": "security truth tables exact plus material reduction in root buffer work/execution time without planner instability or write-path regression",
+    "rollbackGate": "any visibility/write truth-table mismatch, policy tuple drift, security-suite failure, or unexplained planner regression"
+  },
+  "ctoCanonCheckBeforePublication": {
+    "integrationTip": "a11a6375ffddda3e0f3dc874e29c66b845a3f707",
+    "delta": "only obs1-legal-template-carrier-identity-ruling-2026-12-18.md beyond analysis tip; no latency-lane redirection"
+  }
+}

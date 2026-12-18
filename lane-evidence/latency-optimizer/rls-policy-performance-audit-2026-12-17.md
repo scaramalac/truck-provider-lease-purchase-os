@@ -87,6 +87,8 @@ The settlement scratch pilot already established that naive scalar forms can pre
 
 ### R1 — canonical scalar policy templates
 
+Concrete pilot sequencing, exact R2-A settlement SQL, migration-generator contract, and validation matrix are now in `rls-scalar-policy-pilot-design-2026-12-18.md`.
+
 Define a security-reviewed migration generation pattern that wraps each zero-argument stable context/authority call in a scalar subquery while preserving boolean structure exactly:
 
 ```sql
