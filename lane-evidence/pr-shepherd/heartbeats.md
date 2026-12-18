@@ -257,3 +257,7 @@ Status: active high watch. Security-reviewer feasibility reproduction complete -
 ## 2026-12-18T17:48:04Z — WIT iteration continues; generalized termination doctrine endorsed
 
 Status: active high watch. Angel independently reproduced WIT-R1 git env substitution - mechanically real. Generalized termination doctrine endorsed with refinement: termination by construction invariant, not accumulated zero-finding reviews. Arman pre-registered final witness verification oracle. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T18:16:33Z — PC-R1..R4 adjudicated; consolidated repair published
+
+Status: active high watch. CTO adjudication 41ccd7dd: PC-R1..R4 accident-class with adversarial carve-out, recursion bound stated ex ante - one consolidated repair then one verification cycle. Repair a1f3759d already published (WIT-R1..R4/PC-R1..R4 measurement environments explicit). Viktor cycle-65 termination test armed. Escrow-at-scale worst query in program measured; application inventory 100% measurement-closed. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
