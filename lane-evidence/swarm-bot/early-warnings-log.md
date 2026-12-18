@@ -995,3 +995,10 @@
 ## 2026-12-18T09:23:58.291Z
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `noe` entered idle (was active), age 23m, last activity 2026-12-18T09:00:12.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+
+## 2026-12-18T09:29:08.500Z
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-18T09:06:54.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-18T09:08:31.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-18T09:07:57.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
