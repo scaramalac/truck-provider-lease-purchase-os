@@ -1416,3 +1416,10 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T14:42:12.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T15:07:54.720Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-18T14:46:45.000Z; assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-18T14:46:24.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-18T14:46:30.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
