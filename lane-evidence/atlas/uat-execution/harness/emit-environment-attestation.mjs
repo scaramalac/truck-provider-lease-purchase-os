@@ -1,22 +1,31 @@
+#!/usr/bin/env node
 // emit-environment-attestation.mjs — machine emitter for environment-attestation.json
 // in the contract shape the R24 assembler/validator consume (baseUrl/nodeVersion/
 // platform/buildId/serverStartedAt/readinessStatus/controlledCredentialsPresent/
 // negativeStartupProbesPassed).
 //
-// Closes the structural gap escalated in atlas/environment-attestation-gap-finding-2026-12-18:
-// previously nothing produced this artifact — the e2e fixture hallucinated it and every
-// proof passed circularly. Every field except baseUrl is machine-measured or
-// machine-transcribed from a named source artifact. baseUrl is operator configuration
-// (port allocation is inherently operator) — loopback-only enforced here, and the
-// value is corroborated by the live readiness probe against that same URL: a fabricated
-// URL cannot produce a 200 unless it genuinely serves, and driver outputs independently
-// record the same baseUrl through beginUatRun.
+// v2 — launcher-architecture redesign closing arman EA-A1..A6:
+//   EA-A1  negativeStartupProbesPassed is transcribed from same-run probe EXECUTION
+//          evidence recorded in the server-launcher attestation (the pin-tree product
+//          probe scripts/check-request-server-env.ts, executed live at server launch)
+//   EA-A2  controlledCredentialsPresent derives from the binding server's OWN spawn-env
+//          construction evidence — the launcher is the server's parent and built its
+//          environment key-by-key; nothing is transplanted from any other process
+//   EA-A3  the source artifact is strictly validated — artifactType, schemaVersion,
+//          exact-pin commit equality, required blocks — before any transcription
+//   EA-A4  emission is atomic and never overwrites: staging write + rename, refusal
+//          when the output path already exists
+//   EA-A5  server identity is corroborated live: the launcher-recorded pid must still
+//          exist AND its command line must bind the same port; readiness is probed
+//          against the launcher-recorded baseUrl — never an operator-supplied URL
+//   EA-A6  git is explicit: --git <absolute executable> with sha256 provenance,
+//          never ambient PATH
 //
 // Synthetic development evidence tooling only — authorizes nothing.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 
 function die(msg) { console.error(`emit-environment-attestation fails closed: ${msg}`); process.exit(2); }
 function parseArgs(argv) {
@@ -28,77 +37,95 @@ function parseArgs(argv) {
   return args;
 }
 const args = parseArgs(process.argv.slice(2));
-for (const key of ['pin', 'server-url', 'deployment-attestation', 'out']) {
+for (const key of ['pin', 'launcher-attestation', 'out', 'git']) {
   if (!args[key]) die(`--${key} is required`);
 }
 if (!/^[0-9a-f]{40}$/.test(args.pin)) die('--pin must be full 40-hex');
-if (!/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(args['server-url'])) {
-  die(`--server-url '${args['server-url']}' is not loopback-only — binding evidence never certifies a non-loopback server surface`);
-}
+if (!path.isAbsolute(args.git) && !/^[A-Za-z]:[\\/]/.test(args.git)) die('--git must be an absolute executable path — ambient PATH git is prohibited in binding machinery (EA-A6)');
+if (!fs.existsSync(args.git)) die(`--git '${args.git}' does not exist`);
+const gitProvenance = { path: args.git, sha256: crypto.createHash('sha256').update(fs.readFileSync(args.git)).digest('hex') };
+if (fs.existsSync(args.out)) die(`output '${args.out}' already exists — attestation emission never overwrites evidence (EA-A4)`);
 
 const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
 
-// ---------- provenance fields measured live ----------
-let commit = '';
-try { commit = execFileSync('git', ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 15000 }).trim(); } catch { die('git rev-parse HEAD failed'); }
+// ---------- exact-pin verification with the explicit git ----------
+const gitr = spawnSync(args.git, ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 15000 });
+if (gitr.status !== 0) die(`git rev-parse HEAD failed: ${(gitr.stderr || '').slice(0, 150)}`);
+const commit = gitr.stdout.trim();
 if (commit !== args.pin) die(`checkout commit ${commit} != pin ${args.pin} — attestation is exact-pin evidence only`);
-let buildId = null;
-try { buildId = fs.readFileSync(path.join(REPO, '.next', 'BUILD_ID'), 'utf8').trim(); } catch { die('.next/BUILD_ID unreadable — production build missing'); }
 
-// ---------- server process start time: machine query, never entered ----------
-// windows: Win32_Process CreationDate of the next-server process anchored to this
-// checkout. fail-closed when zero or multiple candidates match — ambiguity is never
-// resolved by guesswork.
-function windowsServerStartedAt() {
-  const repoWin = REPO.replace(/\//g, '\\').toLowerCase();
-  const ps = '$procs = Get-CimInstance Win32_Process -Filter "Name=\'node.exe\'" | Where-Object { $_.CommandLine -match \'next\' -and $_.CommandLine -match \'start\' };'
-    + ' foreach ($p in $procs) { Write-Output ($p.ProcessId.ToString() + \'|\' + $p.CreationDate.ToUniversalTime().ToString(\'o\') + \'|\' + $p.CommandLine) }';
-  const r = execFileSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf8', timeout: 30000 });
-  const rows = r.trim().split(/\r?\n/).filter(Boolean);
-  const anchored = rows.filter((row) => row.toLowerCase().includes(repoWin));
-  if (anchored.length === 0) die('no next-server process anchored to this checkout — the binding server is not running (or provenance unmeasurable); never substituted');
-  if (anchored.length > 1) die(`${anchored.length} next-server processes anchored to this checkout — ambiguous server identity refused`);
-  return new Date(anchored[0].split('|')[1]).toISOString();
+// ---------- source artifact validation (EA-A3) ----------
+if (!fs.existsSync(args['launcher-attestation'])) die('launcher attestation artifact missing — the binding server must be spawned through freeze-server-launcher.mjs');
+const launcherRaw = fs.readFileSync(args['launcher-attestation'], 'utf8');
+const launcherSha256 = crypto.createHash('sha256').update(launcherRaw).digest('hex');
+let launcher;
+try { launcher = JSON.parse(launcherRaw); } catch { die('launcher attestation does not parse — unverifiable source never certifies'); }
+if (launcher.artifactType !== 'server-launcher-attestation') die(`source artifactType '${launcher.artifactType}' is not server-launcher-attestation — forged or wrong-class source refused (EA-A3)`);
+if (launcher.schemaVersion !== 1) die(`launcher attestation schemaVersion ${launcher.schemaVersion} unsupported`);
+if (launcher.commitSha !== args.pin) die(`launcher attestation commitSha ${launcher.commitSha || 'missing'} != pin — the server it describes was not launched at the exact pin`);
+if (!launcher.server || typeof launcher.server !== 'object') die('launcher attestation carries no server block');
+const srv = launcher.server;
+for (const key of ['pid', 'port', 'host', 'baseUrl', 'spawnedAt', 'buildId']) {
+  if (srv[key] === undefined || srv[key] === null) die(`launcher server.${key} missing — source artifact incomplete`);
 }
-function posixServerStartedAt() {
-  const r = execFileSync('ps', ['-eo', 'pid,lstart,args'], { encoding: 'utf8', timeout: 15000 });
-  const rows = r.trim().split(/\r?\n/).filter((row) => row.includes('next') && row.includes('start') && row.includes(REPO));
-  if (rows.length === 0) die('no next-server process anchored to this checkout');
-  if (rows.length > 1) die('ambiguous next-server process identity refused');
-  const parts = rows[0].trim().split(/\s+/);
-  return new Date(parts.slice(1, 6).join(' ')).toISOString();
+if (!Number.isInteger(srv.pid) || srv.pid <= 0) die('launcher server.pid malformed');
+if (!Number.isInteger(srv.port)) die('launcher server.port malformed');
+if (!/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(srv.baseUrl)) die(`launcher baseUrl '${srv.baseUrl}' is not loopback-only`);
+if (!/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\]):(\d+)$/.test(srv.baseUrl) || Number(srv.baseUrl.match(/:(\d+)$/)[1]) !== srv.port) {
+  die(`launcher baseUrl '${srv.baseUrl}' does not bind the recorded port ${srv.port} — mixed-identity source refused`);
 }
-const serverStartedAt = process.platform === 'win32' ? windowsServerStartedAt() : posixServerStartedAt();
+if (!launcher.spawnEnvironmentEvidence || typeof launcher.spawnEnvironmentEvidence !== 'object') die('launcher attestation carries no spawnEnvironmentEvidence block');
+const see = launcher.spawnEnvironmentEvidence;
+if (see.controlledAbsenceByConstruction !== true) die('launcher spawn-env evidence does not assert controlled absence by construction — the controlled boundary is unproven for this server');
+if (!launcher.negativeStartupProbes || typeof launcher.negativeStartupProbes !== 'object') die('launcher attestation carries no negativeStartupProbes block — probes that never ran are not evidence (EA-A1)');
+const nsp = launcher.negativeStartupProbes;
+if (!Array.isArray(nsp.probes) || nsp.probes.length === 0) die('launcher negative-probe block carries no per-probe execution results — execution evidence absent, not merely failing (EA-A1)');
 
-// ---------- readiness: live probe of the binding server ----------
+// ---------- controlled-credential transcription: the binding server's own evidence (EA-A2) ----------
+const spawnPresence = see.controlledKeysPresentInSpawnEnv || {};
+const controlledCredentialsPresent = {};
+for (const key of ['DATABASE_URL_SYSTEM', 'MIGRATION_DATABASE_URL']) {
+  if (typeof spawnPresence[key] !== 'boolean') die(`launcher spawn-env evidence lacks per-key presence for ${key} — transcription impossible, never defaulted`);
+  controlledCredentialsPresent[key] = spawnPresence[key];
+}
+
+// ---------- negative-probe transcription: same-run execution results (EA-A1) ----------
+const negativeStartupProbesPassed = nsp.allPassed === true;
+
+
+// ---------- live server-identity corroboration (EA-A5) ----------
+// the launcher-recorded pid must still exist and its command line must bind the
+// same port — start time and readiness can never come from different processes.
+function windowsCommandLineForPid(pid) {
+  const ps = `$p = Get-CimInstance Win32_Process -Filter "ProcessId=${pid}"; if ($p) { Write-Output $p.CommandLine }`;
+  const r = spawnSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf8', timeout: 30000 });
+  if (r.status !== 0) return null;
+  return (r.stdout || '').trim() || null;
+}
+function posixCommandLineForPid(pid) {
+  const r = spawnSync('ps', ['-p', String(pid), '-o', 'args='], { encoding: 'utf8', timeout: 15000 });
+  if (r.status !== 0) return null;
+  return (r.stdout || '').trim() || null;
+}
+const liveCmdline = process.platform === 'win32' ? windowsCommandLineForPid(srv.pid) : posixCommandLineForPid(srv.pid);
+if (liveCmdline === null) die(`launcher-recorded server pid ${srv.pid} is not running — the binding server is dead; attestation of a dead server never certifies`);
+const cmdTokens = liveCmdline.split(/\s+/);
+const portFlagIndex = cmdTokens.findIndex((t) => t === '--port' || t === '-p');
+const portTokenBinds = portFlagIndex >= 0 && cmdTokens[portFlagIndex + 1] === String(srv.port);
+if (!liveCmdline.includes('next') || !portTokenBinds) {
+  die(`live pid ${srv.pid} command line does not bind port ${srv.port} as an exact --port token — process identity mismatch; mixed-identity attestation refused (EA-A5)`);
+}
+
+// ---------- readiness: live probe of the launcher-bound URL ----------
 async function probe() {
   try {
-    const res = await fetch(`${args['server-url']}/login`, { redirect: 'manual' });
+    const res = await fetch(`${srv.baseUrl}/login`, { redirect: 'manual' });
     return res.status;
   } catch { return 0; }
 }
 const readinessStatus = await probe();
 
-// ---------- controlled-credential + negative-startup evidence: machine transcription ----------
-// the deployment attestation artifact is the sole admissible source — beginUatRun already
-// revalidates its sourceEvidenceSha256 against live files per driver, so transcription is
-// corroborated machine truth, never self-attestation.
-if (!fs.existsSync(args['deployment-attestation'])) die('deployment attestation artifact missing');
-const deployment = JSON.parse(fs.readFileSync(args['deployment-attestation'], 'utf8'));
-const cce = deployment.controlledCredentialEvidence || {};
-const controlledCredentialsPresent = {};
-let anyPresence = false;
-for (const group of ['parentEnvironmentPresence', 'spawnEnvironmentPresence', 'procEnvironmentPresence']) {
-  for (const [k, v] of Object.entries(cce[group] || {})) {
-    if (v === true) anyPresence = true;
-    controlledCredentialsPresent[k] = v === true;
-  }
-}
-if (Object.keys(controlledCredentialsPresent).length === 0) die('deployment attestation carries no controlled-credential presence evidence — transcription impossible');
-const negativeStartupProbesPassed = cce.nonemptyControlledValueLeakInOutput === false
-  && !anyPresence
-  && (cce.absenceProofPath === 'spawn-env-construction-plus-readiness-guard' || cce.procEnvironmentReadbackAvailable === true);
-
+// ---------- emission: atomic, never-overwrite (EA-A4) ----------
 const artifact = {
   artifactType: 'environment-attestation',
   schemaVersion: 1,
@@ -106,27 +133,43 @@ const artifact = {
   productionAuthorization: false,
   generatedAt: new Date().toISOString(),
   commitSha: commit,
-  baseUrl: args['server-url'],
+  baseUrl: srv.baseUrl,
   nodeVersion: process.version,
   platform: `${process.platform}/${process.arch}`,
-  buildId,
-  serverStartedAt,
+  buildId: srv.buildId,
+  serverStartedAt: new Date(srv.spawnedAt).toISOString(),
   readinessStatus,
   controlledCredentialsPresent,
   negativeStartupProbesPassed,
   fieldProvenance: {
-    commitSha: 'git rev-parse HEAD in emitting checkout, equality with --pin enforced',
-    buildId: '.next/BUILD_ID read live',
-    serverStartedAt: process.platform === 'win32' ? 'Win32_Process CreationDate machine query, exact-one-anchored-process rule' : 'ps lstart machine query, exact-one-anchored-process rule',
-    readinessStatus: `live GET ${args['server-url']}/login at emission time`,
-    controlledCredentialsPresent: 'machine transcription of deployment-attestation controlledCredentialEvidence presence groups',
-    negativeStartupProbesPassed: 'derived: zero present controlled credentials + no controlled-value leak + proof path present in deployment attestation'
+    commitSha: 'git rev-parse HEAD in emitting checkout via explicit --git executable, equality with --pin enforced',
+    buildId: 'transcribed from launcher attestation (recorded at server spawn from .next/BUILD_ID)',
+    serverStartedAt: 'transcribed from launcher attestation server.spawnedAt — machine-recorded at spawn by the server parent',
+    readinessStatus: `live GET ${srv.baseUrl}/login at emission time`,
+    controlledCredentialsPresent: 'transcribed from launcher spawn-env construction evidence — the binding server\'s own environment, built key-by-key by its parent process',
+    negativeStartupProbesPassed: 'transcribed from launcher same-run execution of pin-tree probe scripts/check-request-server-env.ts',
+    baseUrl: 'transcribed from launcher attestation — never operator-supplied; corroborated by live pid/port/process-identity verification'
+  },
+  serverIdentityCorroboration: {
+    pid: srv.pid,
+    port: srv.port,
+    liveCommandLineBindsPort: true,
+    verifiedAt: new Date().toISOString()
   },
   sourceEvidence: {
-    deploymentAttestationPath: path.basename(args['deployment-attestation']),
-    deploymentAttestationSha256: crypto.createHash('sha256').update(fs.readFileSync(args['deployment-attestation'])).digest('hex')
-  }
+    launcherAttestationPath: path.basename(args['launcher-attestation']),
+    launcherAttestationSha256: launcherSha256,
+    launcherAttestationByteLength: Buffer.byteLength(launcherRaw)
+  },
+  toolProvenance: { git: gitProvenance }
 };
 fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });
-fs.writeFileSync(args.out, JSON.stringify(artifact, null, 1));
-console.log(`environment attestation emitted: ${args.out} — readiness ${readinessStatus}, negative-probes ${negativeStartupProbesPassed}, server started ${serverStartedAt}`);
+const tmp = `${args.out}.tmp-${crypto.randomUUID()}`;
+fs.writeFileSync(tmp, JSON.stringify(artifact, null, 1));
+try {
+  fs.renameSync(tmp, args.out);
+} catch (e) {
+  fs.rmSync(tmp, { force: true });
+  die(`atomic publish failed: ${e.message}`);
+}
+console.log(`environment attestation emitted: ${args.out} — readiness ${readinessStatus}, negative-probes ${negativeStartupProbesPassed}, server pid ${srv.pid} started ${artifact.serverStartedAt}`);

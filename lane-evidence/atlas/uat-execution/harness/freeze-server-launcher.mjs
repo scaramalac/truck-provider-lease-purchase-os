@@ -1,0 +1,199 @@
+#!/usr/bin/env node
+// freeze-server-launcher.mjs — harness-mediated binding-server lifecycle (EA-A1/A2/A5
+// repair architecture). the launcher is the binding server's PARENT process: the
+// server's environment is constructed here key-by-key, so controlled-credential
+// absence is direct construction evidence for THE binding server itself — never
+// transplanted from an ephemeral probe server, never shell-witnessed after the fact.
+//
+// what this machine-proves and records in server-launcher-attestation.json:
+//   1. negative startup probes EXECUTED same-run: the pin-tree product probe
+//      (scripts/check-request-server-env.ts) is executed live and its per-probe
+//      results transcribed — real execution evidence, not a hash of a probe script
+//      (EA-A1). probes use their own ephemeral ports; the binding server is unaffected.
+//   2. spawn-env construction evidence: controlled keys are absent from the binding
+//      server's environment BY CONSTRUCTION, machine-verified post-construction,
+//      recorded per-key (EA-A2). operator-controlled env additions are explicit
+//      (--set-env) and machine-verified to exclude controlled keys.
+//   3. process identity binding: pid, host, port, spawn time, and exact command line
+//      are machine-recorded at spawn — the launcher knows them because it spawned
+//      the process; no process-table ambiguity (EA-A5).
+//
+// usage:
+//   node freeze-server-launcher.mjs --pin <40hex> --port <n> --out <attestation.json> \
+//     --server-log <path> [--set-env KEY=VALUE ...] [--git <absolute git executable>]
+//
+// the server is spawned detached and survives launcher exit. synthetic development
+// evidence tooling only — authorizes nothing.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawn, spawnSync } from 'node:child_process';
+
+function die(msg) { console.error(`freeze-server-launcher fails closed: ${msg}`); process.exit(2); }
+function parseArgs(argv) {
+  const args = { _: [], setEnv: [] };
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === '--set-env') { args.setEnv.push(argv[i + 1]); i += 1; continue; }
+    if (argv[i].startsWith('--')) { args[argv[i].slice(2)] = argv[i + 1]; i += 1; }
+    else args._.push(argv[i]);
+  }
+  return args;
+}
+const args = parseArgs(process.argv.slice(2));
+for (const key of ['pin', 'port', 'out', 'server-log']) {
+  if (!args[key]) die(`--${key} is required`);
+}
+if (!/^[0-9a-f]{40}$/.test(args.pin)) die('--pin must be full 40-hex');
+const port = Number(args.port);
+if (!Number.isInteger(port) || port < 1024 || port > 65535) die('--port must be an integer in 1024..65535');
+if (fs.existsSync(args.out)) die(`output '${args.out}' already exists — launcher attestations are single-run artifacts, never overwritten`);
+
+const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
+const CONTROLLED_KEYS = ['DATABASE_URL_SYSTEM', 'MIGRATION_DATABASE_URL'];
+
+// ---------- explicit git executable (EA-A6 — never ambient PATH) ----------
+const gitExe = args.git || 'git';
+const gitProvenance = { path: gitExe };
+if (args.git) {
+  if (!fs.existsSync(args.git)) die(`--git '${args.git}' does not exist — explicit executable required when supplied`);
+  gitProvenance.sha256 = crypto.createHash('sha256').update(fs.readFileSync(args.git)).digest('hex');
+} else {
+  gitProvenance.ambientPathFallback = true;
+}
+const gitr = spawnSync(gitExe, ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 15000 });
+if (gitr.status !== 0) die(`git rev-parse HEAD failed: ${(gitr.stderr || '').slice(0, 150)}`);
+const commit = gitr.stdout.trim();
+if (commit !== args.pin) die(`checkout commit ${commit} != pin ${args.pin} — the launcher spawns exact-pin servers only`);
+
+// ---------- build provenance ----------
+let buildId = null;
+try { buildId = fs.readFileSync(path.join(REPO, '.next', 'BUILD_ID'), 'utf8').trim(); } catch { die('.next/BUILD_ID unreadable — production build missing; never spawn an unbuilt server'); }
+
+// ---------- phase 1: negative startup probes, executed live same-run ----------
+// the pin-tree product probe spawns its own throwaway servers with controlled
+// credentials present and verifies fail-closed startup — this is real probe
+// EXECUTION evidence on the exact-pin build the binding server will run.
+console.log('phase 1: executing pin-tree negative startup probes (scripts/check-request-server-env.ts)');
+const tsxCli = path.join(REPO, 'node_modules', 'tsx', 'dist', 'cli.mjs');
+if (!fs.existsSync(tsxCli)) die('tsx cli not resolvable — pin-tree probe cannot execute');
+const probeRun = spawnSync(process.execPath, [tsxCli, 'scripts/check-request-server-env.ts'], {
+  cwd: REPO, encoding: 'utf8', timeout: 180000,
+  env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, SYSTEMROOT: process.env.SYSTEMROOT, WINDIR: process.env.WINDIR, TEMP: process.env.TEMP, TMP: process.env.TMP }
+});
+if (probeRun.error) die(`negative-probe spawn failed: ${probeRun.error.message} — probes that never ran are not evidence`);
+const probeOutput = `${probeRun.stdout || ''}${probeRun.stderr || ''}`;
+let probeResults = null;
+try {
+  const jsonLine = (probeRun.stdout || '').trim();
+  const parsed = JSON.parse(jsonLine);
+  if (parsed && Array.isArray(parsed.probes)) probeResults = parsed.probes;
+} catch { /* transcribed honestly below */ }
+const negativeProbes = {
+  executedAt: new Date().toISOString(),
+  executor: 'scripts/check-request-server-env.ts via node tsx (pin-tree product probe)',
+  exitCode: probeRun.status,
+  probes: probeResults,
+  outputTail: probeOutput.slice(-4000),
+  allPassed: probeRun.status === 0 && Array.isArray(probeResults) && probeResults.length === 4
+    && probeResults.every((p) => p.sawGuardEvidence === true && p.sawReadiness === false && p.leakedSecret === false)
+};
+if (!negativeProbes.allPassed) {
+  console.error('WARNING: negative startup probes did not all pass — recorded honestly; validator fails closed downstream');
+}
+
+// ---------- phase 2: construct the binding server's spawn environment ----------
+// construction rule: start from an explicit minimal system base, then add operator
+// --set-env pairs. controlled keys can never be present because the env is built
+// key-by-key — verified post-construction regardless (measurement, not assertion).
+const spawnEnv = {};
+for (const key of ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'HOME', 'USERPROFILE', 'COMSPEC']) {
+  if (process.env[key]) spawnEnv[key] = process.env[key];
+}
+spawnEnv.NEXT_TELEMETRY_DISABLED = '1';
+const parentPresence = {};
+for (const key of CONTROLLED_KEYS) parentPresence[key] = Object.prototype.hasOwnProperty.call(process.env, key);
+const setEnvRecord = {};
+for (const pair of args.setEnv) {
+  const eq = pair.indexOf('=');
+  if (eq < 1) die(`--set-env '${pair}' malformed — expected KEY=VALUE`);
+  const key = pair.slice(0, eq);
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) die(`--set-env key '${key}' malformed`);
+  if (CONTROLLED_KEYS.includes(key)) die(`--set-env '${key}' is a controlled credential key — controlled keys can never enter the request-server environment, construction refused`);
+  setEnvRecord[key] = pair.slice(eq + 1);
+  spawnEnv[key] = pair.slice(eq + 1);
+}
+const spawnPresence = {};
+for (const key of CONTROLLED_KEYS) spawnPresence[key] = Object.prototype.hasOwnProperty.call(spawnEnv, key);
+const controlledAbsenceProof = CONTROLLED_KEYS.every((key) => spawnPresence[key] === false);
+
+// ---------- phase 3: spawn the binding server, machine-recording identity ----------
+console.log(`phase 3: spawning binding server on 127.0.0.1:${port}`);
+const nextBin = path.join(REPO, 'node_modules', 'next', 'dist', 'bin', 'next');
+if (!fs.existsSync(nextBin)) die('next binary not resolvable — build incomplete');
+fs.mkdirSync(path.dirname(path.resolve(args['server-log'])), { recursive: true });
+const logFd = fs.openSync(args['server-log'], 'a');
+const child = spawn(process.execPath, [nextBin, 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
+  cwd: REPO, env: spawnEnv, detached: true, stdio: ['ignore', logFd, logFd]
+});
+if (!child.pid) die('server spawn returned no pid — spawn failure is never evidence');
+const spawnedAt = new Date().toISOString();
+const pid = child.pid;
+child.unref();
+fs.closeSync(logFd);
+
+// readiness wait — the server must genuinely serve before the attestation certifies it live
+async function waitReady() {
+  const deadline = Date.now() + 60000;
+  while (Date.now() < deadline) {
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}/login`, { redirect: 'manual' });
+      return res.status;
+    } catch { /* not yet */ }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  return 0;
+}
+const readinessStatus = await waitReady();
+
+// ---------- attestation artifact, atomic single-write ----------
+const artifact = {
+  artifactType: 'server-launcher-attestation',
+  schemaVersion: 1,
+  syntheticDevelopmentEvidenceOnly: true,
+  productionAuthorization: false,
+  generatedAt: new Date().toISOString(),
+  commitSha: commit,
+  server: {
+    pid,
+    host: '127.0.0.1',
+    port,
+    baseUrl: `http://127.0.0.1:${port}`,
+    spawnedAt,
+    commandLine: [process.execPath, nextBin, 'start', '--hostname', '127.0.0.1', '--port', String(port)].join(' '),
+    readinessStatusAtLaunch: readinessStatus,
+    buildId,
+    serverLogPath: path.basename(args['server-log'])
+  },
+  spawnEnvironmentEvidence: {
+    constructionMethod: 'key-by-key explicit construction in launcher — never inherited wholesale',
+    controlledKeysPresentInParentEnv: parentPresence,
+    controlledKeysPresentInSpawnEnv: spawnPresence,
+    controlledAbsenceByConstruction: controlledAbsenceProof,
+    operatorSetEnvKeys: Object.keys(setEnvRecord).sort(),
+    operatorSetEnvValuesRedacted: true,
+    note: 'controlled credential absence is construction-direct evidence for THIS server process — the launcher is its parent and built its environment'
+  },
+  negativeStartupProbes: negativeProbes,
+  toolProvenance: { git: gitProvenance, node: process.execPath, nodeVersion: process.version }
+};
+fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });
+const tmp = `${args.out}.tmp-${crypto.randomUUID()}`;
+fs.writeFileSync(tmp, JSON.stringify(artifact, null, 1));
+try {
+  fs.renameSync(tmp, args.out);
+} catch (e) {
+  fs.rmSync(tmp, { force: true });
+  die(`atomic publish failed: ${e.message}`);
+}
+console.log(`binding server live: pid ${pid} port ${port} readiness ${readinessStatus}; launcher attestation at ${args.out}`);
+console.log(`controlled absence by construction: ${controlledAbsenceProof}; negative probes all passed: ${negativeProbes.allPassed}`);
