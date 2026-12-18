@@ -929,3 +929,7 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-18T08:20:13.052Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-18T07:59:48.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-18T07:59:18.000Z; assignment: CO baseline/provisional report corrections
