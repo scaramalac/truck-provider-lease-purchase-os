@@ -77,3 +77,4 @@
 - 16:46Z run-2 operator assignment ACCEPTED by security-reviewer — feasibility reproduction starting; WIT-F1..F3 repair scope expansion in flight. No metric routing. Lane idle-correct.
 - 17:09Z feasibility reproduction COMPLETE — all legs green incl. emitter on repaired bytes; posix cmdline gap found+repaired pre-execution, WIT closed. One gate remains before run-2 execution. No metric routing. Lane idle-correct.
 - 17:33Z WIT iteration continues — serverAppEnv unbound witness surfaced (arman critical input), one gate remains pre-run-2. No metric routing. Lane idle-correct.
+- 17:57Z CTO adjudication: PC-R1..R4 accident-class with adversarial carve-out; recursion bound stated ex ante — one consolidated repair then ONE verification cycle. Terminal shape visible. No metric routing. Lane idle-correct.
