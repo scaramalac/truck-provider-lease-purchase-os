@@ -76,7 +76,7 @@ At validation canon `372965bf1c436bde183137743f99208827626384`:
 - focused eslint over the nine composed implementation/test/harness surfaces: exit `0`;
 - `node --check` on the four harness/rollup JS entrypoints: exit `0` each.
 
-Validation remains Windows development-host evidence only.
+Validation remains Windows development-host evidence only. After merge of fleet canon through CTO adjudication `175865f7d3c5a33b170f72b386806077e593aa6a`, CI Doctor rechecked the schema-v3 target surfaces: zero drift in any of the nine implementation/test/harness files since validation canon `372965bf`, and zero drift in `positive-controls-journal-producer.mjs` since `a6c8ffe8`. The validation above therefore remains exact for the current composition surface, while final batch-landing canon still requires fresh re-measurement.
 
 ## Review posture and boundaries
 

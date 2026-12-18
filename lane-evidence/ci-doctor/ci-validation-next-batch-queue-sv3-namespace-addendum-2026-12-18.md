@@ -42,10 +42,10 @@ The immutable run-1 oversize CI-gate artifact remains scanner-red pending CTO ob
 
 ## Fleet critical-path state absorbed
 
-- Arman's final-bytes review is a decisive FAIL: FB-F1 NODE_ENV dotenv bypass, FB-F2 unbound `serverAppEnv`, and scope-limited FB-F3 win32 environment inheritance.
-- Viktor and security-reviewer concurrence are present in current canon.
-- CTO has explicitly ruled the control-ID collision **not run-2 blocking**. The prior final witness byte set failed the pre-registered termination oracle and became management-escalation evidence. Atlas has since landed `a6c8ffe8`, claiming SAE-1/WIT-R5 consolidated-pass completion; at the validation canon absorbed here there is not yet a fresh independent non-operator PASS of those repaired bytes, so run-2 remains blocked/unauthorized pending the verification/adjudication path CTO selects.
-- Arman's newest CI-CN extended-length verification passes the deferred 16/16 TRIGGER-6 matrix but finds a supplemental Windows 8.3 short-name containment bypass (`CI-CN-XL-R1`). Arman does not claim a direct Linux binding-run blocker, but the narrower Windows containment-closure claim is open and requires CTO/Atlas disposition.
+- Arman's final-bytes review was a decisive FAIL on the pre-completion bytes: FB-F1 NODE_ENV dotenv bypass, FB-F2 unbound `serverAppEnv`, and scope-limited FB-F3 win32 environment inheritance. Viktor and security-reviewer concurrence are present in canon.
+- CTO adjudication `175865f7` (`post-escalation-repair-authority-adjudication-2026-12-18.md`) has now ratified Atlas's `a6c8ffe8` as completion of the one consolidated pass, frozen harness bytes at the tip incorporating `a6c8ffe8` plus evidence-only descendants, and made the one independent verification cycle executable under transport doctrine. The management escalation is expressly **not vacated**, and the ruling does not authorize run-2: run-2 authorization remains gated on the management certification-path decision even if the verification cycle passes.
+- CTO has explicitly ruled the control-ID collision **not run-2 blocking**. That posture is unchanged.
+- Arman's newest CI-CN extended-length verification passes the deferred 16/16 TRIGGER-6 matrix but finds a supplemental Windows 8.3 short-name containment bypass (`CI-CN-XL-R1`), now confirmed end-to-end through generator emission, bash/MSYS conversion, native Node path visibility, and the real harness2 preflight. Arman does not claim a direct Linux binding-run blocker, but the narrower Windows containment-closure claim is open and requires CTO/Atlas disposition.
 - Schema-v3 generation-time pressure remains real once run-2 is authorized: if the schema-v3 chain is not landed before artifact generation, the collector emits v2.1 bytes and post-hoc transformation is invalid under byte-copy doctrine.
 
 ## Boundaries
