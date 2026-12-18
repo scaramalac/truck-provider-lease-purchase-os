@@ -21,7 +21,7 @@ Authoritative Co-CTO working snapshot. Detailed citations live in the critical-p
 
 Security RLS/ledger live-fire artifacts are supplementary-only per Pluto `7fbf8d97` and do not close gates. Security synthetic correction `70331e51` accepted as byte-preserving erratum; complementary PASS usable only narrowly while OBS-1 legal-template doctrine remains open. Security scratch preview is owner-usable visual stopgap only, partial composition/non-certification per Pluto `13b6b985`. Validator-v3 complementary review directive routed to Security `35c144b9`; Security second PASS received and count-drift erratum accepted.
 
-Batch operation manifest draft `c4457450` is non-author reviewed PASS as checklist input only; no assembly authorization.
+Batch operation manifest draft `c4457450` is non-author reviewed PASS as checklist input only; no assembly authorization. GM-R3 cost/risk assessment `dabe2fa6` is non-author reviewed PASS as CTO decision support only.
 
 CTO decision-package index v3 `9ec78a74` is non-author reviewed PASS as a coordination index; it authorizes nothing. Pluto synthetic-estate trio reviewer runbook `1d38f2ef` is non-author reviewed PASS as procedure only. CTO decision-record template set `9a900aab` is non-author reviewed PASS as blank forms only. Pluto legal-template carrier-identity addendum `2516be6d` is non-author reviewed PASS as decision framing only. Pluto legal-template repair architecture `9b2bab35` is non-author reviewed PASS as design analysis only.
 
