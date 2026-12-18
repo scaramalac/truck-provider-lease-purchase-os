@@ -1,8 +1,10 @@
 # Schema v3 high-band control-renumber corrective — collision recurrence repair
 
+> **SUPERSEDED — do not review or use as the active batch candidate.** CTO disposition `ad9fce2619bd5ed6ea49824a8dc0f7c965a5b3de` (`lane-evidence/cto/control-id-collision-disposition-2026-12-18.md`) ruled that schema-v3 control identifiers must be family-namespaced with prefix `SV3-` at batch assembly rather than renumbered again in the numeric control space. This document is retained only as pre-disposition analysis and validation evidence. The active successor is `cigate-schema-v3-control-namespace-sv3-2026-12-18.md` / `cigate-schema-v3-control-namespace-sv3-v1.patch`.
+
 **Date**: 2026-12-18
 **Lane**: ci-doctor
-**Status**: **unlanded evidence-only patch candidate**; fifth ordered patch in the schema-v3 chain; requires fresh independent non-author review before any batch landing
+**Status**: **superseded unlanded evidence**; not a batch candidate after CTO namespace disposition
 **Patch**: `cigate-schema-v3-control-renumber-highband-v1.patch`
 **Patch sha256**: `3d34e4f9175093e4735cf1e79745aa9ef05c457a50d92c0ad820c193b0e2e47e`
 **Patch bytes**: 11,119; LF-only (`0 CR`, `0 NUL`)

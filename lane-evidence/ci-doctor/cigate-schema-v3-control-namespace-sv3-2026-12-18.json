@@ -1,0 +1,99 @@
+{
+  "schema": "ci-doctor-cigate-schema-v3-sv3-namespace/v1",
+  "date": "2026-12-18",
+  "lane": "ci-doctor",
+  "status": "unlanded-evidence-only-patch-candidate",
+  "cto_disposition": {
+    "commit": "ad9fce2619bd5ed6ea49824a8dc0f7c965a5b3de",
+    "path": "lane-evidence/cto/control-id-collision-disposition-2026-12-18.md",
+    "rule": "schema-v3 control identifiers occupy the SV3 family; witness controls retain the FM family"
+  },
+  "patch": {
+    "path": "lane-evidence/ci-doctor/cigate-schema-v3-control-namespace-sv3-v1.patch",
+    "sha256": "44022647b952615c2893d4b9224aacd7e82ed25872b2110d86f8769126c39fdf",
+    "bytes": 11395,
+    "cr": 0,
+    "nul": 0,
+    "lf": 174,
+    "numstat": "31 insertions, 31 deletions, one file",
+    "preimage_positive_controls_git_blob": "0a56ce4b1f94f91e219e46a93eff57522a57073e",
+    "postimage_positive_controls_git_blob": "3cd6f89ccca9b0d492bef9ececf6dd12cf059809"
+  },
+  "ordered_chain": [
+    "dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20",
+    "6b20eafa2b70e7b4b52c5632386d9b1366b68d948c32a497d1367feb85c9823d",
+    "47ef492c660197b9725d6528c86bc83d0e93f1a34da16ae88a3506603274eb31",
+    "d44ef376064394782dd38e6bbcf0c8fa087f370029bee674291e7ce339e95366",
+    "44022647b952615c2893d4b9224aacd7e82ed25872b2110d86f8769126c39fdf"
+  ],
+  "superseded_patch": {
+    "path": "lane-evidence/ci-doctor/cigate-schema-v3-control-renumber-highband-v1.patch",
+    "sha256": "3d34e4f9175093e4735cf1e79745aa9ef05c457a50d92c0ad820c193b0e2e47e",
+    "reason": "CTO directed family namespacing rather than another numeric-space renumber"
+  },
+  "namespace_mapping": {
+    "FM-C40": "SV3-C40",
+    "FM-C41": "SV3-C41",
+    "FM-C42": "SV3-C42",
+    "FM-C43": "SV3-C43",
+    "FM-C44": "SV3-C44",
+    "FM-C45": "SV3-C45",
+    "FM-C46": "SV3-C46",
+    "FM-C47": "SV3-C47",
+    "FM-C48": "SV3-C48",
+    "FM-C49": "SV3-C49",
+    "FM-C50": "SV3-C50",
+    "FM-C51": "SV3-C51"
+  },
+  "validation": {
+    "mechanics_canon": "fa082be17d921cb7500ee182a823141b39d45a91",
+    "behavioral_worktree_canon": "b7c4ab2b5e86b5e5c262f12863cd7165638a383c",
+    "base_positive_controls_git_blob_identical": "46063d7fcfbdf637de394898d546f0bb8ff566ea",
+    "ordered_apply_cached_exit_codes": [0, 0, 0, 0, 0],
+    "postimage_sha256": "01aee244758f20c6fccd4eff414de519fe62dc3d7fabcbef553f3de7a9e2fcbe",
+    "postimage_bytes": 61589,
+    "postimage_cr": 0,
+    "postimage_nul": 0,
+    "control_count": 55,
+    "duplicate_control_ids": [],
+    "schema_namespace_count": 12,
+    "disjointness_oracle": {
+      "exit": 0,
+      "registrations": 55,
+      "unique": 55,
+      "families": {
+        "FM": 43,
+        "SV3": 12
+      }
+    },
+    "node_check_exit": 0,
+    "positive_controls": "55/55 pass",
+    "focused_vitest": "100/100 pass in 2 files",
+    "tsc_noemit_exit": 0,
+    "focused_eslint_exit": 0,
+    "duplicate_oracle_mutation_detects": ["SV3-C40"]
+  },
+  "artifacts": {
+    "report_md": "lane-evidence/ci-doctor/cigate-schema-v3-control-namespace-sv3-2026-12-18.md",
+    "validation_transcript": "lane-evidence/ci-doctor/cigate-schema-v3-control-namespace-sv3-validation-2026-12-18.txt",
+    "controls_output": "lane-evidence/ci-doctor/cigate-schema-v3-sv3-controls-output-2026-12-18.txt",
+    "vitest_output": "lane-evidence/ci-doctor/cigate-schema-v3-sv3-vitest-output-2026-12-18.txt",
+    "disjointness_output": "lane-evidence/ci-doctor/cigate-schema-v3-sv3-disjointness-output-2026-12-18.txt",
+    "duplicate_oracle_output": "lane-evidence/ci-doctor/cigate-schema-v3-sv3-duplicate-oracle-output-2026-12-18.json"
+  },
+  "artifact_sha256": {
+    "validation_transcript": "df6a68de5830746ad040f5a83d68ffd042ee26974c41bc9a531a756492baf131",
+    "controls_output": "c22f17e4be6ce43e0b28e54b896273d2be96252bd22e396b6610d5cbf35e720a",
+    "vitest_output": "b9601550c32d46831a12f29c87dfe8174e8aa4c746b3cb49affca28636000a7d",
+    "disjointness_output": "6f14297736545a203c7ed7423881694e91d94bd74f25301ed1a31154cf149058",
+    "duplicate_oracle_output": "0d9221a9c3f558a16831ded8b7731328bea7ba6d790b229d88c325289f90880b"
+  },
+  "boundaries": [
+    "no implementation bytes landed",
+    "fresh independent non-author review required",
+    "Windows development-host validation only",
+    "not Linux certification evidence",
+    "not batch authorization or run-2 unblock",
+    "final composition must be remeasured at actual batch-landing canon"
+  ]
+}

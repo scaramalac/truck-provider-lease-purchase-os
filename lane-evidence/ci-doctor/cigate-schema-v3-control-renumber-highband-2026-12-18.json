@@ -2,7 +2,12 @@
   "schema": "ci-doctor-cigate-schema-v3-highband-renumber/v1",
   "date": "2026-12-18",
   "lane": "ci-doctor",
-  "status": "unlanded-evidence-only-patch-candidate",
+  "status": "superseded-unlanded-evidence-not-batch-candidate",
+  "superseded_by": {
+    "cto_disposition_commit": "ad9fce2619bd5ed6ea49824a8dc0f7c965a5b3de",
+    "active_patch": "lane-evidence/ci-doctor/cigate-schema-v3-control-namespace-sv3-v1.patch",
+    "active_report": "lane-evidence/ci-doctor/cigate-schema-v3-control-namespace-sv3-2026-12-18.md"
+  },
   "patch": {
     "path": "lane-evidence/ci-doctor/cigate-schema-v3-control-renumber-highband-v1.patch",
     "sha256": "3d34e4f9175093e4735cf1e79745aa9ef05c457a50d92c0ad820c193b0e2e47e",
