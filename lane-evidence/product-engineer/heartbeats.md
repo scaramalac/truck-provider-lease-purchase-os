@@ -37,3 +37,12 @@ Compliance matrix-v2 canon review verdict: V2M-R1 closed, correction responsiven
 - `relanding-matrix-v3-addendum-2026-12-18.md` canonical LF SHA-256 `e53ee1406d5bb882043e4927ae9ada5dd3eb73d97488a63474970103ba939ba3` - re-binds operative plan v2 to matrix v3; supersedes matrix-v2 addendum binding without editing any prior artifact bytes.
 
 Both artifacts pure ASCII/valid UTF-8, LF-only, zero CR. No product bytes. Freeze still binding; run-2 in preparation; no authorization implied.
+
+## 2026-12-18 V3M-R1/R2/R3 correction published
+
+Compliance matrix-v3 canon review verdict: V2M2-R2 closed, evidence integrity PASS, but V2M2-R1 closure substantively incorrect - split into V3M-R1 (REL-H0-EXACTLY-ONE fixture matrix incomplete), V3M-R2 (REL-H0-UNKNOWN-BLOCKS semantically misbound to financing-election enums instead of related-party matrix facts), V3M-R3 (U4/U5 revisionScope rationale gap). Corrected and published additively:
+
+- `relanding-probe-matrix-v4-2026-12-18.json` canonical LF SHA-256 `2d9c28ed859be73acdc2db309ac802140b4c9f9bfb7a67fd25f2e8a2bfc7e2bb` - REL-H0-EXACTLY-ONE rebuilt as complete 8-failure-state + 10-mutation-case fixture matrix per spec 5.8; REL-H0-UNKNOWN-BLOCKS rebound to related-party matrix artifact per spec 5.9 with negative-control evidenced-absence state and 9 failure states incl. polished-summary override; U4/U5 revisionScope analyzed rationales with per-NC non-applicability reasoning; bindingSchemaVersion v1 + precedence rule declared. Invariants verified pre-publication: 34 primary probe IDs identical to v3, 8 global gates byte-identical, PURCH-C2-SCHEDULE and SIGN-U7-SYNTH-PKG-ASSEMBLY bindings intact. Supersedes matrix v3 additively; v1/v2/v3 preserved in history.
+- `relanding-matrix-v4-addendum-2026-12-18.md` canonical LF SHA-256 (see commit message) - re-binds operative plan v2 to matrix v4.
+
+Both artifacts pure ASCII/valid UTF-8, LF-only, zero CR. No product bytes. Freeze still binding; emitter v5 in re-review; no authorization implied.
