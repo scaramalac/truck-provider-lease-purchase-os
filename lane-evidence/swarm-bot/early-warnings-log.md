@@ -917,3 +917,9 @@
 - WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-18T07:37:13.000Z; assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-18T08:03:29.091Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-18T07:42:04.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-18T07:41:19.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-18T07:43:28.000Z; assignment: Independent wave verification; note stale heavy-green caveat

@@ -1,12 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-18T07:58:17.242Z)
+# SWARM BOT early warnings — current (2026-12-18T08:03:29.091Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-18T07:37:13.000Z |
-| warning | cto | idle | 48m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T07:09:36.000Z |
-| warning | security-reviewer | idle | 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T07:31:12.000Z |
+| warning | cto | idle | 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T07:09:36.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-18T07:42:04.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-18T07:41:19.000Z |
+| warning | security-reviewer | idle | 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T07:31:12.000Z |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T07:43:28.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
