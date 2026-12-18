@@ -181,3 +181,7 @@ Status: active high watch. CTO closed GM-R3 construction class unsatisfiable - r
 ## 2026-12-18T10:15:13Z — first binding run COMPLETE with honest FAIL 49; re-run requirements consolidated
 
 Status: active high watch. Binding run 2b470085 executed end-to-end at pin - honest validator FAIL 49 enumerated incl hallucinated-fixture catch. Machinery working as designed. Re-run requirements consolidated; defect dispositions next. Live watch: all nine orphan PRs OPEN. No close authorization yet. No PRs closed or merged by this lane.
+
+## 2026-12-18T10:37:27Z — post-FAIL analysis cycle: drift narrowed to CRLF artifact, restrictions draft v4
+
+Status: active high watch. Atlas corrected 2/48 harness drift as CRLF measurement artifact - run bytes hash-identical to pin blobs. Noe pin-claim restrictions draft v4 consolidating permanent/verbatim restrictions. Provenance FLAG stands per angel/PAT. Binding re-run in preparation. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
