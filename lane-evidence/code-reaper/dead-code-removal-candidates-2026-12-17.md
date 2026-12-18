@@ -1,7 +1,7 @@
 # Code Reaper — ranked dead-code and duplication removal candidates
 
 Date: 2026-12-17  
-Lane: `code-reaper`  
+Lane: `code-reaper`
 Validation tip: `ca62e137308f77c625a00182858d94fcb5d0054c` (`origin/devin/phase11-ancillary-election-consent` at execution time)  
 Original analysis base: `5017389b1038633aa5c62f63918d9d350e3af872` local lane base  
 Freeze posture: lane-evidence only. All removal candidates are staged `.patch` files; none is landed.
@@ -53,8 +53,8 @@ No unit test, database-backed test, build, or runtime UAT was executed for these
 
 ### Rank 1 — CR-DC-004: remove compiler-proven unused app/component imports
 
-Patch: `cr-dc-004-remove-unused-app-component-imports.patch`  
-SHA-256: `160d2b1fb51908cef54d5557e05fcd1020dd72430246bc310b7a6a04addf019a`  
+Patch: `cr-dc-004-remove-unused-app-component-imports.patch`
+SHA-256: `160d2b1fb51908cef54d5557e05fcd1020dd72430246bc310b7a6a04addf019a`
 Shape: 4 files, 5 insertions, 5 deletions (import-list-only changes)
 
 Removes these TS6133-proven unused imports:
@@ -68,8 +68,8 @@ Why first: no exported API is removed; only dead import specifiers are removed. 
 
 ### Rank 2 — CR-DC-005: remove compiler-proven dead private/type-only lib definitions
 
-Patch: `cr-dc-005-remove-unused-lib-definitions.patch`  
-SHA-256: `4fc65b36a05d2919259390af6ffb901a4a491465e3d1f5567266bfe4794db3f8`  
+Patch: `cr-dc-005-remove-unused-lib-definitions.patch`
+SHA-256: `4fc65b36a05d2919259390af6ffb901a4a491465e3d1f5567266bfe4794db3f8`
 Shape: 3 files, 14 deletions
 
 Removes:
@@ -82,8 +82,8 @@ Why second: all three are compiler-proven unused and none is exported. The `cano
 
 ### Rank 3 — CR-DC-001: remove unused exported `isoDatesOrdered`
 
-Patch: `cr-dc-001-remove-unused-isoDatesOrdered.patch`  
-SHA-256: `a978ff969ab62602d787508bf8dbb424d065e7eed578283928915e942605d005`  
+Patch: `cr-dc-001-remove-unused-isoDatesOrdered.patch`
+SHA-256: `a978ff969ab62602d787508bf8dbb424d065e7eed578283928915e942605d005`
 Shape: 1 file, 4 deletions
 
 Mechanical non-use evidence:
@@ -98,8 +98,8 @@ Why third: tiny pure helper, but unlike ranks 1–2 it is exported API surface. 
 
 ### Rank 4 — CR-DC-002: remove unused exported UI primitives `EmptyModule` and `NavLink`
 
-Patch: `cr-dc-002-remove-unused-ui-primitives.patch`  
-SHA-256: `c67742471f8d6ef0d1dbec4361a9c8a5c7423245a613081767ec06587e77e95d`  
+Patch: `cr-dc-002-remove-unused-ui-primitives.patch`
+SHA-256: `c67742471f8d6ef0d1dbec4361a9c8a5c7423245a613081767ec06587e77e95d`
 Shape: 1 file, 9 deletions
 
 Mechanical non-use evidence: repository-wide exact-name searches for `EmptyModule` and `NavLink` found only their definitions in `components/ui/primitives.tsx`. Removing `NavLink` also makes the now-unused `next/link` import removable; the patch includes that import removal.
@@ -108,8 +108,8 @@ Why fourth: zero-reference UI API surface, still exported and therefore slightly
 
 ### Rank 5 — CR-DC-003: remove unused exported contract-validation loader
 
-Patch: `cr-dc-003-remove-unused-loadPayloadForValidation.patch`  
-SHA-256: `16e261bdc65c58ac336e210660d23fcdd02cf3344702de377aa793deb43115c0`  
+Patch: `cr-dc-003-remove-unused-loadPayloadForValidation.patch`
+SHA-256: `16e261bdc65c58ac336e210660d23fcdd02cf3344702de377aa793deb43115c0`
 Shape: 1 file, 8 deletions
 
 Mechanical non-use evidence: repository-wide exact-name search for `loadPayloadForValidation` found only its definition in `lib/contracts/generation.ts`.
@@ -173,8 +173,8 @@ These candidates are not landed and must enter only through the CTO-controlled b
 
 ### Rank 6 — CR-DC-006: remove zero-reference `class-variance-authority` and `tailwind-merge`
 
-Patch: `cr-dc-006-remove-zero-reference-ui-dependencies.patch`  
-SHA-256: `038285cfa09e4a14dc97582e1e63738a7c9489ea2e2b659ebc3efff813129a75`  
+Patch: `cr-dc-006-remove-zero-reference-ui-dependencies.patch`
+SHA-256: `038285cfa09e4a14dc97582e1e63738a7c9489ea2e2b659ebc3efff813129a75`
 Shape: `package.json` and `package-lock.json`, 26 deletions
 
 Mechanical evidence:
@@ -201,8 +201,8 @@ Primary-batch posture: Noe's `batch-assembly-runbook-v2-2026-12-18.md` expressly
 
 ### Rank 7 — CR-DC-007: remove unused test import specifiers and one dead module-local UAT helper
 
-Patch: `cr-dc-007-remove-unused-test-imports-and-uat-helper.patch`  
-SHA-256: `417e058141e8146e22169d3e5b5b3b880ec86282ab39f6c9f89baae4bfc0262b`  
+Patch: `cr-dc-007-remove-unused-test-imports-and-uat-helper.patch`
+SHA-256: `417e058141e8146e22169d3e5b5b3b880ec86282ab39f6c9f89baae4bfc0262b`
 Shape: 4 test files, 4 removals, no production-surface file touched
 
 Removes exactly the TS6133-proven dead bindings:
@@ -321,3 +321,21 @@ This clarification does not assert that the earlier typecheck/ESLint outcomes ar
 Mechanical exact-Git-blob probe at ratified pin `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810` is published in `post-pin-mechanical-inventory-2026-12-18.md`, sha256 `345e7cfd72906d81483b79f219913fb05f4da5e9214a439e65788d535a0ebcea`.
 
 Result: CR-DC-001 through CR-DC-006, CR-DC-007R, and CR-DC-008 pass `git apply --check` against exact pin target blobs. Original CR-DC-007 and both scan-365/366 registry candidates remain superseded/conflicted. This is applicability evidence only; it is not canonical-LF/Linux revalidation and not typecheck, ESLint, test, scanner, build, DB, binding-run, or UAT evidence.
+
+## Tranche 5 addendum — CR-DC-009 certification-scan-tooling dead wrapper duplicates (2026-12-18T10:31Z)
+
+Patch: `cr-dc-009-remove-dead-scan-tooling-wrapper-duplicates.patch`
+SHA-256: `5df72244b426cbea22d2b0a77a709996ee02375c949825751cd303a36f3158d0`
+Exact validation base: `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810`
+Validation report: `dead-code-crdc009-validation-2026-12-18.md`, sha256 `0823f7b1e3f726e099c7acb88f08a4ed1016105b6c6caa74305a146f465d547f`
+
+Removes two zero-reference exported wrapper duplicates from `scripts/gate-c-evidence-scan.ts`:
+
+- `scanQueryText`, a thin `.rows` wrapper over live `analyzeQueryText`
+- `scanRepository`, a thin `scanProjectAnalyses(analyzeRepository(...))` wrapper
+
+Deadness was independently verified by Code Health (`85006565`) and mechanically reproduced by Code Reaper: each symbol has exactly one repository-wide word-boundary occurrence at the pin, its export declaration. Live scanner consumers use `analyzeQueryText`, `analyzeRepository`, and `evaluateGateCRepositoryScan`; those remain unchanged.
+
+Bounded validation actually executed at exact post-pin bytes in a canonical-LF materialization: forward/reverse apply OK; patched/restored target bytes exact; normal typecheck exit 0 with empty output; focused ESLint exit 0 with empty output; focused Gate-C positive-control harness exit 0 with 66/66 controls passing. This is lane-level next-batch evidence only, not binding/certification evidence. Full scanner artifact generation/reproducibility, unit tests, e2e tests, DB-backed tests, build, migration tests, binding-run steps, and UAT were not executed or claimed.
+
+Because the target is certification-critical scanner implementation, CR-DC-009 is a high-review-sensitivity candidate despite its small shape. It remains a staged patch only and requires scanner-owner/security review through the future controlled batch channel.
