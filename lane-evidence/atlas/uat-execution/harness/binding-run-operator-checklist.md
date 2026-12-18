@@ -157,6 +157,23 @@ Quiet-window doctrine: heavy fleet jobs must be paused/coordinated per CTO heavy
 bash scratch/run-all-drivers-freeze.sh   # chain -> decline -> suspend -> g00-g03 -> g11 -> g14-v2 -> eg-all-v2 -> eg-contractor-probes -> g12-v2 LAST
 ```
 Driver outputs land in `$UAT_OUTPUT_DIR`. Partial outputs never count — rerun the driver.
+
+**CTO-A2 MANDATORY (non-waivable, self-executing)**: for every canon-applicable EG gate
+per `tests/fixtures/certification/g14-effect-class-canon.json`, the class-applicable
+UAT-G14 negative probe MUST be executed and recorded, and the gate's script assertion
+MUST carry the `g14_cross_reference` to the exact refusal/trigger error. The probe
+mechanics: transaction-local database mutation attempt per the gate's g14Classes
+(contract execution / contractor activation / equipment assignment activation /
+settlement posting / settlement deduction / ancillary authorization / title transfer),
+`select set_config('app.enforce_synthetic_legal_gates','true',true)` inside the
+transaction, exact trigger error captured, rollback always — probe definitions and
+expected error shapes are in docs/phase11-execution-gate-uat-scripts.md UAT-G14 + the
+gate-script preamble at line ~440. The rollup assertion NEVER substitutes for probe
+execution (run-1: 13/20 applicable gates unprobed — findings stand permanently).
+Before proceeding to emission, VERIFY completeness: derive applicability fresh
+(step 7 derivation inputs) and confirm every applicable gate's evidence references a
+probe execution. Any gap = STOP, execute the missing probes, never patch assertions
+retroactively onto un-executed probes.
 After EACH driver completes, machine-witness its completion (drives the contributing-driver hash-listing in member production — derived, never operator-entered):
 ```
 # per driver, immediately after its exit (example for exec-g11.mjs):
@@ -235,8 +252,9 @@ npx tsx scripts/validate-rc-g24-uat-rollup.ts --package scratch/freeze-package \
 - Quarantine the database (disposal.quarantinedForReview already journaled true); do not destroy until review completes.
 - Push the package + validation output as lane-evidence. RC-G24 is evidence-presence plus disposition-validity — never re-execution.
 
-## Known open adjudications affecting the run
-- G12 capture decisions (~23 findings in run 1): request-id correlation exposure, xlsx/pdf boundary wording, negative-probe artifact refs — adjudication open.
-- EG g14_cross_reference assertion family (~13 findings in run 1) — adjudication open.
-- CIG-004 ci-gate merge-push diff-semantics — adjudicated gate defect, certification-immaterial (CTO gmr3-unsatisfiability-cig004-adjudication); the honest FAIL artifact is included as negative evidence; repair assigned post-freeze.
-- run-1 machinery findings disposed by the re-run repairs: R24-HARNESS x7, R24-DB disposal shape, R24-RECORDS UAT-G14 timestamps, harness drift, autocrlf provenance, emitter EA-A1..A6.
+## CTO-adjudicated dispositions (binding-run1-findings-adjudication-2026-12-18)
+- A1 G12 capture decisions (23 findings): STAND permanently as honest run-1 negative evidence — adjudicated evidence-procedure deficiencies of the unhardened machinery state, NOT product defects. Run-2 reproduction test: any G12-class finding reproducing under conforming operator procedure converts to machinery defect requiring repair before further runs.
+- A2 EG g14_cross_reference (13 findings): STAND, non-waivable — genuine operator-procedure deficiencies. Run-2 mandatory procedure in the driver section above.
+- A3 R24-DB disposal shape: emission defect — run-2 emits omission-form quarantine records (machinery enforced: producer has no null-emitting path). Note: the pin-tree validator's expectation is inverted against canon (accepts null, rejects omission) — calibration is assigned fast-follow; a reproduced R24-DB finding under conforming emission is the pin-validator calibration defect, attributable per A3(b), never operator deficiency.
+- A4 run-2 authorization conditions (self-executing, verified at execution time): (1) launcher/emitter repair + fresh independent re-review PASS on exact repaired bytes; (2) fresh single-mint UAT_RUN_ID, compositional canonical db name, no name reuse, ordered drivers G12-last, zero product-surface movement; (3) autocrlf machine-witness in the execution record — machine-derived, never operator assertion; (4) all canon machinery hash-listed BEFORE run start — mid-run introduction disqualifying by construction.
+- CIG-004 ci-gate merge-push diff-semantics — adjudicated gate defect, certification-immaterial; the honest FAIL artifact is included as negative evidence; repair assigned post-freeze.
