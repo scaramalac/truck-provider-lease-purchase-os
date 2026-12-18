@@ -953,3 +953,10 @@
 
 ## 2026-12-18T08:41:52.969Z
 - WARNING: `pluto` entered idle (was active), age 24m, last activity 2026-12-18T08:17:02.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+
+## 2026-12-18T08:47:06.425Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-18T08:25:20.000Z; assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-18T08:22:53.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-18T08:23:52.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-18T08:24:36.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
