@@ -1,0 +1,31 @@
+PASS HIST-COMMIT-EXISTS: historical implementation tip 4325b7ea object type is commit
+PASS BATCH-MERGE-COMMIT-EXISTS: authorized batch merge 4d5fb191232258b5ee9a7cea54bb2a2f4ef45810 object type is commit
+PASS CURRENT-CONTROLLED-DIFF-SINCE-BATCH-EMPTY: controlled diff 4d5fb191232258b5ee9a7cea54bb2a2f4ef45810..HEAD is empty
+PASS CURRENT-CONTROLLED-DIFF-SINCE-STAGING-EMPTY: controlled diff ecd594c6ca0aad15d6fb74d6707d61d2261d57d6..HEAD is empty
+PASS CURRENT-REMEDIATION-SOURCES-ABSENT: 5/5 historical remediation source filenames absent at HEAD
+PASS CURRENT-VIOLATION-MIGRATIONS-ABSENT: 7/7 violation-introduced migration filenames absent at HEAD
+PASS BATCH-LANDED-RECORD-PRESENT: release-tester batch landed record identifies exact merge and staging commits
+PASS CTO-PROBE-FLIP-REQUIREMENT-PRESENT: CTO disposition requires Compliance probes to flip at remediated tip
+PASS CTO-NONAUTHORIZATION-PRESENT: CTO enforcement ruling preserves no-relanding non-authorization
+PASS PRODUCT-ACK-RENUMBERING-PRESENT: product acknowledgment accepts forward migration renumbering
+PASS PRODUCT-ACK-NO-CURRENT-RELANDING-PRESENT: product acknowledgment does not request current re-landing
+PASS HIST-CANONICAL-SERIALIZER-PRESENT: historical canonical serializer extracted
+PASS HIST-SORT-USES-LOCALECOMPARE: historical object ordering uses locale-sensitive localeCompare
+PASS HIST-RFC8785-NOT-NAMED: historical serializer does not name RFC 8785/JCS
+PASS HIST-CANONICALIZATION-VERSION-ABSENT: zero canonicalizationVersion/CG-CANON-JSON-1 matches in historical contract implementation/tests
+PASS HIST-SELF-HASH-RECURSIVE-STRIP: historical self-hash exclusion recursively strips every same-named member
+PASS HIST-REQUIRED-ELECTION-ENUMS-ABSENT: required exact election enum literals absent; historical file uses lengthened enum values
+PASS HIST-ACTUAL-ELECTION-ENUMS-PRESENT: historical implementation enum values confirmed
+PASS HIST-REQUIRED-ARTIFACT-VERSION-ABSENT: required TP-LP-040 artifact version literal absent
+PASS HIST-ACTUAL-ARTIFACT-VERSION-PRESENT: historical artifact version literal confirmed
+PASS HIST-AFFIRMATION-EVIDENCE-FIELDS-MISSING: contractorAffirmation actor/method/time/evidence-reference fields absent from artifact contract
+PASS HIST-TEMPLATE-VERSION-FIELDS-MISSING: templateVersionId/templateVersion fields absent from financing-election artifact contract
+PASS HIST-MATRIX-STRUCTURED-FIELDS-MISSING: 14 required structured matrix fields absent as independent identifiers in artifact contract
+PASS HIST-MATRIX-NARRATIVE-STRINGS-PRESENT: historical matrix rows use free-text narrative strings rather than structured booleans/basis points/controlled roles
+PASS HIST-MANIFEST-ARTIFACT-IDS-PRESENT: historical manifest includes artifact id/version/hash keys
+PASS HIST-MANIFEST-TUPLE-CANONICALIZATION-VERSION-ABSENT: historical manifest artifact tuple lacks canonicalizationVersion
+PASS HIST-COUNSEL-GATE-PRESENT: historical signing gate requires matrix counsel approval with controls
+PASS PRODUCT-H0-DB-PROBE-CAVEAT-PRESENT: product H0 evidence admits dedicated database-backed signing probe remains open
+PASS PRODUCT-COMPLETION-FACTS-ARTIFACT-CAVEAT-PRESENT: product completion-facts evidence admits immutable binder artifact-store limitation
+SUMMARY checks=29 pass=29 fail=0
+POSTURE-PROBE-RESULT: PASS - current tree remains unrestored/unremediated; historical content has exact-shape nonconformances requiring correction before closure verification
