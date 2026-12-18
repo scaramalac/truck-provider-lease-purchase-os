@@ -171,7 +171,7 @@ All heavy measurements belong in cloud validation sessions under the CTO placeme
 1. do not treat violation-introduced migration numbers as reserved; any future re-landing must use proper renumbering and authorization channels;
 2. if re-landed, review whether `generated_document_presentation_approvals_workflow_idx` has a real workflow-centric consumer before preserving it permanently;
 3. if re-landed, measure lifecycle-supplement package-assembly history before considering a partial `(organization_id,contract_instance_id,created_at) where package_kind='lifecycle_supplement'` index;
-4. independently of the violation episode, measure equipment-page runtime-RLS plans before considering `equipment_history_events(organization_id,occurred_at desc)`; include the unbounded assignment feed in the same measurement;
+4. independently of the violation episode, use `equipment-recency-index-measurement-2026-12-18.md` for equipment-page follow-up: indexes alone were not selected without explicit organization predicates, while explicit-org history plus the candidate index dropped the scratch root-buffer shape from 40,839 to 426 hits; the unbounded assignment feed requires pagination/aggregation semantics before index design;
 5. add the reviewed approval policy to a corpus RLS catalog refresh only if it is later re-landed through proper channels.
 
 ## 7. Track R — corpus-wide RLS actor/context evaluation
@@ -182,7 +182,7 @@ Recommended order:
 
 1. keep the settlement scalar-initplan pilot separate from the recency-feed index patch;
 2. prepare canonical scalar policy templates for review using the exact R2-A settlement manifest in `rls-scalar-policy-pilot-design-2026-12-18.md`, not regex-rewritten SQL text;
-3. extend the pilot to performance read policies and high-multiplicity actor-isolation tables only after settlement/cloud evidence;
+3. extend the pilot to performance read policies and high-multiplicity actor-isolation tables only after settlement/cloud evidence; `equipment-recency-index-measurement-2026-12-18.md` makes `equipment_assignments`/`equipment_history_events` concrete expansion candidates, but not part of the first pilot;
 4. use `rls-overlap-adjudication-pack-2026-12-18.md` as the decision-ready input when sending the `escrow_accounts` exact duplicate and `equipment_units` narrower/broader overlap to Security/CTO for truth-table adjudication before any policy consolidation;
 5. consider corpus-wide generated migration only after SELECT and write-check matrices pass in cloud validation.
 
@@ -197,6 +197,8 @@ Do not weaken RLS, disable forced RLS, broaden system access, hardcode deploymen
 | corpus-wide RLS scalar-template rollout | large-scan query time/buffers on settlement, performance, evidence, purchase, and floor-deferral surfaces | exact SELECT/write truth tables; no planner regression; no mutable actor authority | only after settlement pilot proof; use generated/reviewed templates, never blind regex rewriting |
 | RLS overlap adjudication/consolidation | duplicate policy evaluation on escrow/equipment reads | Security/CTO-approved truth tables; no accidental expansion or restriction of contractor visibility | decision matrix now published in `rls-overlap-adjudication-pack-2026-12-18.md`; escrow exact duplicate may be semantics-preserving after canonical-spelling selection, while equipment requires an explicit terminal/historical-assignment decision |
 | `/settlements` query consolidation | residual route responseEnd p50/p95 and total DB work | identical rows/content; no permission regression; pool utilization | adopt only if material residual improvement without hiding or multiplying database work |
+| equipment history explicit-org + recency index | exact history-feed execution time/buffers and planner index selection | identical row hash; history insert amplification; no RLS weakening | scratch explicit-org/index probe reduced root shared hits 40,839→426 with matching row hash; adopt only after cloud validation and write-cost measurement, never as an index-only patch |
+| equipment assignment feed structural redesign | assignment-feed rows scanned/returned, execution time/buffers, page semantic correctness | active-assignment counts and table contents remain correct; no blind limit | unbounded feed remained table-sized even with explicit org/index; requires pagination/aggregation semantics before index design |
 | approval correlation index | correlated-subquery execution time/buffers | approval insert write cost; planner stability | adopt if selected by planner and write cost bounded |
 | freight detail btree batch | detail-statement query time/buffers | freight insert/update cost | adopt if planner uses index at scale |
 | escrow reversal/posting btree batch | reversal lookup time/buffers | append-only write amplification | adopt as low-risk if planner use confirmed |

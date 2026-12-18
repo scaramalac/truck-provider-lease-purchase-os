@@ -202,7 +202,9 @@ These are post-freeze measurement/design items only; none is part of the `/settl
 - initial package retry and generated-document slug lookups are covered by the reviewed unique btrees;
 - lifecycle-supplement assembly history is a real but low-volume measurement-gated gap if re-landed;
 - the settlement-dispute lifecycle validation is covered by primary-key lookup;
-- independently of the violation episode, the equipment page's pre-existing organization/time recency feeds remain a canonical-chain measurement candidate.
+- independently of the violation episode, the equipment page's pre-existing organization/time recency feeds are now measured in `lane-evidence/latency-optimizer/equipment-recency-index-measurement-2026-12-18.md`.
+
+The equipment measurement changes the static gap interpretation: org/time indexes alone were not selected because the application SQL lacks explicit organization equality predicates and RLS supplies organization visibility through an actor-dependent OR. The strongest bounded candidate is therefore not an index-only patch; it is a row-equivalent history-query explicit-organization rewrite plus validation of `(organization_id,occurred_at desc)`. The unbounded assignment feed is primarily a product-semantics/pagination problem, not an indexable recency-feed problem.
 
 The review does not ratify the freeze violation, reopen product surfaces, or update corpus RLS counts for restored-away content.
 
