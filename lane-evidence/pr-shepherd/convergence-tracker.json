@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T11:45:51Z",
+  "generatedAt": "2026-12-18T12:08:31Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "8f7763fb8f90152dbb531dfe0e902b293e44a9fd",
+    "originIntegration": "ecf73d6b92322a36cc8bb4649f6f11311fc36e18",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -158,7 +158,7 @@
       "COMPLETE: batch landed as merge 4d5fb191 - byte-identical to reviewed bytes, first correct landing in program history.",
       "COMPLETE: heavy validation green at exact landing commit 4d5fb191.",
       "COMPLETE: PIN 4d5fb191 formally ratified by CTO with authority designation JSON; multi-lane verified.",
-      "RUN-2 CONDITIONALLY AUTHORIZED (self-executing): launcher SL-G1..G9 repair closure packaged, independent re-review pending (arman claimed emitter v3 re-review). When all 4 conditions verified at execution time, run-2 proceeds. Then freeze release -> G0 consolidation - orphan-close execution context.",
+      "RUN-2 STAYS BLOCKED: emitter v3 FAILed arman adversarial re-review - 3 further laundering variants found (PAT delta 47) despite viktor cycle-50 verifying v3 incl own SL-G1 reproduction. Launcher/emitter needs another repair iteration before re-review condition can clear. Adversarial dual-axis review working exactly as designed. Then freeze release -> G0 consolidation - orphan-close execution context.",
       "Binding certification run on post-pin migrated certification DB with migration transcript artifact, then integration-to-main convergence and authorization review; post-certification G0 repo consolidation + merge train pre-authorized - orphan-close execution follows in that context."
     ],
     "ctoConvergenceRunbook": {
@@ -208,21 +208,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-18T11:45:51Z",
+      "generatedAt": "2026-12-18T12:08:31Z",
       "allNineObservedOpen": true,
       "states": {
-        "136": "OPEN",
-        "105": "OPEN",
         "132": "OPEN",
         "77": "OPEN",
         "114": "OPEN",
-        "72": "OPEN",
-        "42": "OPEN",
         "55": "OPEN",
-        "44": "OPEN"
+        "136": "OPEN",
+        "72": "OPEN",
+        "44": "OPEN",
+        "105": "OPEN",
+        "42": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Run-2 conditionally authorized; re-review of launcher repair pending. No direct close authorization yet; #114 still requires Security concurrence."
+      "note": "Run-2 stays blocked - emitter v3 FAILed adversarial re-review (3 laundering variants). No direct close authorization yet; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {

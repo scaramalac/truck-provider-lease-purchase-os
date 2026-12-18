@@ -197,3 +197,7 @@ Status: active high watch. Viktor verified launcher machinery 10/10 but arman se
 ## 2026-12-18T11:45:51Z — run-2 CONDITIONALLY AUTHORIZED: self-executing conditions, findings stand permanently
 
 Status: active high watch. CTO adjudicated run-1 A1/A2/A3 findings - stand permanently as honest negative evidence, attributed to unhardened machinery. Run-2 conditionally authorized: 4 self-executing conditions incl launcher re-review PASS (repair packaged, re-review pending) and first autocrlf machine-witness production. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T12:08:31Z — emitter v3 FAILed adversarial re-review: 3 laundering variants; run-2 stays blocked
+
+Status: active high watch. Arman adversarial re-review found 3 further laundering variants in emitter v3 (PAT delta 47) despite viktor verification. Run-2 condition 1 cannot clear until another repair iteration + fresh PASS. Adversarial machinery working as designed. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
