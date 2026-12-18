@@ -1,0 +1,70 @@
+{
+ "artifactType": "server-launcher-attestation",
+ "schemaVersion": 1,
+ "syntheticDevelopmentEvidenceOnly": true,
+ "productionAuthorization": false,
+ "generatedAt": "2026-12-18T12:28:42.753Z",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "server": {
+  "pid": 20764,
+  "host": "127.0.0.1",
+  "port": 3110,
+  "baseUrl": "http://127.0.0.1:3110",
+  "spawnedAt": "2026-12-18T09:33:48.545Z",
+  "commandLine": "\"node\"   \"C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\.bin\\\\..\\next\\dist\\bin\\next\" start -p 3110 -H 127.0.0.1",
+  "readinessStatusAtLaunch": 200,
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "serverLogPath": "probe-live-server.log"
+ },
+ "spawnEnvironmentEvidence": {
+  "constructionMethod": "probe fixture shaped like launcher output",
+  "controlledKeysPresentInParentEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledKeysPresentInSpawnEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledAbsenceByConstruction": true,
+  "operatorSetEnvKeys": [],
+  "operatorSetEnvValuesRedacted": true
+ },
+ "negativeStartupProbes": {
+  "executedAt": "2026-12-18T09:32:48.545Z",
+  "executor": "probe fixture matrix",
+  "exitCode": 0,
+  "probes": [
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   }
+  ],
+  "outputTail": "fixture matrix only — emitter validation under test",
+  "allPassed": true
+ }
+}
