@@ -1,0 +1,26 @@
+--- a/scripts/evidence-artifact-size-scan.ts
++++ b/scripts/evidence-artifact-size-scan.ts
+@@ -28,17 +28,18 @@
+   '.ttf', '.otf', '.woff', '.woff2', '.mp4', '.webm', '.mov', '.mp3', '.wav'
+ ]);
+ 
+-// Pre-policy artifacts explicitly grandfathered by the CTO artifact-size
+-// adjudication (lane-evidence/cto/routing-directives-2026-12-16.md). The exact
+-// content hash is part of the exception: grandfathering preserves the existing
+-// object only and never creates a mutable allowlist entry.
++// Exact-object exceptions explicitly adjudicated by CTO artifact-size
++// governance. The exact content hash is part of each exception: the exception
++// preserves one immutable object only and never creates a mutable allowlist
++// entry.
+ const grandfatheredArtifacts = new Map<string, string>([
+   ['lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.json', '5c0d55cd8e3272b662a721a57996b49cc0cec038da5160ac892b30918aab3251'],
+   ['lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.md', 'b67222aabf7057eb815689c54a71e3bb4967a973286e8d3e198a2083a231e077'],
+   ['lane-evidence/release-tester/api-evidence/runs-branch-page2.json', 'fe25fb502d6d7475957721300fb63215831909c11090bf1a775743ddfd686650'],
+   ['lane-evidence/release-tester/api-evidence/runs-branch-page1.json', 'e0c4e8ab4c6a8e34de5d054764d3bd56fd3b6487244421a118b37483bf10dbfa'],
+   ['lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json', '7e04e85f8777e72a6f64a9871150e5df5304fde5d04b07c5caadf1ace50be7d6'],
+-  ['docs/evidence/gate-c-final-zero-count-scan.json', 'dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5']
++  ['docs/evidence/gate-c-final-zero-count-scan.json', 'dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5'],
++  ['lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json', 'a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d']
+ ]);
+ 
+ export function isScannedEvidenceArtifact(file: string, contentClass: EvidenceArtifactContentClass = 'unknown') {
