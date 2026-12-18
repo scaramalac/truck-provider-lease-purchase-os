@@ -1592,3 +1592,7 @@
 - WARNING: `noe` entered idle (was active), age 21m, last activity 2026-12-18T16:56:51.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T17:23:51.473Z
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-18T17:02:05.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `pluto` entered idle (was active), age 23m, last activity 2026-12-18T17:00:27.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
