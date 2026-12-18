@@ -2597,14 +2597,22 @@ function scanBatchCandidateState(ref) {
   const gmr3CapabilityInventoryGap = readFileAt(ref, 'lane-evidence/ci-doctor/gmr3-exact-corpus-design-gap-capability-inventory-2026-12-18.md') || '';
   const gmr3CapabilityInventoryGapOpen = gmr3CapabilityInventoryGap.includes('capability policy is not finite enough') && gmr3CapabilityInventoryGap.includes('Object.setPrototypeOf') && gmr3CapabilityInventoryGap.includes('process.env') && gmr3CapabilityInventoryGap.includes('Proxy');
   const gmr3PreimplementationHold = readFileAt(ref, 'lane-evidence/noe/code-health-gmr3-preimplementation-hold-request-2026-12-18.md') || '';
-  if (gmr3PreimplementationHold.includes('do not publish immutable auditor v3 bytes yet') && gmr3PreimplementationHold.includes('Hold at design clarification')) positive('batch-gmr3-implementation-held-before-one-cycle-spend', 'Noe explicitly instructed Code Health to hold immutable GM-R3 auditor-v3 bytes pending specification adjudication, reducing the risk of wasting the single implementation cycle on known design gaps', {
+  const gmr3ImplementationHandoffPath = 'lane-evidence/code-health/gmr3-v3/gmr3-v3-implementation-handoff-2026-12-18.md';
+  const gmr3ImplementationHandoff = readFileAt(ref, gmr3ImplementationHandoffPath) || '';
+  const gmr3ImplementationPublished = gmr3ImplementationHandoff.includes('This is the single implementation cycle') && gmr3ImplementationHandoff.includes('gmr3-arrangement-helper-compensating-audit-v3.mjs') && gmr3ImplementationHandoff.includes('65 controls pass');
+  const gmr3PreimplementationHoldRequested = gmr3PreimplementationHold.includes('do not publish immutable auditor v3 bytes yet') && gmr3PreimplementationHold.includes('Hold at design clarification');
+  if (gmr3PreimplementationHoldRequested && !gmr3ImplementationPublished) positive('batch-gmr3-implementation-held-before-one-cycle-spend', 'Noe explicitly instructed Code Health to hold immutable GM-R3 auditor-v3 bytes pending specification adjudication, reducing the risk of wasting the single implementation cycle on known design gaps', {
     hold: 'lane-evidence/noe/code-health-gmr3-preimplementation-hold-request-2026-12-18.md',
     boundary: 'coordination request only, not a CTO ruling; does not affect primary staging composition'
+  });
+  if (gmr3ImplementationPublished) positive('batch-gmr3-one-cycle-implementation-package-published', 'Code Health published the GM-R3 exact-corpus auditor-v3 one-cycle implementation package with immutable artifact inventory, LF-exact hashes, reference/post-batch machine outputs, and 65/65 control results', {
+    handoff: gmr3ImplementationHandoffPath,
+    boundary: 'implementer evidence only; not Pluto probing, independent non-implementer review, CTO adjudication of preimplementation amendments, or GM-R3 certification'
   });
   const gmr3PreimplementationBrief = readFileAt(ref, 'lane-evidence/pluto/gmr3-preimplementation-adjudication-brief-2026-12-18.md') || '';
   const gmr3PreimplementationCtoRequest = readFileAt(ref, 'lane-evidence/noe/cto-gmr3-preimplementation-adjudication-request-2026-12-18.md') || '';
   const gmr3PreimplementationBriefPublished = gmr3PreimplementationBrief.includes('Finite approved dependency registry') && gmr3PreimplementationBrief.includes('Allowed:** direct `Object.entries(...)`') && gmr3PreimplementationBrief.includes('Review-count clarification') && gmr3PreimplementationBrief.includes('No auditor implementation');
-  if (gmr3PreimplementationBriefPublished) positive('batch-gmr3-preimplementation-adjudication-brief-published', 'Pluto consolidated the GM-R3 pre-implementation dependency-registry/capability-policy amendment and review-count clarification into exact CTO decision support before immutable auditor-v3 implementation bytes are spent', {
+  if (gmr3PreimplementationBriefPublished) positive('batch-gmr3-preimplementation-adjudication-brief-published', 'Pluto consolidated the GM-R3 pre-implementation dependency-registry/capability-policy amendment and review-count clarification into exact CTO decision support for the one-cycle implementation', {
     brief: 'lane-evidence/pluto/gmr3-preimplementation-adjudication-brief-2026-12-18.md',
     ctoRequest: gmr3PreimplementationCtoRequest.includes('CTO disposition before Code Health spends its one implementation cycle') ? 'lane-evidence/noe/cto-gmr3-preimplementation-adjudication-request-2026-12-18.md' : null,
     boundary: 'decision support/escalation only; no CTO amendment is implied, no implementation is authorized, and landed-batch bytes are unaffected'
@@ -2688,6 +2696,28 @@ function scanBatchCandidateState(ref) {
   const ctoDocs = listFilesAt(ref, 'lane-evidence/cto')
     .filter((file) => file.endsWith('.md'))
     .map((file) => ({ file, text: readFileAt(ref, file) || '' }));
+
+  const gmr3PreimplementationCtoDisposition = ctoDocs.find((doc) => /GM-R3/i.test(doc.text) && /pre[- ]implementation/i.test(doc.text) && /ratif|amend|reject/i.test(doc.text));
+  if (gmr3ImplementationPublished && gmr3PreimplementationCtoRequest.includes('CTO disposition before Code Health spends its one implementation cycle') && !gmr3PreimplementationCtoDisposition) upsertFinding({
+    id: 'AW-GMR3-IMPLEMENTATION-PUBLISHED-WITH-PREIMPLEMENTATION-ADJUDICATION-PENDING',
+    class: 'process-integrity', severity: 'high', status: 'tracked-adjudication-required',
+    title: 'GM-R3 one-cycle implementation is published while the requested preimplementation specification adjudication still lacks explicit CTO disposition',
+    owner: 'CTO / Pluto / Code Health / independent GM-R3 reviewers', refs: { integration: ref },
+    evidence: {
+      originalAuthorization: 'lane-evidence/cto/gmr3-validator-v3-scope-rulings-2026-12-18.md',
+      conditionalHold: 'lane-evidence/noe/code-health-gmr3-preimplementation-hold-request-2026-12-18.md',
+      ctoDecisionRequest: 'lane-evidence/noe/cto-gmr3-preimplementation-adjudication-request-2026-12-18.md',
+      implementation: gmr3ImplementationHandoffPath,
+      proceduralPosture: 'the original CTO ruling did authorize one implementation cycle, so this is not treated as an automatic unauthorized landing; the unresolved question is whether the cycle is valid as written, voided/held by the later request, or reviewable only under amended acceptance scope',
+      implementationClaimsRelevantToRequestedAmendments: ['finite dependency closure is machine-bound in output', 'Object capability surface is restricted to direct Object.entries shape with other Object statics prohibited', 'pluto probe plus one independent lane are described as the two required reviews'],
+      oneCycleRisk: 'the CTO ruling allows exactly one implementation+review cycle; if acceptance scope is adjudicated only after review starts, a material FAIL may permanently burn the redesign path'
+    },
+    recommendedAction: 'Before Pluto/independent review reliance is treated as certification evidence, CTO must expressly ratify/amend/reject the preimplementation amendments and state whether this published implementation cycle is valid, voided pre-review, or reviewable only under a narrowed/augmented acceptance specification.'
+  });
+  else if (gmr3ImplementationPublished && gmr3PreimplementationCtoDisposition) positive('batch-gmr3-preimplementation-scope-cto-disposition-published', 'CTO published an explicit GM-R3 preimplementation-scope disposition after the one-cycle implementation package appeared', {
+    ruling: gmr3PreimplementationCtoDisposition.file,
+    implementation: gmr3ImplementationHandoffPath
+  });
 
   const matrixV2Sha = ((matrixV2Response.match(/canonical LF blob sha256 `([0-9a-f]{64})`/) || [])[1]) || null;
   const matrixV2Present = Boolean(matrixV2Sha && matrixV2Response.includes('matrix-gmr3-v2.patch') && matrixV2Response.includes('Supersedes `matrix-gmr3-v1.patch`'));
@@ -4020,6 +4050,32 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
         pin: batchV2LandedMergeSha,
         boundary: 'independent verification does not itself resolve the explicit CTO procedural-ratification question or execute the binding run'
       });
+      const rcPinAnnouncementPath = 'lane-evidence/atlas/pin-selection-announcement-2026-12-18.md';
+      const rcPinAnnouncementCommitResult = git(['log', '-1', '--format=%cI', ref, '--', rcPinAnnouncementPath], { allowFailure: true });
+      const rcPinAnnouncementCommitTime = rcPinAnnouncementCommitResult.ok ? rcPinAnnouncementCommitResult.stdout.trim() : '';
+      const rcPinDeclaredTimeMatch = rcPinSelection.match(/\((\d{4}-\d{2}-\d{2}) ~(\d{2}:\d{2}) UTC\)/);
+      const rcPinDeclaredTime = rcPinDeclaredTimeMatch ? `${rcPinDeclaredTimeMatch[1]}T${rcPinDeclaredTimeMatch[2]}:00Z` : '';
+      const rcPinDeclaredFutureSkewMinutes = rcPinDeclaredTime && rcPinAnnouncementCommitTime ? (Date.parse(rcPinDeclaredTime) - Date.parse(rcPinAnnouncementCommitTime)) / 60000 : 0;
+      const rcPinTimingCorrection = listFilesAt(ref, 'lane-evidence/atlas').some((file) => /pin-selection.*(?:erratum|correction)|(?:erratum|correction).*pin-selection/i.test(file) && (readFileAt(ref, file) || '').includes('09:20') && /future|timestamp|commit time/i.test(readFileAt(ref, file) || ''));
+      if (rcPinDeclaredFutureSkewMinutes > 5 && !rcPinTimingCorrection) upsertFinding({
+        id: 'AW-RC-PIN-SELECTION-FUTURE-DATED-DECLARATION',
+        class: 'validation-evidence', severity: 'medium', status: 'active',
+        title: 'RC pin-selection record declares a selection time significantly after the commit time of the evidence artifact',
+        owner: 'Atlas / certification governance', refs: { integration: ref, pin: batchV2LandedMergeSha },
+        evidence: {
+          artifact: rcPinAnnouncementPath,
+          declaredApproximateTime: rcPinDeclaredTime,
+          firstCommitTime: rcPinAnnouncementCommitTime,
+          futureSkewMinutes: Math.round(rcPinDeclaredFutureSkewMinutes * 10) / 10,
+          whyItMatters: 'the pin record is certification evidence; timestamp integrity is part of provenance even though the mechanical pin properties are independently verified'
+        },
+        recommendedAction: 'Publish an additive erratum correcting the declaration time and restate that git commit time plus independent mechanical verification are authoritative. Do not rewrite the original evidence artifact or git history.'
+      });
+      else if (rcPinDeclaredFutureSkewMinutes > 5 && rcPinTimingCorrection) positive('batch-rc-pin-selection-time-erratum-published', 'an additive correction exists for the future-dated approximate time in the RC pin-selection record', {
+        artifact: rcPinAnnouncementPath,
+        declaredApproximateTime: rcPinDeclaredTime,
+        firstCommitTime: rcPinAnnouncementCommitTime
+      });
       const noePinProceduralAssessment = readFileAt(ref, 'lane-evidence/noe/pin-selection-procedural-assessment-and-cto-ratification-request-2026-12-18.md') || '';
       const ctoPinRatification = ctoDocs.find((doc) => doc.text.includes(batchV2LandedMergeSha) && /pin[^\n]{0,120}(ratified|stands|confirmed|correct)/i.test(doc.text) && !/ratification requested|requesting ratification/i.test(doc.text));
       const noePinRatificationRequested = noePinProceduralAssessment.includes('Ratify or correct the pin') && noePinProceduralAssessment.includes('visible tension') && noePinProceduralAssessment.includes(batchV2LandedMergeSha);
@@ -4040,6 +4096,41 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
         ruling: ctoPinRatification.file,
         pin: batchV2LandedMergeSha
       });
+      const rtPackRehearsal = readFileAt(ref, 'lane-evidence/release-tester/pack-collection-rehearsal-landed-4d5fb191-2026-12-18.md') || '';
+      const rtPackRehearsalExact = rtPackRehearsal.includes(batchV2LandedMergeSha) && rtPackRehearsal.includes('collector exit 0') && rtPackRehearsal.includes('zero registry-matrix drift findings') && rtPackRehearsal.includes('pass: 2') && rtPackRehearsal.includes('inconclusive: 29') && rtPackRehearsal.includes('fail: 1');
+      if (rtPackRehearsalExact) positive('batch-rc-exact-pack-rehearsal-fail-closed', 'Release Tester executed the exact-pack collect/emit/validate pipeline against the exact landed pin bytes with byte-exact canonical matrix input; machinery honestly failed closed on missing certification canon rather than waiving it', {
+        rehearsal: 'lane-evidence/release-tester/pack-collection-rehearsal-landed-4d5fb191-2026-12-18.md',
+        pin: batchV2LandedMergeSha,
+        outcomes: { pass: 2, inconclusive: 29, fail: 1 },
+        boundary: 'rehearsal-grade only: Windows/provenance-hazard host, rehearsal authority input, pre-ceremony timing; not binding certification evidence'
+      });
+      if (rtPackRehearsalExact) {
+        const laneEvidenceFiles = listFilesAt(ref, 'lane-evidence');
+        const machineReadableG24Disposition = laneEvidenceFiles.some((file) => /(?:rt[- ]?g24v[- ]?01|known[- ]?defect|disposition)/i.test(file) && /\.(?:json|ya?ml|ndjson)$/i.test(file) && (readFileAt(ref, file) || '').includes('RT-G24V-01') && /disposition/i.test(readFileAt(ref, file) || ''));
+        const separationAcceptanceCanon = laneEvidenceFiles.some((file) => /(?:extraction[- ]manifest|archive[- ]reference)/i.test(file) && /\.(?:json|ya?ml|ndjson)$/i.test(file) && /accept|manifest|archive/i.test(readFileAt(ref, file) || ''));
+        const artifactReadabilityRepair = laneEvidenceFiles.some((file) => /artifact[- ]readability|pack[- ]validator/i.test(file) && /repair|resolved|PASS/i.test(readFileAt(ref, file) || '') && /unreadable for independent recomputation/i.test(readFileAt(ref, file) || ''));
+        const missingCertificationInputs = [];
+        if (!machineReadableG24Disposition && rtPackRehearsal.includes('demands the RT-G24V-01 disposition record')) missingCertificationInputs.push('machine-readable RT-G24V-01 disposition record');
+        if (!separationAcceptanceCanon && rtPackRehearsal.includes('freeze-ceremony extraction manifest + archive reference canon that does not yet exist')) missingCertificationInputs.push('freeze-ceremony extraction manifest plus archive-reference acceptance canon');
+        if (!artifactReadabilityRepair && rtPackRehearsal.includes('unreadable for independent recomputation') && /honestly unresolved/i.test(rtPackRehearsal)) missingCertificationInputs.push('pack-validator artifact-readability repair (path semantics vs CRLF/hash mutation)');
+        if (missingCertificationInputs.length) upsertFinding({
+          id: 'AW-RC-EXACT-PACK-CERTIFICATION-INPUTS-MISSING',
+          class: 'validation-evidence', severity: 'high', status: 'tracked-validation-pending',
+          title: 'exact-pack rehearsal is machinery-green/fail-closed, but certification-blocking machine inputs are still missing',
+          owner: 'Release Tester / CTO / validation governance', refs: { integration: ref, pin: batchV2LandedMergeSha },
+          evidence: {
+            rehearsal: 'lane-evidence/release-tester/pack-collection-rehearsal-landed-4d5fb191-2026-12-18.md',
+            missingCertificationInputs,
+            positiveMachineryFacts: ['exact commit/tree binding verified by collector', 'zero registry-matrix drift findings', 'R9-R11 collision/cleanup/witness repair behavior exercised cleanly', 'validator refuses vacuous completion and honestly counts host-inconclusive probes as non-evidence'],
+            boundary: 'the single product-evidence-surface-separation FAIL is expected pre-ceremony canon-input absence, not evidence of a product-byte regression'
+          },
+          recommendedAction: 'Publish and adjudicate the missing machine-readable RT-G24V-01 disposition, freeze-ceremony extraction/archive acceptance canon, and artifact-readability repair before treating exact-pack validation as a certification gate. Binding execution must remain non-certifying until these inputs exist and are independently reviewed.'
+        });
+        else positive('batch-rc-exact-pack-certification-inputs-present', 'machine-readable inputs previously missing from exact-pack rehearsal are now present in lane-evidence canon', {
+          rehearsal: 'lane-evidence/release-tester/pack-collection-rehearsal-landed-4d5fb191-2026-12-18.md',
+          boundary: 'presence only; scanner does not assert correctness, independence, or final certification sufficiency'
+        });
+      }
     }
     else if (stagingV2LandingAuthorized && batchV2LandedRecord) upsertFinding({
       id: 'AW-BATCH-V2-LANDED-RECORD-SHAPE-MISMATCH',
