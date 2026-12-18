@@ -6,6 +6,19 @@ Prerequisite: re-pin selected per CTO re-pin-and-freeze-ruling-2026-12-17 (first
 
 ## 0. Environment
 ```bash
+# CRLF provenance precondition (pin-mandatory restriction, PAT delta37 / CTO
+# substitution ruling): binding evidence produced on a Windows host requires
+# VERIFIED autocrlf=input — CRLF-mutated artifacts are non-evidence. verify
+# BEFORE checkout; this host carries system-level autocrlf=true (observed
+# 2026-12-18), which mutates checkout bytes and invalidates provenance:
+test "$(git config core.autocrlf)" = "input" || {
+  echo "FATAL: core.autocrlf is not 'input' (got '$(git config core.autocrlf)')" >&2
+  echo "set repo-local BEFORE any checkout: git config core.autocrlf input" >&2
+  echo "(repo-local only — never global: sibling lanes share this host)" >&2
+  exit 2
+}
+# verification, not assumption: zero CR bytes in a sampled tracked text file
+git show HEAD:package.json | grep -qP '\r' && { echo "FATAL: CR bytes in repo blob sample — canon corruption"; exit 2; }
 # machine-local roots are explicit operator inputs — the generator carries no
 # host-specific paths (pluto 8025543b residual repair) and refuses without them
 export UAT_HOST_OUTPUT_ROOT=<machine-local output root outside repo>
@@ -30,6 +43,13 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs init \
 ```bash
 git fetch origin; git checkout $PIN
 git status --porcelain   # MUST be empty
+# CRLF working-tree verification (pin-mandatory provenance restriction): the
+# config check in step 0 is necessary but NOT sufficient — a working tree
+# checked out earlier under autocrlf=true keeps its CRLF bytes. if CR bytes
+# are present here, the checkout is provenance-contaminated: repair is a
+# FRESH clone with core.autocrlf=input configured before first checkout
+# (never a bulk-re normalize improvisation mid-run).
+grep -qP '\r' package.json && { echo "FATAL: CR bytes in checked-out working tree — provenance-contaminated; fresh-clone with autocrlf=input and restart"; exit 2; }
 # certification facts are MACHINE-WITNESSED (journal v2, pluto FM-R2): the
 # witness command computes the fact itself; operator entry is refused.
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
