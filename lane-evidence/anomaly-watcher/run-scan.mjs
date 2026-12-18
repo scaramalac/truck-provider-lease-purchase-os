@@ -2527,6 +2527,70 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         commitHint: posixRound2RepairSha,
         boundary: 'implementer evidence; the round-1 FAIL verdicts bind superseded pre-repair bytes and the designated final-bytes verification cycle on current bytes is the gate'
       });
+      const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
+      const armanRound2 = readFileAt(ref, armanRound2Path) || '';
+      const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
+      if (armanRound2Exact) positive('posix-round2-arman-scoped-fixture-pass-13of13-honest-scope', 'arman round-2 adversarial re-review PASSes both repaired dimensions at exact-shipped-function fixture level (13/13): mixed visible/invisible exact-tuple matrices refuse in both row orders, posix exact-case vs win32 folded anchor semantics verified with controlled platform objects — while explicitly declining to claim live Linux behavior, the 31/31 control reproduction, or binding acceptance', {
+        evidence: armanRound2Path,
+        emitterSha256: 'f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd',
+        bindsCurrentEmitter: currentHarnessHashes.emitter === 'f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd',
+        boundary: 'fixture-level verification only; the CTO-required single final-bytes LIVE Linux verification cycle remains the gate and now also covers journal+launcher witness machinery per the liveness directive D4'
+      });
+
+      const ctoLivenessPath = 'lane-evidence/cto/operator-liveness-escalation-2026-12-18.md';
+      const ctoLiveness = readFileAt(ref, ctoLivenessPath) || '';
+      const ctoLivenessExact = ctoLiveness.includes('operator liveness escalation') && ctoLiveness.includes('presumed asleep') && ctoLiveness.includes('unverified assumption, not machine evidence') && ctoLiveness.includes('2026-12-18T18:00Z') && ctoLiveness.includes('WIT-F1/F2/F3') && ctoLiveness.includes('pin all witness executables') && ctoLiveness.includes('emitter AND journal AND launcher bytes') && ctoLiveness.includes('No lane may represent run-2 as');
+      if (ctoLivenessExact) positive('cto-operator-liveness-directive-wit-repair-assignment-published', 'CTO operational directive: security-reviewer lane presumed dead (6+ hours silent, never read the assignment), wake attempt mandated with recorded evidence, operator transfer deadline 2026-12-18T18:00Z, WIT-F1/F2/F3 witness-git-trust input acknowledged as accident-class binding-run blocker — Atlas must pin all witness executables under explicitExe discipline and the single final-bytes verification cycle now covers emitter AND journal AND launcher bytes; D5 heartbeat discipline: no lane may represent run-2 as executing/imminent before operator machine-witnessed feasibility reproduction exists', {
+        ruling: ctoLivenessPath,
+        watcherNote: 'the verification-cycle-pending finding scope is expanded accordingly; scanner now enforces D5 heartbeat discipline and the 18:00Z transfer deadline'
+      });
+
+      upsertFinding({
+        id: 'AW-RC-WITNESS-MACHINERY-WIT-F1-F3-REPAIR-PENDING',
+        class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+        title: 'WIT-F1/F2/F3 witness-git-trust accident-class repair assigned: witness executables (git et al) must be pinned under explicitExe discipline; verification scope expanded to emitter+journal+launcher',
+        owner: 'Atlas / arman / CTO certification-machinery governance', refs: { integration: ref },
+        evidence: { directive: ctoLivenessExact ? ctoLivenessPath : null, armanInput: 'lane-evidence/arman witness git trust and dotenv critical input (c960a65d)', doctrine: 'accident-class machinery repair under standing doctrine; run-2 does not execute until arman passes the repaired witness machinery on final bytes' },
+        recommendedAction: 'Atlas pins all witness executables under explicitExe discipline; arman final-bytes verification covers emitter+journal+launcher. Any run-2 before that PASS is void without prejudice.'
+      });
+
+      const operatorSignalFiles = listFilesAt(ref, 'lane-evidence/security-reviewer').filter((file) => file.endsWith('.md'));
+      const latestOperatorSignal = operatorSignalFiles.map((file) => lastCommitTimeSeconds(ref, file)).filter(Boolean).sort((a, b) => b - a)[0] || null;
+      const transferDeadlineEpoch = Date.parse('2026-12-18T18:00:00Z') / 1000;
+      const nowEpoch = Math.floor(Date.now() / 1000);
+      const operatorFeasibilityRepro = listFilesAt(ref, 'lane-evidence/security-reviewer').some((file) => {
+        const text = readFileAt(ref, file) || '';
+        return /feasibility/i.test(text) && /machine-witnessed/i.test(text) && /linux/i.test(text) && /HTTP 200|rc=0|rc 0/i.test(text);
+      });
+      if (ctoLivenessExact && !operatorFeasibilityRepro) upsertFinding({
+        id: 'AW-PROCESS-OPERATOR-LIVENESS-DEAD-LANE-CRITICAL-PATH',
+        class: 'process-integrity', severity: 'high', status: latestOperatorSignal && latestOperatorSignal > Date.parse('2026-12-18T15:05:00Z') / 1000 ? 'tracked-active-repair' : 'active',
+        title: 'binding run-2 operator lane is dead or silent — critical path blocked on a lane that may never have read its assignment; transfer deadline enforcement pending',
+        owner: 'watchdog/noe wake duty / CTO / security-reviewer', refs: { integration: ref },
+        evidence: { directive: ctoLivenessExact ? ctoLivenessPath : null, latestOperatorSignalAt: latestOperatorSignal ? new Date(latestOperatorSignal * 1000).toISOString() : null, transferDeadline: '2026-12-18T18:00:00Z', deadlinePassed: nowEpoch > transferDeadlineEpoch, ctoFact: 'no feasibility-reproduction artifact from the operator host exists in canon — executing/imminent heartbeat language is unverified assumption' },
+        recommendedAction: 'Wake must be recorded in lane-evidence within one cycle; absent signal by 18:00Z the assignment transfers by default per noe capability inventory with backfill doctrine. Scanner tracks both.'
+      });
+
+      if (ctoLivenessExact) {
+        const livenessTime = lastCommitTimeSeconds(ref, ctoLivenessPath);
+        const prematureImminent = [];
+        for (const dir of listFilesAt(ref, 'lane-evidence')) {
+          if (!dir.endsWith('.md') || !/heartbeat|status/i.test(dir)) continue;
+          const t = lastCommitTimeSeconds(ref, dir);
+          if (!livenessTime || !t || t <= livenessTime) continue;
+          if (dir.startsWith('lane-evidence/cto/') || dir.startsWith('lane-evidence/anomaly-watcher/')) continue;
+          const text = readFileAt(ref, dir) || '';
+          if (/run-?2.{0,40}(imminent|executing)|(?:imminent|executing).{0,40}run-?2/i.test(text) && !/blocked|not executing|cannot|premature|no lane may|discipline|IN PROGRESS until/i.test(text)) prematureImminent.push(dir);
+        }
+        if (prematureImminent.length) upsertFinding({
+          id: 'AW-PROCESS-RUN2-D5-HEARTBEAT-DISCIPLINE-VIOLATION',
+          class: 'process-integrity', severity: 'high', status: 'active',
+          title: 'post-directive heartbeats represent run-2 as imminent/executing without operator machine-witnessed feasibility reproduction — D5 discipline violation',
+          owner: 'reporting lanes / CTO process enforcement', refs: { integration: ref },
+          evidence: { files: prematureImminent.slice(0, 8), directive: ctoLivenessPath, d5: 'report IN PROGRESS until the designated artifact exists' },
+          recommendedAction: 'Lanes must correct heartbeat language to IN PROGRESS; unverified-assumption status language corrupts fleet coordination state exactly as the premature-unblocked cascade did.'
+        });
+      }
       const armanPosixVerdicts = [];
       for (const file of listFilesAt(ref, 'lane-evidence/arman')) {
         if (!/posix|linux/i.test(file) || !file.endsWith('.md')) continue;
