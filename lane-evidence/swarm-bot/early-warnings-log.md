@@ -1572,3 +1572,14 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-18T16:46:40.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-18T16:46:42.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-18T17:12:12.755Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-18T16:50:36.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-18T16:51:25.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-18T16:51:08.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-18T16:48:21.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-18T16:50:34.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-18T16:51:29.000Z; assignment: Independent wave verification; note stale heavy-green caveat
