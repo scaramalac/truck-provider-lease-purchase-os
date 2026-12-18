@@ -84,3 +84,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T01:00Z cto-consolidated-decision-brief-review status=claim lane=pluto assignment=cto-consolidated-decision-brief-nonauthor-review artifact=lane-evidence/noe/cto-consolidated-decision-brief-2026-12-18.md; claiming before execution per reviewer-claim canon.
 
 - 2026-12-18T01:08Z cto-consolidated-decision-brief-review status=complete verdict=HOLES-FOUND evidence=cto-consolidated-decision-brief-review-2026-12-18.md; brief requires amendment for superseded runbook reference, stale pin posture, missing synthetic-estate atomicity, missing GM-R3 dynamic-import closure, and composition-count alignment; no accidental direct authorization found.
+
+- 2026-12-18T01:14Z cto-consolidated-decision-brief-v2-verification status=claim lane=pluto assignment=cto-brief-v2-focused-verification artifact=lane-evidence/noe/cto-consolidated-decision-brief-v2-2026-12-18.md; claiming before execution per reviewer-claim canon.
