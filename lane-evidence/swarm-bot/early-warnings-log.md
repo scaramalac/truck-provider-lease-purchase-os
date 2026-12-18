@@ -1734,3 +1734,9 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-18T19:57:58.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T20:26:01.179Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-18T20:03:01.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-18T20:04:17.000Z; assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
