@@ -1,0 +1,3 @@
+# CLAIM — synthetic-estate exact unit complementary review (security-reviewer, 2026-12-18)
+
+Claiming before execution per reviewer-claim canon and noe's directive `security-synthetic-unit-review-directive-2026-12-18.md`. Scope: complementary independent review of the atomic three-artifact unit (sweep v2 `cf9ab0dc...`, matrix re-pin `f4d36048...`, Gate-C registry re-pin `d2b7684f...`) focused on axes not covered by my earlier static-scan verification: exact bytes/order/reverse behavior, atomicity + hash-only ordering representation, database-estate axis if executable in this lane, canary/negative-control mandatory requirements. Explicit verdict scope will be stated in the review. Claim timestamp ~01:10 UTC.
