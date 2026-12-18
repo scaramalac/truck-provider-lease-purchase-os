@@ -1752,3 +1752,7 @@
 
 ## 2026-12-18T20:43:39.275Z
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T20:49:07.454Z
+- WARNING: `cto` entered idle (was active), age 25m, last activity 2026-12-18T20:23:57.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-18T20:28:26.000Z; assignment: unknown

@@ -1,12 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-18T20:43:39.275Z)
+# SWARM BOT early warnings — current (2026-12-18T20:49:07.454Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 3h 46m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
-| critical | pluto | dead | 3h 43m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| warning | security-reviewer | idle | 1h 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | cto | idle | 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
+| critical | noe | dead | 3h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-18T20:28:26.000Z |
+| critical | pluto | dead | 3h 48m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| warning | security-reviewer | idle | 1h 33m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
