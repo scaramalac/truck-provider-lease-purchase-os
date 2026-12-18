@@ -1105,3 +1105,10 @@
 - WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-18T10:35:33.000Z; assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-18T10:37:50.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-18T11:03:44.472Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-18T10:42:13.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-18T10:43:17.000Z; assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-18T10:42:49.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
