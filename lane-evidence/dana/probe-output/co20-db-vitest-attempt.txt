@@ -1,0 +1,935 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ❯ tests/unit/evidence-approval-primitives.test.ts (8 tests | 8 failed) 33ms
+   ❯ typed evidence and approval primitives (8)
+     × creates document-backed typed evidence and returns the original outcome for exact retry 18ms
+     × rejects changed input for a reused evidence key without a second row 2ms
+     × enforces document hash, scan state, typed metadata, and append-only evidence at the database layer 2ms
+     × enforces approval lifecycle ordering, actor independence, high-impact evidence, correction lineage, and idempotent retry 2ms
+     × treats approval keys as operation-scoped across lifecycle stages and permits non-circular evidence verification 2ms
+     × accepts contractor-authored evidence only from the bound active contractor user context 1ms
+     × isolates contractor evidence reads and writes across contractors 1ms
+     × binds management evidence and approval attribution to the authenticated database actor context 1ms
+ ❯ tests/unit/rob-validation-guards-2.test.ts (21 tests | 21 failed) 159ms
+   ❯ validation guards — tier 1+2 sweep across files (19)
+     × fixture setup 19ms
+     × ancillary: charge event reversed period redirects (23514) 59ms
+     × ancillary: financial event invalid type redirects (23514) 7ms
+     × ancillary: insurance coverage out-of-enum scenario percent redirects (23514) 6ms
+     × governance: non-uuid control id redirects (22P02) 5ms
+     × governance: non-uuid workflow instance id redirects (22P02) 5ms
+     × governance: bad deadline timestamp redirects (22007) 3ms
+     × supplemental: invalid ifta event type redirects (23514) 4ms
+     × supplemental: non-uuid relocation task id redirects (22P02) 4ms
+     × settlements: bad freight date format redirects (22007) 4ms
+     × settlements: reversed draft period redirects (23514) 4ms
+     × lifecycle: reversed compliance dates redirect (23514) 3ms
+     × lifecycle: nonexistent contractor redirects instead of 23503 3ms
+     × launch-gates: non-uuid evidence id redirects (22P02) 4ms
+     × launch-gates: missing evidence uuid redirects instead of throw 3ms
+     × documents: non-uuid contractor id redirects (22P02) 4ms
+     × performance: non-real target date redirects (22007) 3ms
+     × escrow: reversed reconciliation period redirects (23514) 3ms
+     × escrow: non-uuid transaction id redirects (22P02) 4ms
+   × supplemental: relocation status reactivation is fail-closed because Indiana is not used 4ms
+   × supplemental: relocation evidence population is fail-closed because Indiana is not used 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > creates document-backed typed evidence and returns the original outcome for exact retry
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:75:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/29]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > rejects changed input for a reused evidence key without a second row
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:94:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/29]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > enforces document hash, scan state, typed metadata, and append-only evidence at the database layer
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:109:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/29]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > enforces approval lifecycle ordering, actor independence, high-impact evidence, correction lineage, and idempotent retry
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:146:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/29]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > treats approval keys as operation-scoped across lifecycle stages and permits non-circular evidence verification
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:222:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/29]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > accepts contractor-authored evidence only from the bound active contractor user context
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:287:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/29]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > isolates contractor evidence reads and writes across contractors
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:327:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/29]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > binds management evidence and approval attribution to the authenticated database actor context
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:376:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > fixture setup
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/rob-validation-guards-2.test.ts:75:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > ancillary: charge event reversed period redirects (23514)
+AssertionError: expected [Function] to throw error including 'redirect:/ancillary-revenue?error=inv…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/ancillary-revenue?error=invalid-charge-period
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:93:9
+     91|       electionId: ZERO_UUID, serviceDate: '2026-12-10', periodStart: '…
+     92|       contractorChargeCents: '10000', quantity: '1'
+     93|     }))).rejects.toThrow('redirect:/ancillary-revenue?error=invalid-ch…
+       |         ^
+     94|   });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > ancillary: financial event invalid type redirects (23514)
+AssertionError: expected [Function] to throw error including 'redirect:/ancillary-revenue?error=inv…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/ancillary-revenue?error=invalid-financial-event-type
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:99:9
+     97|     await expect(recordAncillaryFinancialEventAction(form({
+     98|       chargeEventId: ZERO_UUID, eventType: 'bogus_type', amountCents: …
+     99|     }))).rejects.toThrow('redirect:/ancillary-revenue?error=invalid-fi…
+       |         ^
+    100|   });
+    101|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > ancillary: insurance coverage out-of-enum scenario percent redirects (23514)
+AssertionError: expected [Function] to throw error including 'redirect:/ancillary-revenue?error=inv…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/ancillary-revenue?error=invalid-compensation-scenario-percent
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:106:9
+    104|       electionId: ZERO_UUID, coverageType: 'other_supplemental', compe…
+    105|       compensationClassification: 'unapproved_modeling', insurerApprov…
+    106|     }))).rejects.toThrow('redirect:/ancillary-revenue?error=invalid-co…
+       |         ^
+    107|   });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > governance: non-uuid control id redirects (22P02)
+AssertionError: expected [Function] to throw error including 'redirect:/compliance?governance_error…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/compliance?governance_error=control-not-found
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:112:9
+    110|     await expect(updateGovernanceControlAction(form({
+    111|       controlId: 'not-a-uuid', implementationStatus: 'implemented', ve…
+    112|     }))).rejects.toThrow('redirect:/compliance?governance_error=contro…
+       |         ^
+    113|   });
+    114|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > governance: non-uuid workflow instance id redirects (22P02)
+AssertionError: expected [Function] to throw error including 'redirect:/compliance?workflow_error=n…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/compliance?workflow_error=not-found
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:118:9
+    116|     await expect(updateWorkflowInstanceAction(form({
+    117|       workflowInstanceId: 'not-a-uuid', status: 'completed', eventNote…
+    118|     }))).rejects.toThrow('redirect:/compliance?workflow_error=not-foun…
+       |         ^
+    119|   });
+    120|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > governance: bad deadline timestamp redirects (22007)
+AssertionError: expected [Function] to throw error including 'redirect:/compliance?workflow_error=i…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/compliance?workflow_error=invalid-deadline
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:124:9
+    122|     await expect(createWorkflowInstanceAction(form({
+    123|       workflowDefinitionId: ZERO_UUID, triggerDescription: 'x', deadli…
+    124|     }))).rejects.toThrow('redirect:/compliance?workflow_error=invalid-…
+       |         ^
+    125|   });
+    126|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > supplemental: invalid ifta event type redirects (23514)
+AssertionError: expected [Function] to throw error including 'redirect:/compliance?supplemental_err…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/compliance?supplemental_error=invalid-ifta-event-type
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:130:9
+    128|     await expect(recordIftaComplianceEventAction(form({
+    129|       iftaEnrollmentId: ZERO_UUID, eventType: 'bogus_type'
+    130|     }))).rejects.toThrow('redirect:/compliance?supplemental_error=inva…
+       |         ^
+    131|   });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > supplemental: non-uuid relocation task id redirects (22P02)
+AssertionError: expected [Function] to throw error including 'redirect:/compliance?supplemental_err…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/compliance?supplemental_error=relocation-task-not-found
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:136:9
+    134|     await expect(updateRelocationTaskAction(form({
+    135|       relocationTaskId: 'not-a-uuid', status: 'open', completionNotes:…
+    136|     }))).rejects.toThrow('redirect:/compliance?supplemental_error=relo…
+       |         ^
+    137|   });
+    138|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > settlements: bad freight date format redirects (22007)
+AssertionError: expected [Function] to throw error including 'redirect:/settlements?error=invalid-f…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/settlements?error=invalid-freight-date
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:142:9
+    140|     await expect(createFreightTransactionAction(form({
+    141|       contractorId: ZERO_UUID, externalRecordId: 'x', freightDate: 'la…
+    142|     }))).rejects.toThrow('redirect:/settlements?error=invalid-freight-…
+       |         ^
+    143|   });
+    144|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > settlements: reversed draft period redirects (23514)
+AssertionError: expected [Function] to throw error including 'redirect:/settlements?error=invalid-s…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/settlements?error=invalid-settlement-period
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:148:9
+    146|     await expect(createSettlementDraftAction(form({
+    147|       contractorId: ZERO_UUID, contractInstanceId: ZERO_UUID, periodSt…
+    148|     }))).rejects.toThrow('redirect:/settlements?error=invalid-settleme…
+       |         ^
+    149|   });
+    150|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > lifecycle: reversed compliance dates redirect (23514)
+AssertionError: expected [Function] to throw error including 'redirect:/contractors?error=invalid-c…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/contractors?error=invalid-compliance-dates
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:154:9
+    152|     await expect(upsertComplianceRecordAction(form({
+    153|       contractorId: ZERO_UUID, recordType: 'insurance', effectiveDate:…
+    154|     }))).rejects.toThrow('redirect:/contractors?error=invalid-complian…
+       |         ^
+    155|   });
+    156|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > lifecycle: nonexistent contractor redirects instead of 23503
+AssertionError: expected [Function] to throw error including 'redirect:/contractors?error=contracto…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/contractors?error=contractor-not-found
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:160:9
+    158|     await expect(upsertComplianceRecordAction(form({
+    159|       contractorId: ZERO_UUID, recordType: 'insurance', effectiveDate:…
+    160|     }))).rejects.toThrow('redirect:/contractors?error=contractor-not-f…
+       |         ^
+    161|   });
+    162|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > launch-gates: non-uuid evidence id redirects (22P02)
+AssertionError: expected [Function] to throw error including 'redirect:/compliance?error=evidence-d…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/compliance?error=evidence-document-not-found
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:166:9
+    164|     await expect(submitLaunchGateApprovalAction(form({
+    165|       domain: 'legal', launchGateId: ZERO_UUID, evidenceDocumentId: 'n…
+    166|     }))).rejects.toThrow('redirect:/compliance?error=evidence-document…
+       |         ^
+    167|   });
+    168|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > launch-gates: missing evidence uuid redirects instead of throw
+AssertionError: expected [Function] to throw error including 'redirect:/compliance?error=evidence-d…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/compliance?error=evidence-document-not-found
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:172:9
+    170|     await expect(submitLaunchGateApprovalAction(form({
+    171|       domain: 'legal', launchGateId: ZERO_UUID, evidenceDocumentId: ZE…
+    172|     }))).rejects.toThrow('redirect:/compliance?error=evidence-document…
+       |         ^
+    173|   });
+    174|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > documents: non-uuid contractor id redirects (22P02)
+AssertionError: expected [Function] to throw error including 'redirect:/legal-documents?error=inval…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/legal-documents?error=invalid-contractor-id
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:178:9
+    176|     await expect(uploadDocumentAction(form({
+    177|       contractorId: 'not-a-uuid', classification: 'internal', idempote…
+    178|     }))).rejects.toThrow('redirect:/legal-documents?error=invalid-cont…
+       |         ^
+    179|   });
+    180|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > performance: non-real target date redirects (22007)
+AssertionError: expected [Function] to throw error including 'redirect:/performance?error=invalid-t…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/performance?error=invalid-target-date
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:186:9
+    184|       identifiedIssue: 'x'.repeat(12), evidenceSummary: 'y'.repeat(12)…
+    185|       agreedCorrectiveAction: 'z'.repeat(12), targetCompletionDate: '2…
+    186|     }))).rejects.toThrow('redirect:/performance?error=invalid-target-d…
+       |         ^
+    187|   });
+    188|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > escrow: reversed reconciliation period redirects (23514)
+AssertionError: expected [Function] to throw error including 'redirect:/escrow-reserves?error=inval…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/escrow-reserves?error=invalid-reconciliation-period
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:192:9
+    190|     await expect(reconcileEscrowAction(form({
+    191|       periodStart: '2026-12-10', periodEnd: '2026-01-01'
+    192|     }))).rejects.toThrow('redirect:/escrow-reserves?error=invalid-reco…
+       |         ^
+    193|   });
+    194|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > validation guards — tier 1+2 sweep across files > escrow: non-uuid transaction id redirects (22P02)
+AssertionError: expected [Function] to throw error including 'redirect:/escrow-reserves?error=trans…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/escrow-reserves?error=transaction-not-found
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:198:9
+    196|     await expect(reverseEscrowTransactionAction(form({
+    197|       transactionId: 'not-a-uuid'
+    198|     }))).rejects.toThrow('redirect:/escrow-reserves?error=transaction-…
+       |         ^
+    199|   });
+    200| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > supplemental: relocation status reactivation is fail-closed because Indiana is not used
+AssertionError: expected [Function] to throw error including 'redirect:/compliance?supplemental_err…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/compliance?supplemental_error=relocation-not-used-illinois-permanent
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:205:7
+    203|   await expect(updateRelocationTaskAction(form({
+    204|     relocationTaskId: ZERO_UUID, status: 'in_progress', completionNote…
+    205|   }))).rejects.toThrow('redirect:/compliance?supplemental_error=reloca…
+       |       ^
+    206| });
+    207|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/29]⎯
+
+ FAIL  tests/unit/rob-validation-guards-2.test.ts > supplemental: relocation evidence population is fail-closed because Indiana is not used
+AssertionError: expected [Function] to throw error including 'redirect:/compliance?supplemental_err…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- redirect:/compliance?supplemental_error=relocation-not-used-illinois-permanent
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/rob-validation-guards-2.test.ts:211:7
+    209|   await expect(updateRelocationTaskAction(form({
+    210|     relocationTaskId: ZERO_UUID, status: 'not_applicable', completionN…
+    211|   }))).rejects.toThrow('redirect:/compliance?supplemental_error=reloca…
+       |       ^
+    212| });
+    213|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/29]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  29 failed (29)
+   Start at  04:15:10
+   Duration  1.95s (import 50%, transform 41%, tests 8%, worker 1%)
+
