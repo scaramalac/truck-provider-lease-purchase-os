@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-18T12:18:34.496Z)
+# SWARM BOT early warnings — current (2026-12-18T12:23:46.395Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T11:45:04.000Z |
-| warning | noe | idle | 39m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T11:39:05.000Z |
-| critical | pluto | dead | 2h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
-| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-18T11:57:56.000Z |
-| critical | security-reviewer | dead | 2h 11m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
-| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-18T11:57:10.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-18T12:02:23.000Z |
+| warning | cto | idle | 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T11:45:04.000Z |
+| warning | data-analyst | idle | 23m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-18T12:00:10.000Z |
+| warning | noe | idle | 44m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T11:39:05.000Z |
+| critical | pluto | dead | 2h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T12:02:07.000Z |
+| critical | security-reviewer | dead | 2h 16m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T12:01:44.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state

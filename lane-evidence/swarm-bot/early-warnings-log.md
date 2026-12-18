@@ -1207,3 +1207,11 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-18T11:57:56.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-18T11:57:10.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-18T12:23:46.395Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-18T12:02:23.000Z; assignment: Merge-train regression watch
+- WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-18T12:00:10.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-18T12:02:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-18T12:01:44.000Z; assignment: Independent wave verification; note stale heavy-green caveat
