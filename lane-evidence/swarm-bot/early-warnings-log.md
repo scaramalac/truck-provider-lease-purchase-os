@@ -1300,3 +1300,9 @@
 
 ## 2026-12-18T13:33:14.255Z
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-18T13:12:52.000Z; assignment: CO baseline/provisional report corrections
+
+## 2026-12-18T13:38:28.264Z
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-18T13:16:08.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-18T13:17:27.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-18T13:16:14.000Z; assignment: Independent wave verification; note stale heavy-green caveat
