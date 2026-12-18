@@ -1320,3 +1320,7 @@
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-18T13:33:38.000Z; assignment: Merge-train regression watch
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T13:33:58.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T13:59:36.691Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
