@@ -56,3 +56,4 @@
 - 08:48Z BATCH LANDED (merge 4d5fb191 — first correct landing in program history per pr-shepherd). Trigger 4 exact-sha CI verification ALL PASS by ariel incl. 4.5 interference-exclusion witnesses (CI-env level). Metric assistance not required — verification lanes covered protocol end-to-end. Triggers 5-6 (pin cut, binding-run artifacts) next. No metric routing.
 - 09:11Z RC PIN CUT, heavy green — binding run watch active fleet-side (arsen). Post-pin validation/drift scanning in progress. No metric routing. Lane idle-correct.
 - 09:33Z PIN RATIFIED — binding RC run executing at exact 4d5fb191; arman claimed binding witness review. GM-R3 v3 probe FAIL routed for CTO unsatisfiability adjudication. No metric routing. Lane idle-correct.
+- 09:55Z binding run HOLDING — environment-attestation structural gap is binding blocker; atlas emitter landed to close it, RT design input adjudication-ready. GM-R3 permanent restriction. No metric routing. Lane idle-correct.
