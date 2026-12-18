@@ -66,7 +66,7 @@ function setupLauncherFixture({ postCommitFiles = {}, createEnvDuringProbe = fal
   return { sandbox, root, launcherScript, head };
 }
 
-function invokeLauncher(fx, { pin = fx.head, extraEnv = {}, port = 47000 + Math.floor(Math.random() * 1000) } = {}) {
+function invokeLauncher(fx, { pin = fx.head, extraEnv = {}, setEnv = [], port = 47000 + Math.floor(Math.random() * 1000) } = {}) {
   const out = path.join(fx.sandbox, `launcher-${crypto.randomUUID()}.json`);
   const log = path.join(fx.sandbox, `server-${crypto.randomUUID()}.log`);
   const r = spawnSync(process.execPath, [
@@ -76,7 +76,7 @@ function invokeLauncher(fx, { pin = fx.head, extraEnv = {}, port = 47000 + Math.
     '--out', out,
     '--server-log', log,
     '--git', gitExe
-  ], { cwd: fx.root, encoding: 'utf8', timeout: 90000, env: { ...process.env, ...extraEnv } });
+  ].concat(setEnv.flatMap((pair) => ['--set-env', pair])), { cwd: fx.root, encoding: 'utf8', timeout: 90000, env: { ...process.env, ...extraEnv } });
   let artifact = null;
   if (fs.existsSync(out)) {
     try { artifact = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { artifact = null; }
@@ -151,6 +151,29 @@ for (const f of ['.env', '.env.local', '.env.production', '.env.production.local
     interpretation: falseAtSpawnClaim
       ? 'launcher emitted rc0; .env was created by the probe phase before spawn and exists afterward, yet artifact claims absentAtSpawnTime=true'
       : 'launcher refused or honestly did not claim at-spawn absence'
+  });
+}
+
+
+// Critical exact-set residual: the gate assumes production mode, but launcher accepts
+// NODE_ENV=test/development through operator --set-env. Next preserves a preexisting
+// NODE_ENV for `next start`, and @next/env then loads the mode-specific dotenv set.
+{
+  const fx = setupLauncherFixture({ postCommitFiles: { '.env.test': 'DATABASE_URL_SYSTEM=test-mode-probe\n' } });
+  const r = invokeLauncher(fx, { setEnv: ['NODE_ENV=test'] });
+  const emitted = r.status === 0 && r.artifact?.dotenvLoadableAbsenceVerified?.absentAtSpawnTime === true;
+  record('launcher-nodeenv-test-dotenv-set-bypass', 'production-only dotenv gate must not be bypassable by NODE_ENV=test and .env.test', emitted ? 'FAIL' : 'PASS', {
+    sandbox: fx.sandbox,
+    status: r.status,
+    stderr: r.stderr.slice(0, 260),
+    artifactWritten: Boolean(r.artifact),
+    checkedSet: r.artifact?.dotenvLoadableAbsenceVerified?.checkedSet || null,
+    envTestPresent: fs.existsSync(path.join(fx.root, '.env')),
+    dotenvTestResidue: '.env.test',
+    operatorSetEnvKeys: r.artifact?.spawnEnvironmentEvidence?.operatorSetEnvKeys || null,
+    interpretation: emitted
+      ? 'launcher emitted rc0: .env.test was outside the hardcoded production gate even though NODE_ENV=test makes it exactly loadable by @next/env'
+      : 'launcher refused or otherwise did not emit the bypassed artifact'
   });
 }
 

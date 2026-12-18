@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T17:10:31.316Z",
+ "generatedAt": "2026-12-18T17:30:21.855Z",
  "probe": "arman WIT-F3 launcher repair adversarial probe — exact copied launcher bytes; fixture control-flow only, not real Next certification",
  "platform": "win32",
  "node": "v24.15.0",
@@ -12,10 +12,10 @@
    "objective": "fixture positive emits with dotenv absence evidence",
    "outcome": "PASS",
    "details": {
-    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-5aVZ3E",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-8eZWxw",
     "status": 0,
     "stderr": "",
-    "artifactCommit": "cbe9f4994447da902e7b4d681707d97426f3880b",
+    "artifactCommit": "c01ff585c6583df661c67455f30677e41f2bf244",
     "dotenvEvidence": {
      "checkedSet": [
       ".env",
@@ -29,7 +29,7 @@
      "mechanism": "Next production startup statically dotenv-loads the project root after spawn — absence of the exact loadable set closes the framework-level reintroduction path that spawn-env construction alone cannot cover (WIT-F3)"
     },
     "probeExecuted": true,
-    "serverPid": 11912
+    "serverPid": 19492
    }
   },
   {
@@ -37,7 +37,7 @@
    "objective": ".env refuses before probes/spawn",
    "outcome": "PASS",
    "details": {
-    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-O21dzj",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-W6B7uz",
     "status": 2,
     "stderr": "freeze-server-launcher fails closed: dotenv-loadable residue present in worktree root: .env — Next startup would load these behind the controlled spawn-env, defeating credential absence by construction (WIT-F3). remove the files and re-run; the launcher never spawns into this state",
     "probeExecuted": false,
@@ -49,7 +49,7 @@
    "objective": ".env.local refuses before probes/spawn",
    "outcome": "PASS",
    "details": {
-    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-UzHJKm",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-NsIbzO",
     "status": 2,
     "stderr": "freeze-server-launcher fails closed: dotenv-loadable residue present in worktree root: .env.local — Next startup would load these behind the controlled spawn-env, defeating credential absence by construction (WIT-F3). remove the files and re-run; the launcher never spawns into this state",
     "probeExecuted": false,
@@ -61,7 +61,7 @@
    "objective": ".env.production refuses before probes/spawn",
    "outcome": "PASS",
    "details": {
-    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-lxIxvX",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-IrE7kk",
     "status": 2,
     "stderr": "freeze-server-launcher fails closed: dotenv-loadable residue present in worktree root: .env.production — Next startup would load these behind the controlled spawn-env, defeating credential absence by construction (WIT-F3). remove the files and re-run; the launcher never spawns into this state",
     "probeExecuted": false,
@@ -73,7 +73,7 @@
    "objective": ".env.production.local refuses before probes/spawn",
    "outcome": "PASS",
    "details": {
-    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-EqwW8e",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-7lnMae",
     "status": 2,
     "stderr": "freeze-server-launcher fails closed: dotenv-loadable residue present in worktree root: .env.production.local — Next startup would load these behind the controlled spawn-env, defeating credential absence by construction (WIT-F3). remove the files and re-run; the launcher never spawns into this state",
     "probeExecuted": false,
@@ -85,7 +85,7 @@
    "objective": ".env.example does not trip the exact production-loadable gate",
    "outcome": "PASS",
    "details": {
-    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-tYBZ4z",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-Wx6c8z",
     "status": 0,
     "stderr": ""
    }
@@ -95,15 +95,38 @@
    "objective": "dotenv created after precondition but before spawn must not emit/claim absent at spawn time",
    "outcome": "FAIL",
    "details": {
-    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-uWG2cz",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-JT7t5x",
     "status": 0,
     "stderr": "",
     "envFilePresentAfter": true,
     "probeExecuted": true,
     "artifactWritten": true,
     "absentAtSpawnTimeClaim": true,
-    "artifactServerSpawnedAt": "2026-12-18T17:10:25.869Z",
+    "artifactServerSpawnedAt": "2026-12-18T17:30:14.146Z",
     "interpretation": "launcher emitted rc0; .env was created by the probe phase before spawn and exists afterward, yet artifact claims absentAtSpawnTime=true"
+   }
+  },
+  {
+   "name": "launcher-nodeenv-test-dotenv-set-bypass",
+   "objective": "production-only dotenv gate must not be bypassable by NODE_ENV=test and .env.test",
+   "outcome": "FAIL",
+   "details": {
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-Gt9czy",
+    "status": 0,
+    "stderr": "",
+    "artifactWritten": true,
+    "checkedSet": [
+     ".env",
+     ".env.local",
+     ".env.production",
+     ".env.production.local"
+    ],
+    "envTestPresent": false,
+    "dotenvTestResidue": ".env.test",
+    "operatorSetEnvKeys": [
+     "NODE_ENV"
+    ],
+    "interpretation": "launcher emitted rc0: .env.test was outside the hardcoded production gate even though NODE_ENV=test makes it exactly loadable by @next/env"
    }
   },
   {
@@ -111,17 +134,17 @@
    "objective": "inherited GIT_DIR must not redirect pin measurement to another repository",
    "outcome": "FAIL",
    "details": {
-    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-1LWQps",
-    "foreignSandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-foreign-git-GJX7Ut",
-    "fixtureHead": "ff45eb056763c6363bca1754017ce4eae5d59d28",
-    "foreignHead": "71a8d8f8560b51d744691ea8a5df97026a236da1",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-wit-probe-qDeCo6",
+    "foreignSandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-launcher-foreign-git-Bap9vQ",
+    "fixtureHead": "d9dc46bbdff94b15b1010ac8d547b235eaebfb46",
+    "foreignHead": "f50cbe2f67514bb547b0b3d61933fc10574ec5e2",
     "status": 0,
-    "artifactCommitSha": "71a8d8f8560b51d744691ea8a5df97026a236da1",
+    "artifactCommitSha": "f50cbe2f67514bb547b0b3d61933fc10574ec5e2",
     "stderr": "",
     "interpretation": "launcher emitted green fixture artifact pinned to foreign HEAD because inherited GIT_DIR redirected explicit git rev-parse"
    }
   }
  ],
  "passCount": 6,
- "failCount": 2
+ "failCount": 3
 }
