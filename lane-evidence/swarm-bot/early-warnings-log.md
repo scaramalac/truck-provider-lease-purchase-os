@@ -1315,3 +1315,8 @@
 
 ## 2026-12-18T13:48:59.721Z
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-18T13:28:50.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-18T13:54:10.229Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-18T13:33:38.000Z; assignment: Merge-train regression watch
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T13:33:58.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
