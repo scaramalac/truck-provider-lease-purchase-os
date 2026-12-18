@@ -67,6 +67,51 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
 #   node freeze-journal.mjs verify --file scratch/freeze-journal.json
 ```
 
+## 0b. LINUX execution form (CTO binding-host pivot f464c08c — mandatory for binding reliance)
+
+Binding execution is Linux-only. Windows-produced output is non-certifying by construction.
+The sequence below is IDENTICAL to the canonical checklist except for the platform
+substitutions enumerated here — every doctrine, witness, ordering, and fail-closed
+gate applies unchanged.
+
+### Platform substitutions (exact)
+
+```bash
+# inspection executables — explicit, sha256-pinnable paths; resolve ONCE and pin:
+export UAT_GIT_BIN=$(command -v git)          # typically /usr/bin/git
+export UAT_SS_BIN=$(command -v ss)            # iproute2 — typically /usr/bin/ss or /bin/ss
+export UAT_PSQL_BIN=$(command -v psql)        # postgres client — host or docker-provided
+# each must be a real file; the emitter/launcher sha256-pin them into provenance.
+ls -la "$UAT_GIT_BIN" "$UAT_SS_BIN" "$UAT_PSQL_BIN" || { echo "FATAL: inspection executable missing"; exit 2; }
+
+# launcher invocation — same arguments, posix git path:
+node lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs   --pin $PIN --port 3110 --out scratch/server-launcher-attestation.json   --server-log scratch/server-rc.log   --set-env APP_ENV=test   --git "$UAT_GIT_BIN"
+
+# emitter invocation — posix socket-inspection executable REPLACES --powershell:
+node lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs   --pin $PIN --launcher-attestation scratch/server-launcher-attestation.json   --out scratch/environment-attestation.json   --git "$UAT_GIT_BIN"   --ss "$UAT_SS_BIN"
+# posix measurement chain (PD-1/PD-2 repaired, controls EA-C26/27): socket ownership
+# is tuple-exact per-line ss parsing — the listener's local address must exactly equal
+# the attested host; wrong-family/wildcard listeners never satisfy. process creation
+# time derives from /proc/<pid>/stat field 22 + /proc/stat btime — the symmetric
+# V4-F1 binding is mandatory on posix exactly as on win32; unmeasurable = fail closed.
+
+# CRLF/autocrlf class: does not exist on Linux (LF-native). the autocrlf machine
+# witness (A4.3) still executes — it machine-records platform + effective config +
+# zero-CR scan honestly; the evidence field certifies the class is structurally absent,
+# never operator-asserted.
+```
+
+### Provisioning notes (Linux)
+
+- disposable postgres: docker postgres:16 on loopback OR host cluster — either is
+  conforming IF the db is created fresh for the run (db-absent/db-present machine
+  witnesses unchanged) and trust auth is loopback-only. record the provisioning
+  mechanism verbatim in the journal.
+- `chmod` caveat: none — no Windows file-attribute classes exist.
+- the host must have NO controlled credentials in its ambient shell environment
+  beyond what the launcher's construction handles — the launcher builds the spawn
+  env key-by-key regardless, but operator shell hygiene remains diligence evidence.
+
 ## 1. Exact-pin checkout + cleanliness (machine witnesses — never self-entered)
 ```bash
 git fetch origin; git checkout $PIN
