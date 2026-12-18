@@ -177,3 +177,7 @@ Status: active high watch. CTO formally ratified pin with authority designation 
 ## 2026-12-18T09:51:35Z — GM-R3 permanent restriction; binding run HOLDING on attestation emitter absence
 
 Status: active high watch. CTO closed GM-R3 construction class unsatisfiable - restriction permanent in pin record. CIG-004 certification-immaterial. Binding run HOLDING at member production: environment-attestation emitter absent, disposition required. Live watch: all nine orphan PRs OPEN. No close authorization yet. No PRs closed or merged by this lane.
+
+## 2026-12-18T10:15:13Z — first binding run COMPLETE with honest FAIL 49; re-run requirements consolidated
+
+Status: active high watch. Binding run 2b470085 executed end-to-end at pin - honest validator FAIL 49 enumerated incl hallucinated-fixture catch. Machinery working as designed. Re-run requirements consolidated; defect dispositions next. Live watch: all nine orphan PRs OPEN. No close authorization yet. No PRs closed or merged by this lane.
