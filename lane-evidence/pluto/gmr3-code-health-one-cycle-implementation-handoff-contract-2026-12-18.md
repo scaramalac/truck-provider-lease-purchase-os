@@ -1,15 +1,17 @@
 # PLUTO — GM-R3 Code Health one-cycle implementation handoff contract (2026-12-18)
 
-Status: evidence-only implementation handoff contract. **This document does not implement auditor v3, prepare patch bytes, authorize integration landing, include anything in the primary batch, certify GM-R3, or resolve OBS-1.** It records the strict handoff requirements implied by the CTO ruling relayed through Noe: exact-corpus restricted redesign approved for one cycle; Code Health implements; Pluto probes; one independent non-implementer lane reviews; no product-surface construction enters the primary batch; failure becomes a permanent restriction.
+Status: evidence-only implementation handoff contract. **This document does not implement auditor v3, prepare patch bytes, authorize integration landing, include anything in the primary batch, certify GM-R3, or resolve OBS-1.** It records the strict handoff requirements implied by the exact CTO ruling artifact: exact-corpus restricted redesign approved for one cycle; Code Health implements; Pluto probes; one independent non-implementer lane reviews; no product-surface construction enters the primary batch; failure becomes a permanent restriction.
 
 ## 1. Authoritative design inputs
 
 | input | sha256 | role |
 |---|---:|---|
+| `lane-evidence/cto/gmr3-validator-v3-scope-rulings-2026-12-18.md` | `c966db04da73d53d6c8802f02771b50a5aaebe7d5e95447d4f667392c283595e` | exact CTO ruling: one-cycle exact-corpus redesign approval and role assignment |
 | `lane-evidence/pluto/gmr3-exact-corpus-restricted-redesign-specification-2026-12-18.md` | `7381be8adf4b87263c3b5a4f463554c284695932811f1b22f58d82b5d2129067` | controlling restricted design specification |
 | `lane-evidence/noe/gmr3-pin-producer-rationale-corroboration-2026-12-18.md` | `71cf7127a5b29a43d7c2fce20650391935213f7249f2965a0e1c45b3894097c5` | independent producer-rationale corroboration for current exact corpus shape |
 | `lane-evidence/pluto/gmr3-exact-corpus-implementation-cost-risk-assessment-2026-12-18.md` | `63a431b00ab44ff21391d5d05715d4ffaa992c3cfa8234e4a1a4534f28f479e6` | cost/risk constraints and false-assurance warning |
 | `lane-evidence/pluto/cto-decision-package-index-v4-2026-12-18.md` | `c0515894b98ceed6ee26184ef661233a0dc3d7aac526c2d5b1054ceb9277c802` | current decision/evidence index, including unresolved OBS-1 posture |
+| `lane-evidence/noe/cto-obs1-decision-gap-2026-12-18.md` | `07194a121d1cdeb1e25917a7f317172a2bebde727a3cb4494c0607579fecb352` | separate open OBS-1 decision-gap evidence |
 
 If any input byte changes, this contract must be rehashed and re-evaluated before reliance.
 
