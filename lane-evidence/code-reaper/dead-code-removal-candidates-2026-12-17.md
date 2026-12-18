@@ -309,3 +309,9 @@ Bounded validation actually executed at exact post-batch base: forward/reverse a
 Provenance limitation: execution was on Windows Git Bash with `core.autocrlf=true` and worktree-CRLF source files. This is honest lane-level next-batch evidence, **not** pin/binding certification evidence under CTO CRLF ruling `c454b0b1`; canonical-LF or Linux reproduction remains desirable before controlled landing if required by the reviewer. No unit, e2e, DB-backed, build, scanner, or UAT test was executed or claimed.
 
 Original CR-DC-007 is superseded for post-batch use. CR-DC-007R remains a staged patch only and is not landing authorization.
+
+## Provenance clarification applicable to earlier detached validations (2026-12-18T09:13Z)
+
+The detached validations for CR-DC-001 through CR-DC-008 were executed in the same Windows Git Bash verification environment now explicitly documented for CR-DC-007R: `core.autocrlf=true`, with index-LF product blobs materialized as worktree-CRLF text files. Those reports did not claim pin, binding-run, or certification evidence, but they also did not state this provenance limitation. This clarification now applies to them: they are lane-level next-batch candidate validations only, and CRLF-mutated working-tree outputs must not be cited as heavy-validation or binding-run machine evidence under CTO ruling `c454b0b1`. Canonical-LF or Linux reproduction remains desirable before controlled landing if certification-grade provenance is required.
+
+This clarification does not assert that the earlier typecheck/ESLint outcomes are wrong; it bounds their evidentiary class honestly. Mechanical patch generation/applicability checks that compared exact Git blob bytes remain exact-Git-object evidence rather than CRLF working-tree evidence.
