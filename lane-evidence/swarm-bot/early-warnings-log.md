@@ -1631,3 +1631,11 @@
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-18T17:36:54.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-18T17:36:49.000Z; assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T18:06:46.262Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-18T17:46:05.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-18T17:44:28.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-18T17:45:15.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-18T17:45:18.000Z; assignment: Independent wave verification; note stale heavy-green caveat
