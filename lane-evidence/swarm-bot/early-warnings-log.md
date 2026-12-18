@@ -1097,3 +1097,6 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `noe` entered idle (was active), age 23m, last activity 2026-12-18T10:24:21.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-18T10:52:59.391Z
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-18T10:32:03.000Z; assignment: V5 conformance review
