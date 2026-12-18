@@ -76,3 +76,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T00:31Z batch-assembly-runbook-review status=claim lane=pluto assignment=batch-assembly-runbook-non-author-operational-review artifact=lane-evidence/noe/batch-assembly-runbook-2026-12-17.md; claiming before execution per reviewer-claim canon.
 
 - 2026-12-18T00:40Z batch-assembly-runbook-review status=complete verdict=HOLES-FOUND evidence=batch-assembly-runbook-review-2026-12-18.md; runbook requires current-state amendment for exact-base capture, count/order, validator-v3 replacement, GM-R3 design gate, byte-restore mechanics, staging lock/single-commit controls, and exact-SHA validation triggers.
+
+- 2026-12-18T00:47Z batch-assembly-runbook-v2-verification status=claim lane=pluto assignment=batch-assembly-runbook-v2-focused-verification artifact=lane-evidence/noe/batch-assembly-runbook-v2-2026-12-18.md; claiming before execution per reviewer-claim canon.
