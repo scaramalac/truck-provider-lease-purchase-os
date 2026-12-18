@@ -912,3 +912,8 @@
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-18T07:32:20.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-18T07:31:12.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-18T07:30:49.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-18T07:58:17.242Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-18T07:37:13.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first

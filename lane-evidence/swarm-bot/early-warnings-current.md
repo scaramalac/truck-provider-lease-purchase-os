@@ -1,13 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-18T07:53:05.213Z)
+# SWARM BOT early warnings — current (2026-12-18T07:58:17.242Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T07:09:36.000Z |
-| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-18T07:32:20.000Z |
-| warning | security-reviewer | idle | 21m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T07:31:12.000Z |
-| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-18T07:30:49.000Z |
+| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-18T07:37:13.000Z |
+| warning | cto | idle | 48m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T07:09:36.000Z |
+| warning | security-reviewer | idle | 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T07:31:12.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
