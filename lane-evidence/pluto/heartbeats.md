@@ -110,3 +110,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T02:24Z pin-restrictions-v3-status-amendment-assessment status=complete recommendation=no-v4-solely-for-settlement-status evidence=pin-restrictions-v3-status-amendment-assessment-2026-12-18.md; conservative language acceptable, batch v4/status rewrite at pin-time.
 
 - 2026-12-18T02:34Z validator-v3-complementary-reviewer-runbook status=complete evidence=validator-v3-complementary-axes-reviewer-runbook-2026-12-18.md; runbook only, no verdict or implementation/batch action.
+
+- 2026-12-18T02:45Z cto-decision-package-index status=complete evidence=cto-decision-package-index-2026-12-18.md; manifest only, no authorization, facts/recommendations separated pending Noe non-author review.
