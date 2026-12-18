@@ -90,3 +90,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T01:19Z cto-consolidated-decision-brief-v2-verification status=complete verdict=PASS evidence=cto-consolidated-decision-brief-v2-verification-2026-12-18.md artifact-sha256=a85de257dfeb48ab50e7d75c421cbadf0956795932854d94275b0d0896106193; B-1..B-5 closed without material new overstatement; no assembly/staging/landing/pin authorization.
 
 - 2026-12-18T01:28Z gmr3-exact-corpus-redesign-spec status=complete evidence=gmr3-exact-corpus-restricted-redesign-specification-2026-12-18.md; CTO-decision-ready specification only, no auditor v3 or implementation bytes, includes corpus binding, 10-pin schema, dynamic-import closure, controls, review criteria, drift invalidation, and no-general-soundness boundary.
+
+- 2026-12-18T01:36Z staging-artifact-inventory-schema status=complete evidence=staging-artifact-inventory-schema-specification-2026-12-18.md; schema/spec only, no tooling/staging, defines operation/file hashes, reverse cleanliness, unexpected files, canonical digest, and reviewer acceptance criteria.
