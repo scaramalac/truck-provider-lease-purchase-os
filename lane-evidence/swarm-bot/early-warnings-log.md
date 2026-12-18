@@ -1138,3 +1138,10 @@
 - WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-18T11:03:30.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-18T11:02:49.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-18T11:04:48.000Z; assignment: unknown
+
+## 2026-12-18T11:30:04.166Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- CRITICAL: `pluto` entered dead (was idle), age 2h 3m, last activity 2026-12-18T09:26:34.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-18T11:08:17.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
