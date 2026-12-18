@@ -4,7 +4,7 @@ Date: 2026-12-18 UTC
 Lane: software-factory / domain architecture
 Integration coordination branch: `devin/phase11-ancillary-election-consent`
 Off-integration candidate branch: `devin/g1-domain-contract-v02-hardening`
-Design commit: `7c951313fa08a1dac7e160847fbab44b185f1493`
+Design commit: `d7553b4851cdc45b3eda5e5752223d1823068517`
 Evidence posture: design-only, additive, off-integration; no implementation authorization
 
 ## 1. Canon inputs read before work
@@ -16,7 +16,7 @@ Software-factory resynced integration canon and read, at minimum:
 - CTO `lane-evidence-additivity-clarification-2026-12-18.md`;
 - CTO batch/staging posture through the Release Tester staging-v2 authorization;
 - Compliance `contract-generation-remediation-spec-2026-12-16.md`;
-- Compliance `g1-ds3-v06-hardening-canon-review-2026-12-18.md` and its DS4/DS5 residual mapping;
+- Compliance `g1-ds3-v06-hardening-canon-review-2026-12-18.md` and Compliance `g1-ds3-v07-hardening-canon-review-2026-12-18.md`, including DS4/DS5 residual mapping and DS6-R1/DS6-R2;
 - QA `g1-apc-v07-machine-consumability-review-2026-12-18.md`, validator, and validation output;
 - product-engineer heartbeat/acknowledgement state, which remains paused and does not authorize product implementation.
 
@@ -36,7 +36,7 @@ QA's exact v0.7 machine-consumability review continued HOLD for two generation-s
 - **APC-V07-1:** extraction profile `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v1` was named but not pinned or embedded as a machine-readable exact artifact. There was no exact requirement inventory, stable requirement-ID assignment, anchor/ordinal/table-row assignment, byte-range/minimality rule, reference-selection closure, or compared-extraction population rule sufficient for two extractors to derive the same digest input;
 - **APC-V07-2:** contradiction rules were not machine-exact. No contradiction-rules artifact/policy existed, no controlled contradiction-class vocabulary was exact, predicates and outcome mappings were absent, and `contradictionCheckDigest` therefore had an exact container shape without reproducible semantic input population.
 
-v0.8 is a narrow corrective candidate for those two QA findings. It is not represented as the full coordinated DS4/DS5 successor and does not claim design adoption.
+v0.8 is a narrow corrective candidate for those two QA findings and the corresponding Compliance DS6-R1/DS6-R2 residuals. It is not represented as the full coordinated DS4/DS5 successor and does not claim design adoption.
 
 ## 3. v0.8 corrections made
 
@@ -51,7 +51,7 @@ The v0.8 candidate makes the following exact design corrections:
 7. extends `DesignStructuralExtraction` with exact `extractionProfileRef` and `contradictionRulesRef` fields;
 8. extends `DesignStructuralExtractionInput` with exact `extractionProfileIdentity` and `contradictionRulesIdentity`, so extraction digests bind artifact content identity rather than merely version labels;
 9. extends `DesignStructuralContradictionCheckInput` with exact `contradictionRulesIdentity`;
-10. the extraction profile embeds 1,644 exact inventory entries across the acceptance-probe contract, canonical grammar contract, source-envelope contract, canonical entity contract, snapshot resolver contract, exact reviewed domain-contract context, and exact reviewed implementation-plan context;
+10. the extraction profile embeds 1,670 exact inventory entries across the acceptance-probe contract, canonical grammar contract, source-envelope contract, canonical entity contract, snapshot resolver contract, exact reviewed domain-contract context, and exact reviewed implementation-plan context;
 11. each inventory entry carries stable requirement ID, artifact key, requirement class, section anchor, profile-assigned ordinal, nullable table-row key, byte basis, half-open byte range, extracted-byte SHA-256, source-line span, inventory form, and direct requirement-reference IDs;
 12. profile generation rules define authoritative embedded inventory use, byte-range selection, minimality, anchor/ordinal assignment, direct-only non-transitive reference closure, acyclic compared-extraction population, coverage boundary, and inventory succession;
 13. compared-extraction population is exact and acyclic: same-artifact/same-section inventory members whose requirement IDs are UTF-8 byte-wise strict predecessors, with no self-comparison and no undeclared transitive closure;
@@ -62,7 +62,9 @@ The v0.8 candidate makes the following exact design corrections:
 18. the coverage matrix advanced to `HS-PROBE-COVERAGE-2026-12-18.v6` under unchanged array-ordering schema `HS-PROBE-COVERAGE-SCHEMA-2`;
 19. fixture-case rows advanced to `HS-FIXTURE-CASE-2026-12-18.v6` because exact row identities bind the probe-contract version;
 20. new probe family `G1-DESIGN-EXTRACTION-DIGEST-PROFILE` was added with one positive row and seven negative rows covering wrong profile/rules digest, missing inventory entry, wrong anchor/ordinal/table-row/byte assignment, wrong direct-reference closure, wrong compared-extraction population, unregistered/missing contradiction class, and wrong contradiction-rules artifact digest;
-21. matrix cardinality advanced to 42 probe IDs and 98 rows: 42 positive rows and 56 negative rows.
+21. new probe family `G1-DESIGN-EXTRACTION-PROFILE-ARTIFACT-EXACTNESS` was added with positive and negative rows responsive to Compliance DS6-R1;
+22. new probe family `G1-CONTRADICTION-RULES-ARTIFACT-VOCABULARY` was added with positive and negative rows responsive to Compliance DS6-R2;
+23. matrix cardinality advanced to 44 probe IDs and 102 rows: 44 positive rows and 58 negative rows.
 
 ## 4. Exact v0.8 artifact identities
 
@@ -70,17 +72,17 @@ Canonical LF/git-blob SHA-256 values:
 
 | Artifact | Canonical LF SHA-256 | Bytes | Lines |
 |---|---|---:|---:|
-| `docs/HYBRID_OPERATING_MODEL_ACCEPTANCE_PROBE_CONTRACT.md` | `d10103e2b83c3fe3c723ad5168c436f9e2b918c6a18c7a9e4f994f68f7de195d` | 99,022 | 1,167 |
-| `docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json` | `7e9217da07fd6d913efb8129d56159325f5397ab1b058472a277430f8e454804` | 306,399 | 8,520 |
-| `docs/HYBRID_OPERATING_MODEL_DESIGN_EXTRACTION_PROFILE.json` | `b28b2e5f0a2c318d5545736ad6d4d8a0bbd08cff151b7523a550a4451219d881` | 1,149,348 | 29,780 |
+| `docs/HYBRID_OPERATING_MODEL_ACCEPTANCE_PROBE_CONTRACT.md` | `e037f803399ec2bf7013ea2e1d66b59dd1352e4ca4d0c9593fc3f282861df54a` | 103,804 | 1,215 |
+| `docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json` | `b94943d8434ff8a02ae5c2de5a39b0281556ebd4221f2e7c9825500f08e2713b` | 319,121 | 8,858 |
+| `docs/HYBRID_OPERATING_MODEL_DESIGN_EXTRACTION_PROFILE.json` | `89a76a4f81e27a0d349e0e7f0fcc3a27f6eb96a1503fe87c9cf6a6004a2351d9` | 1,167,914 | 30,248 |
 | `docs/HYBRID_OPERATING_MODEL_DESIGN_CONTRADICTION_RULES.json` | `39262a883c17394bf0334f18ddb8054015871f9ffec25fd8244c4d451e79f41f` | 18,317 | 407 |
 
 Canonical JSON identities under `HS-CANON-JSON-1`:
 
 | JSON artifact | Canonical JSON SHA-256 | Canonical bytes |
 |---|---|---:|
-| probe coverage matrix | `780fa6a48ad626ceb76cb3450dfab33aa6f5276c9dccefe91bfed8c845e98310` | 233,591 |
-| design extraction profile | `e961da33aad665305f8aa7fcffd41a82544f660e8b8d241228fbae014fa01c10` | 912,858 |
+| probe coverage matrix | `01e22e7cd7e08e7ff5816b5a790da2d4dd1f1c92443b69cd967c2cd247649327` | 243,403 |
+| design extraction profile | `eafb6ef93e71125f2fb68f1f77bc4870a03b8fd71c61ba4419c95cf1c192752a` | 927,706 |
 | design contradiction rules | `68b8308286d91f3fc50c83586ddb90729e5a1ebd2e9afce540ad16fcddee2ddf` | 15,026 |
 
 All four design artifacts are LF-only in the committed git blobs; each has zero CR bytes.
@@ -105,22 +107,22 @@ The exact Compliance-reviewed v0.3 domain-contract and implementation-plan bytes
 | Check | Result |
 |---|---|
 | Matrix parse/version/status/digest-algorithm checks | PASS |
-| Matrix LF digest recomputation | PASS — `7e9217da07fd6d913efb8129d56159325f5397ab1b058472a277430f8e454804` |
-| Matrix canonical JSON digest recomputation | PASS — `780fa6a48ad626ceb76cb3450dfab33aa6f5276c9dccefe91bfed8c845e98310` |
-| Extraction-profile LF digest recomputation | PASS — `b28b2e5f0a2c318d5545736ad6d4d8a0bbd08cff151b7523a550a4451219d881` |
-| Extraction-profile canonical JSON digest recomputation | PASS — `e961da33aad665305f8aa7fcffd41a82544f660e8b8d241228fbae014fa01c10` |
+| Matrix LF digest recomputation | PASS — `b94943d8434ff8a02ae5c2de5a39b0281556ebd4221f2e7c9825500f08e2713b` |
+| Matrix canonical JSON digest recomputation | PASS — `01e22e7cd7e08e7ff5816b5a790da2d4dd1f1c92443b69cd967c2cd247649327` |
+| Extraction-profile LF digest recomputation | PASS — `89a76a4f81e27a0d349e0e7f0fcc3a27f6eb96a1503fe87c9cf6a6004a2351d9` |
+| Extraction-profile canonical JSON digest recomputation | PASS — `eafb6ef93e71125f2fb68f1f77bc4870a03b8fd71c61ba4419c95cf1c192752a` |
 | Contradiction-rules LF digest recomputation | PASS — `39262a883c17394bf0334f18ddb8054015871f9ffec25fd8244c4d451e79f41f` |
 | Contradiction-rules canonical JSON digest recomputation | PASS — `68b8308286d91f3fc50c83586ddb90729e5a1ebd2e9afce540ad16fcddee2ddf` |
-| Acceptance-contract LF digest recomputation | PASS — `d10103e2b83c3fe3c723ad5168c436f9e2b918c6a18c7a9e4f994f68f7de195d` |
+| Acceptance-contract LF digest recomputation | PASS — `e037f803399ec2bf7013ea2e1d66b59dd1352e4ca4d0c9593fc3f282861df54a` |
 | LF-only committed blobs | PASS — zero CR bytes in the four design artifacts |
-| Probe/row coverage | PASS — 42 probe IDs, 98 rows, 42 positive rows, 56 negative rows, positive+negative coverage for every probe |
-| Contract/matrix probe identity closure | PASS — 42 contract probe headings exactly match 42 matrix probe IDs |
-| Row digest recomputation | PASS — 98/98 `fixtureCaseSpecDigest` values recompute from row-minus-digest objects |
-| Unique logical cases | PASS — 98 unique fixture cases and 98 unique fixture-case digests |
+| Probe/row coverage | PASS — 44 probe IDs, 102 rows, 44 positive rows, 58 negative rows, positive+negative coverage for every probe |
+| Contract/matrix probe identity closure | PASS — 44 contract probe headings exactly match 44 matrix probe IDs |
+| Row digest recomputation | PASS — 102/102 `fixtureCaseSpecDigest` values recompute from row-minus-digest objects |
+| Unique logical cases | PASS — 102 unique fixture cases and 102 unique fixture-case digests |
 | Canonical array ordering | PASS — top-level rows, schema controlled values, and all row-array fields canonical UTF-8 sorted |
 | Duplicate detection | PASS — zero duplicate row IDs, probe/case pairs, canonical set entries, fixture cases, fixture-case digests, requirement IDs, or contradiction class IDs |
 | Artifact/policy key closure | PASS — all row references resolve to matrix catalogs; every row pins `design_extraction_profile` and `design_contradiction_rules` |
-| Extraction-profile inventory integrity | PASS — 1,644 unique requirement IDs; coverage counts match every artifact inventory partition |
+| Extraction-profile inventory integrity | PASS — 1,670 unique requirement IDs; coverage counts match every artifact inventory partition |
 | Extraction-profile byte-range integrity | PASS — every inventory byte range is in bounds and every extracted-byte SHA-256 recomputes against canonical LF artifact bytes |
 | Extraction-profile reference integrity | PASS — all direct requirement-reference IDs resolve exactly and are canonically ordered |
 | Contradiction-rules integrity | PASS — class vocabulary exactly matches rule set, predicate kinds exactly match predicate-kind definitions, and outcome mappings are present for every rule |
@@ -128,9 +130,9 @@ The exact Compliance-reviewed v0.3 domain-contract and implementation-plan bytes
 | Exact v0.3 artifact preservation | PASS |
 | New exact negative rows | PASS — all seven extraction-profile/contradiction negative rows plus one positive row are present and digest-reproducible |
 | `git diff --check` | PASS |
-| frozen/product-surface probe | PASS — design commit touches only four `docs/HYBRID_OPERATING_MODEL_*` artifacts |
-| `npm run scan:secrets` | PASS — 2,312 tracked files before this evidence file; 2,313 files including this evidence file |
-| `npm run scan:host-paths` | PASS — 2,312 tracked files before this evidence file; 2,313 files including this evidence file |
+| frozen/product-surface probe | PASS — cumulative design commits touch only four `docs/HYBRID_OPERATING_MODEL_*` artifacts |
+| `npm run scan:secrets` | PASS — 2,313 tracked files including this evidence file |
+| `npm run scan:host-paths` | PASS — 2,313 tracked files including this evidence file |
 | `npm run typecheck` | PASS — `tsc --noEmit` exited 0 |
 
 ## 6. Explicit bootstrap limitation and non-closure scope
@@ -147,7 +149,7 @@ This v0.8 candidate does **not** claim to close all of Compliance DS4-R1 through
 - DS5-R4 evidence nullability/conditional audit-environment congruence;
 - the coordinated successor probe families `G1-PROBE-EVIDENCE-ARRAY-CANONICALITY`, `G1-PROBE-ARTIFACT-SUPERSESSION-BOUND`, `G1-PROBE-REQUIREMENT-COVERAGE-BINDING`, and `G1-PROBE-EVIDENCE-NULLABILITY-CONGRUENCE`.
 
-`G1-DESIGN-EXTRACTION-DIGEST-PROFILE` is added because it is intrinsic to the narrow APC-V07 corrective scope. The remaining coordinated probe families require deliberate Compliance/CTO/QA scope sequencing rather than unilateral closure claims.
+`G1-DESIGN-EXTRACTION-DIGEST-PROFILE`, `G1-DESIGN-EXTRACTION-PROFILE-ARTIFACT-EXACTNESS`, and `G1-CONTRADICTION-RULES-ARTIFACT-VOCABULARY` are added because they are intrinsic to the narrow APC-V07/DS6 corrective scope. The remaining coordinated probe families require deliberate Compliance/CTO/QA scope sequencing rather than unilateral closure claims.
 
 ## 7. Boundaries and requested disposition
 
@@ -164,4 +166,4 @@ This evidence does not claim:
 
 No `app/`, `lib/`, `db/`, `tests/`, `scripts/`, `docs/evidence/`, settlement, escrow, ledger, finance-engine, payroll, legal-generation, migration, adapter, or product-code files were changed.
 
-Software-factory requests exact-hash review of design commit `7c951313fa08a1dac7e160847fbab44b185f1493`, superseding the v0.7 acceptance/matrix pair for machine-consumability review. The candidate remains off-integration pending QA exact-hash machine-consumability disposition, CTO/architecture review, and Compliance exact-hash canon review.
+Software-factory requests exact-hash review of design commit `d7553b4851cdc45b3eda5e5752223d1823068517`, superseding the v0.7 acceptance/matrix pair for machine-consumability review. The candidate remains off-integration pending QA exact-hash machine-consumability disposition, CTO/architecture review, and Compliance exact-hash canon review.
