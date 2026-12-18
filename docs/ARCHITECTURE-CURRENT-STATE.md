@@ -185,7 +185,7 @@ Phase 11 adds a legal lifecycle architecture centered on:
 - executed-document and delivery records;
 - webhook intake, quarantine, reconciliation, and audit evidence.
 
-The provider boundary is real architecture, but the only operational provider is synthetic. Webhook validation uses exact-body HMAC verification, organization-scoped derived secrets, timestamp freshness controls, endpoint binding, body-size/rate controls, trusted-proxy rules, redacted quarantine retention, duplicate handling, and non-regressing status reconciliation. These controls do not constitute real vendor validation.
+The provider boundary is real architecture, but the only operational provider is synthetic. The synthetic adapter keeps provider envelope state in process-local memory rather than durable external state, so provider-dependent cancellation, completion marking, reconciliation, and signed-artifact retrieval are same-process nonproduction simulation behavior. Webhook validation uses exact-body HMAC verification, organization-scoped derived secrets, timestamp freshness controls, endpoint binding, body-size/rate controls, trusted-proxy rules, redacted quarantine retention, duplicate handling, and non-regressing status reconciliation. These controls do not constitute real vendor validation.
 
 Webhook evidence is not uniformly append-only: raw payload/header evidence is immutable while retained, processing state can advance, and expired unverified quarantined rows can be purged under retention controls. Embedded-session completion contains a sequential-signing-order guard for sequential envelopes, but that guard currently lacks dedicated positive or negative test coverage.
 
