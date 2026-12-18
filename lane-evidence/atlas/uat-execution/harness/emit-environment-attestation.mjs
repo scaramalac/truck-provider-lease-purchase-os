@@ -87,8 +87,21 @@ try { launcher = JSON.parse(launcherRaw); } catch { die('launcher attestation do
 if (launcher.artifactType !== 'server-launcher-attestation') die(`source artifactType '${launcher.artifactType}' is not server-launcher-attestation — forged or wrong-class source refused`);
 if (launcher.schemaVersion !== 1) die(`launcher attestation schemaVersion ${launcher.schemaVersion} unsupported`);
 if (launcher.commitSha !== args.pin) die(`launcher attestation commitSha ${launcher.commitSha || 'missing'} != pin — the server it describes was not launched at the exact pin`);
-if (launcher.toolProvenance && launcher.toolProvenance.git && launcher.toolProvenance.git.ambientPathFallback === true) {
-  die('launcher artifact was produced through ambient-PATH git — explicit-executable doctrine is end-to-end; degraded provenance refused unconditionally (SL-G5)');
+// SL-G5/V3-F2: launcher git provenance is MANDATORY and fully validated — absence,
+// ambient fallback, non-absolute paths, and malformed hashes all refuse. the
+// launcher's pin-establishment chain must be auditable end-to-end.
+if (!launcher.toolProvenance || typeof launcher.toolProvenance !== 'object') die('launcher artifact carries no toolProvenance — the pin-establishment chain is unauditable, refused unconditionally (V3-F2)');
+const gitProv = launcher.toolProvenance.git;
+if (!gitProv || typeof gitProv !== 'object') die('launcher toolProvenance.git missing — provenance incomplete (V3-F2)');
+if (gitProv.ambientPathFallback === true) die('launcher artifact was produced through ambient-PATH git — degraded provenance refused unconditionally (SL-G5)');
+if (typeof gitProv.path !== 'string' || (!path.isAbsolute(gitProv.path) && !/^[A-Za-z]:[\\/]/.test(gitProv.path))) die('launcher git provenance path missing or non-absolute — ambient-resolution shapes refused (V3-F2)');
+if (typeof gitProv.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(gitProv.sha256)) die('launcher git provenance sha256 missing or malformed — executable identity unverifiable (V3-F2)');
+// cross-measurement coherence: when the launcher-recorded git is the same path as
+// the emitter's explicit --git, the recorded hash MUST equal the live measurement —
+// transcription never substitutes for measurement in either direction.
+if (path.resolve(gitProv.path) === path.resolve(args.git)) {
+  const liveGitSha = crypto.createHash('sha256').update(fs.readFileSync(args.git)).digest('hex');
+  if (gitProv.sha256 !== liveGitSha) die('launcher-recorded git sha256 does not match the live executable at the same path — provenance transcription never substitutes for measurement (V3-F2)');
 }
 if (!launcher.server || typeof launcher.server !== 'object') die('launcher attestation carries no server block');
 const srv = launcher.server;
@@ -156,7 +169,7 @@ const probesMs = Date.parse(nsp.executedAt || '');
 if (!Number.isFinite(spawnedMs)) die('launcher server.spawnedAt unparseable — timestamp evidence malformed');
 if (!Number.isFinite(probesMs)) die('launcher negative-probe executedAt unparseable — probe timing evidence malformed');
 if (spawnedMs > nowMs + 60000) die('spawnedAt is in the future — clock-skew or forged timestamp refused');
-if (probesMs > spawnedMs + 60000) die('probe execution postdates server spawn — the probes must establish fail-closed startup BEFORE the binding server launches; ordering violation refused');
+if (probesMs > spawnedMs) die('probe execution completion postdates server spawn — the probes must establish fail-closed startup BEFORE the binding server launches; both timestamps are produced by the same launcher on the same host clock, no tolerance exists (V3-F3)');
 const ageMinutes = (nowMs - spawnedMs) / 60000;
 if (ageMinutes > maxAgeMinutes) die(`launcher artifact is ${ageMinutes.toFixed(1)} minutes old (limit ${maxAgeMinutes}) — stale launcher evidence is structurally reusable and never certifies a current server (SL-G9)`);
 
@@ -169,21 +182,14 @@ function psQuery(script) {
   if (r.status !== 0) return null;
   return (r.stdout || '').trim();
 }
-function windowsSocketOwnerPid(port) {
-  const out = psQuery(`Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalAddress -eq '127.0.0.1' -or $_.LocalAddress -eq '::1' } | Select-Object -First 1 -ExpandProperty OwningProcess`);
+function windowsSocketOwnerPid(port, host) {
+  // exact-address matching (residual-1): the listener must bind the EXACT host the
+  // launcher recorded — dual-stack loopback ambiguity is not evidence.
+  const exact = host === '[::1]' ? '::1' : host;
+  const out = psQuery(`Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalAddress -eq '${exact}' } | Select-Object -First 1 -ExpandProperty OwningProcess`);
   if (!out) return null;
   const pid = Number(out.split(/\r?\n/)[0].trim());
   return Number.isInteger(pid) && pid > 0 ? pid : null;
-}
-function windowsProcessTree() {
-  const out = psQuery("Get-CimInstance Win32_Process | ForEach-Object { $_.ProcessId.ToString() + '|' + $_.ParentProcessId.ToString() + '|' + $_.CommandLine }");
-  if (!out) return null;
-  const tree = new Map();
-  for (const line of out.split(/\r?\n/)) {
-    const [pid, ppid, ...rest] = line.split('|');
-    if (/^\d+$/.test(pid)) tree.set(Number(pid), { ppid: Number(ppid), cmdline: rest.join('|') });
-  }
-  return tree;
 }
 function posixSocketOwnerPid(port) {
   const r = spawnSync(args.ss, ['-ltnp', `sport = :${port}`], { encoding: 'utf8', timeout: 15000 });
@@ -191,37 +197,20 @@ function posixSocketOwnerPid(port) {
   const m = (r.stdout || '').match(/pid=(\d+)/);
   return m ? Number(m[1]) : null;
 }
-function posixProcessTree() {
-  const r = spawnSync('ps', ['-eo', 'pid,ppid,args'], { encoding: 'utf8', timeout: 15000 });
-  if (r.status !== 0) return null;
-  const tree = new Map();
-  for (const line of (r.stdout || '').split(/\r?\n/).slice(1)) {
-    const m = line.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/);
-    if (m) tree.set(Number(m[1]), { ppid: Number(m[2]), cmdline: m[3] });
-  }
-  return tree;
+const socketOwnerPid = process.platform === 'win32' ? windowsSocketOwnerPid(srv.port, srv.host) : posixSocketOwnerPid(srv.port);
+if (socketOwnerPid === null) die(`no loopback listener socket exists on ${srv.host}:${srv.port} — the recorded server does not own its claimed surface; attestation of a non-serving process never certifies`);
+// V3-F1: EXACT pid equality — the launcher spawns the server directly and records
+// child.pid; in this architecture the recorded pid IS the socket-owning process.
+// any family relaxation re-opens identity laundering: a shell-wrapper ancestor can
+// mutate the environment before spawning its child, so controlled absence in the
+// ancestor's spawn env proves nothing about the server actually serving readiness.
+if (socketOwnerPid !== srv.pid) {
+  die(`listener socket on ${srv.host}:${srv.port} is owned by pid ${socketOwnerPid}, not the launcher-recorded pid ${srv.pid} — exact-identity binding refused: readiness would come from a different process than the one whose environment is attested (SL-G1/V3-F1)`);
 }
-function descendantsOf(rootPid, tree) {
-  const result = new Set([rootPid]);
-  let grew = true;
-  while (grew) {
-    grew = false;
-    for (const [pid, node] of tree) {
-      if (!result.has(pid) && result.has(node.ppid)) { result.add(pid); grew = true; }
-    }
-  }
-  return result;
-}
-const socketOwnerPid = process.platform === 'win32' ? windowsSocketOwnerPid(srv.port) : posixSocketOwnerPid(srv.port);
-if (socketOwnerPid === null) die(`no loopback listener socket exists on port ${srv.port} — the recorded server does not own its claimed surface; attestation of a non-serving process never certifies`);
-const tree = process.platform === 'win32' ? windowsProcessTree() : posixProcessTree();
-if (!tree) die('process tree unmeasurable — identity corroboration impossible, fail closed');
-const serverFamily = descendantsOf(srv.pid, tree);
-if (!serverFamily.has(socketOwnerPid)) {
-  die(`listener socket on port ${srv.port} is owned by pid ${socketOwnerPid}, which is not the launcher-recorded pid ${srv.pid} or its descendant — identity-laundering class refused: readiness would come from a different process than the one whose environment is attested (SL-G1)`);
-}
-const ownerEntry = tree.get(socketOwnerPid);
-const liveCmdline = ownerEntry ? ownerEntry.cmdline : '';
+// corroborating command line of the socket owner — measured live for the exact process
+const liveCmdline = process.platform === 'win32'
+  ? (psQuery(`(Get-CimInstance Win32_Process -Filter "ProcessId=${socketOwnerPid}").CommandLine`) || '')
+  : (() => { try { return fs.readFileSync(`/proc/${socketOwnerPid}/cmdline`, 'utf8').replace(/\0/g, ' ').trim(); } catch { return ''; } })();
 if (!liveCmdline) die(`socket-owning pid ${socketOwnerPid} command line unreadable — corroboration incomplete, fail closed`);
 const cmdTokens = liveCmdline.split(/\s+/);
 const portFlagIndex = cmdTokens.findIndex((t) => t === '--port' || t === '-p');
@@ -233,8 +222,35 @@ if (!liveCmdline.includes('next') || !portTokenBinds) {
 if (!hostnameBinds) {
   die(`socket-owning pid ${socketOwnerPid} command line carries no explicit loopback --hostname token — wildcard/external listener surfaces never certify (SL-G repair 2)`);
 }
-if (!liveCmdline.includes(REPO.replace(/\//g, '\\')) && !liveCmdline.includes(REPO)) {
+// residual-2: path-boundary-aware checkout anchor — prefix lookalikes refuse
+// (C:\evidence-copy must not anchor C:\evidence)
+const repoVariants = [REPO.replace(/\//g, '\\'), REPO.replace(/\\/g, '/')].map((r) => r.toLowerCase().replace(/[\\/]+$/, ''));
+const cmdNorm = liveCmdline.toLowerCase();
+const anchored = repoVariants.some((rv) => {
+  let idx = cmdNorm.indexOf(rv);
+  while (idx !== -1) {
+    const after = cmdNorm.charAt(idx + rv.length);
+    if (after === '' || after === '\\' || after === '/' || after === '"' || after === "'" || after === ' ') return true;
+    idx = cmdNorm.indexOf(rv, idx + 1);
+  }
+  return false;
+});
+if (!anchored) {
   die(`socket-owning pid ${socketOwnerPid} command line is not anchored to this checkout — cross-checkout server surfaces never certify`);
+}
+
+// residual-3: process creation-time binding — a pid is not a durable identity
+// across exit/reuse. the socket owner's creation time must not predate the
+// launcher-recorded spawn (same host clock); pid-reuse substitution is detectable.
+let socketOwnerCreationVerified = null;
+if (process.platform === 'win32') {
+  const createdRaw = psQuery(`(Get-Process -Id ${socketOwnerPid} -ErrorAction SilentlyContinue).StartTime.ToUniversalTime().ToString('o')`);
+  if (!createdRaw) die(`socket-owning pid ${socketOwnerPid} creation time unreadable — pid-identity durability unverifiable, fail closed`);
+  const createdMs = Date.parse(createdRaw);
+  if (!Number.isFinite(createdMs)) die('socket-owner creation timestamp unparseable');
+  if (createdMs < spawnedMs - 2000) die(`socket-owner creation time predates launcher-recorded spawn ${srv.spawnedAt} — pid-reuse substitution class refused: the process owning the socket is not the process the launcher spawned`);
+  if (createdMs > nowMs + 5000) die('socket-owner creation time implausibly in the future — clock incoherence refused');
+  socketOwnerCreationVerified = { processCreatedAt: new Date(createdMs).toISOString(), consistentWithLauncherSpawn: true };
 }
 
 // ---------- readiness: live probe of the identity-bound URL ----------
@@ -274,7 +290,9 @@ const artifact = {
   serverIdentityCorroboration: {
     pid: srv.pid,
     socketOwnerPid,
-    socketOwnershipBinding: 'listener socket owned by launcher-recorded pid family — measured via explicit inspection executables',
+    socketOwnershipBinding: 'listener socket owned by exactly the launcher-recorded pid — measured via explicit inspection executables; no family relaxation exists',
+    exactPidEquality: true,
+    socketOwnerCreationTime: socketOwnerCreationVerified,
     liveCommandLineBindsPort: true,
     loopbackHostnameTokenPresent: true,
     checkoutAnchored: true,
