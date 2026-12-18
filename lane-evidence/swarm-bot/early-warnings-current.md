@@ -1,15 +1,22 @@
-# SWARM BOT early warnings — current (2026-12-18T06:54:17.801Z)
+# SWARM BOT early warnings — current (2026-12-18T07:01:41.922Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **1**; freeze alerts: **18**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-18T06:34:01.000Z |
-| warning | dana | idle | 20m | silk-field | — | 2026-12-18T06:33:32.000Z |
-| warning | rob | idle | 25m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T06:28:39.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-18T06:33:44.000Z |
+| warning | security-reviewer | idle | 24m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T06:37:37.000Z |
 
 ## Freeze-window warnings
+- **critical** 4325b7e landed on a frozen product surface after HARD FREEZE with no exemption channel: harden generation test fixtures against shared-contractor lifecycle pollution
+- **critical** 05e8d5d landed on a frozen product surface after HARD FREEZE with no exemption channel: wire operational lifecycle events to canonical trigger document generation
+- **critical** f2fd1aa landed on a frozen product surface after HARD FREEZE with no exemption channel: repair 0250 presentation-approval privilege-policy registration
+- **critical** 9289c4c landed on a frozen product surface after HARD FREEZE with no exemption channel: bind signing readiness to canonical package evidence
+- **critical** 53ae0f7 landed on a frozen product surface after HARD FREEZE with no exemption channel: close pre-signing blanks with evidence-bound completion facts
+- **critical** 0741503 landed on a frozen product surface after HARD FREEZE with no exemption channel: populate controlling-template evidence in startup confirmations
+- **critical** a532a60 landed on a frozen product surface after HARD FREEZE with no exemption channel: harden insurance election evidence and unresolved-field classification
+- **critical** 4cffc60 landed on a frozen product surface after HARD FREEZE with no exemption channel: enforce canonical lifecycle economics and audit evidence export
+- **critical** c9b044f landed on a frozen product surface after HARD FREEZE with no exemption channel: gate synthetic signing on canonical artifact approvals
+- **critical** 87cb4ec landed on a frozen product surface after HARD FREEZE with no exemption channel: implement canonical contract applicability and economics artifacts
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
 - **critical** 59150cb is batch-adjudicated as batch-adjudicated-split-artifact-restore; action/review must flow through the single pre-reviewed batch: disbursement-site catch-binding deterministic evidence + Gate-C zero-count closure
 - **warning** de97367 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: release-tester: first real probe executors — provenance, surface separation, harness input presence
