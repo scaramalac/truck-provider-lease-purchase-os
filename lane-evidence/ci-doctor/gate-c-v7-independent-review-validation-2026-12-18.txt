@@ -1,0 +1,45 @@
+gate-C v7 independent review validation transcript (ci-doctor, 2026-12-18)
+
+patch_sha256:
+2e6e7907f326ec2caac06e9dfc77f219ffc5fcdb2dda3e3f541f8372b0df5b9f *lane-evidence/code-health/gate-c-parameter-matrix-scan-v7-hardening-v1.patch
+
+postimage blobs in patched worktree:
+scripts/gate-c-parameter-matrix-scan.ts 422757e7fb93d791d60d5d74db7593380daa9118
+tests/unit/gate-c-parameter-matrix.test.ts 3f5525ef8aba7cc760a798ec75379d43ac310986
+tests/unit/admin-optimistic-concurrency.test.ts c1898b33cad70b4b7fc4479669a7b053de7850db
+
+canon touched-file blob identity old-vs-current:
+scripts/gate-c-parameter-matrix-scan.ts old=16185d4f0709e69c89f1775381956b5e708afdc9 current=16185d4f0709e69c89f1775381956b5e708afdc9
+tests/unit/gate-c-parameter-matrix.test.ts old=1c366271f7280df1938ffcddb1f5d44a0e47645f current=1c366271f7280df1938ffcddb1f5d44a0e47645f
+tests/unit/admin-optimistic-concurrency.test.ts old=3095c1f0ade04574fe953bda0a811e67f83bd849 current=3095c1f0ade04574fe953bda0a811e67f83bd849
+
+focused vitest:
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/ci-doctor-gatec-v7-review
+
+
+ Test Files  1 passed (1)
+      Tests  59 passed (59)
+   Start at  10:01:35
+   Duration  52.23s (tests 79%, import 11%, transform 10%)
+
+
+tsc tail:
+tsc_rc=0
+
+eslint tail:
+eslint_rc=0
+
+live matrix check:
+{"entries":19,"violations":0,"kinds":[]}
+
+dynamic import runtime probe:
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/ci-doctor-gatec-v7-review
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  10:16:05
+   Duration  28.78s (transform 51%, worker 20%, import 16%, tests 12%, environment 1%)
+
