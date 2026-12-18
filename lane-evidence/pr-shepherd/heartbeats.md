@@ -205,3 +205,7 @@ Status: active high watch. Arman adversarial re-review found 3 further launderin
 ## 2026-12-18T12:31:57Z — emitter v4 exact-identity binding; recursion ended per angel; arman re-review in flight
 
 Status: active high watch. Emitter v4 closes V3-F1..F4 with exact-identity binding; angel terminal threat-model analysis ends the laundering-variant recursion. Viktor verified; arman decisive re-review in flight - condition-1 gate for run-2. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T12:54:58Z — CTO emitter termination doctrine: v5 final cycle under review
+
+Status: active high watch. CTO classified accident vs adversarial-operator findings - recursion ends at zero accident-class. v5 FINAL planned cycle packaged closing V4-F1..F3, fresh re-review in flight. Adversarial-operator-only findings = acceptance with architectural-limit record. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
