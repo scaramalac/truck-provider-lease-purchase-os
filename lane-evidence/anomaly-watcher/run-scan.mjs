@@ -2261,9 +2261,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
   };
   const currentEmitterSource = readFileAt(ref, rerunV3HarnessPaths.emitter) || '';
   const currentEmitterControlsSource = readFileAt(ref, rerunV3HarnessPaths.emitterControls) || '';
+  const currentLauncherSource = readFileAt(ref, rerunV3HarnessPaths.launcher) || '';
+  const currentLauncherControlsSource = readFileAt(ref, rerunV3HarnessPaths.launcherControls) || '';
   const currentHarnessHashes = {
     emitter: currentEmitterSource ? crypto.createHash('sha256').update(Buffer.from(currentEmitterSource, 'utf8')).digest('hex') : null,
-    emitterControls: currentEmitterControlsSource ? crypto.createHash('sha256').update(Buffer.from(currentEmitterControlsSource, 'utf8')).digest('hex') : null
+    emitterControls: currentEmitterControlsSource ? crypto.createHash('sha256').update(Buffer.from(currentEmitterControlsSource, 'utf8')).digest('hex') : null,
+    launcher: currentLauncherSource ? crypto.createHash('sha256').update(Buffer.from(currentLauncherSource, 'utf8')).digest('hex') : null,
+    launcherControls: currentLauncherControlsSource ? crypto.createHash('sha256').update(Buffer.from(currentLauncherControlsSource, 'utf8')).digest('hex') : null
   };
   const rerunV5MachineShape = rerunV5Present && rerunV5EmitterSource.includes('if (socketOwnerPid !== srv.pid)') && rerunV5EmitterSource.includes('createdMs > spawnedMs + 1000') && rerunV5EmitterSource.includes('postdates launcher-recorded spawn return') && rerunV5EmitterSource.includes('not the run-pinned emitter --git') && rerunV5EmitterSource.includes('single-pinned-toolchain doctrine') && rerunV5EmitterSource.includes('deltaMs: createdMs - spawnedMs') && rerunV5EmitterControlsSource.includes('EA-C21') && rerunV5EmitterControlsSource.includes('exact-owner GREEN positive') && rerunV5EmitterControlsSource.includes('EA-C22') && rerunV5EmitterControlsSource.includes('EA-C23') && rerunV5EmitterControlsSource.includes('EA-C24');
   const rerunV5ClosureEvidenceExact = rerunV5ClosureEvidence.includes('V4-F1..F3 closure evidence') && rerunV5ClosureEvidence.includes('creation-after-spawn') && rerunV5ClosureEvidence.includes('single-pinned-toolchain doctrine') && rerunV5ClosureEvidence.includes('EA-C21 green') && rerunV5ClosureEvidence.includes('emitter **27/27**') && rerunV5ClosureEvidence.includes('awaits fresh independent re-review');
@@ -2409,7 +2413,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       if (!/review|rereview|verification|cycle|conformance/i.test(file)) continue;
       seen.add(file);
       const text = readFileAt(ref, file) || '';
-      const needles = [rerunV6Sha, rerunV6Sha.slice(0, 8), ...Object.values(rerunV6Hashes).filter(Boolean)];
+      const needles = [rerunV6Sha, rerunV6Sha.slice(0, 8), ...Object.values(rerunV6Hashes).filter(Boolean), ...Object.values(currentHarnessHashes).filter(Boolean)];
       if (!needles.some((needle) => text.includes(needle)) || !/emitter v6|V5-F1|split network/i.test(text)) continue;
       if (/does NOT review v6 in full|not a full v6 review|scoped strictly to the V5-F1 regression vector/i.test(text)) continue;
       const proximate = text.split(/\r?\n/).slice(0, 220).join('\n');
@@ -2444,9 +2448,55 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
     evidence: { commit: rerunV6Sha, implementerClosureEvidence: rerunV6ClosureEvidenceExact ? rerunV6ClosureEvidencePath : null, reviewStates: rerunV6ReviewStates, harnessSha256: rerunV6Hashes, ctoAuthorization: ctoEmitterV6ReauthExact ? ctoEmitterV6ReauthPath : null, currentBytesMatchAee0d435: rerunV6CurrentBytesUnmodified, intraCycleHardeningCommit: rerunV6HardeningPresent ? rerunV6HardeningSha : null, rtVectorVerificationBoundSupersededBytes: rtErratumExact && !rerunV6CurrentBytesUnmodified },
     recommendedAction: 'Perform fresh non-repairer exact-byte review covering the full historical matrix plus IPv4/IPv6/localhost network-identity malformed-input cases before run-2 reliance. The review MUST bind the current post-hardening bytes at the integration tip, not the superseded f46c39f0 bytes Release Tester vector-verified.'
   });
+  const armanV6ReviewedExactHashes = {
+    emitter: '0ddb275fd61051dc608f48fc8cf821950e7da8e1d853b694348c25b921fd8532',
+    emitterControls: '9176466a0476e24b59abb543248a21648bd45ccc7dd0ce7277ff44b037b76816',
+    launcher: '89a2c04490b8d1a116b71eb83e756013ef866b2420f7e8005e5c1f4b1309769b',
+    launcherControls: '9e95927119492dde13df92f578b935d858d4d450a5a937259f134c193c5197b7'
+  };
+  if (rerunV6IndependentFail) {
+    const v6FailCommitTime = commitTimeSeconds('63b121d4');
+    const ctoRedesignRulings = listFilesAt(ref, 'lane-evidence/cto').filter((file) => {
+      const text = readFileAt(ref, file) || '';
+      if (!/redesign.or.descope/i.test(text) || !/emitter|termination/i.test(text)) return false;
+      if (file.endsWith('emitter-v6-reauthorization-2026-12-18.md') || file.endsWith('emitter-recursion-termination-ruling-2026-12-18.md')) return false;
+      const t = lastCommitTimeSeconds(ref, file);
+      return v6FailCommitTime && t && t >= v6FailCommitTime;
+    });
+    if (!ctoRedesignRulings.length) upsertFinding({
+      id: 'AW-RC-RERUN-MACHINERY-TERMINATION-REDESIGN-OR-DESCOPE-ESCALATION-REQUIRED',
+      class: 'validation-evidence', severity: 'critical', status: 'active',
+      title: 'emitter v6 final authorized cycle FAILed accident-class (V6-F1 Windows case-insensitive env-key confusion) — termination doctrine requires redesign-or-descope adjudication, no v7',
+      owner: 'CTO certification-machinery governance', refs: { integration: ref },
+      evidence: {
+        failReview: 'lane-evidence/arman/emitter-v6-final-rereview-2026-12-18.md',
+        defect: 'launcher accepts lowercase database_url_system as a supported operator input, genuine artifact then records controlledAbsenceByConstruction true while Windows process semantics make it semantically DATABASE_URL_SYSTEM; emitter emits rc=0 with mechanically false controlled-credential boundary evidence corroborated false by the server’s own guard output',
+        classification: 'ACCIDENT-class inside the enumerated measurement dimensions (benign cross-platform operational error, no adversarial measurement layer required)',
+        doctrine: 'v6 was the final authorized implementation cycle; accident-class failure escalates to redesign-or-descope adjudication — no silent v7, run-2 remains blocked, A4/B1 unmet'
+      },
+      recommendedAction: 'CTO must convene the redesign-or-descope adjudication for the rerun environment-attestation machinery. Any further emitter/launcher implementation bytes landed before that ruling are unauthorized silent-v7 violations. Run-2 cannot execute on this machinery lineage.'
+    });
+    const postFailMutation = Object.entries(armanV6ReviewedExactHashes).some(([key, hash]) => currentHarnessHashes[key] && currentHarnessHashes[key] !== hash);
+    if (postFailMutation) upsertFinding({
+      id: 'AW-RC-RERUN-MACHINERY-POST-FAIL-SILENT-MUTATION',
+      class: 'validation-evidence', severity: 'critical', status: 'active',
+      title: 'emitter/launcher harness bytes mutated after the final-cycle FAIL verdict — silent implementation cycle outside redesign-or-descope adjudication',
+      owner: 'CTO certification-machinery governance / Atlas', refs: { integration: ref },
+      evidence: { armanReviewedExactHashes: armanV6ReviewedExactHashes, currentHarnessHashes, ctoRedesignRulings: ctoRedesignRulings.length ? ctoRedesignRulings : null },
+      recommendedAction: 'Treat as unauthorized silent v7 unless CTO explicitly ratifies under a redesign-or-descope ruling; post-review harness freeze discipline applies.'
+    });
+    else positive('rerun-machinery-post-fail-harness-freeze-discipline-holding', 'no emitter/launcher byte mutation has occurred since the final-cycle FAIL verdict — post-review freeze discipline is holding while termination-doctrine adjudication is pending', { armanReviewedExactHashes: armanV6ReviewedExactHashes });
+  }
   const rerunV6RepairTime = rerunV6Present ? commitTimeSeconds(rerunV6Sha) : null;
   const ctoV6ReauthTime = ctoEmitterV6ReauthExact ? lastCommitTimeSeconds(ref, ctoEmitterV6ReauthPath) : null;
-  if (rerunV6Present && ctoEmitterV6ReauthExact && rerunV6RepairTime && ctoV6ReauthTime && rerunV6RepairTime < ctoV6ReauthTime) upsertFinding({
+  const ctoV6SequencingAdjPath = 'lane-evidence/cto/v6-sequencing-adjudication-2026-12-18.md';
+  const ctoV6SequencingAdj = readFileAt(ref, ctoV6SequencingAdjPath) || '';
+  const ctoV6SequencingDoctrineCompliant = ctoV6SequencingAdj.includes('doctrine-compliant in substance') && ctoV6SequencingAdj.includes('pre-authorized by standing doctrine') && ctoV6SequencingAdj.includes('re-authorization gates') && ctoV6SequencingAdj.includes('preceded all reliance events');
+  if (ctoV6SequencingDoctrineCompliant) positive('cto-v6-sequencing-adjudicated-doctrine-compliant', 'CTO adjudicated the anomaly-watcher v6 sequencing HIGH: accident-class repair was pre-authorized by standing termination doctrine the moment V5-F1 was classified, explicit re-authorization gates only the reliance cycle, and 66325fb9 preceded every reliance event — sequencing doctrine-compliant in substance; watcher sequencing finding closed by adjudication', {
+    ruling: ctoV6SequencingAdjPath,
+    boundary: 'the same ruling separately restates G14 freeze+batch doctrine — validation-surface changes queue for the post-certification batch with no exception; it does not retroactively authorize the landed direct G14 emitter repair'
+  });
+  if (rerunV6Present && ctoEmitterV6ReauthExact && !ctoV6SequencingDoctrineCompliant && rerunV6RepairTime && ctoV6ReauthTime && rerunV6RepairTime < ctoV6ReauthTime) upsertFinding({
     id: 'AW-RC-RERUN-MACHINERY-V6-REPAIR-PRECEDED-CTO-REAUTHORIZATION',
     class: 'validation-evidence', severity: 'high', status: 'tracked-adjudication-required',
     title: 'emitter v6 repair bytes landed seconds before the required explicit CTO v6 re-authorization existed',
