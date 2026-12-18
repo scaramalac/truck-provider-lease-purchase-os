@@ -809,3 +809,12 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `security-reviewer` entered idle (was active), age 27m, last activity 2026-12-18T04:52:09.000Z; assignment: Security review/verdict relay
 - WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-18T04:56:14.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-18T05:31:50.890Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-18T05:07:55.000Z; assignment: CI-truth corroboration
+- WARNING: `cto` entered idle (was active), age 29m, last activity 2026-12-18T05:02:43.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-18T05:09:21.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-18T05:09:14.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-18T05:10:30.000Z; assignment: Independent wave verification; note stale heavy-green caveat
