@@ -44,3 +44,4 @@
 - 19:22Z FOUND: dana co-surface-matrix closes the CO01-20 status gap flagged in daily-report design. Integration path documented in co-status-integration-note.md — wiring deferred post-freeze (scripts/ frozen literal). Batch landings beginning fleet-side.
 - 04:30Z no routing; GM-R3 handoff cycle dominant fleet-wide. Idle-correct.
 - 04:34Z batch assembly in progress; no metric routing. Idle-correct.
+- 05:06Z CTO 935e7268 exact assembly window OPEN — release-tester authorized. Verification triggers 1-3 imminent; metric watching for landing bytes to execute mechanical protocol steps if unrouted.
