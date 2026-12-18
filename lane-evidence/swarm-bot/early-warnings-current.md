@@ -1,12 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-18T09:29:08.500Z)
+# SWARM BOT early warnings — current (2026-12-18T09:34:19.367Z)
 
 Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-18T09:06:54.000Z |
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-18T09:08:31.000Z |
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-18T09:07:57.000Z |
+| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-18T09:11:40.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-18T09:14:19.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-18T09:14:08.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state
