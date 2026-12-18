@@ -2223,8 +2223,8 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
   const rerunV4Present = isAncestor(rerunV4Sha, ref);
   const rerunV4ClosureEvidencePath = 'lane-evidence/atlas/emitter-v4-third-lane-repairs-2026-12-18.md';
   const rerunV4ClosureEvidence = readFileAt(ref, rerunV4ClosureEvidencePath) || '';
-  const rerunV4EmitterSource = readFileAt(ref, rerunV3HarnessPaths.emitter) || '';
-  const rerunV4EmitterControlsSource = readFileAt(ref, rerunV3HarnessPaths.emitterControls) || '';
+  const rerunV4EmitterSource = readFileAt(rerunV4Sha, rerunV3HarnessPaths.emitter) || '';
+  const rerunV4EmitterControlsSource = readFileAt(rerunV4Sha, rerunV3HarnessPaths.emitterControls) || '';
   const rerunV4Hashes = {
     emitter: rerunV4EmitterSource ? crypto.createHash('sha256').update(Buffer.from(rerunV4EmitterSource, 'utf8')).digest('hex') : null,
     emitterControls: rerunV4EmitterControlsSource ? crypto.createHash('sha256').update(Buffer.from(rerunV4EmitterControlsSource, 'utf8')).digest('hex') : null
@@ -2237,6 +2237,335 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
     harnessSha256: rerunV4Hashes,
     boundary: 'implementer-reported repair evidence only; it is not fresh independent re-review, not CTO procedural disposition for a second direct harness landing, and not run-2 authorization'
   });
+  const ctoEmitterTerminationPath = 'lane-evidence/cto/emitter-recursion-termination-ruling-2026-12-18.md';
+  const ctoEmitterTermination = readFileAt(ref, ctoEmitterTerminationPath) || '';
+  const ctoEmitterTerminationExact = ctoEmitterTermination.includes('ACCIDENT-class') && ctoEmitterTermination.includes('ADVERSARIAL-OPERATOR-class') && ctoEmitterTermination.includes('V4-F1') && ctoEmitterTermination.includes('V4-F2') && ctoEmitterTermination.includes('V4-F3') && ctoEmitterTermination.includes('Emitter v5 is authorized as the final planned repair cycle') && ctoEmitterTermination.includes('zero ACCIDENT-class findings') && ctoEmitterTermination.includes('No silent v6');
+  if (ctoEmitterTerminationExact) positive('cto-emitter-recursion-termination-doctrine-ratified', 'CTO terminated the emitter repair recursion ex ante: accident-class evidence defects always require repair, adversarial-operator vectors are architectural limits handled by independent corroboration, V4-F1..F3 are classified accident-class, and v5 is the authorized final planned cycle with no silent v6', {
+    ruling: ctoEmitterTerminationPath,
+    run2Boundary: 'conditional run-2 authorization remains dependent on fresh non-repairer exact-byte re-review covering attack directions and accident-class malformed-input cases',
+    directLandingScope: 'the v5 implementation cycle is expressly authorized; the ruling does not retroactively use the words direct-landing ratification for v3/v4 procedural history'
+  });
+
+  const rerunV5Sha = '678c2e5d4d9f5fc535cc9aefdd92b6f0257a90a7';
+  const rerunV5ContractSha = 'ede734b948df983b55d730a5efa9e18c082e21b4';
+  const rerunV5Present = isAncestor(rerunV5Sha, ref);
+  const rerunV5ContractPresent = isAncestor(rerunV5ContractSha, ref);
+  const rerunV5ClosureEvidencePath = 'lane-evidence/atlas/emitter-v5-round3-repairs-2026-12-18.md';
+  const rerunV5ClosureEvidence = readFileAt(ref, rerunV5ClosureEvidencePath) || '';
+  const rerunV5EvidenceRef = rerunV5ContractPresent ? rerunV5ContractSha : rerunV5Sha;
+  const rerunV5EmitterSource = readFileAt(rerunV5EvidenceRef, rerunV3HarnessPaths.emitter) || '';
+  const rerunV5EmitterControlsSource = readFileAt(rerunV5EvidenceRef, rerunV3HarnessPaths.emitterControls) || '';
+  const rerunV5Hashes = {
+    emitter: rerunV5EmitterSource ? crypto.createHash('sha256').update(Buffer.from(rerunV5EmitterSource, 'utf8')).digest('hex') : null,
+    emitterControls: rerunV5EmitterControlsSource ? crypto.createHash('sha256').update(Buffer.from(rerunV5EmitterControlsSource, 'utf8')).digest('hex') : null
+  };
+  const currentEmitterSource = readFileAt(ref, rerunV3HarnessPaths.emitter) || '';
+  const currentEmitterControlsSource = readFileAt(ref, rerunV3HarnessPaths.emitterControls) || '';
+  const currentHarnessHashes = {
+    emitter: currentEmitterSource ? crypto.createHash('sha256').update(Buffer.from(currentEmitterSource, 'utf8')).digest('hex') : null,
+    emitterControls: currentEmitterControlsSource ? crypto.createHash('sha256').update(Buffer.from(currentEmitterControlsSource, 'utf8')).digest('hex') : null
+  };
+  const rerunV5MachineShape = rerunV5Present && rerunV5EmitterSource.includes('if (socketOwnerPid !== srv.pid)') && rerunV5EmitterSource.includes('createdMs > spawnedMs + 1000') && rerunV5EmitterSource.includes('postdates launcher-recorded spawn return') && rerunV5EmitterSource.includes('not the run-pinned emitter --git') && rerunV5EmitterSource.includes('single-pinned-toolchain doctrine') && rerunV5EmitterSource.includes('deltaMs: createdMs - spawnedMs') && rerunV5EmitterControlsSource.includes('EA-C21') && rerunV5EmitterControlsSource.includes('exact-owner GREEN positive') && rerunV5EmitterControlsSource.includes('EA-C22') && rerunV5EmitterControlsSource.includes('EA-C23') && rerunV5EmitterControlsSource.includes('EA-C24');
+  const rerunV5ClosureEvidenceExact = rerunV5ClosureEvidence.includes('V4-F1..F3 closure evidence') && rerunV5ClosureEvidence.includes('creation-after-spawn') && rerunV5ClosureEvidence.includes('single-pinned-toolchain doctrine') && rerunV5ClosureEvidence.includes('EA-C21 green') && rerunV5ClosureEvidence.includes('emitter **27/27**') && rerunV5ClosureEvidence.includes('awaits fresh independent re-review');
+  if (rerunV5MachineShape && rerunV5ClosureEvidenceExact) positive('rerun-machinery-v5-v4f1-f3-repair-candidate-machine-shaped', 'Atlas published emitter v5 responsive to V4-F1..F3: symmetric creation/spawn binding with measured delta, single-pinned-toolchain git identity plus live hash equality, an honestly implemented real green EA-C21 positive, EA-C22..C24 permanent regressions, and implementer live refusal of creation-after-spawn/nonexistent-git/wrong-executable vectors', {
+    commit: rerunV5Sha,
+    evidence: rerunV5ClosureEvidencePath,
+    harnessSha256: rerunV5Hashes,
+    currentHarnessMatchesV5: currentHarnessHashes.emitter === rerunV5Hashes.emitter && currentHarnessHashes.emitterControls === rerunV5Hashes.emitterControls,
+    boundary: 'implementer-reported repair evidence only; binding reliance still requires fresh non-repairer exact-byte review under CTO A4.1'
+  });
+  const rerunV5ReviewStates = [];
+  if (rerunV5Present) {
+    const seen = new Set();
+    for (const file of listFilesAt(ref, 'lane-evidence')) {
+      if (!file.endsWith('.md') || file.endsWith('/heartbeats.md') || file.startsWith('lane-evidence/atlas/') || file.startsWith('lane-evidence/anomaly-watcher/') || seen.has(file)) continue;
+      if (!/review|rereview|verification|cycle|conformance/i.test(file)) continue;
+      seen.add(file);
+      const text = readFileAt(ref, file) || '';
+      const needles = [rerunV5Sha, rerunV5Sha.slice(0, 8), rerunV5ContractSha, rerunV5ContractSha.slice(0, 8), ...Object.values(rerunV5Hashes).filter(Boolean)];
+      if (!needles.some((needle) => text.includes(needle)) || !/emitter v5|V4-F1|round-3/i.test(text)) continue;
+      const textLines = text.split(/\r?\n/);
+      const citationIndexes = [];
+      textLines.forEach((lineText, index) => {
+        if (needles.some((needle) => lineText.includes(needle))) citationIndexes.push(index);
+      });
+      const proximate = citationIndexes.map((index) => textLines.slice(Math.max(0, index - 24), Math.min(textLines.length, index + 25)).join('\n')).join('\n');
+      const explicitVerdict = proximate.match(/(?:^|\n)\s*(?:#{1,6}\s*)?verdict\s*:\s*\**\s*([A-Za-z][A-Za-z-]*)/i);
+      const explicitToken = explicitVerdict ? explicitVerdict[1].toUpperCase() : null;
+      const fail = explicitToken ? explicitToken.startsWith('FAIL') : /(?:verdict|result|status|outcome|review)[^\n]{0,120}\bFAIL(?:ED)?\b|\bFAIL(?:ED)?\b[^\n]{0,120}(?:verdict|result|status|outcome|review)/i.test(proximate);
+      const pass = explicitToken ? explicitToken.startsWith('PASS') : /(?:verdict|result|status|outcome|review)[^\n]{0,120}\bPASS(?:-WITH-WARNINGS)?\b|\bPASS(?:-WITH-WARNINGS)?\b[^\n]{0,120}(?:verdict|result|status|outcome|review)/i.test(proximate);
+      rerunV5ReviewStates.push({ file, verdict: fail ? 'FAIL' : pass ? 'PASS' : 'citation-without-proximate-verdict' });
+    }
+  }
+  const releaseTesterV5ReviewPath = 'lane-evidence/release-tester/emitter-v5-round3-rereview-2026-12-18.md';
+  const releaseTesterV5Review = readFileAt(ref, releaseTesterV5ReviewPath) || '';
+  const releaseTesterV5PassExact = releaseTesterV5Review.includes('Verdict: PASS for binding reliance') && releaseTesterV5Review.includes('9ce0808a9046cb63a301ca55624f442fecc4b1fea0947bfeb0230ed43fd3cf97') && releaseTesterV5Review.includes('positive path + 8 refusal vectors') && releaseTesterV5Review.includes('creation-after') && releaseTesterV5Review.includes('wrong-executable-truthful-hash') && releaseTesterV5Review.includes('controlled-presence + lying assertion') && releaseTesterV5Review.includes('probe-matrix incomplete') && releaseTesterV5Review.includes('No accident-class defects found') && releaseTesterV5Review.includes('A4.1');
+  if (releaseTesterV5PassExact) {
+    const existing = rerunV5ReviewStates.find((state) => state.file === releaseTesterV5ReviewPath);
+    if (existing) existing.verdict = 'PASS';
+    else rerunV5ReviewStates.push({ file: releaseTesterV5ReviewPath, verdict: 'PASS' });
+  }
+  const rerunV5CurrentBytesUnmodified = currentHarnessHashes.emitter === rerunV5Hashes.emitter && currentHarnessHashes.emitterControls === rerunV5Hashes.emitterControls;
+  const armanV5ReviewPath = 'lane-evidence/arman/emitter-v5-termination-rereview-2026-12-18.md';
+  const armanV5Review = readFileAt(ref, armanV5ReviewPath) || '';
+  const armanV5FailExact = armanV5Review.includes('Verdict: **FAIL for binding reliance') && armanV5Review.includes('9ce0808a9046cb63a301ca55624f442fecc4b1fea0947bfeb0230ed43fd3cf97') && armanV5Review.includes('V5-F1') && armanV5Review.includes('host/baseUrl IPv4-vs-IPv6 mismatch') && armanV5Review.includes('accepted rc=0') && armanV5Review.includes('different network identity and a different process') && armanV5Review.includes('ACCIDENT-class') && armanV5Review.includes('emitter controls: **27/27 PASS**') && armanV5Review.includes('launcher controls: **7/7 PASS**') && armanV5Review.includes('no silent v6 cycle is authorized');
+  if (armanV5FailExact) {
+    const existing = rerunV5ReviewStates.find((state) => state.file === armanV5ReviewPath);
+    if (existing) existing.verdict = 'FAIL';
+    else rerunV5ReviewStates.push({ file: armanV5ReviewPath, verdict: 'FAIL' });
+  }
+  const rerunV5IndependentFail = rerunV5ReviewStates.some((state) => state.verdict === 'FAIL');
+  const rerunV5IndependentPass = rerunV5ReviewStates.some((state) => state.verdict === 'PASS');
+  if (rerunV5Present && rerunV5IndependentPass && !rerunV5IndependentFail && rerunV5CurrentBytesUnmodified) positive('rerun-machinery-v5-fresh-independent-review-pass-a41-satisfied', 'Release Tester fresh non-repairer exact-byte review PASSes emitter v5 for binding reliance: positive path plus eight refusal vectors reproduced, creation-after-spawn and wrong-executable vectors closed, no accident-class defects found, and A4.1 declared satisfied subject to disclosed topology/freshness limits', {
+    commit: rerunV5Sha,
+    review: releaseTesterV5PassExact ? releaseTesterV5ReviewPath : null,
+    reviewStates: rerunV5ReviewStates,
+    harnessSha256: rerunV5Hashes,
+    architecturalLimits: ['posix topology is weaker and currently outside Windows binding reliance', 'freshness bound is operator-selected though machine-recorded', 'dead loopback variants fail closed'],
+    boundary: 'satisfies the A4.1 emitter-machinery gate for exact unmodified v5 bytes; it is not itself run-2 execution evidence, CI-gate schema disposition, or retroactive procedural adjudication of v3/v4 direct landings'
+  });
+  else if (rerunV5Present && rerunV5IndependentFail) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V5-ADVERSARIAL-REVIEW-FAILED',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+    title: 'independent exact-hash review FAILs emitter v5 final-cycle machinery',
+    owner: 'Atlas / Arman / Release Tester / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: {
+      commit: rerunV5Sha,
+      contractCommit: rerunV5ContractPresent ? rerunV5ContractSha : null,
+      reviewStates: rerunV5ReviewStates,
+      harnessSha256: rerunV5Hashes,
+      armanReview: armanV5FailExact ? armanV5ReviewPath : null,
+      reproducedAcceptanceDefect: armanV5FailExact ? 'host=127.0.0.1 socket ownership measured against real Next pid while baseUrl=http://[::1] readiness came from an independent IPv6 decoy process on the same port; emitter accepted rc0 and emitted artifact prose claiming readiness belonged to the socket-bound server identity' : null,
+      confirmedClosures: armanV5FailExact ? ['exact-owner baseline accepted', 'ancestor-pid/missing-provenance/nonexistent-git/wrong-executable/probes-after-spawn/creation-after/creation-before all refused', 'emitter 27/27 and launcher 7/7 controls reproduced'] : null,
+      passDivergence: 'Release Tester and Viktor PASSed overlapping but incomplete matrices; Arman’s newer live host/baseUrl network-identity mismatch vector is absent from both matrices and mechanically reproduces green acceptance on exact 9ce0808a bytes',
+      terminationDoctrine: ctoEmitterTerminationExact ? ctoEmitterTerminationPath : null,
+      consequence: 'V5-F1 is ACCIDENT-class critical; emitter v5 is not accepted, A4 B1 remains unmet, run-2 remains blocked, and no silent v6 is authorized'
+    },
+    recommendedAction: 'Treat v5 as unavailable for binding reliance. Repair host/baseUrl network-identity canonicalization and add IPv4/IPv6/hostname mismatch refusal controls; any v6 requires explicit CTO re-authorization with a written convergence argument and fresh exact-byte review.'
+  });
+  else if (rerunV5Present) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V5-INDEPENDENT-REVIEW-PENDING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+    title: 'emitter v5 final-cycle repair is published but lacks fresh non-repairer exact-byte review',
+    owner: 'Release Tester / Arman / security-reviewer / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: { commit: rerunV5Sha, implementerClosureEvidence: rerunV5ClosureEvidenceExact ? rerunV5ClosureEvidencePath : null, reviewStates: rerunV5ReviewStates, harnessSha256: rerunV5Hashes },
+    recommendedAction: 'Perform fresh non-repairer exact-byte review covering both attack directions and accident-class malformed-input cases before run-2 reliance.'
+  });
+
+  const ctoEmitterV6ReauthPath = 'lane-evidence/cto/emitter-v6-reauthorization-2026-12-18.md';
+  const ctoEmitterV6Reauth = readFileAt(ref, ctoEmitterV6ReauthPath) || '';
+  const ctoEmitterV6ReauthExact = ctoEmitterV6Reauth.includes('V5-F1 adjudication') && ctoEmitterV6Reauth.includes('Ratified as ACCIDENT-class') && ctoEmitterV6Reauth.includes('exactly one resolved network identity') && ctoEmitterV6Reauth.includes('Written convergence argument') && ctoEmitterV6Reauth.includes('measurement dimensions') && ctoEmitterV6Reauth.includes('Emitter v6 repair + fresh independent re-review') && ctoEmitterV6Reauth.includes('final authorized implementation cycle') && ctoEmitterV6Reauth.includes('Run-2 remains blocked until v6 passes independent re-review');
+  if (ctoEmitterV6ReauthExact) positive('cto-emitter-v6-reauthorization-written-convergence-published', 'CTO explicitly re-authorized one final emitter v6 implementation cycle after ratifying V5-F1 as accident-class: measurement dimensions are enumerated as process/network/time/provenance, convergence is argued by monotone closure, run-2 remains blocked until fresh independent v6 PASS, and v7 is not the next path', {
+    ruling: ctoEmitterV6ReauthPath,
+    terminationTest: 'v6 PASS requires zero accident-class findings across the full input matrix including cross-family network identity cases',
+    boundary: 'authorizes the repair/review cycle only; it is not a v6 PASS, not run-2 execution evidence, and does not decide the separate G14 direct-landing attribution conflict'
+  });
+
+  const rerunV6Sha = 'aee0d4359eb1acb7e8e18b54202543d44eac3340';
+  const rerunV6Present = isAncestor(rerunV6Sha, ref);
+  const rerunV6ClosureEvidencePath = 'lane-evidence/atlas/emitter-v5f1-repair-and-convergence-2026-12-18.md';
+  const rerunV6ClosureEvidence = readFileAt(ref, rerunV6ClosureEvidencePath) || '';
+  const rerunV6EmitterSource = readFileAt(rerunV6Sha, rerunV3HarnessPaths.emitter) || '';
+  const rerunV6EmitterControlsSource = readFileAt(rerunV6Sha, rerunV3HarnessPaths.emitterControls) || '';
+  const rerunV6Hashes = {
+    emitter: rerunV6EmitterSource ? crypto.createHash('sha256').update(Buffer.from(rerunV6EmitterSource, 'utf8')).digest('hex') : null,
+    emitterControls: rerunV6EmitterControlsSource ? crypto.createHash('sha256').update(Buffer.from(rerunV6EmitterControlsSource, 'utf8')).digest('hex') : null
+  };
+  const rerunV6MachineShape = rerunV6Present && rerunV6EmitterSource.includes('const baseUrlHost') && rerunV6EmitterSource.includes('baseUrlHost !== srv.host') && rerunV6EmitterSource.includes('split-identity attestation refused (V5-F1)') && rerunV6EmitterSource.includes('readiness and socket ownership must measure the SAME network identity') && rerunV6EmitterControlsSource.includes('EA-C25') && rerunV6EmitterControlsSource.includes('emitter refuses split network identity');
+  const rerunV6ClosureEvidenceExact = rerunV6ClosureEvidence.includes('emitter V5-F1 repair complete') && rerunV6ClosureEvidence.includes('f46c39f0ff5d0bcb7c7f139c300b9a9bd1b23a52592ad6c6a5efab64e75ef5ce') && rerunV6ClosureEvidence.includes('9176466a0476e24b59abb543248a21648bd45ccc7dd0ce7277ff44b037b76816') && rerunV6ClosureEvidence.includes('exact string equality') && rerunV6ClosureEvidence.includes('Controls **28/28 pass**') && rerunV6ClosureEvidence.includes('EA-C25') && rerunV6ClosureEvidence.includes('written convergence argument') && rerunV6ClosureEvidence.includes('Run-2 remains blocked pending');
+  if (rerunV6MachineShape && rerunV6ClosureEvidenceExact) positive('rerun-machinery-v6-v5f1-repair-candidate-machine-shaped', 'Atlas published the CTO-authorized v6 V5-F1 repair candidate: exact baseUrl-host/server-host string equality binds readiness and socket ownership to one network identity, EA-C25 regression covers Arman’s IPv4/IPv6 split vector, implementer controls are 28/28 including the real green EA-C21 positive, and a written finite-dimension convergence argument is published', {
+    commit: rerunV6Sha,
+    evidence: rerunV6ClosureEvidencePath,
+    harnessSha256: rerunV6Hashes,
+    ctoAuthorization: ctoEmitterV6ReauthExact ? ctoEmitterV6ReauthPath : null,
+    boundary: 'implementer evidence only; fresh non-repairer exact-byte review remains mandatory before run-2 reliance'
+  });
+  const rerunV6CurrentBytesUnmodified = currentHarnessHashes.emitter === rerunV6Hashes.emitter && currentHarnessHashes.emitterControls === rerunV6Hashes.emitterControls;
+  const rtErratumPath = 'lane-evidence/release-tester/emitter-v5-rereview-erratum-and-v5f1-verification-2026-12-18.md';
+  const rtErratum = readFileAt(ref, rtErratumPath) || '';
+  const rtErratumExact = rtErratum.includes('v5 re-review PASS void') && rtErratum.includes('V5-F1 independently reproduced') && rtErratum.includes('REFUSED rc 2') && rtErratum.includes('does NOT review v6 in full') && rtErratum.includes('f46c39f0');
+  if (rtErratumExact) positive('rerun-machinery-rt-erratum-v5-pass-voided-v5f1-independently-reproduced', 'Release Tester voided its own v5 PASS, independently reproduced V5-F1 on v5 bytes with a two-listener IPv4/IPv6 drill (GREEN rc 0 false emission), and confirmed the v6 repair refuses the exact vector rc 2 — second-party confirmation of Arman’s accident-class FAIL, honestly scoped as vector verification only, not a full v6 review', {
+    evidence: rtErratumPath,
+    boundary: 'the rc-2 vector verification bound the pre-hardening f46c39f0 bytes; it is neither a full v6 review nor evidence about current post-hardening bytes'
+  });
+
+  const rerunV6HardeningSha = '6d4d4f289b7cc1ef7bfcd52f175b31e3cc7629e3';
+  const rerunV6HardeningPresent = isAncestor(rerunV6HardeningSha, ref);
+  const v6LineageCurrentBytesDiffer = rerunV6Present && !rerunV6CurrentBytesUnmodified;
+  if (rerunV6HardeningPresent && v6LineageCurrentBytesDiffer) {
+    const hardenedEmitter = readFileAt(ref, rerunV3HarnessPaths.emitter) || '';
+    const hardeningCanonAligned = hardenedEmitter.includes('hostname resolution layers never certify') && hardenedEmitter.includes("srv.host !== '127.0.0.1' && srv.host !== '[::1]'") && !hardenedEmitter.includes('127\.0\.0\.1|localhost|');
+    if (hardeningCanonAligned) positive('rerun-machinery-v6-exact-tuple-canon-hardening-published', 'intra-cycle v6 hardening conforms the emitter to the CTO exact-connection-tuple canon: localhost/hostname forms refused outright in both host and baseUrl, only literal loopback IPs certify, supplement documents tuple-exactness end-to-end with 28/28 controls including the real green positive', {
+      hardeningCommit: rerunV6HardeningSha,
+      boundary: 'implementer evidence; the hardening mutated the emitter bytes AFTER Release Tester’s rc-2 vector verification of f46c39f0, so no independent evidence of any kind binds the current exact bytes yet'
+    });
+  }
+
+  const rerunV6ReviewStates = [];
+  if (rerunV6Present) {
+    const seen = new Set();
+    for (const file of listFilesAt(ref, 'lane-evidence')) {
+      if (!file.endsWith('.md') || file.endsWith('/heartbeats.md') || file.startsWith('lane-evidence/atlas/') || file.startsWith('lane-evidence/anomaly-watcher/') || seen.has(file)) continue;
+      if (!/review|rereview|verification|cycle|conformance/i.test(file)) continue;
+      seen.add(file);
+      const text = readFileAt(ref, file) || '';
+      const needles = [rerunV6Sha, rerunV6Sha.slice(0, 8), ...Object.values(rerunV6Hashes).filter(Boolean)];
+      if (!needles.some((needle) => text.includes(needle)) || !/emitter v6|V5-F1|split network/i.test(text)) continue;
+      if (/does NOT review v6 in full|not a full v6 review|scoped strictly to the V5-F1 regression vector/i.test(text)) continue;
+      const proximate = text.split(/\r?\n/).slice(0, 220).join('\n');
+      const explicitVerdict = proximate.match(/(?:^|\n)\s*(?:#{1,6}\s*)?verdict\s*:\s*\**\s*([A-Za-z][A-Za-z-]*)/i);
+      const explicitToken = explicitVerdict ? explicitVerdict[1].toUpperCase() : null;
+      const fail = explicitToken ? explicitToken.startsWith('FAIL') : /(?:verdict|result|status|outcome|review)[^\n]{0,120}\bFAIL(?:ED)?\b|\bFAIL(?:ED)?\b[^\n]{0,120}(?:verdict|result|status|outcome|review)/i.test(proximate);
+      const pass = explicitToken ? explicitToken.startsWith('PASS') : /(?:verdict|result|status|outcome|review)[^\n]{0,120}\bPASS(?:-WITH-WARNINGS)?\b|\bPASS(?:-WITH-WARNINGS)?\b[^\n]{0,120}(?:verdict|result|status|outcome|review)/i.test(proximate);
+      rerunV6ReviewStates.push({ file, verdict: fail ? 'FAIL' : pass ? 'PASS' : 'citation-without-proximate-verdict' });
+    }
+  }
+  const rerunV6IndependentFail = rerunV6ReviewStates.some((state) => state.verdict === 'FAIL');
+  const rerunV6IndependentPass = rerunV6ReviewStates.some((state) => state.verdict === 'PASS');
+  if (rerunV6Present && rerunV6IndependentPass && !rerunV6IndependentFail && rerunV6CurrentBytesUnmodified) positive('rerun-machinery-v6-fresh-independent-review-pass-a41-candidate', 'fresh non-repairer exact-byte review PASSes emitter v6 final authorized-cycle machinery', {
+    commit: rerunV6Sha,
+    reviewStates: rerunV6ReviewStates,
+    harnessSha256: rerunV6Hashes,
+    boundary: 'scanner still requires execution-time hash-listing, autocrlf witness, section-C prerequisites, and run-2 output validation; this positive is machinery-gate evidence only'
+  });
+  else if (rerunV6Present && rerunV6IndependentFail) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V6-ADVERSARIAL-REVIEW-FAILED',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+    title: 'independent exact-hash review FAILs emitter v6 final authorized-cycle machinery',
+    owner: 'Atlas / Arman / Release Tester / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: { commit: rerunV6Sha, reviewStates: rerunV6ReviewStates, harnessSha256: rerunV6Hashes, ctoAuthorization: ctoEmitterV6ReauthExact ? ctoEmitterV6ReauthPath : null },
+    recommendedAction: 'Do not start a v7 implementation cycle. Under the CTO ruling, accident-class failure inside the enumerated dimensions escalates to redesign-or-descope adjudication.'
+  });
+  else if (rerunV6Present) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V6-INDEPENDENT-REVIEW-PENDING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+    title: 'emitter v6 V5-F1 repair is published but lacks fresh non-repairer exact-byte review',
+    owner: 'Arman / Release Tester / security-reviewer / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: { commit: rerunV6Sha, implementerClosureEvidence: rerunV6ClosureEvidenceExact ? rerunV6ClosureEvidencePath : null, reviewStates: rerunV6ReviewStates, harnessSha256: rerunV6Hashes, ctoAuthorization: ctoEmitterV6ReauthExact ? ctoEmitterV6ReauthPath : null, currentBytesMatchAee0d435: rerunV6CurrentBytesUnmodified, intraCycleHardeningCommit: rerunV6HardeningPresent ? rerunV6HardeningSha : null, rtVectorVerificationBoundSupersededBytes: rtErratumExact && !rerunV6CurrentBytesUnmodified },
+    recommendedAction: 'Perform fresh non-repairer exact-byte review covering the full historical matrix plus IPv4/IPv6/localhost network-identity malformed-input cases before run-2 reliance. The review MUST bind the current post-hardening bytes at the integration tip, not the superseded f46c39f0 bytes Release Tester vector-verified.'
+  });
+  const rerunV6RepairTime = rerunV6Present ? commitTimeSeconds(rerunV6Sha) : null;
+  const ctoV6ReauthTime = ctoEmitterV6ReauthExact ? lastCommitTimeSeconds(ref, ctoEmitterV6ReauthPath) : null;
+  if (rerunV6Present && ctoEmitterV6ReauthExact && rerunV6RepairTime && ctoV6ReauthTime && rerunV6RepairTime < ctoV6ReauthTime) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V6-REPAIR-PRECEDED-CTO-REAUTHORIZATION',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-adjudication-required',
+    title: 'emitter v6 repair bytes landed seconds before the required explicit CTO v6 re-authorization existed',
+    owner: 'Atlas / CTO certification-machinery governance', refs: { integration: ref, commit: rerunV6Sha },
+    evidence: {
+      repairCommittedAt: new Date(rerunV6RepairTime * 1000).toISOString(),
+      ctoReauthorizationCommittedAt: new Date(ctoV6ReauthTime * 1000).toISOString(),
+      deltaSeconds: ctoV6ReauthTime - rerunV6RepairTime,
+      ruling: ctoEmitterV6ReauthPath,
+      whyItMatters: 'the termination ruling said no silent v6 and required explicit CTO re-authorization with a written convergence argument; the bytes were already in canon when authorization published, so the implementation was not sequenced under the control even if the subsequent ruling substantially ratifies the cycle'
+    },
+    recommendedAction: 'CTO must explicitly disposition the sequencing violation: retroactively ratify with a violation record or require re-publication/re-review boundaries. Do not treat the later re-authorization as proof the control fired before implementation.'
+  });
+
+  if (rerunV5Present && !rerunV5CurrentBytesUnmodified && !(rerunV6Present && ctoEmitterV6ReauthExact)) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V5-POSTREVIEW-MUTATION',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'current emitter harness bytes differ from the v5 bytes covered by fresh independent review',
+    owner: 'Atlas / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: { reviewedCommit: rerunV5Sha, reviewedHarnessSha256: rerunV5Hashes, currentHarnessSha256: currentHarnessHashes, terminationDoctrine: ctoEmitterTerminationExact ? ctoEmitterTerminationPath : null },
+    recommendedAction: 'Do not rely on the v5 PASS for mutated bytes. If this is a v6 cycle, require explicit CTO re-authorization with a written convergence argument and fresh exact-byte review; otherwise restore exact reviewed bytes.'
+  });
+
+  const noeRun2StillBlockedPath = 'lane-evidence/noe/run2-still-blocked-v5f1-correction-2026-12-18.md';
+  const noeRun2StillBlocked = readFileAt(ref, noeRun2StillBlockedPath) || '';
+  const noeRun2StillBlockedExact = noeRun2StillBlocked.includes('run-2 remains BLOCKED') && noeRun2StillBlocked.includes('Arman v5 termination re-review FAIL') && noeRun2StillBlocked.includes('V5-F1') && noeRun2StillBlocked.includes('Do not start run-2') && noeRun2StillBlocked.includes('premature') && noeRun2StillBlocked.includes('No v6 repair cycle may begin without explicit CTO re-authorization');
+  if (noeRun2StillBlockedExact) positive('run2-premature-unblocked-cascade-urgent-correction-published', 'Noe published a time-critical fleet-safety correction after Arman’s v5 FAIL: run-2 remains blocked, RT/Viktor PASS matrices do not cover V5-F1, no v6 may begin without explicit CTO re-authorization, and starting run-2 on premature unblocked heartbeats would be disqualifying', {
+    correction: noeRun2StillBlockedPath,
+    doctrine: ctoEmitterTerminationExact ? ctoEmitterTerminationPath : null,
+    boundary: 'fleet-safety coordination correction; not CTO adjudication of V5-F1 and not authorization for a v6 repair cycle'
+  });
+  const prematureRun2Claims = [];
+  const patDelta50Path = 'lane-evidence/pat/v5-conformance-delta50-2026-12-18.md';
+  const patDelta50 = readFileAt(ref, patDelta50Path) || '';
+  if (patDelta50.includes('Emitter v5 PASS — run-2 UNBLOCKED') && patDelta50.includes('A4.1 satisfied') && patDelta50.includes('zero accident-class findings')) prematureRun2Claims.push({ file: patDelta50Path, claim: 'explicit conformance delta declared run-2 unblocked/zero accident-class before the Arman V5-F1 FAIL landed' });
+  const prShepherdHeartbeats = readFileAt(ref, 'lane-evidence/pr-shepherd/heartbeats.md') || '';
+  if (prShepherdHeartbeats.includes('RUN-2 UNBLOCKED: emitter v5 PASS') && prShepherdHeartbeats.includes('Run-2 unblocked and imminent')) prematureRun2Claims.push({ file: 'lane-evidence/pr-shepherd/heartbeats.md', claim: 'heartbeat declared RUN-2 UNBLOCKED and imminent without the host/baseUrl malformed-input vector' });
+  const arielHeartbeats = readFileAt(ref, 'lane-evidence/ariel/heartbeats.md') || '';
+  if (arielHeartbeats.includes('A4.1 CONDITION 1 SATISFIED / run-2 unblocked')) prematureRun2Claims.push({ file: 'lane-evidence/ariel/heartbeats.md', claim: 'heartbeat declared A4.1 satisfied/run-2 unblocked from the incomplete RT matrix' });
+  const arielPostCorrectionWindowOpen = arielHeartbeats.includes('run-2 execution window open; no execution artifacts yet') && arielHeartbeats.includes('binding execution UNEXECUTED');
+  const ginoHeartbeats = readFileAt(ref, 'lane-evidence/gino/heartbeats.md') || '';
+  if (ginoHeartbeats.includes('RUN-2 UNBLOCKED') && ginoHeartbeats.includes('A4.1 gate satisfied')) prematureRun2Claims.push({ file: 'lane-evidence/gino/heartbeats.md', claim: 'continuous-role heartbeat echoed run-2 unblocked/A4.1 satisfied' });
+  const avatarHeartbeats = readFileAt(ref, 'lane-evidence/avatar/heartbeats.md') || '';
+  if (avatarHeartbeats.includes('emitter v5 round-3 re-review PASS FOR BINDING RELIANCE') && avatarHeartbeats.includes('A4.1 run-2 gate clearing')) prematureRun2Claims.push({ file: 'lane-evidence/avatar/heartbeats.md', claim: 'heartbeat echoed gate clearing/imminent execution before termination re-review completed' });
+  if (noeRun2StillBlockedExact && prematureRun2Claims.length) upsertFinding({
+    id: 'AW-PROCESS-RUN2-PREMATURE-UNBLOCKED-CASCADE',
+    class: 'validation-evidence', severity: 'high', status: arielPostCorrectionWindowOpen ? 'active' : 'tracked-active-repair',
+    title: 'multiple coordination lanes prematurely declared run-2 unblocked from incomplete v5 PASS matrices before the Arman V5-F1 termination FAIL',
+    owner: 'Pat / PR Shepherd / Ariel / Gino / Avatar / Noe fleet-safety coordination', refs: { integration: ref },
+    evidence: {
+      correction: noeRun2StillBlockedPath,
+      prematureClaims: prematureRun2Claims,
+      controllingReview: armanV5FailExact ? armanV5ReviewPath : null,
+      postCorrectionWindowOpen: arielPostCorrectionWindowOpen ? 'Ariel subsequently published a run-2 execution-window-open heartbeat; although it records execution as UNEXECUTED, its premise still reflects the premature unblocked state rather than the Noe blocked correction' : null,
+      whyItMatters: 'starting run-2 on this state would produce disqualifying evidence by construction; the cascade repeated the known single-PASS-count race even though the doctrine requires the independent termination review and accident-class malformed-input coverage'
+    },
+    recommendedAction: 'Every affected lane must explicitly rebind to the Noe correction: run-2 is blocked, V5-F1 is unresolved, and no v6 repair or execution may begin without CTO re-authorization. Treat execution-window-open language as false until a fresh PASS exists on exact bytes closing V5-F1.'
+  });
+
+  const g14CanonRepairSha = '811b48fa0d3c318595dc6012255ff8a96daaeb67';
+  const g14CanonRepairPresent = isAncestor(g14CanonRepairSha, ref);
+  const g14EmitterPath = 'lane-evidence/atlas/uat-execution/harness/emit-script-evidence.mjs';
+  const g14EmitterSource = readFileAt(ref, g14EmitterPath) || '';
+  const g14EmitterSha256 = g14EmitterSource ? crypto.createHash('sha256').update(Buffer.from(g14EmitterSource, 'utf8')).digest('hex') : null;
+  const g14CanonRepairShape = g14CanonRepairPresent && g14EmitterSource.includes('A2 root-cause repair') && g14EmitterSource.includes('g14 effect-class canon not loadable') && g14EmitterSource.includes('g14ProbeFragmentsForScript') && g14EmitterSource.includes('G14_CLASS_PROBE_MAP') && g14EmitterSource.includes('for (const probeFragment of probeFragments)');
+  if (g14CanonRepairShape) positive('validation-g14-canon-driven-mapping-repair-candidate-published', 'Atlas published an implementer-verified G14 root-cause repair candidate: applicability is derived fail-closed from the same g14-effect-class canon consumed by the validator, all 13 run-1-failed gates are claimed covered, and multi-class gates emit one assertion per applicable probe', {
+    commit: g14CanonRepairSha,
+    emitterSha256: g14EmitterSha256,
+    implementerVerification: 'canon-applicable gates 20/20 covered; all 13 run-1-failed gates covered; emitter self-test 12/12',
+    boundary: 'implementer evidence only; not independent review, not CTO attribution/landing adjudication, and not authorization to use the mutated harness in run-2'
+  });
+  const g14CanonRepairCtoFiles = g14CanonRepairPresent ? listFilesAt(ref, 'lane-evidence/cto').filter((file) => {
+    const text = readFileAt(ref, file) || '';
+    return (text.includes(g14CanonRepairSha) || text.includes(g14EmitterSha256 || ' impossible-hash') || /g14 cross-reference canon-driven|canon-driven mapping|A2 root-cause repair/i.test(text)) && /authoriz|ratif|adjudicat|disposition|approved|violation/i.test(text);
+  }) : [];
+  const g14CanonRepairReviewFiles = g14CanonRepairPresent ? listFilesAt(ref, 'lane-evidence').filter((file) => {
+    if (!file.endsWith('.md') || file.startsWith('lane-evidence/atlas/') || file.startsWith('lane-evidence/anomaly-watcher/') || file.endsWith('/heartbeats.md')) return false;
+    const text = readFileAt(ref, file) || '';
+    return (text.includes(g14CanonRepairSha) || text.includes(g14EmitterSha256 || ' impossible-hash')) && /verdict[^\n]{0,120}\bPASS\b|PASS[^\n]{0,120}(?:exact|canon|independent)/i.test(text);
+  }) : [];
+  if (g14CanonRepairShape && (!g14CanonRepairCtoFiles.length || !g14CanonRepairReviewFiles.length)) upsertFinding({
+    id: 'AW-RC-G14-EMITTER-CANON-REPAIR-DIRECT-LANDING-UNREVIEWED',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'G14 script-evidence emitter was mutated directly in canon without independent exact-byte PASS or explicit CTO adjudication, while run-2 is still blocked',
+    owner: 'Atlas / Release Tester / Arman / CTO certification-machinery governance', refs: { integration: ref, commit: g14CanonRepairSha },
+    evidence: {
+      emitter: g14EmitterPath,
+      emitterSha256: g14EmitterSha256,
+      parentSha256: '52646db80cde50d574a3b8734c3d2aa4acfa66484338936b2e156067ab0b96b9',
+      implementerClaim: 'substring effect matching replaced by fail-closed canon-derived applicability; 20/20 canon gates and all 13 failed gates covered; self-test 12/12',
+      missingControls: { ctoDispositionFiles: g14CanonRepairCtoFiles, independentReviewFiles: g14CanonRepairReviewFiles },
+      attributionConflict: 'the commit reattributes run-1 A2 from CTO-ratified operator-procedure deficiency to machinery mapping defect. That may be true, but it directly contradicts the CTO A2 attribution and therefore requires explicit CTO adjudication rather than implementer assertion',
+      blockedState: armanV5FailExact ? 'Arman V5-F1 still blocks run-2; this harness mutation cannot be consumed as run-2 machinery merely because it landed before execution' : null,
+      whyItMatters: 'A4 requires all canon machinery hash-listed before run start; unreviewed mutable harness bytes make the execution target unstable and can silently change the meaning of the very G14 findings run-2 is supposed to cure'
+    },
+    recommendedAction: 'Freeze this exact harness state immediately. Obtain non-implementer exact-byte review of the canon-driven mapping, explicit CTO adjudication of both the direct landing and the A2 attribution correction, and hash-list the final bytes before any run-2 start. If run-2 already started on other bytes or starts before those controls, treat the run as procedurally disqualified.'
+  });
+
+  const ctoV5F1DispositionFiles = listFilesAt(ref, 'lane-evidence/cto').filter((file) => {
+    const text = readFileAt(ref, file) || '';
+    return text.includes('V5-F1') && (/adjudicat/i.test(text) || /re-authoriz/i.test(text) || /scope[sd]? out/i.test(text) || /ACCIDENT-class/i.test(text) || /ADVERSARIAL-OPERATOR-class/i.test(text));
+  });
+  const arsenRun2OverridePath = 'lane-evidence/arsen/heartbeat-20261218-0524.md';
+  const arsenRun2Override = readFileAt(ref, arsenRun2OverridePath) || '';
+  const arsenRun2OverrideExact = arsenRun2Override.includes('termination doctrine adjudication resolved the blocking question') && arsenRun2Override.includes('run-2 execution window OPEN') && arsenRun2Override.includes('arman v5 termination re-review FAILed V5-F1');
+  if (arsenRun2OverrideExact && !ctoV5F1DispositionFiles.length) upsertFinding({
+    id: 'AW-PROCESS-RUN2-BLOCKED-STATE-OVERRIDE-WITHOUT-CTO',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'coordination heartbeat treats the V5-F1 run-2 block as resolved despite no CTO adjudication or v6 authorization',
+    owner: 'Arsen / Ariel / Release Tester / CTO', refs: { integration: ref },
+    evidence: {
+      heartbeat: arsenRun2OverridePath,
+      falsePremise: 'the heartbeat says termination-doctrine adjudication resolved the blocking question and the run-2 execution window is open, while scanned lane-evidence/cto contains no V5-F1 adjudication, scope-out, or v6 re-authorization',
+      controllingCorrection: noeRun2StillBlockedExact ? noeRun2StillBlockedPath : null,
+      hazard: 'operators may start a self-disqualifying run on machinery that neither closes V5-F1 nor has stable hash-listed G14 emitter bytes'
+    },
+    recommendedAction: 'Do not start run-2. Affected coordination lanes must correct the false resolution claim and wait for explicit CTO V5-F1 adjudication/v6 authorization plus fresh exact-byte PASS.'
+  });
+
   const rerunV4CtoDispositionFiles = rerunV4Present ? listFilesAt(ref, 'lane-evidence/cto').filter((file) => {
     const text = readFileAt(ref, file) || '';
     const proceduralLanguage = /direct landing|pre-landing independent|post-FAIL repair[^\n]{0,160}procedure|procedural disposition|ratif[^\n]{0,120}landing|violation[^\n]{0,120}landing|landing[^\n]{0,120}(?:ratif|violation|disposition)/i.test(text);
@@ -2252,10 +2581,11 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       directHarnessFiles: [rerunV3HarnessPaths.emitter, rerunV3HarnessPaths.emitterControls],
       implementerClosureEvidence: rerunV4ClosureEvidenceExact ? rerunV4ClosureEvidencePath : null,
       harnessSha256: rerunV4Hashes,
-      recurrence: 'this is the second consecutive post-FAIL emitter repair committed directly to canon executable machinery while the v3 direct-landing adjudication remains absent',
+      recurrence: 'this is the second consecutive post-FAIL emitter repair committed directly to canon executable machinery while the v3 direct-landing adjudication remains absent; v5 was later expressly authorized as the final repair cycle but v4 procedural history remains undecided',
+      subsequentState: rerunV5Present ? { supersededBy: rerunV5Sha, v5ReviewPass: releaseTesterV5PassExact ? releaseTesterV5ReviewPath : null, ctoFinalCycleRuling: ctoEmitterTerminationExact ? ctoEmitterTerminationPath : null } : null,
       whyItMatters: 'the repair may be technically correct, but the fleet still has no pre-landing control or CTO procedural boundary for mutable binding-attestation machinery; self-repair iteration inside canon is not independent certification evidence'
     },
-    recommendedAction: 'Freeze further emitter mutation. Require fresh non-repairer exact-hash adversarial review of v4, reproduction of 24/24 emitter controls plus live ancestor/missing-provenance/postspawn refusals and exact-owner positive, then explicit CTO adjudication of both direct landings before any run-2 reliance.'
+    recommendedAction: 'Do not perform further v4 repair or reliance. CTO must explicitly disposition the v3/v4 direct-landing procedural history as violation/ratified/non-material; run-2 machinery reliance now turns on exact unmodified v5 bytes and their fresh independent PASS, not on resurrecting v4 review.'
   });
   const rerunV4ReviewStates = [];
   if (rerunV4Present) {
@@ -2398,7 +2728,25 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
     },
     recommendedAction: 'Perform non-implementer exact-hash review before any binding reliance. Do not accept implementer live-verification, pre-FAIL 10/10 controls, or heartbeat readiness language as a substitute.'
   });
-  if (rerunV4Present && rerunV4IndependentFail) upsertFinding({
+  if (rerunV4Present && rerunV4IndependentFail && rerunV5IndependentPass && !rerunV5IndependentFail && rerunV5CurrentBytesUnmodified) upsertFinding({
+    id: 'AW-RC-RERUN-MACHINERY-V4-ADVERSARIAL-REVIEW-FAILED',
+    class: 'validation-evidence', severity: 'high', status: 'resolved',
+    title: 'emitter v4 adversarial FAIL was repaired by exact-reviewed v5 final-cycle machinery',
+    owner: 'Atlas / Arman / Release Tester / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: {
+      commit: rerunV4Sha,
+      reviewStates: rerunV4ReviewStates,
+      harnessSha256: rerunV4Hashes,
+      ciDoctorReview: ciDoctorV4FailExact ? ciDoctorV4ReviewPath : null,
+      armanReview: armanV4FailExact ? armanV4ReviewPath : null,
+      terminationDoctrine: ctoEmitterTerminationExact ? ctoEmitterTerminationPath : null,
+      repairCommit: rerunV5Sha,
+      repairReview: releaseTesterV5PassExact ? releaseTesterV5ReviewPath : null,
+      resolution: 'V4-F1..F3 were classified accident-class by CTO, repaired in v5, and the exact unmodified v5 bytes received fresh non-repairer PASS covering positive plus eight refusal vectors'
+    },
+    recommendedAction: 'Do not reuse v4 bytes. Use only the exact reviewed v5 harness for any run-2 attestation and treat post-review mutation as a new anomaly.'
+  });
+  else if (rerunV4Present && rerunV4IndependentFail) upsertFinding({
     id: 'AW-RC-RERUN-MACHINERY-V4-ADVERSARIAL-REVIEW-FAILED',
     class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
     title: 'independent exact-hash review FAILs emitter v4 exact-identity repair machinery',
