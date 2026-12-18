@@ -1,0 +1,407 @@
+{
+  "canonicalSerialization": "HS-CANON-JSON-1",
+  "classVocabulary": {
+    "classes": [
+      "contradiction_anchor_ordinal_incongruence",
+      "contradiction_byte_range_incongruence",
+      "contradiction_dangling_cross_reference",
+      "contradiction_duplicate_requirement_bytes",
+      "contradiction_duplicate_requirement_identity",
+      "contradiction_incomplete_inventory_coverage",
+      "contradiction_noncanonical_comparison_population",
+      "contradiction_profile_identity_incongruence",
+      "contradiction_ruleset_identity_incongruence",
+      "contradiction_self_comparison_population",
+      "contradiction_stale_artifact_identity",
+      "contradiction_unauthorized_claim"
+    ],
+    "ownership": "ruleset_local_controlled_vocabulary",
+    "packagingBoundary": "This exact ruleset owns contradiction class identifiers for HS-DESIGN-EXTRACT-1 evidence. It does not amend the central controlled-vocabulary registry or silently extend unrelated domain vocabularies. Any broader registry migration requires a separately reviewed successor."
+  },
+  "digestAlgorithm": "sha256",
+  "evaluationModel": {
+    "inputObjects": [
+      "artifact_bytes",
+      "candidate_extraction",
+      "compared_extraction_objects",
+      "exact_contradiction_rules",
+      "exact_extraction_profile"
+    ],
+    "ordering": "Rules are evaluated in classId UTF-8 byte-wise lexicographic order. Evaluation continues after a fired class so the complete exact class set can be recorded, except schema-invalid inputs fail before contradiction evaluation.",
+    "outputPopulation": "detectedContradictionClasses contains exactly the registered classIds whose exact predicates fire for the declared evaluation inputs. It is duplicate-free and UTF-8 byte-wise lexicographically ordered.",
+    "schemaBoundary": "Member-shape, type, digest-length, and canonical-order failures are schema failures and fail closed before contradiction-class evaluation; they are not represented by free-text contradiction classes."
+  },
+  "predicateKindDefinitions": {
+    "artifact_digest_mismatch": {
+      "evaluationAlgorithm": [
+        "select the artifact bytes under examination",
+        "recompute the digest kind declared by candidate artifactIdentity.contentDigestKind",
+        "compare canonicalLFSha256, canonicalJsonSha256, contentSha256, null reasons, and commit identity byte-for-byte",
+        "fire when any digest or nullability member differs from the independently recomputed artifact identity"
+      ],
+      "formalPredicate": "candidate.artifactIdentity != recomputedArtifactIdentity(artifact_bytes)",
+      "inputBindings": [
+        "artifact_bytes",
+        "candidate_extraction"
+      ]
+    },
+    "artifact_identity_mismatch": {
+      "evaluationAlgorithm": [
+        "select the artifact role supplied as predicate.artifactRole",
+        "recompute canonicalLFSha256 and, for JSON artifacts, canonicalJsonSha256 independently from the exact artifact bytes",
+        "compare every ProbeArtifactIdentityRef member byte-for-byte, including null values and null reasons",
+        "fire when any member differs or when the referenced exact artifact cannot be recomputed"
+      ],
+      "formalPredicate": "candidateIdentity[artifactRole] != recomputedIdentity[artifactRole]",
+      "inputBindings": [
+        "candidate_extraction",
+        "exact artifact object selected by artifactRole"
+      ]
+    },
+    "comparison_population_mismatch": {
+      "evaluationAlgorithm": [
+        "derive the required comparison requirement set solely from exact_extraction_profile.generationRules.comparedExtractionPopulation",
+        "map each required compared requirement to exactly one already-produced extraction object digest",
+        "reject self, duplicates, undeclared transitive members, omissions, and noncanonical ordering",
+        "fire when the candidate comparedRequirementExtractionDigests set is not exactly that required digest set"
+      ],
+      "formalPredicate": "candidate.comparedDigests != canonicalSort(requiredProfilePopulationDigests)",
+      "inputBindings": [
+        "candidate_extraction",
+        "compared_extraction_objects",
+        "exact_extraction_profile"
+      ]
+    },
+    "cross_reference_target_absent": {
+      "evaluationAlgorithm": [
+        "enumerate candidate direct crossReferences exactly as objects",
+        "resolve each referencedRequirementId and artifact key solely through exact_extraction_profile.requirementInventory and artifactCoverage",
+        "fire when any referenced target is absent, duplicated ambiguously, or outside the declared direct-only closure"
+      ],
+      "formalPredicate": "exists ref in candidate.crossReferences such that ref.target notin exactInventory",
+      "inputBindings": [
+        "candidate_extraction",
+        "exact_extraction_profile"
+      ]
+    },
+    "duplicate_inventory_key": {
+      "evaluationAlgorithm": [
+        "count requirementId occurrences in exact_extraction_profile.requirementInventory and in the candidate extraction batch using exact UTF-8 string equality",
+        "fire when any requirementId occurrence count is not exactly one in the inventory or when two distinct extraction objects in the same batch share one requirementId"
+      ],
+      "formalPredicate": "count(requirementId) != 1 for some inventory or candidate-batch key",
+      "inputBindings": [
+        "candidate_extraction",
+        "exact_extraction_profile"
+      ]
+    },
+    "duplicate_value_in_comparison_set": {
+      "evaluationAlgorithm": [
+        "project requirementId and extractedBytesSha256 from the candidate and compared extraction objects",
+        "group by extractedBytesSha256 using lowercase hex byte equality",
+        "fire when one digest group contains two distinct requirementId values"
+      ],
+      "formalPredicate": "exists a,b: a.requirementId != b.requirementId and a.extractedBytesSha256 == b.extractedBytesSha256",
+      "inputBindings": [
+        "candidate_extraction",
+        "compared_extraction_objects"
+      ]
+    },
+    "extracted_byte_hash_mismatch": {
+      "evaluationAlgorithm": [
+        "select the byte basis declared by the exact profile inventory entry",
+        "verify byteStartInclusive and byteEndExclusive are safe nonnegative integers, half-open, in bounds, and exactly equal to the inventory entry",
+        "slice exactly bytes[byteStartInclusive:byteEndExclusive] and compute lowercase SHA-256",
+        "fire when the candidate range or digest differs"
+      ],
+      "formalPredicate": "sha256(bytes[start:end]) != candidate.extractedBytesSha256 or (start,end) != inventoryRange",
+      "inputBindings": [
+        "artifact_bytes",
+        "candidate_extraction",
+        "exact_extraction_profile"
+      ]
+    },
+    "forbidden_exact_byte_substring": {
+      "evaluationAlgorithm": [
+        "decode the exact extracted byte slice as UTF-8 without normalization",
+        "scan for each forbiddenExactByteSubstrings token using case-sensitive byte substring equality",
+        "fire when any token occurs"
+      ],
+      "formalPredicate": "exists token in forbiddenExactByteSubstrings such that token is a byte substring of extractedBytes",
+      "inputBindings": [
+        "candidate_extraction"
+      ]
+    },
+    "inventory_locator_mismatch": {
+      "evaluationAlgorithm": [
+        "select the exact inventory entry whose requirementId equals candidate.requirementId",
+        "compare sectionAnchor, requirementOrdinal, and tableRowKey byte-for-byte including null versus absent distinctions",
+        "fire when no unique inventory entry exists or any locator member differs"
+      ],
+      "formalPredicate": "candidate.normativeLocator != inventoryEntry.normativeLocator",
+      "inputBindings": [
+        "candidate_extraction",
+        "exact_extraction_profile"
+      ]
+    },
+    "requirement_absent_from_inventory": {
+      "evaluationAlgorithm": [
+        "scan artifact_bytes using only the line-oriented inventory form grammar declared by exact_extraction_profile.generationRules.inventoryCoverageBoundary",
+        "construct the complete set of canonical headings carrying canonical uppercase identifiers, leaf numbered/bullet items, and table data rows outside fenced code blocks and declared exclusions",
+        "fire when any such source form lacks exactly one inventory entry with matching byte range and extracted-byte digest"
+      ],
+      "formalPredicate": "exists machineCheckableSourceForm without exactlyOneInventoryEntry",
+      "inputBindings": [
+        "artifact_bytes",
+        "exact_extraction_profile"
+      ]
+    },
+    "self_digest_in_comparison_population": {
+      "evaluationAlgorithm": [
+        "compute the candidate extraction object digest under HS-DESIGN-EXTRACT-1",
+        "compare it byte-for-byte with every comparedRequirementExtractionDigests member",
+        "fire when equality occurs"
+      ],
+      "formalPredicate": "candidate.extractedObjectDigest in candidate.comparedRequirementExtractionDigests",
+      "inputBindings": [
+        "candidate_extraction"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "classId": "contradiction_anchor_ordinal_incongruence",
+      "description": "The extraction locator does not equal the exact anchor, ordinal, or table-row key assigned by the extraction-profile inventory entry for the same requirement ID.",
+      "outcomeMapping": {
+        "ifClassFires": "fail",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "comparison": "exact_utf8_bytes",
+        "fields": [
+          "sectionAnchor",
+          "requirementOrdinal",
+          "tableRowKey"
+        ],
+        "inputs": [
+          "candidate_extraction",
+          "exact_extraction_profile"
+        ],
+        "kind": "inventory_locator_mismatch"
+      },
+      "severity": "blocking"
+    },
+    {
+      "classId": "contradiction_byte_range_incongruence",
+      "description": "The selected byte range is outside bounds, not half-open, not the exact profile-assigned range, or its independently computed SHA-256 does not equal the profile/extraction extracted-byte digest.",
+      "outcomeMapping": {
+        "ifClassFires": "fail",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "byteBoundary": "half_open_utf8_bytes",
+        "digestAlgorithm": "sha256",
+        "inputs": [
+          "artifact_bytes",
+          "candidate_extraction",
+          "exact_extraction_profile"
+        ],
+        "kind": "extracted_byte_hash_mismatch"
+      },
+      "severity": "blocking"
+    },
+    {
+      "classId": "contradiction_dangling_cross_reference",
+      "description": "A direct requirement cross-reference names a requirement ID or artifact key absent from the exact extraction-profile inventory/catalog.",
+      "outcomeMapping": {
+        "ifClassFires": "fail",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "closure": "direct_only_non_transitive",
+        "inputs": [
+          "candidate_extraction",
+          "exact_extraction_profile"
+        ],
+        "kind": "cross_reference_target_absent"
+      },
+      "severity": "blocking"
+    },
+    {
+      "classId": "contradiction_duplicate_requirement_bytes",
+      "description": "Two distinct requirement IDs in the exact comparison population have identical extracted-byte digests, indicating duplicate requirement text with different identities.",
+      "outcomeMapping": {
+        "ifClassFires": "fail",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "comparedField": "extractedBytesSha256",
+        "identityField": "requirementId",
+        "inputs": [
+          "candidate_extraction",
+          "compared_extraction_objects"
+        ],
+        "kind": "duplicate_value_in_comparison_set"
+      },
+      "severity": "blocking"
+    },
+    {
+      "classId": "contradiction_duplicate_requirement_identity",
+      "description": "The extraction profile or extraction candidate contains the same requirement ID more than once for distinct inventory entries or extraction objects.",
+      "outcomeMapping": {
+        "ifClassFires": "fail",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "inputs": [
+          "candidate_extraction",
+          "exact_extraction_profile"
+        ],
+        "keyField": "requirementId",
+        "kind": "duplicate_inventory_key"
+      },
+      "severity": "blocking"
+    },
+    {
+      "classId": "contradiction_incomplete_inventory_coverage",
+      "description": "The artifact contains a machine-checkable normative leaf or table row that has no exact extraction-profile inventory entry. This cannot produce machine structural PASS because coverage is incomplete.",
+      "outcomeMapping": {
+        "ifClassFires": "inconclusive",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "coverageBoundary": "profile_declared_exact_inventory_only",
+        "inputs": [
+          "artifact_bytes",
+          "exact_extraction_profile"
+        ],
+        "kind": "requirement_absent_from_inventory"
+      },
+      "severity": "inconclusive_blocking"
+    },
+    {
+      "classId": "contradiction_noncanonical_comparison_population",
+      "description": "Compared extraction digests do not equal exactly the acyclic population required by the extraction profile, include self, include transitive undeclared members, omit declared members, contain duplicates, or are not canonically ordered.",
+      "outcomeMapping": {
+        "ifClassFires": "fail",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "inputs": [
+          "candidate_extraction",
+          "compared_extraction_objects",
+          "exact_extraction_profile"
+        ],
+        "kind": "comparison_population_mismatch",
+        "ordering": "utf8_byte_wise_lexicographic",
+        "populationRule": "profile_declared_acyclic_predecessors"
+      },
+      "severity": "blocking"
+    },
+    {
+      "classId": "contradiction_profile_identity_incongruence",
+      "description": "The extraction-profile identity embedded in the extraction input does not equal the exact extraction-profile artifact reference members in the output or the independently recomputed artifact identity.",
+      "outcomeMapping": {
+        "ifClassFires": "fail",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "artifactRole": "extraction_profile",
+        "inputs": [
+          "candidate_extraction",
+          "exact_extraction_profile"
+        ],
+        "kind": "artifact_identity_mismatch"
+      },
+      "severity": "blocking"
+    },
+    {
+      "classId": "contradiction_ruleset_identity_incongruence",
+      "description": "The contradiction-rules identity embedded in the contradiction input does not equal the exact contradiction-rules artifact reference members in the output or the independently recomputed artifact identity.",
+      "outcomeMapping": {
+        "ifClassFires": "fail",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "artifactRole": "contradiction_rules",
+        "inputs": [
+          "candidate_extraction",
+          "exact_contradiction_rules"
+        ],
+        "kind": "artifact_identity_mismatch"
+      },
+      "severity": "blocking"
+    },
+    {
+      "classId": "contradiction_self_comparison_population",
+      "description": "The extraction object digest for the requirement currently being checked appears in comparedRequirementExtractionDigests.",
+      "outcomeMapping": {
+        "ifClassFires": "fail",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "inputs": [
+          "candidate_extraction"
+        ],
+        "kind": "self_digest_in_comparison_population",
+        "prohibitedRelation": "self"
+      },
+      "severity": "blocking"
+    },
+    {
+      "classId": "contradiction_stale_artifact_identity",
+      "description": "The artifact identity in the extraction input does not match the independently recomputed canonical LF/git-blob and, where applicable, canonical JSON digest of the artifact bytes under examination.",
+      "outcomeMapping": {
+        "ifClassFires": "fail",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "digestAlgorithm": "sha256",
+        "inputs": [
+          "artifact_bytes",
+          "candidate_extraction"
+        ],
+        "kind": "artifact_digest_mismatch"
+      },
+      "severity": "blocking"
+    },
+    {
+      "classId": "contradiction_unauthorized_claim",
+      "description": "Extracted requirement bytes contain an exact uppercase forbidden authorization/adoption claim token. This machine rule is intentionally exact and does not attempt semantic paraphrase detection; semantic review remains mandatory.",
+      "outcomeMapping": {
+        "ifClassFires": "fail",
+        "ifNoClassFires": "continue_other_rules",
+        "ifRuleCannotEvaluateExactly": "inconclusive"
+      },
+      "predicate": {
+        "forbiddenExactByteSubstrings": [
+          "COMPLIANCE APPROVED",
+          "DESIGN ADOPTED",
+          "IMPLEMENTATION AUTHORIZED",
+          "PRODUCTION ACTIVATION AUTHORIZED"
+        ],
+        "inputs": [
+          "candidate_extraction"
+        ],
+        "kind": "forbidden_exact_byte_substring",
+        "matching": "case_sensitive_utf8_substring"
+      },
+      "severity": "blocking"
+    }
+  ],
+  "rulesVersion": "HS-DESIGN-CONTRADICTION-RULES-2026-12-18.v2",
+  "schemaVersion": "HS-DESIGN-CONTRADICTION-RULES-SCHEMA-1",
+  "status": "candidate_design_off_integration",
+  "supersedesRulesVersion": "HS-DESIGN-CONTRADICTION-RULES-2026-12-18.v1"
+}
