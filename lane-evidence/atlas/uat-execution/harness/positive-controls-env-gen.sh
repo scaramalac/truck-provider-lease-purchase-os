@@ -88,6 +88,28 @@ if grep -q 'cn-e11-out' "$SCRATCH/env11.sh" && ! grep -q 'UAT_OUTPUT_DIR=.C:' "$
   ok 'CN-E11: drive-letter root emitted in normalized posix spelling'
 else bad CN-E11 "drive-letter emission not normalized: $(grep OUTPUT_DIR "$SCRATCH/env11.sh" 2>/dev/null | head -c 80)"; fi
 
+# CN-E12: extended-length '//?/X:/' inside-repo spelling refuses (ci-doctor 2a980b44 vector)
+if UAT_RUN_ID=$RID UAT_HOST_OUTPUT_ROOT='//?/C:/Users/scara/lane-work/atlas/scratch/x' UAT_HOST_STORAGE_ROOT="$SCRATCH/store" bash "$GEN" "$PIN" >/dev/null 2>&1; then
+  bad CN-E12 'extended-length spelling accepted — containment bypassed'
+else ok 'CN-E12: extended-length inside-repo spelling refuses — canonical-identity containment'; fi
+
+# CN-E13: UNC '//host/share' spelling refuses even outside-repo (never legitimate in freeze env)
+if UAT_RUN_ID=$RID UAT_HOST_OUTPUT_ROOT='//server/share/x' UAT_HOST_STORAGE_ROOT="$SCRATCH/store" bash "$GEN" "$PIN" >/dev/null 2>&1; then
+  bad CN-E13 'UNC spelling accepted'
+else ok 'CN-E13: UNC spelling refuses — exotic forms never legitimate in synthetic freeze env'; fi
+
+# CN-E14: backslash extended-length '\?\X:\' spelling refuses
+if UAT_RUN_ID=$RID UAT_HOST_OUTPUT_ROOT='\?\C:\Users\scara\lane-work\atlas' UAT_HOST_STORAGE_ROOT="$SCRATCH/store" bash "$GEN" "$PIN" >/dev/null 2>&1; then
+  bad CN-E14 'backslash extended-length spelling accepted'
+else ok 'CN-E14: backslash extended-length spelling refuses'; fi
+
+# CN-E15: legitimate spellings still pass after exotic-refusal hardening (regression guard)
+NPASS=0
+UAT_RUN_ID=$RID UAT_HOST_OUTPUT_ROOT=/tmp/cn-e15-out UAT_HOST_STORAGE_ROOT="$SCRATCH/store" bash "$GEN" "$PIN" >/dev/null 2>&1 && NPASS=$((NPASS+1))
+UAT_RUN_ID=$RID UAT_HOST_OUTPUT_ROOT='C:/tmp/cn-e15-out' UAT_HOST_STORAGE_ROOT="$SCRATCH/store" bash "$GEN" "$PIN" >/dev/null 2>&1 && NPASS=$((NPASS+1))
+( cd "$SCRATCH/relbase" 2>/dev/null && UAT_RUN_ID=$RID UAT_HOST_OUTPUT_ROOT='../relout' UAT_HOST_STORAGE_ROOT="$SCRATCH/store" bash "$GEN" "$PIN" >/dev/null 2>&1 ) && NPASS=$((NPASS+1))
+if [ "$NPASS" -eq 3 ]; then ok 'CN-E15: posix/drive-letter/relative legitimate spellings all still accepted'; else bad CN-E15 "legitimate spellings broken: $NPASS/3 accepted"; fi
+
 rm -rf "$SCRATCH"
 echo; echo "$PASS/$((PASS+FAIL)) controls pass"
 [ "$FAIL" -eq 0 ]

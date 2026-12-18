@@ -91,6 +91,25 @@ canonpath() {
   p=$(printf '%s' "$p" | sed -E 's|^([A-Za-z]):[\\/]|/\L\1/|')
   printf '%s' "$p"
 }
+# ARMAN-CI-CN extended-length residual (ci-doctor 2a980b44, viktor b4149fc1):
+# spelling enumeration can never be complete — Windows admits extended-length
+# '//?/X:/...' and UNC '//host/share/...' forms that realpath -m preserves
+# verbatim, bypassing prefix containment entirely. fail-closed doctrine: a
+# synthetic freeze environment has NO legitimate use for extended-length or
+# UNC roots — they are refused at input, and the canonicalized result is
+# defense-in-depth verified single-slash absolute. containment then compares
+# canonical identity, not spellings.
+for vname in UAT_HOST_OUTPUT_ROOT UAT_HOST_STORAGE_ROOT; do
+  vval="${!vname}"
+  case "$vval" in
+    [A-Za-z]:[\\/]*|/[^/]*|[!/\\]*)
+      ;; # legitimate: drive-letter absolute, single-slash posix absolute, or relative (canonicalized below)
+    *)
+      echo "gen-freeze-env fails closed: $vname uses extended-length/UNC/exotic spelling ('$vval') — synthetic freeze roots are drive-letter, posix-absolute, or relative paths only; exotic spellings are never legitimate and bypass canonical containment" >&2
+      exit 2
+      ;;
+  esac
+done
 cmp_lower() { printf '%s' "$1" | tr 'A-Z' 'a-z'; }
 OUT_CANON=$(canonpath "$UAT_HOST_OUTPUT_ROOT")
 STORE_CANON=$(canonpath "$UAT_HOST_STORAGE_ROOT")
@@ -102,12 +121,12 @@ case "$(cmp_lower "$OUT_CANON")" in
     ;;
 esac
 case "$OUT_CANON" in
-  /*) : ;;
-  *) echo "gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT did not canonicalize to an absolute path ('$OUT_CANON') — evidence location must never depend on consumer cwd" >&2; exit 2 ;;
+  /[^/]*) : ;;
+  *) echo "gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT did not canonicalize to a single-slash absolute path ('$OUT_CANON') — evidence location must never depend on consumer cwd or exotic spellings" >&2; exit 2 ;;
 esac
 case "$STORE_CANON" in
-  /*) : ;;
-  *) echo "gen-freeze-env fails closed: UAT_HOST_STORAGE_ROOT did not canonicalize to an absolute path ('$STORE_CANON')" >&2; exit 2 ;;
+  /[^/]*) : ;;
+  *) echo "gen-freeze-env fails closed: UAT_HOST_STORAGE_ROOT did not canonicalize to a single-slash absolute path ('$STORE_CANON')" >&2; exit 2 ;;
 esac
 q() { printf '%q' "$1"; }
 cat <<EOF
