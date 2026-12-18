@@ -32,23 +32,57 @@ import crypto from 'node:crypto';
 const HARNESS_DIR = path.dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1');
 const egMeta = JSON.parse(fs.readFileSync(path.join(HARNESS_DIR, 'eg-meta.json'), 'utf8'));
 
-// effect-class -> applicable G14 probe id fragment (longest match wins)
-const G14_EFFECT_PROBE_MAP = [
-  ['equipment_assignment_activation', 'equipment-assignment-activation'],
-  ['contractor_activation', 'contractor-activation'],
-  ['contract_execution', 'contract-execution'],
-  ['settlement_posting', 'settlement-posting-block'],
-  ['settlement_deduction', 'negative-settlement-deduction'],
-  ['ancillary_authorization', 'ancillary-charge-authorization'],
-  ['title_transfer', 'title-transfer-event']
-];
-
-function g14ProbeForEffect(effect) {
-  const e = String(effect || '').toLowerCase();
-  for (const [effectKey, probeFragment] of G14_EFFECT_PROBE_MAP) {
-    if (e.includes(effectKey)) return probeFragment;
+// A2 root-cause repair: g14 applicability is CANON-DRIVEN, never effect-text substring
+// coincidence. run-1's 13 findings traced to the substring map missing gates whose
+// effect strings lack the class keywords verbatim (eg 'maintenance_reserve_deduction_
+// authorization' IS settlement_deduction per canon but contains no 'settlement_deduction'
+// substring). the canon file is the same pin-tree artifact the validator consumes —
+// emission and validation now derive applicability from one source of truth.
+const CANON_PATH = 'tests/fixtures/certification/g14-effect-class-canon.json';
+function loadG14Canon() {
+  for (const base of [process.cwd(), path.resolve(HARNESS_DIR, '../../../..')]) {
+    const p = path.join(base, CANON_PATH);
+    if (fs.existsSync(p)) {
+      const entries = JSON.parse(fs.readFileSync(p, 'utf8'));
+      const list = Array.isArray(entries) ? entries : (entries.entries || entries.gates || []);
+      const map = new Map();
+      for (const e of list) if (e.id && Array.isArray(e.g14Classes)) map.set(e.id, e.g14Classes);
+      if (map.size) return map;
+    }
   }
   return null;
+}
+const g14CanonByScript = loadG14Canon();
+if (!g14CanonByScript) {
+  console.error('emit-script-evidence fails closed: g14 effect-class canon not loadable — applicability cannot be derived honestly');
+  process.exit(2);
+}
+
+// canon effect-class -> applicable G14 probe id fragment (exact canon class keys)
+const G14_CLASS_PROBE_MAP = {
+  equipment_assignment_activation: 'equipment-assignment-activation',
+  contractor_activation: 'contractor-activation',
+  contract_execution: 'contract-execution',
+  settlement_posting: 'settlement-posting-block',
+  settlement_deduction: 'negative-settlement-deduction',
+  ancillary_authorization: 'ancillary-charge-authorization',
+  title_transfer: 'title-transfer-event'
+};
+
+function g14ProbeFragmentsForScript(scriptId, effect) {
+  // primary: canon-derived classes for this exact gate. fallback: effect-text exact-
+  // key matching for gates the canon does not list (extra evidence is never harmful;
+  // missing required evidence is the defect class being repaired).
+  const fragments = [];
+  const canonClasses = g14CanonByScript.get(scriptId) || [];
+  for (const cls of canonClasses) {
+    if (G14_CLASS_PROBE_MAP[cls] && !fragments.includes(G14_CLASS_PROBE_MAP[cls])) fragments.push(G14_CLASS_PROBE_MAP[cls]);
+  }
+  const e = String(effect || '').toLowerCase();
+  for (const [cls, fragment] of Object.entries(G14_CLASS_PROBE_MAP)) {
+    if (e.includes(cls) && !fragments.includes(fragment)) fragments.push(fragment);
+  }
+  return fragments;
 }
 
 function isHex64(v) { return typeof v === 'string' && /^[0-9a-f]{64}$/.test(v); }
@@ -211,8 +245,8 @@ function transformEgAll(output, ctx) {
       assertion('contractor_boundary', 'regex', '[Ss]ynthetic', excerpt),
       assertion('evidence_artifact_present', 'eq', 0, artifactGaps)
     ];
-    const probeFragment = g14ProbeForEffect(meta.effect);
-    if (probeFragment) {
+    const probeFragments = g14ProbeFragmentsForScript(scriptId, meta.effect);
+    for (const probeFragment of probeFragments) {
       const probe = g14Probes ? g14Probes.find((p) => String(p.probeId || '').includes(probeFragment)) : null;
       const g14Observed = probe
         ? `${probe.probeId}|rejected=${probe.rejected === true}|exactError=${probe.exactErrorCaptured === true}|absenceProof=${probe.absenceProofPass === true}|absentGateControl=${probe.absentGateControl?.accepted === true}|errorClass=${String(probe.stderrFirstLine || '').replace(/\r/g, '').slice(0, 120)}`
