@@ -1696,3 +1696,10 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T19:04:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-18T19:03:43.000Z; assignment: Security review/verdict relay
+
+## 2026-12-18T19:33:49.685Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 25m, last activity 2026-12-18T19:08:47.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 23m, last activity 2026-12-18T19:10:15.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-18T19:10:01.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-18T19:12:32.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
