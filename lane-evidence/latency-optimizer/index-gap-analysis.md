@@ -27,6 +27,8 @@ I replayed explicit `CREATE [UNIQUE] INDEX` and `DROP INDEX` statements in migra
 | effective names changed in integration | — | **0** |
 | net effective names added in integration | — | **29** |
 
+**Canonical `0248` content audit (2026-12-18):** `db/migrations/0248_posting_batches_source_unique_constraint_rename.sql` is a pure constraint RENAME — the backing unique btree on `(organization_id, legal_entity_id, source_type, source_reference)` is untouched; no index is created, dropped, or reshaped; no policy or query impact. Zero performance relevance; registered here only to close the migration-inventory audit trail. The freeze-violation-era `0248`-`0254` files are NOT in the canonical chain (numbers not reserved per CTO enforcement ruling); their query/index content is pre-reviewed in `freeze-violation-migration-delta-index-review-2026-12-18.md` as re-landing preparation. **Watch posture:** the CTO-authorized staging-v2 `--no-ff` merge (`lane-evidence/cto/staging-v2-landing-authorization-2026-12-18.md`) has not landed as of this writing; when it lands, this lane will verify the re-landed migration and query bytes against the pre-reviewed violation-tip content and extend the audit for any delta.
+
 Raw `git grep` statement counts are higher (`107` main / `138` integration) because several indexes are deliberately dropped and recreated by later migrations. The two additional created-but-not-net-effective integration indexes are superseded auth/consent indexes. The integration-only drop events are:
 
 - `db/migrations/0149_approval_exact_stage_lineage.sql:3` drops and recreates `approval_events_idempotency_key_idx`;
