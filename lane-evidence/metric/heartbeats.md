@@ -42,3 +42,4 @@
 - 17:31Z no routing; batch patches verified apply-clean at tip. Idle-correct.
 - 18:26Z batch-decoupling pre-authorization absorbed fleet-side; no metric routing. Idle-correct.
 - 19:22Z FOUND: dana co-surface-matrix closes the CO01-20 status gap flagged in daily-report design. Integration path documented in co-status-integration-note.md — wiring deferred post-freeze (scripts/ frozen literal). Batch landings beginning fleet-side.
+- 04:30Z no routing; GM-R3 handoff cycle dominant fleet-wide. Idle-correct.
