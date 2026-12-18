@@ -51,3 +51,4 @@
 - 06:52Z staging ABORTED on composed-tree review FAIL — layered verification working as designed (devin-coach flash 9). Rebuild window open (RT op0 ops1-13). No metric routing. Watch continues.
 - 07:16Z freeze-restoration verification cycle dominant (HOLD residual manifest, byte-exactness confirms). No metric routing. Lane idle-correct.
 - 07:39Z staging v2 composed review in progress (alva behavioral green, gate-c red cured, binding hash aec94c50 intact). No metric routing. Lane idle-correct.
+- 08:01Z staging v2 byte-verified but CRLF mutation exposed in RT Gate-C artifact (ci-doctor); CTO decision pending — cure or independent-output substitution. No metric routing. Lane idle-correct.
