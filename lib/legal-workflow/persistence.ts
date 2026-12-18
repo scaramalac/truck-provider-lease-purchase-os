@@ -172,8 +172,8 @@ export async function syncLegalWorkflowChecklist(db: Db, input: {
        on conflict(organization_id,workflow_instance_id,manifest_entry_id) do update set
          requirement_status=excluded.requirement_status,applicability_reason=excluded.applicability_reason,not_applicable_reason=excluded.not_applicable_reason,
          state=case
-           when legal_required_document_instances.generated_document_id is not null then legal_required_document_instances.state
-           when excluded.state = 'required' then 'required'
+           when excluded.state <> 'required' then excluded.state
+           when legal_required_document_instances.state <> 'required' then legal_required_document_instances.state
            else excluded.state
          end,
          execution_blocked=excluded.execution_blocked,blocking_exceptions=excluded.blocking_exceptions,resolution_hash=excluded.resolution_hash,updated_at=now()`,
@@ -215,7 +215,7 @@ export async function syncLegalWorkflowChecklistFromAuthoritativeFacts(db: Db, i
   contractInstanceId?: string | null;
   createdBy?: string | null;
 }) {
-  const derived = await deriveLegalTransactionFacts(db, input.organizationId, input.contractorId, input.contractInstanceId);
+  const derived = await deriveLegalTransactionFacts(db, input.organizationId, input.contractorId);
   const synced = await syncLegalWorkflowChecklist(db, {
     ...input,
     facts: derived.facts,

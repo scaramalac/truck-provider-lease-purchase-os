@@ -5,13 +5,84 @@ import JSZip from 'jszip';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { readDocumentBytes } from '@/lib/storage';
-import { CONTRACT_FIELD_DICTIONARY_VERSION, validateContractTransactionPayload } from '@/lib/contracts/field-dictionary';
-import { baseCanonicalContractPayload as basePayload, insuranceElectionSnapshot, persistCanonicalArtifactReferences } from './canonical-artifact-fixture';
+import { validateContractTransactionPayload, type ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { selectApplicableContractDocuments } from '@/lib/contracts/document-selection';
 
 const inventoryDocumentCount = (JSON.parse(fs.readFileSync('legal-package/document-inventory.json', 'utf8')) as unknown[]).length;
-import { captureTemplateSnapshots, expectedCanonicalPackageManifestEvidence, generateLifecycleTriggeredContractDocuments, generatePopulatedContractPackage, saveTransactionInput, verifyCanonicalPackageManifestEvidence } from '@/lib/contracts/generation';
+import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import { compareAllRenditions, verifyZipArtifacts, validateApprovalExecutionStatusManifest } from '@/lib/legal-parity';
+
+function basePayload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
+  return {
+    transactionType: 'accelerated_lease_purchase',
+    effectiveDate: '2026-04-01',
+    commencementDate: '2026-04-01',
+    endDate: '2028-03-31',
+    contractorLegalName: 'Synthetic Contractor One LLC',
+    contractorEmail: 'contractor@example.invalid',
+    contractorPhone: '(555) 010-0100',
+    contractorStatus: 'active',
+    carrierLegalName: 'Truck Provider LLC',
+    carrierAddress: '601 N East St, Gardner, IL 60424',
+    carrierEmail: 'info@truckprovider.com',
+    carrierUsdot: 'SYNTHETIC-USDOT-000',
+    carrierMc: 'SYNTHETIC-MC-000',
+    lessorLegalName: 'Synthetic Independent Equipment Lessor LLC',
+    lessorAddress: '100 Synthetic Lease Way, Joliet, IL 60435',
+    lessorEmail: 'lessor@example.invalid',
+    lessorIndependenceConfirmed: true,
+    financingProviderType: 'independent_financing_provider', relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.', financingChargeCents: 2260100, nominalAnnualFinancingRatePercent: 43.5789, paymentContinuationIndependentOfCarrier: true,
+    tractorUnitId: '00000000-0000-0000-0000-000000000101',
+    tractorUnitNumber: 'T-101',
+    tractorVin: 'SYNTHETICTRACTOR1',
+    tractorYearMakeModel: '2021 Freightliner Cascadia',
+    tractorOdometerMiles: 325000,
+    trailerUnitId: '00000000-0000-0000-0000-000000000102',
+    trailerUnitNumber: 'TR-101',
+    trailerVin: 'SYNTHETICTRAILER1',
+    trailerYearMakeModel: '2020 Utility Flatbed',
+    purchasePriceCents: 4_500_000,
+    downPaymentCents: 0,
+    weeklyPaymentCents: 65_000,
+    paymentTermMonths: 24,
+    paymentTermWeeks: 104,
+    startupDeferralWeeks: 2,
+    purchaseOptionType: 'ownership completion purchase option',
+    residualAmountCents: 100,
+    businessConfigurationSnapshot: {
+      configVersionId: '00000000-0000-0000-0000-000000000201',
+      configVersion: 'synthetic-test-config',
+      configHash: '0'.repeat(64),
+      programCode: 'B_STANDARD',
+      programLabel: 'Standard rental',
+      contractorPercent: 77,
+      grossPoolPercent: 23,
+      weeklyTrailerRentCents: 35_000,
+      ordinaryTrailerTiresIncluded: true,
+      tractorTiresIncluded: false
+    },
+    compensationProgramCode: 'B_STANDARD',
+    contractorPercent: 77,
+    carrierPercent: 23,
+    weeklyTrailerRentCents: 35_000,
+    trailerRentalElection: true,
+    insuranceElections: { tractorPhysicalDamage: true, trailerPhysicalDamage: true, occupationalAccident: true, nonTruckingLiability: true },
+    escrowReserveElections: { maintenanceReserve: true, tireReserve: false, securityEscrow: true },
+    operationalElections: { fuelCardTollAdvances: false },
+    ancillaryServiceElections: [],
+    applicableFees: [],
+    noAdditionalFeesAttested: true,
+    governingLaw: 'Illinois law, subject to mandatory federal law and non-waivable protections',
+    jurisdiction: 'Illinois jurisdiction input pending counsel review',
+    contractualDeadlines: [
+      { key: 'payment_due', date: '2026-04-15', description: 'First regular weekly payment due after startup deferral' },
+      { key: 'title_submission_deadline', date: '2028-04-15', description: 'Lessor-controlled title submission after cleared final payment' },
+      { key: 'escrow_refund_deadline', date: '2028-05-15', description: 'Final escrow/refund accounting completion deadline' }
+    ],
+    equipmentPurchaseCharacterization: 'counsel_unresolved',
+    ...overrides
+  };
+}
 
 describe('transaction-specific contract generation', () => {
   it('validates required structured fields, approved economics, dependencies, and integer-cent inputs', () => {
@@ -28,18 +99,10 @@ describe('transaction-specific contract generation', () => {
     expect(errors.join('\n')).toContain('tractorVin must be 8–32 characters');
     expect(errors.join('\n')).toContain('lessorIndependenceConfirmed');
     expect(errors.join('\n')).toContain('contractualDeadlines are required');
-    const affiliatedErrors = validateContractTransactionPayload(basePayload({ financingProviderType: 'equipment_group_in_house', lessorIndependenceConfirmed: true }));
+    const affiliatedErrors = validateContractTransactionPayload(basePayload({ financingProviderType: 'equipment_group_in_house', lessorIndependenceConfirmed: true, financingChargeCents: 0 }));
     expect(affiliatedErrors.join('\n')).toContain('Equipment Group LLC must not be represented as independent');
-    expect(validateContractTransactionPayload(basePayload({ financingChargeCents: 1, nominalAnnualFinancingRatePercent: 1, residualAmountCents: 1 })).join('\n')).toContain('financingChargeCents must be exactly $0');
-    expect(validateContractTransactionPayload(basePayload({ paymentTermWeeks: 103 })).join('\n')).toContain('paymentTermWeeks must equal the exact zero-charge amortization payment count (104)');
-    expect(validateContractTransactionPayload(basePayload({ weeklyPaymentCents: 65_001 })).join('\n')).toContain('financed principal must be exactly divisible by the level weekly payment');
-    expect(validateContractTransactionPayload(basePayload({ purchasePriceCents: 6_760_100 })).join('\n')).toContain('purchasePriceCents must equal the canonical acquisition-derived cash price');
+    expect(affiliatedErrors.join('\n')).toContain('financingChargeCents must reconcile exactly');
     expect(validateContractTransactionPayload(basePayload({ financingProviderType: 'equipment_group_in_house', lessorLegalName: 'Equipment Group LLC', lessorIndependenceConfirmed: false, relatedPartyRelationshipSummary: 'Synthetic common ownership/control matrix incomplete; execution blocked pending counsel.' }))).toEqual([]);
-    expect(validateContractTransactionPayload(basePayload({ ancillaryServiceElections: [insuranceElectionSnapshot()], insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: true, nonTruckingLiability: false } }))).toEqual([]);
-    const missingInsuranceCoverage = insuranceElectionSnapshot();
-    delete missingInsuranceCoverage.insuranceCoverage;
-    expect(validateContractTransactionPayload(basePayload({ ancillaryServiceElections: [missingInsuranceCoverage], insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: true, nonTruckingLiability: false } })).join('\n')).toContain('occupational_accident_insurance requires exact insurance coverage evidence before contract generation');
-    expect(validateContractTransactionPayload(basePayload({ ancillaryServiceElections: [insuranceElectionSnapshot({ billingFrequency: 'monthly' })], insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: true, nonTruckingLiability: false } })).join('\n')).toContain('insurance pricing must use an exact weekly billing frequency');
   });
 
   it('selects only transaction-applicable documents and omits internal policies', () => {
@@ -52,96 +115,23 @@ describe('transaction-specific contract generation', () => {
     expect(slugs).toContain('equipment-default-cure-repossession-disposition-procedure');
     expect(slugs).toContain('trailer-interchange-lease-addendum');
     expect(slugs).toContain('maintenance-reserve-agreement');
-    expect(slugs).toContain('tire-reserve-agreement');
-    expect(slugs.filter((slug) => slug === 'security-escrow-agreement')).toHaveLength(1);
-    expect(selected.find((document) => document.slug === 'security-escrow-agreement')?.classification).toBe('reference_only_artifact');
-    expect(slugs).not.toContain('walk-away-lease-option-addendum');
-    expect(slugs).not.toContain('fuel-card-toll-advance-agreement');
-    expect(slugs).not.toContain('supplemental-insurance-participation-disclosure');
+    expect(slugs).not.toContain('tire-reserve-agreement');
     expect(slugs).not.toContain('same-day-launch-readiness-checklist');
     expect(slugs).not.toContain('downtime-repair-market-hardship-policy');
     expect(slugs).not.toEqual(expect.arrayContaining(['indiana-relocation-governance-checklist','indiana-relocation-evidence-artifact-set']));
     const walkaway = selectApplicableContractDocuments(basePayload({ transactionType: 'walkaway_lease', trailerRentalElection: false, weeklyTrailerRentCents: 0, insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: false, nonTruckingLiability: false }, escrowReserveElections: { maintenanceReserve: false, tireReserve: false, securityEscrow: false } }));
     expect(walkaway.map((document) => document.slug)).not.toContain('lease-purchase-agreement');
     expect(walkaway.map((document) => document.slug)).toContain('walk-away-lease-option-addendum');
-    expect(walkaway.map((document) => document.slug)).toContain('tire-reserve-agreement');
-    expect(walkaway.filter((document) => document.slug === 'security-escrow-agreement')).toHaveLength(1);
-    expect(walkaway.find((document) => document.slug === 'security-escrow-agreement')?.classification).toBe('reference_only_artifact');
-  });
-
-  it('makes every contractor-facing canonical lifecycle trigger document reachable in applicability selection', () => {
-    const triggered = selectApplicableContractDocuments(basePayload({
-      lifecycleTriggerEvents: [
-        'cargo_or_property_damage_claim',
-        'equipment_delivery',
-        'equipment_return',
-        'final_settlement',
-        'payoff_or_title_transfer',
-        'periodic_pm_inspection',
-        'settlement_dispute',
-        'voluntary_or_walkaway_exit'
-      ]
-    }));
-    const slugs = triggered.map((document) => document.slug);
-    expect(slugs).toEqual(expect.arrayContaining([
-      'equipment-delivery-condition-report',
-      'flatbed-equipment-inventory',
-      'trailer-inspection-report',
-      'cargo-property-damage-chargeback-packet',
-      'walk-away-voluntary-termination-notice',
-      'equipment-return-checklist',
-      'final-settlement-statement',
-      'title-transfer-bill-sale-lien-release',
-      'settlement-dispute-form',
-      'thirty-day-inspection-form'
-    ]));
-    expect(slugs).not.toEqual(expect.arrayContaining(['same-day-launch-readiness-checklist', 'gfs-service-documentation', 'internal-control-inventory']));
-  });
-
-  it('derives optional-service applicability only from affirmative election snapshots', () => {
-    const checkboxOnly = selectApplicableContractDocuments(basePayload({
-      operationalElections: { fuelCardTollAdvances: true },
-      insuranceElections: { tractorPhysicalDamage: true, trailerPhysicalDamage: true, occupationalAccident: true, nonTruckingLiability: true },
-      ancillaryServiceElections: []
-    }));
-    expect(checkboxOnly.map((document) => document.slug)).not.toContain('fuel-card-toll-advance-agreement');
-    expect(checkboxOnly.map((document) => document.slug)).not.toContain('supplemental-insurance-participation-disclosure');
-
-    const affirmativelyElected = selectApplicableContractDocuments(basePayload({
-      operationalElections: { fuelCardTollAdvances: false },
-      insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: false, nonTruckingLiability: false },
-      ancillaryServiceElections: [
-        { electionId: 'election-fuel', priceVersionId: 'price-fuel', serviceKey: 'fuel_administration', name: 'Fuel administration', category: 'administrative', contractorPriceCents: 2000, billingFrequency: 'monthly' },
-        { electionId: 'election-insurance', priceVersionId: 'price-insurance', serviceKey: 'occupational_accident_insurance', name: 'Occupational accident insurance', category: 'insurance', contractorPriceCents: 10000, billingFrequency: 'monthly' }
-      ]
-    }));
-    expect(affirmativelyElected.map((document) => document.slug)).toContain('fuel-card-toll-advance-agreement');
-    expect(affirmativelyElected.map((document) => document.slug)).toContain('supplemental-insurance-participation-disclosure');
   });
 
   it('generates populated immutable agreements from preserved template snapshots and a verifiable ZIP manifest', async () => {
     const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     const generatedResult = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(
-        `insert into contractors(organization_id,legal_name,email,status,synthetic)
-         values($1,'Generation Canon Contractor '||gen_random_uuid()::text,'generation-canon-'||gen_random_uuid()::text||'@example.invalid','active',true)
-         returning id,legal_name,email::text`,
-        [org.rows[0]!.id]
-      );
+      const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const program = await db.query<{ id: string; code: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string }>(`select id,code,contractor_percent::text,gross_pool_percent::text,weekly_trailer_rent_cents,config_version_id from program_options where organization_id=$1 and code='B_STANDARD' limit 1`, [org.rows[0]!.id]);
-      const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(
-        `insert into equipment_units(organization_id,unit_type,unit_number,vin,model_year,make,model,status,synthetic)
-         values($1,'tractor','GEN-T-'||substring(gen_random_uuid()::text,1,8),'GENTRACTOR'||substring(gen_random_uuid()::text,1,8),2021,'Freightliner','Cascadia','available',true)
-         returning id,unit_number,vin,model_year,make,model`,
-        [org.rows[0]!.id]
-      );
-      const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(
-        `insert into equipment_units(organization_id,unit_type,unit_number,vin,model_year,make,model,status,synthetic)
-         values($1,'trailer','GEN-R-'||substring(gen_random_uuid()::text,1,8),'GENTRAILER'||substring(gen_random_uuid()::text,1,8),2020,'Utility','Flatbed','available',true)
-         returning id,unit_number,vin,model_year,make,model`,
-        [org.rows[0]!.id]
-      );
+      const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
+      const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       expect(contractor.rows[0]).toBeTruthy();
       expect(program.rows[0]).toBeTruthy();
       expect(tractor.rows[0]).toBeTruthy();
@@ -163,14 +153,6 @@ describe('transaction-specific contract generation', () => {
       );
       await db.query(`update legal_document_templates set current_version_id=$1 where organization_id=$2 and id=$3`, [replacement.rows[0]!.id, org.rows[0]!.id, firstTemplate.rows[0]!.template_id]);
 
-      const persistedArtifacts = await persistCanonicalArtifactReferences(db, {
-        organizationId: org.rows[0]!.id,
-        contractInstanceId: contractId,
-        contractorId: contractor.rows[0]!.id,
-        tractorEquipmentUnitId: tractor.rows[0]!.id,
-        submittedBy: user.rows[0]!.id,
-        contractorLegalName: contractor.rows[0]!.legal_name
-      });
       const payload = basePayload({
         contractorLegalName: contractor.rows[0]!.legal_name,
         contractorEmail: contractor.rows[0]!.email ?? 'contractor@example.invalid',
@@ -187,8 +169,6 @@ describe('transaction-specific contract generation', () => {
         carrierPercent: Number(program.rows[0]!.gross_pool_percent),
         weeklyTrailerRentCents: program.rows[0]!.weekly_trailer_rent_cents
       });
-      payload.financingElection = persistedArtifacts.financingElection;
-      payload.relatedPartyMatrix = persistedArtifacts.relatedPartyMatrix;
       const saved = await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.rows[0]!.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
       expect(saved.hash).toMatch(/^[0-9a-f]{64}$/);
       const generated = await generatePopulatedContractPackage(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, userId: user.rows[0]!.id });
@@ -204,7 +184,7 @@ describe('transaction-specific contract generation', () => {
       );
       expect(stored.rows[0]!.html_content).toContain(contractor.rows[0]!.legal_name);
       expect(stored.rows[0]!.html_content).toContain(tractor.rows[0]!.vin);
-      expect(stored.rows[0]!.html_content).toContain('$67,600.00');
+      expect(stored.rows[0]!.html_content).toContain('$45,000.00');
       expect(stored.rows[0]!.html_content).toContain('$650.00');
       expect(stored.rows[0]!.html_content).toContain('NOT FOR SIGNATURE');
       expect(stored.rows[0]!.pdf_bytes.subarray(0, 4).toString()).toBe('%PDF');
@@ -222,15 +202,13 @@ describe('transaction-specific contract generation', () => {
         [org.rows[0]!.id, contractId]
       );
       expect(financialDisclosure.rows[0]!.html_content).toContain('Payoff quote good through: [date]');
-      expect(financialDisclosure.rows[0]!.html_content).toContain('Opening remaining purchase balance: $67,600.00');
+      expect(financialDisclosure.rows[0]!.html_content).toContain('Opening remaining purchase balance: $45,000.00');
       expect(financialDisclosure.rows[0]!.unresolved_fields.length).toBeGreaterThan(0);
       const trailerAddendum = await db.query<{ html_content: string }>(
         `select html_content from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and slug='trailer-interchange-lease-addendum'`,
         [org.rows[0]!.id, contractId]
       );
-      expect(trailerAddendum.rows[0]!.html_content).toContain('Rental term: week-to-week');
-      expect(trailerAddendum.rows[0]!.html_content).toContain('payable to the independent trailer owner/lessor by direct payment');
-      expect(trailerAddendum.rows[0]!.html_content).toContain('owner evidence SYN-TRAILER-OWNER-001');
+      expect(trailerAddendum.rows[0]!.html_content).toContain('Rental term: [week-to-week / fixed term ending ____]');
       await db.query(`update legal_document_templates set current_version_id=$1 where organization_id=$2 and id=$3`, [firstTemplate.rows[0]!.version_id, org.rows[0]!.id, firstTemplate.rows[0]!.template_id]);
 
       const object = await db.query<{ storage_key: string; sha256: string }>(
@@ -248,29 +226,17 @@ describe('transaction-specific contract generation', () => {
       expect(manifest.not_for_signature).toBe(true);
       expect(manifest.independent_attorney_approval_required).toBe(true);
       expect(manifest.controlled_terms_sha256).toMatch(/^[0-9a-f]{64}$/);
-      expect(manifest.canon_payload_schema_version).toBe(CONTRACT_FIELD_DICTIONARY_VERSION);
-      expect(manifest.applicability_facts_sha256).toMatch(/^[0-9a-f]{64}$/);
-      expect(manifest.transaction_completion_facts_sha256).toMatch(/^[0-9a-f]{64}$/);
-      expect(manifest.canonical_economics_sha256).toMatch(/^[0-9a-f]{64}$/);
-      expect(manifest.purchase_schedule_source_sha256).toBe(manifest.canonical_economics_sha256);
-      expect(manifest.walkaway_terms_sha256).toBeUndefined();
-      expect(manifest.ancillary_election_evidence_hashes).toEqual([]);
-      for (const key of ['financing_election_artifact_id','financing_election_artifact_version','financing_election_artifact_sha256','related_party_matrix_artifact_id','related_party_matrix_artifact_version','related_party_matrix_artifact_sha256']) expect(manifest[key], key).toBeTruthy();
-      expect(manifest.financing_election_artifact_sha256).toMatch(/^[0-9a-f]{64}$/);
-      expect(manifest.related_party_matrix_artifact_sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(manifest.cross_document_consistency.validated).toBe(true);
-      expect(manifest.structured_field_sources.some((field: { key: string; source: string }) => field.key === 'purchasePriceCents' && field.source === 'derived')).toBe(true);
+      expect(manifest.structured_field_sources.some((field: { key: string; source: string }) => field.key === 'purchasePriceCents' && field.source === 'management_input')).toBe(true);
       expect(manifest.documents.find((document: { slug: string }) => document.slug === 'lease-purchase-agreement').structured_field_keys).toContain('purchasePriceCents');
       expect(manifest.source_record_references.programOptionId).toBeTruthy();
-      expect(manifest.source_record_references.equipmentAcquisitionRecordId).toBeTruthy();
-      expect(manifest.source_record_references.equipmentMarketValuationId).toBeTruthy();
-      expect(manifest.unresolved_field_summary.executionBlockers).toBe(0);
+      expect(manifest.unresolved_field_summary.executionBlockers).toBeGreaterThan(0);
       expect(manifest.unresolved_field_summary.intentionalFutureEventBlanks).toBeGreaterThan(0);
       expect(manifest.documents.every((document: { approval_status?: string }) => /pending independent attorney and business approval/.test(document.approval_status ?? '') && /non-executable/.test(document.approval_status ?? ''))).toBe(true);
       expect(Object.keys(zip.files).filter((name) => name.endsWith('.html')).length).toBe(generated.documentCount);
       expect(await verifyZipArtifacts(zipBytes, manifest.documents)).toEqual([]);
       expect(validateApprovalExecutionStatusManifest(manifest)).toEqual([]);
-      return { organizationId: org.rows[0]!.id, contractId, contractorId: contractor.rows[0]!.id, userId: user.rows[0]!.id, generated };
+      return { organizationId: org.rows[0]!.id, contractId, userId: user.rows[0]!.id, generated };
     });
     const duplicate = await systemDb(async (db) => generatePopulatedContractPackage(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }));
     expect(duplicate.duplicate).toBe(true);
@@ -288,105 +254,13 @@ describe('transaction-specific contract generation', () => {
     await expect(systemDb(async (db) => db.query(`update contract_transaction_inputs set payload='{}'::jsonb where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('immutable');
     await expect(systemDb(async (db) => db.query(`update contract_transaction_inputs set locked_at=null where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('immutable');
     await expect(systemDb(async (db) => db.query(`delete from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('cannot be deleted');
-
-    const lifecycle = await systemDb(async (db) => {
-      await db.query(
-        `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload)
-         values($1,$2,$3,'periodic_pm_inspection',$4::jsonb)`,
-        [generatedResult.organizationId, generatedResult.contractorId, generatedResult.userId, JSON.stringify({ source: 'contract-generation-lifecycle-integration-test' })]
-      );
-      return generateLifecycleTriggeredContractDocuments(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId });
-    });
-    expect(lifecycle.generatedCount).toBe(1);
-    expect(lifecycle.documents).toEqual(['thirty-day-inspection-form']);
-    expect(lifecycle.newTriggerEvents).toEqual(['periodic_pm_inspection']);
-    expect(lifecycle.assemblyId).toBeTruthy();
-    expect(lifecycle.assemblyId).not.toBe(generatedResult.generated.assemblyId);
-
-    const lifecycleRows = await systemDb(async (db) => db.query<{
-      initial_assemblies: string;
-      lifecycle_assemblies: string;
-      generated_documents: string;
-      lifecycle_assembly_id: string | null;
-      lifecycle_package_type: string | null;
-      lifecycle_base_facts_sha256: string | null;
-      lifecycle_trigger_events: string[] | null;
-      lifecycle_document_state: string | null;
-    }>(
-      `select
-         (select count(*)::text from contract_package_assemblies where organization_id=$1 and contract_instance_id=$2 and package_kind='initial_transaction') initial_assemblies,
-         (select count(*)::text from contract_package_assemblies where organization_id=$1 and contract_instance_id=$2 and package_kind='lifecycle_supplement') lifecycle_assemblies,
-         (select count(*)::text from contract_generated_documents where organization_id=$1 and contract_instance_id=$2) generated_documents,
-         (select id::text from contract_package_assemblies where organization_id=$1 and contract_instance_id=$2 and package_kind='lifecycle_supplement') lifecycle_assembly_id,
-         (select manifest->>'package_type' from contract_package_assemblies where organization_id=$1 and contract_instance_id=$2 and package_kind='lifecycle_supplement') lifecycle_package_type,
-         (select manifest->>'base_transaction_applicability_facts_sha256' from contract_package_assemblies where organization_id=$1 and contract_instance_id=$2 and package_kind='lifecycle_supplement') lifecycle_base_facts_sha256,
-         (select array(select jsonb_array_elements_text(manifest->'newly_observed_lifecycle_trigger_events')) from contract_package_assemblies where organization_id=$1 and contract_instance_id=$2 and package_kind='lifecycle_supplement') lifecycle_trigger_events,
-         (select rdi.state
-            from contract_generated_documents cgd
-            join legal_document_manifest_entries me on me.organization_id=cgd.organization_id and me.slug=cgd.slug
-            join legal_workflow_instances wi on wi.organization_id=cgd.organization_id and wi.contract_instance_id=cgd.contract_instance_id
-            join legal_required_document_instances rdi on rdi.organization_id=cgd.organization_id and rdi.workflow_instance_id=wi.id and rdi.manifest_entry_id=me.id
-           where cgd.organization_id=$1 and cgd.contract_instance_id=$2 and cgd.slug='thirty-day-inspection-form'
-           limit 1) lifecycle_document_state`,
-      [generatedResult.organizationId, generatedResult.contractId]
-    ));
-    expect(Number(lifecycleRows.rows[0]!.initial_assemblies)).toBe(1);
-    expect(Number(lifecycleRows.rows[0]!.lifecycle_assemblies)).toBe(1);
-    expect(Number(lifecycleRows.rows[0]!.generated_documents)).toBe(generatedResult.generated.documentCount + 1);
-    expect(lifecycleRows.rows[0]!.lifecycle_assembly_id).toBe(lifecycle.assemblyId);
-    expect(lifecycleRows.rows[0]!.lifecycle_package_type).toBe('lifecycle_triggered_supplemental_synthetic_contract_package');
-    expect(lifecycleRows.rows[0]!.lifecycle_base_facts_sha256).toMatch(/^[0-9a-f]{64}$/);
-    expect(lifecycleRows.rows[0]!.lifecycle_trigger_events).toEqual(['periodic_pm_inspection']);
-    expect(lifecycleRows.rows[0]!.lifecycle_document_state).toBe('awaiting_internal_approval');
-
-    const repeatedLifecycle = await systemDb(async (db) => generateLifecycleTriggeredContractDocuments(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }));
-    expect(repeatedLifecycle.generatedCount).toBe(0);
-    expect(repeatedLifecycle.skipped).toBe('triggered-documents-already-generated');
-
-    const disputeLifecycle = await systemDb(async (db) => {
-      await db.query(
-        `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload)
-         values($1,$2,$3,'settlement_dispute',$4::jsonb)`,
-        [generatedResult.organizationId, generatedResult.contractorId, generatedResult.userId, JSON.stringify({ source: 'contract-generation-sequential-lifecycle-integration-test' })]
-      );
-      return generateLifecycleTriggeredContractDocuments(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId });
-    });
-    expect(disputeLifecycle.generatedCount).toBe(1);
-    expect(disputeLifecycle.documents).toEqual(['settlement-dispute-form']);
-    expect(disputeLifecycle.newTriggerEvents).toEqual(['settlement_dispute']);
-    expect(disputeLifecycle.assemblyId).toBeTruthy();
-    expect(disputeLifecycle.assemblyId).not.toBe(lifecycle.assemblyId);
-
-    const sequentialRows = await systemDb(async (db) => db.query<{ id: string; lifecycle_trigger_events: string[] | null; newly_observed: string[] | null; generated_documents: string }>(
-      `select id::text,
-              (select array(select jsonb_array_elements_text(manifest->'lifecycle_trigger_events'))) lifecycle_trigger_events,
-              (select array(select jsonb_array_elements_text(manifest->'newly_observed_lifecycle_trigger_events'))) newly_observed,
-              (select count(*)::text from contract_generated_documents where organization_id=$1 and contract_instance_id=$2) generated_documents
-         from contract_package_assemblies
-        where organization_id=$1 and contract_instance_id=$2 and package_kind='lifecycle_supplement'
-        order by created_at`,
-      [generatedResult.organizationId, generatedResult.contractId]
-    ));
-    expect(sequentialRows.rows).toHaveLength(2);
-    expect(sequentialRows.rows[0]).toMatchObject({ id: lifecycle.assemblyId, lifecycle_trigger_events: ['periodic_pm_inspection'], newly_observed: ['periodic_pm_inspection'] });
-    expect(sequentialRows.rows[1]).toMatchObject({ id: disputeLifecycle.assemblyId, lifecycle_trigger_events: ['periodic_pm_inspection', 'settlement_dispute'], newly_observed: ['settlement_dispute'] });
-    expect(Number(sequentialRows.rows[1]!.generated_documents)).toBe(generatedResult.generated.documentCount + 2);
-
-    const repeatedDisputeLifecycle = await systemDb(async (db) => generateLifecycleTriggeredContractDocuments(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }));
-    expect(repeatedDisputeLifecycle.generatedCount).toBe(0);
-    expect(repeatedDisputeLifecycle.skipped).toBe('triggered-documents-already-generated');
-  }, 240_000);
+  }, 120_000);
 
   it('serializes concurrent package generation and returns the original assembly exactly once', async () => {
     const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     const fixture = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(
-        `insert into contractors(organization_id,legal_name,email,status,synthetic)
-         values($1,'Generation Canon Contractor '||gen_random_uuid()::text,'generation-canon-'||gen_random_uuid()::text||'@example.invalid','active',true)
-         returning id,legal_name,email::text`,
-        [org.rows[0]!.id]
-      );
+      const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const program = await db.query<{ id: string; code: string; label: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string; config_version: string; config_hash: string }>(
@@ -402,14 +276,6 @@ describe('transaction-specific contract generation', () => {
       );
       const contractId = contract.rows[0]!.id;
       await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id);
-      const persistedArtifacts = await persistCanonicalArtifactReferences(db, {
-        organizationId: org.rows[0]!.id,
-        contractInstanceId: contractId,
-        contractorId: contractor.rows[0]!.id,
-        tractorEquipmentUnitId: tractor.rows[0]!.id,
-        submittedBy: user.rows[0]!.id,
-        contractorLegalName: contractor.rows[0]!.legal_name
-      });
       const payload = basePayload({
         contractorLegalName: contractor.rows[0]!.legal_name,
         contractorEmail: contractor.rows[0]!.email ?? 'contractor@example.invalid',
@@ -439,8 +305,6 @@ describe('transaction-specific contract generation', () => {
           tractorTiresIncluded: false
         }
       });
-      payload.financingElection = persistedArtifacts.financingElection;
-      payload.relatedPartyMatrix = persistedArtifacts.relatedPartyMatrix;
       await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.rows[0]!.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
       return { organizationId: org.rows[0]!.id, contractId, userId: user.rows[0]!.id };
     });
@@ -461,7 +325,7 @@ describe('transaction-specific contract generation', () => {
     ));
     expect(Number(counts.rows[0]!.assemblies)).toBe(1);
     expect(Number(counts.rows[0]!.generated_documents)).toBe(created.documentCount);
-  }, 360_000);
+  }, 120_000);
 
   it('protects immutable legal version artifacts and append-only approval evidence', async () => {
     const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
@@ -493,12 +357,7 @@ describe('transaction-specific contract generation', () => {
     const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(
-        `insert into contractors(organization_id,legal_name,email,status,synthetic)
-         values($1,'Generation Canon Contractor '||gen_random_uuid()::text,'generation-canon-'||gen_random_uuid()::text||'@example.invalid','active',true)
-         returning id,legal_name,email::text`,
-        [org.rows[0]!.id]
-      );
+      const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const programs = await db.query<{ id: string; code: 'A_OWNER'|'B_STANDARD'|'C_NEWER'|'D_INCLUSIVE'; label: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string; config_version: string; config_hash: string }>(
@@ -525,19 +384,8 @@ describe('transaction-specific contract generation', () => {
         const relatedPartySummary = useEquipmentGroupFinancing
           ? 'Synthetic Equipment Group common ownership/control matrix incomplete; execution blocked pending counsel.'
           : 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.';
-        const persistedArtifacts = await persistCanonicalArtifactReferences(db, {
-          organizationId: org.rows[0]!.id,
-          contractInstanceId: contractId,
-          contractorId: contractor.rows[0]!.id,
-          tractorEquipmentUnitId: tractor.rows[0]!.id,
-          submittedBy: user.rows[0]!.id,
-          contractorLegalName: contractor.rows[0]!.legal_name,
-          providerLegalName: useEquipmentGroupFinancing ? 'Equipment Group LLC' : 'Synthetic Independent Equipment Lessor LLC',
-          financingStructure: useEquipmentGroupFinancing ? 'equipment_group_llc_in_house_financing' : 'independent_third_party_equipment_financing'
-        });
         const payload = basePayload({
           transactionType: testCase.transactionType,
-          paymentTermWeeks: testCase.transactionType === 'walkaway_lease' ? Math.round(24 * 52 / 12) : 104,
           financingProviderType: useEquipmentGroupFinancing ? 'equipment_group_in_house' : 'independent_financing_provider',
           lessorLegalName: useEquipmentGroupFinancing ? 'Equipment Group LLC' : 'Synthetic Independent Equipment Lessor LLC',
           lessorIndependenceConfirmed: !useEquipmentGroupFinancing,
@@ -570,15 +418,12 @@ describe('transaction-specific contract generation', () => {
             tractorTiresIncluded: false
           }
         });
-        payload.financingElection = persistedArtifacts.financingElection;
-        payload.relatedPartyMatrix = persistedArtifacts.relatedPartyMatrix;
         await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
         const generated = await generatePopulatedContractPackage(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, userId: user.rows[0]!.id });
         const slugs = generated.documents.map((document) => document.slug);
         if (testCase.transactionType === 'accelerated_lease_purchase') expect(slugs).toContain('lease-purchase-agreement');
         else expect(slugs).not.toContain('lease-purchase-agreement');
-        if (testCase.transactionType === 'walkaway_lease') expect(slugs).toContain('walk-away-lease-option-addendum');
-        else expect(slugs).not.toContain('walk-away-lease-option-addendum');
+        expect(slugs).toContain('walk-away-lease-option-addendum');
         if (testCase.transactionType === 'accelerated_lease_purchase' && ['B_STANDARD','C_NEWER'].includes(program.code)) expect(slugs, `${program.code} ${testCase.transactionType}`).toContain('equipment-purchase-agreement');
         if (testCase.transactionType === 'walkaway_lease') expect(slugs, `${program.code} ${testCase.transactionType}`).not.toContain('equipment-purchase-agreement');
     expect(slugs).toContain('equipment-financing-cost-payment-disclosure');
@@ -598,65 +443,18 @@ describe('transaction-specific contract generation', () => {
           `select html_content from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and slug='equipment-financing-cost-payment-disclosure'`,
           [org.rows[0]!.id, contractId]
         );
-        expect(financingRendered.rows[0]!.html_content).toContain('total financing charge $0.00');
-        expect(financingRendered.rows[0]!.html_content).toContain('nominal annual financing-rate input 0%');
-        if (testCase.transactionType === 'accelerated_lease_purchase') {
-          expect(financingRendered.rows[0]!.html_content).toContain('fixed exactly-25% equipment markup');
-          expect(financingRendered.rows[0]!.html_content).toContain('documented vehicle purchase cost $51,080.00');
-          expect(financingRendered.rows[0]!.html_content).toContain('documented pre-sale reconditioning cost $3,000.00');
-        } else {
-          expect(financingRendered.rows[0]!.html_content).toContain('no separate purchase-option schedule exists');
-          expect(financingRendered.rows[0]!.html_content).toContain('rental-only');
-        }
+        expect(financingRendered.rows[0]!.html_content).toContain('$22,601.00');
+        expect(financingRendered.rows[0]!.html_content).toContain('43.5789%');
+        expect(financingRendered.rows[0]!.html_content).toContain('effective annual rate equivalent');
         expect(financingRendered.rows[0]!.html_content).toContain(relatedPartySummary);
       }
     });
-  }, 900_000);
+  }, 180_000);
 
   it('enforces transaction-type-aware weekly payment hard bounds', () => {
-    expect(validateContractTransactionPayload(basePayload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85_000, paymentTermMonths: 12, paymentTermWeeks: 52 }))).toEqual([]);
-    expect(validateContractTransactionPayload(basePayload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85_001 })).join('\n')).toContain('walkawayLeaseTerms.weeklyWalkawayPaymentCents must be the canonical $500–$850 integer-cent payment');
+    expect(validateContractTransactionPayload(basePayload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85_000, paymentTermMonths: 12, paymentTermWeeks: 52, purchasePriceCents: 85_000 * 52 + 100, residualAmountCents: 100, financingChargeCents: 0, nominalAnnualFinancingRatePercent: 0 }))).toEqual([]);
+    expect(validateContractTransactionPayload(basePayload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85_001 })).join('\n')).toContain('weeklyPaymentCents must be between $500 and $850 for the selected transaction type');
     expect(validateContractTransactionPayload(basePayload({ weeklyPaymentCents: 75_001 })).join('\n')).toContain('weeklyPaymentCents must be between $500 and $750 for the selected transaction type');
-  });
-
-  it('rejects package manifests whose canonical artifact evidence was substituted', () => {
-    const payload = basePayload();
-    const evidence = expectedCanonicalPackageManifestEvidence(payload);
-    expect(() => verifyCanonicalPackageManifestEvidence(evidence, payload, 'synthetic package')).not.toThrow();
-    expect(evidence.canonical_economics_sha256).toMatch(/^[0-9a-f]{64}$/);
-    expect(evidence.purchase_schedule_source_sha256).toBe(evidence.canonical_economics_sha256);
-    expect(evidence.ancillary_election_evidence_hashes).toEqual([]);
-    expect(() => verifyCanonicalPackageManifestEvidence({ ...evidence, financing_election_artifact_sha256: '0'.repeat(64) }, payload, 'synthetic package')).toThrow(/financing_election_artifact_sha256/);
-    expect(() => verifyCanonicalPackageManifestEvidence({ ...evidence, related_party_matrix_artifact_version: 99 }, payload, 'synthetic package')).toThrow(/related_party_matrix_artifact_version/);
-    expect(() => verifyCanonicalPackageManifestEvidence({ ...evidence, purchase_schedule_source_sha256: null }, payload, 'synthetic package')).toThrow(/purchase_schedule_source_sha256/);
-    expect(() => verifyCanonicalPackageManifestEvidence({ ...evidence, walkaway_terms_sha256: '1'.repeat(64) }, payload, 'synthetic package')).toThrow(/walkaway_terms_sha256 forbidden/);
-    expect(() => verifyCanonicalPackageManifestEvidence({ ...evidence, walkaway_terms_sha256: null }, payload, 'synthetic package')).toThrow(/walkaway_terms_sha256 forbidden/);
-  });
-
-  it('pins sorted ancillary election, price-version, and terms hashes in package manifest evidence', () => {
-    const occupationalAccident = insuranceElectionSnapshot();
-    const fuelAdministration = insuranceElectionSnapshot({
-      serviceKey: 'fuel_administration',
-      category: 'administrative',
-      electionId: '00000000-0000-4000-8000-000000000302',
-      priceVersionId: '00000000-0000-4000-8000-000000000202',
-      versionHash: '2'.repeat(64)
-    });
-    const payload = basePayload({ ancillaryServiceElections: [occupationalAccident, fuelAdministration] });
-    const evidence = expectedCanonicalPackageManifestEvidence(payload);
-    expect(evidence.ancillary_election_evidence_hashes.map((entry) => entry.service_key)).toEqual(['fuel_administration', 'occupational_accident_insurance']);
-    for (const entry of evidence.ancillary_election_evidence_hashes) {
-      expect(entry.election_evidence_sha256).toMatch(/^[0-9a-f]{64}$/);
-      expect(entry.price_version_hash).toMatch(/^[0-9a-f]{64}$/);
-      expect(entry.terms_disclosure_hash).toMatch(/^[0-9a-f]{64}$/);
-      const sourceEvidence = payload.ancillaryElectionEvidence.find((row) => row.electionId === entry.election_id);
-      expect(sourceEvidence).toBeTruthy();
-      expect(entry.price_version_id).toBe(sourceEvidence!.priceVersionId);
-      expect(entry.terms_disclosure_hash).toBe(sourceEvidence!.termsDisclosureHash);
-    }
-    expect(() => verifyCanonicalPackageManifestEvidence(evidence, payload, 'synthetic package')).not.toThrow();
-    const tampered = { ...evidence, ancillary_election_evidence_hashes: evidence.ancillary_election_evidence_hashes.map((entry, index) => index === 0 ? { ...entry, terms_disclosure_hash: '0'.repeat(64) } : entry) };
-    expect(() => verifyCanonicalPackageManifestEvidence(tampered, payload, 'synthetic package')).toThrow(/ancillary_election_evidence_hashes/);
   });
 
 });

@@ -1,9 +1,7 @@
 import Link from 'next/link';
-import { randomUUID } from 'node:crypto';
 import { ArrowLeft, FileText, LockKeyhole, ShieldCheck } from 'lucide-react';
 import { requireContractorContext } from '@/lib/auth/guard';
 import { beginSyntheticSigningAction, grantElectronicConsentAction } from '@/lib/actions/legal-workflow';
-import { electContractorFinancingStructureAction } from '@/lib/actions/canonical-contract-artifacts';
 import { withDbContext } from '@/lib/db';
 import { buttonClass, Card, DataTable, inputClass, MetricCard, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 
@@ -27,16 +25,8 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
       `select id,status,current_stage,blocking_reason,transaction_facts,updated_at::text from legal_workflow_instances where organization_id=$1 and contractor_id=$2 order by updated_at desc`,
       [context.organizationId, context.contractorId]
     );
-    const draftContracts = await db.query<{ id: string; transaction_type: string; created_at: string }>(
-      `select id,transaction_type,created_at::text from contract_instances where organization_id=$1 and contractor_id=$2 and synthetic=true and status='draft' order by created_at desc`,
-      [context.organizationId, context.contractorId]
-    );
-    const tractors = await db.query<{ id: string; unit_number: string; model_year: number | null; make: string | null; model: string | null; vin: string | null }>(
-      `select id,unit_number,model_year,make,model,vin from equipment_units where organization_id=$1 and unit_type='tractor' and synthetic=true and status<>'disposed' order by unit_number`,
-      [context.organizationId]
-    );
     const workflowId = workflows.rows[0]?.id;
-    if (!workflowId) return { workflows: workflows.rows, workflow: null, stages: [], documents: [], counts: null, draftContracts: draftContracts.rows, tractors: tractors.rows };
+    if (!workflowId) return { workflows: workflows.rows, workflow: null, stages: [], documents: [], counts: null };
     const stages = await db.query<{ stage_code: string; status: string; entered_at: string | null; completed_at: string | null }>(
       `select stage_code,status,entered_at::text,completed_at::text from legal_workflow_stage_instances where organization_id=$1 and workflow_instance_id=$2`,
       [context.organizationId, workflowId]
@@ -79,7 +69,7 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
        order by se.created_at desc`,
       [context.organizationId, context.contractorId]
     );
-    return { workflows: workflows.rows, workflow: workflows.rows[0], stages: stages.rows, documents: documents.rows, counts: counts.rows[0]!, consent: consent.rows[0] ?? null, packages: packages.rows, draftContracts: draftContracts.rows, tractors: tractors.rows };
+    return { workflows: workflows.rows, workflow: workflows.rows[0], stages: stages.rows, documents: documents.rows, counts: counts.rows[0]!, consent: consent.rows[0] ?? null, packages: packages.rows };
   });
 
   const required = Number(data.counts?.required ?? 0);
@@ -94,33 +84,6 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
         <Link href="/portal" className={secondaryButtonClass}><ArrowLeft className="h-4 w-4" />Portal home</Link>
       </div>
       {params.error === 'contractor-not-active' ? <div className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm font-semibold text-foreground">Your contractor record is no longer active, so agreements and signing are read-only: document status remains visible but consent and signature actions cannot be submitted.</div> : null}
-      {params.financing_election_error ? <div className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm font-semibold text-foreground">Financing election was not recorded: {params.financing_election_error.replaceAll('-', ' ')}. No default or management selection was substituted.</div> : null}
-      {params.financing_election === 'recorded' ? <div className="rounded-2xl border border-success/30 bg-success/10 p-4 text-sm font-semibold text-foreground">Exactly-one financing election artifact was recorded and hash-pinned. Artifact {params.artifact}; hash prefix {params.hash}.</div> : null}
-
-      {data.draftContracts.length > 0 ? <Card title="Equipment financing structure election" subtitle="TP-LP-040 requires exactly one affirmative contractor-selected structure. No box is pre-selected; management cannot create or alter this election evidence.">
-        <form action={electContractorFinancingStructureAction} className="grid gap-4">
-          <input type="hidden" name="electionRequestKey" value={randomUUID()} />
-          <div className="grid gap-4 md:grid-cols-2">
-            <label className="grid gap-2 text-sm font-semibold">Draft contract<select name="contractInstanceId" required className={inputClass}>{data.draftContracts.map((contract) => <option key={contract.id} value={contract.id}>{contract.id.slice(0, 8)} — {contract.transaction_type.replaceAll('_', ' ')} — created {contract.created_at.slice(0, 10)}</option>)}</select></label>
-            <label className="grid gap-2 text-sm font-semibold">Tractor equipment<select name="tractorEquipmentUnitId" required className={inputClass}>{data.tractors.map((tractor) => <option key={tractor.id} value={tractor.id}>{tractor.unit_number} — {tractor.model_year ?? 'unknown year'} {tractor.make ?? ''} {tractor.model ?? ''} — VIN {tractor.vin ?? 'missing'}</option>)}</select></label>
-          </div>
-          <fieldset className="grid gap-3 rounded-xl border border-border p-4"><legend className="px-1 text-sm font-bold">Select exactly one structure</legend>
-            <label className="flex items-start gap-3 text-sm leading-6"><input type="radio" name="selectedStructure" value="contractor_owned_equipment" required className="mt-1" />Option A — Contractor-owned equipment. I own or independently control the equipment.</label>
-            <label className="flex items-start gap-3 text-sm leading-6"><input type="radio" name="selectedStructure" value="independent_third_party_equipment_financing" required className="mt-1" />Option B — Independent third-party equipment financing.</label>
-            <label className="flex items-start gap-3 text-sm leading-6"><input type="radio" name="selectedStructure" value="equipment_group_llc_in_house_financing" required className="mt-1" />Option C — Equipment Group LLC in-house financing.</label>
-          </fieldset>
-          <div className="grid gap-4 md:grid-cols-2">
-            <label className="grid gap-2 text-sm font-semibold">Selected owner/provider legal name<input name="providerLegalName" required className={inputClass} /></label>
-            <label className="grid gap-2 text-sm font-semibold">Selected owner/provider address<input name="providerAddress" required className={inputClass} /></label>
-            <label className="grid gap-2 text-sm font-semibold">Selected owner/provider email<input name="providerEmail" type="email" required className={inputClass} /></label>
-            <label className="grid gap-2 text-sm font-semibold">Type your legal name<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" /></label>
-          </div>
-          <label className="flex items-start gap-3 text-sm leading-6"><input name="affirmativeElection" type="checkbox" required className="mt-1 h-4 w-4" />I affirmatively select exactly one equipment financing structure above and understand that a blank, coerced, preselected, or multiple selection is invalid.</label>
-          <label className="flex items-start gap-3 text-sm leading-6"><input name="programParticipationIndependenceAcknowledged" type="checkbox" required className="mt-1 h-4 w-4" />I understand program participation, dispatch, compensation, and continuation of the carrier relationship may never be conditioned on which option I elect.</label>
-          <label className="flex items-start gap-3 text-sm leading-6"><input name="paymentContinuationAcknowledged" type="checkbox" required className="mt-1 h-4 w-4" />I understand equipment payments may continue directly with the financing provider after carrier exit where legally feasible and counsel-approved.</label>
-          <div><button type="submit" className={buttonClass}>Record exactly-one financing election</button></div>
-        </form>
-      </Card> : null}
 
       {!data.workflow ? <Card title="No legal workflow"><Pill tone="amber">insufficient data</Pill><p className="mt-3 text-sm text-muted">No deterministic legal workflow exists for this contractor yet. Missing workflow data is not treated as approval or completion.</p></Card> : <>
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">

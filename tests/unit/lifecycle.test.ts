@@ -26,7 +26,6 @@ describe('ownership and lifecycle calculations', () => {
 
   it('rejects internally inconsistent level payment schedules', () => {
     expect(() => allocateLevelPayment({ ...schedule, weeklyPaymentCents: 90_000 })).toThrow(/inconsistent/);
-    expect(() => allocateLevelPayment({ ...schedule, weeklyPaymentCents: 99_999 })).toThrow(/non-exact cent solutions are rejected rather than rounded/);
   });
 
   it('computes remaining purchase balances without calling progress vested equity', () => {

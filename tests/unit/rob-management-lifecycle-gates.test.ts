@@ -1,9 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { assignEquipmentAction } from '@/lib/actions/master-data';
 import { createDraftContractAction } from '@/lib/actions/contracts';
-import { addEquipmentHistoryEventAction, endEquipmentAssignmentAction, recordContractorLifecycleTransitionAction, updateDisputeStatusAction } from '@/lib/actions/lifecycle';
+import { recordContractorLifecycleTransitionAction } from '@/lib/actions/lifecycle';
 import { recordContractorServiceElectionAction, recordAncillaryConsentEvidenceAction } from '@/lib/actions/ancillary';
-import { generateLifecycleTriggeredDocumentsForContractor } from '@/lib/contracts/generation';
 
 const mocks = vi.hoisted(() => ({
   requirePermission: vi.fn(),
@@ -47,7 +46,6 @@ vi.mock('@/lib/finance/equipment-group-accounting', () => ({ postEquipmentFinanc
 vi.mock('@/lib/lifecycle/purchase-payments', () => ({ isIsoDateString: vi.fn(() => true), MAX_PURCHASE_PAYMENT_CENTS: 1, recordPurchasePayment: vi.fn() }));
 vi.mock('@/lib/contracts/generation', () => ({
   captureTemplateSnapshots: vi.fn(async () => 41),
-  generateLifecycleTriggeredDocumentsForContractor: vi.fn(async () => []),
   generatePopulatedContractPackage: vi.fn(),
   saveTransactionInput: vi.fn()
 }));
@@ -60,13 +58,10 @@ function form(input: Record<string, string>) {
 
 function fakeDb(handlers: Array<[match: RegExp, rows: Record<string, unknown>[], extra?: Record<string, unknown>]>) {
   const calls: string[] = [];
-  const paramsCalls: unknown[][] = [];
   const db = {
     calls,
-    paramsCalls,
-    query: vi.fn(async (sql: string, params: unknown[] = []) => {
+    query: vi.fn(async (sql: string) => {
       calls.push(sql);
-      paramsCalls.push(params);
       for (const [match, rows, extra] of handlers) if (match.test(sql)) return { rows, ...extra };
       return { rows: [] };
     })
@@ -127,8 +122,6 @@ describe('DEFECT-E: assignEquipmentAction blocks new assignments on non-writable
     expect(insert).toMatch(/select \$1,\$2,\$3/i);
     expect(insert).toMatch(/where exists\(select 1 from contractors/i);
     expect(insert).toMatch(/status not in \('terminated','suspended','completed','post_title_retention'\)/i);
-    const lifecycleInsert = db.calls.find((sql) => /insert into contractor_lifecycle_events/i.test(sql));
-    expect(lifecycleInsert).toContain('equipment_delivery');
   });
 
   it('distinguishes unit-unavailability from contractor-ineligibility with the equipment-not-available redirect', async () => {
@@ -150,58 +143,6 @@ describe('DEFECT-E: assignEquipmentAction blocks new assignments on non-writable
     mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
     await expect(assignEquipmentAction(form({ equipmentId: uuid1, contractorId: uuid2 })))
       .rejects.toThrow('redirect:/equipment?error=assignment-conflict');
-  });
-});
-
-describe('lifecycle operational trigger wiring', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mocks.requirePermission.mockResolvedValue({ ...managementContext });
-  });
-
-  it('ending an equipment assignment writes the canonical equipment_return lifecycle trigger before generation', async () => {
-    const db = fakeDb([
-      [/update equipment_assignments set status='ended'/i, [{ equipment_unit_id: uuid1, contractor_id: uuid2 }]]
-    ]);
-    mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
-    await expect(endEquipmentAssignmentAction(form({ assignmentId: uuid1 }))).rejects.toThrow('redirect:/equipment');
-    const lifecycleInsert = db.calls.find((sql) => /insert into contractor_lifecycle_events/i.test(sql));
-    expect(lifecycleInsert).toContain('equipment_return');
-  });
-
-  it('recording an equipment cargo/property damage claim writes the canonical damage lifecycle trigger before generation', async () => {
-    const db = fakeDb([
-      [/select id,contractor_id from equipment_assignments/i, [{ id: 'assignment-1', contractor_id: uuid2 }]],
-      [/insert into equipment_history_events/i, [{ id: 'history-1' }]]
-    ]);
-    mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
-    await expect(addEquipmentHistoryEventAction(form({ equipmentId: uuid1, eventType: 'property_damage_claim', notes: 'synthetic damage claim evidence' }))).rejects.toThrow('redirect:/equipment?event=recorded');
-    const assignmentLookup = db.calls.find((sql) => /select id,contractor_id from equipment_assignments/i.test(sql));
-    expect(assignmentLookup).toContain("status='active'");
-    const historyInsert = db.calls.find((sql) => /insert into equipment_history_events/i.test(sql));
-    expect(historyInsert).toContain('contractor_id');
-    const lifecycleIndex = db.calls.findIndex((sql) => /insert into contractor_lifecycle_events/i.test(sql));
-    expect(db.paramsCalls[lifecycleIndex]?.[3]).toBe('cargo_or_property_damage_claim');
-  });
-
-  it('recording a periodic PM inspection writes the canonical periodic_pm_inspection lifecycle trigger before generation', async () => {
-    const db = fakeDb([
-      [/select id,contractor_id from equipment_assignments/i, [{ id: 'assignment-1', contractor_id: uuid2 }]],
-      [/insert into equipment_history_events/i, [{ id: 'history-1' }]]
-    ]);
-    mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
-    await expect(addEquipmentHistoryEventAction(form({ equipmentId: uuid1, eventType: 'periodic_pm_inspection', notes: 'synthetic 30-day inspection evidence' }))).rejects.toThrow('redirect:/equipment?event=recorded');
-    const lifecycleIndex = db.calls.findIndex((sql) => /insert into contractor_lifecycle_events/i.test(sql));
-    expect(db.paramsCalls[lifecycleIndex]?.[3]).toBe('periodic_pm_inspection');
-  });
-
-  it('management triage of a settlement dispute runs supplemental lifecycle generation in the management lane', async () => {
-    const db = fakeDb([
-      [/update contractor_disputes set status/i, [{ contractor_id: uuid2, category: 'settlement' }]]
-    ]);
-    mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
-    await expect(updateDisputeStatusAction(form({ disputeId: uuid1, status: 'under_review' }))).rejects.toThrow('redirect:/disputes');
-    expect(vi.mocked(generateLifecycleTriggeredDocumentsForContractor)).toHaveBeenCalledWith(db, expect.objectContaining({ organizationId: 'org-1', contractorId: uuid2, userId: 'manager-1' }));
   });
 });
 

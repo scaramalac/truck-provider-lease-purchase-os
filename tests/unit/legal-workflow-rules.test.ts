@@ -16,8 +16,8 @@ const completeFacts: LegalTransactionFacts = {
   ownershipPath: 'accelerated_lease_purchase',
   walkawaySelected: false,
   maintenanceReserveRequired: true,
-  tireReserveRequired: true,
-  securityEscrowRequired: false,
+  tireReserveRequired: false,
+  securityEscrowRequired: true,
   optionalServiceSlugs: [],
   triggerEvents: []
 };
@@ -91,16 +91,6 @@ describe('Phase 11 deterministic legal rules engine', () => {
     expect(item(withEvents, 'TP-LP-017').requiredStatus).toBe('conditionally_required');
   });
 
-
-
-  it('keeps security escrow informational reference-only even if legacy noncanonical facts assert it', () => {
-    const resolution = resolveLegalChecklist(manifest, { ...completeFacts, securityEscrowRequired: true });
-    expect(item(resolution, 'TP-LP-010').requiredStatus).toBe('informational');
-    expect(item(resolution, 'TP-LP-010').applicabilityStatus).toBe('applicable');
-    expect(item(resolution, 'TP-LP-010').signatureRequirement).toBe('not_applicable');
-    expect(item(resolution, 'TP-LP-010').applicabilityReason).toContain('NOT USED');
-    expect(item(resolution, 'TP-LP-010').applicabilityReason).toContain('reference-only');
-  });
 
   it('blocks contradictory equipment facts instead of bypassing population restrictions', () => {
     const contradictory = resolveLegalChecklist(manifest, {

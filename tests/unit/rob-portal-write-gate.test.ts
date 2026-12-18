@@ -122,16 +122,12 @@ describe('terminated/suspended contractor write gate', () => {
   it('lets an active contractor submit a portal dispute', async () => {
     const db = fakeDb([
       [/from contractors where organization_id=\$1 and id=\$2/i, [{ status: 'active' }]],
-      [/insert into contractor_disputes/i, [{ id: 'disp-1' }]],
-      [/contractor_record_settlement_dispute_lifecycle_event/i, [{ id: 'lifecycle-1' }]]
+      [/insert into contractor_disputes/i, [{ id: 'disp-1' }]]
     ]);
     mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
     await expect(submitContractorDisputeAction(form({ category: 'settlement', subject: 'allowed write probe', description: 'active contractors keep portal write access', priority: 'normal' })))
       .rejects.toThrow('redirect:/portal?dispute=submitted');
     expect(db.calls.some((sql) => /insert into contractor_disputes/i.test(sql))).toBe(true);
-    const controlledLifecycleWrite = db.calls.find((sql) => /contractor_record_settlement_dispute_lifecycle_event/i.test(sql));
-    expect(controlledLifecycleWrite).toBeTruthy();
-    expect(db.calls.some((sql) => /insert into contractor_lifecycle_events/i.test(sql))).toBe(false);
   });
 
   it('blocks terminated contractor from electing an optional service', async () => {

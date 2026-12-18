@@ -1,11 +1,8 @@
 import Link from 'next/link';
-import { randomUUID } from 'node:crypto';
 import { notFound } from 'next/navigation';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { assembleContractPackageAction, saveContractTransactionInputAction } from '@/lib/actions/contracts';
-import { createRelatedPartyMatrixArtifactAction, reviewRelatedPartyMatrixArtifactAction } from '@/lib/actions/canonical-contract-artifacts';
-import { financingElectionArtifactPurpose, relatedPartyMatrixArtifactPurpose } from '@/lib/contracts/canonical-artifact-store';
 import { CONTRACT_FIELD_DICTIONARY } from '@/lib/contracts/field-dictionary';
 import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import type { UnresolvedFieldReportEntry } from '@/lib/contracts/rendering';
@@ -14,12 +11,6 @@ import { FileArchive, FileInput, FileText, UserRound } from 'lucide-react';
 
 function dollars(cents: number | undefined) {
   return typeof cents === 'number' && Number.isFinite(cents) ? (cents / 100).toFixed(2) : '';
-}
-function canonicalInitialPaymentCents(payload?: ContractTransactionPayload) {
-  return payload?.transactionType === 'walkaway_lease' ? payload.walkawayLeaseTerms?.downPaymentCents : payload?.acceleratedOwnershipEconomics?.downPaymentCents ?? payload?.downPaymentCents;
-}
-function canonicalWeeklyPaymentCents(payload?: ContractTransactionPayload) {
-  return payload?.transactionType === 'walkaway_lease' ? payload.walkawayLeaseTerms?.weeklyWalkawayPaymentCents : payload?.acceleratedOwnershipEconomics?.weeklyPaymentCents ?? payload?.weeklyPaymentCents;
 }
 function feeLines(payload?: ContractTransactionPayload) {
   return payload?.applicableFees.map((fee) => `${fee.name}|${(fee.amountCents / 100).toFixed(2)}|${fee.responsibleLegalEntity}|${fee.description}`).join('\n') ?? '';
@@ -34,7 +25,7 @@ function Checkbox({ label, name, defaultChecked = false }: { label: string; name
   return <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" name={name} defaultChecked={defaultChecked} /><span>{label}</span></label>;
 }
 
-export default async function PrepareContractPage({ params, searchParams }: { params: Promise<{ contractId: string }>; searchParams: Promise<{ saved?: string; error?: string; matrix?: string }> }) {
+export default async function PrepareContractPage({ params, searchParams }: { params: Promise<{ contractId: string }>; searchParams: Promise<{ saved?: string; error?: string }> }) {
   const { contractId } = await params;
   const query = await searchParams;
   const context = await requireManagementContext('contracts.draft');
@@ -71,9 +62,7 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
     const snapshots = await db.query<{ count: string }>(`select count(*)::text count from contract_template_version_snapshots where organization_id=$1 and contract_instance_id=$2`, [context.organizationId, contractId]);
     const generated = await db.query<{ count: string }>(`select count(*)::text count from contract_generated_documents where organization_id=$1 and contract_instance_id=$2`, [context.organizationId, contractId]);
     const unresolved = await db.query<{ slug: string; title: string; unresolved_fields: UnresolvedFieldReportEntry[] }>(`select slug,title,unresolved_fields from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 order by document_identifier`, [context.organizationId, contractId]);
-    const financingArtifacts = await db.query<{ count: string; equipment_units: string }>(`select count(*)::text count,count(distinct equipment_unit_id)::text equipment_units from evidence_references where organization_id=$1 and contract_instance_id=$2 and purpose=$3`, [context.organizationId, contractId, financingElectionArtifactPurpose]);
-    const matrixArtifacts = await db.query<{ count: string; latest: string | null }>(`select count(*)::text count,max(created_at)::text latest from evidence_references where organization_id=$1 and contract_instance_id=$2 and purpose=$3`, [context.organizationId, contractId, relatedPartyMatrixArtifactPurpose]);
-    return { contract: contract.rows[0]!, equipment: equipment.rows, input: input.rows[0], ancillary: ancillary.rows, snapshotCount: snapshots.rows[0]!.count, generatedCount: generated.rows[0]!.count, unresolved: unresolved.rows, financingArtifacts: financingArtifacts.rows[0]!, matrixArtifacts: matrixArtifacts.rows[0]! };
+    return { contract: contract.rows[0]!, equipment: equipment.rows, input: input.rows[0], ancillary: ancillary.rows, snapshotCount: snapshots.rows[0]!.count, generatedCount: generated.rows[0]!.count, unresolved: unresolved.rows };
   });
   if (!data) notFound();
   const payload = data.input?.payload;
@@ -114,29 +103,6 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
       <DataTable headers={['Document', 'Classification', 'Reason', 'Line']} rows={data.unresolved.flatMap((document) => document.unresolved_fields.map((entry) => [document.title, entry.classification, entry.reason, entry.line])).slice(0, 100)} />
       <p className="mt-3 text-xs text-muted">Future signatures, observations, approvals, and event dates intentionally remain blank. Unresolved legal/business decisions remain execution blockers; material missing transaction inputs block generation.</p>
     </Card> : null}
-    <Card title="TP-LP-048 immutable related-party matrix artifact" actions={<Pill tone={Number(data.matrixArtifacts.count) > 0 ? 'blue' : 'red'}>{data.matrixArtifacts.count} recorded</Pill>}>
-      <p className="mb-4 text-sm text-muted">Record sourced ownership/control, financing-support, guarantee, family/proxy/nominee, and decision-independence facts as an immutable canonical artifact. Generation binds the latest matrix by contract, hash, and exact bytes; management transaction input cannot substitute for this evidence. Truck Provider LLC and Equipment Group LLC rows are mandatory, and the selected independent provider row is required for independent-provider elections.</p>
-      <form action={createRelatedPartyMatrixArtifactAction} className="space-y-3">
-        <input type="hidden" name="contractInstanceId" value={contractId} />
-        <input type="hidden" name="matrixRequestKey" value={crypto.randomUUID()} />
-        <label className="block text-sm font-medium">Pipe-delimited matrix rows
-          <textarea required className={`${inputClass} mt-1 min-h-44 font-mono text-xs`} name="matrixRows" defaultValue={`Truck Provider LLC|carrier / program sponsor|No ownership interest in contractor or independent financing provider is represented in the matrix evidence|Truck Provider management does not control independent financing provider credit decisions|No payment, collection, collateral, remarketing, residual, or loss-support arrangement is represented|No Truck Provider guarantee of contractor or financing-provider obligations is represented|No family, proxy, or nominee arrangement is represented|Carrier program decisions are separate from provider underwriting decisions|Synthetic operations evidence interview|2026-04-01|Synthetic evidence binder TP-048-A
-Equipment Group LLC|affiliated equipment provider / potential financing party|No ownership interest in contractor or independent financing provider is represented in the matrix evidence|Equipment Group management does not control independent financing provider credit decisions|No payment, collection, collateral, remarketing, residual, or loss-support arrangement is represented|No Equipment Group guarantee of contractor or financing-provider obligations is represented|No family, proxy, or nominee arrangement is represented|Equipment Group decisions are separate from provider underwriting decisions|Synthetic operations evidence interview|2026-04-01|Synthetic evidence binder TP-048-B
-Synthetic Independent Equipment Lessor LLC|equipment lessor / financing provider|Independent provider ownership is separate from Truck Provider LLC, Equipment Group LLC, and contractor|Independent provider underwriting and servicing management are separate from Truck Provider LLC and Equipment Group LLC|No support from Truck Provider LLC or Equipment Group LLC is represented|No guarantee by Truck Provider LLC or Equipment Group LLC is represented|No family, proxy, or nominee arrangement is represented|Provider credit and enforcement decisions are independent of the carrier program|Synthetic provider evidence file|2026-04-01|Synthetic evidence binder TP-048-C`} />
-        </label>
-        <p className="text-xs text-muted">Fields per line: entity/person legal name | role | ownership facts | management-control facts | financing-support facts | guarantee facts | family/proxy/nominee facts | decision-independence facts | evidence source | evidence date | evidence document reference. Every field must be populated; “unknown” is invalid.</p>
-        <button type="submit" className={buttonClass}>Record immutable matrix artifact</button>
-        {query.matrix === 'recorded' ? <p className="text-sm font-semibold text-emerald-700">Matrix artifact version recorded.</p> : null}
-      </form>
-      {context.permissions.has('contracts.counsel_approve') && Number(data.matrixArtifacts.count) > 0 ? <form action={reviewRelatedPartyMatrixArtifactAction} className="mt-4 space-y-3 rounded-xl border border-border bg-card p-3">
-        <input type="hidden" name="contractInstanceId" value={contractId} />
-        <input type="hidden" name="counselDecision" value="approved_with_controls" />
-        <Checkbox name="counselReviewAttestation" label="Counsel attests that the latest immutable matrix rows, evidence references, related-party facts, and control conditions were reviewed; this synthetic workflow records the decision as a new immutable artifact version." />
-        <Field label="Counsel review note / controls" name="counselReviewNote" defaultValue="Synthetic counsel review: approved with controls; production execution remains blocked pending independent attorney approval." />
-        <button type="submit" className={secondaryButtonClass}>Record counsel-approved matrix version</button>
-        {query.matrix === 'counsel-reviewed' ? <p className="text-sm font-semibold text-emerald-700">Counsel-reviewed matrix artifact version recorded.</p> : null}
-      </form> : null}
-    </Card>
     <Card title="Transaction input">
       <form action={saveContractTransactionInputAction} className="space-y-6">
         <input type="hidden" name="contractInstanceId" value={contractId} />
@@ -153,39 +119,46 @@ Synthetic Independent Equipment Lessor LLC|equipment lessor / financing provider
             <Field label="Carrier email" name="carrierEmail" type="email" defaultValue={payload?.carrierEmail ?? 'info@truckprovider.com'} />
             <Field label="Carrier USDOT" name="carrierUsdot" defaultValue={payload?.carrierUsdot ?? 'SYNTHETIC-USDOT-000'} />
             <Field label="Carrier MC" name="carrierMc" defaultValue={payload?.carrierMc ?? 'SYNTHETIC-MC-000'} />
-          </div><div className="mt-3 rounded-xl border border-border bg-card p-3 text-sm text-muted">
-            <p>Financing provider identity, provider type, payment-continuation acknowledgment, and related-party evidence are derived only from the contractor TP-LP-040 election artifact plus the immutable TP-LP-048 matrix artifact. Management enum, checkbox, and free-text inputs are not authoritative and are intentionally absent.</p>
-            <p className="mt-2">Current artifact state: {data.financingArtifacts.count} financing-election artifact version(s) across {data.financingArtifacts.equipment_units} tractor(s); {data.matrixArtifacts.count} matrix artifact version(s){data.matrixArtifacts.latest ? `, latest ${data.matrixArtifacts.latest.slice(0, 10)}` : ''}. Exactly one active matching chain is required before saving.</p>
-            {payload?.financingElection ? <p className="mt-2">Saved election: {payload.financingElection.selectedStructure.replaceAll('_', ' ')} · provider {payload.financingElection.selectedProvider.legalName} · artifact {payload.financingElection.artifactId} · hash {payload.financingElection.canonicalJsonSha256.slice(0, 16)}…</p> : null}
-          </div></section>
+            <Field label="Financing provider / lessor legal name" name="lessorLegalName" defaultValue={payload?.lessorLegalName ?? 'Synthetic Independent Equipment Lessor LLC'} />
+            <Field label="Financing provider / lessor address" name="lessorAddress" defaultValue={payload?.lessorAddress ?? '100 Synthetic Lease Way, Joliet, IL 60435'} />
+            <Field label="Financing provider / lessor email" name="lessorEmail" type="email" defaultValue={payload?.lessorEmail ?? 'lessor@example.invalid'} />
+          </div><div className="mt-3 grid gap-4 md:grid-cols-2">
+            <label className="block text-sm font-medium">Financing provider type<select className={`${inputClass} mt-1`} name="financingProviderType" defaultValue={payload?.financingProviderType ?? 'independent_financing_provider'}><option value="independent_financing_provider">Independent financing provider</option><option value="equipment_group_in_house">Equipment Group LLC in-house financing — affiliation unverified/counsel review required</option></select></label>
+            <label className="block text-sm font-medium">Related-party ownership/control summary<textarea className={`${inputClass} mt-1`} name="relatedPartyRelationshipSummary" defaultValue={payload?.relatedPartyRelationshipSummary ?? 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.'} /></label>
+          </div><div className="mt-3 grid gap-3 md:grid-cols-2"><Checkbox label="Management affirms the transaction input identifies a contractor-selected genuinely independent financing provider. Do not check this for Equipment Group LLC; this does not constitute legal verification." name="lessorIndependenceConfirmed" defaultChecked={payload?.lessorIndependenceConfirmed ?? false} /><Checkbox label="Contractor may continue equipment payments directly with the financing provider after carrier exit where legally feasible" name="paymentContinuationIndependentOfCarrier" defaultChecked={payload?.paymentContinuationIndependentOfCarrier ?? true} /></div></section>
           <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Equipment selection</h2><div className="mt-3 grid gap-4 md:grid-cols-2">
             <label className="block text-sm font-medium">Tractor<select className={`${inputClass} mt-1`} name="tractorEquipmentUnitId" required defaultValue={payload?.tractorUnitId ?? ''}><option value="">Select tractor</option>{tractors.map((unit) => <option key={unit.id} value={unit.id}>{equipmentLabel(unit)}</option>)}</select></label>
             <label className="block text-sm font-medium">Trailer<select className={`${inputClass} mt-1`} name="trailerEquipmentUnitId" required defaultValue={payload?.trailerUnitId ?? ''}><option value="">Select trailer</option>{trailers.map((unit) => <option key={unit.id} value={unit.id}>{equipmentLabel(unit)}</option>)}</select></label>
             <Field label="Tractor odometer miles" name="tractorOdometerMiles" type="number" step="1" defaultValue={payload?.tractorOdometerMiles ?? 325000} />
           </div><p className="mt-2 text-xs text-muted">VIN, unit number, year, make, and model are copied from immutable source equipment records into the transaction snapshot; missing VINs fail validation.</p></section>
-          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Transaction and compensation economics</h2><div className="mt-3 grid gap-4 md:grid-cols-4">
-            <Field label="Initial payment dollars" name="downPaymentDollars" type="number" step="0.01" defaultValue={dollars(canonicalInitialPaymentCents(payload)) || '0.00'} />
-            <Field label="Weekly payment dollars" name="weeklyPaymentDollars" type="number" step="0.01" defaultValue={dollars(canonicalWeeklyPaymentCents(payload)) || '650.00'} />
-            <label className="block text-sm font-medium">Maximum payment term<select className={`${inputClass} mt-1`} name="paymentTermMonths" defaultValue={payload?.paymentTermMonths ?? 24}><option value="12">12 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="30">30 months</option><option value="36">36 months</option></select></label>
-          </div><div className="mt-3 rounded-xl border border-border bg-card p-3 text-sm text-muted">
-            <p>For accelerated ownership, cash price is derived only from the selected tractor&apos;s documented acquisition record: vehicle purchase cost + pre-sale reconditioning cost + exactly 25% markup. Financing charge, financing rate, residual, balloon, and completion purchase-option amount are fixed at $0/0%. For walk-away lease, payments are rent only and no purchase price, residual, equity, purchase credit, financing charge, or purchase-option economics are accepted. The first two weekly payments are always the startup-deferred payments.</p>
-            {payload?.equipmentAcquisition ? <p className="mt-2">Current canonical snapshot: acquisition basis ${dollars(payload.equipmentAcquisition.documentedAcquisitionCostBasisCents)}; markup ${dollars(payload.equipmentAcquisition.fixedProgramMarkupCents)}; cash price ${dollars(payload.purchasePriceCents)}; exact schedule {payload.paymentTermWeeks} payment(s) within a {payload.paymentTermMonths}-month maximum term.</p> : null}
+          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Purchase and compensation economics</h2><div className="mt-3 grid gap-4 md:grid-cols-4">
+            <Field label="Purchase price dollars" name="purchasePriceDollars" type="number" step="0.01" defaultValue={dollars(payload?.purchasePriceCents) || '45000.00'} />
+            <Field label="Down payment dollars" name="downPaymentDollars" type="number" step="0.01" defaultValue={dollars(payload?.downPaymentCents) || '0.00'} />
+            <Field label="Weekly payment dollars" name="weeklyPaymentDollars" type="number" step="0.01" defaultValue={dollars(payload?.weeklyPaymentCents) || '650.00'} />
+            <label className="block text-sm font-medium">Payment term<select className={`${inputClass} mt-1`} name="paymentTermMonths" defaultValue={payload?.paymentTermMonths ?? 24}><option value="12">12 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="30">30 months</option><option value="36">36 months</option></select></label>
+            <Field label="Startup deferral weeks" name="startupDeferralWeeks" type="number" step="1" defaultValue={payload?.startupDeferralWeeks ?? 2} />
+            <Field label="Purchase option type" name="purchaseOptionType" defaultValue={payload?.purchaseOptionType ?? 'ownership completion purchase option'} />
+            <Field label="Residual amount dollars" name="residualAmountDollars" type="number" step="0.01" defaultValue={dollars(payload?.residualAmountCents) || '1.00'} />
+            <Field label="Total financing charge dollars" name="financingChargeDollars" type="number" step="0.01" defaultValue={dollars(payload?.financingChargeCents) || '22601.00'} />
+            <Field label="Nominal annual financing-rate input %" name="nominalAnnualFinancingRatePercent" type="number" step="0.0001" defaultValue={payload?.nominalAnnualFinancingRatePercent ?? 43.5789} />
           </div><p className="mt-2 text-sm text-muted">Program compensation snapshot: {data.contract.program_code ?? 'missing'} · contractor {data.contract.contractor_percent ?? '—'}% · weekly trailer rent ${((data.contract.weekly_trailer_rent_cents ?? 0) / 100).toFixed(2)}</p></section>
-          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Evidence-bound completion facts</h2>
-            <p className="mt-2 text-sm text-muted">Paste the reviewed transaction-completion-facts-v1 JSON produced from the transaction evidence binder. The controlled object must identify condition, allocation, maintenance-schedule, trailer-owner, security-interest, tax-adviser, payment-routing, and written termination/dispute-decision evidence references. The server recomputes the canonical SHA-256; blanks, “unknown” or pending placeholders, contradictory fixed-term/null fields, unauthorized pass-through routing without evidence, missing accelerated-track termination decisions, and impossible disclosure scenarios are rejected before generation.</p>
-            <label className="mt-3 block text-sm font-medium">Transaction completion facts JSON<textarea className={`${inputClass} mt-1 min-h-64 font-mono text-xs`} name="transactionCompletionFactsJson" required defaultValue={payload?.transactionCompletionFacts ? JSON.stringify(payload.transactionCompletionFacts, null, 2) : ''} placeholder='{"completionFactsVersion":"transaction-completion-facts-v1",...}' /></label>
-          </section>
-          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Evidence-derived elections</h2><div className="rounded-xl border border-border bg-card p-3 text-sm text-muted">
-            <p>Trailer rental applicability is derived from the selected trailer plus the versioned program configuration, not a management checkbox. Insurance and fuel applicability is derived only from active affirmative service-election rows shown below; management checkboxes cannot create consent or document applicability.</p>
-            <p className="mt-2">Canonical reserve applicability is fixed: maintenance reserve always-on at $0.12 per total mile, tire reserve always-on at $0.018 per total mile, and security escrow NOT USED.</p>
-            <p className="mt-2">Current derived state: trailer rent ${((data.contract.weekly_trailer_rent_cents ?? 0) / 100).toFixed(2)}/week; active affirmative ancillary elections {data.ancillary.length}; maintenance reserve required; tire reserve required; security escrow reference-only/not operative.</p>
+          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Elections</h2><div className="mt-3 grid gap-3 md:grid-cols-3">
+            <Checkbox label="Trailer rental applies" name="trailerRentalElection" defaultChecked={payload?.trailerRentalElection ?? (data.contract.weekly_trailer_rent_cents ?? 0) > 0} />
+            <Checkbox label="Tractor physical damage insurance elected" name="insuranceTractorPhysicalDamage" defaultChecked={payload?.insuranceElections.tractorPhysicalDamage ?? true} />
+            <Checkbox label="Trailer physical damage insurance elected" name="insuranceTrailerPhysicalDamage" defaultChecked={payload?.insuranceElections.trailerPhysicalDamage ?? true} />
+            <Checkbox label="Occupational accident insurance elected" name="insuranceOccupationalAccident" defaultChecked={payload?.insuranceElections.occupationalAccident ?? true} />
+            <Checkbox label="Non-trucking liability insurance elected" name="insuranceNonTruckingLiability" defaultChecked={payload?.insuranceElections.nonTruckingLiability ?? true} />
+            <Checkbox label="Maintenance reserve elected" name="reserveMaintenance" defaultChecked={payload?.escrowReserveElections.maintenanceReserve ?? true} />
+            <Checkbox label="Tire reserve elected" name="reserveTire" defaultChecked={payload?.escrowReserveElections.tireReserve ?? false} />
+            <Checkbox label="Security escrow applies" name="securityEscrow" defaultChecked={payload?.escrowReserveElections.securityEscrow ?? true} />
+            <Checkbox label="Fuel card / toll advances elected" name="fuelCardTollAdvances" defaultChecked={payload?.operationalElections.fuelCardTollAdvances ?? false} />
           </div></section>
-          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Ancillary service source elections</h2>{data.ancillary.length ? <DataTable headers={['Service', 'Status', 'Price', 'Frequency']} rows={data.ancillary.map((row) => [row.name, row.status, `$${(Number(row.contractor_price_cents) / 100).toFixed(2)}`, row.billing_frequency])} /> : <p className="text-sm text-muted">No active affirmative ancillary elections exist for this contractor. Insurance, fuel, and other optional-service documents will be omitted unless elections are created through the ancillary module.</p>}</section>
+          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Ancillary service source elections</h2>{data.ancillary.length ? <DataTable headers={['Service', 'Status', 'Price', 'Frequency']} rows={data.ancillary.map((row) => [row.name, row.status, `$${(Number(row.contractor_price_cents) / 100).toFixed(2)}`, row.billing_frequency])} /> : <p className="text-sm text-muted">No active affirmative ancillary elections exist for this contractor. Optional-services documents will be omitted unless elections are created through the ancillary module.</p>}</section>
           <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Fees, jurisdiction, and deadlines</h2><div className="mt-3 grid gap-4 md:grid-cols-2">
             <label className="block text-sm font-medium">Applicable fees — one per line: name|amount dollars|responsible legal entity|description<textarea className={`${inputClass} mt-1 min-h-28`} name="applicableFees" defaultValue={feeLines(payload)} /></label>
             <label className="block text-sm font-medium">Contractual deadlines — one per line: key|YYYY-MM-DD|description<textarea className={`${inputClass} mt-1 min-h-28`} name="contractualDeadlines" required defaultValue={deadlineLines(payload)} /></label>
             <Field label="Governing law" name="governingLaw" defaultValue={payload?.governingLaw ?? 'Illinois law, subject to mandatory federal law and non-waivable protections'} />
-            <Field label="Jurisdiction / forum" name="jurisdiction" defaultValue={payload?.jurisdiction ?? ''} />
+            <Field label="Jurisdiction / forum" name="jurisdiction" defaultValue={payload?.jurisdiction ?? 'Illinois jurisdiction input pending counsel review'} />
           </div><div className="mt-3"><Checkbox label="No additional fees apply beyond those itemized above" name="noAdditionalFeesAttested" defaultChecked={payload?.noAdditionalFeesAttested ?? true} /></div></section>
         </fieldset>
         <div className="flex flex-wrap gap-3">

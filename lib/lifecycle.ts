@@ -45,7 +45,7 @@ export function purchaseScheduleSummary(schedule: PurchaseScheduleInput, payment
   const principalPaid = activePayments.reduce((sum, payment) => sum + payment.principalCents, 0);
   const financingPaid = activePayments.reduce((sum, payment) => sum + payment.interestCents, 0);
   const feesPaid = activePayments.reduce((sum, payment) => sum + payment.feeCents, 0);
-  const scheduledInstallmentTotal = exactLevelPaymentTotals(schedule).totalScheduledPaymentsCents;
+  const scheduledInstallmentTotal = schedule.weeklyPaymentCents * schedule.termWeeks;
   const totalContractualObligation = schedule.initialPaymentCents + scheduledInstallmentTotal + schedule.purchaseOptionCents + schedule.residualObligationCents;
   const voidedInstallmentCents = Math.max(0, schedule.voidedInstallmentCents ?? 0);
   const adjustedContractualObligation = Math.max(0, totalContractualObligation - voidedInstallmentCents);
@@ -73,33 +73,19 @@ export function purchaseScheduleSummary(schedule: PurchaseScheduleInput, payment
   };
 }
 
-export function exactLevelPaymentTotals(schedule: PurchaseScheduleInput) {
-  if (!Number.isSafeInteger(schedule.termWeeks) || schedule.termWeeks < 1) throw new Error('Level payment schedule is inconsistent: term must be at least one week');
-  if (!Number.isSafeInteger(schedule.weeklyPaymentCents) || schedule.weeklyPaymentCents <= 0) throw new Error('Level payment schedule is inconsistent: weekly payment must be positive integer cents');
-  const financedPrincipalCents = Math.max(0, schedule.agreedEquipmentValueCents - schedule.initialPaymentCents);
-  const totalScheduledPaymentsCents = financedPrincipalCents + schedule.financingChargeCents;
-  const levelPaymentTotalCents = schedule.weeklyPaymentCents * schedule.termWeeks;
-  if (levelPaymentTotalCents !== totalScheduledPaymentsCents) {
-    throw new Error('Level payment schedule is inconsistent: level payments must exactly equal financed principal plus financing charges; non-exact cent solutions are rejected rather than rounded');
-  }
-  return { financedPrincipalCents, totalScheduledPaymentsCents, finalPaymentCents: schedule.weeklyPaymentCents };
-}
-
-export function requiredLevelPaymentCount(financedPrincipalCents: number, weeklyPaymentCents: number) {
-  if (!Number.isSafeInteger(financedPrincipalCents) || financedPrincipalCents <= 0) throw new Error('financed principal must be positive integer cents');
-  if (!Number.isSafeInteger(weeklyPaymentCents) || weeklyPaymentCents <= 0) throw new Error('weekly payment must be positive integer cents');
-  if (financedPrincipalCents % weeklyPaymentCents !== 0) throw new Error('financed principal must be exactly divisible by the level weekly payment; non-exact cent solutions are rejected rather than rounded');
-  return financedPrincipalCents / weeklyPaymentCents;
-}
-
 export function allocateLevelPayment(schedule: PurchaseScheduleInput) {
-  const totals = exactLevelPaymentTotals(schedule);
-  const amounts = Array.from({ length: schedule.termWeeks }, (_, index) => index === schedule.termWeeks - 1 ? totals.finalPaymentCents : schedule.weeklyPaymentCents);
-  const financingBase = amounts.map((amount) => Math.floor(schedule.financingChargeCents * amount / totals.totalScheduledPaymentsCents));
-  let remainder = schedule.financingChargeCents - financingBase.reduce((sum, amount) => sum + amount, 0);
-  return amounts.map((amount, index) => {
-    const financing = financingBase[index]! + (remainder > 0 ? 1 : 0);
+  const totalPrincipalCapacity = Math.max(0, schedule.agreedEquipmentValueCents - schedule.initialPaymentCents);
+  const installments = Math.max(1, schedule.termWeeks);
+  const scheduledTotal = schedule.weeklyPaymentCents * schedule.termWeeks;
+  if (scheduledTotal !== totalPrincipalCapacity + schedule.financingChargeCents) {
+    throw new Error('Level payment schedule is inconsistent: weekly payment × term must equal financed principal plus financing charges');
+  }
+  const baseFinancing = Math.floor(schedule.financingChargeCents / installments);
+  let remainder = schedule.financingChargeCents - baseFinancing * installments;
+  return Array.from({ length: schedule.termWeeks }, (_, index) => {
+    const financing = baseFinancing + (remainder > 0 ? 1 : 0);
     if (remainder > 0) remainder -= 1;
-    return { installmentNumber: index + 1 + schedule.deferredPaymentWeeks, principalCents: amount - financing, financingChargeCents: financing, scheduledAmountCents: amount };
+    const principal = schedule.weeklyPaymentCents - financing;
+    return { installmentNumber: index + 1 + schedule.deferredPaymentWeeks, principalCents: principal, financingChargeCents: financing, scheduledAmountCents: schedule.weeklyPaymentCents };
   });
 }

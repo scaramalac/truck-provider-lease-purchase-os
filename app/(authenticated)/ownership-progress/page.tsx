@@ -19,8 +19,7 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
     const installmentAdjustments = await db.query(`select purchase_schedule_id,coalesce(sum(scheduled_amount_cents) filter(where status='void'),0)::text voided_installment_cents from purchase_schedule_installments group by purchase_schedule_id`);
     const acquisitions = await db.query(`select a.id,eu.unit_number,a.acquisition_date::text,a.total_landed_cost_cents,a.status from equipment_acquisition_records a left join equipment_units eu on eu.id=a.equipment_unit_id and eu.organization_id=a.organization_id order by a.created_at desc limit 100`);
     const titleEvents = await db.query(`select t.*,c.legal_name,eu.unit_number from title_transfer_events t join purchase_schedules ps on ps.id=t.purchase_schedule_id and ps.organization_id=t.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by t.created_at desc limit 100`);
-    const canonicalInputs = await db.query(`select cti.contract_instance_id,c.legal_name,eu.unit_number,cti.payload->'acceleratedOwnershipEconomics'->>'canonicalJsonSha256' canonical_economics_sha256,cti.payload->'acceleratedOwnershipEconomics'->>'cashPriceCents' cash_price_cents,cti.payload->'acceleratedOwnershipEconomics'->>'weeklyPaymentCents' weekly_payment_cents,cti.payload->'acceleratedOwnershipEconomics'->>'paymentCount' payment_count,cti.payload->'acceleratedOwnershipEconomics'->>'downPaymentCents' down_payment_cents from contract_transaction_inputs cti join contract_instances ci on ci.id=cti.contract_instance_id and ci.organization_id=cti.organization_id join contractors c on c.id=cti.contractor_id and c.organization_id=cti.organization_id join equipment_units eu on eu.id=cti.tractor_equipment_unit_id and eu.organization_id=cti.organization_id where cti.organization_id=$1 and cti.payload->>'transactionType'='accelerated_lease_purchase' and cti.payload->'acceleratedOwnershipEconomics'->>'canonicalJsonSha256' is not null order by cti.updated_at desc`, [context.organizationId]);
-    return { contracts: contracts.rows, equipment: equipment.rows, schedules: schedules.rows, payments: payments.rows, paymentTotals: paymentTotals.rows, installments: installments.rows, installmentAdjustments: installmentAdjustments.rows, titleEvents: titleEvents.rows, acquisitions: acquisitions.rows, canonicalInputs: canonicalInputs.rows };
+    return { contracts: contracts.rows, equipment: equipment.rows, schedules: schedules.rows, payments: payments.rows, paymentTotals: paymentTotals.rows, installments: installments.rows, installmentAdjustments: installmentAdjustments.rows, titleEvents: titleEvents.rows, acquisitions: acquisitions.rows };
   });
   const paymentTotalsByScheduleId = new Map(data.paymentTotals.map((row) => [row.purchase_schedule_id, row]));
   const voidedInstallmentByScheduleId = new Map(data.installmentAdjustments.map((row) => [row.purchase_schedule_id, Number(row.voided_installment_cents)]));
@@ -55,15 +54,22 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
       <MetricCard label="Completed schedules" value={ownershipMetrics.completed} detail="title controls still apply" tone="violet" icon={<FileCheck2 className="h-5 w-5" />} />
     </div>
 
-    <Card title="Create synthetic purchase schedule — canonical economics only">
-      <form action={createPurchaseScheduleAction} className="grid gap-3 md:grid-cols-[1fr_auto]">
-        <Field label="Canonical accelerated transaction economics">
-          <select className={inputClass} name="canonicalEconomicsReference" required>
-            {data.canonicalInputs.map((row) => <option key={row.contract_instance_id} value={`${row.contract_instance_id}:${row.canonical_economics_sha256}`}>{row.legal_name} / {row.unit_number} — cash price {formatCents(row.cash_price_cents)}; {row.payment_count} weekly payments of {formatCents(row.weekly_payment_cents)}; initial payment {formatCents(row.down_payment_cents)}; hash {String(row.canonical_economics_sha256).slice(0, 12)}…</option>)}
-          </select>
-        </Field>
-        <div className="flex items-end"><button className={buttonClass} type="submit" disabled={data.canonicalInputs.length === 0}>Create schedule</button></div>
-        <p className="text-xs text-muted md:col-span-2">Raw purchase economics are not accepted here. The server derives value, payment stream, exact payment count, fixed two-week deferral, zero financing/residual/purchase-option amounts, equipment identity, acquisition evidence, financing-provider structure, and artifact lineage from the locked canonical transaction object and inserts the schedule atomically.</p>
+    <Card title="Create synthetic purchase schedule — zero prepayment penalty preserved">
+      <form action={createPurchaseScheduleAction} className="grid gap-3 md:grid-cols-4 xl:grid-cols-6">
+        <Field label="Contract"><select className={inputClass} name="contractInstanceId">{data.contracts.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.status}</option>)}</select></Field>
+        <Field label="Equipment"><select className={inputClass} name="equipmentUnitId">{data.equipment.map((row) => <option key={row.id} value={row.id}>{row.unit_number} ({row.unit_type})</option>)}</select></Field>
+        <Field label="Agreed value cents"><input className={inputClass} name="agreedEquipmentValueCents" type="number" min="0" required /></Field>
+        <Field label="Initial payment cents"><input className={inputClass} name="initialPaymentCents" type="number" min="0" defaultValue="0" /></Field>
+        <Field label="Weekly payment cents"><input className={inputClass} name="weeklyPaymentCents" type="number" min="0" required /></Field>
+        <Field label="Term weeks"><input className={inputClass} name="termWeeks" type="number" min="1" max="260" required /></Field>
+        <Field label="Deferred weeks"><input className={inputClass} name="deferredPaymentWeeks" type="number" min="0" defaultValue="0" /></Field>
+        <Field label="Financing charge cents"><input className={inputClass} name="financingChargeCents" type="number" min="0" defaultValue="0" /></Field>
+        <Field label="Purchase option cents"><input className={inputClass} name="purchaseOptionCents" type="number" min="0" defaultValue="0" /></Field>
+        <Field label="Residual obligation cents"><input className={inputClass} name="residualObligationCents" type="number" min="0" defaultValue="0" /></Field>
+        <Field label="Transaction structure"><select className={inputClass} name="transactionStructure"><option value="counsel_unresolved">Counsel unresolved</option><option value="true_lease">True lease</option><option value="purchase_option_lease">Purchase-option lease</option><option value="secured_financing">Secured financing</option></select></Field>
+        <Field label="Equipment Group acquisition"><select className={inputClass} name="equipmentAcquisitionRecordId"><option value="">Not linked</option>{data.acquisitions.map((row) => <option key={row.id} value={row.id}>{row.unit_number ?? 'unassigned unit'} — {formatCents(row.total_landed_cost_cents)} landed</option>)}</select></Field>
+        <label className="flex items-end gap-2 pb-2 text-sm font-medium"><input type="checkbox" name="inHouseFinancing" /> Equipment Group in-house financing</label>
+        <div className="flex items-end"><button className={buttonClass} type="submit">Create schedule</button></div>
       </form>
     </Card>
 

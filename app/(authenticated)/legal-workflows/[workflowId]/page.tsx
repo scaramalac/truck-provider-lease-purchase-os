@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, FileText, LockKeyhole, Scale, ShieldCheck } from 'lucide-react';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { approveGeneratedDocumentForPresentationAction, beginManagementCountersignAction, cancelSyntheticPackageAction, prepareSyntheticSigningPackageAction, recalculateLegalWorkflowAction, submitManualExecutionAction, verifyManualExecutionAction } from '@/lib/actions/legal-workflow';
+import { beginManagementCountersignAction, cancelSyntheticPackageAction, prepareSyntheticSigningPackageAction, recalculateLegalWorkflowAction, submitManualExecutionAction, verifyManualExecutionAction } from '@/lib/actions/legal-workflow';
 import { signingOperatorMessage } from '@/lib/legal-workflow/signing-action-errors';
 import { buttonClass, Card, DataTable, inputClass, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 import { isUuid } from '@/lib/uuid';
@@ -122,7 +122,7 @@ export default async function LegalWorkflowDetailPage({ params, searchParams }: 
       <MetricCard label="Blocked" value={data.counts.blocked} detail="counsel/business approval required" tone="red" icon={<LockKeyhole className="h-5 w-5" />} />
     </section>
 
-    <Card title="Synthetic signature package" subtitle="Creates a nonbinding embedded-signing simulation only from generated artifacts individually approved for presentation. This acknowledgement is not legal approval, not production execution and not provider sandbox evidence.">
+    <Card title="Synthetic signature package" subtitle="Creates a nonbinding embedded-signing simulation from generated transaction-specific artifacts. This acknowledgement is not legal approval, not production execution and not provider sandbox evidence.">
       {canManageSignatures ? <form action={prepareSyntheticSigningPackageAction} className="grid gap-3">
         <input type="hidden" name="workflowInstanceId" value={workflow.id} />
         <label className="flex items-start gap-3 text-sm leading-6"><input name="syntheticReadinessAcknowledgment" type="checkbox" required className="mt-1 h-4 w-4" />I acknowledge this is only synthetic lifecycle validation; it does not approve template language, legal effectiveness, production signing or provider activation.</label>
@@ -201,17 +201,7 @@ export default async function LegalWorkflowDetailPage({ params, searchParams }: 
           document.not_applicable_reason ?? document.applicability_reason,
           `${document.signature_requirement.replaceAll('_', ' ')} / ${document.electronic_signature_eligibility.replaceAll('_', ' ')}`,
           listText(document.blocking_exceptions),
-          document.generated_document_id ? <div key={`${document.id}-generated`} className="grid gap-2">
-            <Link href={`/legal-documents?generated=${document.generated_document_id}`} className="text-primary hover:underline">generated snapshot</Link>
-            {canManage && document.state === 'awaiting_internal_approval' ? <form action={approveGeneratedDocumentForPresentationAction} className="grid max-w-md gap-2 rounded-lg border border-border bg-background/70 p-2">
-              <input type="hidden" name="workflowInstanceId" value={workflow.id} />
-              <input type="hidden" name="requiredDocumentInstanceId" value={document.id} />
-              <input type="hidden" name="returnPath" value={`/legal-workflows/${workflow.id}`} />
-              <label className="flex items-start gap-2 text-xs leading-4"><input name="businessPresentationApproval" type="checkbox" required className="mt-0.5 h-3 w-3" />Business reviewer approves presentation of this exact generated hash.</label>
-              <label className="flex items-start gap-2 text-xs leading-4"><input name="counselPresentationApproval" type="checkbox" required className="mt-0.5 h-3 w-3" />Counsel reviewer approves presentation of this exact generated hash.</label>
-              <button type="submit" className={secondaryButtonClass}>Approve for presentation</button>
-            </form> : null}
-          </div> : 'not generated'
+          document.generated_document_id ? <Link href={`/legal-documents?generated=${document.generated_document_id}`} className="text-primary hover:underline">generated snapshot</Link> : 'not generated'
         ])}
       />
     </Card>

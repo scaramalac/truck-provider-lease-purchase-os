@@ -153,12 +153,9 @@ async function createFactFixture(tag: string, input: FactFixtureInput = {}): Pro
       const contractId = contract.rows[0]!.id;
       contracts.push({ id: contractId, createdAt: contract.rows[0]!.created_at });
       if (contractInput.includeTransactionInput !== false) {
-        const payload = contractInput.payload ?? {};
-        const walkaway = payload.transactionType === 'walkaway_lease';
-        const accelerated = payload.transactionType === 'accelerated_lease_purchase';
         await db.query(
-          `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,startup_deferral_weeks,residual_amount_cents,financing_charge_cents,nominal_annual_financing_rate_percent)
-           values($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,$11,12,$12,$13,$14,$15)`,
+          `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,residual_amount_cents)
+           values($1,$2,$3,$4,$5,$6,$7::jsonb,$8,1000000,0,25000,12,0)`,
           [
             organizationId,
             contractId,
@@ -166,15 +163,8 @@ async function createFactFixture(tag: string, input: FactFixtureInput = {}): Pro
             programOptionId ?? programIds.get('A_OWNER')!,
             equipmentId,
             `legal-facts-${tag}-${index}`,
-            JSON.stringify(payload),
-            sha256(`payload-${tag}-${index}`),
-            walkaway ? null : 1000000,
-            walkaway ? null : 0,
-            walkaway ? null : 25000,
-            accelerated ? 2 : null,
-            walkaway ? null : 0,
-            accelerated ? 0 : null,
-            accelerated ? 0 : null
+            JSON.stringify(contractInput.payload ?? {}),
+            sha256(`payload-${tag}-${index}`)
           ]
         );
       }
@@ -314,15 +304,15 @@ describe('authoritative legal fact derivation and provenance', () => {
         { eventType: 'cargo_claim', occurredAt: '2022-01-01 00:00:02+00' },
         { eventType: 'Walkaway-Exit', occurredAt: '2022-01-01 00:00:03+00' },
         { eventType: 'equipment_returned', occurredAt: '2022-01-01 00:00:04+00' },
-        { eventType: 'successful_completion', occurredAt: '2022-01-01 00:00:05+00' },
+        { eventType: 'settlement_finalized', occurredAt: '2022-01-01 00:00:05+00' },
         { eventType: 'title transferred', occurredAt: '2022-01-01 00:00:06+00' },
         { eventType: 'settlement dispute submitted', occurredAt: '2022-01-01 00:00:07+00' },
         { eventType: 'LAUNCH REVIEW', occurredAt: '2022-01-01 00:00:08+00' },
         { eventType: 'equipment_delivery', occurredAt: '2022-01-01 00:00:09+00' },
         { eventType: 'property_damage_claim', occurredAt: '2022-01-01 00:00:10+00' },
-        { eventType: 'voluntary_termination', occurredAt: '2022-01-01 00:00:11+00' },
+        { eventType: 'voluntary_or_walkaway_exit', occurredAt: '2022-01-01 00:00:11+00' },
         { eventType: 'return_completed', occurredAt: '2022-01-01 00:00:12+00' },
-        { eventType: 'periodic_maintenance_inspection', occurredAt: '2022-01-01 00:00:13+00' },
+        { eventType: 'final_accounting_completed', occurredAt: '2022-01-01 00:00:13+00' },
         { eventType: 'payoff_or_title_transfer', occurredAt: '2022-01-01 00:00:14+00' },
         { eventType: 'unmapped_event', occurredAt: '2022-01-01 00:00:15+00' },
         { eventType: 'equipment-delivered', occurredAt: '2022-01-01 00:00:16+00' }
@@ -347,19 +337,18 @@ describe('authoritative legal fact derivation and provenance', () => {
       ownershipPath: 'accelerated_lease_purchase',
       walkawaySelected: false,
       maintenanceReserveRequired: true,
-      tireReserveRequired: true,
-      securityEscrowRequired: false,
+      tireReserveRequired: false,
+      securityEscrowRequired: true,
       optionalServiceSlugs: ['alpha_active_service', 'beta_pending_service'],
       triggerEvents: [
-        'cargo_or_property_damage_claim',
         'equipment_delivery',
+        'cargo_or_property_damage_claim',
+        'voluntary_or_walkaway_exit',
         'equipment_return',
         'final_settlement',
-        'launch_review',
         'payoff_or_title_transfer',
-        'periodic_pm_inspection',
         'settlement_dispute',
-        'voluntary_or_walkaway_exit'
+        'launch_review'
       ]
     });
     expect(result.provenance).toEqual([
@@ -373,16 +362,16 @@ describe('authoritative legal fact derivation and provenance', () => {
       { fact: 'walkawaySelected', value: false, sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from transactionType' },
       { fact: 'equipmentFinancingProviderType', value: 'equipment_group_in_house', sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from financingProviderType' },
       { fact: 'equipmentOwnershipStructure', value: 'equipment_group_financed_tractor', sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from financingProviderType' },
-      { fact: 'maintenanceReserveRequired', value: true, sourceTable: 'legal_program_canon', sourceId: null, sourceTimestamp: null, derivation: 'canonical program structure: maintenance and tire reserves are always-on; security escrow is NOT USED' },
-      { fact: 'tireReserveRequired', value: true, sourceTable: 'legal_program_canon', sourceId: null, sourceTimestamp: null, derivation: 'canonical program structure: maintenance and tire reserves are always-on; security escrow is NOT USED' },
-      { fact: 'securityEscrowRequired', value: false, sourceTable: 'legal_program_canon', sourceId: null, sourceTimestamp: null, derivation: 'canonical program structure: maintenance and tire reserves are always-on; security escrow is NOT USED' },
+      { fact: 'maintenanceReserveRequired', value: true, sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from escrowReserveElections' },
+      { fact: 'tireReserveRequired', value: false, sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from escrowReserveElections' },
+      { fact: 'securityEscrowRequired', value: true, sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from escrowReserveElections' },
       { fact: 'jurisdiction', value: 'Illinois', sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from jurisdiction/governingLaw' },
       { fact: 'optionalServiceSlugs', value: ['alpha_active_service', 'beta_pending_service'], sourceTable: 'contractor_service_elections', sourceId: null, sourceTimestamp: null, derivation: serviceDerivation },
-      { fact: 'triggerEvents', value: ['cargo_or_property_damage_claim', 'equipment_delivery', 'equipment_return', 'final_settlement', 'launch_review', 'payoff_or_title_transfer', 'periodic_pm_inspection', 'settlement_dispute', 'voluntary_or_walkaway_exit'], sourceTable: 'contractor_lifecycle_events', sourceId: null, sourceTimestamp: null, derivation: lifecycleDerivation }
+      { fact: 'triggerEvents', value: ['equipment_delivery', 'cargo_or_property_damage_claim', 'voluntary_or_walkaway_exit', 'equipment_return', 'final_settlement', 'payoff_or_title_transfer', 'settlement_dispute', 'launch_review'], sourceTable: 'contractor_lifecycle_events', sourceId: null, sourceTimestamp: null, derivation: lifecycleDerivation }
     ]);
   });
 
-  it('derives a walkaway third-party transaction with canonical always-on reserves, no security escrow, single-driver structure, and governing-law fallback', async () => {
+  it('derives a walkaway third-party transaction with exact false reserve booleans, single-driver structure, and governing-law fallback', async () => {
     const tag = suffix();
     const fixture = await createFactFixture(`walkaway-${tag}`, {
       applications: [{ businessEntityType: 'limited liability company', submittedAt: '2020-05-06 07:08:09+00' }],
@@ -417,8 +406,8 @@ describe('authoritative legal fact derivation and provenance', () => {
       equipmentTransactionType: 'lease',
       ownershipPath: 'walkaway_lease',
       walkawaySelected: true,
-      maintenanceReserveRequired: true,
-      tireReserveRequired: true,
+      maintenanceReserveRequired: false,
+      tireReserveRequired: false,
       securityEscrowRequired: false,
       optionalServiceSlugs: [],
       triggerEvents: []
@@ -434,9 +423,9 @@ describe('authoritative legal fact derivation and provenance', () => {
       { fact: 'walkawaySelected', value: true, sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from transactionType' },
       { fact: 'equipmentFinancingProviderType', value: 'independent_financing_provider', sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from financingProviderType' },
       { fact: 'equipmentOwnershipStructure', value: 'third_party_financed_tractor', sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from financingProviderType' },
-      { fact: 'maintenanceReserveRequired', value: true, sourceTable: 'legal_program_canon', sourceId: null, sourceTimestamp: null, derivation: 'canonical program structure: maintenance and tire reserves are always-on; security escrow is NOT USED' },
-      { fact: 'tireReserveRequired', value: true, sourceTable: 'legal_program_canon', sourceId: null, sourceTimestamp: null, derivation: 'canonical program structure: maintenance and tire reserves are always-on; security escrow is NOT USED' },
-      { fact: 'securityEscrowRequired', value: false, sourceTable: 'legal_program_canon', sourceId: null, sourceTimestamp: null, derivation: 'canonical program structure: maintenance and tire reserves are always-on; security escrow is NOT USED' },
+      { fact: 'maintenanceReserveRequired', value: false, sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from escrowReserveElections' },
+      { fact: 'tireReserveRequired', value: false, sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from escrowReserveElections' },
+      { fact: 'securityEscrowRequired', value: false, sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from escrowReserveElections' },
       { fact: 'jurisdiction', value: 'Indiana', sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from jurisdiction/governingLaw' },
       { fact: 'optionalServiceSlugs', value: [], sourceTable: 'contractor_service_elections', sourceId: null, sourceTimestamp: null, derivation: serviceDerivation },
       { fact: 'triggerEvents', value: [], sourceTable: 'contractor_lifecycle_events', sourceId: null, sourceTimestamp: null, derivation: lifecycleDerivation }
@@ -470,6 +459,7 @@ describe('authoritative legal fact derivation and provenance', () => {
     expect(result.missingSources).toEqual([
       'approved program option code',
       'equipment financing provider/ownership structure',
+      'escrow/reserve election snapshot',
       'transaction jurisdiction'
     ]);
     expect(result.provenance).toEqual([
