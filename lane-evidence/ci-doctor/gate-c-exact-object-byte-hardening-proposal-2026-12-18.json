@@ -1,0 +1,120 @@
+{
+  "base": {
+    "bytes": 13357,
+    "file": "scripts/generate-gate-c-scan-artifact.ts",
+    "git_blob_sha1": "255a152ee66e9dfdcfcf649aa0e492b95897ef4b",
+    "implementation_commit_sha": "ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+    "implementation_tree_sha": "66587461ce1502d2660c1cf67a6d984dbfb78dda",
+    "sha256": "36dfabea77de962c4ef035b12692a2ef621f171be230036299689c65810be88e"
+  },
+  "behavioral_compatibility_note": "Exact object-byte verification is unconditional, including local-worktree mode. Dirty or CRLF-mutated .ts/.tsx scan inputs now fail closed before scanning instead of producing an artifact marked input_commit_tree_pinned=false. This is intentional certification posture but is a visible behavioral change reviewers should consciously accept.",
+  "changes": [
+    "creates implementation scan-input worktrees with git -c core.autocrlf=false worktree add --detach",
+    "enumerates HEAD blob identities with git ls-tree -r -z HEAD -- app lib scripts tests",
+    "computes git blob sha1 over raw scanned file bytes and fail-closed throws before analysis on any mismatch, missing blob, or unreadable input",
+    "records exact_object_bytes_verified and exact_object_byte_file_count in artifact input",
+    "does not change Gate-C registry semantics, scanner matching logic, target scope, positive controls, canonical JSON ordering, or evaluation rules"
+  ],
+  "defect_closed": {
+    "observed_consequence": "RT raw artifact sha256 74b1b382... / 5,878,722 bytes versus canonical-LF artifact sha256 fa450f6f... / 5,878,075 bytes; CTO c454b0b1 classified CRLF artifacts non-evidence",
+    "verification_gap": "the generator pinned commit/tree/status but did not verify scanned file bytes were exactly the HEAD git objects",
+    "worktree_creation": "plain git worktree add inherited host core.autocrlf; on Windows this produced CRLF-mutated scan input bytes"
+  },
+  "lane": "ci-doctor",
+  "patch": {
+    "bytes": 3978,
+    "cr_bytes": 0,
+    "file": "lane-evidence/ci-doctor/gate-c-exact-byte-hardening-v1.patch",
+    "git_blob_sha1": "2339f7af77ac2473775a8674fd4396ffd3f672b1",
+    "nul_bytes": 0,
+    "numstat": "47 insertions, 2 deletions, scripts/generate-gate-c-scan-artifact.ts",
+    "sha256": "fafda4671e214115861e58b77a1ae0cb784633d687f3fe2286633a979cbbd7df"
+  },
+  "patched_file_exact_bytes": {
+    "bytes": 15335,
+    "cr_bytes": 0,
+    "git_blob_sha1": "842f8190dfc740edc49cc7552ff68c0c639195cc",
+    "nul_bytes": 0,
+    "sha256": "a0ee2f27f8ee4fac93c8a2694847f686641a4f4ff58ba8f5f9482e943ed751de"
+  },
+  "published_at_utc": "2026-12-18T08:29:00Z",
+  "residual_notes": [
+    "scanner_revision_sha256 remains derived from utf8 text reads and is therefore not itself a raw-byte hash; the new exact-object-byte gate closes the evidence-input hazard before scanning.",
+    "The patch is a proposal only. CI Doctor did not modify scripts/ or land certification machinery.",
+    "Patch application on Windows must use the repository/local autocrlf=false enforcement or git -c core.autocrlf=false apply; otherwise git apply itself can materialize CRLF working-tree bytes."
+  ],
+  "review_request": "Independent prelanding review requested for use in the next authorized scanner/certification-machinery batch. Do not land outside the authorized batch channel.",
+  "schema_version": "ci-doctor-gate-c-exact-byte-hardening-proposal/v1",
+  "status": "candidate-patch-proposed-not-landed",
+  "subject": "Gate-C scan artifact generator exact-object-byte hardening and autocrlf-safe scan-input worktree creation",
+  "validation": {
+    "focused_unit_tests": {
+      "command": "node node_modules/vitest/vitest.mjs run tests/unit/gate-c-scan-validation.test.ts",
+      "duration_ms_reported_by_vitest": 871,
+      "exit_code": 0,
+      "post_restore_status_count": 0,
+      "test_files_passed": 1,
+      "tests_passed": 4
+    },
+    "negative_crlf_scan_core": {
+      "canonical_lf_scanner_file": {
+        "bytes": 73400,
+        "file": "scripts/gate-c-evidence-scan.ts",
+        "sha256": "8b68e921ecf0c5496f9b392509425528c0a5fbe60df26dd4254343b11ed3ec99"
+      },
+      "command": "same patched scan-core invocation with --root C:/Users/scara/AppData/Local/Temp/gatec-crlf-negative",
+      "crlf_control_scanner_file": {
+        "bytes": 75024,
+        "file": "scripts/gate-c-evidence-scan.ts",
+        "sha256": "695fe8aa67c593fcd8b7ccd9c80da92063f53b014ac361b7b3ac2b47b380ca99"
+      },
+      "elapsed_ms": 3123,
+      "exit_code": 1,
+      "first_error": "Gate-C exact object-byte verification failed: app/(authenticated)/administration/decisions/page.tsx: scan input bytes differ from HEAD blob f8c4cba4565ba91732e7ec64d241326cee032151; got blob 182c5cf7665d3faab98600655b66f64f3e3b4fbf"
+    },
+    "patch_apply_check": {
+      "command": "git apply --check lane-evidence/ci-doctor/gate-c-exact-byte-hardening-v1.patch in clean staging-v2 worktree",
+      "exit_code": 0
+    },
+    "patch_apply_exact_bytes": {
+      "command": "git -c core.autocrlf=false apply gate-c-exact-byte-hardening-v1.patch",
+      "exit_code": 0,
+      "result_bytes": 15335,
+      "result_cr_bytes": 0,
+      "result_sha256": "a0ee2f27f8ee4fac93c8a2694847f686641a4f4ff58ba8f5f9482e943ed751de",
+      "windows_control": "same patch applied in a scratch directory without autocrlf=false produced CRLF-mutated sha256 360f850657d1598756e6596230252838be9fc44d634cc1c798033d9a57fc287a / 15,636 bytes / 301 CR bytes; apply/test hosts must use LF enforcement"
+    },
+    "positive_exact_lf_scan_core": {
+      "artifact_cr_bytes": 0,
+      "artifact_stdout_bytes": 5877531,
+      "artifact_stdout_sha256": "9381ceea614013b41e97aefc58d16a02d5533021e1cfa091866980a29f685482",
+      "command": "node node_modules/tsx/dist/cli.mjs <patched-copy>/scripts/generate-gate-c-scan-artifact.ts --scan-core --root C:/Users/scara/lane-work/ci-doctor-op13-cleanprobe --baseline 78221e653d79dd73f735bde3d1ebd018380ab276 --implementation-commit ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+      "elapsed_ms": 12637,
+      "exact_object_byte_file_count": 432,
+      "exact_object_bytes_verified": true,
+      "exit_code": 0,
+      "final_closure_ready": true,
+      "input_commit_tree_pinned": true,
+      "prelanding_note": "scanner_revision/scanner_file_hashes in this direct scan-core output describe the unmodified scanner files present in the staging scan-root because the candidate patch is not committed there; the executing copy was the patched candidate. After landing, scan-root and executing copy are the same patched bytes.",
+      "scan_root_clean": true,
+      "scan_stage": "closure-candidate",
+      "violations": 0
+    },
+    "typecheck": {
+      "command": "npx tsc --noEmit with patched generator substituted in staging-v2 clean probe",
+      "exit_code": 0,
+      "post_restore_status_count": 0
+    },
+    "worktree_creation_probe": {
+      "autocrlf_false_command": "git -c core.autocrlf=false worktree add --detach /tmp/gatec-lf-positive ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+      "autocrlf_true_control_scanner_bytes": 75024,
+      "autocrlf_true_control_scanner_sha256": "695fe8aa67c593fcd8b7ccd9c80da92063f53b014ac361b7b3ac2b47b380ca99",
+      "exit_code": 0,
+      "generator_file_bytes": 13357,
+      "generator_file_sha256": "36dfabea77de962c4ef035b12692a2ef621f171be230036299689c65810be88e",
+      "scanner_file_bytes": 73400,
+      "scanner_file_sha256": "8b68e921ecf0c5496f9b392509425528c0a5fbe60df26dd4254343b11ed3ec99",
+      "status_count": 0
+    }
+  }
+}
