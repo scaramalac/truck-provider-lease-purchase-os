@@ -1,0 +1,571 @@
+{
+  "generatedUtc": "2026-12-18T07:40:08.837Z",
+  "gitHead": "0dbb44c48fac6f168b6ed08d649ad32e17142f62",
+  "limitation": "static exact/semantic scan only; zero hits are evidence gaps rather than proof that no differently named implementation exists; DB behavior not executed",
+  "scannedFileCount": 678,
+  "exactFixtureHitCounts": {
+    "19932.82": 0,
+    "19,932.82": 0,
+    "$19,932.82": 0,
+    "3.33 years": 0,
+    "71.95": 0,
+    "$80k original": 0,
+    "$48k repaid": 0,
+    "$32k outstanding": 0,
+    "$800/week principal": 0,
+    "40 weeks assuming": 0,
+    "$56,000 acquisition": 0,
+    "$64,000 acquisition/reconditioning": 0,
+    "$80,000 estimated resale": 0,
+    "$16,000 potential spread": 0,
+    "[-100000,30000,30000,30000,30000,40000]": 0,
+    "[-100000, 30000, 30000, 30000, 30000, 40000]": 0
+  },
+  "semanticHitCounts": {
+    "asset lineage export": 0,
+    "cost basis reconciliation": 0,
+    "placed-in-service": 0,
+    "placed_in_service": 0,
+    "lienholder": 0,
+    "lien holder": 0,
+    "carrying amount": 0,
+    "carrying_amount": 0,
+    "estimated proceeds": 0,
+    "estimated_proceeds": 0,
+    "depreciation policy": 0,
+    "depreciation_policy": 0,
+    "duplicate acquisition invoice": 0,
+    "acquisition invoice": 0,
+    "conflicting vin": 0,
+    "conflicting title": 0,
+    "related-party transfer": 0,
+    "asset transfer review": 0,
+    "generic npv": 0,
+    "annual cash flow": 0,
+    "annual_cash_flow": 0,
+    "project cash flow": 0,
+    "project_cash_flow": 0,
+    "payback years": 0,
+    "payback_years": 0,
+    "unlevered economics": 0,
+    "levered cash flow": 0,
+    "repair vs replace": 0,
+    "auction vs market": 0,
+    "owned vs contractor": 0,
+    "shop expansion": 0,
+    "downside sensitivity": 0,
+    "multiple irr": 0,
+    "residual included once": 0,
+    "idle capacity": 0,
+    "missing costs": 0,
+    "financial stress flag": 0,
+    "cannot suspend": 0,
+    "cannot terminate": 0,
+    "unsupported rent": 0,
+    "displayed as amortization": 0,
+    "restore balance exactly": 0,
+    "reverse posted payment": 0,
+    "contractor-facing balance detail": 0,
+    "signed prerequisites": 0,
+    "duplicated assignments": 0,
+    "personal finances": 0,
+    "restricted documents": 1,
+    "appeal a discrepancy": 0,
+    "contested source": 0,
+    "critical safety exception": 0,
+    "25 financial": 0,
+    "15 fleet": 0,
+    "20 safety": 0,
+    "10 contractor": 0,
+    "10 freight": 0,
+    "5 data": 0,
+    "5 growth": 0,
+    "historical contract remains reproducible": 0,
+    "draft policy changes": 0,
+    "unapproved signature template": 0,
+    "absent data consent": 0,
+    "unreviewed financing term": 0,
+    "partner referral": 0
+  },
+  "cooccurrenceFiles": {
+    "assetEconomics": [
+      "scripts/simulate-lifecycle.ts"
+    ],
+    "capitalScenario": [],
+    "lifecycleFairness": []
+  },
+  "expectedAdjacentSurfaces": {
+    "paymentReversalIntegrity": [
+      {
+        "file": "db/migrations/0139_purchase_payment_idempotency.sql",
+        "exists": true,
+        "sha256": "24ebacdccd6351150f7fb2a5bdd8572572dcbeeb47f77d813c0e89831158ed8c",
+        "bytes": 7101,
+        "hits": {
+          "Purchase payments are append-only financial evidence": [
+            1
+          ],
+          "purchase_payment_events_idempotency_or_source": [
+            114,
+            117
+          ],
+          "purchase_payment_events_idempotency_key_idx": [
+            134
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0234_purchase_settlement_payment_linkage.sql",
+        "exists": true,
+        "sha256": "03e340d3063cd894425fcf4e596c900108f7185c57a442e9df5aed58a23d64f2",
+        "bytes": 38156,
+        "hits": {
+          "payment_event_type in ('payment','reversal')": [
+            75
+          ],
+          "purchase_payment_events_one_reversal_per_original": [
+            141
+          ],
+          "purchase payment reversal cannot reverse another reversal": [
+            163
+          ],
+          "purchase payment reversal must exactly mirror the original payment evidence and lineage": [
+            172
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/lifecycle/purchase-payment-allocation.ts",
+        "exists": true,
+        "sha256": "4cbd8681efb8ebe290de3f993c872ef0735420b31dfacab2b3d0d0069bfe4c1c",
+        "bytes": 16310,
+        "hits": {
+          "reversePurchasePaymentApplications": [
+            286
+          ],
+          "direction: -1": [
+            326
+          ],
+          "restoredStatus": [
+            151,
+            183,
+            314,
+            327
+          ],
+          "accrual_reversal": [
+            176
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/purchase-payment-allocation.test.ts",
+        "exists": true,
+        "sha256": "3846bc22b1a07753b21b0f959bb4a555553e93b01510e6e3a361a1b0c867f5e3",
+        "bytes": 36229,
+        "hits": {
+          "reverses applications with signed netting, exact accrual reversals, and prior scheduled/deferred status restoration": [
+            508
+          ],
+          "rejects a reversal when the original payment has no installment applications": [
+            570
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+        "exists": true,
+        "sha256": "a3a3e74487ee042039777109091d2abbb8994b3a0d68498931cfc66483e0ee0f",
+        "bytes": 59740,
+        "hits": {
+          "reverses settlement-funded payment evidence and in-house financing journals exactly without mutating the original payment": [
+            476
+          ],
+          "enforces actor-scoped RLS, append-only runtime posture, and machine linkage validation": [
+            815
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "lifecycleFairnessAndAppeal": [
+      {
+        "file": "lib/performance/scoring.ts",
+        "exists": true,
+        "sha256": "f8a322f6afc8f3c1d51b661e04f9cdda7300339754f68945cf512682efb40241",
+        "bytes": 19564,
+        "hits": {
+          "missing data is never treated as zero violations or perfect performance": [
+            336
+          ],
+          "must not be the sole basis for termination, repossession, compensation withholding, financing repricing or other adverse action": [
+            337
+          ],
+          "disputed_score": [
+            105,
+            308
+          ],
+          "safety_review_required": [
+            104,
+            108,
+            302
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0098_performance_intelligence_foundation.sql",
+        "exists": true,
+        "sha256": "17833801fae35911e064aae60cfec3ecc519c12082922725e0b010dc954d5ad4",
+        "bytes": 49411,
+        "hits": {
+          "performance_score_disputes": [
+            625,
+            769,
+            789
+          ],
+          "appeal_status": [
+            411
+          ],
+          "contractor_response": [
+            175,
+            381,
+            405
+          ],
+          "independent_review_required": [
+            642
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/actions/performance.ts",
+        "exists": true,
+        "sha256": "6e5e47813483e23da4801c12b62e453100e4a9b9cfa922b0564759b45ef7c28c",
+        "bytes": 27982,
+        "hits": {
+          "appeal_review": [
+            135
+          ],
+          "independent-dispute-review-required": [
+            144
+          ],
+          "performance_score_disputes": [
+            119,
+            142,
+            146
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "app/portal/performance/page.tsx",
+        "exists": true,
+        "sha256": "856bde9655ae0c1f55a67471a91918b3867561ec112330b61f18e8ec7e83dcc3",
+        "bytes": 16905,
+        "hits": {
+          "Data coverage": [
+            66
+          ],
+          "missing/outage data lowers confidence": [
+            66
+          ],
+          "dispute": [
+            5,
+            34,
+            35,
+            55,
+            56,
+            93,
+            94,
+            98
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/performance-schema.test.ts",
+        "exists": true,
+        "sha256": "b389214d4c22826699bf599b8511a721ca4a7c889d572e1d96e44af216d90fd0",
+        "bytes": 14384,
+        "hits": {
+          "blocks contractor manipulation of scores and source evidence while preserving protected dispute submission": [
+            143
+          ],
+          "performance.dispute.review": [
+            171,
+            174
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "legalCharacterizationAndRentBoundary": [
+      {
+        "file": "db/migrations/0038_purchase_title_launch_gates.sql",
+        "exists": true,
+        "sha256": "0dc6b79aef5031feb235ac96a2d7a7958cb03c0ca46d6fdfd2d452433260c68f",
+        "bytes": 1927,
+        "hits": {
+          "purchase schedule activation blocked: transaction characterization requires counsel approval": [
+            15
+          ],
+          "title-transfer workflow blocked": [
+            37
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0067_synthetic_purchase_activation_controls.sql",
+        "exists": true,
+        "sha256": "fb12cdb0daa335a4f5e7f4dca15450b41f614420486d0cad06f0529040f37464",
+        "bytes": 1026,
+        "hits": {
+          "transaction characterization requires counsel approval": [
+            14
+          ],
+          "true_lease_approved": [
+            13
+          ],
+          "purchase_option_lease_approved": [
+            13
+          ],
+          "secured_financing_approved": [
+            13
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/lifecycle.ts",
+        "exists": true,
+        "sha256": "aac42a107de4d26ca2f8038c397b1c93372e31446440f85fea6c502629864a15",
+        "bytes": 5414,
+        "hits": {
+          "Payment progress is contractual progress only": [
+            72
+          ],
+          "not vested ownership equity": [
+            72
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "assetAcquisitionIntegrity": [
+      {
+        "file": "db/migrations/0092_equipment_group_financing_portfolio.sql",
+        "exists": true,
+        "sha256": "2326745cebcb1160ac39c245534cb4393fe9ab4e20ed62a14bce17b2d41530f9",
+        "bytes": 12591,
+        "hits": {
+          "equipment_market_valuations": [
+            3,
+            42,
+            162
+          ],
+          "equipment_acquisition_records": [
+            20,
+            61,
+            124,
+            162,
+            198
+          ],
+          "total_landed_cost_cents = auction_purchase_price_cents + auction_buyer_fees_cents + transportation_cents + inspection_certification_cents + reconditioning_repairs_cents + taxes_title_cents + inventory_holding_cents + depreciation_before_placement_cents": [
+            44
+          ],
+          "equipment_financing_portfolio_snapshots": [
+            129,
+            163,
+            200
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0033_contractor_equipment_ownership_lifecycle.sql",
+        "exists": true,
+        "sha256": "1831037175d5234465f4c2d9803552302afb2e1bf192c8f3de3fe74c6327cf88",
+        "bytes": 12336,
+        "hits": {
+          "equipment_history_events": [
+            119,
+            141,
+            196
+          ],
+          "disposition": [
+            125
+          ],
+          "valuation": [
+            125,
+            129
+          ],
+          "title_status": [
+            11
+          ],
+          "lien_released_at": [
+            154
+          ],
+          "tenant_contractor_isolation": [
+            210
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0001_foundation.sql",
+        "exists": true,
+        "sha256": "a9125a3bbaa091dfcc4d717ca283ffc9bacb42cdf2279efa133d70bf44d486e1",
+        "bytes": 50244,
+        "hits": {
+          "unique (organization_id, vin)": [
+            351
+          ],
+          "prevent_equipment_assignment_overlap": [
+            375,
+            395,
+            397
+          ],
+          "conflicting active equipment assignment": [
+            389
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0003_concurrency_exclusion_constraints.sql",
+        "exists": true,
+        "sha256": "4dc851d2e67297553160245e973a0304416873a7d95578b035686e4e5d48bd64",
+        "bytes": 1258,
+        "hits": {
+          "no_overlapping_equipment_assignments": [
+            7
+          ],
+          "exclude using gist": [
+            8,
+            19,
+            30
+          ],
+          "equipment_unit_id with =": [
+            10
+          ],
+          "active_range with &&": [
+            11
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0096_related_party_financing_control_matrix.sql",
+        "exists": true,
+        "sha256": "d637c905f9d24fba306e024fd90d89fbe24e4a3435adf07af7bd7d6424a78b15",
+        "bytes": 2252,
+        "hits": {
+          "conflict_related_party_unblock_requires_evidence": [
+            22,
+            25
+          ],
+          "approved_with_controls": [
+            18,
+            28
+          ],
+          "Equipment Group independence must never be inferred": [
+            42
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "scenarioRegistryAdjacent": [
+      {
+        "file": "db/migrations/0032_financial_scenarios.sql",
+        "exists": true,
+        "sha256": "c97421dc7c446a4cc3ce38d1be7d45cf64219d84f11996fed3452d188889ae58",
+        "bytes": 2332,
+        "hits": {
+          "create table financial_scenarios": [
+            3
+          ],
+          "financial_scenario_events": [
+            22,
+            34,
+            40
+          ],
+          "financial_scenario_events_append_only": [
+            34
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/finance/scenario-validation.ts",
+        "exists": true,
+        "sha256": "e5efe55a70d5311d777c68506b520c85de9ed37a3e22961060fa95db1b241008",
+        "bytes": 5010,
+        "hits": {
+          "unsupported financial input": [
+            52
+          ],
+          "scenarioType": [
+            7,
+            32
+          ],
+          "validateEquipmentGroupAssumptions": [
+            2,
+            60
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/finance/scenario-store.ts",
+        "exists": true,
+        "sha256": "439b7c7512d83e29d2fc6400a22bcd55c0bcbc6413a0d0e2b114ece5bc11e45f",
+        "bytes": 2899,
+        "hits": {
+          "scenario_hash": [
+            33
+          ],
+          "superseded": [
+            31
+          ],
+          "saved": [
+            37
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/actions/financial-scenarios.ts",
+        "exists": true,
+        "sha256": "5116d6816ab0114303bb9a960a13d506ef6eb38da4c2dbaad16e73d12e042dab",
+        "bytes": 3881,
+        "hits": {
+          "finance.scenario_saved": [
+            17
+          ],
+          "approveFinancialScenarioAction": [
+            42
+          ],
+          "financial_scenario_events": [
+            35
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "summary": {
+    "exactFixtureTotalHits": 0,
+    "semanticTotalHits": 1,
+    "assetEconomicsCooccurrenceFileCount": 1,
+    "capitalScenarioCooccurrenceFileCount": 0,
+    "lifecycleFairnessCooccurrenceFileCount": 0,
+    "missingExpectedSurfaceNeedleCount": 0,
+    "missingExpectedSurfaceNeedles": []
+  }
+}
