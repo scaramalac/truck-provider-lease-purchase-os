@@ -1363,3 +1363,12 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-18T14:31:06.711Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-18T14:08:42.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-18T14:09:47.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-18T14:10:51.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-18T14:09:12.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-18T14:09:25.000Z; assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-18T14:07:46.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-18T14:07:42.000Z; assignment: Independent wave verification; note stale heavy-green caveat
