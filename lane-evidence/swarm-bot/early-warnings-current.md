@@ -1,15 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-18T05:32:09.684Z)
+# SWARM BOT early warnings — current (2026-12-18T05:42:18.354Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 24m | mildly-darkness | CI-truth corroboration | 2026-12-18T05:07:55.000Z |
-| warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T05:02:43.000Z |
-| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-18T05:09:21.000Z |
-| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T05:09:14.000Z |
-| warning | security-reviewer | idle | 40m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T04:52:09.000Z |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T05:10:30.000Z |
+| warning | cto | idle | 39m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T05:02:43.000Z |
+| warning | gino | idle | 23m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-18T05:19:17.000Z |
+| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-18T05:19:43.000Z |
+| warning | security-reviewer | idle | 50m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T04:52:09.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
