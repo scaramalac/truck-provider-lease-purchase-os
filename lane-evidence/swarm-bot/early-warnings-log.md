@@ -950,3 +950,6 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T08:41:52.969Z
+- WARNING: `pluto` entered idle (was active), age 24m, last activity 2026-12-18T08:17:02.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
