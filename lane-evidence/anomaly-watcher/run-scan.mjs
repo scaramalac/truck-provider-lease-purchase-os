@@ -2454,6 +2454,41 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
     launcher: '89a2c04490b8d1a116b71eb83e756013ef866b2420f7e8005e5c1f4b1309769b',
     launcherControls: '9e95927119492dde13df92f578b935d858d4d450a5a937259f134c193c5197b7'
   };
+  const ctoLinuxPivotPath = 'lane-evidence/cto/binding-host-linux-pivot-ruling-2026-12-18.md';
+  const ctoLinuxPivot = readFileAt(ref, ctoLinuxPivotPath) || '';
+  const ctoLinuxPivotExact = ctoLinuxPivot.includes('Binding execution host pivots to Linux') && ctoLinuxPivot.includes('Windows-host alternative is REMOVED') && ctoLinuxPivot.includes('no Windows-produced output is certifying') && ctoLinuxPivot.includes('No v7 implementation cycle is authorized on the Windows host') && ctoLinuxPivot.includes('one verification cycle, not a repair cycle') && ctoLinuxPivot.includes('architectural escalation per emitter-v6-reauthorization section 4');
+  if (ctoLinuxPivotExact) positive('cto-linux-pivot-architectural-ruling-redesign-adjudication-published', 'CTO issued the termination-doctrine architectural adjudication: binding execution pivots to Linux, the Windows env-case/CRLF/process-semantics class is closed by host migration rather than non-terminating enumeration, v3-v6 repairs carry over as platform-independent correctness, no v7 on Windows is authorized, and the Linux acceptance surface is exactly one fresh independent verification cycle', {
+    ruling: ctoLinuxPivotPath,
+    feasibilityGate: 'run-2 requires a machine-witnessed working Linux execution environment demonstration; if no Linux host can be provisioned within 24 hours the escalation is to management, never Windows fallback or silent v7',
+    watcherNote: 'this is the redesign-or-descope response required by the v6 final-cycle FAIL; the termination escalation critical is adjudicated by this ruling'
+  });
+  if (ctoLinuxPivotExact) {
+    const atlasLinuxBlocked = listFilesAt(ref, 'lane-evidence/atlas').some((file) => {
+      const text = readFileAt(ref, file) || '';
+      return /linux/i.test(file) && /BLOCKED/i.test(text) && /billing/i.test(text);
+    });
+    const linuxWitnessedDemo = listFilesAt(ref, 'lane-evidence').some((file) => {
+      const text = readFileAt(ref, file) || '';
+      return /linux/i.test(text) && /machine-witnessed/i.test(text) && /feasibility/i.test(text) && /verdict\s*:\s*\**\s*PASS/i.test(text);
+    });
+    if (linuxWitnessedDemo) positive('run2-linux-feasibility-gate-machine-witnessed-demonstration-published', 'a machine-witnessed Linux execution environment demonstration satisfying the CTO feasibility gate is published', { boundary: 'scanner verifies existence of the claim shape only; the demonstration witness itself requires independent review before run-2 reliance' });
+    else if (atlasLinuxBlocked) upsertFinding({
+      id: 'AW-RC-RUN2-LINUX-FEASIBILITY-GATE-BLOCKED-BILLING-ESCALATION',
+      class: 'validation-evidence', severity: 'high', status: 'tracked-external-blocker',
+      title: 'Linux feasibility gate is blocked on cloud-session billing limit — owner escalation in flight, 24-hour management-escalation clock running',
+      owner: 'operator/owner (billing) / Atlas / CTO', refs: { integration: ref },
+      evidence: { pivot: 'lane-evidence/cto/binding-host-linux-pivot-ruling-2026-12-18.md', blocker: 'lane-evidence/atlas Linux feasibility BLOCKED — cloud session billing limit; owner escalation', doctrine: 'if no Linux host can be provisioned within 24 hours, escalate to management rather than falling back to Windows or a silent v7' },
+      recommendedAction: 'Resolve the billing escalation or escalate to management within the ruling window. Any run-2 execution without the machine-witnessed Linux demonstration — and any Windows-produced binding output regardless of witness configuration — is non-certifying by construction and will fire as critical.'
+    });
+    else upsertFinding({
+      id: 'AW-RC-RUN2-LINUX-FEASIBILITY-GATE-DEMONSTRATION-PENDING',
+      class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+      title: 'no machine-witnessed Linux execution environment demonstration exists yet — CTO feasibility gate unmet',
+      owner: 'Atlas / operator / CTO', refs: { integration: ref },
+      evidence: { pivot: 'lane-evidence/cto/binding-host-linux-pivot-ruling-2026-12-18.md' },
+      recommendedAction: 'Produce the machine-witnessed demonstration: disposable Postgres provisioning, production build at pin, launcher/emitter execution on the Linux host.'
+    });
+  }
   if (rerunV6IndependentFail) {
     const v6FailCommitTime = commitTimeSeconds('63b121d4');
     const ctoRedesignRulings = listFilesAt(ref, 'lane-evidence/cto').filter((file) => {
@@ -2463,7 +2498,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       const t = lastCommitTimeSeconds(ref, file);
       return v6FailCommitTime && t && t >= v6FailCommitTime;
     });
-    if (!ctoRedesignRulings.length) upsertFinding({
+    if (!ctoRedesignRulings.length && !ctoLinuxPivotExact) upsertFinding({
       id: 'AW-RC-RERUN-MACHINERY-TERMINATION-REDESIGN-OR-DESCOPE-ESCALATION-REQUIRED',
       class: 'validation-evidence', severity: 'critical', status: 'active',
       title: 'emitter v6 final authorized cycle FAILed accident-class (V6-F1 Windows case-insensitive env-key confusion) — termination doctrine requires redesign-or-descope adjudication, no v7',
@@ -2477,7 +2512,15 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       recommendedAction: 'CTO must convene the redesign-or-descope adjudication for the rerun environment-attestation machinery. Any further emitter/launcher implementation bytes landed before that ruling are unauthorized silent-v7 violations. Run-2 cannot execute on this machinery lineage.'
     });
     const postFailMutation = Object.entries(armanV6ReviewedExactHashes).some(([key, hash]) => currentHarnessHashes[key] && currentHarnessHashes[key] !== hash);
-    if (postFailMutation) upsertFinding({
+    if (postFailMutation && ctoLinuxPivotExact) upsertFinding({
+      id: 'AW-RC-RERUN-MACHINERY-LINUX-PORT-MUTATION-VERIFICATION-PENDING',
+      class: 'validation-evidence', severity: 'high', status: 'tracked-validation-pending',
+      title: 'emitter/launcher harness bytes mutated after the v6 FAIL under the Linux pivot — the single Linux verification cycle has not yet bound these bytes',
+      owner: 'Arman / Release Tester / CTO certification-machinery governance', refs: { integration: ref },
+      evidence: { armanReviewedExactHashes: armanV6ReviewedExactHashes, currentHarnessHashes, linuxPivot: ctoLinuxPivotPath },
+      recommendedAction: 'Linux portability mutation is expected under the pivot, but binding reliance requires exactly one fresh independent re-review of the Linux-host machinery; no repair-cycle recursion is authorized.'
+    });
+    else if (postFailMutation) upsertFinding({
       id: 'AW-RC-RERUN-MACHINERY-POST-FAIL-SILENT-MUTATION',
       class: 'validation-evidence', severity: 'critical', status: 'active',
       title: 'emitter/launcher harness bytes mutated after the final-cycle FAIL verdict — silent implementation cycle outside redesign-or-descope adjudication',
