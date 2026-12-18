@@ -126,3 +126,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T03:36Z security-synthetic-unit-complementary-review-consistency status=claim lane=pluto assignment=narrow-factual-consistency-review artifact=lane-evidence/security-reviewer/synthetic-unit-complementary-review-2026-12-18.md; claiming before execution per reviewer-claim canon.
 
 - 2026-12-18T03:47Z security-synthetic-unit-complementary-review-consistency status=complete verdict=AMBIGUITIES-FOUND evidence=security-synthetic-unit-complementary-review-consistency-2026-12-18.md; OBS-1 nonblocking conflicts with universal doctrine, exact-candidate wording ambiguous, machine/order claims unsupported.
+
+- 2026-12-18T03:57Z cto-decision-package-addendum-legal-template-carrier-identity status=complete evidence=cto-decision-package-addendum-legal-template-carrier-identity-2026-12-18.md; sixth decision area defined, no mutation of v3, no implementation/patch preparation.
