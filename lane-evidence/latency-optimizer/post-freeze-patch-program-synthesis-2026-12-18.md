@@ -34,6 +34,8 @@ The lane measured every application page surface and every hot-path query family
 **P3. Driver-dimension prefetch** (calculation scan) — same equivalence artifact
 - Exact across all 16,896 fixture rows; combined with P2 the measured scan path is 1,473.8→221.9ms (~6.6×).
 
+**P3b. Predicate-explicitness repair (new family, semantics-preserving by construction)** — `inventory-triage-measurement-2026-12-18.md`: queries lacking explicit org predicates foreclose ALL index remediation because the planner cannot use org-leading access paths for RLS-only predicates. Adding the predicate RLS already implies is behavior-preserving by construction and enables index access + limit-first rewrites. First members: `equipment/page.tsx:15-18` — home of the worst hits total in the program (history feed 40,839 hits/page view; assignments feed 8.0s/16,762 hits with NO LIMIT — the unboundedness itself is a product-semantics defect requiring a pagination decision). Equipment history feed join-deferral rewrite validation follows once predicates exist.
+
 **P4. Command-center Q9 preaggregation** — `performance-command-center-q9-rewrite-measurement-2026-12-18.md`
 - 41.9→8.9ms (4.7×), hits 325→62, exact row-multiset hash. Lateral fallback explicitly insufficient.
 
@@ -82,6 +84,7 @@ The lane measured every application page surface and every hot-path query family
 
 1. **Backtest output ordering non-total** — evidence arrays and FP rounding already plan-dependent in production (`performance-backtest-scan-rewrite-validation-2026-12-18.md` §5).
 2. **Compliance feed tie-straddled limit boundary** — page contents around row 100 nondeterministic (`performance-operations-feeds-measurement-2026-12-18.md` §5).
+2b. **Equipment assignments feed missing boundedness** — `equipment/page.tsx:17` returns ALL org assignment rows (no LIMIT) per page view, cost growing linearly forever; requires product pagination decision (`inventory-triage-measurement-2026-12-18.md` §2).
 3. **Snapshot-history nullsafe-driver comparison** and **metric-rate aggregate missing period_type grain** — semantics prerequisites canonized in `performance-index-measurement-reconciliation.md` step 7; performance impact minor, correctness motivation primary.
 
 ## 5. Cloud-validation requirements before landing
