@@ -28,6 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 function die(msg) { console.error(`freeze-server-launcher fails closed: ${msg}`); process.exit(2); }
 const CONTROLLED_KEYS = ['DATABASE_URL_SYSTEM', 'MIGRATION_DATABASE_URL'];
@@ -61,7 +62,7 @@ for (const pair of args.setEnv) {
   validatedSetEnv.push({ key, value: pair.slice(eq + 1) });
 }
 
-const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 
 // ---------- explicit git executable (EA-A6/SL-G5 — ambient PATH refused unconditionally) ----------
 if (!args.git) die('--git <absolute executable> is required — ambient-PATH git is prohibited in binding machinery, no fallback exists');
@@ -85,9 +86,16 @@ try { buildId = fs.readFileSync(path.join(REPO, '.next', 'BUILD_ID'), 'utf8').tr
 console.log('phase 1: executing pin-tree negative startup probes (scripts/check-request-server-env.ts)');
 const tsxCli = path.join(REPO, 'node_modules', 'tsx', 'dist', 'cli.mjs');
 if (!fs.existsSync(tsxCli)) die('tsx cli not resolvable — pin-tree probe cannot execute');
+// probe env: minimal system base, constructed key-by-key conditionally — keys absent
+// on this platform are never materialized (undefined-value env semantics are
+// platform/version-variable; conditional construction is exact on every host).
+const probeEnv = {};
+for (const key of ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'HOME', 'USER', 'TMPDIR']) {
+  if (process.env[key]) probeEnv[key] = process.env[key];
+}
 const probeRun = spawnSync(process.execPath, [tsxCli, 'scripts/check-request-server-env.ts'], {
   cwd: REPO, encoding: 'utf8', timeout: 180000,
-  env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, SYSTEMROOT: process.env.SYSTEMROOT, WINDIR: process.env.WINDIR, TEMP: process.env.TEMP, TMP: process.env.TMP }
+  env: probeEnv
 });
 if (probeRun.error) die(`negative-probe spawn failed: ${probeRun.error.message} — probes that never ran are not evidence`);
 const probeOutput = `${probeRun.stdout || ''}${probeRun.stderr || ''}`;

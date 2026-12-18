@@ -388,6 +388,90 @@ control('EA-C25', 'V5-F1: emitter refuses split network identity — readiness h
   assert(/SAME network identity/.test(r.stderr), `refusal does not name the split-identity defect: ${r.stderr.slice(0, 160)}`);
 });
 
+
+control('EA-C26', 'PD-1: posix socket-owner parsing binds the exact tuple — wrong-family/wildcard listeners never satisfy', () => {
+  // functional test of the ACTUAL shipped posix parsing logic: extract the function
+  // source from the emitter and evaluate it with fixture ss output via mocked spawnSync.
+  const srcText = fs.readFileSync(EMITTER, 'utf8');
+  const fnStart = srcText.indexOf('function posixSocketOwnerPid(');
+  const fnEnd = srcText.indexOf('function posixProcessCreationMs(');
+  assert(fnStart !== -1 && fnEnd > fnStart, 'posixSocketOwnerPid source not found');
+  const fnSrc = srcText.slice(fnStart, fnEnd);
+  const makeFn = (fixtureStdout) => {
+    const spawnSync = () => ({ status: 0, stdout: fixtureStdout });
+    const args = { ss: '/usr/sbin/ss' };
+    const factory = new Function('spawnSync', 'args', `${fnSrc}; return posixSocketOwnerPid;`);
+    return factory(spawnSync, args);
+  };
+  const hdr = 'State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\n';
+  // 1. exact ipv4 tuple match yields the pid from that line
+  const f1 = makeFn(hdr + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1234,fd=20))\n');
+  assert(f1(3110, '127.0.0.1') === 1234, 'exact ipv4 tuple did not yield pid');
+  // 2. ipv6-only listener must NOT satisfy an ipv4 tuple query (V5-F1 class on posix)
+  const f2 = makeFn(hdr + 'LISTEN 0 511 [::1]:3110 [::]:* users:(("node",pid=1234,fd=20))\n');
+  assert(f2(3110, '127.0.0.1') === null, 'ipv6 listener satisfied ipv4 tuple — split-identity hole on posix');
+  // 3. wildcard listener must NOT satisfy the exact loopback tuple
+  const f3 = makeFn(hdr + 'LISTEN 0 511 0.0.0.0:3110 0.0.0.0:* users:(("node",pid=1234,fd=20))\n');
+  assert(f3(3110, '127.0.0.1') === null, 'wildcard listener satisfied exact tuple — external surface would certify');
+  // 4. decoy-first ordering: wrong-family listener listed before the genuine one —
+  // the pid must come from the exact-tuple line only
+  const f4 = makeFn(hdr
+    + 'LISTEN 0 511 [::1]:3110 [::]:* users:(("decoy",pid=9999,fd=20))\n'
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1234,fd=20))\n');
+  assert(f4(3110, '127.0.0.1') === 1234, 'decoy-first ordering yielded wrong pid');
+  // 5. ipv6 exact tuple matches when it IS the attested host
+  const f5 = makeFn(hdr + 'LISTEN 0 511 [::1]:3110 [::]:* users:(("node",pid=4321,fd=20))\n');
+  assert(f5(3110, '[::1]') === 4321, 'exact ipv6 tuple did not yield pid');
+});
+
+control('EA-C27', 'PD-2: posix process creation derivation correct per /proc documentation — field indexing and boot-time math', () => {
+  const srcText = fs.readFileSync(EMITTER, 'utf8');
+  const fnStart = srcText.indexOf('function posixProcessCreationMs(');
+  assert(fnStart !== -1, 'posixProcessCreationMs absent — creation binding missing on posix');
+  // find the end of this function (next top-level function or the socketOwnerPid const)
+  const fnEnd = srcText.indexOf('\nconst socketOwnerPid', fnStart);
+  assert(fnEnd > fnStart, 'posixProcessCreationMs end not found');
+  const fnSrc = srcText.slice(fnStart, fnEnd);
+  // fixture: pid 1234 started 10 ticks after boot epoch 1700000000 (USER_HZ=100 → +100ms)
+  // /proc/<pid>/stat: slice index 0 after comm == field 3 (state), so starttime
+  // (field 22) sits at slice index 19 — the fixture encodes state 'S' explicitly,
+  // then 18 filler fields (fields 4-21, indices 1-18), then starttime at index 19.
+  const statFields = Array(18).fill('0'); statFields.push('100'); // index 19 after 'S' at index 0
+  const procPidStat = `1234 (node server) S ${statFields.join(' ')}\n`;
+  const procStat = 'cpu 1 2 3\nbtime 1700000000\nprocs 1\n';
+  const mockFs = {
+    readFileSync: (p) => {
+      if (p === '/proc/1234/stat') return procPidStat;
+      if (p === '/proc/stat') return procStat;
+      throw new Error('ENOENT');
+    }
+  };
+  const factory = new Function('fs', `${fnSrc}; return posixProcessCreationMs;`);
+  const fn = factory(mockFs);
+  const ms = fn(1234);
+  const expected = 1700000000 * 1000 + 100; // 100 ticks = 1s at USER_HZ 100 → wait: 100 ticks/100 = 1s = 1000ms
+  assert(ms === 1700000000 * 1000 + 1000, `creation ms ${ms} != expected ${1700000000 * 1000 + 1000} — field indexing or tick math wrong`);
+  // comm field with spaces/parens must not shift indexing
+  const trickyStat = `1234 (weird ) name) S ${statFields.join(' ')}\n`;
+  const ms2 = factory({ readFileSync: (p) => p.includes('1234/stat') ? trickyStat : procStat })(1234);
+  assert(ms2 === ms, 'comm-field parens/spaces shifted indexing — parsing fragile');
+  // missing process fails closed
+  assert(fn(9999) === null, 'nonexistent pid did not fail closed');
+  // creation binding mandatory on posix — static invariant: no conditional that
+  // skips the symmetric check on posix may exist
+  const bindingBlock = srcText.slice(srcText.indexOf('let socketOwnerCreationVerified'), srcText.indexOf('// ---------- readiness'));
+  // structural invariant: platform branches only MEASURE createdMs — the symmetric
+  // checks execute unconditionally afterward. verified by ordering: both measurement
+  // branches appear before the symmetric checks within the shared block.
+  const win32MeasureIdx = bindingBlock.indexOf("process.platform === 'win32'");
+  const posixMeasureIdx = bindingBlock.indexOf('posixProcessCreationMs(socketOwnerPid)');
+  const symIdx = bindingBlock.indexOf('createdMs > spawnedMs + 1000');
+  assert(win32MeasureIdx !== -1 && posixMeasureIdx !== -1 && symIdx !== -1, 'binding block structure incomplete — measurement branches or symmetric checks missing');
+  assert(win32MeasureIdx < symIdx && posixMeasureIdx < symIdx, 'symmetric binding not ordered after measurement on both platforms');
+  assert(/posixProcessCreationMs\(socketOwnerPid\)/.test(bindingBlock), 'posix path does not measure creation time');
+  assert(/createdMs > spawnedMs \+ 1000/.test(bindingBlock) && /createdMs < spawnedMs - 2000/.test(bindingBlock), 'symmetric binding not platform-independent');
+});
+
 const passed = results.filter((r) => r.pass).length;
 console.log(`\n${passed}/${results.length} controls pass`);
 process.exit(passed === results.length ? 0 : 1);

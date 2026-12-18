@@ -54,6 +54,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 function die(msg) { console.error(`emit-environment-attestation fails closed: ${msg}`); process.exit(2); }
 function parseArgs(argv) {
@@ -86,7 +87,7 @@ const maxAgeMinutes = Number(args['max-age-minutes'] || 240);
 if (!Number.isFinite(maxAgeMinutes) || maxAgeMinutes <= 0 || maxAgeMinutes > 1440) die('--max-age-minutes must be in (0, 1440]');
 if (fs.existsSync(args.out)) die(`output '${args.out}' already exists — attestation emission never overwrites evidence`);
 
-const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 
 // ---------- exact-pin verification with the explicit git ----------
 const gitr = spawnSync(args.git, ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 15000 });
@@ -231,13 +232,49 @@ function windowsSocketOwnerPid(port, host) {
   const pid = Number(out.split(/\r?\n/)[0].trim());
   return Number.isInteger(pid) && pid > 0 ? pid : null;
 }
-function posixSocketOwnerPid(port) {
+function posixSocketOwnerPid(port, exactHost) {
   const r = spawnSync(args.ss, ['-ltnp', `sport = :${port}`], { encoding: 'utf8', timeout: 15000 });
   if (r.status !== 0) return null;
-  const m = (r.stdout || '').match(/pid=(\d+)/);
-  return m ? Number(m[1]) : null;
+  // exact-tuple binding (CTO v6 canon, PD-1 repair): the listener's local address
+  // must be exactly the attested host. `ss sport = :port` matches listeners on ANY
+  // address — a same-port listener on another family/address is a different network
+  // identity and must neither satisfy nor confuse the measurement. filter the exact
+  // tuple first, extract the pid from that line only.
+  const wantedHost = exactHost.replace(/^\[/, '').replace(/\]$/, '');
+  for (const line of (r.stdout || '').split('\n')) {
+    const cols = line.trim().split(/\s+/);
+    if (cols.length < 4) continue;
+    const local = cols[3];
+    if (!local.endsWith(`:${port}`)) continue;
+    const localHost = local.slice(0, local.length - `:${port}`.length).replace(/^\[/, '').replace(/\]$/, '');
+    if (localHost !== wantedHost) continue;
+    const m = line.match(/pid=(\d+)/);
+    return m ? Number(m[1]) : null;
+  }
+  return null;
 }
-const socketOwnerPid = process.platform === 'win32' ? windowsSocketOwnerPid(srv.port, srv.host) : posixSocketOwnerPid(srv.port);
+function posixProcessCreationMs(pid) {
+  // PD-2 repair: process creation time on posix. /proc/<pid>/stat field 22
+  // (starttime) is clock ticks since boot in USER_HZ units (always 100 on
+  // mainstream linux — the kernel scales to USER_HZ for /proc regardless of
+  // CONFIG_HZ); combined with /proc/stat btime this yields epoch milliseconds
+  // on the same host clock the launcher recorded spawn with.
+  try {
+    const statTxt = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
+    const closeParen = statTxt.lastIndexOf(')');
+    if (closeParen === -1) return null;
+    const fields = statTxt.slice(closeParen + 2).split(/\s+/);
+    // after the comm field, slice index 0 == field 3 (state); starttime is field 22 => index 19
+    const startTicks = Number(fields[19]);
+    if (!Number.isFinite(startTicks) || startTicks <= 0) return null;
+    const btimeLine = fs.readFileSync('/proc/stat', 'utf8').split('\n').find((l) => l.startsWith('btime '));
+    if (!btimeLine) return null;
+    const bootEpochSec = Number(btimeLine.split(/\s+/)[1]);
+    if (!Number.isFinite(bootEpochSec) || bootEpochSec <= 0) return null;
+    return Math.round(bootEpochSec * 1000 + (startTicks / 100) * 1000);
+  } catch { return null; }
+}
+const socketOwnerPid = process.platform === 'win32' ? windowsSocketOwnerPid(srv.port, srv.host) : posixSocketOwnerPid(srv.port, srv.host);
 if (socketOwnerPid === null) die(`no loopback listener socket exists on ${srv.host}:${srv.port} — the recorded server does not own its claimed surface; attestation of a non-serving process never certifies`);
 // V3-F1: EXACT pid equality — the launcher spawns the server directly and records
 // child.pid; in this architecture the recorded pid IS the socket-owning process.
@@ -283,10 +320,16 @@ if (!anchored) {
 // across exit/reuse. the socket owner's creation time must not predate the
 // launcher-recorded spawn (same host clock); pid-reuse substitution is detectable.
 let socketOwnerCreationVerified = null;
-if (process.platform === 'win32') {
-  const createdRaw = psQuery(`(Get-Process -Id ${socketOwnerPid} -ErrorAction SilentlyContinue).StartTime.ToUniversalTime().ToString('o')`);
-  if (!createdRaw) die(`socket-owning pid ${socketOwnerPid} creation time unreadable — pid-identity durability unverifiable, fail closed`);
-  const createdMs = Date.parse(createdRaw);
+{
+  let createdMs;
+  if (process.platform === 'win32') {
+    const createdRaw = psQuery(`(Get-Process -Id ${socketOwnerPid} -ErrorAction SilentlyContinue).StartTime.ToUniversalTime().ToString('o')`);
+    if (!createdRaw) die(`socket-owning pid ${socketOwnerPid} creation time unreadable — pid-identity durability unverifiable, fail closed`);
+    createdMs = Date.parse(createdRaw);
+  } else {
+    createdMs = posixProcessCreationMs(socketOwnerPid);
+    if (createdMs === null) die(`socket-owning pid ${socketOwnerPid} creation time unreadable via /proc — pid-identity durability unverifiable, fail closed`);
+  }
   if (!Number.isFinite(createdMs)) die('socket-owner creation timestamp unparseable');
   // V4-F1 symmetric binding: process creation must be consistent with the launcher-
   // recorded spawn in BOTH directions. creation long before spawn = pid reuse of a
