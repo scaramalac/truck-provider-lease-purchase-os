@@ -1,16 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-18T15:56:47.425Z)
+# SWARM BOT early warnings — current (2026-12-18T16:02:24.594Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 47m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T15:09:09.000Z |
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-18T15:35:31.000Z |
-| warning | noe | idle | 1h 20m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T14:36:19.000Z |
-| critical | pluto | dead | 6h 30m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
-| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-18T15:34:24.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-18T15:35:52.000Z |
-| critical | security-reviewer | dead | 5h 49m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-18T15:41:10.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-18T15:41:23.000Z |
+| warning | cto | idle | 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T15:09:09.000Z |
+| warning | dana | idle | 20m | silk-field | — | 2026-12-18T15:41:34.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-18T15:41:13.000Z |
+| warning | noe | idle | 1h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T14:36:19.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-18T15:41:09.000Z |
+| critical | pluto | dead | 6h 35m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| critical | security-reviewer | dead | 5h 55m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T15:41:48.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state
