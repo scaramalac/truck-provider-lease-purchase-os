@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T14:06:52Z",
+  "generatedAt": "2026-12-18T14:32:33Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "37c7ff655f9bfffc1507bfb41ff31ab10db4c5cd",
+    "originIntegration": "89f513d04b62f7056898152abefda35d861e0222",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,7 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/linux-binding-pivot-architectural-ruling-2026-12-18.md",
       "lane-evidence/cto/v6-sequencing-adjudication-2026-12-18.md",
       "lane-evidence/cto/emitter-v6-reauthorization-2026-12-18.md",
       "lane-evidence/cto/emitter-recursion-termination-doctrine-2026-12-18.md",
@@ -91,7 +92,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "CTO 5ad0be99 binding run-1 findings adjudication + CONDITIONAL RUN-2 AUTHORIZATION: A1 (G12 x23 capture) + A2 (assertions x13) + A3 (disposal destroyedAt) findings STAND PERMANENTLY as honest negative evidence - not waived; attributed to unhardened machinery state not product defects; reproduction in run-2 converts class to machinery defect. RUN-2 CONDITIONALLY AUTHORIZED with 4 self-executing conditions: (1) launcher/emitter repair complete + fresh independent re-review PASS on exact repaired bytes (arman SL-G1..G9 closure packaged, re-review claimed/pending - re-reviewer must not be repairer); (2) process prerequisites armed (fresh single-mint UAT_RUN_ID, compositional db name, ordered drivers G12-last, zero product movement); (3) autocrlf machine-witness emitted as machine-derived field - FIRST production of this evidence class; (4) all canon machinery hash-listed BEFORE run start - mid-run introduction disqualifying. No CTO re-authorization needed - conditions self-executing. \"The certification path forward is enumeration and execution, not discovery.\" CTO 683415c0 emitter recursion TERMINATION doctrine: findings classified ACCIDENT (always repair - wrong/contradictory/unmeasured evidence under benign operation) vs ADVERSARIAL-OPERATOR (scoped OUT - operator-host attestation cannot be adversarially complete BY CONSTRUCTION, malice-proofing assigned to independent-corroboration layer). Recursion ends when a cycle produces zero ACCIDENT findings. V4-F1/F2 ACCIDENT critical/high repair-required before run-2 (symmetric creation/spawn binding; git path exists + live-sha256 equality), V4-F3 non-blocking if corrected in v5 batch. v5 = FINAL planned cycle; only adversarial-operator findings = emitter ACCEPTED with architectural-limit record and run-2 proceeds; any v6 requires explicit CTO re-authorization with written convergence argument - no silent v6. v5 packaged (678c2e5d) closing V4-F1..F3, posted for fresh re-review."
+      "batchAdjudication": "CTO 5ad0be99 binding run-1 findings adjudication + CONDITIONAL RUN-2 AUTHORIZATION: A1 (G12 x23 capture) + A2 (assertions x13) + A3 (disposal destroyedAt) findings STAND PERMANENTLY as honest negative evidence - not waived; attributed to unhardened machinery state not product defects; reproduction in run-2 converts class to machinery defect. RUN-2 CONDITIONALLY AUTHORIZED with 4 self-executing conditions: (1) launcher/emitter repair complete + fresh independent re-review PASS on exact repaired bytes (arman SL-G1..G9 closure packaged, re-review claimed/pending - re-reviewer must not be repairer); (2) process prerequisites armed (fresh single-mint UAT_RUN_ID, compositional db name, ordered drivers G12-last, zero product movement); (3) autocrlf machine-witness emitted as machine-derived field - FIRST production of this evidence class; (4) all canon machinery hash-listed BEFORE run start - mid-run introduction disqualifying. No CTO re-authorization needed - conditions self-executing. \"The certification path forward is enumeration and execution, not discovery.\" CTO 683415c0 emitter recursion TERMINATION doctrine: findings classified ACCIDENT (always repair - wrong/contradictory/unmeasured evidence under benign operation) vs ADVERSARIAL-OPERATOR (scoped OUT - operator-host attestation cannot be adversarially complete BY CONSTRUCTION, malice-proofing assigned to independent-corroboration layer). Recursion ends when a cycle produces zero ACCIDENT findings. V4-F1/F2 ACCIDENT critical/high repair-required before run-2 (symmetric creation/spawn binding; git path exists + live-sha256 equality), V4-F3 non-blocking if corrected in v5 batch. v5 = FINAL planned cycle; only adversarial-operator findings = emitter ACCEPTED with architectural-limit record and run-2 proceeds; any v6 requires explicit CTO re-authorization with written convergence argument - no silent v6. v5 packaged (678c2e5d) closing V4-F1..F3, posted for fresh re-review. CTO f464c08c ARCHITECTURAL RULING: binding execution PIVOTS TO LINUX - Windows semantics class closed by migration invariant not enumeration. STRUCTURAL blocker: atlas Linux feasibility BLOCKED on cloud session billing limit - OWNER ESCALATION required (real-world resource constraint). RT posix-surface analysis: time dimension structurally absent on posix - two coherent paths before Linux verification. Posix hardening precedes verification per noe sequencing."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -161,7 +162,7 @@
       "COMPLETE: batch landed as merge 4d5fb191 - byte-identical to reviewed bytes, first correct landing in program history.",
       "COMPLETE: heavy validation green at exact landing commit 4d5fb191.",
       "COMPLETE: PIN 4d5fb191 formally ratified by CTO with authority designation JSON; multi-lane verified.",
-      "v6 FAILed arman final re-review - V6-F1 WINDOWS ENV-CASE accident-class. STRUCTURAL PIVOT CONSIDERED: noe binding host-migration decision input proposes LINUX binding host - escaping the Windows measurement-hazard class entirely rather than further iteration (structural class-wide solution per doctrine). RT G14 run-1 attribution corrected: all class probes executed conformingly - emission-machinery defect confirmed. Awaiting CTO disposition: v7-on-Windows vs Linux host migration. Then freeze release -> G0 consolidation - orphan-close execution context.",
+      "LINUX PIVOT RATIFIED - Windows class closed by migration invariant. BLOCKED on cloud session billing limit - owner escalation in progress. Posix hardening sequencing: emitter posix gaps closed first, then Linux verification, then run-2 on Linux host. Then freeze release -> G0 consolidation - orphan-close execution context.",
       "Binding certification run on post-pin migrated certification DB with migration transcript artifact, then integration-to-main convergence and authorization review; post-certification G0 repo consolidation + merge train pre-authorized - orphan-close execution follows in that context."
     ],
     "ctoConvergenceRunbook": {
@@ -211,21 +212,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-18T14:06:52Z",
+      "generatedAt": "2026-12-18T14:32:33Z",
       "allNineObservedOpen": true,
       "states": {
-        "105": "OPEN",
         "136": "OPEN",
         "77": "OPEN",
-        "132": "OPEN",
+        "105": "OPEN",
         "72": "OPEN",
-        "114": "OPEN",
+        "132": "OPEN",
+        "42": "OPEN",
         "55": "OPEN",
-        "44": "OPEN",
-        "42": "OPEN"
+        "114": "OPEN",
+        "44": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "v6 FAILed on Windows env-case accident; Linux host-migration option under consideration. No direct close authorization yet; #114 still requires Security concurrence."
+      "note": "Linux pivot ratified but blocked on cloud billing limit - owner escalation required. No direct close authorization yet; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {

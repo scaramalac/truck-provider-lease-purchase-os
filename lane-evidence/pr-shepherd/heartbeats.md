@@ -221,3 +221,7 @@ Status: active high watch. v5 PASS honestly voided when V5-F1 accident-class sur
 ## 2026-12-18T14:06:52Z — v6 FAILed on Windows env-case accident; Linux host-migration pivot proposed
 
 Status: active high watch. Arman FAILed v6 - V6-F1 Windows env-case accident-class. Noe proposes structural pivot: Linux binding host escaping the Windows measurement-hazard class entirely. RT corrected G14 run-1 attribution - emission-machinery defect confirmed. Awaiting CTO disposition. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T14:32:33Z — LINUX PIVOT RATIFIED; blocked on cloud billing limit - owner escalation
+
+Status: active high watch. CTO architectural ruling pivots binding execution to Linux - Windows semantics class closed by migration invariant. BLOCKED on cloud session billing limit requiring owner escalation. Posix hardening precedes verification. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
