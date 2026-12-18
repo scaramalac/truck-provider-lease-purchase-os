@@ -1806,3 +1806,13 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T21:02:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-18T21:28:10.758Z
+- WARNING: `alva` entered idle (was active), age 23m, last activity 2026-12-18T21:05:06.000Z; assignment: CI-truth matrix/pin procedure verification
+- INFO: `arsen` entered idle (was active), age 23m, last activity 2026-12-18T21:04:58.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-18T21:07:57.000Z; assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-18T21:07:58.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-18T21:03:42.000Z; assignment: G1 hybrid-operating-model domain contracts, design first

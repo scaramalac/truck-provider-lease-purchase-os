@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-18T21:22:55.895Z)
+# SWARM BOT early warnings — current (2026-12-18T21:28:10.758Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 58m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
-| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-18T21:00:36.000Z |
-| critical | noe | dead | 4h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
-| critical | pluto | dead | 4h 22m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T21:02:33.000Z |
-| critical | security-reviewer | dead | 2h 6m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | alva | idle | 23m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-18T21:05:06.000Z |
+| info | arsen | idle | 23m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-18T21:04:58.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-18T21:07:57.000Z |
+| warning | cto | idle | 1h 4m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-18T21:07:58.000Z |
+| critical | pluto | dead | 4h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| critical | security-reviewer | dead | 2h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | software-factory | idle | 24m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-18T21:03:42.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
