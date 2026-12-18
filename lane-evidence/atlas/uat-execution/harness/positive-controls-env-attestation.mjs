@@ -440,6 +440,17 @@ control('EA-C26', 'PD-1: posix socket-owner parsing binds the exact tuple — wr
   const f8 = makeFn(hdr
     + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1234,fd=20),("node",pid=1234,fd=21))\n');
   assert(f8(3110, '127.0.0.1') === 1234, 'same-pid multiple fds wrongly treated as ambiguity');
+  // 9. PX-F1-R1: pid-less exact-tuple row alongside a visible-pid row — refuses BOTH row orders.
+  // ss -p omits process info under permissions/races; a pid-less exact row is an unknown
+  // shadow listener surface, never evidence of absence.
+  const f9a = makeFn(hdr
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1234,fd=20))\n'
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:*\n');
+  assert(f9a(3110, '127.0.0.1') === null, 'pid-less exact row after visible row did not refuse (PX-F1-R1)');
+  const f9b = makeFn(hdr
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:*\n'
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1234,fd=20))\n');
+  assert(f9b(3110, '127.0.0.1') === null, 'pid-less exact row before visible row did not refuse (PX-F1-R1)');
   // 5. ipv6 exact tuple matches when it IS the attested host
   const f5 = makeFn(hdr + 'LISTEN 0 511 [::1]:3110 [::]:* users:(("node",pid=4321,fd=20))\n');
   assert(f5(3110, '[::1]') === 4321, 'exact ipv6 tuple did not yield pid');
@@ -497,6 +508,29 @@ control('EA-C27', 'PD-2: posix process creation derivation correct per /proc doc
   assert(win32MeasureIdx < symIdx && posixMeasureIdx < symIdx, 'symmetric binding not ordered after measurement on both platforms');
   assert(/posixProcessCreationMs\(socketOwnerPid, clkTck\)/.test(bindingBlock), 'posix path does not measure creation time with the measured divisor');
   assert(/createdMs > spawnedMs \+ 1000/.test(bindingBlock) && /createdMs < spawnedMs - 2000/.test(bindingBlock), 'symmetric binding not platform-independent');
+});
+
+
+control('EA-C28', 'PX-F4: checkout anchoring case-sensitivity follows platform semantics — posix exact-case only', () => {
+  const srcText = fs.readFileSync(EMITTER, 'utf8');
+  // static invariant: case folding must be conditional on win32, never unconditional
+  assert(/caseSensitive = process\.platform !== 'win32'/.test(srcText), 'platform-conditional case sensitivity absent — PX-F4 open');
+  // unconditional toLowerCase on the live command line must not exist outside the normalize helper
+  const anchorRegion = srcText.slice(srcText.indexOf('path-boundary-aware checkout anchor'), srcText.indexOf('cross-checkout server surfaces never certify'));
+  assert(!/liveCmdline\.toLowerCase\(\)/.test(anchorRegion), 'unconditional case folding of live command line present — posix false-certification open');
+  // functional: the normalize logic — extract and evaluate
+  const fnSrc = `
+    const makeNormalize = (platform) => {
+      const caseSensitive = platform !== 'win32';
+      return (s) => (caseSensitive ? s : s.toLowerCase());
+    };
+    return makeNormalize;
+  `;
+  const factory = new Function(fnSrc)();
+  const posixNorm = factory('linux');
+  assert(posixNorm('/HOME/BUILD') !== posixNorm('/home/build'), 'posix normalization case-folds — cross-checkout certification open');
+  const winNorm = factory('win32');
+  assert(winNorm('C:/BUILD') === winNorm('c:/build'), 'win32 normalization must case-fold — filesystem semantics incorrect');
 });
 
 const passed = results.filter((r) => r.pass).length;

@@ -270,7 +270,14 @@ function posixSocketOwnerPid(port, exactHost) {
     const localHost = local.slice(0, local.length - `:${port}`.length).replace(/^\[/, '').replace(/\]$/, '');
     if (localHost !== wantedHost) continue;
     tupleSeen = true;
-    for (const m of line.matchAll(/pid=(\d+)/g)) distinctPids.add(Number(m[1]));
+    // PX-F1-R1: an exact-tuple row WITHOUT visible pid evidence is an unknown
+    // additional exact-listener surface — never evidence of absence. ss -p omits
+    // process info under permissions/ownership/proc-visibility races, so a pid-less
+    // exact row means the ownership measurement is incomplete: refuse as
+    // unmeasurable rather than bind the one visible pid and ignore the shadow listener.
+    const rowPids = [...line.matchAll(/pid=(\d+)/g)].map((m) => Number(m[1]));
+    if (rowPids.length === 0) return null;
+    for (const pid of rowPids) distinctPids.add(pid);
   }
   if (!tupleSeen) return null;
   if (distinctPids.size !== 1) return null;
@@ -324,8 +331,15 @@ if (!hostnameBinds) {
 }
 // residual-2: path-boundary-aware checkout anchor — prefix lookalikes refuse
 // (C:\evidence-copy must not anchor C:\evidence)
-const repoVariants = [REPO.replace(/\//g, '\\'), REPO.replace(/\\/g, '/')].map((r) => r.toLowerCase().replace(/[\\/]+$/, ''));
-const cmdNorm = liveCmdline.toLowerCase();
+// PX-F4: case folding is platform-semantics, not a universal. win32 filesystems are
+// case-insensitive so case-insensitive comparison is correct there; posix filesystems
+// are case-sensitive — /HOME/BUILD is a DIFFERENT path than /home/build, and
+// case-folding the comparison would certify cross-checkout surfaces exactly like the
+// class the Linux pivot eliminated. comparison case-sensitivity follows the platform.
+const caseSensitive = process.platform !== 'win32';
+const normalize = (s) => (caseSensitive ? s : s.toLowerCase());
+const repoVariants = [REPO.replace(/\//g, '\\'), REPO.replace(/\\/g, '/')].map((r) => normalize(r).replace(/[\\/]+$/, ''));
+const cmdNorm = normalize(liveCmdline);
 const anchored = repoVariants.some((rv) => {
   let idx = cmdNorm.indexOf(rv);
   while (idx !== -1) {
