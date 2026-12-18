@@ -136,8 +136,14 @@ node lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs 
   --out scratch/environment-attestation.json \
   --git "C:\Program Files\Git\cmd\git.exe" \
   --powershell "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
-# v3 (arman SL-G closure): emission verifies the launcher-recorded pid family OWNS
-# the loopback listener socket — command-line tokens are corroboration, never binding.
+# v6 (final CTO-authorized cycle): emission binds exactly ONE network identity —
+# the exact connection tuple (family/address/port): socket ownership and readiness
+# measure the same literal-IP tuple, hostname forms refuse, exact pid equality with
+# the socket-owner, single-pinned git toolchain, symmetric creation/spawn time
+# binding. command-line tokens are corroboration, never binding.
+# HARNESS FREEZE DISCIPLINE: once the independent re-review of the emitter/launcher
+# begins, harness files must not be mutated — the run supplements bytes that must
+# be exactly the reviewed bytes; post-review mutation voids the reliance chain.
 # emit within minutes of server launch (freshness window default 240 min refuses
 # stale/reused artifacts); emission belongs immediately after launch, BEFORE the
 # driver sequence, so the attested environment is the one drivers exercise. buildId
