@@ -1560,3 +1560,9 @@
 
 ## 2026-12-18T16:56:14.791Z
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+
+## 2026-12-18T17:01:36.132Z
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-18T16:39:52.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-18T16:41:13.000Z; assignment: V5 conformance review
+- RESOLVED: `pluto` returned to active (was dead); assignment: Independent review/probing; relay path to CTO while direct writes 403
