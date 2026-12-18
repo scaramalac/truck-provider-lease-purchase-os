@@ -261,3 +261,7 @@ Status: active high watch. Angel independently reproduced WIT-R1 git env substit
 ## 2026-12-18T18:16:33Z — PC-R1..R4 adjudicated; consolidated repair published
 
 Status: active high watch. CTO adjudication 41ccd7dd: PC-R1..R4 accident-class with adversarial carve-out, recursion bound stated ex ante - one consolidated repair then one verification cycle. Repair a1f3759d already published (WIT-R1..R4/PC-R1..R4 measurement environments explicit). Viktor cycle-65 termination test armed. Escrow-at-scale worst query in program measured; application inventory 100% measurement-closed. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T18:53:18Z — verification transport doctrine; consolidated repair landed
+
+Status: active high watch. CTO ruling d0a19086: verification transport decoupled from operator host - arman authors+analyzes, dual inert transports byte-agree, CTO host primary. Consolidated witness repair landed (PAT delta 63); verification cycle next. Code-health flagged BATCH-CRITICAL control-ID collision recurrence (FM-C40..43 post-composition duplicates) - negative evidence entering record honestly. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.

@@ -108,7 +108,7 @@ function record(name, objective, outcome, details) {
   const fx = setupLauncherFixture();
   const r = invokeLauncher(fx);
   const a = r.artifact;
-  record('launcher-fixture-positive', 'fixture positive emits with dotenv absence evidence', r.status === 0 && a?.dotenvLoadableAbsenceVerified?.absentAtSpawnTime === true ? 'PASS' : 'FAIL', {
+  record('launcher-fixture-positive', 'fixture positive emits with dotenv absence evidence', (r.status === 0 && (a?.dotenvLoadableAbsenceVerified?.absentAtImmediatePreSpawnMeasurement === true || a?.dotenvLoadableAbsenceVerified?.absentAtSpawnTime === true)) ? 'PASS' : 'FAIL', {
     sandbox: fx.sandbox, status: r.status, stderr: r.stderr.slice(0, 260), artifactCommit: a?.commitSha || null,
     dotenvEvidence: a?.dotenvLoadableAbsenceVerified || null, probeExecuted: r.probeExecuted, serverPid: a?.server?.pid || null
   });
@@ -161,14 +161,15 @@ for (const f of ['.env', '.env.local', '.env.production', '.env.production.local
 {
   const fx = setupLauncherFixture({ postCommitFiles: { '.env.test': 'DATABASE_URL_SYSTEM=test-mode-probe\n' } });
   const r = invokeLauncher(fx, { setEnv: ['NODE_ENV=test'] });
-  const emitted = r.status === 0 && r.artifact?.dotenvLoadableAbsenceVerified?.absentAtSpawnTime === true;
+  const emitted = r.status === 0 && Boolean(r.artifact) && (r.artifact?.dotenvLoadableAbsenceVerified?.absentAtImmediatePreSpawnMeasurement === true || r.artifact?.dotenvLoadableAbsenceVerified?.absentAtSpawnTime === true);
   record('launcher-nodeenv-test-dotenv-set-bypass', 'production-only dotenv gate must not be bypassable by NODE_ENV=test and .env.test', emitted ? 'FAIL' : 'PASS', {
     sandbox: fx.sandbox,
     status: r.status,
     stderr: r.stderr.slice(0, 260),
     artifactWritten: Boolean(r.artifact),
     checkedSet: r.artifact?.dotenvLoadableAbsenceVerified?.checkedSet || null,
-    envTestPresent: fs.existsSync(path.join(fx.root, '.env')),
+    envTestPresent: fs.existsSync(path.join(fx.root, '.env.test')),
+    emittedGreenShaped: emitted,
     dotenvTestResidue: '.env.test',
     operatorSetEnvKeys: r.artifact?.spawnEnvironmentEvidence?.operatorSetEnvKeys || null,
     interpretation: emitted

@@ -1,0 +1,48 @@
+# Compliance financial/accounting documentation canon-review currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: f6693447d6f52282eb8d8123d7532018a0400d7b
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s c502b3e19a2d8649585e62248a5c1048e664766c
+c502b3e19a2d8649585e62248a5c1048e664766c
+43748814f632eefde1c5e3d013786aada9d25e92
+docs(technical-writer): correct financial accounting integration semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r c502b3e19a2d8649585e62248a5c1048e664766c
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/financial-accounting-integration-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## controlled-surface drift check
+  $ git diff --name-only c502b3e19a2d8649585e62248a5c1048e664766c..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output; exit_code=0
+
+## UAT measured-commit relevant-path drift check
+  $ git diff --name-only 4d5fb191232258b5ee9a7cea54bb2a2f4ef45810 HEAD -- db/migrations lib/lifecycle lib/actions/settlements.ts tests/unit/legal-execution-gates.test.ts tests/unit/purchase-payment-allocation.test.ts tests/unit/purchase-payment-idempotency.test.ts tests/unit/settlement-tractor-payment-linkage.test.ts
+# no output; exit_code=0
+
+## compact canon probe
+$ python lane-evidence/compliance/probe-financial-accounting-docs-review.py
+financial/accounting integration documentation canon compact probe
+reviewed_head=f6693447d6f52282eb8d8123d7532018a0400d7b
+checks_passed=60/60
+# exit_code=0
+
+## static documentation tests at reviewed-head working tree
+$ npx vitest run tests/unit/phase11-legal-manifest.test.ts tests/unit/phase12-traceability.test.ts
+Test Files  2 passed (2)
+Tests  31 passed (31)
+# exit_code=0
+
+## phase12 static validation at reviewed-head working tree
+$ npx tsx scripts/validate-phase12-traceability.ts
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+# exit_code=0
+
+## structural validator
+$ python lane-evidence/compliance/validate-financial-accounting-docs-review.py
+validation ok: financial-accounting-docs-review errors=0 required_needles=68
+# exit_code=0

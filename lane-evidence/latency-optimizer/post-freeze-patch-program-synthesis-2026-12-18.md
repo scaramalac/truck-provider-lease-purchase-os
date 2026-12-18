@@ -42,8 +42,8 @@ The lane measured every application page surface and every hot-path query family
 - **Patch contract:** compliance feed tie-breaker (`due_at` has 12 distinct values/1,400 rows; limit boundary straddles a 120-row tie group — user-visible nondeterministic page contents today) must ride along.
 
 **P6. The two evidence-supported indexes**
-- `freight_transactions(organization_id, settlement_statement_id, freight_date)` — production detail query is a whole-table seq scan per page view (`settlement-detail-writepath-measurement-2026-12-18.md`).
-- `equipment_assignments(organization_id, contractor_id, assigned_at desc)` — portal dashboard's dominant query seq-scans the whole table per view, amplified by the 3-probe contractor rate (`portal-dashboard-measurement-2026-12-18.md`).
+- `freight_transactions(organization_id, settlement_statement_id, freight_date)` — production detail query is a whole-table seq scan per page view (`settlement-detail-writepath-measurement-2026-12-18.md`). **VALIDATED-strong 2026-12-18** (`candidate-index-validation-2026-12-18.md`): exact-multiset, planner-adopted, deterministic 2,089→558 hits at 63k rows converting table-size-scaling to rows-per-statement-scaling, no measurable write amplification.
+- `equipment_assignments(organization_id, contractor_id, assigned_at desc)` — portal dashboard's dominant query seq-scans the whole table per view, amplified by the 3-probe contractor rate (`portal-dashboard-measurement-2026-12-18.md`). **Validated-PARTIAL 2026-12-18** (`candidate-index-validation-2026-12-18.md`): exact-multiset and planner-adopted, but benefit magnitude is scale-dependent (bitmap page-scatter math) and partially derivative of serving the per-unit contractor-RLS EXISTS probes that dominate the query at scale — independent corroboration of scalar-RLS primacy. Production-scale EXPLAIN validation is load-bearing; ordering relative to P1 matters.
 - Both are equality-selective access paths eliminating whole-table scans — complementary to P1, not subsumed by it.
 
 ### Tier 3 — write-path structural, honest ceilings recorded

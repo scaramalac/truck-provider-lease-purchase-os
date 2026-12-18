@@ -1,0 +1,107 @@
+{
+  "results": {
+    "before": {
+      "plans": {
+        "freight": [
+          "Sort rows=188 hits=2158",
+          "  Seq Scan freight_transactions rows=188 hits=2158"
+        ],
+        "assignments": [
+          "Sort rows=1420 hits=34437",
+          "  Nested Loop rows=1420 hits=34437",
+          "    Seq Scan equipment_assignments rows=1420 hits=3875",
+          "    Memoize rows=1 hits=30562",
+          "      Index Scan equipment_units via equipment_units_pkey rows=1 hits=30562",
+          "        Bitmap Heap Scan equipment_assignments rows=1 hits=24612",
+          "          Bitmap Index Scan via equipment_assignments_equipment_dates rows=30 hits=3576",
+          "        Bitmap Heap Scan equipment_assignments rows=0 hits=0",
+          "          Bitmap Index Scan via equipment_assignments_equipment_dates rows=0 hits=0"
+        ]
+      },
+      "freight": {
+        "medianMs": 124.3,
+        "hits": 2089,
+        "samples": [
+          88.3,
+          89.7,
+          124.3,
+          146.2,
+          184
+        ]
+      },
+      "assignments": {
+        "medianMs": 19616.6,
+        "hits": 34437,
+        "samples": [
+          16091.4,
+          18731.8,
+          19616.6,
+          24566.3,
+          31216.8
+        ]
+      },
+      "freightMultisetHash": "b0a890856d9b79e8",
+      "freightRowCount": 188,
+      "assignmentMultisetHash": "1a410157370d2d0b",
+      "assignmentRowCount": 1420
+    },
+    "after": {
+      "plans": {
+        "freight": [
+          "Sort rows=188 hits=558",
+          "  Index Scan freight_transactions via freight_transactions_org_statement_date_idx rows=188 hits=558"
+        ],
+        "assignments": [
+          "Sort rows=1420 hits=22689",
+          "  Nested Loop rows=1420 hits=22689",
+          "    Bitmap Heap Scan equipment_assignments rows=1420 hits=3643",
+          "      Bitmap Index Scan via equipment_assignments_org_contractor_assigned_idx rows=1420 hits=5",
+          "    Memoize rows=1 hits=19046",
+          "      Index Scan equipment_units via equipment_units_pkey rows=1 hits=19046",
+          "        Bitmap Heap Scan equipment_assignments rows=1 hits=13096",
+          "          BitmapAnd rows=0 hits=9526",
+          "            Bitmap Index Scan via equipment_assignments_equipment_dates rows=30 hits=3576",
+          "            Bitmap Index Scan via equipment_assignments_org_contractor_assigned_idx rows=1420 hits=5950",
+          "        Bitmap Heap Scan equipment_assignments rows=0 hits=0",
+          "          BitmapAnd rows=0 hits=0",
+          "            Bitmap Index Scan via equipment_assignments_equipment_dates rows=0 hits=0",
+          "            Bitmap Index Scan via equipment_assignments_org_contractor_assigned_idx rows=0 hits=0"
+        ]
+      },
+      "freight": {
+        "medianMs": 75.6,
+        "hits": 558,
+        "samples": [
+          56.1,
+          63.7,
+          75.6,
+          76.7,
+          95.1
+        ]
+      },
+      "assignments": {
+        "medianMs": 4305.3,
+        "hits": 22689,
+        "samples": [
+          3933.1,
+          4085.4,
+          4305.3,
+          4413.7,
+          4429.2
+        ]
+      },
+      "freightMultisetHash": "b0a890856d9b79e8",
+      "freightRowCount": 188,
+      "assignmentMultisetHash": "1a410157370d2d0b",
+      "assignmentRowCount": 1420
+    },
+    "equivalence": {
+      "freight": "EXACT-multiset",
+      "assignments": "EXACT-multiset"
+    }
+  },
+  "scale": {
+    "freight": 63017,
+    "assignments": 53070
+  }
+}
