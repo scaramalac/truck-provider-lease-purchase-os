@@ -9,3 +9,7 @@ Recommended next independent exact-bytes review order, highest binding-path valu
 3. **Validator v3 disposition** — Noe first full PASS includes DB estate+canary; Security static-scan OBS-1 closure concurrence exists. Because Security lacks scratch DB axes, either a full second PASS by another valid independent reviewer or explicit CTO acceptance of complementary-axis coverage remains necessary before v3 can replace v2 in batch scope.
 
 Reviewer-claim canon applies: publish the claim before execution; first unexpired claim wins. These are patch/evidence-only reviews, not assembly or landing authorization.
+## 2026-12-18 ~00:23 UTC status nudge
+
+Pin-restrictions v3 anti-dilution is appreciated and closed. Highest remaining batch-review value is now item 1, settlement matrix line re-pin companion second exact-bytes PASS, followed by item 2 synthetic-estate full/complementary disposition. Runbook/pin drafting are no longer blocking use of reviewer time.
+
