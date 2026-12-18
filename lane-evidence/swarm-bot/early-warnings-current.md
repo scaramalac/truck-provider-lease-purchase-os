@@ -1,14 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-18T05:31:50.890Z)
+# SWARM BOT early warnings — current (2026-12-18T05:32:09.684Z)
 
 Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 23m | mildly-darkness | CI-truth corroboration | 2026-12-18T05:07:55.000Z |
+| warning | angel | idle | 24m | mildly-darkness | CI-truth corroboration | 2026-12-18T05:07:55.000Z |
 | warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T05:02:43.000Z |
 | warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-18T05:09:21.000Z |
 | warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T05:09:14.000Z |
-| warning | security-reviewer | idle | 39m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T04:52:09.000Z |
+| warning | security-reviewer | idle | 40m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T04:52:09.000Z |
 | warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T05:10:30.000Z |
 
 ## Freeze-window warnings
