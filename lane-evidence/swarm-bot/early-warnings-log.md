@@ -1541,3 +1541,12 @@
 - WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-18T16:19:37.000Z; assignment: unknown
 - CRITICAL: `noe` entered dead (was idle), age 2h 3m, last activity 2026-12-18T14:36:19.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T16:45:34.262Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-18T16:25:18.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-18T16:24:25.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-18T16:23:27.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-18T16:23:33.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
