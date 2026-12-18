@@ -40,6 +40,8 @@ No product files were modified. All writes are confined to `lane-evidence/dana/`
 
 ## 3. Executed evidence inventory
 
+Artifact hashes below are canonical-LF blob hashes (`git show HEAD:<path> | sha256sum` semantics), not hashes of any CRLF-mutated Windows working-tree copy. This follows the CTO CRLF evidence-substitution ruling: CRLF working-tree mutation is a provenance hazard and is not used as certification input. The line-ending bookkeeping discrepancy was corrected before final publication and does not alter any test result or verdict.
+
 | Evidence artifact | SHA-256 | Result |
 |---|---:|---|
 | `lane-evidence/dana/probe-co16-autonomous-runtime-positive.mts` | `c4a5e6a7ec05d8354067af2f4b30c6fda2ec9c9e2d03598604c0b21f90ee2bb1` | probe source |
