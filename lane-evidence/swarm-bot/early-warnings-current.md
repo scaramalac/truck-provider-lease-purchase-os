@@ -1,16 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-18T18:42:05.850Z)
+# SWARM BOT early warnings — current (2026-12-18T18:49:46.561Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | noe | idle | 1h 45m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
-| warning | pluto | idle | 1h 41m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-18T18:19:15.000Z |
-| warning | security-reviewer | idle | 1h 35m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T17:06:14.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-18T18:29:07.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-18T18:29:18.000Z |
+| warning | noe | idle | 1h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-18T18:28:48.000Z |
+| warning | pluto | idle | 1h 49m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-18T18:28:06.000Z |
+| warning | security-reviewer | idle | 1h 43m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T17:06:14.000Z |
 
 ## Freeze-window warnings
-- **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state
 - **warning** 4325b7e is CTO-adjudicated as adjudicated-mis-targeted-restored: harden generation test fixtures against shared-contractor lifecycle pollution
 - **warning** 05e8d5d is CTO-adjudicated as adjudicated-mis-targeted-restored: wire operational lifecycle events to canonical trigger document generation

@@ -1664,3 +1664,10 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-18T18:19:15.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T18:49:46.561Z
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-18T18:29:07.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-18T18:29:18.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-18T18:28:48.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-18T18:28:06.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
