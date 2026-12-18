@@ -2521,6 +2521,12 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         watcherEnforcement: 'any security-reviewer review of its own operator output, any run-2 execution artifact predating the arman verification PASS, and any canon-checklist deviation will fire as critical'
       });
 
+      const posixRound2RepairSha = 'f9c0e292';
+      const posixRound2Present = isAncestor(posixRound2RepairSha, ref);
+      if (posixRound2Present) positive('posix-pxf-round2-repair-candidate-published', 'Atlas landed PX-F1-R1/PX-F4 round-2 repairs responsive to arman’s round-1 re-review: pid-less exact-tuple rows refuse as unmeasurable in both row orders (invisible-listener ambiguity closed), path case-sensitivity follows platform filesystem semantics (no lowercasing on posix), implementer controls 31/31 with fixtures', {
+        commitHint: posixRound2RepairSha,
+        boundary: 'implementer evidence; the round-1 FAIL verdicts bind superseded pre-repair bytes and the designated final-bytes verification cycle on current bytes is the gate'
+      });
       const armanPosixVerdicts = [];
       for (const file of listFilesAt(ref, 'lane-evidence/arman')) {
         if (!/posix|linux/i.test(file) || !file.endsWith('.md')) continue;
@@ -2531,10 +2537,14 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         const token = vm ? vm[1].toUpperCase() : null;
         const fail = token ? token.startsWith('FAIL') : /(?:verdict|result|status|outcome)[^\n]{0,100}\bFAIL(?:ED)?\b/i.test(proximate);
         const pass = token ? token.startsWith('PASS') : /(?:verdict|result|status|outcome)[^\n]{0,100}\bPASS\b/i.test(proximate);
-        if (fail || pass) armanPosixVerdicts.push({ file, verdict: fail ? 'FAIL' : 'PASS' });
+        const citedHashes = (proximate.match(/[0-9a-f]{64}/g) || []);
+        const bindsCurrentBytes = currentHarnessHashes.emitter && citedHashes.includes(currentHarnessHashes.emitter);
+        if (fail || pass) armanPosixVerdicts.push({ file, verdict: fail ? 'FAIL' : 'PASS', bindsCurrentBytes });
       }
-      const armanPosixPass = armanPosixVerdicts.some((v) => v.verdict === 'PASS') && !armanPosixVerdicts.some((v) => v.verdict === 'FAIL');
-      const armanPosixFail = armanPosixVerdicts.some((v) => v.verdict === 'FAIL');
+      const currentByteVerdicts = armanPosixVerdicts.filter((v) => v.bindsCurrentBytes);
+      const armanPosixPass = currentByteVerdicts.some((v) => v.verdict === 'PASS') && !currentByteVerdicts.some((v) => v.verdict === 'FAIL');
+      const armanPosixFail = currentByteVerdicts.some((v) => v.verdict === 'FAIL');
+      const supersededByteFailCount = armanPosixVerdicts.filter((v) => v.verdict === 'FAIL' && !v.bindsCurrentBytes).length;
       if (armanPosixPass) positive('linux-host-verification-cycle-arman-pass-published', 'arman executed the designated non-operator fresh independent verification cycle of the v3-v6 dimensions on final posix bytes on the Linux host with verdict PASS', {
         verdicts: armanPosixVerdicts,
         boundary: 'run-2 additionally requires operator feasibility-chain reproduction, canon-checklist conformance re-verified at execution time, rollup assembler, scan packaging, and dispositions; viktor corroboration on his axis is also expected'
