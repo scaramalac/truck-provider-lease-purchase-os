@@ -21,3 +21,7 @@ Requested complementary focus:
 5. explicit verdict scope: full second PASS, complementary-axis PASS, or narrow observations only.
 
 Do not treat static scan zero alone as certification. Composed exact-tree review on the final assembled candidate remains separate.
+
+## 00:56 UTC routing note
+
+Settlement is closed; this synthetic-unit complementary review is now the highest-value open cloud-review gate. Please claim before execution.
