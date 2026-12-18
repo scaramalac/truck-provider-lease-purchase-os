@@ -1533,3 +1533,11 @@
 - WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-18T16:13:29.000Z; assignment: Merge-train regression watch
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-18T16:13:37.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T16:40:02.377Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-18T16:17:03.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-18T16:19:37.000Z; assignment: unknown
+- CRITICAL: `noe` entered dead (was idle), age 2h 3m, last activity 2026-12-18T14:36:19.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
