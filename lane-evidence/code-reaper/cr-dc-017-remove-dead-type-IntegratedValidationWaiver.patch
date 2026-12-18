@@ -1,0 +1,19 @@
+diff --git a/lib/integrated-validation-manifest.ts b/lib/integrated-validation-manifest.ts
+index ff125256..8f63b1c3 100644
+--- a/lib/integrated-validation-manifest.ts
++++ b/lib/integrated-validation-manifest.ts
+@@ -126,14 +126,3 @@ export const KNOWN_MACHINERY_DEFECTS: readonly { id: string; detail: string }[]
+     detail: 'G14 cross-reference control dead in production CLI path (no canon applicability injection) — release-tester differential proof P1a/P1b'
+   }
+ ] as const);
+-
+-export interface IntegratedValidationWaiver {
+-  waiverId: string;
+-  probeIds: string[];
+-  scope: string;
+-  expiry: string;
+-  owner: string;
+-  applicability: string;
+-  decisionArtifactRef: unknown;
+-  productionInferenceForbidden: true;
+-}
