@@ -1176,3 +1176,8 @@
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-18T11:28:54.000Z; assignment: unknown
+
+## 2026-12-18T11:57:28.204Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-18T11:36:53.000Z; assignment: Independent wave verification; note stale heavy-green caveat
