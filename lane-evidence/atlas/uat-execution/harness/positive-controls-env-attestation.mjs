@@ -374,6 +374,20 @@ control('EA-C24', 'V4-F2: emitter refuses launcher git provenance path that does
   assert(/single-pinned-toolchain|not the run-pinned|does not exist/.test(r.stderr), `unexpected refusal basis: ${r.stderr.slice(0, 160)}`);
 });
 
+
+control('EA-C25', 'V5-F1: emitter refuses split network identity — readiness host must equal socket-ownership host exactly', () => {
+  // arman's reproduction: host=127.0.0.1 (real IPv4 socket owner, genuine pid) but
+  // baseUrl=http://[::1]:port — socket ownership measured on IPv4 while readiness
+  // fetched from an independent IPv6 decoy process. v5 pre-repair accepted rc=0.
+  const f = fixtureLauncher((d) => {
+    d.server.host = '127.0.0.1';
+    d.server.baseUrl = `http://[::1]:${d.server.port}`;
+  });
+  const r = run(emitterArgs(f, 'c25.json'));
+  assert(r.status !== 0, 'split-identity host/baseUrl accepted — V5-F1 open');
+  assert(/SAME network identity/.test(r.stderr), `refusal does not name the split-identity defect: ${r.stderr.slice(0, 160)}`);
+});
+
 const passed = results.filter((r) => r.pass).length;
 console.log(`\n${passed}/${results.length} controls pass`);
 process.exit(passed === results.length ? 0 : 1);

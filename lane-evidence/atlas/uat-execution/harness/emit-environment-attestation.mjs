@@ -140,6 +140,17 @@ if (!/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(srv.baseUrl)) d
 if (!/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\]):(\d+)$/.test(srv.baseUrl) || Number(srv.baseUrl.match(/:(\d+)$/)[1]) !== srv.port) {
   die(`launcher baseUrl '${srv.baseUrl}' does not bind the recorded port ${srv.port} — mixed-identity source refused`);
 }
+// V5-F1: the baseUrl HOST must exactly equal srv.host — socket ownership is measured
+// on srv.host and readiness is fetched from baseUrl; any divergence means the two
+// measurements observe different network identities (IPv4 vs IPv6 loopback are
+// different sockets, potentially different processes — arman's [::1]-decoy
+// reproduction). one network identity per attested server, exact string equality.
+{
+  const baseUrlHost = (srv.baseUrl.match(/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])/) || [])[1];
+  if (baseUrlHost !== srv.host) {
+    die(`launcher baseUrl host '${baseUrlHost}' != server host '${srv.host}' — readiness and socket ownership must measure the SAME network identity; split-identity attestation refused (V5-F1)`);
+  }
+}
 if (srv.buildId !== liveBuildId) {
   die(`launcher buildId '${srv.buildId}' != live checkout .next/BUILD_ID '${liveBuildId}' — build identity is measured live, never transcribed (SL-G3)`);
 }
