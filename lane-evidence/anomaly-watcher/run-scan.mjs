@@ -4,6 +4,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { scanValidationState } from './scan-validation-state.mjs';
+import { scanFinancialInvariants } from './scan-financial-invariants.mjs';
+import { scanBindingRcState } from './scan-binding-rc-state.mjs';
 
 const repo = process.cwd();
 const integrationBranch = process.env.AW_INTEGRATION_BRANCH || 'devin/phase11-ancillary-election-consent';
@@ -115,6 +117,34 @@ function diskCacheSet(namespace, key, value) {
   }
 }
 const reusableTipSources = new Map();
+function gitGrepAt(ref, pattern, roots) {
+  const key = `grep:${ref}:${pattern}:${roots.join('|')}`;
+  const cacheable = immutableShaRef(ref);
+  if (cacheable) {
+    const cached = diskCacheGet('git', key);
+    if (cached.hit) return cached.value;
+    const reuse = reusableTipSources.get(ref);
+    if (reuse && ![...reuse.changedFiles].some((file) => roots.some((root) => file === root || file.startsWith(`${root}/`)))) {
+      const reused = diskCacheGet('git', `grep:${reuse.prior}:${pattern}:${roots.join('|')}`);
+      if (reused.hit) {
+        const rewritten = reused.value.map((line) => line.replaceAll(reuse.prior, ref));
+        diskCacheSet('git', key, rewritten);
+        return rewritten;
+      }
+    }
+  }
+  const result = git(['grep', '-n', '-E', pattern, ref, '--', ...roots], { allowFailure: true });
+  let value;
+  if (result.ok) value = lines(result.stdout);
+  else if (result.status === 1) value = [];
+  else {
+    scanErrors.push({ scan: `git-grep:${pattern}`, error: result.stderr || `status ${result.status}` });
+    value = [];
+  }
+  if (cacheable && (result.ok || result.status === 1)) diskCacheSet('git', key, value);
+  return value;
+}
+
 function prepareTipReuse(tips) {
   reusableTipSources.clear();
   for (const [label, tip] of Object.entries(tips)) {
@@ -1280,237 +1310,6 @@ function scanFreezeWindow(ref) {
   return { commits: rows, hardFreezeEnforcementTime: new Date(hardFreezeEnforcementTime).toISOString(), hardFreezeViolationCount: hardFreezeViolations.length };
 }
 
-function scanFinancialInvariants(ref) {
-  const escrow = readFileAt(ref, 'lib/actions/escrow.ts') || '';
-  const payInterest = extractExportedFunction(escrow, 'payEscrowInterestAction');
-  if (!payInterest) scanErrors.push({ scan: 'financial-escrow-interest', error: 'payEscrowInterestAction not found' });
-  else {
-    const seqIndex = payInterest.body.indexOf('max(sequence_number)');
-    const lockMatch = payInterest.body.match(/escrow_accounts[\s\S]{0,300}for update/i);
-    const lockIndex = lockMatch ? payInterest.body.indexOf(lockMatch[0]) : -1;
-    const idempotencyEvidence = payInterest.body.includes('idempotencyKey') && payInterest.body.includes('sourceReference');
-    const pass = seqIndex >= 0 && lockIndex >= 0 && lockIndex < seqIndex && idempotencyEvidence;
-    if (!pass) upsertFinding({
-      id: 'AW-FIN-ESCROW-I1-REGRESSION',
-      class: 'financial-integrity', severity: 'critical', status: 'active',
-      title: 'payEscrowInterestAction no longer shows account-lock-before-sequence plus idempotency evidence',
-      owner: 'product-engineer / Security', refs: { integration: ref },
-      evidence: { file: 'lib/actions/escrow.ts', functionLine: lineOf(escrow, payInterest.start), sequenceLine: seqIndex >= 0 ? lineOf(escrow, payInterest.start + seqIndex) : null, lockIndex, idempotencyEvidence },
-      recommendedAction: 'Treat as a regression of the adjudicated I-1 remediation; block certification until lock ordering and idempotency are restored and independently reprobed.'
-    });
-    else positive('financial-escrow-interest-i1', 'payEscrowInterestAction retains escrow account lock before sequence allocation and idempotency-key source lineage', { file: 'lib/actions/escrow.ts', functionLine: lineOf(escrow, payInterest.start), sequenceLine: lineOf(escrow, payInterest.start + seqIndex) });
-  }
-
-  const settlements = readFileAt(ref, 'lib/actions/settlements.ts') || '';
-  const seqMatches = Array.from(settlements.matchAll(/max\(sequence_number\),0\)\+1/g));
-  const escrowLockInSettlements = /escrow_accounts[\s\S]{0,300}for update/i.test(settlements);
-  const foundation = readFileAt(ref, 'db/migrations/0001_foundation.sql') || '';
-  const uniqueBackstop = foundation.includes('unique (escrow_account_id, sequence_number)');
-  if (seqMatches.length > 0 && !escrowLockInSettlements) upsertFinding({
-    id: 'AW-FIN-G2-SETTLEMENT-ESCROW-SEQUENCE-RACE',
-    class: 'financial-integrity', severity: 'high', status: 'active',
-    title: 'settlement-module escrow sequence allocation still lacks escrow_accounts FOR UPDATE locking',
-    owner: 'CTO adjudication / product-engineer post-freeze implementation', refs: { integration: ref },
-    evidence: {
-      file: 'lib/actions/settlements.ts',
-      sequenceAllocationLines: seqMatches.map((match) => lineOf(settlements, match.index)),
-      uniqueBackstop,
-      priorCanon: ['lane-evidence/alva/i1-i2-escrow-verification-and-item7-parity-2026-12-16.md', 'lane-evidence/alva/g2-materiality-refinement-2026-12-17.md'],
-      materiality: 'unique constraint prevents corruption but loser can surface raw 23505/rollback in ordinary concurrent operation'
-    },
-    recommendedAction: 'Track as open financial-integrity adjudication. Post-freeze repair should use a consciously ordered settlement->escrow-account lock before sequence evaluation, with concurrency regression tests.'
-  });
-  else positive('financial-settlement-escrow-sequence', 'settlement-module sequence allocation is absent or mechanically lock-protected', { sequenceAllocationCount: seqMatches.length, escrowLockInSettlements, uniqueBackstop });
-
-  const migrationFiles = listFilesAt(ref, 'db/migrations').filter((file) => file.endsWith('.sql')).sort().reverse();
-  let finalFloorDefinition = null;
-  let finalFloorMigration = null;
-  for (const file of migrationFiles) {
-    const sql = readFileAt(ref, file) || '';
-    if (sql.includes('create or replace function assert_settlement_floor_posting_integrity')) {
-      finalFloorDefinition = sql;
-      finalFloorMigration = file;
-      break;
-    }
-  }
-  const floorRequiredFragments = [
-    'protected-floor recoupment lines lack an active matching recoupment event',
-    'protected-floor recoupment events lack a matching settlement line',
-    'protected-floor recoupment lines do not have exactly one active recoupment event'
-  ];
-  const floorDefinitionPass = Boolean(finalFloorDefinition) && floorRequiredFragments.every((fragment) => finalFloorDefinition.includes(fragment));
-  const floorCallLine = firstLineEvidence(settlements, 'assert_settlement_floor_posting_integrity');
-  if (!floorDefinitionPass || !floorCallLine) upsertFinding({
-    id: 'AW-FIN-PF-EXACTONE-REGRESSION',
-    class: 'financial-integrity', severity: 'critical', status: 'active',
-    title: 'protected-floor exact-one line/event correspondence control is missing or no longer active',
-    owner: 'product-engineer / migration steward', refs: { integration: ref },
-    evidence: { finalFloorMigration, floorDefinitionPass, floorCallLine, missingFragments: floorRequiredFragments.filter((fragment) => !finalFloorDefinition?.includes(fragment)) },
-    recommendedAction: 'Block certification: restore final symmetric orphan/exactly-one validation and its posting-time call, then rerun negative orphan probes.'
-  });
-  else positive('financial-protected-floor-exact-one', 'final protected-floor posting integrity function enforces symmetric orphan and exactly-one active-event correspondence', { finalFloorMigration, floorCallLine });
-
-  const approveSettlement = extractExportedFunction(settlements, 'approveSettlementAction');
-  const approveException = extractExportedFunction(settlements, 'approveReconciliationExceptionAction');
-  const reconciliationApprovalGatePass = Boolean(approveSettlement?.body.includes('reconciliation_records')
-    && approveSettlement.body.includes("status in ('open','exception')")
-    && approveSettlement.body.includes('reconciliation-unresolved')
-    && approveException?.body.includes('dispositionReason')
-    && approveException.body.includes("status='exception'")
-    && approveException.body.includes("status='approved_exception'"));
-  if (!reconciliationApprovalGatePass) upsertFinding({
-    id: 'AW-FIN-RECONCILIATION-GATE-REGRESSION',
-    class: 'financial-integrity', severity: 'critical', status: 'active',
-    title: 'settlement approval no longer mechanically shows the adjudicated hard-block on open/exception reconciliation rows',
-    owner: 'product-engineer / CTO', refs: { integration: ref },
-    evidence: {
-      approveSettlementLine: approveSettlement ? lineOf(settlements, approveSettlement.start) : null,
-      approveExceptionLine: approveException ? lineOf(settlements, approveException.start) : null,
-      doctrine: 'lane-evidence/cto/settlement-approval-enforcement-adjudication-2026-12-16.md'
-    },
-    recommendedAction: 'Block certification: restore hard-block, approved_exception disposition path, reason requirement, and non-vacuous regression coverage.'
-  });
-  else positive('financial-reconciliation-approval-gate', 'settlement approval retains hard-block on open/exception reconciliation rows plus reasoned approved_exception disposition path', {
-    approveSettlementLine: lineOf(settlements, approveSettlement.start),
-    approveExceptionLine: lineOf(settlements, approveException.start)
-  });
-
-  const viktorVerification = readFileAt(ref, 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md') || '';
-  const alvaDisbursementRepro = readFileAt(ref, 'lane-evidence/alva/disbursement-catch-independent-reproduction-2026-12-17.md') || '';
-  const viktorDisbursementPass = viktorVerification.includes('disbursement-site catch-binding probe live-fired') && viktorVerification.includes('5/5 PASS');
-  const alvaDisbursementPass = alvaDisbursementRepro.includes('INDEPENDENT REPRODUCTION') && alvaDisbursementRepro.includes('PASS (5/5)') && alvaDisbursementRepro.includes('fresh scratch');
-  if (viktorDisbursementPass && alvaDisbursementPass) positive('financial-disbursement-catch-binding-independent-pass', 'disbursement-site posting_batches source-unique catch-binding has implementer evidence plus two non-implementer 5/5 reproductions (Viktor and Alva); exact-commit CI binding remains separately gated', {
-    viktorReview: 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md wave-11',
-    alvaReview: 'lane-evidence/alva/disbursement-catch-independent-reproduction-2026-12-17.md',
-    exactCommitCiPending: true
-  });
-  else if (viktorDisbursementPass) positive('financial-disbursement-catch-binding-independent-pass', 'Viktor independently live-fired the disbursement-site posting_batches source-unique catch-binding probe 5/5 PASS, closing the implementer-only separation gap', {
-    review: 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md wave-11'
-  });
-
-  const coDataTruth = readFileAt(ref, 'lane-evidence/dana/co-data-truth-verification-2026-12-18.md') || '';
-  const coRevisionLineageFailed = coDataTruth.includes('CO01 revision/correction lineage') && coDataTruth.includes('FAIL — canon acceptance evidence absent / implementation incomplete');
-  const coLatentVoidPathFailed = coDataTruth.includes('CO01 latent revision-void path consistency') && coDataTruth.includes('FAIL — static contradiction in unreachable path');
-  const coBroadReplayGapFailed = coDataTruth.includes('CO04 universal replay scale / broad financial leakage bridge') && coDataTruth.includes('FAIL — evidence gap');
-  const coNarrowPositivePass = coDataTruth.includes('Executed positive controls — PASS within narrow pure/mock scope') && coDataTruth.includes('55/55 tests passed');
-  if (coNarrowPositivePass) positive('financial-co-data-truth-narrow-positive-controls', 'Dana CO01/CO04 tranche executed narrow pure/mock positive controls: CSV parser integrity, revision/entity-sensitive identity keys, exact integer-cent control totals, fail-closed validation primitives, plus 10/10 datatruck and 55/55 integration contract/reconciliation unit tests', {
-    evidence: 'lane-evidence/dana/co-data-truth-verification-2026-12-18.md',
-    boundary: 'no local DB-backed import, unique-constraint, RLS, approval-state, or settlement-linkage execution; these are not certification evidence'
-  });
-  if (coRevisionLineageFailed || coLatentVoidPathFailed || coBroadReplayGapFailed) upsertFinding({
-    id: 'AW-FIN-CO01-CO04-DATA-TRUTH-REVISION-REPLAY-GAPS',
-    class: 'financial-integrity', severity: 'high', status: 'active',
-    title: 'Dana CO01/CO04 data-truth tranche independently documents revision/correction lineage failure, a latent void-path key inconsistency, and broad replay/financial-leakage evidence gaps',
-    owner: 'product-engineer / financial-integrity owner / CTO', refs: { integration: ref },
-    evidence: {
-      review: 'lane-evidence/dana/co-data-truth-verification-2026-12-18.md',
-      executionHead: '07f3983ab814d113f7dd269689500e95a7997567 with zero product-surface diff through b4149fc1 per Dana continuity statement',
-      failedOrOpenItems: {
-        revisionCorrectionLineage: coRevisionLineageFailed ? 'correction fields exist but runtime correction use is absent; divergent revision mappings are explicitly rejected as requiring unavailable schema support; mapping uniqueness omits revision; no revision-chain ordering/correction execution evidence found' : null,
-        latentVoidPath: coLatentVoidPathFailed ? 'freight voided_by_id is constrained as a freight_transactions foreign key, while the unreachable approval-path update supplies actorUserId; classified latent because divergent revisions fail closed upstream' : null,
-        broadReplayAndLeakageBridge: coBroadReplayGapFailed ? 'no evidence for broad canon-scale replay, bank/restricted-cash ingestion, or exact earned/invoiced/collected bridge' : null
-      },
-      corroboratedPositiveScope: coNarrowPositivePass ? 'narrow pure/mock primitives pass; DB runtime behavior remains inconclusive locally' : null,
-      nonClaimBoundary: 'this is not an active production incident claim; it is a financial/data-truth implementation and evidence-gap anomaly against CO01/CO04 canon'
-    },
-    recommendedAction: 'Treat revision/correction lineage and broad replay/bridge closure as financial-integrity fast-follow work outside the frozen primary batch unless CTO rules otherwise. Require DB-backed scratch-estate probes for exact replay, divergent revision rejection, cross-batch duplicates, control-total rollback, unmapped identity failure, and lineage assertions before any CO01/CO04 closure claim.'
-  });
-
-  const coCapital = readFileAt(ref, 'lane-evidence/dana/co-financial-health-capital-verification-2026-12-18.md') || '';
-  const coCapitalDeep = readFileAt(ref, 'lane-evidence/dana/co-capital-lifecycle-deep-verification-2026-12-18.md') || '';
-  const coCapitalPositivePass = coCapital.includes('Executed positive controls — PASS within narrow pure scope') && coCapital.includes('36/36 tests');
-  const coCapitalDeepPositivePass = coCapitalDeep.includes('deep positive probe passed all five control groups') && coCapitalDeep.includes('CO03 exact ownership principal model') && coCapitalDeep.includes('CO07 exact acquisition/reconditioning cost vector');
-  const coCapitalEvidenceGaps = coCapital.includes('Generic deterministic annual-flow NPV/IRR/payback acceptance surface') && coCapital.includes('Duplicate acquisition invoice control') && coCapital.includes('FAIL — evidence gap');
-  if (coCapitalPositivePass) positive('financial-co03-co07-capital-narrow-positive-controls', 'Dana CO03/CO07 tranche executed narrow pure positive controls for ownership arithmetic, missing-data boundaries, capital formation, a 15-truck equipment-portfolio regression, and related-party financing validation, corroborated by 36/36 Vitest tests', {
-    evidence: 'lane-evidence/dana/co-financial-health-capital-verification-2026-12-18.md',
-    boundary: 'no local DB-backed reversal restoration, unique/exclusion constraint, RLS, settlement-journal, overlap, or production activation execution; static surfaces are implementation-presence only'
-  });
-  if (coCapitalDeepPositivePass) positive('financial-co03-co07-deep-pure-vector-controls', 'Dana deep CO03/CO07 tranche upgraded ownership-principal and acquisition-cost vectors from adjacent/static evidence to executed pure controls, including exact $32k/40-week ownership movement and exact $64k landed-cost vector; dispute/appeal machinery is stronger than text-only but DB runtime remains unexecuted', {
-    evidence: 'lane-evidence/dana/co-capital-lifecycle-deep-verification-2026-12-18.md',
-    positiveProbeSha256: '3a55038f7150b1308546198e5ae7d1fbecc485b5790ff44f526c47b5f493ad4f',
-    staticProbeSha256: 'dfcb942a67bb7309e5b56a2c98498b73ef24ee42f60af34c9849a119ce4a6116',
-    boundary: 'narrow pure/static evidence only; no DB-backed reversal, dispute, RLS, overlap, migration, UI, or production behavior executed locally'
-  });
-  if (coCapitalEvidenceGaps) upsertFinding({
-    id: 'AW-FIN-CO03-CO07-CAPITAL-ACQUISITION-REPLAY-GAPS',
-    class: 'financial-integrity', severity: 'medium', status: 'tracked-evidence-gap',
-    title: 'Dana deep CO03/CO07 verification leaves canonical capital-scenario, acquisition-invoice, asset-export, lifecycle-enforcement, and DB-runtime proof gaps open',
-    owner: 'product-engineer / financial-integrity owner / CTO', refs: { integration: ref },
-    evidence: {
-      review: 'lane-evidence/dana/co-financial-health-capital-verification-2026-12-18.md',
-      deepReview: coCapitalDeepPositivePass ? 'lane-evidence/dana/co-capital-lifecycle-deep-verification-2026-12-18.md' : null,
-      positiveProgress: coCapitalDeepPositivePass ? 'exact ownership principal vector and exact acquisition-cost vector now executed through pure product functions; performance dispute machinery has real schema/actions but remains locally DB-inconclusive' : null,
-      explicitGaps: {
-        genericNpvIrrPayback: coCapitalDeep.includes('generic annual-flow NPV/IRR/payback scenario contract') && coCapitalDeep.includes('FAIL — evidence gap remains') ? 'scenario registry rejects unsupported generic project cash-flow input; specialized monthly equipment-group machinery is not the generic canon contract' : 'specialized monthly equipment-group portfolio machinery is not evidence of the generic deterministic annual-flow acceptance surface',
-        duplicateAcquisitionInvoice: coCapitalDeep.includes('duplicate acquisition invoice control') && coCapitalDeep.includes('FAIL — evidence gap remains') ? 'no acquisition-invoice field/control found in equipment acquisition schema; ancillary invoice uniqueness remains adjacent only' : 'zero invoice occurrences in the equipment-acquisition migration; ancillary invoice uniqueness is adjacent rather than exact proof',
-        reversalRestoration: 'strong reversal constraints/actions/tests exist, but Dana still could not execute DB-backed payment reversal restoration, journals, RLS, or migration behavior locally',
-        vinAndOverlap: 'unique-VIN/title and trigger/exclusion-constraint surfaces exist, but conflicting-VIN/title and concurrent overlap behavior remain DB-inconclusive',
-        assetLineageExport: coCapitalDeep.includes('asset lineage/cost-basis export') ? 'append-only equipment history/acquisition component schema exist, but canonical export, depreciation, carrying amount, lienholder, and placed-in-service surfaces remain absent/incomplete' : null,
-        lifecycleFairnessAndStress: coCapitalDeep.includes('financial-stress prohibition as operational enforcement') ? 'exact business-health weights and technical financial-stress enforcement remain evidence gaps; dispute/appeal machinery is adjacent-surface/runtime-inconclusive' : null,
-        estimatedResaleSpread: coCapitalDeep.includes('estimated resale spread characterization') ? '$16k spread can be derived from outputs, but no first-class canonical spread/not-realized-income field was found' : null
-      },
-      boundary: 'Dana explicitly classifies these as evidence gaps or inconclusive runtime behavior, not proven product defects; no product mutation is authorized by the evidence'
-    },
-    recommendedAction: 'Keep CO03/CO07 open. Fast-follow should execute the Dana deep matrix in order: DB-backed reversal restoration/journals/RLS, duplicate acquisition invoice plus conflicting VIN/title/overlap/related-party blocking, contractor dispute independent review, unsupported-rent negative path, scenario audit, and only then generic annual-flow NPV/IRR/payback/downside/residual/missing-cost fixtures if implementation is authorized.'
-  });
-
-  const coConsolidated = readFileAt(ref, 'lane-evidence/dana/co01-co20-consolidated-gap-summary-2026-12-18.md') || '';
-  if (coConsolidated.includes('No CO currently has a complete canon-compliance PASS')) positive('financial-co01-co20-consolidated-gap-index-published', 'Dana published a consolidated CO01–CO20 evidence index with explicit verdict boundaries, strongest positive evidence, unresolved canon gaps, cross-cutting blockers, and recommended verification order', {
-    evidence: 'lane-evidence/dana/co01-co20-consolidated-gap-summary-2026-12-18.md',
-    boundary: 'evidence index only; not certification, release, or pinned binding validation'
-  });
-  if (coConsolidated.includes('No CO currently has a complete canon-compliance PASS') && coConsolidated.includes('Outcome/value infrastructure is absent')) upsertFinding({
-    id: 'AW-FIN-CO01-CO20-NO-COMPLETE-CANON-PASS',
-    class: 'financial-integrity', severity: 'medium', status: 'tracked-evidence-gap',
-    title: 'consolidated CO01–CO20 verification still has zero complete canon-compliance PASSes; outcome/value, hybrid, automation, commercial, and DB-runtime evidence remain broadly absent or inconclusive',
-    owner: 'CTO / product-engineer / financial-integrity owner / verification lanes', refs: { integration: ref },
-    evidence: {
-      summary: 'lane-evidence/dana/co01-co20-consolidated-gap-summary-2026-12-18.md',
-      crossCuttingBlockers: ['runtime evidence boundary for DB/RLS/migration/reversal/import/KPI/production behavior', 'canonical hybrid domain design-only for CO11–CO15', 'financial truth narrower than canon', 'outcome/value infrastructure absent for CO09/CO19', 'automation/commercial layers planning-marker-only for CO16–CO18', 'security assurance incomplete without exact-SHA live-fire and production activation evidence'],
-      positiveBoundary: 'several narrow arithmetic/pure/static controls are executed, but Dana explicitly does not claim any CO is fully canon compliant',
-      anomalyBoundary: 'this is an acceptance/evidence-gap anomaly, not automatic proof of product defect in later-gated scopes'
-    },
-    recommendedAction: 'Use Dana’s recommended verification order after the frozen batch path stabilizes: DB-backed CO01/04 and CO03/07 matrices first, then CO06, approved hybrid implementation verification, automation/commercial implementation verification, outcome-ledger verification, and exact-SHA live-fire assurance. Do not allow narrow positive controls to be overread as CO closure.'
-  });
-
-  return {
-    escrowInterestControl: Boolean(payInterest),
-    settlementSequenceAllocationCount: seqMatches.length,
-    settlementEscrowAccountLockPresent: escrowLockInSettlements,
-    uniqueBackstop,
-    floorDefinitionPass,
-    floorCallLine,
-    reconciliationApprovalGatePass
-  };
-}
-
-function gitGrepAt(ref, pattern, roots) {
-  const key = `grep:${ref}:${pattern}:${roots.join('|')}`;
-  const cacheable = immutableShaRef(ref);
-  if (cacheable) {
-    const cached = diskCacheGet('git', key);
-    if (cached.hit) return cached.value;
-    const reuse = reusableTipSources.get(ref);
-    if (reuse && ![...reuse.changedFiles].some((file) => roots.some((root) => file === root || file.startsWith(`${root}/`)))) {
-      const reused = diskCacheGet('git', `grep:${reuse.prior}:${pattern}:${roots.join('|')}`);
-      if (reused.hit) {
-        const rewritten = reused.value.map((line) => line.replaceAll(reuse.prior, ref));
-        diskCacheSet('git', key, rewritten);
-        return rewritten;
-      }
-    }
-  }
-  const result = git(['grep', '-n', '-E', pattern, ref, '--', ...roots], { allowFailure: true });
-  let value;
-  if (result.ok) value = lines(result.stdout);
-  else if (result.status === 1) value = [];
-  else {
-    scanErrors.push({ scan: `git-grep:${pattern}`, error: result.stderr || `status ${result.status}` });
-    value = [];
-  }
-  if (cacheable && (result.ok || result.status === 1)) diskCacheSet('git', key, value);
-  return value;
-}
 function scanForbiddenPatterns(ref) {
   const roots = ['app', 'lib', 'db', 'tests', 'scripts'];
   const skipOrOnly = gitGrepAt(ref, '(^|[^A-Za-z0-9_])(it|test|describe)\\.skip\\(|\\.only\\(', roots);
@@ -2365,143 +2164,6 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
   else positive('lane-harness-no-host-env-tripwires', 'lane-evidence Atlas harness has no mechanical C:/Users host-path or whole-process-environment tripwires', { governanceGapCanon });
 }
 
-function scanBindingRcState(ref) {
-  const ctoAdjudication = readFileAt(ref, 'lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md') || '';
-  const viktorVerification = readFileAt(ref, 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md') || '';
-  const seedSource = readFileAt(ref, 'scripts/seed.ts') || '';
-  const atlasFiles = listFilesAt(ref, 'lane-evidence/atlas');
-  const reprovisionTranscripts = atlasFiles.filter((file) => /reprovision[-_]transcript|migration[-_]transcript/i.test(file));
-  const provisioningRulePresent = ctoAdjudication.includes('reprovision') && ctoAdjudication.includes('complete migration transcript');
-  const provisioningDefectCorroborated = viktorVerification.includes('Provisioning freshness FAIL') && viktorVerification.includes('0246+0247');
-  if (provisioningRulePresent && provisioningDefectCorroborated && reprovisionTranscripts.length === 0) upsertFinding({
-    id: 'AW-RC-BINDING-PROVISIONING-STALE',
-    class: 'validation-evidence', severity: 'high', status: 'active',
-    title: 'binding certification database is corroborated stale against pin migrations 0246/0247 and no reprovision transcript artifact is present',
-    owner: 'Atlas; CTO certification gate', refs: { integration: ref },
-    evidence: {
-      ctoAdjudication: 'lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md',
-      viktorVerification: 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md',
-      permanentRule: 'binding certification DB must be provisioned or migrated-forward at the pin with complete migration transcript preserved as certification evidence',
-      missingPinMigrations: ['0246', '0247'],
-      reprovisionTranscripts
-    },
-    recommendedAction: 'Do not treat any binding-RC run as certification evidence until the database is reprovisioned/migrated forward at the exact pin and the complete transcript is preserved in lane evidence.'
-  });
-  else if (provisioningRulePresent && reprovisionTranscripts.length) positive('rc-binding-reprovision-transcript-present', 'binding reprovision/migration transcript artifact is present', { reprovisionTranscripts });
-
-  const realDomainSeeds = ['info@truckprovider.com'].filter((needle) => seedSource.includes(needle));
-  const purityRulePresent = ctoAdjudication.includes('every email at every tier is @example.invalid') && ctoAdjudication.includes('no exceptions');
-  const syntheticSweepV1Proposal = readFileAt(ref, 'lane-evidence/noe/synthetic-email-universal-sweep-proposal-2026-12-17.md') || '';
-  const syntheticSweepV1Sha = ((syntheticSweepV1Proposal.match(/Patch sha256:\s*`([0-9a-f]{64})`/) || [])[1]) || null;
-  const syntheticSweepV2Proposal = readFileAt(ref, 'lane-evidence/noe/synthetic-email-universal-sweep-v2-proposal-2026-12-17.md') || '';
-  const syntheticSweepV2Sha = ((syntheticSweepV2Proposal.match(/Patch sha256:\s*`([0-9a-f]{64})`/) || [])[1]) || null;
-  const syntheticSweepProposal = syntheticSweepV2Proposal || syntheticSweepV1Proposal;
-  const syntheticSweepSha = syntheticSweepV2Sha || syntheticSweepV1Sha;
-  const syntheticSweepVersion = syntheticSweepV2Sha ? 'v2' : syntheticSweepV1Sha ? 'v1' : null;
-  const syntheticSweepV1FailedUniversal = Boolean(syntheticSweepV1Sha && (readFileAt(ref, 'lane-evidence/ci-doctor/synthetic-email-sweep-review-2026-12-17.md') || '').includes(syntheticSweepV1Sha) && (readFileAt(ref, 'lane-evidence/ci-doctor/synthetic-email-sweep-review-2026-12-17.md') || '').includes('FAIL as the claimed universal synthetic-email closure'));
-  const syntheticSweepAlvaReview = readFileAt(ref, 'lane-evidence/alva/synthetic-email-sweep-semantic-review-2026-12-17.md') || '';
-  const syntheticSweepV1ExactRotationPass = Boolean(syntheticSweepV1Sha && syntheticSweepAlvaReview.includes(syntheticSweepV1Sha) && syntheticSweepAlvaReview.includes('PASS on the assigned exact-bytes semantic axis') && syntheticSweepAlvaReview.includes('explicit non-closure caveat'));
-  const syntheticSweepPortalVerification = readFileAt(ref, 'lane-evidence/avatar/email-sweep-portal-completeness-verification.md') || '';
-  const syntheticSweepV2PortalCorroborated = syntheticSweepPortalVerification.includes('v2 patch re-verification') && syntheticSweepPortalVerification.includes('portal-critical scope **unchanged and still complete**');
-  const syntheticMatrixRepinProposal = readFileAt(ref, 'lane-evidence/noe/synthetic-email-matrix-repin-companion-proposal-2026-12-17.md') || '';
-  const syntheticMatrixRepinSha = ((syntheticMatrixRepinProposal.match(/Patch sha256:\s*`([0-9a-f]{64})`/) || [])[1]) || null;
-  const syntheticMatrixRepinStaged = Boolean(syntheticMatrixRepinSha && (syntheticMatrixRepinProposal.includes('batch material only') || syntheticMatrixRepinProposal.includes('Evidence-only batch companion')));
-  const syntheticValidatorReview = readFileAt(ref, 'lane-evidence/noe/synthetic-email-estate-validator-independent-review-2026-12-17.md') || '';
-  const syntheticValidatorFailed = syntheticValidatorReview.includes('Verdict: FAIL for batch inclusion as a certification control') && syntheticValidatorReview.includes('multiline `insert into users`');
-  const syntheticValidatorV3NoeReview = readFileAt(ref, 'lane-evidence/noe/synthetic-email-estate-validator-v3-independent-review-2026-12-17.md') || '';
-  const syntheticValidatorV3SecurityReview = readFileAt(ref, 'lane-evidence/security-reviewer/validator-v3-complementary-review-2026-12-18.md') || '';
-  const validatorV3Sha = '05532a17fb3321a23062c7ce1914082f4598ffb6e6202757ce63d90d139cf16e';
-  const syntheticValidatorV3DualCovered = syntheticValidatorV3NoeReview.includes(validatorV3Sha) && syntheticValidatorV3NoeReview.includes('Verdict: PASS') && syntheticValidatorV3SecurityReview.includes(validatorV3Sha) && syntheticValidatorV3SecurityReview.includes('PASS for validator-v3 complementary non-static axes');
-  const syntheticSweepStaged = Boolean(syntheticSweepSha && (syntheticSweepProposal.includes('batch material only') || syntheticSweepProposal.includes('Evidence-only batch candidate')) && (syntheticSweepVersion === 'v2' || syntheticSweepProposal.includes('41 exact `info@truckprovider.com` literals')));
-  const syntheticReferencePaths = syntheticSweepSha ? Array.from(new Set(gitGrepAt(ref, syntheticSweepSha, ['lane-evidence']).map((line) => {
-    const match = line.match(/^[^:]+:([^:]+):\d+:/);
-    return match ? match[1] : null;
-  }).filter(Boolean))) : [];
-  const syntheticIndependentReviewFiles = syntheticReferencePaths.filter((file) => !/^lane-evidence\/(noe|anomaly-watcher|cto)\//.test(file) && !/heartbeats\.md$/.test(file));
-  const syntheticIndependentPassFiles = syntheticIndependentReviewFiles.filter((file) => /verdict[^\n]{0,140}\bPASS\b/i.test(readFileAt(ref, file) || ''));
-  const syntheticIndependentFailFiles = syntheticIndependentReviewFiles.filter((file) => /verdict[^\n]{0,140}\bFAIL\b/i.test(readFileAt(ref, file) || ''));
-  if (syntheticMatrixRepinStaged) positive('rc-synthetic-email-matrix-repin-companion-staged', 'Noe published the narrow Gate-C matrix re-pin companion for synthetic-email sweep v2; exact combined implementer validation reports matrix control green, 2 annotated negative controls, typecheck/eslint/apply checks green', {
-    proposal: 'lane-evidence/noe/synthetic-email-matrix-repin-companion-proposal-2026-12-17.md',
-    patchSha256: syntheticMatrixRepinSha,
-    companionToSweepSha256: syntheticSweepSha,
-    boundary: 'Noe authored both sweep and companion, so CI Doctor/QA independent re-review of the exact pair remains mandatory; final composed-byte matrix/estate validation still required'
-  });
-  if (syntheticValidatorV3DualCovered) positive('synthetic-email-estate-validator-v3-dual-complementary-pass', 'validator v3 supersedes the failed v1 context-window design: Noe exact-bytes PASS plus Security complementary non-static axes PASS reproduce static scan, focused tests, scratch DB estate, negative canary sensitivity, and reverse cleanliness', {
-    patchSha256: validatorV3Sha,
-    noePass: 'lane-evidence/noe/synthetic-email-estate-validator-v3-independent-review-2026-12-17.md',
-    securityComplementaryPass: 'lane-evidence/security-reviewer/validator-v3-complementary-review-2026-12-18.md',
-    restrictions: ['static-only scanning remains non-certifying', 'database estate plus committed canary required on exact candidate', 'OBS-1 legal-template identity remains separately adjudicated']
-  });
-  if (syntheticValidatorFailed && !syntheticValidatorV3DualCovered) upsertFinding({
-    id: 'AW-VALIDATION-SYNTHETIC-EMAIL-VALIDATOR-CONTEXT-EVASION',
-    class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
-    title: 'synthetic-email estate validator failed independent review: multiline insert context evades detection with zero violations',
-    owner: 'QA validator implementer / Noe or delegated independent reviewer', refs: { integration: ref },
-    evidence: {
-      review: 'lane-evidence/noe/synthetic-email-estate-validator-independent-review-2026-12-17.md',
-      reviewedSha256: '7a9a3be5cbefd4749824d771c0a2b9b705d90b0ddfc53ab88587d3558722080d',
-      zeroFindingProbe: 'ordinary.actor@example.com in a realistically formatted multiline insert into users was neither counted nor flagged; validator still reported pass/0 violations',
-      rootCause: 'fixed line-distance/context-window heuristic rather than fail-closed SQL/identity classification',
-      batchImpact: 'the validator cannot currently certify the synthetic estate even though the narrow matrix re-pin companion itself is not invalidated; direct scans/database evidence or corrected validator are required'
-    },
-    recommendedAction: 'Do not use the current validator as certification evidence. Correct it structurally to treat every non-example.invalid identity email in active user/contractor/test arrangement surfaces as a violation unless explicitly machine-classified as a negative control or non-identity fixture; add the multiline insert probe as a positive control and obtain fresh independent PASS.'
-  });
-  if (syntheticSweepStaged) positive('rc-synthetic-email-universal-sweep-staged', syntheticSweepVersion === 'v2' ? 'Noe published synthetic-email sweep v2 superseding the FAILed v1 closure claim: ordinary settlement synthetic actors rotate to @example.invalid and the two remaining auth-control-plane @example.com probes are explicitly classified; independent exact-bytes semantic review is still required' : 'Noe published a freeze-compliant synthetic-email sweep candidate covering all 41 exact real-domain owner literals across 31 files; independent review distinguishes the mechanically correct exact-literal rotation from the still-unproven universal-closure claim', {
-    proposal: syntheticSweepVersion === 'v2' ? 'lane-evidence/noe/synthetic-email-universal-sweep-v2-proposal-2026-12-17.md' : 'lane-evidence/noe/synthetic-email-universal-sweep-proposal-2026-12-17.md',
-    patchSha256: syntheticSweepSha,
-    version: syntheticSweepVersion,
-    supersedesV1Sha256: syntheticSweepVersion === 'v2' ? syntheticSweepV1Sha : null,
-    independentReview: syntheticIndependentFailFiles.length ? { failedFiles: syntheticIndependentFailFiles } : syntheticIndependentPassFiles.length ? { passFiles: syntheticIndependentPassFiles } : 'pending exact-bytes semantic review',
-    v1ExactRotationIndependentPass: syntheticSweepV1ExactRotationPass ? 'lane-evidence/alva/synthetic-email-sweep-semantic-review-2026-12-17.md PASSes v1 only on the exact-bytes literal-rotation axis while explicitly confirming non-closure of universality' : null,
-    v2PortalScopeCorroboration: syntheticSweepV2PortalCorroborated ? 'Avatar static portal re-verification: v2 portal-critical scope unchanged/complete; contractor-portal 1/1, contractor-ui 1/1, legal-signing 4/4 rotations, zero substitution leakage in portal specs' : null,
-    unexecutedControls: 'fresh database seed, R24-DB canary, owner sign-in/MFA path, portal-critical e2e battery, lifecycle/runtime/performance harness consumers, and scratch negative-canary probe remain exact-candidate/authorized-host controls'
-  });
-  if (purityRulePresent && realDomainSeeds.length) upsertFinding({
-    id: 'AW-RC-SYNTHETIC-EMAIL-PURITY-OPEN',
-    class: 'forbidden-pattern', severity: 'high', status: syntheticSweepStaged ? 'tracked-active-repair' : 'active',
-    title: syntheticSweepStaged
-      ? syntheticMatrixRepinStaged
-        ? 'synthetic estate still seeds a real-domain owner email; sweep v2 plus matrix re-pin companion are staged as the repair pair but exact-pair independent re-review, corrected estate validation, batch landing, and runtime canaries remain open'
-        : syntheticIndependentFailFiles.length
-          ? 'synthetic estate still seeds a real-domain owner email; sweep v2 semantic estate closure passed but exact patch failed batch readiness because it omitted the required Gate-C matrix re-pin'
-          : syntheticIndependentPassFiles.length
-            ? 'synthetic estate still seeds a real-domain owner email; universal sweep candidate has independent PASS but still requires batch landing and end-to-end canary proof'
-            : 'synthetic estate still seeds a real-domain owner email; universal sweep candidate is staged but lacks independent exact-bytes review, batch landing, and end-to-end canary proof'
-      : 'synthetic estate still seeds a real-domain owner email despite the permanent no-exemption purity rule',
-    owner: 'product-engineer sweep owner; QA verifies canary', refs: { integration: ref },
-    evidence: {
-      ctoAdjudication: 'lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md',
-      seedSource: 'scripts/seed.ts',
-      realDomainSeeds,
-      permanentRule: 'in synthetic estates every email at every tier is @example.invalid; violations are defects, not configuration choices',
-      canary: 'produce-freeze-members.mjs syntheticEmailDomainOnly structural check',
-      stagedRepair: syntheticSweepStaged ? {
-        proposal: syntheticSweepVersion === 'v2' ? 'lane-evidence/noe/synthetic-email-universal-sweep-v2-proposal-2026-12-17.md' : 'lane-evidence/noe/synthetic-email-universal-sweep-proposal-2026-12-17.md',
-        patchSha256: syntheticSweepSha,
-        version: syntheticSweepVersion,
-        implementerValidation: syntheticSweepVersion === 'v2' ? 'zero production-shaped literals, zero @synthetic.test identities, 41 exact synthetic.owner rotations, only annotated auth negative controls plus non-identity scanner fixture remain; typecheck/apply-check pass; QA validator in disposable archive reports 2 negative controls and 0 violations' : 'zero remaining exact literals in app/lib/db/scripts/tests on patched tree, 24/24 focused non-DB tests, typecheck and apply-check pass',
-        v1FailureSuperseded: syntheticSweepVersion === 'v2' && syntheticSweepV1FailedUniversal ? 'v1 exact owner-literal rotation was mechanically correct but FAILed as universal closure for residual @synthetic.test actors and unclassified negative controls; v2 claims to close exactly those defects' : null,
-        v1ExactRotationIndependentPass: syntheticSweepV1ExactRotationPass ? 'Alva independently PASSed v1 only as a pure exact-bytes literal rotation: 41/41 replacements, zero non-email byte changes, cross-surface consistency; this is necessary-component evidence, not universal-closure evidence' : null,
-        v2PortalStaticCorroboration: syntheticSweepV2PortalCorroborated ? 'Avatar verified v2 portal scope unchanged/complete; runtime portal execution remains gated' : null,
-        matrixRepinCompanion: syntheticMatrixRepinStaged ? {
-          patchSha256: syntheticMatrixRepinSha,
-          exactRepair: 'updates helper body pin to bceda6369658da40b148cdbe5474800ce79c44d3aeced75f0596a8d0e0c36309 and approved domain set to example.invalid',
-          implementerCombinedValidation: 'matrix control green; estate validator static-only green in implementer archive; typecheck/eslint/apply checks green',
-          independenceBoundary: 'Noe authored both sweep and companion, so exact pair still requires independent CI Doctor/QA re-review and final composed-byte validation'
-        } : null,
-        estateValidatorState: syntheticValidatorFailed ? 'QA estate validator is independently FAILed for multiline-context evasion; its green output cannot certify the pair' : 'estate validator review pending or absent',
-        reviewBoundary: syntheticSweepVersion === 'v2' ? (syntheticMatrixRepinStaged ? 'CI Doctor semantic/negative-control review PASSed the estate scope but FAILed exact v2 batch readiness for the missing matrix re-pin; companion now claims exactly that narrow repair and the pair needs fresh exact-bytes independent review' : 'CI Doctor semantic/negative-control review PASSed the estate scope but FAILed exact v2 batch readiness because the matrix re-pin is absent') : 'independent semantic review adjudicated the exact owner-literal rotation mechanically correct, but found the candidate incomplete as universal synthetic-estate closure; DB/runtime canaries remain unexecuted',
-        independentFailure: syntheticIndependentFailFiles.length ? 'independent review FAILed the current exact sweep artifact; inspect referenced review canon before batch use' : null,
-        independentPassFiles: syntheticIndependentPassFiles,
-        independentFailFiles: syntheticIndependentFailFiles
-      } : null
-    },
-    recommendedAction: syntheticSweepStaged ? (syntheticMatrixRepinStaged ? 'Do not land directly. Treat sweep v2 plus the matrix re-pin companion as one exact repair pair: obtain independent exact-bytes re-review, correct or bypass the failed estate validator with structural/direct evidence, adjudicate scanner/matrix interactions on final assembled bytes, then execute fresh seed, owner sign-in/MFA, portal/runtime consumers, and R24-DB/negative-canary proof at exact SHA.' : syntheticIndependentFailFiles.length ? 'Do not batch v2 alone: the semantic estate scope is closed, but exact batch readiness FAILed for the missing Gate-C matrix re-pin. Use the narrow companion repair or equivalent exact artifact, then obtain fresh independent exact-bytes PASS and runtime canary proof.' : 'Do not land directly. Obtain independent exact-bytes semantic review of the staged sweep, include it in the authoritative batch with scanner allowance-hash interaction adjudicated on final assembled bytes, then execute fresh seed, owner sign-in/MFA, portal/runtime consumers, and R24-DB/negative-canary proof at exact SHA.') : 'Sweep all synthetic-estate real-domain references to example.invalid and re-prove the canary end to end; do not exempt the owner identity.'
-  });
-  else if (purityRulePresent) positive('rc-synthetic-email-purity-source-clean', 'canon seed source no longer contains the adjudicated real-domain owner email');
-}
-
-
 function scanBatchCandidateState(ref) {
   const batchTable = readFileAt(ref, 'lane-evidence/noe/hard-freeze-batch-adjudication-table-2026-12-17.md') || '';
   const registration = readFileAt(ref, 'lane-evidence/code-health/batch-candidate-registration-2026-12-17.md') || '';
@@ -2717,6 +2379,39 @@ function scanBatchCandidateState(ref) {
   else if (gmr3ImplementationPublished && gmr3PreimplementationCtoDisposition) positive('batch-gmr3-preimplementation-scope-cto-disposition-published', 'CTO published an explicit GM-R3 preimplementation-scope disposition after the one-cycle implementation package appeared', {
     ruling: gmr3PreimplementationCtoDisposition.file,
     implementation: gmr3ImplementationHandoffPath
+  });
+
+  const plutoGmr3V3ProbeVerdict = readFileAt(ref, 'lane-evidence/pluto/gmr3-v3-probe-verdict-2026-12-18.md') || '';
+  const plutoGmr3V3Failed = plutoGmr3V3ProbeVerdict.includes('Verdict: FAIL') && plutoGmr3V3ProbeVerdict.includes('dirty working tree') && plutoGmr3V3ProbeVerdict.includes('capability-free static proxy') && plutoGmr3V3ProbeVerdict.includes('matrix sha256');
+  const ctoGmr3PostFailDisposition = ctoDocs.find((doc) => doc.file !== 'lane-evidence/cto/gmr3-validator-v3-scope-rulings-2026-12-18.md' && /GM-R3/i.test(doc.text) && /dirty-tree|static proxy|Pluto[^\n]{0,80}FAIL|one-cycle/i.test(doc.text) && /void|permanent|ratif|narrow|override/i.test(doc.text));
+  if (plutoGmr3V3Failed) positive('gmr3-v3-pluto-probe-evidence-nonvacuous', 'Pluto GM-R3 v3 probe is non-vacuous high-quality negative evidence: artifact hashes and all pin/edge digests reproduced, exact clean-tree baseline pass reproduced, and targeted process/dynamic/setPrototypeOf controls fired before decisive dirty-tree/static-proxy counterexamples FAILed certification reliance', {
+    verdict: 'lane-evidence/pluto/gmr3-v3-probe-verdict-2026-12-18.md',
+    rawEvidenceIndex: 'lane-evidence/pluto/gmr3-v3-probe/probe-output-index.json',
+    boundary: 'positive evidentiary quality only; the review verdict is FAIL and authorizes no GM-R3 reliance'
+  });
+  if (plutoGmr3V3Failed && !ctoGmr3PostFailDisposition) upsertFinding({
+    id: 'AW-GMR3-V3-ONE-CYCLE-FAILED-CTO-DISPOSITION-PENDING',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-adjudication-required',
+    title: 'Pluto FAILed the GM-R3 auditor-v3 one-cycle implementation; absent CTO voiding/narrowing, the one-cycle ruling makes the GM-R3 restriction permanent',
+    owner: 'CTO / Pluto / Code Health / certification governance', refs: { integration: ref },
+    evidence: {
+      verdict: 'lane-evidence/pluto/gmr3-v3-probe-verdict-2026-12-18.md',
+      implementation: gmr3ImplementationHandoffPath,
+      originalRuling: 'lane-evidence/cto/gmr3-validator-v3-scope-rulings-2026-12-18.md',
+      materialDefects: {
+        dirtyTreePass: 'auditor can print status pass while binding exact candidate commit/tree even when working_tree_cleanliness_witness.porcelain_empty is false; post-scan non-mutation does not prove initial bytes match the immutable candidate',
+        capabilityFreeStaticProxy: 'unapproved nonregistered first-party static import with ordinary arrangement-affecting module behavior remains a constructible zero-finding bypass because finite static dependency approval is absent',
+        postBatchMatrixMisstatement: 'handoff says arrangement matrix byte-unchanged, but Pluto independently shows reference matrix dbb857fa differs from landed matrix f79d3cd4; drift/re-inventory adjudication is mandatory'
+      },
+      confirmedStrengthsNotEnough: ['7/7 artifact hashes match', '10/10 pin digests and exact occurrence slices match', '3/3 approved dynamic edges match', 'clean exact-tree baseline reproduces pass/0 findings/596 witnesses', 'process-env mutation, dynamic proxy, and Object.setPrototypeOf targeted controls fire'],
+      preimplementationContext: 'CTO had not ruled the finite static dependency registry amendment before implementation; Pluto explicitly leaves cycle-voiding versus implementation-failure classification to CTO',
+      pinRestriction: 'the selected pin already records GM-R3 as not certified; no inflation is presently certified'
+    },
+    recommendedAction: 'Do not rely on auditor v3, do not iterate implementation under the consumed cycle, and do not treat the second reviewer as capable of converting this into dual PASS. CTO must expressly decide whether the cycle is voided by unresolved preimplementation specification ambiguity, narrowed by threat-model ruling, or failed with the GM-R3 restriction permanent in the certification record.'
+  });
+  else if (plutoGmr3V3Failed && ctoGmr3PostFailDisposition) positive('gmr3-v3-post-fail-cto-disposition-published', 'CTO published a post-FAIL disposition for the GM-R3 auditor-v3 one-cycle probe', {
+    verdict: 'lane-evidence/pluto/gmr3-v3-probe-verdict-2026-12-18.md',
+    ruling: ctoGmr3PostFailDisposition.file
   });
 
   const matrixV2Sha = ((matrixV2Response.match(/canonical LF blob sha256 `([0-9a-f]{64})`/) || [])[1]) || null;
@@ -4084,7 +3779,7 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
         firstCommitTime: rcPinAnnouncementCommitTime
       });
       const noePinProceduralAssessment = readFileAt(ref, 'lane-evidence/noe/pin-selection-procedural-assessment-and-cto-ratification-request-2026-12-18.md') || '';
-      const ctoPinRatification = ctoDocs.find((doc) => doc.text.includes(batchV2LandedMergeSha) && /pin[^\n]{0,120}(ratified|stands|confirmed|correct)/i.test(doc.text) && !/ratification requested|requesting ratification/i.test(doc.text));
+      const ctoPinRatification = ctoDocs.find((doc) => doc.text.includes(batchV2LandedMergeSha) && /pin[^\n]{0,120}(ratified|stands|confirmed|correct)/i.test(doc.text));
       const noePinRatificationRequested = noePinProceduralAssessment.includes('Ratify or correct the pin') && noePinProceduralAssessment.includes('visible tension') && noePinProceduralAssessment.includes(batchV2LandedMergeSha);
       if (noePinRatificationRequested && !ctoPinRatification) upsertFinding({
         id: 'AW-RC-PIN-CTO-PROCEDURAL-RATIFICATION-PENDING',
@@ -4103,6 +3798,114 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
         ruling: ctoPinRatification.file,
         pin: batchV2LandedMergeSha
       });
+
+      const ctoPinAuthorityPath = 'lane-evidence/cto/pin-ratification-and-authority-designation-2026-12-18.md';
+      const ctoPinAuthorityDoc = readFileAt(ref, ctoPinAuthorityPath) || '';
+      const ctoAuthorityJsonMatch = ctoPinAuthorityDoc.match(/```json\s*([\s\S]*?)\s*```/);
+      let ctoAuthorityJson = null;
+      if (ctoAuthorityJsonMatch) {
+        try { ctoAuthorityJson = JSON.parse(ctoAuthorityJsonMatch[1]); } catch { ctoAuthorityJson = null; }
+      }
+      const ctoStandaloneAuthorityJsonFiles = listFilesAt(ref, 'lane-evidence/cto').filter((file) => /\.json$/i.test(file) && (readFileAt(ref, file) || '').includes(batchV2LandedMergeSha));
+      const ctoAuthorityRequiredFields = ['designatedSha', 'authority', 'designationArtifact', 'landingAuthorization', 'landingAuthorizationSha256', 'designatedTreeHash'];
+      const ctoAuthorityMissingFields = ctoAuthorityJson ? ctoAuthorityRequiredFields.filter((field) => !ctoAuthorityJson[field]) : ctoAuthorityRequiredFields;
+      const ctoAuthorityExact = Boolean(ctoAuthorityJson && ctoAuthorityJson.designatedSha === batchV2LandedMergeSha && ctoAuthorityJson.authority === 'CTO' && ctoAuthorityJson.designationArtifact === ctoPinAuthorityPath);
+      const ctoAuthorityTreeExact = Boolean(ctoAuthorityJson && ctoAuthorityJson.designatedTreeHash === batchV2LandedActualTree);
+      if (ctoPinAuthorityDoc) {
+        if (ctoAuthorityExact && !ctoAuthorityMissingFields.length && ctoAuthorityTreeExact && ctoStandaloneAuthorityJsonFiles.length) positive('batch-rc-pin-authority-designation-machine-readable-exact', 'CTO authority designation for the selected pin is present as a standalone machine-readable JSON artifact with the exact SHA/tree and landing-authorization hash binding requested by Noe', {
+          ruling: ctoPinAuthorityPath,
+          jsonArtifacts: ctoStandaloneAuthorityJsonFiles,
+          pin: batchV2LandedMergeSha,
+          tree: batchV2LandedActualTree
+        });
+        else upsertFinding({
+          id: 'AW-RC-PIN-AUTHORITY-DESIGNATION-MACHINE-FORM-INCOMPLETE',
+          class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+          title: 'CTO pin ratification exists, but the authority designation is not yet a complete standalone machine-readable JSON artifact in the form requested for exact-pack collection',
+          owner: 'CTO / Noe / exact-pack operator', refs: { integration: ref, pin: batchV2LandedMergeSha },
+          evidence: {
+            ruling: ctoPinAuthorityPath,
+            embeddedJsonPresent: Boolean(ctoAuthorityJson),
+            embeddedJsonExactPin: ctoAuthorityExact,
+            missingFields: ctoAuthorityMissingFields,
+            designatedTreeHashPresentAndExact: ctoAuthorityTreeExact,
+            standaloneJsonArtifacts: ctoStandaloneAuthorityJsonFiles,
+            whyItMatters: 'Noe requested a machine-readable authority designation as exact-pack input; an embedded markdown JSON block is human-auditable but not itself a JSON artifact path unless CTO explicitly rules that form sufficient'
+          },
+          recommendedAction: 'Publish a standalone lane-evidence/cto JSON artifact (or explicitly rule the embedded markdown block machine-sufficient) containing designatedSha, authority, designationArtifact, landingAuthorization, landingAuthorizationSha256, and designatedTreeHash exactly. Do not treat self-designated rehearsal authority as certification input.'
+        });
+        const ctoAuthorityCommitResult = git(['log', '-1', '--format=%cI', ref, '--', ctoPinAuthorityPath], { allowFailure: true });
+        const ctoAuthorityCommitTime = ctoAuthorityCommitResult.ok ? ctoAuthorityCommitResult.stdout.trim() : '';
+        const ctoAuthorityDesignatedAt = ctoAuthorityJson?.designatedAt || '';
+        const ctoAuthorityFutureSkewMinutes = ctoAuthorityDesignatedAt && ctoAuthorityCommitTime ? (Date.parse(ctoAuthorityDesignatedAt) - Date.parse(ctoAuthorityCommitTime)) / 60000 : 0;
+        if (ctoAuthorityFutureSkewMinutes > 5) upsertFinding({
+          id: 'AW-CTO-AUTHORITY-DESIGNATION-FUTURE-DATED',
+          class: 'validation-evidence', severity: 'medium', status: 'active',
+          title: 'CTO authority designation carries a designatedAt timestamp after the commit time of the ruling artifact',
+          owner: 'CTO / certification evidence governance', refs: { integration: ref, pin: batchV2LandedMergeSha },
+          evidence: { ruling: ctoPinAuthorityPath, designatedAt: ctoAuthorityDesignatedAt, firstCommitTime: ctoAuthorityCommitTime, futureSkewMinutes: Math.round(ctoAuthorityFutureSkewMinutes * 10) / 10 },
+          recommendedAction: 'Publish an additive erratum or corrected machine-readable authority artifact with a non-future designatedAt. Treat git commit time as authoritative provenance; do not rewrite history.'
+        });
+      }
+      const noeExactPackSequencingRequested = noePinProceduralAssessment.includes('Exact-pack sequencing disposition') && noePinProceduralAssessment.includes('parallel track') && noePinProceduralAssessment.includes('hard certification gate');
+      const ctoExactPackSequencingDisposition = ctoDocs.find((doc) => doc.text.includes(batchV2LandedMergeSha) && /exact(?: integrated-validation)? pack/i.test(doc.text) && (/parallel track/i.test(doc.text) || /hard certification gate/i.test(doc.text)) && /ruling|disposition|ratif|stands/i.test(doc.text));
+      if (noeExactPackSequencingRequested && !ctoExactPackSequencingDisposition) upsertFinding({
+        id: 'AW-EXACT-PACK-SEQUENCING-DISPOSITION-PENDING',
+        class: 'validation-evidence', severity: 'medium', status: 'tracked-adjudication-required',
+        title: 'CTO pin ratification says exact pack is not a pre-pin gate, but does not yet answer whether exact-pack validation is a parallel restriction-bearing track or a hard certification gate',
+        owner: 'CTO / Noe / exact-pack governance', refs: { integration: ref, pin: batchV2LandedMergeSha },
+        evidence: {
+          request: 'lane-evidence/noe/pin-selection-procedural-assessment-and-cto-ratification-request-2026-12-18.md',
+          pinRuling: ctoPinAuthorityDoc ? ctoPinAuthorityPath : null,
+          answered: 'exact integrated-validation pack is a convergence-track A4 item, not a pre-pin gate',
+          stillOpen: 'parallel restriction-bearing track versus hard certification gate, especially given 29/32 probes lack executors and product-evidence-surface-separation honestly fails on integration trees pre-ceremony'
+        },
+        recommendedAction: 'CTO must expressly choose the exact-pack sequencing disposition before the fleet treats pack failure/inconclusiveness as either certification-blocking or restriction-bearing evidence.'
+      });
+      const bindingRunProgressPath = 'lane-evidence/atlas/binding-run-execution-in-progress-2026-12-18.md';
+      const bindingRunProgress = readFileAt(ref, bindingRunProgressPath) || '';
+      const bindingRunId = ((bindingRunProgress.match(/run identity `([0-9a-f-]{36})`/) || [])[1]) || null;
+      const bindingRunProgressExact = bindingRunProgress.includes(short(batchV2LandedMergeSha)) && bindingRunProgress.includes('core.autocrlf=input') && bindingRunProgress.includes('zero CR bytes') && bindingRunProgress.includes('checkoutCleanAtStart = true') && bindingRunProgress.includes('migrations 244/244') && bindingRunProgress.includes('serverAppEnv = "test"') && bindingRunProgress.includes('beginUatRun preflight passed live') && Boolean(bindingRunId);
+      if (bindingRunProgressExact) positive('batch-rc-binding-run-in-progress-exact-pin-provenance', 'Atlas binding RC execution is in progress at the selected pin with fresh autocrlf=input checkout, zero CR bytes, clean-checkout witness, fresh database provisioning, 244/244 migrations through 0248, controlled credential provisioning, production build, loopback test server attestation, live beginUatRun preflight, and ordered drivers G12-last', {
+        progress: bindingRunProgressPath,
+        runIdentity: bindingRunId,
+        pinShort: short(batchV2LandedMergeSha),
+        boundary: 'in-progress executor evidence only; no verdict prejudged, final artifacts must bind the full pin SHA and independently corroborate emission/journal/package bytes'
+      });
+      if (bindingRunProgressExact && bindingRunProgress.includes('First run identity voided before any provisioning') && bindingRunProgress.includes('checkoutCleanAtStart` witnessed false') && bindingRunProgress.includes('fresh identity minted')) positive('batch-rc-binding-run-dirty-checkout-fail-closed', 'the first binding-run identity was voided before provisioning because operator scratch artifacts dirtied the fresh clone; the clean-checkout fail-closed control worked before any certification evidence reliance', {
+        progress: bindingRunProgressPath,
+        activeRunIdentity: bindingRunId,
+        boundary: 'not a single-mint violation on current evidence because the first identity was voided pre-provisioning; final evidence must show exactly one active run identity and zero reuse of voided artifacts'
+      });
+      if (bindingRunProgress) {
+        const bindingProgressCommitResult = git(['log', '-1', '--format=%cI', ref, '--', bindingRunProgressPath], { allowFailure: true });
+        const bindingProgressCommitTime = bindingProgressCommitResult.ok ? bindingProgressCommitResult.stdout.trim() : '';
+        const bindingDeclaredTimeMatch = bindingRunProgress.match(/\((\d{4}-\d{2}-\d{2}) ~(\d{2}:\d{2}) UTC\)/);
+        const bindingDeclaredTime = bindingDeclaredTimeMatch ? `${bindingDeclaredTimeMatch[1]}T${bindingDeclaredTimeMatch[2]}:00Z` : '';
+        const bindingDeclaredFutureSkewMinutes = bindingDeclaredTime && bindingProgressCommitTime ? (Date.parse(bindingDeclaredTime) - Date.parse(bindingProgressCommitTime)) / 60000 : 0;
+        if (bindingDeclaredFutureSkewMinutes > 5) upsertFinding({
+          id: 'AW-RC-BINDING-PROGRESS-FUTURE-DATED-DECLARATION',
+          class: 'validation-evidence', severity: 'medium', status: 'active',
+          title: 'binding-run progress evidence declares a time significantly after the commit time of the artifact',
+          owner: 'Atlas / certification evidence governance', refs: { integration: ref, pin: batchV2LandedMergeSha },
+          evidence: { artifact: bindingRunProgressPath, declaredApproximateTime: bindingDeclaredTime, firstCommitTime: bindingProgressCommitTime, futureSkewMinutes: Math.round(bindingDeclaredFutureSkewMinutes * 10) / 10, repeatedClass: 'Atlas pin-selection announcement has the same future-dated declaration pattern' },
+          recommendedAction: 'Publish an additive timestamp erratum and stop pre-dating certification-adjacent evidence. Use actual UTC write/commit time or omit approximate wall-clock claims; machine execution timestamps must come from journals/artifacts.'
+        });
+        const bindingOrderHarmonized = listFilesAt(ref, 'lane-evidence').some((file) => /runbook.*order|order.*harmon/i.test(file) && /resolved|harmonized|corrected/i.test(readFileAt(ref, file) || '') && /G12-last/i.test(readFileAt(ref, file) || ''));
+        if (bindingRunProgress.includes('documentation discrepancy') && bindingRunProgress.includes('G12-last invariant shared by both') && !bindingOrderHarmonized) upsertFinding({
+          id: 'AW-RC-BINDING-RUNBOOK-ORDER-DOCUMENTATION-DIVERGENCE',
+          class: 'validation-evidence', severity: 'medium', status: 'active',
+          title: 'binding execution exposed a driver-order documentation divergence between the detailed canonical README runbook and the hardened checklist',
+          owner: 'Atlas / Release Tester / CTO validation documentation governance', refs: { integration: ref, pin: batchV2LandedMergeSha },
+          evidence: {
+            progress: bindingRunProgressPath,
+            operatorNote: 'detailed canonical README order is chain x3 → g00-g03 → g11 → g14 → eg-all → probes → g12 last; the checklist terse comment order differs in the middle',
+            invariantPreserved: 'both sources agree G12 is last; current execution claims canonical README order',
+            whyItMatters: 'driver order is certification-relevant evidence shape; divergent canonical instructions create executor discretion and make independent replay ambiguous even when G12-last is preserved'
+          },
+          recommendedAction: 'Harmonize the runbook/checklist into one exact ordered driver sequence or have CTO explicitly rule which source is authoritative before final binding artifact acceptance. Preserve the discrepancy disclosure in the certification record.'
+        });
+      }
       const rtPackRehearsal = readFileAt(ref, 'lane-evidence/release-tester/pack-collection-rehearsal-landed-4d5fb191-2026-12-18.md') || '';
       const rtPackRehearsalExact = rtPackRehearsal.includes(batchV2LandedMergeSha) && rtPackRehearsal.includes('collector exit 0') && rtPackRehearsal.includes('zero registry-matrix drift findings') && rtPackRehearsal.includes('pass: 2') && rtPackRehearsal.includes('inconclusive: 29') && rtPackRehearsal.includes('fail: 1');
       if (rtPackRehearsalExact) positive('batch-rc-exact-pack-rehearsal-fail-closed', 'Release Tester executed the exact-pack collect/emit/validate pipeline against the exact landed pin bytes with byte-exact canonical matrix input; machinery honestly failed closed on missing certification canon rather than waiving it', {
@@ -4562,7 +4365,16 @@ const migration = {
 };
 const migrationDivergence = scanMigrationDivergence(tips.integration, tips.main);
 const freeze = scanFreezeWindow(tips.integration);
-const financial = scanFinancialInvariants(tips.integration);
+const financial = scanFinancialInvariants(tips.integration, {
+  readFileAt,
+  extractExportedFunction,
+  scanErrors,
+  upsertFinding,
+  lineOf,
+  positive,
+  listFilesAt,
+  firstLineEvidence
+});
 scanForbiddenPatterns(tips.integration);
 scanSecurityAdjudicationState(tips.integration);
 scanMergeShape(tips);
@@ -4581,7 +4393,13 @@ scanValidationState(tips.integration, {
 scanGrandfatheredArtifacts(tips.integration);
 scanLaneEvidenceHarnessIntegrity(tips.integration);
 scanBatchCandidateState(tips.integration);
-scanBindingRcState(tips.integration);
+scanBindingRcState(tips.integration, {
+  readFileAt,
+  listFilesAt,
+  upsertFinding,
+  positive,
+  gitGrepAt
+});
 scanSharedWorktreeObservation();
 if (!isAncestor(freezeCommit, tips.integration)) upsertFinding({
   id: 'AW-FREEZE-RULING-NOT-ANCESTOR', class: 'freeze-window', severity: 'critical', status: 'active',
