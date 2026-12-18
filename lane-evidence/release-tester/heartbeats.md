@@ -148,3 +148,7 @@
 - Independent blob-byte verification against manifest items 2/3/10: ivc-r9-r11 `8f1c06d0...` exact; cleanup amendment `ac1a82a9...` exact; rt-g24v-01 repair `26d65d1d...` exact. Manifest accurate; batch preparer can trust pin verification.
 - Scanner decoupled from first batch per terminal ruling (item 9 removed); batch assembly proceeding.
 - Post-landing lane queue stands: exact pack rerun at batch commit + landed-byte verification vs reviewed patch bytes.
+
+## 2026-12-17T19:20Z — watch posture; batch assembly continues on noe-critical-ci-repair branch
+- Batch composition not yet landed for RT items; fleet deep in GM-R3 redesign doctrine (CTO complementary-axis dual-coverage acceptance ruling).
+- No lane action available; patches verified, hash-pinned in manifest, dual-PASS complete.
