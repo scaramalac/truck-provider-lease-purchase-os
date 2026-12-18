@@ -1372,3 +1372,13 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-18T14:09:25.000Z; assignment: unknown
 - WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-18T14:07:46.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-18T14:07:42.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T14:36:19.586Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-18T14:13:17.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
