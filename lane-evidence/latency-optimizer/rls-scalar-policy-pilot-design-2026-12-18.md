@@ -237,6 +237,10 @@ Rollback immediately on any visibility/write mismatch, catalog drift, security-s
 3. Do not use bitmasking, role-specific policy splitting, or actor-caching in the first patch.
 4. Do not bundle the RLS pilot with settlement recency indexes or query rewrites; those need separate before/after attribution.
 
+## 9.1 Write-side measurement addendum (2026-12-18)
+
+The scalar write-policy probe (`performance-scalar-write-policy-probe-2026-12-18.md`) measured the exact calculation insert path under direct vs scalar `WITH CHECK` forms and found **no first-order write-side benefit** (run-2 medians 190.637ms direct vs 191.117ms scalar on the 1,408-row metric-results insert; FK-validation probes and index maintenance dominate; system-actor short-circuit shrinks the evaluated surface). Accordingly: write-check truth tables in this design remain **correctness gates only** — no write-performance claim should be made for the pilot, and calculation write-path optimization must come from other levers. The SELECT-side scalar evidence motivating this pilot is unaffected.
+
 ## 10. Bottom line
 
 The first implementable post-freeze RLS performance patch should be small and exact: four settlement policies using the already tested naive scalar forms, guarded by hash-pinned policy manifests, SELECT/write truth tables, and cloud A/B measurement. Only after that evidence should the generated expansion proceed to the 24-table performance family, then high-multiplicity actor-isolation policies, and only then a corpus-wide migration.

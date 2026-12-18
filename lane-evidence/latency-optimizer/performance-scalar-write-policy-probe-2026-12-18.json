@@ -1,0 +1,166 @@
+{
+  "artifact": "performance-scalar-write-policy-probe-2026-12-18",
+  "summary": {
+    "conclusion": "no first-order write-side benefit of scalar WITH CHECK form for the system-actor calculation insert path on this substrate",
+    "runs": 2,
+    "policiesRestoredVerifiedBothRuns": true
+  },
+  "run1": {
+    "generatedAt": "2026-12-18T10:19:21.869Z",
+    "policiesRestoredVerified": true,
+    "database": "lpos_latency_settlement_scratch",
+    "organizationId": "80b51c08-1993-4d7c-87ff-dd8698b8eea4",
+    "actor": "lpos_runtime_system",
+    "directCheck": "((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())))",
+    "scalarCheck": "(((select app_actor_type()) = 'system'::text) OR (((select app_actor_type()) = 'management'::text) AND (organization_id = (select app_current_organization_id()))))",
+    "snapshotRowsPerRep": 64,
+    "metricDefinitionsPerSnapshot": 22,
+    "reps": [
+      {
+        "variant": "direct",
+        "repIdx": 1,
+        "snapshotInsertExecMs": 35.965,
+        "metricInsertExecMs": 293.506,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "scalar",
+        "repIdx": 2,
+        "snapshotInsertExecMs": 30.543,
+        "metricInsertExecMs": 257.222,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "direct",
+        "repIdx": 3,
+        "snapshotInsertExecMs": 31.62,
+        "metricInsertExecMs": 303.103,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "scalar",
+        "repIdx": 4,
+        "snapshotInsertExecMs": 36.886,
+        "metricInsertExecMs": 337.908,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "direct",
+        "repIdx": 5,
+        "snapshotInsertExecMs": 48.051,
+        "metricInsertExecMs": 341.101,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "scalar",
+        "repIdx": 6,
+        "snapshotInsertExecMs": 45.534,
+        "metricInsertExecMs": 318.214,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "direct",
+        "repIdx": 7,
+        "snapshotInsertExecMs": 52.985,
+        "metricInsertExecMs": 274.601,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "scalar",
+        "repIdx": 8,
+        "snapshotInsertExecMs": 38.916,
+        "metricInsertExecMs": 165.253,
+        "metricRowsPlanned": 0
+      }
+    ],
+    "medians": {
+      "direct": {
+        "snapshotInsertExecMs": 48.051,
+        "metricInsertExecMs": 303.103
+      },
+      "scalar": {
+        "snapshotInsertExecMs": 38.916,
+        "metricInsertExecMs": 318.214
+      }
+    }
+  },
+  "run2": {
+    "generatedAt": "2026-12-18T10:19:52.086Z",
+    "policiesRestoredVerified": true,
+    "database": "lpos_latency_settlement_scratch",
+    "organizationId": "80b51c08-1993-4d7c-87ff-dd8698b8eea4",
+    "actor": "lpos_runtime_system",
+    "directCheck": "((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())))",
+    "scalarCheck": "(((select app_actor_type()) = 'system'::text) OR (((select app_actor_type()) = 'management'::text) AND (organization_id = (select app_current_organization_id()))))",
+    "snapshotRowsPerRep": 64,
+    "metricDefinitionsPerSnapshot": 22,
+    "reps": [
+      {
+        "variant": "direct",
+        "repIdx": 1,
+        "snapshotInsertExecMs": 32.76,
+        "metricInsertExecMs": 165.57,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "scalar",
+        "repIdx": 2,
+        "snapshotInsertExecMs": 29.181,
+        "metricInsertExecMs": 147.072,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "direct",
+        "repIdx": 3,
+        "snapshotInsertExecMs": 31.772,
+        "metricInsertExecMs": 162.191,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "scalar",
+        "repIdx": 4,
+        "snapshotInsertExecMs": 34.892,
+        "metricInsertExecMs": 128.966,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "direct",
+        "repIdx": 5,
+        "snapshotInsertExecMs": 37.577,
+        "metricInsertExecMs": 190.637,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "scalar",
+        "repIdx": 6,
+        "snapshotInsertExecMs": 44.633,
+        "metricInsertExecMs": 201.978,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "direct",
+        "repIdx": 7,
+        "snapshotInsertExecMs": 41.75,
+        "metricInsertExecMs": 234.234,
+        "metricRowsPlanned": 0
+      },
+      {
+        "variant": "scalar",
+        "repIdx": 8,
+        "snapshotInsertExecMs": 40.926,
+        "metricInsertExecMs": 191.117,
+        "metricRowsPlanned": 0
+      }
+    ],
+    "medians": {
+      "direct": {
+        "snapshotInsertExecMs": 37.577,
+        "metricInsertExecMs": 190.637
+      },
+      "scalar": {
+        "snapshotInsertExecMs": 40.926,
+        "metricInsertExecMs": 191.117
+      }
+    }
+  }
+}
