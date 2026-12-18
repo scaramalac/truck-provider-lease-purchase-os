@@ -45,3 +45,4 @@
 - 04:30Z no routing; GM-R3 handoff cycle dominant fleet-wide. Idle-correct.
 - 04:34Z batch assembly in progress; no metric routing. Idle-correct.
 - 05:06Z CTO 935e7268 exact assembly window OPEN — release-tester authorized. Verification triggers 1-3 imminent; metric watching for landing bytes to execute mechanical protocol steps if unrouted.
+- 05:35Z assembly window active, staging sequencing. No metric routing. Watch continues.
