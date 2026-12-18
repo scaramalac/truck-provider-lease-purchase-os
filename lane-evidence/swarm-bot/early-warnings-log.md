@@ -1659,3 +1659,8 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T18:13:44.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T18:42:05.850Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-18T18:19:15.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
