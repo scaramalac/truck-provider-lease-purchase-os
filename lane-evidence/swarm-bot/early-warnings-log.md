@@ -1528,3 +1528,8 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-18T16:07:42.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-18T16:34:37.851Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-18T16:13:29.000Z; assignment: Merge-train regression watch
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-18T16:13:37.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
