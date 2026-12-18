@@ -12,7 +12,7 @@ Staging validation addendum follows as separate machine-output document; this re
 - `git rev-list --count base..staging` = **1** (exactly one commit)
 - author/committer: scaramalac <scaramalac@gmail.com> (owner-operated release-tester lane identity, consistent with lane-evidence authorship)
 - post-commit worktree status: clean (0 modified); certification fixtures byte-restored to exact blob bytes post-application (Windows git-apply CRLF worktree mutation corrected environmentally; commit bytes never affected)
-- artifact inventory: **67 files** changed vs base (68 minus the 3 op14-excluded validator files plus package.json delta reduction; exact count verified in machine run); inventory hash published with validation addendum
+- artifact inventory: **64 files** changed vs base (machine-verified: v1's 68 minus 3 op14 validator files minus package.json, whose only batch delta was the op14 validate script); artifact inventory hash `9c189f19eafcdf079c01831a3b22c0985b5dce49df124c53dc38b02f2339fa3c` (sorted path+blob-sha1 stream)
 
 ## Operation execution record
 
