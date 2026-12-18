@@ -1796,3 +1796,13 @@
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-18T20:55:11.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - CRITICAL: `security-reviewer` entered dead (was idle), age 2h 1m, last activity 2026-12-18T19:16:02.000Z; assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-18T20:55:02.000Z; assignment: unknown
+
+## 2026-12-18T21:22:55.895Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-18T21:00:36.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T21:02:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
