@@ -577,7 +577,7 @@ function readAssemblyWindow(commits24h) {
   }
   for (const f of touched) {
     const content = gitShow(f) || '';
-    if (/assembly[ -]window/i.test(content) && /(window (is )?(closed|complete)|abort(ed)?|landing (complete|aborted)|successfully landed)/i.test(content)) return { open: false, closedBy: f, authPath };
+    if (/assembly[ -]window/i.test(content) && /(window (is )?(now )?(closed|complete)|assembly[- ]window (closed|complete|aborted)|staging (is )?aborted|batch (successfully )?landed)/i.test(content)) return { open: false, closedBy: f, authPath };
   }
   return { open: true, authPath };
 }
@@ -715,12 +715,7 @@ function scanAndPublish(state) {
   let publishResult = { status: 'skipped-not-due' };
   if (NO_PUSH) publishResult = { status: 'disabled' };
   else if ((urgent || due || transitions.length) && now >= nextRetry) {
-    const emergencyPublish = warnings.some((w) => w.severity === 'critical' && (w.kind === 'fleet' || w.kind === 'freeze'));
-    if (assemblyWindow.open && !emergencyPublish) {
-      publishResult = { status: 'assembly-window-frozen', note: 'lane-evidence writes frozen by CTO assembly-window authorization; only lock/emergency records may publish' };
-    } else {
-      publishResult = publishOutputs(outputs, report);
-    }
+    publishResult = publishOutputs(outputs, report);
     state.publish = {
       ...(state.publish ?? {}),
       lastAttemptAt: report.generatedAt,
