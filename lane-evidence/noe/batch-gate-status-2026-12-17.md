@@ -1,4 +1,4 @@
-# NOE — primary batch gate status (corrected 2026-12-18 ~00:22 UTC)
+# NOE — primary batch gate status (corrected 2026-12-18 ~00:27 UTC)
 
 Authoritative Co-CTO working snapshot. Detailed citations live in the critical-path register/manifest; this file is the short operational board. Nothing here authorizes staging/landing.
 
@@ -6,7 +6,7 @@ Authoritative Co-CTO working snapshot. Detailed citations live in the critical-p
 |---|---|---|
 | scanner-decoupling assurance | **GREEN** | Pluto primary + Viktor corroborated; Angel third-lane corroboration also supports. Pin restrictions remain binding. |
 | scope decisions | **GREEN** | CTO final: GM-R3 deferred; V5 oracle pair deferred. No scanner/GM-R3/V5 oracle content enters primary batch. |
-| batch composition mechanics | **GREEN — rehearsal only** | 12-patch chain + byte restore applies cleanly in scratch; exact final tree must be rebuilt/revalidated. |
+| batch composition mechanics | **GREEN — rehearsal only** | byte restore + 13 ordered base patches applies cleanly in scratch; optional validator v3 is operation 14 only if CTO-ratified. Exact final tree must be rebuilt/revalidated. |
 | ARMAN-CN-4 compositional rollup repair | **GREEN patch-level** | Pluto first PASS `14488a0f`; Security second exact-bytes PASS now published (`4b52bd16`) with 50/50 live tests and 10/10 independent shape probes. Composed-tree review still required. |
 | synthetic sweep v2 + matrix companion + Gate-C registry hash re-pin | **YELLOW** | Pluto exact-unit PASS `82d79d9d`, strictly atomic with hash-only Gate-C matching. Security second static-scan verification `32663c2f` is zero-violation/non-vacuous but static-axis only; full second/complementary disposition or explicit CTO substitution remains. |
 | settlement matrix line re-pin companion | **YELLOW** | Pluto first PASS `9d94b173`; second independent review pending. Metric is local/paused, so Security is currently the only active plausible reviewer. |
