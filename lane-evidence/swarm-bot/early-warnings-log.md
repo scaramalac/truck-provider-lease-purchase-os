@@ -1740,3 +1740,8 @@
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-18T20:04:17.000Z; assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T20:31:27.136Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-18T20:09:39.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
