@@ -1508,3 +1508,11 @@
 - WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-18T15:49:57.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-18T15:52:12.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-18T15:50:43.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T16:18:35.922Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-18T15:57:18.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-18T15:57:36.000Z; assignment: Index-gap and CI runtime analysis, design first
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-18T15:57:19.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
