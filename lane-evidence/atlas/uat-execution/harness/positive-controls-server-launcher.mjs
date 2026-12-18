@@ -102,6 +102,13 @@ control('LA-C8', 'WIT-F3 static: dotenv-loadable absence gate present, precondit
   assert(/dotenvLoadableAbsenceVerified/.test(srcL), 'artifact does not record dotenv absence verification');
   assert(/fs\.existsSync\(path\.join\(REPO, f\)\)/.test(srcL), 'gate is not direct filesystem enumeration (git-ignore-independent)');
   assert(/never spawns into this state/.test(srcL), 'gate refusal does not carry fail-closed doctrine');
+  // WIT-R2/R1 residuals: immediate pre-spawn re-enumeration + honest timing + measurement env
+  assert(/enumerateDotenvResidue\(\)/.test(srcL), 'enumeration not factored — WIT-R2 repair absent');
+  assert((srcL.match(/enumerateDotenvResidue\(\)/g) || []).length >= 3, 'enumeration must execute at least twice (precondition + immediate pre-spawn) plus definition');
+  assert(/absentAtImmediatePreSpawnMeasurement/.test(srcL), 'honest pre-spawn timestamp semantics absent — WIT-R2 open');
+  assert(!/absentAtSpawnTime/.test(srcL), 'false at-spawn claim still present — WIT-R2 open');
+  assert(/GIT_CONFIG_NOSYSTEM/.test(srcL), 'launcher git measurement env absent — WIT-R1 open');
+  assert(/--absolute-git-dir/.test(srcL), 'launcher repository identity verification absent — WIT-R1c open');
 });
 
 

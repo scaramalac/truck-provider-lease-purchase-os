@@ -409,8 +409,9 @@ control('EA-C26', 'PD-1: posix socket-owner parsing binds the exact tuple — wr
   const makeFn = (fixtureStdout) => {
     const spawnSync = () => ({ status: 0, stdout: fixtureStdout });
     const args = { ss: '/usr/sbin/ss' };
-    const factory = new Function('spawnSync', 'args', `${fnSrc}; return posixSocketOwnerPid;`);
-    return factory(spawnSync, args);
+    const measurementEnv = () => ({ LC_ALL: 'C' });
+    const factory = new Function('spawnSync', 'args', 'measurementEnv', `${fnSrc}; return posixSocketOwnerPid;`);
+    return factory(spawnSync, args, measurementEnv);
   };
   const hdr = 'State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\n';
   // 1. exact ipv4 tuple match yields the pid from that line
@@ -539,12 +540,18 @@ control('EA-C29', 'POSIX-CMDLINE-GAP: posix identity corroboration is self-renam
   assert(/readlinkSync\(`\/proc\/\$\{socketOwnerPid\}\/exe`\)/.test(srcText), 'posix exe-link measurement absent');
   assert(/readFileSync\(`\/proc\/\$\{socketOwnerPid\}\/environ`\)/.test(srcText), 'posix environ measurement absent');
   // 2. exe equality with launcher-recorded node enforced exactly
-  assert(/exeTarget !== expectedNode/.test(srcText), 'exe-link exact equality with launcher node provenance absent');
+  assert(/exeCanon !== nodeCanon/.test(srcText), 'canonical exe equality with launcher node provenance absent');
+  assert(/realpathSync\(exeTarget\)/.test(srcText), 'exe canonicalization absent — PC-R3 open');
   // 3. controlled absence verified against the LIVE process environ, names anchored in the launcher artifact
   assert(/controlledKeysPresentInSpawnEnv/.test(srcText) && /controlledPresentLive/.test(srcText), 'runtime controlled-absence verification absent');
-  assert(/controlled keys present in the LIVE process environment/.test(srcText), 'live-presence refusal wording absent');
+  assert(/controlled keys present in the exec-time environment/.test(srcText), 'exec-time presence refusal wording absent');
   // 4. positive construction markers enforced
   assert(/NEXT_TELEMETRY_DISABLED !== '1'/.test(srcText), 'telemetry-marker positive enforcement absent');
+  assert(/controlledKeysAbsentInExecEnvironment/.test(srcText), 'honest exec-time field naming absent — PC-R1 open');
+  assert(/posix-cwd-canonical-exact-equality/.test(srcText), 'cwd canonicalization absent — PC-R3 open');
+  assert(/cwdIsMutableCurrentState/.test(srcText), 'cwd mutability honesty absent — PC-R4 open');
+  assert(/GIT_CONFIG_NOSYSTEM/.test(srcText), 'measurement environment scrubbing absent — PC-R2 open');
+  assert(/rev-parse', '--absolute-git-dir'/.test(srcText), 'repository identity verification absent — WIT-R1c open');
   assert(/missingSetEnv/.test(srcText), 'set-env continuity verification absent');
   // 5. cmdline token parsing must be win32-scoped only — the posix branch must not depend on it
   const posixBranch = srcText.slice(srcText.indexOf('posix-exe-environ-corroboration'));
@@ -558,7 +565,6 @@ control('EA-C29', 'POSIX-CMDLINE-GAP: posix identity corroboration is self-renam
   assert(/environ content never recorded/.test(srcText), 'secrets-discipline note absent — verify environ values are never emitted');
   // 9. posix checkout anchoring is cwd exact-equality, not cmdline substring
   assert(/readlinkSync\(`\/proc\/\$\{socketOwnerPid\}\/cwd`\)/.test(srcText), 'posix cwd measurement absent');
-  assert(/posix-cwd-exact-equality/.test(srcText), 'cwd exact-equality method absent');
   // 10. liveCmdline hoisted but only consumed in win32 paths
   const posixAnchor = srcText.slice(srcText.indexOf('posix: cmdline anchoring is impossible'), srcText.indexOf('residual-3'));
   assert(!/liveCmdline/.test(posixAnchor), 'posix anchoring depends on liveCmdline — self-rename gap open');

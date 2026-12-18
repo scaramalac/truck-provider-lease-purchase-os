@@ -688,6 +688,84 @@ control('FM-C39', 'WIT-F2/F3 static: checkout-clean witness enumerates exact dot
   assert(/dirty\.length === 0 && dotenvResidue\.length === 0/.test(srcJ), 'witness truth value does not conjoin status-clean with dotenv absence');
 });
 
+// ---------- WIT-R1/R3 live attack-vector regression controls (arman residuals) ----------
+// these execute the actual shipped witness logic against fixture repositories under
+// arman's exact reproduction environments — the attack vectors are permanent fixtures.
+
+function buildFixtureRepoWithHarness(dir) {
+  const sub = path.join(dir, 'lane-evidence/atlas/uat-execution/harness');
+  fs.mkdirSync(sub, { recursive: true });
+  fs.copyFileSync(path.join(HARNESS, 'freeze-journal.mjs'), path.join(sub, 'freeze-journal.mjs'));
+  const git = process.platform === 'win32' ? 'C:/Program Files/Git/cmd/git.exe' : '/usr/bin/git';
+  const g = (args, opts = {}) => spawnSync(git, ['-C', dir, ...args], { encoding: 'utf8', ...opts });
+  g(['init', '-q', '.']);
+  g(['config', 'user.email', 't@t']); g(['config', 'user.name', 't']);
+  fs.writeFileSync(path.join(dir, 'tracked.txt'), 'x');
+  g(['add', 'tracked.txt']); g(['commit', '-qm', 'init']);
+  const head = g(['rev-parse', 'HEAD']).stdout.trim();
+  return { g, head };
+}
+
+control('FM-C40', 'WIT-R1a live: GIT_CONFIG untracked-suppression attack cannot hide residue from the witness', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'witr1a-'));
+  const { head } = buildFixtureRepoWithHarness(dir);
+  fs.writeFileSync(path.join(dir, 'residue.txt'), 'residue');
+  const J = path.join(dir, 'lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs');
+  const jf = path.join(dir, 'j.json');
+  spawnSync(process.execPath, [J, 'init', '--file', jf, '--pin', head, '--db', 'testdb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111'], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [J, 'witness', '--file', jf, '--kind', 'checkout-clean', '--git', process.platform === 'win32' ? 'C:/Program Files/Git/cmd/git.exe' : '/usr/bin/git'], {
+    encoding: 'utf8',
+    env: { ...process.env, GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'status.showUntrackedFiles', GIT_CONFIG_VALUE_0: 'no' }
+  });
+  const entries = JSON.parse(fs.readFileSync(jf, 'utf8')).entries;
+  const w = entries[entries.length - 1];
+  assert(w.value === false, `suppression attack hid residue — witness true with residue present (arman R1a vector open): ${r.stderr.slice(0, 150)}`);
+  assert(w.witness.observed.dirtyFileCount > 0, 'residue invisible in measurement');
+  const menv = w.witness.observed.measurementEnvironment;
+  assert(menv && menv.GIT_CONFIG_NOSYSTEM === '1', 'measurement environment not recorded/scrubbed');
+  assert(!Object.keys(menv).some((k) => k.startsWith('GIT_DIR') || k === 'GIT_CONFIG_COUNT'), 'hostile git env keys leaked into measurement env');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+control('FM-C41', 'WIT-R1b live: GIT_CONFIG autocrlf fabrication cannot green-shape the witness', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'witr1b-'));
+  const { g, head } = buildFixtureRepoWithHarness(dir);
+  g(['config', 'core.autocrlf', 'false']);
+  const J = path.join(dir, 'lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs');
+  const jf = path.join(dir, 'j.json');
+  spawnSync(process.execPath, [J, 'init', '--file', jf, '--pin', head, '--db', 'testdb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111'], { encoding: 'utf8' });
+  spawnSync(process.execPath, [J, 'witness', '--file', jf, '--kind', 'autocrlf-input', '--git', process.platform === 'win32' ? 'C:/Program Files/Git/cmd/git.exe' : '/usr/bin/git'], {
+    encoding: 'utf8',
+    env: { ...process.env, GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'core.autocrlf', GIT_CONFIG_VALUE_0: 'input' }
+  });
+  const entries = JSON.parse(fs.readFileSync(jf, 'utf8')).entries;
+  const w = entries[entries.length - 1];
+  assert(w.witness.observed.configValue === 'false', `fabricated config accepted — real local value not measured: ${w.witness.observed.configValue}`);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+control('FM-C42', 'WIT-R3 live: checkout-clean witnesses false when HEAD differs from journal pin', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'witr3-'));
+  const { head } = buildFixtureRepoWithHarness(dir);
+  const J = path.join(dir, 'lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs');
+  const jf = path.join(dir, 'j.json');
+  spawnSync(process.execPath, [J, 'init', '--file', jf, '--pin', '0000000000000000000000000000000000000000', '--db', 'testdb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111'], { encoding: 'utf8' });
+  spawnSync(process.execPath, [J, 'witness', '--file', jf, '--kind', 'checkout-clean', '--git', process.platform === 'win32' ? 'C:/Program Files/Git/cmd/git.exe' : '/usr/bin/git'], { encoding: 'utf8' });
+  const entries = JSON.parse(fs.readFileSync(jf, 'utf8')).entries;
+  const w = entries[entries.length - 1];
+  assert(w.value === false, 'pin-mismatched HEAD witnessed clean — WIT-R3 open');
+  assert(w.witness.observed.headBindsToPin === false, 'pin binding not measured');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+control('FM-C43', 'WIT-R4 static: non-whitelisted ignored residue witnesses false — exact-worktree doctrine', () => {
+  const srcJ = fs.readFileSync(path.join(HARNESS, 'freeze-journal.mjs'), 'utf8');
+  assert(/nonWhitelistedResidue\.length === 0/.test(srcJ), 'non-whitelisted residue not conjoined into witness truth — WIT-R4 open');
+  assert(/residueWhitelist/.test(srcJ), 'whitelist not recorded as evidence');
+  assert(/--untracked-files=all/.test(srcJ), 'untracked behavior not explicit on command line');
+  assert(/verifyRepoIdentity/.test(srcJ), 'repository identity verification absent — WIT-R1c open');
+});
+
 
 const passed = results.filter((r) => r.pass).length;
 console.log(`\n${passed}/${results.length} controls pass`);

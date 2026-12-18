@@ -70,7 +70,34 @@ if (!path.isAbsolute(args.git) && !/^[A-Za-z]:[\/]/.test(args.git)) die('--git m
 if (!fs.existsSync(args.git)) die(`--git '${args.git}' does not exist`);
 const gitExe = args.git;
 const gitProvenance = { path: gitExe, sha256: crypto.createHash('sha256').update(fs.readFileSync(args.git)).digest('hex') };
-const gitr = spawnSync(gitExe, ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 15000 });
+
+// WIT-R1/PC-R2: explicit executable is necessary but not sufficient — the measurement
+// environment is whitelist-constructed. inherited GIT_DIR would redirect the pin
+// measurement to a foreign repository (arman's exact reproduction); inherited
+// GIT_CONFIG_* would make semantics mutable. neither exists in this env by construction.
+function gitMeasurementEnv() {
+  const env = {};
+  for (const key of ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR']) {
+    if (process.env[key]) env[key] = process.env[key];
+  }
+  env.GIT_CONFIG_NOSYSTEM = '1';
+  env.GIT_CONFIG_GLOBAL = '/dev/null';
+  env.GIT_CONFIG_SYSTEM = '/dev/null';
+  env.LC_ALL = 'C';
+  return env;
+}
+const menv = gitMeasurementEnv();
+// repository identity: successful rev-parse output never proves the measurement
+// targeted this checkout — resolve the measured git-dir and require it inside REPO.
+{
+  const gd = spawnSync(gitExe, ['-C', REPO, 'rev-parse', '--absolute-git-dir'], { encoding: 'utf8', timeout: 15000, env: menv });
+  if (gd.status !== 0) die(`git-dir resolution failed: ${(gd.stderr || '').slice(0, 150)}`);
+  const realGit = fs.realpathSync(gd.stdout.trim());
+  const realRepo = fs.realpathSync(REPO);
+  const inside = realGit === path.join(realRepo, '.git') || realGit.startsWith(path.join(realRepo, '.git') + path.sep);
+  if (!inside) die(`measured git-dir '${realGit}' is not this checkout's repository — repository substitution refused (WIT-R1c)`);
+}
+const gitr = spawnSync(gitExe, ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 15000, env: menv });
 if (gitr.status !== 0) die(`git rev-parse HEAD failed: ${(gitr.stderr || '').slice(0, 150)}`);
 const commit = gitr.stdout.trim();
 if (commit !== args.pin) die(`checkout commit ${commit} != pin ${args.pin} — the launcher spawns exact-pin servers only`);
@@ -87,14 +114,18 @@ try { buildId = fs.readFileSync(path.join(REPO, '.next', 'BUILD_ID'), 'utf8').tr
 // construction. measured before the probes even run — precondition-first: refuse
 // fast, never spend evidence-gathering work on a run that is void by construction.
 const DOTENV_LOADABLE = ['.env', '.env.local', '.env.production', '.env.production.local'];
-const dotenvResidue = DOTENV_LOADABLE.filter((f) => fs.existsSync(path.join(REPO, f)));
-const dotenvResidueEvidence = {};
-for (const f of dotenvResidue) {
-  const st = fs.statSync(path.join(REPO, f));
-  dotenvResidueEvidence[f] = { sizeBytes: st.size, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(REPO, f))).digest('hex') };
+function enumerateDotenvResidue() {
+  const residue = DOTENV_LOADABLE.filter((f) => fs.existsSync(path.join(REPO, f)));
+  const evidence = {};
+  for (const f of residue) {
+    const st = fs.statSync(path.join(REPO, f));
+    evidence[f] = { sizeBytes: st.size, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(REPO, f))).digest('hex') };
+  }
+  return { residue, evidence, measuredAt: new Date().toISOString() };
 }
-if (dotenvResidue.length > 0) {
-  die(`dotenv-loadable residue present in worktree root: ${dotenvResidue.join(', ')} — Next startup would load these behind the controlled spawn-env, defeating credential absence by construction (WIT-F3). remove the files and re-run; the launcher never spawns into this state`);
+const precondition = enumerateDotenvResidue();
+if (precondition.residue.length > 0) {
+  die(`dotenv-loadable residue present in worktree root: ${precondition.residue.join(', ')} — Next startup would load these behind the controlled spawn-env, defeating credential absence by construction (WIT-F3). remove the files and re-run; the launcher never spawns into this state`);
 }
 // the pin-tree product probe spawns its own throwaway servers with controlled
 // credentials present and verifies fail-closed startup — this is real probe
@@ -172,6 +203,15 @@ const nextBin = path.join(REPO, 'node_modules', 'next', 'dist', 'bin', 'next');
 if (!fs.existsSync(nextBin)) die('next binary not resolvable — build incomplete');
 fs.mkdirSync(path.dirname(path.resolve(args['server-log'])), { recursive: true });
 const logFd = fs.openSync(args['server-log'], 'a');
+// WIT-R2: the early precondition cannot cover the probe-phase window — residue can
+// appear after it and before next start reads dotenv. re-enumerate IMMEDIATELY before
+// spawn; the artifact records this measurement's actual timestamp, never a false
+// at-spawn claim. the residual sub-second window between measurement and exec is
+// inherent to any pre-measurement and is honestly bounded in the artifact semantics.
+const preSpawn = enumerateDotenvResidue();
+if (preSpawn.residue.length > 0) {
+  die(`dotenv-loadable residue appeared before spawn: ${preSpawn.residue.join(', ')} — mutation during the probe window voids the run; the launcher never spawns into this state (WIT-R2)`);
+}
 const child = spawn(process.execPath, [nextBin, 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
   cwd: REPO, env: spawnEnv, detached: true, stdio: ['ignore', logFd, logFd]
 });
@@ -226,9 +266,10 @@ const artifact = {
   negativeStartupProbes: negativeProbes,
   dotenvLoadableAbsenceVerified: {
     checkedSet: DOTENV_LOADABLE,
-    residueFound: dotenvResidue,
-    residueEvidence: dotenvResidueEvidence,
-    absentAtSpawnTime: dotenvResidue.length === 0,
+    preconditionMeasurement: { measuredAt: precondition.measuredAt, residueFound: precondition.residue, residueEvidence: precondition.evidence },
+    immediatePreSpawnMeasurement: { measuredAt: preSpawn.measuredAt, residueFound: preSpawn.residue, residueEvidence: preSpawn.evidence },
+    absentAtImmediatePreSpawnMeasurement: preSpawn.residue.length === 0,
+    semantics: 'absence measured at the recorded pre-spawn timestamp — never an at-spawn or at-startup claim. the residual window between measurement and execve is inherent to pre-measurement; the benign-accident class (pre-existing residue) is fully closed because residue cannot appear within that window without operator action',
     mechanism: 'Next production startup statically dotenv-loads the project root after spawn — absence of the exact loadable set closes the framework-level reintroduction path that spawn-env construction alone cannot cover (WIT-F3)'
   },
   toolProvenance: { git: gitProvenance, node: process.execPath, nodeVersion: process.version }

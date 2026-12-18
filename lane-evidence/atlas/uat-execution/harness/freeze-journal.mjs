@@ -116,6 +116,42 @@ function explicitGitExe() {
   return { path: g, sha256 };
 }
 
+// WIT-R1/PC-R2: executable identity is necessary but not sufficient — the measurement
+// ENVIRONMENT must be explicit too. inherited GIT_CONFIG_* can suppress untracked
+// residue or fabricate config values; inherited GIT_DIR redirects measurement to a
+// foreign repository; ambient global/system config alters certification semantics.
+// this environment is whitelist-constructed: every inherited GIT_*/LD_*/locale variable
+// is absent by construction, host config channels are explicitly disabled, output is
+// deterministic. recorded in evidence (values only — no secrets exist in this set).
+function gitMeasurementEnv() {
+  const env = {};
+  for (const key of ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR']) {
+    if (process.env[key]) env[key] = process.env[key];
+  }
+  // HOME/USERPROFILE/XDG_CONFIG_HOME deliberately absent — global config undiscoverable.
+  // explicit belt-and-braces disables regardless:
+  env.GIT_CONFIG_NOSYSTEM = '1';
+  env.GIT_CONFIG_GLOBAL = '/dev/null'; // git ≥2.32: special-cased as no-file on every platform
+  env.GIT_CONFIG_SYSTEM = '/dev/null';
+  env.LC_ALL = 'C';
+  return env;
+}
+
+// repository-identity verification: successful output alone never proves the measurement
+// targeted the intended checkout — GIT_DIR redirection is exactly the class this closes.
+// resolves the measured git-dir and requires it inside the intended REPO.
+function verifyRepoIdentity(gitExe, REPO) {
+  const r = spawnSync(gitExe.path, ['-C', REPO, 'rev-parse', '--absolute-git-dir'], { encoding: 'utf8', timeout: 15000, env: gitMeasurementEnv() });
+  if (r.status !== 0) die(`git-dir resolution failed: ${(r.stderr || '').slice(0, 150)}`);
+  const gitDir = (r.stdout || '').trim();
+  let realGit, realRepo;
+  try { realGit = fs.realpathSync(gitDir); } catch { die(`measured git-dir '${gitDir}' unresolvable — repository identity unverifiable, fail closed`); }
+  try { realRepo = fs.realpathSync(REPO); } catch { die(`intended checkout '${REPO}' unresolvable`); }
+  const inside = realGit === path.join(realRepo, '.git') || realGit.startsWith(path.join(realRepo, '.git') + path.sep);
+  if (!inside) die(`measured git-dir '${realGit}' is not the intended checkout's repository '${realRepo}' — repository substitution refused (WIT-R1c)`);
+  return { gitDirResolved: realGit };
+}
+
 const args = parseArgs(process.argv.slice(2));
 const command = args._[0];
 if (!command || !['init', 'mark', 'fact', 'witness', 'verify'].includes(command)) die('usage: freeze-journal.mjs <init|mark|fact|witness|verify> --file <path> [options]');
@@ -222,10 +258,17 @@ if (command === 'witness') {
   const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
   if (kind === 'checkout-clean') {
     const gitExe = explicitGitExe();
-    const r = spawnSync(gitExe.path, ['-C', REPO, 'status', '--porcelain'], { encoding: 'utf8', timeout: 30000 });
+    const menv = gitMeasurementEnv();
+    const repoIdentity = verifyRepoIdentity(gitExe, REPO);
+    // measurement-critical behavior explicit on the command line — never config-dependent
+    const r = spawnSync(gitExe.path, ['-C', REPO, 'status', '--porcelain', '--untracked-files=all'], { encoding: 'utf8', timeout: 30000, env: menv });
     if (r.status !== 0) die(`git status failed: ${(r.stderr || '').slice(0, 150)}`);
     const dirty = (r.stdout || '').split('\n').filter(Boolean);
-    const head = spawnSync(gitExe.path, ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 30000 });
+    const head = spawnSync(gitExe.path, ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 30000, env: menv });
+    const headSha = (head.stdout || '').trim();
+    // WIT-R3: cleanliness is certified AT THE PIN CHECKOUT — a witness whose HEAD
+    // differs from the journal pin witnesses false, never merely records the mismatch.
+    const headBindsToPin = headSha === journal.pin;
     // WIT-F2/F3: status-clean is not exact-worktree clean — pin ignore rules hide
     // residue, and Next production startup statically dotenv-loads the project root.
     // the exact loadable set for production mode (.env, .env.local, .env.production,
@@ -234,19 +277,31 @@ if (command === 'witness') {
     // filesystem enumeration (stronger than git semantics — no ignore-rule dependence).
     const DOTENV_LOADABLE = ['.env', '.env.local', '.env.production', '.env.production.local'];
     const dotenvResidue = DOTENV_LOADABLE.filter((f) => fs.existsSync(path.join(REPO, f)));
-    // honest inventory of ignored/untracked residue for the record (never a pass/fail
-    // shortcut — the gate is the dotenv set plus status-clean, the inventory is evidence)
-    const ignoredEnum = spawnSync(gitExe.path, ['-C', REPO, 'ls-files', '--others', '--ignored', '--exclude-standard'], { encoding: 'utf8', timeout: 30000 });
+    // WIT-R4: exact-worktree means zero residue beyond an explicit operational whitelist —
+    // ignored files outside the whitelist witness FALSE, not merely inventory. whitelist
+    // rationale: node_modules/.next are build-mandatory operational residue; scratch is
+    // the canonical operator-output location. the whitelist itself is recorded evidence,
+    // operator-overridable only by explicit visible parameter, never by ambient state.
+    const RESIDUE_WHITELIST = (args['residue-whitelist'] ? args['residue-whitelist'].split(',') : ['node_modules/', '.next/', 'scratch/']).map((p) => p.replace(/\\/g, '/').replace(/\/*$/, '') + '/');
+    // git ls-files emits posix-separator paths on every platform — compare in that form
+    const whitelisted = (rel) => RESIDUE_WHITELIST.some((w) => rel === w.replace(/\/$/, '') || rel.startsWith(w));
+    const ignoredEnum = spawnSync(gitExe.path, ['-C', REPO, 'ls-files', '--others', '--ignored', '--exclude-standard'], { encoding: 'utf8', timeout: 30000, env: menv });
     const ignoredFiles = (ignoredEnum.stdout || '').split('\n').filter(Boolean);
-    const clean = dirty.length === 0 && dotenvResidue.length === 0;
+    const nonWhitelistedResidue = ignoredFiles.filter((f) => !whitelisted(f));
+    const clean = dirty.length === 0 && dotenvResidue.length === 0 && headBindsToPin && nonWhitelistedResidue.length === 0;
     appendEntry('checkoutCleanAtStart', clean, {
       type: 'machine',
       kind,
-      command: 'git status --porcelain + exact dotenv-loadable absence enumeration',
+      command: 'git status --porcelain --untracked-files=all (explicit measurement env) + exact dotenv-loadable absence enumeration + pin-bound HEAD + whitelist-bounded residue',
       observed: {
-        dirtyFileCount: dirty.length, headSha: (head.stdout || '').trim(), dirtyFiles: dirty.slice(0, 20),
+        dirtyFileCount: dirty.length, headSha, dirtyFiles: dirty.slice(0, 20),
+        headBindsToPin, journalPin: journal.pin,
         dotenvLoadableResidue: dotenvResidue,
-        ignoredResidueInventoryCount: ignoredFiles.length, ignoredResidueInventory: ignoredFiles.slice(0, 50),
+        ignoredResidueInventoryCount: ignoredFiles.length,
+        nonWhitelistedResidueCount: nonWhitelistedResidue.length, nonWhitelistedResidue: nonWhitelistedResidue.slice(0, 50),
+        residueWhitelist: RESIDUE_WHITELIST,
+        repoIdentity,
+        measurementEnvironment: menv,
         gitExecutable: gitExe
       }
     });
@@ -341,10 +396,15 @@ ${scan.stderr || ''}`;
     // every tracked text file in the checkout (config is necessary but not
     // sufficient — a tree checked out under a different config keeps its CRLF).
     const gitExe = explicitGitExe();
-    const cfg = spawnSync(gitExe.path, ['-C', REPO, 'config', 'core.autocrlf'], { encoding: 'utf8', timeout: 30000 });
+    const menv = gitMeasurementEnv();
+    const repoIdentity = verifyRepoIdentity(gitExe, REPO);
+    // --local scope explicit: the witness measures how THIS checkout was configured,
+    // never host-global leakage; combined with the scrubbed measurement environment
+    // effective == local by construction. GIT_CONFIG_* fabrication impossible (WIT-R1b).
+    const cfg = spawnSync(gitExe.path, ['-C', REPO, 'config', '--local', 'core.autocrlf'], { encoding: 'utf8', timeout: 30000, env: menv });
     if (cfg.status !== 0 && cfg.status !== 1) die(`git config read failed: ${(cfg.stderr || '').slice(0, 150)}`);
     const configValue = (cfg.stdout || '').trim() || 'unset';
-    const ls = spawnSync(gitExe.path, ['-C', REPO, 'ls-files'], { encoding: 'utf8', timeout: 60000 });
+    const ls = spawnSync(gitExe.path, ['-C', REPO, 'ls-files'], { encoding: 'utf8', timeout: 60000, env: menv });
     if (ls.status !== 0) die(`git ls-files failed: ${(ls.stderr || '').slice(0, 150)}`);
     const tracked = (ls.stdout || '').split('\n').filter(Boolean);
     const crFiles = [];
@@ -368,7 +428,7 @@ ${scan.stderr || ''}`;
       type: 'machine',
       kind,
       command: 'git config core.autocrlf + tracked-file CR-byte scan',
-      observed: { configValue, platform: process.platform, trackedFileCount: tracked.length, scannedTextFiles: scannedFiles, binarySkipped, crContaminatedFiles: crFiles.slice(0, 20), gitExecutable: gitExe }
+      observed: { configValue, configScope: 'local-explicit', platform: process.platform, trackedFileCount: tracked.length, scannedTextFiles: scannedFiles, binarySkipped, crContaminatedFiles: crFiles.slice(0, 20), repoIdentity, measurementEnvironment: menv, gitExecutable: gitExe }
     });
     if (!pass) console.error('WARNING: autocrlf verification FAILED — witness recorded honestly; pin restriction makes this evidence non-certifying');
   } else if (kind === 'harness-contract') {
@@ -377,12 +437,14 @@ ${scan.stderr || ''}`;
     // fail-closed at member production — mid-run mutation or introduction of any
     // harness file voids the run instead of passing silently.
     const gitExeHc = explicitGitExe();
+    const menvHc = gitMeasurementEnv();
+    const repoIdentityHc = verifyRepoIdentity(gitExeHc, REPO);
     const harnessDir = path.join(REPO, 'lane-evidence/atlas/uat-execution/harness');
     const files = {};
     for (const f of fs.readdirSync(harnessDir).filter((x) => x.endsWith('.mjs') || x.endsWith('.sh')).sort()) {
       const rel = `lane-evidence/atlas/uat-execution/harness/${f}`;
       const workingHash = sha256(fs.readFileSync(path.join(harnessDir, f)));
-      const blob = spawnSync(gitExeHc.path, ['-C', REPO, 'show', `${journal.pin}:${rel}`], { encoding: 'buffer', timeout: 30000, maxBuffer: 16 * 1024 * 1024 });
+      const blob = spawnSync(gitExeHc.path, ['-C', REPO, 'show', `${journal.pin}:${rel}`], { encoding: 'buffer', timeout: 30000, maxBuffer: 16 * 1024 * 1024, env: menvHc });
       let provenance;
       if (blob.status === 0) {
         const blobHash = sha256(Buffer.isBuffer(blob.stdout) ? blob.stdout : Buffer.from(blob.stdout || ''));
@@ -393,7 +455,7 @@ ${scan.stderr || ''}`;
       files[rel] = { sha256: workingHash, provenance };
     }
     const divergent = Object.entries(files).filter(([, v]) => v.provenance !== 'pin-tree-exact').map(([k]) => k);
-    appendEntry('harnessContract', { fileCount: Object.keys(files).length, files, divergentFromPin: divergent, gitExecutable: gitExeHc }, {
+    appendEntry('harnessContract', { fileCount: Object.keys(files).length, files, divergentFromPin: divergent, gitExecutable: gitExeHc, repoIdentity: repoIdentityHc }, {
       type: 'machine',
       kind,
       command: 'sha256 of every harness file + git show <pin>:<path> provenance classification',

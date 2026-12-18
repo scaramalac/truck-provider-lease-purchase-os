@@ -92,7 +92,7 @@ let getconfProvenance = null;
 if (process.platform !== 'win32') {
   if (!args.getconf) die('--getconf is required on this platform — clock-tick units are measured, never assumed (PX-F2)');
   getconfProvenance = explicitExe(args.getconf, 'getconf');
-  const gr = spawnSync(args.getconf, ['CLK_TCK'], { encoding: 'utf8', timeout: 10000 });
+  const gr = spawnSync(args.getconf, ['CLK_TCK'], { encoding: 'utf8', timeout: 10000, env: measurementEnv() });
   clkTck = Number((gr.stdout || '').trim());
   if (gr.status !== 0 || !Number.isInteger(clkTck) || clkTck <= 0 || clkTck > 100000) die(`getconf CLK_TCK measurement failed or implausible ('${(gr.stdout || '').trim()}') — creation-time units unmeasurable, fail closed`);
 }
@@ -103,7 +103,34 @@ if (fs.existsSync(args.out)) die(`output '${args.out}' already exists — attest
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 
 // ---------- exact-pin verification with the explicit git ----------
-const gitr = spawnSync(args.git, ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 15000 });
+// PC-R2/WIT-R1: explicit executable identity is necessary but not sufficient — every
+// measurement tool runs under a whitelist-constructed environment. inherited GIT_DIR
+// redirects repository measurement; GIT_CONFIG_* mutates git semantics; LD_*/locale
+// variables mutate tool loading and output formats on posix. none exist here by
+// construction.
+function measurementEnv() {
+  const env = {};
+  for (const key of ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR']) {
+    if (process.env[key]) env[key] = process.env[key];
+  }
+  env.GIT_CONFIG_NOSYSTEM = '1';
+  env.GIT_CONFIG_GLOBAL = '/dev/null';
+  env.GIT_CONFIG_SYSTEM = '/dev/null';
+  env.LC_ALL = 'C';
+  return env;
+}
+const MEASUREMENT_ENV = measurementEnv();
+// repository identity: successful output never proves the measurement targeted this
+// checkout — resolve the measured git-dir, require it inside REPO (WIT-R1c).
+{
+  const gd = spawnSync(args.git, ['-C', REPO, 'rev-parse', '--absolute-git-dir'], { encoding: 'utf8', timeout: 15000, env: MEASUREMENT_ENV });
+  if (gd.status !== 0) die(`git-dir resolution failed: ${(gd.stderr || '').slice(0, 150)}`);
+  let realGit, realRepo;
+  try { realGit = fs.realpathSync(gd.stdout.trim()); realRepo = fs.realpathSync(REPO); } catch (e) { die(`repository identity resolution failed: ${e.message}`); }
+  const inside = realGit === path.join(realRepo, '.git') || realGit.startsWith(path.join(realRepo, '.git') + path.sep);
+  if (!inside) die(`measured git-dir '${realGit}' is not this checkout's repository — repository substitution refused (WIT-R1c)`);
+}
+const gitr = spawnSync(args.git, ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 15000, env: MEASUREMENT_ENV });
 if (gitr.status !== 0) die(`git rev-parse HEAD failed: ${(gitr.stderr || '').slice(0, 150)}`);
 const commit = gitr.stdout.trim();
 if (commit !== args.pin) die(`checkout commit ${commit} != pin ${args.pin} — attestation is exact-pin evidence only`);
@@ -246,7 +273,7 @@ function windowsSocketOwnerPid(port, host) {
   return Number.isInteger(pid) && pid > 0 ? pid : null;
 }
 function posixSocketOwnerPid(port, exactHost) {
-  const r = spawnSync(args.ss, ['-ltnp', `sport = :${port}`], { encoding: 'utf8', timeout: 15000 });
+  const r = spawnSync(args.ss, ['-ltnp', `sport = :${port}`], { encoding: 'utf8', timeout: 15000, env: measurementEnv() });
   if (r.status !== 0) return null;
   // exact-tuple binding (CTO v6 canon, PD-1 repair): the listener's local address
   // must be exactly the attested host. `ss sport = :port` matches listeners on ANY
@@ -349,8 +376,15 @@ if (process.platform === 'win32') {
   try { exeTarget = fs.readlinkSync(`/proc/${socketOwnerPid}/exe`); } catch { die(`socket-owning pid ${socketOwnerPid} /proc exe link unreadable — corroboration incomplete, fail closed`); }
   const expectedNode = launcher.toolProvenance && launcher.toolProvenance.node;
   if (!expectedNode) die('launcher artifact carries no toolProvenance.node — posix exe-link corroboration has no provenance anchor, refused');
-  if (exeTarget !== expectedNode) {
-    die(`socket-owning pid ${socketOwnerPid} executable '${exeTarget}' is not the launcher-recorded node '${expectedNode}' — process executable identity mismatch refused`);
+  if (exeTarget.endsWith(' (deleted)')) die(`socket-owning pid ${socketOwnerPid} executable is deleted-replaced — binary substitution surface, refused unconditionally`);
+  // PC-R3: /proc/pid/exe is a fully-resolved target while process.execPath may be a
+  // symlink spelling of the same file. canonicalize both sides — exact equality of
+  // canonical paths, never host-specific spelling dependence.
+  let exeCanon, nodeCanon;
+  try { exeCanon = fs.realpathSync(exeTarget); } catch { die(`exe target '${exeTarget}' unresolvable — canonical identity unmeasurable, fail closed`); }
+  try { nodeCanon = fs.realpathSync(expectedNode); } catch { die(`launcher-recorded node '${expectedNode}' unresolvable — provenance anchor broken, fail closed`); }
+  if (exeCanon !== nodeCanon) {
+    die(`socket-owning pid ${socketOwnerPid} executable '${exeCanon}' is not the launcher-recorded node '${nodeCanon}' — process executable identity mismatch refused`);
   }
   let environRaw;
   try { environRaw = fs.readFileSync(`/proc/${socketOwnerPid}/environ`); } catch { die(`socket-owning pid ${socketOwnerPid} /proc environ unreadable — runtime controlled-absence unmeasurable, fail closed`); }
@@ -365,7 +399,7 @@ if (process.platform === 'win32') {
   if (controlledNames.length === 0) die('launcher artifact carries no controlled-keys presence map — runtime absence verification unanchored, refused');
   const controlledPresentLive = controlledNames.filter((k) => Object.prototype.hasOwnProperty.call(envPairs, k));
   if (controlledPresentLive.length > 0) {
-    die(`controlled keys present in the LIVE process environment: ${controlledPresentLive.join(', ')} — runtime measurement contradicts controlled absence, refused unconditionally`);
+    die(`controlled keys present in the exec-time environment of the socket-owning process: ${controlledPresentLive.join(', ')} — the process was exec-ed with controlled credentials regardless of construction claims, refused unconditionally`);
   }
   if (envPairs.NEXT_TELEMETRY_DISABLED !== '1') {
     die('live process environ lacks NEXT_TELEMETRY_DISABLED=1 — the launcher-construction positive marker is absent; this process environment was not built by the launcher, refused');
@@ -379,11 +413,12 @@ if (process.platform === 'win32') {
   try { comm = fs.readFileSync(`/proc/${socketOwnerPid}/comm`, 'utf8').trim(); } catch { /* informational only */ }
   processIdentityEvidence = {
     method: 'posix-exe-environ-corroboration',
-    exeLinkBindsLauncherNode: true,
-    controlledKeysAbsentInLiveProcess: true,
-    telemetryMarkerPresent: true,
-    operatorSetEnvKeysPresentLive: setEnvKeys,
+    exeLinkBindsLauncherNodeCanonical: true,
+    controlledKeysAbsentInExecEnvironment: true,
+    telemetryMarkerPresentInExecEnvironment: true,
+    operatorSetEnvKeysPresentInExecEnvironment: setEnvKeys,
     commObserved: comm,
+    semantics: 'proc_pid_environ(5): /proc/pid/environ is the INITIAL exec-time environment — post-exec mutation is not reflected here and this measurement never claims otherwise. it corroborates that the process was EXEC-ed with the launcher-constructed environment. post-exec dotenv reintroduction is closed by the independent launcher dotenv gate (WIT-F3 immediate pre-spawn measurement), not by this measurement',
     note: 'environ content never recorded — presence/absence booleans only; the self-rename cannot touch the exec-time environ region'
   };
 }
@@ -417,9 +452,17 @@ if (process.platform === 'win32') {
   // stronger measurement: exact path identity, no substring/boundary reasoning at all.
   let cwdTarget;
   try { cwdTarget = fs.readlinkSync(`/proc/${socketOwnerPid}/cwd`); } catch { die(`socket-owning pid ${socketOwnerPid} /proc cwd link unreadable — checkout anchoring unmeasurable, fail closed`); }
-  const repoNorm = normalize(REPO).replace(/[\\/]+$/, '');
-  anchored = normalize(cwdTarget).replace(/[\\/]+$/, '') === repoNorm;
-  checkoutAnchorMethod = 'posix-cwd-exact-equality';
+  // PC-R3: canonicalize both sides — symlink spellings never cause false inequality.
+  // PC-R4 honesty: cwd is current mutable process state, not immutable spawn provenance;
+  // for the accident-proofing threat model it is a strong corroborator (nothing in the
+  // benign-confusion class chdirs a next server), while the PRIMARY identity anchor
+  // remains exact socket-owner pid + creation-time binding + launcher provenance.
+  let cwdCanon, repoCanon;
+  try { cwdCanon = fs.realpathSync(cwdTarget); } catch { die(`cwd target '${cwdTarget}' unresolvable — fail closed`); }
+  try { repoCanon = fs.realpathSync(REPO); } catch { die(`checkout '${REPO}' unresolvable — fail closed`); }
+  anchored = normalize(cwdCanon).replace(/[\\/]+$/, '') === normalize(repoCanon).replace(/[\\/]+$/, '');
+  checkoutAnchorMethod = 'posix-cwd-canonical-exact-equality';
+  processIdentityEvidence.cwdIsMutableCurrentState = true;
   if (!anchored) processIdentityEvidence.cwdObserved = cwdTarget;
 }
 if (!anchored) {
