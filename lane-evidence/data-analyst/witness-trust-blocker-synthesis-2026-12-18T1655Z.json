@@ -1,0 +1,86 @@
+{
+  "schema": "data-analyst/witness-trust-blocker-synthesis/v1",
+  "generatedAtUtc": "2026-12-18T1655Z",
+  "analysisPin": "6d291f0043f57fa98f964d3770dd00954441bc1d",
+  "publicationTimeCanonTip": "71ba7a3b3d6d3ea00f0ff8b9a3e70b71adb99fd3",
+  "posixRound2Closure": {
+    "armanFixtureRereview": {
+      "commit": "d5a9ca03",
+      "verdict": "SCOPED PASS",
+      "probes": "13/13 on the two repaired dimensions (PX-F1-R1 invisible-pid rows, PX-F4 case-sensitivity)",
+      "scope": "fixture-level on exact bytes; live Linux cycle separate"
+    },
+    "finalBytes": "8f685c34",
+    "viktorCycle61": "fixture PASS absorbed; live Linux cycle pending at analysis pin"
+  },
+  "witnessTrustCriticalInput": {
+    "commits": [
+      "c960a65d",
+      "6d291f00"
+    ],
+    "artifact": "lane-evidence/arman/witness-git-trust-and-dotenv-critical-input-2026-12-18.md",
+    "findings": {
+      "WIT-F1": "freeze-journal witnesses resolve ambient PATH git; fake-git probe flipped checkoutCleanAtStart/autocrlf witness values while the journal hash chain remained intact - witness executables are not machinery-pinned",
+      "WIT-F2": "git status clean is not exact-worktree clean: ignored *.log residue is invisible to the witness, so status-clean certification is compatible with undeclared worktree content",
+      "WIT-F3": "CRITICAL - pin .gitignore ignores .env/.env.*; Next 16.5.1 next start loads @next/env.loadEnvConfig, so project-root .env populates DATABASE_URL_SYSTEM/MIGRATION_DATABASE_URL when absent from spawn env; probe-reproduced; defeats the launcher controlled-absence evidence dimension through the application framework itself"
+    },
+    "class": "benign accident-class machinery defect; certification-fatal",
+    "platformDependence": "platform-independent - applies on Linux exactly as on Windows; the Linux pivot does not close this class",
+    "armanRecommendation": "hold run-2 even if emitter verification returns green, pending repair/adjudication or explicit run-time compensating machine witness",
+    "stagedPatchNote": "arman's previously staged v4 witness patch never landed; exact-worktree whitelist doctrine unadjudicated; XW-G3 executable-pinning decision was pending - reproduction remains live against canonical bytes"
+  },
+  "ctoResponse": {
+    "commit": "28802b73",
+    "artifact": "lane-evidence/cto/operator-liveness-escalation-2026-12-18.md",
+    "class": "operational directive, not adjudication - no acceptance criteria changed",
+    "D1_D3_liveness": "security-reviewer lane signal dead >6h at 16:34Z fleet snapshot; wake by direct session message mandated with recorded wake attempt; default operator transfer at 2026-12-18T18:00Z if no signal, per noe capability inventory, backfill doctrine preserved",
+    "D4_witRepair": "WIT-F1/F2/F3 acknowledged as binding-run blocker; accident-class repair assigned to atlas: pin all witness executables under explicitExe discipline (canonized for ss/psql/getconf); exact-worktree verification must not trust ambient PATH or git-ignore semantics; ONE single final-bytes verification cycle now covers emitter AND journal AND launcher bytes",
+    "D5_heartbeatDiscipline": "no lane may represent run-2 as executing or imminent-executing until operator publishes machine-witnessed feasibility reproduction; IN PROGRESS language until designated artifact exists"
+  },
+  "postPinDevelopments": {
+    "securityReviewerWake": {
+      "commit": "c559950f",
+      "time": "2026-12-18T16:40:52Z",
+      "content": "run-2 operator assignment accepted - feasibility reproduction starting",
+      "latencyFromCtoDirective": "~1 minute after 28802b73 (16:39:52Z)"
+    },
+    "arielErratum": {
+      "commit": "38906d67",
+      "content": "self-correction of unverified execution language in prior heartbeat; D5 absorbed - first visible enforcement instance of the angel/CTO heartbeat-discipline norm"
+    },
+    "viktorCycle61": {
+      "commit": "84fd048c",
+      "content": "posix round-2 fixture PASS absorbed; live Linux cycle pending"
+    },
+    "patDelta59": {
+      "commit": "9aef5873",
+      "content": "operator liveness escalation, WIT-F1..F3 repair, heartbeat discipline CTO-enforced"
+    },
+    "qaEngineerG1": {
+      "commit": "71ba7a3b",
+      "content": "G1 APC v1.5 machine-consumability review FAIL - canonical-heading byte-range misassignment (61/64)"
+    }
+  },
+  "structuralAnalysis": {
+    "verificationPlaneWidening": "adversarial verification has now widened across four planes in sequence: emitter bytes (v3-v6) -> posix platform semantics (PD/PX) -> witness/journal trust (WIT) -> framework dotenv interaction (WIT-F3). Each plane was green-shaped at positive-control depth before adversarial review; each catch occurred pre-reliance at fixture/probe cost with zero live exposure.",
+    "inFlightCycleStaleness": "the posix live-Linux verification cycle executing at analysis pin tests pre-WIT-repair journal/witness bytes; under CTO D4 the single final-bytes cycle must cover emitter+journal+launcher - so the in-flight cycle's verdict cannot certify the final configuration regardless of outcome. The verification target moved under the in-flight cycle: second instance of mid-cycle target mutation (first: emitter v5->v6).",
+    "enumerationVsInvariantEcho": "WIT-F1/F3 are environment-plane instances of the same class the Linux pivot closed at the platform layer: behavior influenced by ambient state the machinery does not control or measure. Pinning executables (explicitExe) is the invariant-construction answer for WIT-F1; WIT-F3 additionally requires either dotenv-neutralizing launch discipline or machine-witnessed proof of zero residue - a compensating-witness decision the CTO has not yet specified beyond the repair assignment.",
+    "controlledCredentialBoundary": "WIT-F3 is the first finding that defeats the controlled-credential absence boundary through the application framework rather than through test-harness machinery: benign developer residue (.env, gitignored, invisible to git status) can populate the controlled keys after spawn. This makes exact-worktree cleanliness a certification input, not a hygiene preference.",
+    "deadLaneRecovery": "the security-reviewer lane was dead >6h spanning the operator assignment; CTO escalation + wake produced acceptance within ~1 minute of the directive. Operator-liveness monitoring is now a demonstrated critical-path dependency: the assignment sat unread for ~90 minutes."
+  },
+  "run2BlockingChainAtPublication": [
+    "atlas WIT-F1/F2/F3 witness/journal repair on final bytes",
+    "security-reviewer feasibility reproduction machine-witnessed (starting 16:40Z)",
+    "posix live-Linux verification cycle verdict (in flight, partially stale by construction under D4)",
+    "one single final-bytes verification cycle covering emitter+journal+launcher (arman + viktor corroborating)",
+    "execution-time machine witnesses under pinned executables"
+  ],
+  "run2State": "BLOCKED - chain lengthened this cycle for the first time since the pivot; verification scope expanded from emitter bytes to the full witness plane",
+  "coMatrix": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "currentHorizonInapplicable": 1,
+    "blocked": 10,
+    "changed": false
+  }
+}
