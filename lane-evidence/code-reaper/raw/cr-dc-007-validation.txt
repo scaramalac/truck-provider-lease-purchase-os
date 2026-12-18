@@ -1,0 +1,10 @@
+CR-DC-007 validation in detached worktree
+base=ca62e137308f77c625a00182858d94fcb5d0054c
+patch_sha256=417e058141e8146e22169d3e5b5b3b880ec86282ab39f6c9f89baae4bfc0262b
+forward_apply_check_clean_file_bytes=OK (git show HEAD bytes in isolated temp tree)
+reverse_apply_check=OK (patched detached worktree)
+diff_check=OK (patched detached worktree)
+tsc_normal_exit=0 (empty output)
+eslint_exit=0 (focused four patched files; empty output)
+tsc_no_unused_exit=2 (diagnostic mode; 28 pre-existing diagnostics remain)
+no_unused_set_comparison=baseline32_after28_removed4_added0 removed_exactly_targeted_cr-dc-007-symbols
