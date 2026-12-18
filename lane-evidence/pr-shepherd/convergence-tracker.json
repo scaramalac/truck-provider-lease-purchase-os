@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T19:07:57Z",
+  "generatedAt": "2026-12-18T04:33:15Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "a968205629a19d1eb871c91233056e8124eb1f8e",
+    "originIntegration": "6d9bb3ffa622929ed14079b6808c177a039cd8da",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,8 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/gmr3-redesign-complementary-axis-rulings-2026-12-18.md",
+      "lane-evidence/cto/gmr3-v5oracle-deferral-rulings-2026-12-17.md",
       "lane-evidence/cto/arman-cn-4-batch-inclusion-ruling-2026-12-17.md",
       "lane-evidence/cto/management-directive-2026-12-17-canon.md",
       "lane-evidence/cto/scanner-v26-terminal-iteration-ruling-2026-12-17.md",
@@ -76,7 +78,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "DECOUPLING EXECUTED per arsen - viktor independent corroboration is now the assembly gate. Scanner v27 fast-follow already packaged and under Pluto review (off-batch). CTO 8fef1347 ARMAN-CN-4 BATCH-INCLUDE: RC_DB_NAME_RE binding-path regex rejects compositional underscore db names - repair MUST land in batch before composition freeze (widened exactly to generator-minted shapes, positive+negative controls, dual PASS, binding-path-critical manifest entry). Migration list CI wiring DUAL-PASS COMPLETE. Email validator iterating: FAILed context evasion, probe sharpened, re-review claimed. GM-R3 v7 FAILed computed destructuring. Assurance update + RC rollup v2 coordination published."
+      "batchAdjudication": "CTO fc9939fc (2026-12-18) three rulings resolving batch decision gates: (1) GM-R3 exact-corpus restricted redesign APPROVED with finite hash-bound legacy pin register - exactly one implementation+review cycle, else compensating control declared unsatisfiable and restriction PERMANENT; not batch-blocking if not dual-PASS-verified before staging assembly. (2) Validator-v3 ACCEPTED complementary-axis dual verification (Noe DB+canary PASS + Security static-scan orthogonal axis, strictly stronger than same-axis) - BATCH-INCLUDED AS OPERATION 14. (3) Synthetic sweep exact-unit: Pluto exact-unit PASS + Security zero-violation static-scan accepted complementary dual coverage - sweep trio GREEN patch-level, email-sweep blocking gap CLOSED at patch level. Staging assembly STILL BLOCKED on Release Tester availability + composed-tree dual pre-landing PASS chain (non-waivable). OBS1 legal identity unresolved decision gap noted. Angel third-lane assurance corroboration CONDITIONAL PASS verified sound. Scanner v27+ fast-follow iterating off-batch."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -116,7 +118,7 @@
       },
       {
         "item": "scanner decoupling assurance precondition (pluto + viktor)",
-        "status": "Decoupling EXECUTED; pluto primary assurance published (assurance update + rc rollup v2 coordination); viktor independent corroboration is the remaining assembly gate per arsen heartbeat",
+        "status": "Pluto primary + angel third-lane CONDITIONAL PASS corroboration published and verified sound; assurance axis substantially discharged. Assembly gate per CTO fc9939fc: Release Tester availability + composed-tree dual pre-landing PASS chain",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -141,9 +143,9 @@
       }
     ],
     "requiredFinalSequence": [
-      "Synthetic-email sweep v2 completes reviews (alva PASS exact-bytes axis already in; CI Doctor + QA claimed) - blocking gap closing.",
-      "Scanner DECOUPLED from batch per terminal ruling - batch no longer waits on scanner. Assurance precondition: pluto+viktor hash-bound analysis must publish before decoupled assembly proceeds.",
-      "Batch assembly proceeds with all dual-PASSed items (RT-G24V-01, IVC-R9..R11, SE-R3 emission machinery, FM-V closure, migration repairs, email sweep v2 when reviewed) once assurance precondition publishes.",
+      "Synthetic-email sweep CLOSED patch-level: validator-v3 batch-included operation 14, sweep trio GREEN via complementary-axis dual coverage (Noe+Security, Pluto+Security).",
+      "Assurance precondition discharged (pluto primary + angel corroboration CONDITIONAL PASS sound).",
+      "Staging assembly: blocked on Release Tester availability + composed-tree dual pre-landing PASS chain (non-waivable); GM-R3 redesign one-cycle attempt in flight, not batch-blocking.",
       "Single batch landing (potentially scanner-decoupled) on staging with two independent pre-landing PASS reviews, including 59150cb4 artifact byte-restore.",
       "Heavy validation green AT THE EXACT BATCH COMMIT with zero failures.",
       "Pin selection by CTO/lane canon at that exact commit.",
@@ -196,21 +198,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T19:07:57Z",
+      "generatedAt": "2026-12-18T04:33:15Z",
       "allNineObservedOpen": true,
       "states": {
-        "105": "OPEN",
         "136": "OPEN",
-        "72": "OPEN",
-        "132": "OPEN",
-        "114": "OPEN",
-        "77": "OPEN",
         "55": "OPEN",
+        "105": "OPEN",
+        "132": "OPEN",
+        "77": "OPEN",
         "44": "OPEN",
+        "72": "OPEN",
+        "114": "OPEN",
         "42": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "New ARMAN-CN-4 ruling contains no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
+      "note": "Three-ruling batch-gate canon contains no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
