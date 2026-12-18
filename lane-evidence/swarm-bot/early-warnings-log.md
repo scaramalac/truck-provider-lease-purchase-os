@@ -1252,3 +1252,11 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-18T12:33:51.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-18T13:00:33.069Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-18T12:39:34.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-18T12:39:16.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-18T12:39:03.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-18T12:38:04.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
