@@ -1850,3 +1850,15 @@
 - WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-18T21:25:40.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-18T21:28:50.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-18T21:55:25.545Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 23m, last activity 2026-12-18T21:31:50.000Z; assignment: Merge-train regression watch
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-18T21:34:59.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-18T21:31:58.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 23m, last activity 2026-12-18T21:32:17.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-18T21:34:48.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-18T21:35:00.000Z; assignment: Independent wave verification; note stale heavy-green caveat
