@@ -16,8 +16,8 @@
     "nul": 0,
     "lf": 174,
     "numstat": "31 insertions, 31 deletions, one file",
-    "preimage_positive_controls_git_blob": "0a56ce4b1f94f91e219e46a93eff57522a57073e",
-    "postimage_positive_controls_git_blob": "3cd6f89ccca9b0d492bef9ececf6dd12cf059809"
+    "generation_preimage_positive_controls_git_blob": "0a56ce4b1f94f91e219e46a93eff57522a57073e",
+    "generation_postimage_positive_controls_git_blob": "3cd6f89ccca9b0d492bef9ececf6dd12cf059809"
   },
   "ordered_chain": [
     "dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20",
@@ -46,32 +46,50 @@
     "FM-C51": "SV3-C51"
   },
   "validation": {
-    "mechanics_canon": "fa082be17d921cb7500ee182a823141b39d45a91",
-    "behavioral_worktree_canon": "b7c4ab2b5e86b5e5c262f12863cd7165638a383c",
-    "base_positive_controls_git_blob_identical": "46063d7fcfbdf637de394898d546f0bb8ff566ea",
-    "ordered_apply_cached_exit_codes": [0, 0, 0, 0, 0],
-    "postimage_sha256": "01aee244758f20c6fccd4eff414de519fe62dc3d7fabcbef553f3de7a9e2fcbe",
-    "postimage_bytes": 61589,
+    "mechanics_canon": "372965bf1c436bde183137743f99208827626384",
+    "ordered_apply_cached_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "postimage_sha256": "f177fa87a4682db7ac82f6934fc458f7b148bcbb691235dface51a1b8031f8ad",
+    "postimage_bytes": 63973,
     "postimage_cr": 0,
     "postimage_nul": 0,
-    "control_count": 55,
+    "control_count": 58,
     "duplicate_control_ids": [],
     "schema_namespace_count": 12,
     "disjointness_oracle": {
       "exit": 0,
-      "registrations": 55,
-      "unique": 55,
+      "registrations": 58,
+      "unique": 58,
       "families": {
-        "FM": 43,
+        "FM": 46,
         "SV3": 12
       }
     },
     "node_check_exit": 0,
-    "positive_controls": "55/55 pass",
+    "positive_controls": "58/58 pass",
     "focused_vitest": "100/100 pass in 2 files",
     "tsc_noemit_exit": 0,
     "focused_eslint_exit": 0,
-    "duplicate_oracle_mutation_detects": ["SV3-C40"]
+    "duplicate_oracle_mutation_detects": [
+      "SV3-C40"
+    ],
+    "base_positive_controls_git_blob": "ded28aae050c9a15b7f26f25a8fbb9107b976c4d",
+    "pre_namespace_postquadruple_blob": "50c226f700bc72b62b688ab14a5228faedd23a2c",
+    "pre_namespace_duplicates": [
+      "FM-C40",
+      "FM-C41",
+      "FM-C42",
+      "FM-C43",
+      "FM-C44",
+      "FM-C45",
+      "FM-C46"
+    ],
+    "postimage_positive_controls_git_blob": "1d283183b987c9586e2b08f6f700f9c93136613c"
   },
   "artifacts": {
     "report_md": "lane-evidence/ci-doctor/cigate-schema-v3-control-namespace-sv3-2026-12-18.md",
@@ -82,11 +100,11 @@
     "duplicate_oracle_output": "lane-evidence/ci-doctor/cigate-schema-v3-sv3-duplicate-oracle-output-2026-12-18.json"
   },
   "artifact_sha256": {
-    "validation_transcript": "df6a68de5830746ad040f5a83d68ffd042ee26974c41bc9a531a756492baf131",
-    "controls_output": "c22f17e4be6ce43e0b28e54b896273d2be96252bd22e396b6610d5cbf35e720a",
-    "vitest_output": "b9601550c32d46831a12f29c87dfe8174e8aa4c746b3cb49affca28636000a7d",
-    "disjointness_output": "6f14297736545a203c7ed7423881694e91d94bd74f25301ed1a31154cf149058",
-    "duplicate_oracle_output": "0d9221a9c3f558a16831ded8b7731328bea7ba6d790b229d88c325289f90880b"
+    "validation_transcript": "6007e694bca72908a23f28ab7e8a633e573c7111e9cfb893ca07d8b8cfd6d004",
+    "controls_output": "16856638096dc4a64870d9ae5f51adb91e9b54791c5088013a39912f627c7d85",
+    "vitest_output": "67410a9da5da100bb5711890c4083fad2778d58819fd6a5a5bd97a572ffd70b6",
+    "disjointness_output": "49b06f2a973fcae4aa77664a8afd7b1aca210499e62cbe496c35ff9a266c1c3e",
+    "duplicate_oracle_output": "01b25178c2dafe0551274b9890b5a50913c45b6eafc75020ed0f9407e8488a8f"
   },
   "boundaries": [
     "no implementation bytes landed",

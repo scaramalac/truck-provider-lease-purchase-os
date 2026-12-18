@@ -41,6 +41,9 @@ PASS FM-C40: WIT-R1a live: GIT_CONFIG untracked-suppression attack cannot hide r
 PASS FM-C41: WIT-R1b live: GIT_CONFIG autocrlf fabrication cannot green-shape the witness
 PASS FM-C42: WIT-R3 live: checkout-clean witnesses false when HEAD differs from journal pin
 PASS FM-C43: WIT-R4 static: non-whitelisted ignored residue witnesses false — exact-worktree doctrine
+PASS FM-C44: SAE-1: server-app-env witness refuses without --launcher-attestation — shell capture path eliminated
+PASS FM-C45: SAE-1 static: shell process.env never the measurement source; pin-binding enforced
+PASS FM-C46: WIT-R5 static: launcher controls NODE_ENV deterministically, operator override refused, union dotenv enumeration
 PASS SV3-C47: producer refuses legacy v2.1 CI-gate input and publishes no partial member directory
 PASS SV3-C48: producer refuses non-canonical CI-gate bytes — parse-then-reserialize mutation closed
 PASS SV3-C49: producer refuses over-policy CI-gate input before publication with byte/limit/schema/pin detail
@@ -54,4 +57,4 @@ PASS SV3-C45: producer refuses type-confused v3 chain scalar provenance before p
 PASS SV3-C41: full producer success byte-copies exact CI-gate input into the six-member output
 PASS SV3-C51: control identifiers are unique — cross-repair control-number collisions fail closed
 
-55/55 controls pass
+58/58 controls pass

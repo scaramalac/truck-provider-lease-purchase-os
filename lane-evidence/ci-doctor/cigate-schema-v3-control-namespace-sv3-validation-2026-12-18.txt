@@ -1,15 +1,23 @@
 CI Doctor — schema v3 SV3 namespace corrective validation transcript
 Generated: 2026-12-18 host: Windows lane host (development-admissible, non-certifying)
 CTO disposition: ad9fce2619bd5ed6ea49824a8dc0f7c965a5b3de
-Mechanics validation canon: fa082be17d921cb7500ee182a823141b39d45a91
-Behavioral worktree canon: b7c4ab2b5e86b5e5c262f12863cd7165638a383c
-Base positive-controls blob is identical at behavioral canon and mechanics canon: 46063d7fcfbdf637de394898d546f0bb8ff566ea
+Mechanics/behavioral validation canon: 372965bf1c436bde183137743f99208827626384
+Validation worktree: ci-doctor-v3-sv3-current (clean worktree at validation canon, ordered patches applied)
+Base positive-controls blob at validation canon: ded28aae050c9a15b7f26f25a8fbb9107b976c4d
 Code-health disjointness oracle source: lane-evidence/code-health/tools/verify-control-id-disjointness.mjs (canon)
+
+== current-canon drift absorbed ==
+Atlas a6c8ffe8 added canon witness controls FM-C44..FM-C46 after the first SV3 validation rehearsal.
+Post-quadruple positive-controls blob before the SV3 corrective: 50c226f700bc72b62b688ab14a5228faedd23a2c
+Post-quadruple sha256: 381750629a397a6736da09844151077534c4d264cb348f472c6b198b1f27dc52
+Post-quadruple registrations: 58
+Post-quadruple duplicate control IDs: FM-C40,FM-C41,FM-C42,FM-C43,FM-C44,FM-C45,FM-C46
+This corrects the exact duplicate list in code-health's long-running dry-run report (FM-C40..C43 only) without changing its one-semantic-blocker conclusion.
 
 == CTO-directed corrective design ==
 The control identifier grammar is <FAMILY>-C<number>. Schema-v3 controls are placed in the SV3 family while preserving their already-reviewed numeric suffixes:
 FM-C40..FM-C51 -> SV3-C40..SV3-C51 for the schema-v3 control family only
-canon witness controls FM-C36..FM-C43 remain byte-preserved in the FM family
+canon witness controls FM-C36..FM-C46 remain byte-preserved in the FM family
 schema scratch fixture tags c40..c51 -> sv3-c40..sv3-c51 inside schema control bodies only
 duplicate-ID meta-control extraction generalized from FM-only to the family-aware shape [A-Z0-9]+-C\d+
 
@@ -19,8 +27,10 @@ sha256: 44022647b952615c2893d4b9224aacd7e82ed25872b2110d86f8769126c39fdf
 bytes: 11395
 CR 0 NUL 0 LF 174
 numstat: 31 insertions, 31 deletions, one file
-preimage positive-controls git blob: 0a56ce4b1f94f91e219e46a93eff57522a57073e
-postimage positive-controls git blob: 3cd6f89ccca9b0d492bef9ececf6dd12cf059809
+original-generation preimage positive-controls git blob: 0a56ce4b1f94f91e219e46a93eff57522a57073e
+original-generation postimage positive-controls git blob: 3cd6f89ccca9b0d492bef9ececf6dd12cf059809
+current-canon composed postimage positive-controls git blob: 1d283183b987c9586e2b08f6f700f9c93136613c
+note: the patch header records its original generation blobs; current-canon composition differs because canon added FM-C44..FM-C46. git apply mechanics and final composed bytes are validated directly below.
 
 == ordered quintuple apply --cached at validation canon ==
 implementation v1 rc=0 sha256 dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20
@@ -28,17 +38,18 @@ postreview hardening v1 rc=0 sha256 6b20eafa2b70e7b4b52c5632386d9b1366b68d948c32
 posix quoting corrective v1 rc=0 sha256 47ef492c660197b9725d6528c86bc83d0e93f1a34da16ae88a3506603274eb31
 post-WIT renumber v1 rc=0 sha256 d44ef376064394782dd38e6bbcf0c8fa087f370029bee674291e7ce339e95366
 SV3 namespace corrective v1 rc=0 sha256 44022647b952615c2893d4b9224aacd7e82ed25872b2110d86f8769126c39fdf
-final positive-controls blob: 3cd6f89ccca9b0d492bef9ececf6dd12cf059809
+final positive-controls blob: 1d283183b987c9586e2b08f6f700f9c93136613c
+working-tree application in validation worktree also rc=0 for all five patches and produced the identical blob hash for positive-controls-journal-producer.mjs
 
 == postimage static identity and uniqueness ==
-postimage sha256: 01aee244758f20c6fccd4eff414de519fe62dc3d7fabcbef553f3de7a9e2fcbe
-postimage bytes: 61589
+postimage sha256: f177fa87a4682db7ac82f6934fc458f7b148bcbb691235dface51a1b8031f8ad
+postimage bytes: 63973
 CR 0 NUL 0
-control_count: 55
+control_count: 58
 duplicate_control_ids: none
 schema_namespace_count: 12
 schema_namespace_ids_in_execution_order: SV3-C47,SV3-C48,SV3-C49,SV3-C50,SV3-C40,SV3-C46,SV3-C42,SV3-C43,SV3-C44,SV3-C45,SV3-C41,SV3-C51
-plain canon witness IDs retained: FM-C40,FM-C41,FM-C42,FM-C43
+plain canon witness IDs retained: FM-C40,FM-C41,FM-C42,FM-C43,FM-C44,FM-C45,FM-C46
 node --check positive-controls-journal-producer.mjs rc=0
 node --check produce-freeze-members.mjs rc=0
 node --check assemble-freeze-package.mjs rc=0
@@ -46,33 +57,34 @@ node --check assemble-rc-g24-uat-rollup.mjs rc=0
 
 == code-health pairwise-disjointness oracle ==
 artifact: cigate-schema-v3-sv3-disjointness-output-2026-12-18.txt
-artifact sha256: 6f14297736545a203c7ed7423881694e91d94bd74f25301ed1a31154cf149058
+artifact sha256: 49b06f2a973fcae4aa77664a8afd7b1aca210499e62cbe496c35ff9a266c1c3e
 exit rc=0
 machine output:
-registrations: 55, unique: 55
-families: FM=43 SV3=12
+registrations: 58, unique: 58
+families: FM=46 SV3=12
 PASS: pairwise disjoint control identifiers
 
 == duplicate-oracle mutation probe ==
 artifact: cigate-schema-v3-sv3-duplicate-oracle-output-2026-12-18.json
-artifact sha256: 0d9221a9c3f558a16831ded8b7731328bea7ba6d790b229d88c325289f90880b
-machine result: baseCount=55, baseDuplicates=[]; mutatedCount=55, mutatedDuplicates=["SV3-C40"]
+artifact sha256: 01b25178c2dafe0551274b9890b5a50913c45b6eafc75020ed0f9407e8488a8f
+machine result: baseCount=58, baseDuplicates=[]; mutatedCount=58, mutatedDuplicates=["SV3-C40"]
 meaning: exact family-aware extraction sees namespaced identifiers and fails closed if one is duplicated
 
 == harness positive controls ==
 artifact: cigate-schema-v3-sv3-controls-output-2026-12-18.txt
-artifact sha256: c22f17e4be6ce43e0b28e54b896273d2be96252bd22e396b6610d5cbf35e720a
-machine result: 55/55 controls pass
+artifact sha256: 16856638096dc4a64870d9ae5f51adb91e9b54791c5088013a39912f627c7d85
+machine result: 58/58 controls pass
 all twelve schema controls execute and report under SV3-C* identifiers
-canon witness controls execute and report under unchanged FM-C36..FM-C43 identifiers
+canon witness controls execute and report under unchanged FM-C36..FM-C46 identifiers, including the new SAE-1/WIT-R5 controls FM-C44..FM-C46
 
 == focused vitest / typecheck / lint ==
 vitest artifact: cigate-schema-v3-sv3-vitest-output-2026-12-18.txt
-vitest artifact sha256: b9601550c32d46831a12f29c87dfe8174e8aa4c746b3cb49affca28636000a7d
-vitest machine result: 2 test files passed, 100/100 tests passed, duration 61.79s
+vitest artifact sha256: 67410a9da5da100bb5711890c4083fad2778d58819fd6a5a5bd97a572ffd70b6
+vitest machine result: 2 test files passed, 100/100 tests passed, duration 29.38s
 tsc --noEmit rc=0 (empty diagnostic output)
 focused eslint over the nine composed implementation/test/harness surfaces rc=0 (empty diagnostic output)
 
 == boundary ==
 Windows development-host validation only; not Linux certification evidence and not a run-2 unblocker.
 The patch is unlanded evidence-only and requires fresh independent non-author review at final canon.
+Final composition must be remeasured at actual batch-landing canon because witness machinery remains a moving surface.
