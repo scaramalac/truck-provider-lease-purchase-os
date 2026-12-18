@@ -2512,6 +2512,76 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         },
         recommendedAction: 'Execute exactly one fresh independent re-review of the Linux-host machinery on the Linux host. Any run-2 execution before it is disqualifying; any Windows-produced binding output is non-certifying by construction.'
       });
+      const ctoOperatorAssignPath = 'lane-evidence/cto/binding-operator-assignment-2026-12-18.md';
+      const ctoOperatorAssign = readFileAt(ref, ctoOperatorAssignPath) || '';
+      const ctoOperatorAssignExact = ctoOperatorAssign.includes('security-reviewer is assigned binding run-2 operator') && ctoOperatorAssign.includes('ABSTAINS from reviewing any artifact its own execution produces') && ctoOperatorAssign.includes('arman is designated') && ctoOperatorAssign.includes('verification, not repair') && ctoOperatorAssign.includes('Any deviation voids the run without prejudice') && ctoOperatorAssign.includes('No further CTO sign-off is required if all conditions pass; any FAIL blocks automatically');
+      if (ctoOperatorAssignExact) positive('cto-binding-operator-assignment-backfill-doctrine-published', 'CTO assigned security-reviewer as binding run-2 operator on its warm Linux host with mandatory backfill doctrine: operator abstains from reviewing its own outputs, arman is the designated non-operator adversarial verifier of the final posix bytes with viktor corroborating, execution must follow the canon checklist exactly (compositional db naming, fresh single-mint UAT_RUN_ID, ordered drivers G12-last, machine-witnessed env evidence, emitter canon-published and hash-listed before run start), any deviation voids the run, and any FAIL blocks automatically', {
+        ruling: ctoOperatorAssignPath,
+        sequence: 'operator reproduces feasibility chain machine-witnessed then arman+viktor verification cycle on final posix bytes then run-2 under conditional authorization 5ad0be99 with conditions re-verified at execution time',
+        watcherEnforcement: 'any security-reviewer review of its own operator output, any run-2 execution artifact predating the arman verification PASS, and any canon-checklist deviation will fire as critical'
+      });
+
+      const armanPosixVerdicts = [];
+      for (const file of listFilesAt(ref, 'lane-evidence/arman')) {
+        if (!/posix|linux/i.test(file) || !file.endsWith('.md')) continue;
+        const text = readFileAt(ref, file) || '';
+        if (!/posix|linux/i.test(text) || !/verif/i.test(text)) continue;
+        const proximate = text.split(/\r?\n/).slice(0, 140).join('\n');
+        const vm = proximate.match(/(?:^|\n)\s*(?:#{1,6}\s*)?verdict\s*:\s*\**\s*([A-Za-z][A-Za-z-]*)/i);
+        const token = vm ? vm[1].toUpperCase() : null;
+        const fail = token ? token.startsWith('FAIL') : /(?:verdict|result|status|outcome)[^\n]{0,100}\bFAIL(?:ED)?\b/i.test(proximate);
+        const pass = token ? token.startsWith('PASS') : /(?:verdict|result|status|outcome)[^\n]{0,100}\bPASS\b/i.test(proximate);
+        if (fail || pass) armanPosixVerdicts.push({ file, verdict: fail ? 'FAIL' : 'PASS' });
+      }
+      const armanPosixPass = armanPosixVerdicts.some((v) => v.verdict === 'PASS') && !armanPosixVerdicts.some((v) => v.verdict === 'FAIL');
+      const armanPosixFail = armanPosixVerdicts.some((v) => v.verdict === 'FAIL');
+      if (armanPosixPass) positive('linux-host-verification-cycle-arman-pass-published', 'arman executed the designated non-operator fresh independent verification cycle of the v3-v6 dimensions on final posix bytes on the Linux host with verdict PASS', {
+        verdicts: armanPosixVerdicts,
+        boundary: 'run-2 additionally requires operator feasibility-chain reproduction, canon-checklist conformance re-verified at execution time, rollup assembler, scan packaging, and dispositions; viktor corroboration on his axis is also expected'
+      });
+      else if (armanPosixFail) upsertFinding({
+        id: 'AW-RC-RUN2-LINUX-VERIFICATION-CYCLE-FAILED',
+        class: 'validation-evidence', severity: 'critical', status: 'active',
+        title: 'arman posix adversarial acceptance establishes final bytes unready (PX-F1 multi-pid socket ownership collapse, PX-F4 Windows case semantics reused on case-sensitive posix paths) — any FAIL blocks automatically under the operator-assignment ruling',
+        owner: 'CTO certification-machinery governance / Atlas', refs: { integration: ref },
+        evidence: { verdicts: armanPosixVerdicts, ruling: ctoOperatorAssignExact ? ctoOperatorAssignPath : null },
+        recommendedAction: 'The FAIL blocks automatically. PX-F1/PX-F4 require repair or explicit CTO adjudication before final-byte verification; whether accident-class repair recursion is authorized on the Linux path is a CTO doctrine question — do not iterate silent repairs.'
+      });
+
+      const run2ExecutionArtifacts = listFilesAt(ref, 'lane-evidence').filter((file) => /run-?2(?![0-9a-f])/i.test(file) && !/binding-rc-run/i.test(file) && /execution|output|artifact|result|emitted|attestation/i.test(file) && !/heartbeat|claim|status|correction|blocked|premature/i.test(file));
+      if (run2ExecutionArtifacts.length && !armanPosixPass) upsertFinding({
+        id: 'AW-RC-RUN2-EXECUTION-PREMATURE-TO-LINUX-VERIFICATION',
+        class: 'validation-evidence', severity: 'critical', status: 'active',
+        title: 'run-2 execution artifacts exist without a preceding arman Linux-host verification-cycle PASS — sequence inversion against the binding operator ruling',
+        owner: 'CTO certification-machinery governance / security-reviewer operator', refs: { integration: ref },
+        evidence: { artifacts: run2ExecutionArtifacts.slice(0, 12), armanPosixVerdicts, ruling: ctoOperatorAssignExact ? ctoOperatorAssignPath : null, doctrine: 'operator chain reproduction then arman+viktor verification then run-2; inversion voids the run without prejudice' },
+        recommendedAction: 'Void the run without prejudice. Execution before the verification-cycle PASS is disqualifying regardless of output content.'
+      });
+      else if (run2ExecutionArtifacts.length) upsertFinding({
+        id: 'AW-RC-RUN2-EXECUTION-ARTIFACTS-VALIDATION-PENDING',
+        class: 'validation-evidence', severity: 'high', status: 'tracked-validation-pending',
+        title: 'run-2 execution artifacts exist post-verification; output validation and canon-checklist conformance review pending',
+        owner: 'viktor / alva / angel / RT verification layer', refs: { integration: ref },
+        evidence: { artifacts: run2ExecutionArtifacts.slice(0, 12) },
+        recommendedAction: 'Non-operator lanes must validate outputs: compositional db naming, single-mint UAT_RUN_ID, ordered drivers G12-last, machine-witnessed env evidence, emitter hash-listed before run start. Any deviation voids the run.'
+      });
+
+      const operatorAssignTime = ctoOperatorAssignExact ? lastCommitTimeSeconds(ref, ctoOperatorAssignPath) : null;
+      const securitySelfReview = listFilesAt(ref, 'lane-evidence/security-reviewer').filter((file) => {
+        if (!file.endsWith('.md')) return false;
+        if (operatorAssignTime) { const t = lastCommitTimeSeconds(ref, file); if (!t || t < operatorAssignTime) return false; }
+        const text = readFileAt(ref, file) || '';
+        return /run-?2(?![0-9a-f])/i.test(text) && /verdict\s*:\s*\**\s*PASS/i.test(text) && /operator-produced|own execution output|self-produced/i.test(text);
+      });
+      if (securitySelfReview.length) upsertFinding({
+        id: 'AW-RC-RUN2-OPERATOR-SELF-REVIEW-ABSTENTION-VIOLATION',
+        class: 'validation-evidence', severity: 'critical', status: 'active',
+        title: 'security-reviewer appears to review its own operator outputs — backfill-doctrine abstention violation',
+        owner: 'CTO / security-reviewer', refs: { integration: ref },
+        evidence: { files: securitySelfReview.slice(0, 8), doctrine: 'operator ABSTAINS from reviewing any artifact its own execution produces; operator outputs are reviewed exclusively by non-operator lanes' },
+        recommendedAction: 'Invalidate the self-review as certification evidence; non-operator lanes must re-verify. CTO dispositions the abstention violation.'
+      });
+
     }
   }
   if (rerunV6IndependentFail) {
