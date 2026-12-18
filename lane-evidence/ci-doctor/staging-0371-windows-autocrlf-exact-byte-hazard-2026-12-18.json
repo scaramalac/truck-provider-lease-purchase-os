@@ -1,0 +1,100 @@
+{
+  "artifact": "staging-0371-windows-autocrlf-exact-byte-hazard/v1",
+  "author": "ci-doctor",
+  "generatedAtUtc": "2026-12-18T06:53:36Z",
+  "canonAtPublication": "16cc6ec761eea91306bc8c4b36dd6bf6eff18890",
+  "status": "additive-validation-environment-evidence-not-composition-fail",
+  "staging": {
+    "commit": "0371ee44c7104d5f5b28020d0f83d249e779ed06",
+    "tree": "ef57c87c45a52138a338f047302d4ca214c72fb6"
+  },
+  "host": {
+    "os": "Windows",
+    "gitVersion": "git version 2.56.1.windows.2",
+    "effectiveCoreAutocrlf": "true",
+    "configOrigin": "C:/Program Files/Git/etc/gitconfig"
+  },
+  "attributesObservation": {
+    "stagedGitattributesLfPatterns": [
+      "scripts/fixtures/synthetic-datatruck-lifecycle.csv",
+      "db/migrations/*.sql",
+      "tests/fixtures/certification/*.json"
+    ],
+    "notCovered": [
+      "docs/evidence/**",
+      "lane-evidence/**/*.patch"
+    ]
+  },
+  "gateCArtifact": {
+    "path": "docs/evidence/gate-c-final-zero-count-scan.json",
+    "canonicalBlob": "d659bd5ae3d75a709a676b7e34f2fa364ed91e72",
+    "canonicalBytes": 4558301,
+    "canonicalSha256": "dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5",
+    "canonicalCrlfCount": 0,
+    "canonicalLfCount": 42019,
+    "freshCheckout": {
+      "lsFilesEol": "i/lf w/crlf",
+      "filesystemBytes": 4600320,
+      "filesystemSha256": "f6dcb3cc3fdcc883dcdc27fe31b008c06621c2e6d532bd511ed1eb42ab233bde",
+      "crlfCount": 42019,
+      "lfCount": 42019,
+      "loneCrCount": 0,
+      "gitHashObjectDefault": "d659bd5ae3d75a709a676b7e34f2fa364ed91e72",
+      "gitHashObjectNoFilters": "699d3a2cb1ad0882f71af666e79f58837e8f6d73",
+      "porcelainStatusForFile": "empty"
+    },
+    "byteCaptureMethods": {
+      "gitArchiveInheritedAutocrlfTrue": {
+        "bytes": 4600320,
+        "sha256": "f6dcb3cc3fdcc883dcdc27fe31b008c06621c2e6d532bd511ed1eb42ab233bde",
+        "crlfCount": 42019,
+        "methodNote": "tar member read directly with Python tarfile"
+      },
+      "gitArchiveWithCoreAutocrlfFalse": {
+        "bytes": 4558301,
+        "sha256": "dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5",
+        "crlfCount": 0,
+        "methodNote": "git -c core.autocrlf=false archive"
+      },
+      "gitCatFileOrShowBinary": {
+        "bytes": 4558301,
+        "sha256": "dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5",
+        "crlfCount": 0,
+        "methodNote": "canonical even with core.autocrlf=true on this host"
+      }
+    }
+  },
+  "patchArtifactExamples": [
+    {
+      "path": "lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch",
+      "canonicalObjectSha256": "2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c",
+      "canonicalObjectBytes": 22155,
+      "workingCopySha256": "861b05f48cb048c1866478d8f2d05a030b26f0d218b4e91e4c0047b50faccbce",
+      "workingCopyBytes": 22536
+    },
+    {
+      "path": "lane-evidence/pluto/synthetic-email-estate-validator-v3-2026-12-17.patch",
+      "canonicalObjectSha256": "05532a17fb3321a23062c7ce1914082f4598ffb6e6202757ce63d90d139cf16e",
+      "canonicalObjectBytes": 27263,
+      "workingCopySha256": "df97cf283d71533f8e03b4bbc5902801c264dfefe9b310de917fc6a6cadc2d83",
+      "workingCopyBytes": 27845
+    },
+    {
+      "path": "lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-ci-doctor-v2.patch",
+      "canonicalObjectSha256": "2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3",
+      "canonicalObjectBytes": 13122,
+      "workingCopySha256": "340e5f052e67562dc7a2146719cea5c3836b27471c846ecf64409bd9bfb54a6d",
+      "workingCopyBytes": 13403
+    }
+  ],
+  "requiredValidationHygiene": [
+    "record effective core.autocrlf and git ls-files --eol for byte-pinned artifacts",
+    "create validation worktrees with conversion disabled before first checkout",
+    "use git -c core.autocrlf=false archive when archive extraction is used",
+    "prefer git cat-file blob or git show binary stdout for canonical byte capture",
+    "do not use default git hash-object or clean git status as exact-filesystem proof on Windows",
+    "verify patch artifact sha256 against canonical blob bytes rather than autocrlf-materialized working copies",
+    "do not mutate frozen staging bytes; broader .gitattributes coverage is post-freeze/next-batch design only"
+  ],
+  "bottomLine": "Frozen commit object bytes are exact, but Windows autocrlf checkout/archive conversion can produce false exact-byte failures or false assurances unless byte capture explicitly controls conversion."
+}
