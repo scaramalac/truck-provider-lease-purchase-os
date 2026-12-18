@@ -74,10 +74,10 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
           row.status === 'active' ? <form key="end" action={endEquipmentAssignmentAction}><input type="hidden" name="assignmentId" value={row.id} /><ConfirmSubmitButton className="rounded bg-red-700 px-2 py-1 text-xs text-white" confirmLabel="End assignment" message="End this active equipment assignment? The assignment history will remain immutable and the end timestamp will be recorded.">End</ConfirmSubmitButton></form> : '—'
         ])} />
       </Card>
-      <Card title="Record inspection, maintenance, valuation, tire, downtime, title, return or disposition event">
+      <Card title="Record inspection, maintenance, valuation, tire, damage-claim, downtime, title, return or disposition event">
         <form action={addEquipmentHistoryEventAction} className="grid gap-3 md:grid-cols-3">
           <select className={inputClass} name="equipmentId" aria-label="Equipment">{units.map((row) => <option key={row.id} value={row.id}>{row.unit_number}</option>)}</select>
-          <select className={inputClass} name="eventType" aria-label="Event type">{['valuation','mileage','condition','inspection','maintenance','tire','warranty','downtime','utilization','lease','payment','repossession','return','reconditioning','remarketing','disposition','title'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
+          <select className={inputClass} name="eventType" aria-label="Event type">{['valuation','mileage','condition','inspection','maintenance','tire','warranty','downtime','utilization','lease','payment','repossession','return','reconditioning','remarketing','disposition','title','cargo_claim','property_damage_claim','periodic_pm_inspection'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
           <input className={inputClass} name="mileage" type="number" step="0.1" placeholder="Mileage" aria-label="History mileage" />
           <input aria-label="Event cost cents" className={inputClass} name="costCents" type="number" placeholder="Cost cents" />
           <input aria-label="Event valuation cents" className={inputClass} name="valuationCents" type="number" placeholder="Valuation cents" />

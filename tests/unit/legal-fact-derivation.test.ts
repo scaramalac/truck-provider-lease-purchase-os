@@ -314,15 +314,15 @@ describe('authoritative legal fact derivation and provenance', () => {
         { eventType: 'cargo_claim', occurredAt: '2022-01-01 00:00:02+00' },
         { eventType: 'Walkaway-Exit', occurredAt: '2022-01-01 00:00:03+00' },
         { eventType: 'equipment_returned', occurredAt: '2022-01-01 00:00:04+00' },
-        { eventType: 'settlement_finalized', occurredAt: '2022-01-01 00:00:05+00' },
+        { eventType: 'successful_completion', occurredAt: '2022-01-01 00:00:05+00' },
         { eventType: 'title transferred', occurredAt: '2022-01-01 00:00:06+00' },
         { eventType: 'settlement dispute submitted', occurredAt: '2022-01-01 00:00:07+00' },
         { eventType: 'LAUNCH REVIEW', occurredAt: '2022-01-01 00:00:08+00' },
         { eventType: 'equipment_delivery', occurredAt: '2022-01-01 00:00:09+00' },
         { eventType: 'property_damage_claim', occurredAt: '2022-01-01 00:00:10+00' },
-        { eventType: 'voluntary_or_walkaway_exit', occurredAt: '2022-01-01 00:00:11+00' },
+        { eventType: 'voluntary_termination', occurredAt: '2022-01-01 00:00:11+00' },
         { eventType: 'return_completed', occurredAt: '2022-01-01 00:00:12+00' },
-        { eventType: 'final_accounting_completed', occurredAt: '2022-01-01 00:00:13+00' },
+        { eventType: 'periodic_maintenance_inspection', occurredAt: '2022-01-01 00:00:13+00' },
         { eventType: 'payoff_or_title_transfer', occurredAt: '2022-01-01 00:00:14+00' },
         { eventType: 'unmapped_event', occurredAt: '2022-01-01 00:00:15+00' },
         { eventType: 'equipment-delivered', occurredAt: '2022-01-01 00:00:16+00' }
@@ -357,6 +357,7 @@ describe('authoritative legal fact derivation and provenance', () => {
         'final_settlement',
         'launch_review',
         'payoff_or_title_transfer',
+        'periodic_pm_inspection',
         'settlement_dispute',
         'voluntary_or_walkaway_exit'
       ]
@@ -377,7 +378,7 @@ describe('authoritative legal fact derivation and provenance', () => {
       { fact: 'securityEscrowRequired', value: false, sourceTable: 'legal_program_canon', sourceId: null, sourceTimestamp: null, derivation: 'canonical program structure: maintenance and tire reserves are always-on; security escrow is NOT USED' },
       { fact: 'jurisdiction', value: 'Illinois', sourceTable: 'contract_transaction_inputs', sourceId: contract.id, sourceTimestamp: contract.createdAt, derivation: 'derived from jurisdiction/governingLaw' },
       { fact: 'optionalServiceSlugs', value: ['alpha_active_service', 'beta_pending_service'], sourceTable: 'contractor_service_elections', sourceId: null, sourceTimestamp: null, derivation: serviceDerivation },
-      { fact: 'triggerEvents', value: ['cargo_or_property_damage_claim', 'equipment_delivery', 'equipment_return', 'final_settlement', 'launch_review', 'payoff_or_title_transfer', 'settlement_dispute', 'voluntary_or_walkaway_exit'], sourceTable: 'contractor_lifecycle_events', sourceId: null, sourceTimestamp: null, derivation: lifecycleDerivation }
+      { fact: 'triggerEvents', value: ['cargo_or_property_damage_claim', 'equipment_delivery', 'equipment_return', 'final_settlement', 'launch_review', 'payoff_or_title_transfer', 'periodic_pm_inspection', 'settlement_dispute', 'voluntary_or_walkaway_exit'], sourceTable: 'contractor_lifecycle_events', sourceId: null, sourceTimestamp: null, derivation: lifecycleDerivation }
     ]);
   });
 

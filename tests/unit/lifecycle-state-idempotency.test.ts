@@ -250,13 +250,17 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
       const actor = await createSessionUser(db, { organizationId, tag, label: 'title', permissions: ['title.manage'] });
       const sourceContract = await db.query<{ id: string }>(`select id from contract_instances where organization_id=$1 order by created_at limit 1`, [organizationId]);
       if (!sourceContract.rows[0]) throw new Error('seed contract fixture required');
+      const contractor = await db.query<{ id: string }>(
+        `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
+        [organizationId, `Synthetic Title Lifecycle Contractor ${tag}`]
+      );
       const contract = await db.query<{ id: string }>(
         `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id)
-         select organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id
+         select organization_id,$3,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id
            from contract_instances
           where organization_id=$1 and id=$2
          returning id`,
-        [organizationId, sourceContract.rows[0]!.id]
+        [organizationId, sourceContract.rows[0]!.id, contractor.rows[0]!.id]
       );
       const equipment = await db.query<{ id: string }>(`select id from equipment_units where organization_id=$1 order by created_at limit 1`, [organizationId]);
       if (!equipment.rows[0]) throw new Error('seed equipment fixture required');
@@ -265,7 +269,8 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
          values($1,$2,$3,1000000,10000,52,'active') returning id,title_transfer_status`,
         [organizationId, contract.rows[0]!.id, equipment.rows[0]!.id]
       );
-      return { actor, purchaseScheduleId: schedule.rows[0]!.id };
+      const contractRow = await db.query<{ contractor_id: string }>(`select contractor_id from contract_instances where organization_id=$1 and id=$2`, [organizationId, contract.rows[0]!.id]);
+      return { actor, purchaseScheduleId: schedule.rows[0]!.id, contractorId: contractRow.rows[0]!.contractor_id };
     });
     sessionState.token = fixture.actor.token;
 
@@ -315,6 +320,13 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
 
     await expect(recordTitleTransferEventAction(form({
       purchaseScheduleId: fixture.purchaseScheduleId,
+      eventType: 'final_payment_confirmed',
+      status: 'completed',
+      notes: `synthetic payoff confirmation ${tag}`,
+      titleEventKey: randomUUID()
+    }))).rejects.toThrow('redirect:/ownership-progress');
+    await expect(recordTitleTransferEventAction(form({
+      purchaseScheduleId: fixture.purchaseScheduleId,
       eventType: 'title_transfer_completed',
       status: 'completed',
       notes: `synthetic title completion ${tag}`,
@@ -327,12 +339,14 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
       notes: `post-transfer stale documentation probe ${tag}`,
       titleEventKey: randomUUID()
     }))).rejects.toThrow('redirect:/ownership-progress');
-    const finalState = await systemDb(async (db) => db.query<{ event_count: string; status: string }>(
+    const finalState = await systemDb(async (db) => db.query<{ event_count: string; status: string; lifecycle_count: string; lifecycle_schedule_linked: boolean | null }>(
       `select
          (select count(*)::text from title_transfer_events where organization_id=$1 and purchase_schedule_id=$2) event_count,
-         (select title_transfer_status from purchase_schedules where organization_id=$1 and id=$2) status`,
-      [organizationId, fixture.purchaseScheduleId]
+         (select title_transfer_status from purchase_schedules where organization_id=$1 and id=$2) status,
+         (select count(*)::text from contractor_lifecycle_events where organization_id=$1 and contractor_id=$3 and event_type='payoff_or_title_transfer') lifecycle_count,
+         (select bool_or(payload->>'purchaseScheduleId'=$2::text) from contractor_lifecycle_events where organization_id=$1 and contractor_id=$3 and event_type='payoff_or_title_transfer') lifecycle_schedule_linked`,
+      [organizationId, fixture.purchaseScheduleId, fixture.contractorId]
     ));
-    expect(finalState.rows[0]).toMatchObject({ event_count: '4', status: 'transferred' });
+    expect(finalState.rows[0]).toMatchObject({ event_count: '5', status: 'transferred', lifecycle_count: '2', lifecycle_schedule_linked: true });
   });
 });

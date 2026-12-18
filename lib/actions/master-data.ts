@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
+import { generateLifecycleTriggeredDocumentsForContractor } from '@/lib/contracts/generation';
 
 const contractorSchema = z.object({
   legalName: z.string().min(2).max(200),
@@ -92,7 +93,13 @@ export async function assignEquipmentAction(formData: FormData) {
       }
       const flip = await db.query(`update equipment_units set status='assigned',updated_at=now() where id=$1 and organization_id=$2 and status='available'`, [equipmentId, context.organizationId]);
       if (flip.rowCount !== 1) throw new Error('equipment unit availability transitioned concurrently with assignment');
-      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment.assigned', entityType: 'equipment_assignment', entityId: result.rows[0]!.id }, db);
+      await db.query(
+        `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload)
+         values($1,$2,$3,'equipment_delivery',$4::jsonb)`,
+        [context.organizationId, contractorId, context.session.userId, JSON.stringify({ assignmentId: result.rows[0]!.id, equipmentUnitId: equipmentId, operationalSource: 'equipment.assignment_activated' })]
+      );
+      const lifecycleDocumentGeneration = await generateLifecycleTriggeredDocumentsForContractor(db, { organizationId: context.organizationId, contractorId, userId: context.session.userId });
+      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment.assigned', entityType: 'equipment_assignment', entityId: result.rows[0]!.id, afterHash: objectHash({ lifecycleDocumentGeneration }) }, db);
     });
   } catch {
     redirect('/equipment?error=assignment-conflict');

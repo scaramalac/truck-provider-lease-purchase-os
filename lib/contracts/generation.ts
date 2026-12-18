@@ -306,7 +306,7 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
     const existingAssembly = await db.query<{ id: string; package_document_id: string | null; manifest_sha256: string; manifest: { zip_sha256?: string; transaction_input_hash?: string; document_count?: number; documents?: Array<Record<string, unknown> & { slug: string; title: string }> } }>(
       `select id,package_document_id,manifest_sha256,manifest
          from contract_package_assemblies
-        where organization_id=$1 and contract_instance_id=$2 and transaction_input_id=$3 and manifest->>'package_type'='transaction_specific_synthetic_contract_package'
+        where organization_id=$1 and contract_instance_id=$2 and transaction_input_id=$3 and package_kind='initial_transaction'
         order by created_at desc limit 1`,
       [input.organizationId,input.contractInstanceId,lockedInput.rows[0].id]
     );
@@ -448,8 +448,8 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
     [input.organizationId,contract.contractor_id,input.contractInstanceId,stored.storageKey,`transaction-contract-package-${input.contractInstanceId}.zip`,zipBytes.length,stored.sha256,input.userId]
   );
   const assembly = await db.query<{ id: string }>(
-    `insert into contract_package_assemblies(organization_id,contractor_id,contract_instance_id,transaction_input_id,package_name,status,manifest,manifest_sha256,package_document_id,created_by)
-     values($1,$2,$3,$4,$5,'assembled',$6::jsonb,$7,$8,$9) returning id`,
+    `insert into contract_package_assemblies(organization_id,contractor_id,contract_instance_id,transaction_input_id,package_kind,package_name,status,manifest,manifest_sha256,package_document_id,created_by)
+     values($1,$2,$3,$4,'initial_transaction',$5,'assembled',$6::jsonb,$7,$8,$9) returning id`,
     [input.organizationId,contract.contractor_id,input.contractInstanceId,transactionInput.id,`transaction-specific synthetic contract package (${manifestDocuments.length} documents)`,JSON.stringify({ ...manifest, zip_sha256: zipHash }),manifestHash,documentObject.rows[0]!.id,input.userId]
   );
 
@@ -557,11 +557,25 @@ export async function generateLifecycleTriggeredContractDocuments(db: PoolClient
   const initialFacts = legalFactsFromContractPayload(transactionInput.payload);
   const currentTriggerEvents = [...new Set(derived.facts.triggerEvents ?? [])].sort();
   const initialTriggerEvents = [...new Set(initialFacts.triggerEvents ?? [])].sort();
-  const newTriggerEvents = currentTriggerEvents.filter((event) => !initialTriggerEvents.includes(event));
+  const priorSupplementalAssemblies = await db.query<{ lifecycle_trigger_events: unknown }>(
+    `select manifest->'lifecycle_trigger_events' lifecycle_trigger_events
+       from contract_package_assemblies
+      where organization_id=$1 and contract_instance_id=$2 and package_kind='lifecycle_supplement'
+      order by created_at`,
+    [input.organizationId,input.contractInstanceId]
+  );
+  const previouslyObservedTriggerEvents = new Set(initialTriggerEvents);
+  for (const row of priorSupplementalAssemblies.rows) {
+    if (Array.isArray(row.lifecycle_trigger_events)) {
+      for (const event of row.lifecycle_trigger_events) if (typeof event === 'string') previouslyObservedTriggerEvents.add(event);
+    }
+  }
+  const newTriggerEvents = currentTriggerEvents.filter((event) => !previouslyObservedTriggerEvents.has(event));
   const baseFactContent = Object.fromEntries(Object.entries(transactionInput.payload.applicabilityFacts).filter(([key]) => key !== 'canonicalJsonSha256')) as Omit<ContractTransactionPayload['applicabilityFacts'], 'canonicalJsonSha256'>;
   const supplementalFactContent = { ...baseFactContent, lifecycleEventKeys: currentTriggerEvents };
   const supplementalPayload: ContractTransactionPayload = {
     ...transactionInput.payload,
+    lifecycleTriggerEvents: currentTriggerEvents,
     applicabilityFacts: { ...supplementalFactContent, canonicalJsonSha256: canonicalContentSha256(supplementalFactContent) }
   };
   const supplementalValidationErrors = validateContractTransactionPayload(supplementalPayload);
@@ -688,8 +702,8 @@ export async function generateLifecycleTriggeredContractDocuments(db: PoolClient
     [input.organizationId,contract.contractor_id,input.contractInstanceId,stored.storageKey,`lifecycle-triggered-contract-package-${input.contractInstanceId}.zip`,zipBytes.length,stored.sha256,input.userId]
   );
   const assembly = await db.query<{ id: string }>(
-    `insert into contract_package_assemblies(organization_id,contractor_id,contract_instance_id,transaction_input_id,package_name,status,manifest,manifest_sha256,package_document_id,created_by)
-     values($1,$2,$3,$4,$5,'assembled',$6::jsonb,$7,$8,$9) returning id`,
+    `insert into contract_package_assemblies(organization_id,contractor_id,contract_instance_id,transaction_input_id,package_kind,package_name,status,manifest,manifest_sha256,package_document_id,created_by)
+     values($1,$2,$3,$4,'lifecycle_supplement',$5,'assembled',$6::jsonb,$7,$8,$9) returning id`,
     [input.organizationId,contract.contractor_id,input.contractInstanceId,transactionInput.id,`lifecycle-triggered supplemental synthetic contract package (${manifestDocuments.length} documents)`,JSON.stringify({ ...manifest, zip_sha256: zipHash }),manifestHash,documentObject.rows[0]!.id,input.userId]
   );
 

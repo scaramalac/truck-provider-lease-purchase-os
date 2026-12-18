@@ -13,6 +13,7 @@ import { optionalNonnegativeIntegerCents, optionalString, requiredString } from 
 import { assertNoUnreconciledPurchasePaymentEvents, consumeExactScheduledInstallments, loadPurchaseInstallmentState, PurchasePaymentAllocationConflictError, reversePurchasePaymentApplications } from '@/lib/lifecycle/purchase-payment-allocation';
 import { postEquipmentFinancingPaymentJournal, postEquipmentFinancingPaymentReversalJournal } from '@/lib/finance/equipment-group-accounting';
 import { postPurchaseCreditResolution, reversePurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
+import { generateLifecycleTriggeredDocumentsForContractor } from '@/lib/contracts/generation';
 
 function numericField(formData: FormData, key: string) {
   const raw = String(formData.get(key) ?? '').trim();
@@ -254,6 +255,7 @@ export async function createSettlementDraftAction(formData: FormData) {
         [context.organizationId, contractorId, contractInstanceId, periodStart, periodEnd, calculated.grossLinehaulCents, calculated.accessorialPassThroughCents, calculated.contractorCompensationCents, calculated.totalDeductionsCents, calculated.netSettlementCents, sourceReference, context.session.userId, addDaysIso(latestDocs, 15), calculated.negativeHandling, formData.get('finalSettlement') === 'on', latestDocs, grossLinehaul, accessorial, calculated.protectedFloorApplies, calculated.protectedFloorCents, calculated.cashBeforeRecoupmentCents, calculated.recoupmentCapCents, JSON.stringify(calculated.waterfallProof)]
       );
       const statementId = statement.rows[0]!.id;
+      let lifecycleDocumentGeneration: unknown = null;
       const insertedLineIdBySourceReference = new Map<string, string>();
       for (const line of calculated.lines) {
         const insertedLine = await db.query<{ id: string }>(
@@ -360,6 +362,12 @@ export async function createSettlementDraftAction(formData: FormData) {
             ]
           );
         }
+        await db.query(
+          `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload)
+           values($1,$2,$3,'final_settlement',$4::jsonb)`,
+          [context.organizationId, contractorId, context.session.userId, JSON.stringify({ settlementStatementId: statementId, contractInstanceId, periodEnd, operationalSource: 'settlement.final_draft_created' })]
+        );
+        lifecycleDocumentGeneration = await generateLifecycleTriggeredDocumentsForContractor(db, { organizationId: context.organizationId, contractorId, userId: context.session.userId });
       }
       await db.query(`update freight_transactions set settlement_statement_id=$1 where organization_id=$2 and id=any($3::uuid[])`, [statementId, context.organizationId, freight.rows.map((row) => row.id)]);
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
@@ -370,7 +378,7 @@ export async function createSettlementDraftAction(formData: FormData) {
           [context.organizationId, entity.rows[0].id, statementId, periodStart, periodEnd, grossLinehaul + accessorial, calculated.grossLinehaulCents + calculated.accessorialPassThroughCents, grossLinehaul + accessorial === calculated.grossLinehaulCents + calculated.accessorialPassThroughCents ? 'matched' : 'exception']
         );
       }
-      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.draft_created', entityType: 'settlement_statement', entityId: statementId, afterHash: objectHash({ sourceReference, calculated }) }, db);
+      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.draft_created', entityType: 'settlement_statement', entityId: statementId, afterHash: objectHash({ sourceReference, calculated, lifecycleDocumentGeneration }) }, db);
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

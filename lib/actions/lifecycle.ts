@@ -246,13 +246,37 @@ export async function addEquipmentHistoryEventAction(formData: FormData) {
   const context = await requirePermission('equipment.maintenance.write');
   const rawEvent = Object.fromEntries(formData);
   for (const key of ['mileage','costCents','valuationCents','conditionStatus','notes']) if (rawEvent[key] === '') delete rawEvent[key];
-  const eventSchema = z.object({ equipmentId: uuid, eventType: z.enum(['valuation','mileage','condition','inspection','maintenance','tire','warranty','downtime','utilization','lease','payment','repossession','return','reconditioning','remarketing','disposition','title']), mileage: z.coerce.number().min(0).optional(), costCents: z.coerce.number().int().min(0).optional(), valuationCents: z.coerce.number().int().min(0).optional(), conditionStatus: z.string().optional(), notes: z.string().max(1000).optional() });
+  const eventSchema = z.object({ equipmentId: uuid, eventType: z.enum(['valuation','mileage','condition','inspection','maintenance','tire','warranty','downtime','utilization','lease','payment','repossession','return','reconditioning','remarketing','disposition','title','cargo_claim','property_damage_claim','periodic_pm_inspection']), mileage: z.coerce.number().min(0).optional(), costCents: z.coerce.number().int().min(0).optional(), valuationCents: z.coerce.number().int().min(0).optional(), conditionStatus: z.string().optional(), notes: z.string().max(1000).optional() });
   const eventResult = eventSchema.safeParse(rawEvent);
   if (!eventResult.success) redirect('/equipment?error=invalid-equipment-event');
   const parsed = eventResult.data;
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await db.query(`insert into equipment_history_events(organization_id,equipment_unit_id,actor_user_id,event_type,mileage,cost_cents,valuation_cents,condition_status,notes,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,true)`, [context.organizationId, parsed.equipmentId, context.session.userId, parsed.eventType, parsed.mileage ?? null, parsed.costCents ?? null, parsed.valuationCents ?? null, parsed.conditionStatus || null, parsed.notes || null]);
+    const assignment = await db.query<{ id: string; contractor_id: string }>(
+      `select id,contractor_id from equipment_assignments where organization_id=$1 and equipment_unit_id=$2 and contractor_id is not null and status='active' order by assigned_at desc limit 1`,
+      [context.organizationId, parsed.equipmentId]
+    );
+    const contractorId = assignment.rows[0]?.contractor_id ?? null;
+    const historyEvent = await db.query<{ id: string }>(
+      `insert into equipment_history_events(organization_id,equipment_unit_id,contractor_id,actor_user_id,event_type,mileage,cost_cents,valuation_cents,condition_status,notes,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,true) returning id`,
+      [context.organizationId, parsed.equipmentId, contractorId, context.session.userId, parsed.eventType, parsed.mileage ?? null, parsed.costCents ?? null, parsed.valuationCents ?? null, parsed.conditionStatus || null, parsed.notes || null]
+    );
     if (parsed.mileage !== undefined || parsed.conditionStatus) await db.query(`update equipment_units set mileage=coalesce($3,mileage),condition_status=coalesce($4,condition_status),updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentId, parsed.mileage ?? null, parsed.conditionStatus || null]);
+    const lifecycleTriggerEvent = parsed.eventType === 'return'
+      ? 'equipment_return'
+      : ['cargo_claim','property_damage_claim'].includes(parsed.eventType)
+        ? 'cargo_or_property_damage_claim'
+        : parsed.eventType === 'periodic_pm_inspection'
+          ? 'periodic_pm_inspection'
+          : null;
+    if (lifecycleTriggerEvent && contractorId) {
+      await db.query(
+        `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload)
+         values($1,$2,$3,$4,$5::jsonb)`,
+        [context.organizationId, contractorId, context.session.userId, lifecycleTriggerEvent, JSON.stringify({ assignmentId: assignment.rows[0]!.id, equipmentHistoryEventId: historyEvent.rows[0]!.id, equipmentUnitId: parsed.equipmentId, operationalSource: `equipment.history_${parsed.eventType}` })]
+      );
+      const lifecycleDocumentGeneration = await generateLifecycleTriggeredDocumentsForContractor(db, { organizationId: context.organizationId, contractorId, userId: context.session.userId });
+      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: `equipment.history_${parsed.eventType}_linked_lifecycle_trigger`, entityType: 'equipment_history_event', entityId: historyEvent.rows[0]!.id, afterHash: objectHash({ lifecycleDocumentGeneration }) }, db);
+    }
   });
   redirect('/equipment?event=recorded');
 }
@@ -264,7 +288,13 @@ export async function endEquipmentAssignmentAction(formData: FormData) {
     const result = await db.query<{ equipment_unit_id: string; contractor_id: string }>(`update equipment_assignments set status='ended',ended_at=now() where organization_id=$1 and id=$2 and status in ('pending','active') returning equipment_unit_id,contractor_id`, [context.organizationId, assignmentId]);
     if (result.rows[0]) {
       await db.query(`update equipment_units set status='available',updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, result.rows[0].equipment_unit_id]);
-      await auditLog({ organizationId: context.organizationId, contractorId: result.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'equipment.assignment_ended', entityType: 'equipment_assignment', entityId: assignmentId }, db);
+      await db.query(
+        `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload)
+         values($1,$2,$3,'equipment_return',$4::jsonb)`,
+        [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ assignmentId, equipmentUnitId: result.rows[0].equipment_unit_id, operationalSource: 'equipment.assignment_ended' })]
+      );
+      const lifecycleDocumentGeneration = await generateLifecycleTriggeredDocumentsForContractor(db, { organizationId: context.organizationId, contractorId: result.rows[0].contractor_id, userId: context.session.userId });
+      await auditLog({ organizationId: context.organizationId, contractorId: result.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'equipment.assignment_ended', entityType: 'equipment_assignment', entityId: assignmentId, afterHash: objectHash({ lifecycleDocumentGeneration }) }, db);
     }
   });
   redirect('/equipment');
@@ -476,8 +506,11 @@ export async function recordTitleTransferEventAction(formData: FormData) {
         ? { kind: 'duplicate' as const, titleEventId: existing.rows[0].id }
         : { kind: 'conflict' as const, titleEventId: existing.rows[0].id };
     }
-    const schedule = await db.query<{ id: string; title_transfer_status: string }>(
-      `select id,title_transfer_status from purchase_schedules where organization_id=$1 and id=$2 for update`,
+    const schedule = await db.query<{ id: string; title_transfer_status: string; contractor_id: string; contract_instance_id: string }>(
+      `select ps.id,ps.title_transfer_status,ci.contractor_id,ci.id contract_instance_id
+         from purchase_schedules ps
+         join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id
+        where ps.organization_id=$1 and ps.id=$2 for update of ps`,
       [context.organizationId, parsed.purchaseScheduleId]
     );
     if (!schedule.rows[0]) redirect('/ownership-progress?error=purchase-schedule-not-found');
@@ -510,6 +543,15 @@ export async function recordTitleTransferEventAction(formData: FormData) {
       `update purchase_schedules set title_transfer_status=$3,lien_released_at=case when $4='lien_release' and $5='completed' then coalesce(lien_released_at,now()) else lien_released_at end where organization_id=$1 and id=$2`,
       [context.organizationId, parsed.purchaseScheduleId, nextStatus, parsed.eventType, parsed.status]
     );
+    if (['final_payment_confirmed','title_transfer_completed'].includes(parsed.eventType) && parsed.status === 'completed') {
+      await db.query(
+        `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload)
+         values($1,$2,$3,'payoff_or_title_transfer',$4::jsonb)`,
+        [context.organizationId, schedule.rows[0].contractor_id, context.session.userId, JSON.stringify({ purchaseScheduleId: parsed.purchaseScheduleId, contractInstanceId: schedule.rows[0].contract_instance_id, titleEventId: titleEvent.rows[0]!.id, operationalSource: parsed.eventType })]
+      );
+      const lifecycleDocumentGeneration = await generateLifecycleTriggeredDocumentsForContractor(db, { organizationId: context.organizationId, contractorId: schedule.rows[0].contractor_id, userId: context.session.userId });
+      await auditLog({ organizationId: context.organizationId, contractorId: schedule.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'title_transfer.lifecycle_trigger_generated', entityType: 'title_transfer_event', entityId: titleEvent.rows[0]!.id, afterHash: objectHash({ lifecycleDocumentGeneration }) }, db);
+    }
     return { kind: 'created' as const, titleEventId: titleEvent.rows[0]!.id };
   });
   if (outcome.kind === 'conflict') redirect('/ownership-progress?error=title-event-idempotency-conflict');
@@ -522,7 +564,15 @@ export async function submitContractorDisputeAction(formData: FormData) {
   await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal?error=contractor-not-active');
     const result = await db.query<{ id: string }>(`insert into contractor_disputes(organization_id,contractor_id,category,subject,description,priority,confidential,submitted_by) values($1,$2,$3,$4,$5,$6,true,$7) returning id`, [context.organizationId, context.contractorId, parsed.category, parsed.subject, parsed.description, parsed.priority, context.session.userId]);
-    await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'dispute.submitted', entityType: 'contractor_dispute', entityId: result.rows[0]!.id, afterHash: objectHash({ category: parsed.category, subject: parsed.subject, priority: parsed.priority }) }, db);
+    let settlementDisputeLifecycleEventId: string | null = null;
+    if (parsed.category === 'settlement') {
+      const lifecycleEvent = await db.query<{ id: string }>(
+        `select public.contractor_record_settlement_dispute_lifecycle_event($1,$2,$3,$4) id`,
+        [context.organizationId, context.contractorId, context.session.userId, result.rows[0]!.id]
+      );
+      settlementDisputeLifecycleEventId = lifecycleEvent.rows[0]!.id;
+    }
+    await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'dispute.submitted', entityType: 'contractor_dispute', entityId: result.rows[0]!.id, afterHash: objectHash({ category: parsed.category, subject: parsed.subject, priority: parsed.priority, settlementDisputeLifecycleEventId }) }, db);
   });
   redirect('/portal?dispute=submitted');
 }
@@ -531,8 +581,14 @@ export async function updateDisputeStatusAction(formData: FormData) {
   const context = await requirePermission('dispute.manage');
   const parsed = z.object({ disputeId: uuid, status: z.enum(['open','under_review','resolution_proposed','resolved','closed','withdrawn']), resolutionSummary: z.string().max(2000).optional() }).parse(Object.fromEntries(formData));
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const result = await db.query<{ contractor_id: string }>(`update contractor_disputes set status=$3,resolution_summary=coalesce($4,resolution_summary),resolved_at=case when $3 in ('resolved','closed') then now() else resolved_at end,updated_at=now(),assigned_to=$5 where organization_id=$1 and id=$2 returning contractor_id`, [context.organizationId, parsed.disputeId, parsed.status, parsed.resolutionSummary || null, context.session.userId]);
-    if (result.rows[0]) await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'dispute_status_changed',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ disputeId: parsed.disputeId, status: parsed.status })]);
+    const result = await db.query<{ contractor_id: string; category: string }>(`update contractor_disputes set status=$3,resolution_summary=coalesce($4,resolution_summary),resolved_at=case when $3 in ('resolved','closed') then now() else resolved_at end,updated_at=now(),assigned_to=$5 where organization_id=$1 and id=$2 returning contractor_id,category`, [context.organizationId, parsed.disputeId, parsed.status, parsed.resolutionSummary || null, context.session.userId]);
+    if (result.rows[0]) {
+      await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'dispute_status_changed',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ disputeId: parsed.disputeId, status: parsed.status })]);
+      if (result.rows[0].category === 'settlement') {
+        const lifecycleDocumentGeneration = await generateLifecycleTriggeredDocumentsForContractor(db, { organizationId: context.organizationId, contractorId: result.rows[0].contractor_id, userId: context.session.userId });
+        await auditLog({ organizationId: context.organizationId, contractorId: result.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'dispute.settlement_lifecycle_documents_generated', entityType: 'contractor_dispute', entityId: parsed.disputeId, afterHash: objectHash({ status: parsed.status, lifecycleDocumentGeneration }) }, db);
+      }
+    }
   });
   redirect('/disputes');
 }
