@@ -1,13 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-18T21:44:46.432Z)
+# SWARM BOT early warnings — current (2026-12-18T21:50:12.127Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 20m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
-| critical | pluto | dead | 4h 44m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| info | qa-engineer | idle | 23m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-18T21:21:38.000Z |
-| critical | security-reviewer | dead | 2h 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | alva | idle | 20m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-18T21:29:18.000Z |
+| warning | ariel | idle | 22m | round-scabiosa | — | 2026-12-18T21:28:00.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-18T21:29:14.000Z |
+| warning | cto | idle | 1h 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
+| warning | noe | idle | 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T21:25:40.000Z |
+| critical | pluto | dead | 4h 49m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| critical | security-reviewer | dead | 2h 34m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-18T21:28:50.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch

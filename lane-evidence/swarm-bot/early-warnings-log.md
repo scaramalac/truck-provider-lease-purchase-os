@@ -1842,3 +1842,11 @@
 - INFO: `qa-engineer` entered idle (was active), age 23m, last activity 2026-12-18T21:21:38.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-18T21:50:12.127Z
+- WARNING: `alva` entered idle (was active), age 20m, last activity 2026-12-18T21:29:18.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-18T21:28:00.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-18T21:29:14.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-18T21:25:40.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-18T21:28:50.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
