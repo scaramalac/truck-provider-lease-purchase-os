@@ -24,13 +24,13 @@ Expected variables/placeholders:
 - `UAT_HOST_STORAGE_ROOT=C:/Users/scara/lane-work/ariel-uat-storage`
 - `UAT_PSQL_BIN=C:/Users/scara/lane-work/pgsql16/extracted/pgsql/bin/psql.exe`
 
-Preloaded mechanical facts: Node/npm present; PostgreSQL 16.16 client/server access present; GitHub API auth works through git credential+curl; Playwright Chromium cache exists; Docker/gh/jq absent. Host CPU was sampled at 100%, so heavy local execution requires explicit coordinator routing/quiet window.
+Preloaded mechanical facts: Node/npm present; PostgreSQL 16.16 client/server access present; GitHub API auth works through git credential+curl; runs/jobs endpoint schema positive-controlled at probe commit `ac890b14` (read-only evidence only); Playwright Chromium cache exists; Docker/gh/jq absent. Host CPU was sampled at 100%, so heavy local execution requires explicit coordinator routing/quiet window.
 
 ## TRIGGER 1 — batch staging branch formation
 
 | ID | Check | Mechanical command / evidence required | Status |
 |---|---|---|---|
-| T1.0 | Scanner-decoupling assurance precondition (management-directive amendment) | if scanner is decoupled, require published hash-bound Pluto primary + Viktor independent assurance before assembly: affected security/financial claims determined, compensating assurance evaluated, restricted/deferred claims explicitly named for pin record, fast-follow non-regression path assessed. Absence = assembly blocker | armed |
+| T1.0 | Scanner-decoupling assurance precondition (management-directive amendment) | if scanner is decoupled, require published hash-bound Pluto primary + Viktor independent assurance before assembly: affected security/financial claims determined, compensating assurance evaluated, restricted/deferred claims explicitly named for pin record, fast-follow non-regression path assessed. Absence = assembly blocker. Canon status at 39f5b104: evidence present and coordinator gate-cleared, but not landing authorization | evidence-present; re-check at trigger |
 | T1.1 | Identify exact staging commit/tree | `git fetch origin`; `git rev-parse "$STAGING" "$STAGING^{tree}"`; record both | armed |
 | T1.2 | Diff composition vs frozen manifest | `git diff --name-status "$INTEGRATION...$STAGING"` and `git diff --stat "$INTEGRATION...$STAGING"`; itemize every file against final manifest, nothing extra/dropped silently | armed |
 | T1.3 | Verify every patch artifact hash as blob bytes | for in-git artifacts: `git show <ref>:<artifact-path> | sha256sum`; compare exact manifest sha256; never use Windows working-copy bytes | armed |
@@ -72,7 +72,7 @@ GitHub CLI is absent; pre-staged API path is curl plus `git credential fill`, wi
 | T4.1 | CI run exists at exact landing commit | `GET /repos/scaramalac/truck-provider-lease-purchase-os/actions/runs?head_sha=$BATCH`; record run id, run attempt, workflow, head_sha | armed |
 | T4.2 | `validate` job EXECUTED, not skipped | `GET /actions/runs/$RUN_ID/jobs?per_page=100`; require validate job presence, `status=completed`, non-skipped conclusion, steps present | armed |
 | T4.3 | Three-way SHA equality (viktor addition) | heavy run `head_sha == BATCH == eventual PIN`; later verify no product-surface commit intervenes | armed |
-| T4.4 | Scanner execution witness | download inspect logs/artifacts; require non-empty scanner output with files-scanned/findings counts; silent success impossible | armed |
+| T4.4 | Scanner execution witness | download inspect logs/artifacts; require non-empty scanner output with files-scanned/findings counts; silent success impossible. Viktor `8a61bbe2` adds Windows entrypoint-vacuity OBS: Windows-local scanner CLI silence/green is non-evidence; use Ubuntu CI witness | armed |
 | T4.5 | Escrow catch-binding suite executed in CI | inspect job step names/logs for both catch-binding sites; absence = unexecuted/fail-closed, never assumed pass | armed |
 | T4.6 | Interference exclusion | require witnesses for shared-instance execution or isolated ephemeral CI evidence; no hand-wave | armed |
 | T4.7 | Product-surface drift check | `git diff --name-only "$BATCH..$PIN" -- app lib db tests scripts docs/evidence` must be empty at pin time unless explicitly adjudicated | armed |
@@ -101,7 +101,7 @@ Required output: run/job matrix with exact URLs, run ids, step conclusions, evid
 | T5.5 | Zero open undisposed freeze violations | review anomaly-watcher/CTO/pat canon at pin; any unresolved product-surface landing after freeze = blocker | armed |
 | T5.6 | Migration count/head | `git ls-tree -r --name-only "$PIN" db/migrations | grep '\.sql$' | wc -l`; compare migration manifest/head and transcript later at provisioning | armed |
 | T5.7 | LF canonicality | migration SQL blob bytes must be canonical LF; certification surfaces fail closed on lone-CR/mixed endings per CTO migration-LF doctrine | armed |
-| T5.8 | Pin-record claim restrictions | independently corroborate assurance-analysis completeness and verify every restricted/deferred certification claim is honestly named in the pin record; unresolved scanner/security capability must never be represented as fully certified | armed |
+| T5.8 | Pin-record claim restrictions | independently corroborate assurance-analysis completeness and verify every restricted/deferred certification claim is honestly named in the pin record; unresolved scanner/security capability must never be represented as fully certified. Mandatory scanner/GM-R3/V5-oracle restriction basis now exists in Noe draft + CTO `710ead1b`; actual pin record still required | armed; pin pending |
 
 ## TRIGGER 6 — binding run artifacts
 
@@ -109,8 +109,8 @@ Required output: run/job matrix with exact URLs, run ids, step conclusions, evid
 |---|---|---|---|
 | T6.1 | Fresh provisioning at pin | journal machine witnesses: db absent before create, started/migrationStarted/migrationFinished/seedFinished marks, db present after; complete migration/seed transcript artifacts preserved | armed |
 | T6.2 | Canonical-name freshness | `UAT_RUN_ID` minted once; db/output names include pin8+runtag12; no retry reuses a prior canonical name | armed |
-| T6.3 | Consumer acceptance of canonical identity | live harness preflight must accept generated db name compositionally (pin8 == `UAT_RC_SHA.slice(0,8)`, runtag12 == hyphen-stripped run id prefix). Current canon FAILed here; re-verify exact repaired bytes before reliance | armed |
-| T6.4 | Path-domain containment | probe absolute POSIX, Windows drive-letter, relative, dot segments/trailing slash; inside-repo and relative roots must refuse/canonicalize safely. Current canon FAILed drive-letter/relative shapes | armed |
+| T6.3 | Consumer acceptance of canonical identity | live harness preflight must accept generated db name compositionally (pin8 == `UAT_RC_SHA.slice(0,8)`, runtag12 == hyphen-stripped run id prefix). Original CI-CN-1 harness closure is second-lane PASSed by Arman `bfeae1fa`; re-verify exact final landed bytes. ARMAN-CN-4 rollup compositional repair remains separately gated for second independent PASS at canon time | armed |
+| T6.4 | Path-domain containment | probe absolute POSIX, Windows drive-letter, relative, dot segments/trailing slash; inside-repo and relative roots must refuse/canonicalize safely. Original CI-CN-2/3 drive-letter/relative closure is second-lane PASSed by Arman `bfeae1fa`; re-verify exact final landed bytes before reliance | armed |
 | T6.5 | EG canon inputs exact | `node lane-evidence/atlas/uat-execution/harness/gen-eg-inputs.mjs --check` must exit 0. Current baseline fails only on one trailing LF byte in `eg-meta.json`; do not wave | armed |
 | T6.6 | Emitter lineage | every artifact emitted by post-repair machinery; producer/validator bytes hash-verified against reviewed-and-landed bytes, never lane-local edits | armed |
 | T6.7 | Validator independence | validating lane/codepath differs from producing lane; validator identity and hash recorded | armed |
