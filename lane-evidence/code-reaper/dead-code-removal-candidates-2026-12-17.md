@@ -339,3 +339,20 @@ Deadness was independently verified by Code Health (`85006565`) and mechanically
 Bounded validation actually executed at exact post-pin bytes in a canonical-LF materialization: forward/reverse apply OK; patched/restored target bytes exact; normal typecheck exit 0 with empty output; focused ESLint exit 0 with empty output; focused Gate-C positive-control harness exit 0 with 66/66 controls passing. This is lane-level next-batch evidence only, not binding/certification evidence. Full scanner artifact generation/reproducibility, unit tests, e2e tests, DB-backed tests, build, migration tests, binding-run steps, and UAT were not executed or claimed.
 
 Because the target is certification-critical scanner implementation, CR-DC-009 is a high-review-sensitivity candidate despite its small shape. It remains a staged patch only and requires scanner-owner/security review through the future controlled batch channel.
+
+## Tranche 6 addendum — CR-DC-010 dead migration-directory wrapper (2026-12-18T11:20Z)
+
+Patch: `cr-dc-010-remove-dead-planMigrationDirectory-wrapper.patch`
+SHA-256: `13bf88dfc475ced185ea943d45343dd5c43bbe5a70c21cb2dddc5e08b580c40c`
+Exact validation base: `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810`
+Validation report: `dead-code-crdc010-validation-2026-12-18.md`, sha256 `e8eef8059c592dc507e4819fd6c1dae1ed9f80855cd9fe865d42744e112fee13`
+
+Removes one zero-reference exported wrapper from `scripts/migrate.ts`:
+
+- `planMigrationDirectory`, a thin wrapper over `planMigrationFilenames(fs.readdirSync(migrationDir))`
+
+Deadness was independently classified by Code Health (`85006565`) and mechanically reproduced by Code Reaper at the ratified pin: exactly one repository-wide word-boundary occurrence exists, the export declaration. Migration filename ordering/governance, database execution, immutable-hash validation, runtime-role alignment, and CLI behavior are unchanged; the live migration path uses `planMigrationFilenames` directly.
+
+Bounded validation actually executed at exact post-pin canonical-LF bytes: forward/reverse apply OK; patched/restored target bytes exact; normal typecheck exit 0 with empty output; focused ESLint exit 0 with empty output; focused non-DB Vitest filters passed (`migration filename planning`: 5 passed/11 skipped; `migration CLI directory selection`: 2 passed/14 skipped). This is lane-level next-batch evidence only, not binding/certification evidence. DB-backed migration execution tests, full unit/e2e tests, build, migration-list validation, scanner execution, binding-run steps, and UAT were not executed or claimed.
+
+Because the target is certification-adjacent migration tooling, CR-DC-010 requires migration/tooling-owner review through the future controlled batch channel. It remains a staged patch only.
