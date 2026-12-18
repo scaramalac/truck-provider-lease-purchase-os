@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-12-18T11:17:40.847Z",
+  "database": "lpos_latency_perf_r365_20261218",
+  "organizationId": "80b51c08-1993-4d7c-87ff-dd8698b8eea4",
+  "actor": "lpos_runtime_system",
+  "periodType": "rolling_365",
+  "periodEnd": null,
+  "note": "clone was cleared of all pre-existing rolling_365 rows before the insert run; immutable triggers dropped inside disposable clone only",
+  "runs": [
+    {
+      "run": "insert_run",
+      "wallMs": 10185.7601,
+      "summary": {
+        "policyVersionId": "38460ef7-b8c5-4976-97c8-3485206c5e84",
+        "periodType": "rolling_365",
+        "snapshotsInserted": 768,
+        "metricResultsInserted": 16896,
+        "snapshotsAlreadyExisting": 0
+      }
+    },
+    {
+      "run": "noop_rerun",
+      "wallMs": 2745.1987,
+      "summary": {
+        "policyVersionId": "38460ef7-b8c5-4976-97c8-3485206c5e84",
+        "periodType": "rolling_365",
+        "snapshotsInserted": 0,
+        "metricResultsInserted": 0,
+        "snapshotsAlreadyExisting": 768
+      }
+    }
+  ],
+  "phases": [
+    {
+      "run": "insert_run",
+      "label": "metric_result_insert",
+      "count": 768,
+      "totalMs": 6598.648300000002,
+      "maxMs": 25.6614
+    },
+    {
+      "run": "insert_run",
+      "label": "snapshot_insert",
+      "count": 768,
+      "totalMs": 1650.6648999999984,
+      "maxMs": 34.8102
+    },
+    {
+      "run": "insert_run",
+      "label": "observation_fetch",
+      "count": 1,
+      "totalMs": 655.7073,
+      "maxMs": 655.7073
+    },
+    {
+      "run": "insert_run",
+      "label": "policy_fetch",
+      "count": 1,
+      "totalMs": 33.8896,
+      "maxMs": 33.8896
+    },
+    {
+      "run": "insert_run",
+      "label": "gates_fetch",
+      "count": 12,
+      "totalMs": 31.496700000000004,
+      "maxMs": 16.0805
+    },
+    {
+      "run": "insert_run",
+      "label": "definitions_fetch",
+      "count": 1,
+      "totalMs": 4.0888,
+      "maxMs": 4.0888
+    },
+    {
+      "run": "noop_rerun",
+      "label": "snapshot_insert",
+      "count": 768,
+      "totalMs": 987.3325999999993,
+      "maxMs": 2.3387
+    },
+    {
+      "run": "noop_rerun",
+      "label": "observation_fetch",
+      "count": 1,
+      "totalMs": 802.8825,
+      "maxMs": 802.8825
+    },
+    {
+      "run": "noop_rerun",
+      "label": "gates_fetch",
+      "count": 12,
+      "totalMs": 21.9192,
+      "maxMs": 10.5943
+    },
+    {
+      "run": "noop_rerun",
+      "label": "policy_fetch",
+      "count": 1,
+      "totalMs": 2.0676,
+      "maxMs": 2.0676
+    },
+    {
+      "run": "noop_rerun",
+      "label": "definitions_fetch",
+      "count": 1,
+      "totalMs": 1.8686,
+      "maxMs": 1.8686
+    }
+  ],
+  "rolling365OutputHash": "b564fcceca97e6023017c072921842646787c5a8ed0d60aa27b881e3c0ee4564",
+  "rolling365SnapshotCount": 768
+}
