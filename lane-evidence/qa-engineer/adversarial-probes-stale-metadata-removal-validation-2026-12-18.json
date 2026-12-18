@@ -1,0 +1,31 @@
+{
+  "artifact": "adversarial-probes-stale-metadata-removal-validation-2026-12-18",
+  "validatedAt": "2026-12-18T13:02:00Z",
+  "baseCommit": "a1411f505d59ab9cb980f24b0c7443542693cec9",
+  "finding": "HV-2 from fixture-hallucination-vector-audit-2026-12-18.md",
+  "patch": {
+    "file": "lane-evidence/qa-engineer/adversarial-probes-stale-metadata-removal-2026-12-18.patch",
+    "sha256": "4aa387e4f11e69e36ea5e9b2a5b0d04fde9b3a7473554f5b4e2da4cfa6f3e9ab",
+    "bytes": 949,
+    "crBytes": 0,
+    "deletions": 14,
+    "insertions": 0,
+    "surface": "tests/fixtures/certification/adversarial-probes.json",
+    "applyCheck": "pass-against-pristine-head"
+  },
+  "whatIsRemoved": {
+    "evaluatedAt": "2026-12-16T05:34:42.900Z \u2014 stale one-off evaluation timestamp",
+    "summary": "machinery-output-shaped block claiming total 18 / matching 11 / 7 named mismatches \u2014 contradicts the current live zero-mismatch requirement"
+  },
+  "consumerProof": {
+    "soleBehavioralConsumer": "tests/unit/phase12-ci-gate-evidence.test.ts re-evaluates all 18 probe inputs live each run and requires zero mismatches",
+    "noConsumerReadsKeys": "verified: nothing in tests/scripts/lib/app consumes .summary or .evaluatedAt",
+    "probesAreInputs": "results[] entries are input fixtures with expectedVerdict pins, not evaluation outputs"
+  },
+  "validation": {
+    "focusedVitest": "30/30 pass in tests/unit/phase12-ci-gate-evidence.test.ts with patch applied",
+    "jsonStillValid": "parses; results count 18 unchanged",
+    "driftHazardClosed": "no machinery-output-shaped metadata remains to drift into citation as current evaluation status"
+  },
+  "boundary": "patch is batch input only; nothing product-side landed; no freeze bypass; authorizes nothing"
+}
