@@ -1,0 +1,27 @@
+--- a/scripts/gate-c-evidence-scan.ts
++++ b/scripts/gate-c-evidence-scan.ts
+@@ -971,10 +971,6 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
+   return { file, text, rows, fixtureCallbacks, functionDefs, callSites, imports, exportedConstants, wrapperProofs };
+ }
+ 
+-export function scanQueryText(file: string, text: string): QueryScanRow[] {
+-  return analyzeQueryText(file, text).rows;
+-}
+-
+ function functionKey(file: string, name: string) {
+   return `${file}#${name}`;
+ }
+@@ -1599,13 +1595,6 @@ export function analyzeRepository(options: ScanOptions = {}) {
+   return files.map((file) => analyzeQueryText(file, fs.readFileSync(path.join(root, file), 'utf8')));
+ }
+ 
+-export function scanRepository(options: ScanOptions = {}) {
+-  const root = options.root ?? process.cwd();
+-  const files = options.files ?? scanInputFiles(root);
+-  const analyses = analyzeRepository({ root, files });
+-  return scanProjectAnalyses(analyses);
+-}
+-
+ function main() {
+   const analyses = analyzeRepository();
+   const repositoryEvaluation = evaluateGateCRepositoryScan(analyses);

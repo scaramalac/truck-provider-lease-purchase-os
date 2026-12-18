@@ -1,0 +1,24 @@
+CR-DC-009 preparation and exact mechanical validation
+base=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+target=scripts/gate-c-evidence-scan.ts
+patch=cr-dc-009-remove-dead-scan-tooling-wrapper-duplicates.patch
+patch_sha256=5df72244b426cbea22d2b0a77a709996ee02375c949825751cd303a36f3158d0
+original_blob_sha256=8b68e921ecf0c5496f9b392509425528c0a5fbe60df26dd4254343b11ed3ec99
+patched_exact_sha256=358c0c3981df69e2e416ef3d1aaf1ab87eb3da1378083fac68922bbdb74b78b9
+original_bytes=73400
+patched_bytes=73018
+input_extraction=git cat-file blob exact bytes
+temp_repo_core_autocrlf=input
+forward_apply_check=OK
+forward_apply=OK
+patched_sha256_matches_generated_exact_bytes=yes
+scanQueryText_count_after=0
+scanRepository_count_after=0
+diff_check=OK
+reverse_apply_check=OK
+reverse_apply=OK
+reverse_restored_sha256_matches_original=yes
+repo_wide_word_refs_at_pin_scanQueryText=1 declaration only
+repo_wide_word_refs_at_pin_scanRepository=1 declaration only
+validation_scope=mechanical only at this stage
+typecheck_eslint_tests_scanner_build_db_uat_executed=no
