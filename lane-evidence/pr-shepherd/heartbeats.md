@@ -209,3 +209,7 @@ Status: active high watch. Emitter v4 closes V3-F1..F4 with exact-identity bindi
 ## 2026-12-18T12:54:58Z — CTO emitter termination doctrine: v5 final cycle under review
 
 Status: active high watch. CTO classified accident vs adversarial-operator findings - recursion ends at zero accident-class. v5 FINAL planned cycle packaged closing V4-F1..F3, fresh re-review in flight. Adversarial-operator-only findings = acceptance with architectural-limit record. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T13:18:04Z — RUN-2 UNBLOCKED: emitter v5 PASS, termination doctrine executed end-to-end
+
+Status: active high watch. Emitter v5 PASS with zero accident-class findings - RT PASS for binding reliance, arman lineage verified closed. Run-2 unblocked and imminent. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
