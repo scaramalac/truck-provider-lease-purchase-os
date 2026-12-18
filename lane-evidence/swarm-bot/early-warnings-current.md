@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-18T18:06:46.262Z)
+# SWARM BOT early warnings — current (2026-12-18T18:16:50.296Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-18T17:46:05.000Z |
-| warning | dana | idle | 22m | silk-field | — | 2026-12-18T17:44:28.000Z |
-| warning | noe | idle | 1h 9m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
-| warning | pluto | idle | 1h 6m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-18T17:45:15.000Z |
-| warning | security-reviewer | idle | 1h | cloud/evidence-only | Security review/verdict relay | 2026-12-18T17:06:14.000Z |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T17:45:18.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-18T17:55:14.000Z |
+| warning | cto | idle | 28m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T17:48:43.000Z |
+| warning | noe | idle | 1h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
+| warning | pluto | idle | 1h 16m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| warning | security-reviewer | idle | 1h 10m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T17:06:14.000Z |
 
 ## Freeze-window warnings
 - **warning** 4325b7e is CTO-adjudicated as adjudicated-mis-targeted-restored: harden generation test fixtures against shared-contractor lifecycle pollution

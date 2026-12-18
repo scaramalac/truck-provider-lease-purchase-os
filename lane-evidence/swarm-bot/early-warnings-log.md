@@ -1639,3 +1639,11 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-18T17:45:15.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-18T17:45:18.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T18:16:50.296Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-18T17:55:14.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 28m, last activity 2026-12-18T17:48:43.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
