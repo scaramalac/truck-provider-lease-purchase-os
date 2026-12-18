@@ -124,3 +124,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T03:31Z cto-preview-execution-blockage-assessment status=complete verdict=no-visible-remediation-execution evidence=cto-preview-execution-blockage-assessment-2026-12-18.md; only automated CI/webhook acknowledgements visible, direct preview action evidence absent.
 
 - 2026-12-18T03:36Z security-synthetic-unit-complementary-review-consistency status=claim lane=pluto assignment=narrow-factual-consistency-review artifact=lane-evidence/security-reviewer/synthetic-unit-complementary-review-2026-12-18.md; claiming before execution per reviewer-claim canon.
+
+- 2026-12-18T03:47Z security-synthetic-unit-complementary-review-consistency status=complete verdict=AMBIGUITIES-FOUND evidence=security-synthetic-unit-complementary-review-consistency-2026-12-18.md; OBS-1 nonblocking conflicts with universal doctrine, exact-candidate wording ambiguous, machine/order claims unsupported.
