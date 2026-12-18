@@ -43,6 +43,16 @@ function parseArgs(argv) {
   return args;
 }
 
+// minimal child environment, conditional construction only — keys absent on this
+// platform never materialize (undefined-value env semantics are version-variable;
+// conditional construction is exact everywhere). PD-3 canon pattern.
+function minimalChildEnv(extra) {
+  const env = { ...(extra || {}) };
+  for (const key of ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'HOME', 'USER', 'TMPDIR']) {
+    if (process.env[key]) env[key] = process.env[key];
+  }
+  return env;
+}
 function die(msg) {
   console.error(`freeze-journal fails closed: ${msg}`);
   process.exit(2);
@@ -215,7 +225,7 @@ if (command === 'witness') {
     const dbName = journal.dbName;
     const r = spawnSync(psql, ['-U', 'postgres', '-h', 'localhost', '-d', 'postgres', '-At', '-c', `select count(*) from pg_database where datname='${dbName.replace(/'/g, '')}'`], {
       encoding: 'utf8',
-      env: { PATH: process.env.PATH, PGPASSWORD: process.env.PGPASSWORD || '', SystemRoot: process.env.SystemRoot },
+      env: minimalChildEnv({ PGPASSWORD: process.env.PGPASSWORD || '' }),
       timeout: 30000
     });
     if (r.status !== 0) die(`db witness query failed: ${(r.stderr || '').slice(0, 150)}`);
@@ -242,7 +252,7 @@ if (command === 'witness') {
     if (!fs.existsSync(tsxCli)) die(`tsx cli not resolvable at ${tsxCli} — canon scanner cannot execute`);
     const scan = spawnSync(process.execPath, [tsxCli, 'scripts/uat-harness-scan.ts'], {
       cwd: repoRoot, encoding: 'utf8', timeout: 300000,
-      env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, SYSTEMROOT: process.env.SYSTEMROOT, WINDIR: process.env.WINDIR, TEMP: process.env.TEMP, TMP: process.env.TMP }
+      env: minimalChildEnv()
     });
     if (scan.error) die(`harness scanner spawn failed: ${scan.error.message} — a scan that never ran is not evidence`);
     const scanOutput = `${scan.stdout || ''}
