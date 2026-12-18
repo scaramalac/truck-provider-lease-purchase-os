@@ -1,0 +1,62 @@
+diff --git a/scripts/evidence-artifact-size-scan.ts b/scripts/evidence-artifact-size-scan.ts
+index ea5e445..f5bdf02 100644
+--- a/scripts/evidence-artifact-size-scan.ts
++++ b/scripts/evidence-artifact-size-scan.ts
+@@ -102,7 +102,7 @@ export function runEvidenceArtifactSizePositiveControls() {
+ 
+ const maxEvidenceObjectBytes = 128 * 1024 * 1024;
+ 
+-function committedFileSize(file: string) {
++function committedFileSizeFallback(file: string) {
+   try {
+     const size = Number(execFileSync('git', ['cat-file', '-s', `HEAD:${file}`], { encoding: 'utf8' }).trim());
+     return Number.isFinite(size) ? size : null;
+@@ -111,6 +111,48 @@ function committedFileSize(file: string) {
+   }
+ }
+ 
++interface CommittedTreeEntry {
++  objectType: string;
++  sizeBytes: number | null;
++}
++
++let committedEvidenceTreeEntries: Map<string, CommittedTreeEntry> | undefined;
++
++function readCommittedEvidenceTreeEntries() {
++  if (committedEvidenceTreeEntries) return committedEvidenceTreeEntries;
++  const entries = new Map<string, CommittedTreeEntry>();
++  try {
++    const output = execFileSync('git', ['ls-tree', '-r', '-l', '-z', 'HEAD', '--', ...scannedEvidencePrefixes], {
++      encoding: 'buffer',
++      maxBuffer: 64 * 1024 * 1024
++    });
++    for (const record of output.toString('utf8').split('\0')) {
++      if (!record) continue;
++      const tabIndex = record.indexOf('\t');
++      if (tabIndex < 0) continue;
++      const metadata = record.slice(0, tabIndex).split(/\s+/);
++      const file = record.slice(tabIndex + 1);
++      const objectType = metadata[1] ?? '';
++      const size = Number(metadata[3]);
++      entries.set(file, {
++        objectType,
++        sizeBytes: Number.isFinite(size) ? size : null
++      });
++    }
++  } catch {
++    entries.clear();
++  }
++  committedEvidenceTreeEntries = entries;
++  return entries;
++}
++
++function committedFileSize(file: string) {
++  const entry = readCommittedEvidenceTreeEntries().get(file);
++  if (!entry) return committedFileSizeFallback(file);
++  if (entry.objectType !== 'blob' || entry.sizeBytes === null) return committedFileSizeFallback(file);
++  return entry.sizeBytes;
++}
++
+ function committedFile(file: string) {
+   try {
+     return execFileSync('git', ['cat-file', 'blob', `HEAD:${file}`], { encoding: 'buffer', maxBuffer: maxEvidenceObjectBytes + 1024 });
