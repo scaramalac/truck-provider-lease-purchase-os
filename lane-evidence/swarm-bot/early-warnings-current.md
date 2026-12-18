@@ -1,12 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-18T15:18:17.839Z)
+# SWARM BOT early warnings — current (2026-12-18T15:23:36.792Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | noe | idle | 41m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T14:36:19.000Z |
-| critical | pluto | dead | 5h 51m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
-| critical | security-reviewer | dead | 5h 11m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-18T15:02:29.000Z |
+| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-18T15:02:22.000Z |
+| warning | noe | idle | 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T14:36:19.000Z |
+| critical | pluto | dead | 5h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-18T15:01:46.000Z |
+| critical | security-reviewer | dead | 5h 16m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-18T15:00:38.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state

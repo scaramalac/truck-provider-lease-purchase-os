@@ -1436,3 +1436,9 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-18T15:23:36.792Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-18T15:02:29.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-18T15:02:22.000Z; assignment: CO baseline/provisional report corrections
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-18T15:01:46.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-18T15:00:38.000Z; assignment: Traceability union repair plus architecture current-state documentation
