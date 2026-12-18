@@ -1870,3 +1870,8 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T22:05:50.054Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-18T21:44:52.000Z; assignment: CI-truth corroboration
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-18T21:44:54.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-18T21:45:09.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
