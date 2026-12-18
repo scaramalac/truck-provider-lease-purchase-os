@@ -1,0 +1,25 @@
+measurementUtc=2026-12-18T06:03:15Z
+repo_head=5833c64625150deaa6d67b95a4cf54a47aa629bf
+gen_blob=af46f483386453272e2d1af5379ba9f753c9cdc5
+controls_blob=4d546b404b65ff86dd98935aa1d08657f79eb218
+gen_sha256=191733a1e520353766eca5087124437efcc5d4edae82e99b9cca88d22bc5628a
+controls_sha256=1875d1d4f635f0ab20bbd992650369b9134e7f92a56f6748fb1dcf0a9c79006e
+---suite
+PASS CN-E1: command substitution in output root never executes
+PASS CN-E2: backtick injection never executes
+PASS CN-E3: space-carrying paths round-trip byte-exactly
+PASS CN-E4: newline in output root refuses
+PASS CN-E5: inside-repo output root refuses — outside-repo doctrine enforced
+PASS CN-E6: missing UAT_RUN_ID refuses
+PASS CN-E7: semicolon injection never executes
+PASS CN-E8: canonical db name composition correct
+PASS CN-E9: drive-letter inside-repo spelling refuses — spelling-independent containment
+PASS CN-E10: relative root emitted canonical-absolute, never cwd-dependent
+PASS CN-E11: drive-letter root emitted in normalized posix spelling
+PASS CN-E12: extended-length inside-repo spelling refuses — canonical-identity containment
+PASS CN-E13: UNC spelling refuses — exotic forms never legitimate in synthetic freeze env
+PASS CN-E14: backslash extended-length spelling refuses
+PASS CN-E15: posix/drive-letter/relative legitimate spellings all still accepted
+
+15/15 controls pass
+suite_rc=0
