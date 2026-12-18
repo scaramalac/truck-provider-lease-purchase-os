@@ -1,0 +1,106 @@
+{
+ "schemaVersion": "uat-harness-v2-run/1",
+ "runId": "2b470085-0d41-4139-9447-32e9ccd79273",
+ "driver": "negative-matrix-aggregation",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "environment": {
+  "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "treeState": "clean",
+  "branch": "HEAD",
+  "nodeVersion": "v24.15.0",
+  "platform": "win32/x64",
+  "baseUrl": "http://127.0.0.1:3110",
+  "dbName": "lease_purchase_os_rc_4d5fb191_2b4700850d41",
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "playwrightVersion": "1.65.2",
+  "measuredAt": "2026-12-18T09:42:55.383Z"
+ },
+ "started": "2026-12-18T09:42:55.815Z",
+ "finished": "2026-12-18T09:43:49.800Z",
+ "negativeMatrix": {
+  "applicableProbeCount": 13,
+  "passedProbeCount": 13,
+  "failedProbeCount": 0,
+  "missingRequiredProbeCount": 0,
+  "probes": [
+   {
+    "probeId": "UAT-G10:G10-N1-terminal-replay-sign-attempt",
+    "pass": true,
+    "expected": "rejected|terminal-envelope-non-signable",
+    "observed": "rejected|terminal-envelope-non-signable"
+   },
+   {
+    "probeId": "UAT-G11:G11-N1-self-verification",
+    "pass": true,
+    "expected": "rejected|error-visible|status-unmoved",
+    "observed": "rejected|error-visible|status-unmoved"
+   },
+   {
+    "probeId": "UAT-G11:G11-N2-quarantined-upload",
+    "pass": true,
+    "expected": "rejected|atomic-absence|zero-scan-events",
+    "observed": "rejected|atomic-absence|zero-scan-events"
+   },
+   {
+    "probeId": "UAT-G12:controlled_export_rate_limit_reject",
+    "pass": true,
+    "expected": "http-429|zero-artifact-bytes|zero-export-rows",
+    "observed": "http-429|zero-artifact-bytes|zero-export-rows"
+   },
+   {
+    "probeId": "UAT-G12:unauthenticated_export_probe",
+    "pass": true,
+    "expected": "fail-closed|zero-byte-disclosure|zero-audit-rows",
+    "observed": "fail-closed|zero-byte-disclosure|zero-audit-rows"
+   },
+   {
+    "probeId": "UAT-G13:G13-N1-inactive-write-attempt",
+    "pass": true,
+    "expected": "denied|zero-mutation|error-visible",
+    "observed": "denied|zero-mutation|error-visible"
+   },
+   {
+    "probeId": "UAT-G14:G14-P1-contractor-activation",
+    "pass": true,
+    "expected": "rejected|exact-error-class|append-only-intact",
+    "observed": "rejected|exact-error-class|append-only-intact"
+   },
+   {
+    "probeId": "UAT-G14:G14-P2-equipment-assignment-activation",
+    "pass": true,
+    "expected": "rejected|exact-error-class|append-only-intact",
+    "observed": "rejected|exact-error-class|append-only-intact"
+   },
+   {
+    "probeId": "UAT-G14:G14-P3-negative-settlement-deduction",
+    "pass": true,
+    "expected": "rejected|exact-error-class|append-only-intact",
+    "observed": "rejected|exact-error-class|append-only-intact"
+   },
+   {
+    "probeId": "UAT-G14:G14-P4-settlement-posting-block",
+    "pass": true,
+    "expected": "rejected|exact-error-class|append-only-intact",
+    "observed": "rejected|exact-error-class|append-only-intact"
+   },
+   {
+    "probeId": "UAT-G14:G14-P5-ancillary-charge-authorization",
+    "pass": true,
+    "expected": "rejected|exact-error-class|append-only-intact",
+    "observed": "rejected|exact-error-class|append-only-intact"
+   },
+   {
+    "probeId": "UAT-G14:G14-P6-title-transfer-event",
+    "pass": true,
+    "expected": "rejected|exact-error-class|append-only-intact",
+    "observed": "rejected|exact-error-class|append-only-intact"
+   },
+   {
+    "probeId": "UAT-G14:G14-P7-contract-execution",
+    "pass": true,
+    "expected": "rejected|exact-error-class|append-only-intact",
+    "observed": "rejected|exact-error-class|append-only-intact"
+   }
+  ]
+ }
+}

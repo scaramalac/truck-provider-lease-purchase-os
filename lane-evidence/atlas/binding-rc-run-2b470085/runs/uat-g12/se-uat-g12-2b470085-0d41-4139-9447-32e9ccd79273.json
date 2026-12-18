@@ -1,0 +1,503 @@
+{
+ "schemaVersion": "uat-harness-v2-run/1",
+ "runId": "2b470085-0d41-4139-9447-32e9ccd79273",
+ "driver": "uat-g12",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "environment": {
+  "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "treeState": "clean",
+  "branch": "HEAD",
+  "nodeVersion": "v24.15.0",
+  "platform": "win32/x64",
+  "baseUrl": "http://127.0.0.1:3110",
+  "dbName": "lease_purchase_os_rc_4d5fb191_2b4700850d41",
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "playwrightVersion": "1.65.2",
+  "measuredAt": "2026-12-18T09:44:09.102Z"
+ },
+ "started": "2026-12-18T09:44:09.931Z",
+ "finished": "2026-12-18T09:44:27.707Z",
+ "scriptEvidence": {
+  "scriptId": "UAT-G12",
+  "family": "global",
+  "title": "controlled legal export matrix",
+  "executorRole": "MIXED",
+  "executorIdentity": "atlas-harness-v2",
+  "startedAt": "2026-12-18T09:44:09.931Z",
+  "finishedAt": "2026-12-18T09:44:27.707Z",
+  "objectIds": {
+   "organizationId": ""
+  },
+  "disposition": "PASS",
+  "failureClass": null,
+  "assertions": [
+   {
+    "key": "g12_matrix_complete",
+    "comparator": "regex",
+    "expected": "^combinations=12/12;violations=0$",
+    "observed": "combinations=12/12;violations=0",
+    "pass": true
+   }
+  ],
+  "negativeResults": [
+   {
+    "probeId": "controlled_export_rate_limit_reject",
+    "expected": "http-429|zero-artifact-bytes|zero-export-rows",
+    "observed": "http-429|zero-artifact-bytes|zero-export-rows",
+    "pass": true
+   },
+   {
+    "probeId": "unauthenticated_export_probe",
+    "expected": "fail-closed|zero-byte-disclosure|zero-audit-rows",
+    "observed": "fail-closed|zero-byte-disclosure|zero-audit-rows",
+    "pass": true
+   }
+  ],
+  "evidenceFiles": [],
+  "nonAuthorizationWordingPresent": true,
+  "secretsScanPassed": true
+ },
+ "scopeWordingExact": "This freeze attests execution-gate lifecycle controls, synthetic boundary preservation, controlled legal exports, and database-enforced consequential mutation gates.",
+ "scopePassConsumptionBoundaryExact": "A clean pass under this narrow doctrine is not broad product-completeness proof and must never be consumed as production authorization, legal approval, or evidence of the excluded surfaces.",
+ "g12Evidence": {
+  "unauthenticatedProbe": {
+   "status": 307,
+   "noArtifactBytes": true,
+   "controlledExportRowsCreated": 0,
+   "pass": true
+  },
+  "combinations": [
+   {
+    "report": "inventory",
+    "format": "csv",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-inventory-csv",
+    "requestId": "90fed25d-f98a-4464-ac3f-f3d29f4afb8b",
+    "status": 200,
+    "contentType": "text/csv",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-inventory.csv\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/inventory.csv",
+     "sha256": "c0efa16928fdec58abccaa4022a264ddbfef0459e364f2f94d84584c8d60be4d",
+     "byteLength": 54739,
+     "contentType": "text/csv"
+    },
+    "responseSha256": "c0efa16928fdec58abccaa4022a264ddbfef0459e364f2f94d84584c8d60be4d",
+    "byteLength": 54739,
+    "auditCorrelation": {
+     "action": "legal_inventory.csv_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "c0efa16928fdec58abccaa4022a264ddbfef0459e364f2f94d84584c8d60be4d",
+     "evidenceByteLength": 54739,
+     "rowCount": 49
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": true,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   },
+   {
+    "report": "inventory",
+    "format": "xlsx",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-inventory-xlsx",
+    "requestId": "ebe74ec6-5bf0-45c6-8118-2832e3421646",
+    "status": 200,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-inventory.xlsx\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/inventory.xlsx",
+     "sha256": "8ddb36acc6f559fe4cf93c67ce5717c3e47efce09b484d718ee06d526b35d0ea",
+     "byteLength": 8296,
+     "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    "responseSha256": "8ddb36acc6f559fe4cf93c67ce5717c3e47efce09b484d718ee06d526b35d0ea",
+    "byteLength": 8296,
+    "auditCorrelation": {
+     "action": "legal_inventory.xlsx_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "8ddb36acc6f559fe4cf93c67ce5717c3e47efce09b484d718ee06d526b35d0ea",
+     "evidenceByteLength": 8296,
+     "rowCount": 49
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": false,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   },
+   {
+    "report": "inventory",
+    "format": "pdf",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-inventory-pdf",
+    "requestId": "fe7c9bbd-6ef0-4d33-95aa-20e19729203c",
+    "status": 200,
+    "contentType": "application/pdf",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-inventory.pdf\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/inventory.pdf",
+     "sha256": "3defaa3612528e10e26627388dee00b96eadd540c927778acf2dae444dabace8",
+     "byteLength": 25810,
+     "contentType": "application/pdf"
+    },
+    "responseSha256": "3defaa3612528e10e26627388dee00b96eadd540c927778acf2dae444dabace8",
+    "byteLength": 25810,
+    "auditCorrelation": {
+     "action": "legal_inventory.pdf_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "3defaa3612528e10e26627388dee00b96eadd540c927778acf2dae444dabace8",
+     "evidenceByteLength": 25810,
+     "rowCount": 49
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": false,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   },
+   {
+    "report": "dependency_matrix",
+    "format": "csv",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-dependency_matrix-csv",
+    "requestId": "319c24d0-c2db-43c0-9446-d1342e1fb7f6",
+    "status": 200,
+    "contentType": "text/csv",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-dependency_matrix.csv\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/dependency_matrix.csv",
+     "sha256": "7c5f97315def75441c7d3d62ab378c241ce72f39a40443a2808f92132efe6c7b",
+     "byteLength": 10682,
+     "contentType": "text/csv"
+    },
+    "responseSha256": "7c5f97315def75441c7d3d62ab378c241ce72f39a40443a2808f92132efe6c7b",
+    "byteLength": 10682,
+    "auditCorrelation": {
+     "action": "legal_dependency_matrix.csv_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "7c5f97315def75441c7d3d62ab378c241ce72f39a40443a2808f92132efe6c7b",
+     "evidenceByteLength": 10682,
+     "rowCount": 82
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": true,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   },
+   {
+    "report": "dependency_matrix",
+    "format": "xlsx",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-dependency_matrix-xlsx",
+    "requestId": "f488d4ab-7b25-4ed1-be1e-87dc3c5c3caa",
+    "status": 200,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-dependency_matrix.xlsx\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/dependency_matrix.xlsx",
+     "sha256": "bc94edbf6030f1e77f2f55782a0fbb44aa6a0cfd26651f901b251ace6ab98925",
+     "byteLength": 4220,
+     "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    "responseSha256": "bc94edbf6030f1e77f2f55782a0fbb44aa6a0cfd26651f901b251ace6ab98925",
+    "byteLength": 4220,
+    "auditCorrelation": {
+     "action": "legal_dependency_matrix.xlsx_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "bc94edbf6030f1e77f2f55782a0fbb44aa6a0cfd26651f901b251ace6ab98925",
+     "evidenceByteLength": 4220,
+     "rowCount": 82
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": false,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   },
+   {
+    "report": "dependency_matrix",
+    "format": "pdf",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-dependency_matrix-pdf",
+    "requestId": "12be518b-b661-4397-88a5-021413e6b8ca",
+    "status": 200,
+    "contentType": "application/pdf",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-dependency_matrix.pdf\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/dependency_matrix.pdf",
+     "sha256": "d10825cadcfad77914aa75e1c440a0cc1d0b911e082858c8dd52e3eb67cb3b50",
+     "byteLength": 22655,
+     "contentType": "application/pdf"
+    },
+    "responseSha256": "d10825cadcfad77914aa75e1c440a0cc1d0b911e082858c8dd52e3eb67cb3b50",
+    "byteLength": 22655,
+    "auditCorrelation": {
+     "action": "legal_dependency_matrix.pdf_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "d10825cadcfad77914aa75e1c440a0cc1d0b911e082858c8dd52e3eb67cb3b50",
+     "evidenceByteLength": 22655,
+     "rowCount": 82
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": false,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   },
+   {
+    "report": "readiness",
+    "format": "csv",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-readiness-csv",
+    "requestId": "22e4017e-1ae1-4d66-87c2-1bcc84f538b7",
+    "status": 200,
+    "contentType": "text/csv",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-readiness.csv\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/readiness.csv",
+     "sha256": "5f0fe649f913fac29393cb3f682fa71d285a52493d54bb56083c22c489b4dc7f",
+     "byteLength": 385923,
+     "contentType": "text/csv"
+    },
+    "responseSha256": "5f0fe649f913fac29393cb3f682fa71d285a52493d54bb56083c22c489b4dc7f",
+    "byteLength": 385923,
+    "auditCorrelation": {
+     "action": "legal_readiness.csv_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "5f0fe649f913fac29393cb3f682fa71d285a52493d54bb56083c22c489b4dc7f",
+     "evidenceByteLength": 385923,
+     "rowCount": 637
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": true,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   },
+   {
+    "report": "readiness",
+    "format": "xlsx",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-readiness-xlsx",
+    "requestId": "4db7e54d-c5a2-487b-8761-23fedbfb174a",
+    "status": 200,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-readiness.xlsx\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/readiness.xlsx",
+     "sha256": "f621d75814f318d5b5918bc7e9ca49b1a0f2744d774979f96ddf2e1656482f3c",
+     "byteLength": 52750,
+     "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    "responseSha256": "f621d75814f318d5b5918bc7e9ca49b1a0f2744d774979f96ddf2e1656482f3c",
+    "byteLength": 52750,
+    "auditCorrelation": {
+     "action": "legal_readiness.xlsx_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "f621d75814f318d5b5918bc7e9ca49b1a0f2744d774979f96ddf2e1656482f3c",
+     "evidenceByteLength": 52750,
+     "rowCount": 637
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": false,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   },
+   {
+    "report": "readiness",
+    "format": "pdf",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-readiness-pdf",
+    "requestId": "856a427d-5194-4587-9f6a-1d9a263cc0ce",
+    "status": 200,
+    "contentType": "application/pdf",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-readiness.pdf\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/readiness.pdf",
+     "sha256": "afe0681b4702b35aaeceab3944e5ae609e4b737e8e73e86bc4d7ed6f31915fdc",
+     "byteLength": 24035,
+     "contentType": "application/pdf"
+    },
+    "responseSha256": "afe0681b4702b35aaeceab3944e5ae609e4b737e8e73e86bc4d7ed6f31915fdc",
+    "byteLength": 24035,
+    "auditCorrelation": {
+     "action": "legal_readiness.pdf_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "afe0681b4702b35aaeceab3944e5ae609e4b737e8e73e86bc4d7ed6f31915fdc",
+     "evidenceByteLength": 24035,
+     "rowCount": 637
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": false,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   },
+   {
+    "report": "audit",
+    "format": "csv",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-audit-csv",
+    "requestId": "1be3202b-35a5-4418-a076-a0a32f17994f",
+    "status": 200,
+    "contentType": "text/csv",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-audit.csv\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/audit.csv",
+     "sha256": "35f88e3592c4b0c220412ca088bbca78d8d1452cbfd82af87246d025126553cd",
+     "byteLength": 75138,
+     "contentType": "text/csv"
+    },
+    "responseSha256": "35f88e3592c4b0c220412ca088bbca78d8d1452cbfd82af87246d025126553cd",
+    "byteLength": 75138,
+    "auditCorrelation": {
+     "action": "legal_audit.csv_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "35f88e3592c4b0c220412ca088bbca78d8d1452cbfd82af87246d025126553cd",
+     "evidenceByteLength": 75138,
+     "rowCount": 175
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": true,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   },
+   {
+    "report": "audit",
+    "format": "xlsx",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-audit-xlsx",
+    "requestId": "8689ba87-af19-4df8-9634-ebf75622b236",
+    "status": 200,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-audit.xlsx\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/audit.xlsx",
+     "sha256": "fa22dcdef06b022e7a97b23a90e4a39930028207294322f8a0f38a7a7f9aab39",
+     "byteLength": 11524,
+     "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    "responseSha256": "fa22dcdef06b022e7a97b23a90e4a39930028207294322f8a0f38a7a7f9aab39",
+    "byteLength": 11524,
+    "auditCorrelation": {
+     "action": "legal_audit.xlsx_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "fa22dcdef06b022e7a97b23a90e4a39930028207294322f8a0f38a7a7f9aab39",
+     "evidenceByteLength": 11524,
+     "rowCount": 175
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": false,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   },
+   {
+    "report": "audit",
+    "format": "pdf",
+    "purposeToken": "rc-g12-2b470085-0d41-4139-9447-32e9ccd79273-audit-pdf",
+    "requestId": "07377b05-1139-4b71-8328-a522328eea81",
+    "status": 200,
+    "contentType": "application/pdf",
+    "contentDisposition": "attachment; filename=\"synthetic-legal-audit.pdf\"",
+    "response": {
+     "path": "runs/uat-g12/export-artifacts/audit.pdf",
+     "sha256": "7b32f94b83c70c5755e99c23fb49e88f258fa8398e12061cddfe70cee49c2788",
+     "byteLength": 27757,
+     "contentType": "application/pdf"
+    },
+    "responseSha256": "7b32f94b83c70c5755e99c23fb49e88f258fa8398e12061cddfe70cee49c2788",
+    "byteLength": 27757,
+    "auditCorrelation": {
+     "action": "legal_audit.pdf_exported",
+     "exactlyOneRow": true,
+     "requestIdMatches": false,
+     "purposeMatches": true,
+     "afterHashMatchesResponse": true,
+     "byteLengthMatchesResponse": true,
+     "afterHash": "7b32f94b83c70c5755e99c23fb49e88f258fa8398e12061cddfe70cee49c2788",
+     "evidenceByteLength": 27757,
+     "rowCount": 175
+    },
+    "contentBoundary": {
+     "syntheticWordingPresent": false,
+     "productionApprovalClaimsPresent": false,
+     "publicArtifactFindings": 0,
+     "secretsScanPassed": true
+    },
+    "pass": true
+   }
+  ],
+  "negativeControlledProbe": {
+   "probeId": "controlled_export_rate_limit_reject",
+   "purposeToken": null,
+   "httpStatus": 429,
+   "artifactBytesMaterialized": false,
+   "controlledExportRowsForPurpose": 0,
+   "durableRateCountIncremented": true,
+   "arrangementRef": null,
+   "evidenceRef": null,
+   "pass": true
+  }
+ }
+}

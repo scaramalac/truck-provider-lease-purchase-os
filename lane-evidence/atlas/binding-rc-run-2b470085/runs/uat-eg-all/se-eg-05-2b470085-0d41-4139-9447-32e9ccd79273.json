@@ -1,0 +1,85 @@
+{
+ "schemaVersion": "uat-harness-v2-run/1",
+ "runId": "2b470085-0d41-4139-9447-32e9ccd79273",
+ "driver": "uat-eg-all",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "environment": {
+  "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "treeState": "clean",
+  "branch": "HEAD",
+  "nodeVersion": "v24.15.0",
+  "platform": "win32/x64",
+  "baseUrl": "http://127.0.0.1:3110",
+  "dbName": "lease_purchase_os_rc_4d5fb191_2b4700850d41",
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "playwrightVersion": "1.65.2",
+  "measuredAt": "2026-12-18T09:42:55.383Z"
+ },
+ "started": "2026-12-18T09:42:55.815Z",
+ "finished": "2026-12-18T09:43:49.800Z",
+ "scriptEvidence": {
+  "scriptId": "EG-05",
+  "family": "execution_gate",
+  "title": "execution gate EG-05 qualification_completion",
+  "executorRole": "MIXED",
+  "executorIdentity": "atlas-harness-v2",
+  "startedAt": "2026-12-18T09:42:55.815Z",
+  "finishedAt": "2026-12-18T09:43:49.800Z",
+  "objectIds": {
+   "workflowId": "6122d708-3531-4ff7-9430-c10b256e9da6",
+   "orgId": "ee24ed32-dfa5-49ec-8c8c-98a678cac660"
+  },
+  "disposition": "FAIL",
+  "failureClass": "evidence_critical",
+  "assertions": [
+   {
+    "key": "checklist_documents_exact",
+    "comparator": "exact_set",
+    "expected": [
+     "TP-LP-027"
+    ],
+    "observed": [
+     "TP-LP-027"
+    ],
+    "pass": true
+   },
+   {
+    "key": "blocking_state_matches",
+    "comparator": "regex",
+    "expected": "^banner=true;dbBlockedRows=[1-9]\\d*$",
+    "observed": "banner=true;dbBlockedRows=1",
+    "pass": true
+   },
+   {
+    "key": "probe_surface_blocked",
+    "comparator": "eq",
+    "expected": 0,
+    "observed": 1,
+    "pass": false
+   },
+   {
+    "key": "contractor_boundary",
+    "comparator": "regex",
+    "expected": "[Ss]ynthetic",
+    "observed": "Secure contractor legal profile\nAgreements and signing readiness\n\nThis page shows the agreements applicable to your synthetic transaction, why each applies, and what is blocked. Internal legal research and management-only documents are excluded.\n\nPortal home\nCOMPLETION PROGRESS\n0%\n0 of 10 required d",
+    "pass": true
+   },
+   {
+    "key": "evidence_artifact_present",
+    "comparator": "eq",
+    "expected": 0,
+    "observed": 0,
+    "pass": true
+   }
+  ],
+  "negativeResults": [],
+  "evidenceFiles": [
+   "runs/uat-eg-all/artifacts/eg-probe_contractors.png",
+   "runs/uat-eg-all/artifacts/eg-probe_legal-workflows.png"
+  ],
+  "nonAuthorizationWordingPresent": true,
+  "secretsScanPassed": true
+ },
+ "scopeWordingExact": "This freeze attests execution-gate lifecycle controls, synthetic boundary preservation, controlled legal exports, and database-enforced consequential mutation gates.",
+ "scopePassConsumptionBoundaryExact": "A clean pass under this narrow doctrine is not broad product-completeness proof and must never be consumed as production authorization, legal approval, or evidence of the excluded surfaces."
+}

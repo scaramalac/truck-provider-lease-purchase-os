@@ -1,0 +1,91 @@
+{
+ "schemaVersion": "uat-harness-v2-run/1",
+ "runId": "2b470085-0d41-4139-9447-32e9ccd79273",
+ "driver": "uat-chain-fresh",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "environment": {
+  "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "treeState": "clean",
+  "branch": "HEAD",
+  "nodeVersion": "v24.15.0",
+  "platform": "win32/x64",
+  "baseUrl": "http://127.0.0.1:3110",
+  "dbName": "lease_purchase_os_rc_4d5fb191_2b4700850d41",
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "playwrightVersion": "1.65.2",
+  "measuredAt": "2026-12-18T09:34:08.969Z"
+ },
+ "started": "2026-12-18T09:34:09.459Z",
+ "finished": "2026-12-18T09:36:48.305Z",
+ "scriptEvidence": {
+  "scriptId": "UAT-G09",
+  "family": "global",
+  "title": "carrier countersign after contractor execution",
+  "executorRole": "MIXED",
+  "executorIdentity": "atlas-harness-v2",
+  "startedAt": "2026-12-18T09:34:09.459Z",
+  "finishedAt": "2026-12-18T09:36:48.305Z",
+  "objectIds": {
+   "workflowId": "825bed80-d767-4731-9130-65af0660ad2b",
+   "contractInstanceId": "b82c5a7a-560d-489c-b390-c10e1d0c1aad",
+   "envelopeId": "dcfec144-3568-48bf-90d1-963609449080",
+   "contractorUserId": ""
+  },
+  "disposition": "PASS",
+  "failureClass": null,
+  "assertions": [
+   {
+    "key": "countersign_after_contractor_execution",
+    "comparator": "eq",
+    "expected": "contractorStatus=signed;completionForm=true",
+    "observed": "contractorStatus=signed;completionForm=true",
+    "pass": true
+   },
+   {
+    "key": "envelope_document_counts_match",
+    "comparator": "gte",
+    "expected": 1,
+    "observed": 23,
+    "pass": true
+   },
+   {
+    "key": "blockers_unchanged_unless_lifecycle_changed",
+    "comparator": "regex",
+    "expected": "^before=(\\d+);after=\\1$",
+    "observed": "before=49;after=49",
+    "pass": true
+   }
+  ],
+  "negativeResults": [],
+  "evidenceFiles": [],
+  "nonAuthorizationWordingPresent": true,
+  "secretsScanPassed": true
+ },
+ "scopeWordingExact": "This freeze attests execution-gate lifecycle controls, synthetic boundary preservation, controlled legal exports, and database-enforced consequential mutation gates.",
+ "scopePassConsumptionBoundaryExact": "A clean pass under this narrow doctrine is not broad product-completeness proof and must never be consumed as production authorization, legal approval, or evidence of the excluded surfaces.",
+ "subjectsObserved": {
+  "organizationId": "ee24ed32-dfa5-49ec-8c8c-98a678cac660",
+  "ownerUserId": "d0dd4b91-3673-4e17-841b-2e5dafbdd637",
+  "contractorUserId": "97b48dc1-02bc-4cf8-9e98-2715a3a95038",
+  "contractors": [
+   {
+    "contractorId": "97b48dc1-02bc-4cf8-9e98-2715a3a95038",
+    "legalName": "Synthetic Contractor 1 LLC",
+    "synthetic": true,
+    "discoveredAtRuntime": true
+   }
+  ],
+  "chains": [
+   {
+    "chainId": "2b470085-0d41-4139-9447-32e9ccd79273:complete",
+    "mode": "complete",
+    "contractInstanceId": "b82c5a7a-560d-489c-b390-c10e1d0c1aad",
+    "workflowInstanceId": "825bed80-d767-4731-9130-65af0660ad2b",
+    "envelopeId": "dcfec144-3568-48bf-90d1-963609449080",
+    "recipientId": "4819d3d9-24de-47bd-926b-879049b671d9",
+    "signingSessionId": "dc44ded6-79d3-4ece-b535-944675e508e5",
+    "generatedDuringRun": true
+   }
+  ]
+ }
+}
