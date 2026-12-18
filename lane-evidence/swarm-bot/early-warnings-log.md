@@ -991,3 +991,7 @@
 ## 2026-12-18T09:18:44.656Z
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-18T09:23:58.291Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `noe` entered idle (was active), age 23m, last activity 2026-12-18T09:00:12.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
