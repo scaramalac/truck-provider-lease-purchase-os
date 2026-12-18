@@ -244,3 +244,7 @@ The scalar write-policy probe (`performance-scalar-write-policy-probe-2026-12-18
 ## 10. Bottom line
 
 The first implementable post-freeze RLS performance patch should be small and exact: four settlement policies using the already tested naive scalar forms, guarded by hash-pinned policy manifests, SELECT/write truth tables, and cloud A/B measurement. Only after that evidence should the generated expansion proceed to the 24-table performance family, then high-multiplicity actor-isolation policies, and only then a corpus-wide migration.
+
+## Addendum 2026-12-18 — first management-actor read-path quantification
+
+`performance-command-center-fanout-measurement-2026-12-18.md` provides the first pilot-value measurement on a management-actor production read path (prior factorials were system-actor calculation/write paths). On the exact hot command-center subquery (contractor_months, 7,920-row observation window): direct policy 411.4ms/15,857 hits vs scalar initplan 18.9ms/19 hits — 21.8x time, 835x buffer reduction, exact row-equivalence, byte-exact policy restore. Owner-without-RLS baseline 22.7ms/17 hits shows the scalar form recovers essentially all policy-evaluation cost on this read shape. The buffer mechanism is now directly visible: ~2 page touches per row under direct form (per-row actor-function invocations probe pages), collapsing to per-statement singletons under scalar. This is the single largest RLS-cost quantification in the lane and should anchor pilot expected-value framing.
