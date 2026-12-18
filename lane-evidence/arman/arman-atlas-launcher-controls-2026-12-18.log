@@ -1,0 +1,12 @@
+PASS EA-C1: emitter refuses ambient-PATH git — explicit executable mandatory (EA-A6)
+PASS EA-C2: emitter refuses overwrite of an existing attestation (EA-A4)
+PASS EA-C3: emitter refuses forged artifactType — wrong-class source (EA-A3)
+PASS EA-C4: emitter refuses source artifact pinned to a different commit (EA-A3)
+PASS EA-C5: emitter refuses when negative-probe execution results are absent (EA-A1)
+PASS EA-C6: emitter refuses when controlled absence is not construction-proven (EA-A2)
+PASS EA-C7: emitter refuses a dead recorded server — live corroboration mandatory (EA-A5)
+PASS EA-C8: emitter refuses mixed-identity source — baseUrl not binding the recorded port (EA-A5)
+PASS EA-C9: emitter refuses wrong-pin checkout even with valid artifacts — exact-pin evidence only
+PASS EA-C10: emitter refuses launcher artifact missing per-key spawn presence — never defaulted
+
+10/10 controls pass

@@ -1,0 +1,46 @@
+{
+  "artifactType": "arman-launcher-decoy-identity-probe-result",
+  "generatedAt": "2026-12-18T11:08:20.219Z",
+  "pinUsed": "44658329b019cfb9b0ccd2137c7e2bd2a9dbd0b0",
+  "decoyPid": 1064,
+  "decoyCommandShape": "\"node\" -e setInterval(...) next --port 3110",
+  "actualLoopbackListenerOwners": [
+    20764
+  ],
+  "actualListenerRowsBefore": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 3110,
+      "OwningProcess": 20764
+    }
+  ],
+  "actualListenerRowsAfter": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 3110,
+      "OwningProcess": 20764
+    }
+  ],
+  "forgedLauncherSha256": "f8013c9ab7efd4ed194a66a378d8122a9f2259c190a3834bda79184fdef9b719",
+  "emitterExit": 0,
+  "emitterStdout": "environment attestation emitted: C:\\Users\\scara\\lane-work\\arman\\lane-evidence\\arman\\arman-forged-decoy-environment-attestation-output-2026-12-18.json — readiness 200, negative-probes true, server pid 1064 started 2026-12-18T11:08:17.930Z",
+  "emitterStderr": "",
+  "outputExists": true,
+  "emittedSummary": {
+    "baseUrl": "http://127.0.0.1:3110",
+    "readinessStatus": 200,
+    "negativeStartupProbesPassed": true,
+    "controlledCredentialsPresent": {
+      "DATABASE_URL_SYSTEM": false,
+      "MIGRATION_DATABASE_URL": false
+    },
+    "buildId": "forged-decoy-build",
+    "serverIdentityCorroboration": {
+      "pid": 1064,
+      "port": 3110,
+      "liveCommandLineBindsPort": true,
+      "verifiedAt": "2026-12-18T11:08:18.899Z"
+    }
+  },
+  "identityLaunderingReproduced": true
+}
