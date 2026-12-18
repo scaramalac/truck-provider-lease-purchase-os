@@ -145,3 +145,7 @@ Status: active high watch. THE BATCH IS ASSEMBLED: staging/batch-assembly-2026-1
 ## 2026-12-18T06:37:08Z — staging prereview: Trigger-1 triple-PASS but Gate-C cross-patch FAIL isolated to op14
 
 Status: active high watch. Trigger-1 byte-exact custody triple-PASSed (write-lock verified, zero unaccountable bytes). BUT Gate-C cross-patch prereview FAIL isolated to op14 validator-v3 scanner-visible files. Staging byte-frozen at 0371ee44; CTO disposition pending. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T07:05:31Z — staging ABORTED; rebuild window open op0+ops1-13 excl op14 with pin restriction
+
+Status: active high watch. CTO aborted 0371ee44 (immutable forensic evidence) and opened replacement window excl op14; pin-mandatory restriction verbatim recorded; validator v4 fast-follow separately governed. Gate-C FAIL retained as positive evidence scanner works. ~10 product-surface commits newly on integration noted - adjudication posture unclear. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.

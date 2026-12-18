@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T06:37:08Z",
+  "generatedAt": "2026-12-18T07:05:31Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "f6a4188be9aee457098c8b18e1a32e5a2d142b04",
+    "originIntegration": "7cc932a0f8db857962f9a3f225d48b6f864e4e69",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,7 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/staging-abort-rebuild-ruling-2026-12-18.md",
       "lane-evidence/cto/lane-evidence-additivity-staging-window-ruling-2026-12-18.md",
       "lane-evidence/cto/obs1-legal-template-carrier-ruling-2026-12-18.md",
       "lane-evidence/cto/assembly-window-authorization-2026-12-18.md",
@@ -81,7 +82,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "STAGING 0371ee44 under pre-landing review - MIXED STATE: Trigger-1 triple-PASS (alva + angel + mechanical independent byte-exact tree match, zero unaccountable bytes, write-lock verified holding, reviewed-bytes custody chain closed). BUT Gate-C cross-patch FAIL (noe a632ef93 prereview): isolated to op14 validator-v3 scanner-visible source files (scripts/validate-synthetic-email-estate.ts + tests/helpers/synthetic-email-estate.ts) - removing exactly those two files yields 17/17 PASS. Diagnostic scratch evidence only, NOT a proposed in-place staging mutation (frozen). Staging tip byte-frozen at 0371ee44 - no mutation. Window terms: staging byte mutation after review begins aborts/restarts. CTO disposition of the op14 Gate-C failure now the decisive open question (restart window vs scope reduction vs other ruling). Viktor cycle-36: CN-4th repair PASS, Gate-C+CN-4 composed-tree verified before cross-patch FAIL surfaced."
+      "batchAdjudication": "STAGING 0371ee44 ABORTED per CTO ea780a44 (immutable forensic evidence - no amendment/repair/force-push/landing). REPLACEMENT assembly window OPEN: op0+ops1-13 EXCLUDING op14 validator-v3; same terms (fresh base, write-lock, exactly one staging commit, dual composed-tree PASS, exact-SHA heavy, abort-on-drift); 6h expiry from ruling. Op14 exclusion does NOT decertify sweep trio - pin-mandatory verbatim restriction: \"Full-estate validator inspection and negative-canary execution are deferred to the validator-v4 fast-follow; synthetic-estate certification relies on the complementary dual-axis evidence (database inspection + canary vs static scan) and the fail-closed Gate-C registry.\" Validator v4 redesign = separately governed fast-follow with class-wide acceptance criteria BEFORE implementation. The FAIL itself retained as POSITIVE evidence Gate-C fail-closed scanning works. Viktor cycle-37 verified abort; alva op13-only diagnostic confirmed exact with abort/rebuild concurrence. NOTED ANOMALY: ~10 product-surface commits (contract economics/lifecycle/signing gates H-series remediation) newly reachable on integration during window period - base freshness implication for rebuild lock; PAT delta 34 raised no violation flag; adjudication posture unclear, watching for CTO canon."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -148,7 +149,7 @@
     "requiredFinalSequence": [
       "COMPLETE: synthetic-email sweep closed patch-level (validator-v3 operation 14).",
       "COMPLETE: assurance precondition discharged.",
-      "STAGING COMMIT 0371ee44 byte-frozen under review. BLOCKED: Gate-C cross-patch prereview FAIL isolated to op14 validator-v3 scanner-visible files - CTO disposition pending (frozen bytes cannot be mutated in place; abort/restart vs ruling awaited). Trigger-1 byte-exact custody triple-PASSed.",
+      "REBUILD IN PROGRESS: replacement staging branch op0+ops1-13 excl op14 under same exact terms, 6h expiry from ea780a44. Release Tester opened rebuild window (0024908d); noe postcompaction op13 scan rehearsal green; ariel verifier v2 armed.",
       "Single batch landing (potentially scanner-decoupled) on staging with two independent pre-landing PASS reviews, including 59150cb4 artifact byte-restore.",
       "Heavy validation green AT THE EXACT BATCH COMMIT with zero failures.",
       "Pin selection by CTO/lane canon at that exact commit.",
@@ -201,21 +202,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-18T06:37:08Z",
+      "generatedAt": "2026-12-18T07:05:31Z",
       "allNineObservedOpen": true,
       "states": {
-        "136": "OPEN",
         "105": "OPEN",
-        "55": "OPEN",
         "77": "OPEN",
-        "44": "OPEN",
-        "42": "OPEN",
-        "72": "OPEN",
+        "136": "OPEN",
         "114": "OPEN",
-        "132": "OPEN"
+        "132": "OPEN",
+        "42": "OPEN",
+        "55": "OPEN",
+        "72": "OPEN",
+        "44": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Staging under prereview with op14-isolated Gate-C FAIL; CTO disposition pending. No orphan-close authorization; #114 still requires Security concurrence."
+      "note": "Staging aborted, rebuild window open excl op14. No orphan-close authorization; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
