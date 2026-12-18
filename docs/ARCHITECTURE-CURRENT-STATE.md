@@ -1,6 +1,6 @@
 # Architecture — Current Integration State
 
-Status date: 2026-12-17. Prepared for the `devin/phase11-ancillary-election-consent` integration branch from the product tree visible to this lane on 2026-12-17. The branch is actively receiving fleet coordination commits, so treat this as a point-in-time architecture record rather than certification evidence; the exact publication commit is recorded in technical-writer lane evidence.
+Status date: 2026-12-18. Prepared for the `devin/phase11-ancillary-election-consent` integration branch from the product tree visible to this lane on 2026-12-18. The branch is actively receiving fleet coordination commits, so treat this as a point-in-time architecture record rather than certification evidence; the exact publication commit is recorded in technical-writer lane evidence.
 
 This document describes what is implemented now. It does not claim production readiness, legal approval, real provider integration, contractor activation, or permission to use real data. Where existing documents describe target production architecture, this document favors the implemented integration-branch reality.
 
@@ -26,13 +26,13 @@ At the reviewed snapshot the repository contains approximately:
 | Area | Current inventory |
 |---|---|
 | Application routes | 47 page routes and 17 route handlers under `app/` |
-| Library/domain modules | 121 TypeScript files under `lib/`; major module directories include `actions`, `ancillary`, `auth`, `contracts`, `documents`, `evidence`, `finance`, `integrations`, `legal-workflow`, `lifecycle`, `operations`, and `performance` |
+| Library/domain modules | 122 TypeScript files under `lib/`; major module directories include `actions`, `ancillary`, `auth`, `contracts`, `documents`, `evidence`, `finance`, `integrations`, `legal-workflow`, `lifecycle`, `operations`, and `performance` |
 | Database migrations | 244 SQL migration files |
 | Tests | 161 unit-test files (165 total files under `tests/unit/`, including 4 helpers) and 21 Playwright end-to-end specifications (22 total files under `tests/e2e/`, including 1 helper) |
-| Operational/product scripts | 56 total files under `scripts/` (52 TypeScript/MJS automation files plus Python/fixture/configuration files) and 12 files under `deploy/scripts/` |
+| Operational/product scripts | 57 total files under `scripts/` (53 TypeScript/MJS automation files plus Python/fixture/configuration files) and 13 files under `deploy/scripts/` (12 operational shell/Python/TypeScript scripts plus `.gitignore`) |
 | Infrastructure skeleton | provider-neutral Terraform module/staging example under `infra/terraform/`; no deployed infrastructure |
 
-Migration filenames span numeric identifiers 1 through 248. Numeric gaps currently are `210`, `216`, `217`, `218`, `219`, `220`, and `232`; documented z-suffix exceptions are `0158z`, `0181z`, and `0204z`. The current chain ends at `0248_posting_batches_source_unique_constraint_rename.sql`. The migration-list control is dynamic rather than a handwritten static array: on a fresh LF-conformant checkout, `node scripts/sync-migration-list.mjs --check` reports `dynamic reconciliation conformant (244 migrations)` with committed-blob/CI-observed manifest SHA-256 `aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81` at this snapshot. QA has identified that long-lived CRLF Windows worktrees can instead emit `91f6f01e0b59e9e311dc38b7db63ab522af7701f9f7bbf700939bcf942dd324b` because current hashing consumes raw working-tree bytes; that discrepancy is an unresolved validation-evidence canonicality defect queued for batch adjudication, not evidence of a different migration order. Host-local raw-worktree hashes should not be treated as binding cross-host evidence unless they carry LF-canonical provenance.
+Migration filenames span numeric identifiers 1 through 248. Numeric gaps currently are `210`, `216`, `217`, `218`, `219`, `220`, and `232`; documented z-suffix exceptions are `0158z`, `0181z`, and `0204z`. The current chain ends at `0248_posting_batches_source_unique_constraint_rename.sql`. The migration-list control is dynamic rather than a handwritten static array: on a fresh LF-conformant checkout, `node scripts/sync-migration-list.mjs --check` reports `dynamic reconciliation conformant (244 migrations)` with committed-blob/CI-observed manifest SHA-256 `aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81` at this snapshot. Migration SQL is LF-canonical in git. The operational migration runner and migration-list/manifest tooling canonicalize uniform CRLF working-tree bytes to LF once before execution or hash comparison and refuse lone-CR or mixed LF/CRLF content; this preserves execution/evidence coherence and prevents host checkout newline mutation from changing canonical migration hashes. Certification evidence remains provenance-bound: host-local evidence must carry LF-canonical or verified autocrlf=input provenance before it can be treated as binding cross-host evidence.
 
 ## Runtime topology
 
@@ -285,7 +285,6 @@ These limitations are part of the honest current architecture:
 6. **Legal lifecycle is incomplete.** Real provider execution, amendment/reissue, reminders, deadlines, completeness audits, enhanced identity proofing, and production delivery/retention are not implemented.
 7. **No production deployment exists.** Terraform and scripts are reviewable skeletons/primitives, not running infrastructure.
 8. **Fleet validation is separate from product truth.** Integration-branch certification, convergence, scanner, and release-candidate evidence remain coordination concerns; this document does not certify them.
-9. **Migration hash evidence is host-EOL-sensitive pending batch repair.** `.gitattributes` declares migration SQL LF-canonical, and fresh checkouts preserve that form, but pre-attribute CRLF working trees can produce different raw migration/manifest hashes and false immutability mismatches. The coherent normalize-versus-fail-closed doctrine across runner, ledger, release evidence, and manifest tooling remains an explicit migration-steward/CTO batch decision.
 
 ## Validation map
 
