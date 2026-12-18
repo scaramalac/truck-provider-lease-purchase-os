@@ -1,0 +1,59 @@
+# Compliance documentation-semantics batch-1 canon-review currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: bcb4b77a4f5076f12909036bc28e8b95c6b1357f
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 7bf7d086c3ea5a6ad6c6f5033fdf7691af05ac5a
+7bf7d086c3ea5a6ad6c6f5033fdf7691af05ac5a
+73076a6dcc6e51733a3368f2b9c1b19a4c4f6886
+docs(technical-writer): correct signature status synchronization semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r 7bf7d086c3ea5a6ad6c6f5033fdf7691af05ac5a
+M	docs/ARCHITECTURE-CURRENT-STATE.md
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/signature-status-synchronization-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 54ca24addb55577fd7d0bbde625d8764f77ce9ed
+54ca24addb55577fd7d0bbde625d8764f77ce9ed
+dd6c4bd82ebcadb00041bdf7a76121f6731ffe11
+docs(technical-writer): correct contractor legal profile semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r 54ca24addb55577fd7d0bbde625d8764f77ce9ed
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/contractor-legal-profile-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s fa670a093e8ba19ad6388ec2d4ef884f13721d0e
+fa670a093e8ba19ad6388ec2d4ef884f13721d0e
+4d97a9a5a8bc7e5657fcd1e1eafe617fd3967012
+docs(technical-writer): correct legal export boundary semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r fa670a093e8ba19ad6388ec2d4ef884f13721d0e
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/controlled-legal-export-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## compact canon probe
+$ python lane-evidence/compliance/probe-docs-semantics-batch1-review.py
+technical-writer documentation semantics batch-1 compact canon probe
+reviewed_head=bcb4b77a4f5076f12909036bc28e8b95c6b1357f
+checks_passed=87/87
+# exit_code=0
+
+## phase12 static validation at reviewed-head working tree
+$ npx tsx scripts/validate-phase12-traceability.ts
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 85; Missing: 5; Partially implemented: 53)
+# exit_code=0
+
