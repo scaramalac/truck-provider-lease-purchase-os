@@ -87,7 +87,7 @@ The lane measured every application page surface and every hot-path query family
 
 1. **Backtest output ordering non-total** — evidence arrays and FP rounding already plan-dependent in production (`performance-backtest-scan-rewrite-validation-2026-12-18.md` §5).
 2. **Compliance feed tie-straddled limit boundary** — page contents around row 100 nondeterministic (`performance-operations-feeds-measurement-2026-12-18.md` §5).
-2b. **Equipment assignments feed missing boundedness** — `equipment/page.tsx:17` returns ALL org assignment rows (no LIMIT) per page view, cost growing linearly forever; requires product pagination decision (`inventory-triage-measurement-2026-12-18.md` §2).
+2b. **Unbounded monotonic-growth feeds (registry complete)** — `boundedness-audit-2026-12-18.md`: systematic audit of all 34 limit-less ordered queries classifies four genuine monotonic-growth hazards: `equipment/page.tsx:17` assignments (severe — multiplicative growth, 8.0s/16,762 hits measured), `ownership-progress/page.tsx:14` units feed, `:15` purchase-schedules feed, `operating-kpis/page.tsx:34` KPI snapshots feed (all moderate). One product batch (pagination/windowing doctrine) closes all four; everything else in the 34 is bounded-by-nature reference data or subject-scoped.
 3. **Snapshot-history nullsafe-driver comparison** and **metric-rate aggregate missing period_type grain** — semantics prerequisites canonized in `performance-index-measurement-reconciliation.md` step 7; performance impact minor, correctness motivation primary.
 
 ## 5. Cloud-validation requirements before landing
