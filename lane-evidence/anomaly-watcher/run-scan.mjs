@@ -4050,6 +4050,13 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
         pin: batchV2LandedMergeSha,
         boundary: 'independent verification does not itself resolve the explicit CTO procedural-ratification question or execute the binding run'
       });
+      const securityPinVerification = readFileAt(ref, 'lane-evidence/security-reviewer/rc-pin-verification-2026-12-18.md') || '';
+      if (securityPinVerification.includes('Result: PASS') && securityPinVerification.includes(batchV2LandedMergeSha) && securityPinVerification.includes('pin record complete, honest, and mechanically correct') && securityPinVerification.includes('restriction inventory is complete')) positive('batch-rc-pin-security-independent-verification-pass', 'Security Reviewer independently PASSed the selected pin record: verbatim mandatory restrictions, migration inventory/head, escrow ancestry, decertified-pin supersession, freeze/op14 citations, and non-inflation boundary all verified', {
+        security: 'lane-evidence/security-reviewer/rc-pin-verification-2026-12-18.md',
+        pin: batchV2LandedMergeSha,
+        relianceBoundary: 'Security explicitly relies on angel+atlas dual GitHub-API verification for CI run/job detail rather than independently re-pulling those fields',
+        bindingWatchItems: ['escrow disbursement-site probe', 'single-mint UAT_RUN_ID threading', 'zero rehearsal substitution']
+      });
       const rcPinAnnouncementPath = 'lane-evidence/atlas/pin-selection-announcement-2026-12-18.md';
       const rcPinAnnouncementCommitResult = git(['log', '-1', '--format=%cI', ref, '--', rcPinAnnouncementPath], { allowFailure: true });
       const rcPinAnnouncementCommitTime = rcPinAnnouncementCommitResult.ok ? rcPinAnnouncementCommitResult.stdout.trim() : '';
@@ -4108,11 +4115,46 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
         const laneEvidenceFiles = listFilesAt(ref, 'lane-evidence');
         const machineReadableG24Disposition = laneEvidenceFiles.some((file) => /(?:rt[- ]?g24v[- ]?01|known[- ]?defect|disposition)/i.test(file) && /\.(?:json|ya?ml|ndjson)$/i.test(file) && (readFileAt(ref, file) || '').includes('RT-G24V-01') && /disposition/i.test(readFileAt(ref, file) || ''));
         const separationAcceptanceCanon = laneEvidenceFiles.some((file) => /(?:extraction[- ]manifest|archive[- ]reference)/i.test(file) && /\.(?:json|ya?ml|ndjson)$/i.test(file) && /accept|manifest|archive/i.test(readFileAt(ref, file) || ''));
-        const artifactReadabilityRepair = laneEvidenceFiles.some((file) => /artifact[- ]readability|pack[- ]validator/i.test(file) && /repair|resolved|PASS/i.test(readFileAt(ref, file) || '') && /unreadable for independent recomputation/i.test(readFileAt(ref, file) || ''));
+        const ivcArtifactRootDiagnosis = readFileAt(ref, 'lane-evidence/ci-doctor/ivc-windows-artifact-root-reproduction-2026-12-18.md') || '';
+        const artifactRootOperatorAmbiguityDiagnosed = ivcArtifactRootDiagnosis.includes('correct bundle root') && ivcArtifactRootDiagnosis.includes('wrong inner directory') && ivcArtifactRootDiagnosis.includes('all artifact bytes readable and hash-exact on Windows') && ivcArtifactRootDiagnosis.includes('not evidence of CRLF mutation');
+        const artifactReadabilityRepair = artifactRootOperatorAmbiguityDiagnosed || laneEvidenceFiles.some((file) => /artifact[- ]readability|pack[- ]validator/i.test(file) && /repair|resolved|PASS/i.test(readFileAt(ref, file) || '') && /unreadable for independent recomputation/i.test(readFileAt(ref, file) || ''));
+        if (artifactRootOperatorAmbiguityDiagnosed) positive('batch-rc-pack-artifact-root-cause-diagnosed', 'CI Doctor reproduced the exact-pack validator unreadable class as wrong-inner-artifacts-root operator ambiguity and proved all artifact bytes readable/hash-exact with the correct bundle root on Windows; CRLF mutation is eliminated as the cause of that symptom class', {
+          diagnosis: 'lane-evidence/ci-doctor/ivc-windows-artifact-root-reproduction-2026-12-18.md',
+          boundary: 'machinery diagnosis only; validator CLI hardening is still a fast-follow and the rehearsal remains non-certifying'
+        });
+        const artifactRootHardeningProposal = readFileAt(ref, 'lane-evidence/ci-doctor/ivc-artifact-root-hardening-proposal-2026-12-18.md') || '';
+        const artifactRootHardeningSha = ((artifactRootHardeningProposal.match(/patch sha256 `([0-9a-f]{64})`/) || [])[1]) || null;
+        const artifactRootHardeningPublished = artifactRootHardeningProposal.includes('candidate patch proposed, not landed') && artifactRootHardeningProposal.includes('wrong-inner-directory fail-fast') && artifactRootHardeningProposal.includes('Independent prelanding review requested');
+        if (artifactRootHardeningPublished) {
+          positive('validation-ivc-artifact-root-hardening-candidate-published', 'CI Doctor published a narrow LF-only artifact-root hardening candidate with exact base/patched blob hashes, focused tests, typecheck/lint, correct-root control, and wrong-root negative control; no product/validation tree mutation occurred', {
+            proposal: 'lane-evidence/ci-doctor/ivc-artifact-root-hardening-proposal-2026-12-18.md',
+            patchSha256: artifactRootHardeningSha,
+            boundary: 'candidate only; not landed, not independently reviewed, not usable as certification machinery yet'
+          });
+          const artifactRootReviewRefs = artifactRootHardeningSha ? gitGrepAt(ref, artifactRootHardeningSha.slice(0, 16), ['lane-evidence']).map((line) => line.split(':')[1]).filter((file) => file && !file.startsWith('lane-evidence/ci-doctor/') && !/heartbeats\.md$/.test(file)) : [];
+          const artifactRootIndependentPass = artifactRootReviewRefs.some((file) => /PASS/i.test(readFileAt(ref, file) || '') && /artifact-root|bundle root|ivc/i.test(readFileAt(ref, file) || ''));
+          const artifactRootIndependentFail = artifactRootReviewRefs.some((file) => /FAIL/i.test(readFileAt(ref, file) || '') && /artifact-root|bundle root|ivc/i.test(readFileAt(ref, file) || ''));
+          if (artifactRootIndependentFail) upsertFinding({
+            id: 'AW-VALIDATION-IVC-ARTIFACT-ROOT-HARDENING-FAILED-REVIEW',
+            class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+            title: 'integrated-validation artifact-root hardening candidate has an independent FAIL review',
+            owner: 'CI Doctor / independent validation reviewer / CTO', refs: { integration: ref },
+            evidence: { proposal: 'lane-evidence/ci-doctor/ivc-artifact-root-hardening-proposal-2026-12-18.md', patchSha256: artifactRootHardeningSha, reviewRefs: artifactRootReviewRefs },
+            recommendedAction: 'Do not land or use the candidate in certification machinery. Repair only through the governed validation-infrastructure channel after understanding the FAIL.'
+          });
+          else if (!artifactRootIndependentPass) upsertFinding({
+            id: 'AW-VALIDATION-IVC-ARTIFACT-ROOT-HARDENING-REVIEW-PENDING',
+            class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+            title: 'integrated-validation artifact-root hardening candidate is published but lacks independent prelanding review',
+            owner: 'independent validation reviewer / CI Doctor / CTO batch governance', refs: { integration: ref },
+            evidence: { proposal: 'lane-evidence/ci-doctor/ivc-artifact-root-hardening-proposal-2026-12-18.md', patchSha256: artifactRootHardeningSha, implementerValidation: '75 focused tests, typecheck, eslint, correct-root and wrong-root controls green; candidate explicitly not landed' },
+            recommendedAction: 'Perform exact-patch independent prelanding review before any governed batch inclusion or certification reliance. Verify wrong-inner-artifacts fail-fast, correct bundle-root acceptance, LF bytes, and absence of evaluator semantic weakening.'
+          });
+        }
         const missingCertificationInputs = [];
         if (!machineReadableG24Disposition && rtPackRehearsal.includes('demands the RT-G24V-01 disposition record')) missingCertificationInputs.push('machine-readable RT-G24V-01 disposition record');
         if (!separationAcceptanceCanon && rtPackRehearsal.includes('freeze-ceremony extraction manifest + archive reference canon that does not yet exist')) missingCertificationInputs.push('freeze-ceremony extraction manifest plus archive-reference acceptance canon');
-        if (!artifactReadabilityRepair && rtPackRehearsal.includes('unreadable for independent recomputation') && /honestly unresolved/i.test(rtPackRehearsal)) missingCertificationInputs.push('pack-validator artifact-readability repair (path semantics vs CRLF/hash mutation)');
+        if (!artifactReadabilityRepair && rtPackRehearsal.includes('unreadable for independent recomputation') && /honestly unresolved/i.test(rtPackRehearsal)) missingCertificationInputs.push('pack-validator artifact-root/readability repair or exact-root operator correction');
         if (missingCertificationInputs.length) upsertFinding({
           id: 'AW-RC-EXACT-PACK-CERTIFICATION-INPUTS-MISSING',
           class: 'validation-evidence', severity: 'high', status: 'tracked-validation-pending',

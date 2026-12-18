@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-18T09:14:42.769Z
-Integration: `2a6b781c8f53841b0af01f40185d40e763c48bbe`
+Generated: 2026-12-18T09:18:56.075Z
+Integration: `2e30230e220d46b31a72dbd528ece016834726ef`
 Main: `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -64,6 +64,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **HIGH** `AW-BATCH-V2-VIKTOR-FINAL-PASS-NOT-INDEPENDENTLY-COUNTABLE` — Viktor replacement-v2 PASS is self-labeled final but Noe rules it not independently countable until raw-machine-output gaps are adjudicated — status `tracked-adjudication-required`; owner: Viktor / Noe / CTO evidence governance
 - **MEDIUM** `AW-RC-PIN-SELECTION-FUTURE-DATED-DECLARATION` — RC pin-selection record declares a selection time significantly after the commit time of the evidence artifact — status `active`; owner: Atlas / certification governance
 - **HIGH** `AW-RC-PIN-CTO-PROCEDURAL-RATIFICATION-PENDING` — RC pin is independently verified, but explicit CTO ratification is still requested because re-pin mechanics and landing-authorization pin-gate language are in visible tension — status `tracked-adjudication-required`; owner: CTO / Noe / Atlas / certification governance
+- **MEDIUM** `AW-VALIDATION-IVC-ARTIFACT-ROOT-HARDENING-REVIEW-PENDING` — integrated-validation artifact-root hardening candidate is published but lacks independent prelanding review — status `tracked-validation-pending`; owner: independent validation reviewer / CI Doctor / CTO batch governance
 - **HIGH** `AW-RC-EXACT-PACK-CERTIFICATION-INPUTS-MISSING` — exact-pack rehearsal is machinery-green/fail-closed, but certification-blocking machine inputs are still missing — status `tracked-validation-pending`; owner: Release Tester / CTO / validation governance
 - **HIGH** `AW-VALIDATION-EVIDENCE-DEPENDENCY-WINDOWS-ENTRYPOINT-VACUITY` — evidence-dependency scanner direct entrypoint silently no-ops on Windows, creating a false-assurance channel for section-5 validation — status `tracked-fast-follow`; owner: CI Doctor / validation tooling owner / post-batch repair lane
 - **HIGH** `AW-VALIDATION-GATEC-OUTSIDE-ROOT-COVERAGE-BOUNDARY-UNADJUDICATED` — Gate-C scanner corpus excludes 36 TypeScript/TSX files including security-relevant runtime/config/component surfaces; no CTO/Security boundary adjudication exists — status `tracked-adjudication-required`; owner: CTO / security-reviewer / validation tooling owner
@@ -191,7 +192,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `batch-v2-landed-heavy-validation-pass-evidence` — exact-SHA heavy validation evidence bound to the landed merge reports PASS/green
 - `batch-rc-pin-selection-exact-and-restricted` — Atlas selected the exact landed merge as RC pin only after exact-commit Linux heavy validation green and the pin announcement carries the required restriction inventory
 - `batch-rc-pin-cut-independent-verification-pass` — Angel and Ariel independently verified the selected pin: 8/8 restriction inventory present, exact-commit Linux heavy validation job depth green, migration/escrow/merge/ancestry properties exact, and zero product movement since landing
+- `batch-rc-pin-security-independent-verification-pass` — Security Reviewer independently PASSed the selected pin record: verbatim mandatory restrictions, migration inventory/head, escrow ancestry, decertified-pin supersession, freeze/op14 citations, and non-inflation boundary all verified
 - `batch-rc-exact-pack-rehearsal-fail-closed` — Release Tester executed the exact-pack collect/emit/validate pipeline against the exact landed pin bytes with byte-exact canonical matrix input; machinery honestly failed closed on missing certification canon rather than waiving it
+- `batch-rc-pack-artifact-root-cause-diagnosed` — CI Doctor reproduced the exact-pack validator unreadable class as wrong-inner-artifacts-root operator ambiguity and proved all artifact bytes readable/hash-exact with the correct bundle root on Windows; CRLF mutation is eliminated as the cause of that symptom class
+- `validation-ivc-artifact-root-hardening-candidate-published` — CI Doctor published a narrow LF-only artifact-root hardening candidate with exact base/patched blob hashes, focused tests, typecheck/lint, correct-root control, and wrong-root negative control; no product/validation tree mutation occurred
 - `batch-v2-canonical-gatec-exact-byte-crossenv-corroboration` — Pluto canonical LF Gate-C output is independently byte-reproduced in exact-byte Windows execution by CI Doctor and bitwise corroborated by Alva with validator pass; this is the triple-convergent substitution corpus for the CRLF evidence dispute
 - `batch-v2-cto-crlf-evidence-substitution-ratified` — CTO has ratified canonical-LF independent reproductions as official substitution evidence and classified RT CRLF-mutated output artifacts non-evidence; Pluto's designated final-review seat is formally unblocked, subject to a new explicit final verdict
 - `batch-v2-pluto-hold-converted-or-passed` — Pluto previously held replacement v2 for evidence-pack gaps, but the exact-tip final PASS detector now counts Pluto as a final PASS lane
