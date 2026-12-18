@@ -1,0 +1,83 @@
+{
+  "evidencePosture": "supporting static/dynamic audit only; no product mutation; no certification claim",
+  "executionHead": "4d92831bef4cac651a1322ca4eda361e2eb8239d",
+  "findings": [
+    {
+      "artifact": "environment-attestation.json fixture fabrication in assemble-freeze-package.mjs",
+      "class": "classD",
+      "id": "HV-1",
+      "severity": "remediated-historical",
+      "status": "remediated mid-run by emit-environment-attestation.mjs with security-reviewer independent PASS; the original catch belongs to live-fire binding execution",
+      "verification": "emitter exists in canon and was used in binding run 2b470085"
+    },
+    {
+      "artifact": "tests/fixtures/certification/adversarial-probes.json",
+      "class": "classA-with-unverified-machinery-metadata",
+      "detail": "probe inputs/expectedVerdicts are machine-verified every test run (mismatches must equal []) \u2014 legitimate class A. BUT the summary/evaluatedAt block is machinery-output-shaped metadata claiming a 2026-12-16 evaluation with 7 mismatches, never re-verified, and inconsistent with the current zero-mismatch requirement. No consumer reads it as evidence. Recommend annotation as historical-origin record or removal in fast-follow hygiene.",
+      "id": "HV-2",
+      "severity": "low-drift-hazard",
+      "verifiedByInspection": "tests/unit/phase12-ci-gate-evidence.test.ts lines 261-302"
+    },
+    {
+      "artifact": "scripts/derive-g14-applicability.ts",
+      "class": "machinery-provenance",
+      "detail": "derivation hashes host checkout bytes rather than canonical LF bytes: on a Windows autocrlf=true host the same logical eg-meta input produces sourceEgMetaSha256 6a15988098... (CRLF) versus canonical cef6bc660d... (LF). Artifact identity is therefore host-dependent. Mitigated by binding-provenance doctrine requiring Linux/autocrlf=input execution, but the derivation machinery itself does not enforce or normalize LF input bytes.",
+      "id": "HV-3",
+      "reproduced": {
+        "canonicalLfHash": "cef6bc660d57fcc42270cd22c966b98464dccd1cfdf1bb51e368c2680778ce5d",
+        "worktreeCrlfHash": "6a15988098c26d0b496cd9635845278dc6393c9a1d735213c623b0b147ee8830"
+      },
+      "severity": "medium-provenance-nondeterminism"
+    },
+    {
+      "artifact": "tests/fixtures/certification/g14-applicability.json",
+      "class": "classB",
+      "detail": "fresh derivation from canonical LF input bytes reproduces committed bytes exactly (LF-normalized sha256 13f556cddac0bcd6...). Hash-bound inputs, fail-closed derivation, reproducible output \u2014 the anti-hallucination pattern working as designed.",
+      "id": "HV-POSITIVE-1",
+      "reproduction": {
+        "applicableCount": 20,
+        "byteIdenticalAfterLfNormalization": true,
+        "derivedLfSha256": "13f556cddac0bcd6"
+      },
+      "severity": "positive-control"
+    },
+    {
+      "artifact": "assemble-freeze-package.mjs fixture members",
+      "class": "classD-mitigated",
+      "detail": "all six fabricated member artifacts carry fixtureNonBinding:true and an explicit never-binding-evidence label; assembly state marks them FIXTURE-nonbinding. Residual structural risk: circular fixture/producer agreement passes machinery validation even with honest labels \u2014 validation consuming fixture members must never be cited as evidence of end-to-end machinery reality, and no control currently enforces that at the consumer level beyond labeling.",
+      "fabricatedMembers": [
+        "provisioning-transcript.json",
+        "migration-db-rows.json",
+        "seed-summary.json",
+        "harness-provenance.json",
+        "environment-attestation.json",
+        "ci-gate-evidence.json"
+      ],
+      "id": "HV-POSITIVE-2",
+      "severity": "positive-control-with-residual"
+    },
+    {
+      "artifact": "tests/unit/rc-g24-uat-rollup.test.ts validator-input stubs",
+      "class": "classC",
+      "detail": "stub artifacts (attested:true etc.) are validator-logic inputs testing the R24 validator itself, never represented as machinery outputs \u2014 legitimate class C with no misrepresentation found",
+      "id": "HV-POSITIVE-3",
+      "severity": "positive-control"
+    },
+    {
+      "artifact": "QA-owned fixture infrastructure (V5 golden fixtures, oracle manifest, migration-list manifest)",
+      "class": "qa-own-estate",
+      "detail": "V5 reference fixtures are doctrine-authored input/expectation pairs (class A) whose expectations are exact-match enforced by the harness; oracle manifest is a compliance-pinned identity artifact; migration-list manifest is machine-produced with CI --check verification. No machinery-output-representation artifacts exist in the QA estate unverified against real emitters.",
+      "id": "HV-QA-ESTATE",
+      "severity": "positive-control"
+    }
+  ],
+  "generalizedRuleConfirmation": "any fixture artifact representing machinery output must be machine-produced or machine-verified against a real emitter; audit confirms the rule is necessary and partially insufficient \u2014 honest non-binding labels do not break circular fixture/producer agreement, only consumer-citation discipline does",
+  "generatedAt": "2026-12-18T10:25:00Z",
+  "schemaVersion": "qa-fixture-hallucination-vector-audit-v1",
+  "taxonomy": {
+    "classA": "input-specification fixtures \u2014 doctrine-authored inputs/expectations machine-verified by live execution",
+    "classB": "derived artifacts \u2014 machine-produced with hash-bound inputs, reproducible bytes",
+    "classC": "validator-input synthetic artifacts \u2014 legitimate for testing validator logic; hazardous only if misrepresented as machinery-output evidence",
+    "classD": "machinery-output-shaped artifacts in machinery-validation/end-to-end paths \u2014 hallucination-vector class; must be machine-produced by real emitters or honestly labeled non-binding and never cited as reality evidence"
+  }
+}
