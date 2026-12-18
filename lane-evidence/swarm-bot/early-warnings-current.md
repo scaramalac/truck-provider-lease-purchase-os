@@ -1,12 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-18T06:44:51.446Z)
+# SWARM BOT early warnings — current (2026-12-18T06:54:17.801Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-18T06:23:56.000Z |
-| info | qa-engineer | idle | 24m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-18T06:19:57.000Z |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T06:24:30.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-18T06:34:01.000Z |
+| warning | dana | idle | 20m | silk-field | — | 2026-12-18T06:33:32.000Z |
+| warning | rob | idle | 25m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T06:28:39.000Z |
+| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-18T06:33:44.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)

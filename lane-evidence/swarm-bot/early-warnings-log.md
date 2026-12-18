@@ -854,3 +854,12 @@
 - INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-18T06:19:57.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-18T06:24:30.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T06:54:17.801Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-18T06:34:01.000Z; assignment: CI-truth corroboration
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-18T06:33:32.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 25m, last activity 2026-12-18T06:28:39.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-18T06:33:44.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
