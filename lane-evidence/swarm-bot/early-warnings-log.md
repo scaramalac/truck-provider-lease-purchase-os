@@ -1710,3 +1710,7 @@
 - WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-18T19:21:37.000Z; assignment: unknown
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-18T19:22:46.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-18T19:51:33.664Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
