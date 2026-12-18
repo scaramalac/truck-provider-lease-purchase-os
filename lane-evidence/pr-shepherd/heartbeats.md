@@ -185,3 +185,7 @@ Status: active high watch. Binding run 2b470085 executed end-to-end at pin - hon
 ## 2026-12-18T10:37:27Z — post-FAIL analysis cycle: drift narrowed to CRLF artifact, restrictions draft v4
 
 Status: active high watch. Atlas corrected 2/48 harness drift as CRLF measurement artifact - run bytes hash-identical to pin blobs. Noe pin-claim restrictions draft v4 consolidating permanent/verbatim restrictions. Provenance FLAG stands per angel/PAT. Binding re-run in preparation. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T11:00:07Z — provenance FLAG CURED: re-run machinery verified 32/32, run-2 pending
+
+Status: active high watch. PAT delta 44: provenance FLAG cured with verified machinery (32/32, autocrlf witness live). Atlas repair batches complete for independent review; launcher-mediated re-run prepared. Binding run-2 pending. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
