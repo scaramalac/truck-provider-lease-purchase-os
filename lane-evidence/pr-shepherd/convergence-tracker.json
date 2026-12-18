@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T13:18:04Z",
+  "generatedAt": "2026-12-18T13:43:44Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "19136a7709a9968a9495ccaccba62c9481da1dce",
+    "originIntegration": "6462f7e05665e6e774bd88ff3006a0631501cb7f",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,8 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/v6-sequencing-adjudication-2026-12-18.md",
+      "lane-evidence/cto/emitter-v6-reauthorization-2026-12-18.md",
       "lane-evidence/cto/emitter-recursion-termination-doctrine-2026-12-18.md",
       "lane-evidence/cto/binding-run1-findings-adjudication-run2-authorization-2026-12-18.md",
       "lane-evidence/cto/gmr3-unsatisfiable-cig004-adjudication-2026-12-18.md",
@@ -159,7 +161,7 @@
       "COMPLETE: batch landed as merge 4d5fb191 - byte-identical to reviewed bytes, first correct landing in program history.",
       "COMPLETE: heavy validation green at exact landing commit 4d5fb191.",
       "COMPLETE: PIN 4d5fb191 formally ratified by CTO with authority designation JSON; multi-lane verified.",
-      "RUN-2 UNBLOCKED (PAT delta 50): termination doctrine executed end-to-end - v3 FAIL, v4 FAIL, doctrine ratified, v5 PASS with ZERO accident-class findings remaining; RT 0373ae59 PASS for binding reliance, arman adversarial lineage verified closed, re-reviewer != repairer; A4.1 satisfied. RUN-2 IMMINENT/EXECUTING. Then freeze release -> G0 consolidation - orphan-close execution context.",
+      "v5 PASS VOIDED - V5-F1 accident-class finding surfaced post-PASS (honest void, machinery working). CTO re-authorized emitter v6 WITH written convergence argument (measurement dimensions enumerable and closing); second ruling confirms v6 sequencing doctrine-compliant - accident repairs pre-authorized, re-authorization gates reliance only. v6 packaged, viktor cycle-54 verified 28/28 + own split-identity reproductions, ARMAN FINAL RE-REVIEW IN FLIGHT. Then freeze release -> G0 consolidation - orphan-close execution context.",
       "Binding certification run on post-pin migrated certification DB with migration transcript artifact, then integration-to-main convergence and authorization review; post-certification G0 repo consolidation + merge train pre-authorized - orphan-close execution follows in that context."
     ],
     "ctoConvergenceRunbook": {
@@ -209,21 +211,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-18T13:18:04Z",
+      "generatedAt": "2026-12-18T13:43:44Z",
       "allNineObservedOpen": true,
       "states": {
-        "136": "OPEN",
         "105": "OPEN",
-        "42": "OPEN",
-        "77": "OPEN",
         "132": "OPEN",
+        "77": "OPEN",
+        "136": "OPEN",
         "55": "OPEN",
-        "72": "OPEN",
         "114": "OPEN",
+        "42": "OPEN",
+        "72": "OPEN",
         "44": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Run-2 unblocked - execution imminent. No direct close authorization yet; #114 still requires Security concurrence."
+      "note": "v5 PASS voided honestly; v6 under arman final re-review with written convergence argument. No direct close authorization yet; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {

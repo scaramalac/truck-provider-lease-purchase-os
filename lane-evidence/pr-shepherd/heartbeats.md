@@ -213,3 +213,7 @@ Status: active high watch. CTO classified accident vs adversarial-operator findi
 ## 2026-12-18T13:18:04Z — RUN-2 UNBLOCKED: emitter v5 PASS, termination doctrine executed end-to-end
 
 Status: active high watch. Emitter v5 PASS with zero accident-class findings - RT PASS for binding reliance, arman lineage verified closed. Run-2 unblocked and imminent. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T13:43:44Z — v5 PASS voided (V5-F1 accident-class); v6 re-authorized, arman final re-review in flight
+
+Status: active high watch. v5 PASS honestly voided when V5-F1 accident-class surfaced. CTO re-authorized v6 with written convergence argument - measurement dimensions enumerable and closing. Viktor verified v6 28/28; arman final re-review in flight. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
