@@ -933,3 +933,8 @@
 ## 2026-12-18T08:20:13.052Z
 - INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-18T07:59:48.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-18T07:59:18.000Z; assignment: CO baseline/provisional report corrections
+
+## 2026-12-18T08:25:26.493Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-18T08:04:35.000Z; assignment: unknown
