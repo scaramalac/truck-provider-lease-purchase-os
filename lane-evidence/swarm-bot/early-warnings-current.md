@@ -1,16 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-18T08:52:44.411Z)
+# SWARM BOT early warnings — current (2026-12-18T08:56:13.612Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T08:22:53.000Z |
-| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-18T08:30:38.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-18T08:29:50.000Z |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T08:32:25.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-18T08:36:00.000Z |
+| warning | cto | idle | 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T08:22:53.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-18T08:35:27.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T08:33:25.000Z |
+| warning | security-reviewer | idle | 22m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T08:33:58.000Z |
+| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-18T08:34:20.000Z |
 
 ## Freeze-window warnings
-- **critical** 4d5fb19 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge staging/batch-assembly-v2-2026-12-18: first convergence batch (op0 + patches 1-13)
 - **warning** 4325b7e is CTO-adjudicated as adjudicated-mis-targeted-restored: harden generation test fixtures against shared-contractor lifecycle pollution
 - **warning** 05e8d5d is CTO-adjudicated as adjudicated-mis-targeted-restored: wire operational lifecycle events to canonical trigger document generation
 - **warning** f2fd1aa is CTO-adjudicated as adjudicated-mis-targeted-restored: repair 0250 presentation-approval privilege-policy registration

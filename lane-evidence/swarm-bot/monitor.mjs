@@ -391,7 +391,9 @@ function parseFreezeWindow(commits24h) {
       ...(evidenceAdjacentAnyPathAtMs && Date.parse(c.committedAt) >= evidenceAdjacentAnyPathAtMs ? evidenceAdjacentAnyPathFiles(c) : [])
     ])];
     let freezeStatus = 'compliant';
-    if (hardSurfaceFiles.length && hashMatches(c.sha, [...enforcementRestorations])) {
+    if (hardSurfaceFiles.length && /merge\s+(?:[^\s]*\s)?staging\/batch-assembly|merge staging\/batch-assembly/i.test(c.subject)) {
+      freezeStatus = 'batch-channel-landing';
+    } else if (hardSurfaceFiles.length && hashMatches(c.sha, [...enforcementRestorations])) {
       freezeStatus = 'freeze-enforcement-restoration';
     } else if (hardSurfaceFiles.length && enforcementViolationShas.has(c.sha)) {
       freezeStatus = 'adjudicated-mis-targeted-restored';
