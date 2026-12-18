@@ -153,3 +153,7 @@ Status: active high watch. CTO aborted 0371ee44 (immutable forensic evidence) an
 ## 2026-12-18T07:32:23Z — freeze violation enforced byte-exact; staging v2 ecd594c6 first PASS in
 
 Status: active high watch. CTO enforced freeze violation - 11 product commits restored byte-exact (tracker anomaly flag resolved as violation). Replacement staging v2 ecd594c6 assembled post-restoration; first composed-tree PASS (security-reviewer), trigger-1 ALL PASS, Gate-C cross-patch zero violations, prereview 102/102. Second PASS + exact-SHA heavy remaining. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T07:55:47Z — staging v2 gate discipline: dual-PASS gate contested, landing not authorized
+
+Status: active high watch. One potential final PASS (alva, delta addendum pending); viktor PASS disputed (raw-machine-output justification); pluto seat HOLD curable by RT additive raw evidence (now published). Dual final PASS gate NOT complete; landing NOT authorized. Staging bytes frozen at ecd594c6. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.

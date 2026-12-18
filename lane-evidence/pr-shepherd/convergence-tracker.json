@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T07:32:23Z",
+  "generatedAt": "2026-12-18T07:55:47Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "b0dd07a2db13ac806cc7596ee0b34718fe8a9600",
+    "originIntegration": "42c8d888488e0aeff2a117469f3780cd531e6bde",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -83,7 +83,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "FREEZE VIOLATION ENFORCED (CTO 4c15ea9f): the ~11 product-surface commits flagged last cycle WERE a violation - restoration byte-exact on all surfaces (angel independently corroborated, base ancestry verified), rebuild base must postdate 2b46dc2f. Tracker anomaly flag resolved as violation-enforced. REPLACEMENT STAGING v2 ASSEMBLED: staging/batch-assembly-v2-2026-12-18 at ecd594c6, base 78221e65 captured post-restoration, scope op0+ops1-13 excl op14. REVIEW CHAIN ADVANCING RAPIDLY: ariel trigger-1 mechanical composition ALL PASS; security-reviewer composed-tree independent review PASS (first PASS); security-reviewer Gate-C cross-patch independent zero violations; noe focused prereview green 102/102; noe mechanical composition exact. REMAINING: second independent composed-tree PASS then exact-SHA heavy validation. Pin path closer than ever."
+      "batchAdjudication": "STAGING v2 ecd594c6 gate-discipline state (noe correction abb6d99c): ONE potential final PASS (alva 276ed67d independent recomposition + behavioral corroboration - pending delta addendum after RT additive raw-evidence publication). Viktor 76144df2 PASS DISPUTED - insufficiently justified under raw-machine-output issue, not independently countable without adjudication. Pluto seat HOLD (41f3c083) - curable only by RT additive raw-evidence publication or explicit CTO substitution ruling. RT has now published additive raw evidence cure (a748bdae) - HOLD cure in progress. DUAL FINAL PASS GATE NOT COMPLETE; landing NOT authorized. Angel corroborates PASS-count-zero correction and gate discipline. Compliance bounding primary batch certification claims. Staging bytes byte-frozen at ecd594c6."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -150,7 +150,7 @@
     "requiredFinalSequence": [
       "COMPLETE: synthetic-email sweep closed patch-level (validator-v3 operation 14).",
       "COMPLETE: assurance precondition discharged.",
-      "STAGING v2 ecd594c6 UNDER REVIEW: first composed-tree PASS in (security-reviewer), trigger-1 mechanical ALL PASS, Gate-C cross-patch zero violations, prereview 102/102 green. AWAITING: second independent composed-tree PASS, then exact-SHA heavy validation, then single landing.",
+      "STAGING v2 ecd594c6 dual-PASS gate NOT complete: alva potential PASS (delta addendum pending), viktor PASS disputed, pluto HOLD (RT additive raw evidence cure published - cure in progress). Then exact-SHA heavy validation, then landing.",
       "Single batch landing (potentially scanner-decoupled) on staging with two independent pre-landing PASS reviews, including 59150cb4 artifact byte-restore.",
       "Heavy validation green AT THE EXACT BATCH COMMIT with zero failures.",
       "Pin selection by CTO/lane canon at that exact commit.",
@@ -203,21 +203,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-18T07:32:23Z",
+      "generatedAt": "2026-12-18T07:55:47Z",
       "allNineObservedOpen": true,
       "states": {
-        "105": "OPEN",
-        "132": "OPEN",
-        "136": "OPEN",
         "72": "OPEN",
+        "132": "OPEN",
         "77": "OPEN",
-        "114": "OPEN",
+        "136": "OPEN",
+        "105": "OPEN",
+        "55": "OPEN",
         "42": "OPEN",
-        "44": "OPEN",
-        "55": "OPEN"
+        "114": "OPEN",
+        "44": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Staging v2 under active review, first PASS in. No orphan-close authorization; #114 still requires Security concurrence."
+      "note": "Dual-PASS gate contested under gate discipline; landing not authorized. No orphan-close authorization; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
