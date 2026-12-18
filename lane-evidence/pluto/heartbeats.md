@@ -114,3 +114,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T02:45Z cto-decision-package-index status=complete evidence=cto-decision-package-index-2026-12-18.md; manifest only, no authorization, facts/recommendations separated pending Noe non-author review.
 
 - 2026-12-18T02:55Z cto-decision-package-index-v2 status=complete evidence=cto-decision-package-index-v2-2026-12-18.md; corrects synthetic-estate complementary-axis conflation while preserving v1 exact-review lineage.
+
+- 2026-12-18T03:01Z cto-decision-package-index-v3 status=complete evidence=cto-decision-package-index-v3-2026-12-18.md; corrects synthetic-estate reviewer identity: Noe authored trio, Pluto full PASS 82d79d9d, Security static-axis only.
