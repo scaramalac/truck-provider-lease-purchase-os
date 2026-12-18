@@ -1,0 +1,13 @@
+patch applicability probe at HEAD=11b30bc723e82aacf44e34f2f3cab44808e4e571
+method=git apply --check only; no mutation; no typecheck/eslint/tests
+source_note=integration product surface moved after ca62e137; this is mechanical applicability only
+cr-dc-001-remove-unused-isoDatesOrdered.patch OK 
+cr-dc-002-remove-unused-ui-primitives.patch OK 
+cr-dc-003-remove-unused-loadPayloadForValidation.patch OK 
+cr-dc-004-remove-unused-app-component-imports.patch OK 
+cr-dc-005-remove-unused-lib-definitions.patch OK 
+cr-dc-006-remove-zero-reference-ui-dependencies.patch OK 
+cr-dc-007-remove-unused-test-imports-and-uat-helper.patch OK 
+cr-dc-008-remove-unused-test-imports-module-graph-preserving.patch OK 
+scan-327-328-365-366-control-plane-justification-root-class-v1.patch OK 
+scan-365-366-control-plane-justification-narrow-v1.patch OK 
