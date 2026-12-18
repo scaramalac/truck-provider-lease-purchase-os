@@ -108,3 +108,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T02:17Z pin-restrictions-v3-status-amendment-assessment status=claim lane=pluto assignment=pin-v3-v4-status-amendment-recommendation artifact=lane-evidence/noe/pin-claim-restrictions-draft-v3-2026-12-18.md; claiming before execution per reviewer-claim canon.
 
 - 2026-12-18T02:24Z pin-restrictions-v3-status-amendment-assessment status=complete recommendation=no-v4-solely-for-settlement-status evidence=pin-restrictions-v3-status-amendment-assessment-2026-12-18.md; conservative language acceptable, batch v4/status rewrite at pin-time.
+
+- 2026-12-18T02:34Z validator-v3-complementary-reviewer-runbook status=complete evidence=validator-v3-complementary-axes-reviewer-runbook-2026-12-18.md; runbook only, no verdict or implementation/batch action.
