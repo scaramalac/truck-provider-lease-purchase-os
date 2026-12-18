@@ -1,0 +1,93 @@
+{
+  "schema": "ci-doctor/cigate-schema-v3-postwit-control-renumber/v1",
+  "generatedAt": "2026-12-18T17:14:00Z",
+  "author": "ci-doctor",
+  "status": "unlanded-dependent-patch-candidate-ready-for-independent-prelanding-review",
+  "canonMechanicsPosition": "778fd11714352a03a44c3a47c562441416576063",
+  "behavioralValidationBase": "c502b3e19a2d8649585e62248a5c1048e664766c",
+  "targetFileDriftBetweenBases": "zero in all nine schema-v3 target files",
+  "compositionDefect": {
+    "class": "semantic positive-control identifier collision after WIT canon drift",
+    "landedWitControls": ["FM-C36", "FM-C37", "FM-C38", "FM-C39"],
+    "preWitSchemaPatchControls": ["FM-C36", "FM-C37", "FM-C38", "FM-C39"],
+    "duplicateIdsBeforeCorrective": ["FM-C36", "FM-C37", "FM-C38", "FM-C39"],
+    "gitApplyConcealment": "implementation patch textually applies exit 0 despite duplicate identifiers"
+  },
+  "dependsOn": [
+    {
+      "path": "lane-evidence/ci-doctor/cigate-evidence-schema-v3-implementation-v1.patch",
+      "sha256": "dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20"
+    },
+    {
+      "path": "lane-evidence/ci-doctor/cigate-schema-v3-postreview-hardening-v1.patch",
+      "sha256": "6b20eafa2b70e7b4b52c5632386d9b1366b68d948c32a497d1367feb85c9823d"
+    },
+    {
+      "path": "lane-evidence/ci-doctor/cigate-schema-v3-posix-quoting-corrective-v1.patch",
+      "sha256": "47ef492c660197b9725d6528c86bc83d0e93f1a34da16ae88a3506603274eb31"
+    }
+  ],
+  "patch": {
+    "path": "lane-evidence/ci-doctor/cigate-schema-v3-postwit-control-renumber-v1.patch",
+    "sha256": "d44ef376064394782dd38e6bbcf0c8fa087f370029bee674291e7ce339e95366",
+    "bytes": 4548,
+    "crBytes": 0,
+    "nulBytes": 0,
+    "lfCount": 78,
+    "insertions": 23,
+    "deletions": 16,
+    "sequentialApply": "implementation v1 exit 0; hardening v1 exit 0; posix corrective v1 exit 0; post-WIT renumber corrective v1 exit 0 in temporary canon index"
+  },
+  "renumbering": {
+    "FM-C36": "FM-C47",
+    "FM-C37": "FM-C48",
+    "FM-C38": "FM-C49",
+    "FM-C39": "FM-C50",
+    "unchangedReviewedControls": ["FM-C40", "FM-C41", "FM-C42", "FM-C43", "FM-C44", "FM-C45", "FM-C46"],
+    "newRegressionControl": "FM-C51 static duplicate-control-id oracle"
+  },
+  "correctiveDelta": {
+    "preimageBlob": "5a5fd1b0e3fc634f06f5562778d4e54582da253d",
+    "postimageBlob": "f853ab330f2f71674e073fbb24a2dceace085ab8",
+    "surface": "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs only"
+  },
+  "validation": {
+    "canonBaseline": "39/39 freeze-member controls pass; 8/8 launcher controls pass on Windows development host",
+    "focusedVitest": "100/100 pass",
+    "typecheck": "tsc --noEmit exit 0",
+    "eslint": "focused changed-file eslint exit 0",
+    "harnessPositiveControls": "51/51 pass",
+    "duplicateOracleProbe": "pre-corrective duplicates FM-C36,FM-C37,FM-C38,FM-C39; post-corrective zero duplicates",
+    "nodeSyntax": "exit 0 on changed harness/mjs surfaces",
+    "composedControlFile": {
+      "bytes": 55902,
+      "crBytes": 0,
+      "nulBytes": 0
+    }
+  },
+  "postCompositionBlobs": {
+    "lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs": "9a34b58d6129d2d142c851c5692016f41016806d",
+    "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs": "f853ab330f2f71674e073fbb24a2dceace085ab8",
+    "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs": "b82d45774f3e48c2c3dd5a2c453e21a8b2d3e850",
+    "lib/phase12-ci-gate-evidence.ts": "e266b22dcea08c1c520391b134fe0a94ff322023",
+    "lib/rc-g24-uat-rollup.ts": "fae089cb7c3e9ab24f8a16a027f796f612eae751",
+    "scripts/assemble-rc-g24-uat-rollup.mjs": "c7a0c3d6c9bc88de725cab8f1fef061314077b68",
+    "scripts/validate-phase12-ci-gate-evidence.ts": "a861e95a41d08918e809694c5922b9fdd2d8a584",
+    "tests/unit/phase12-ci-gate-evidence.test.ts": "d6da16fb025a014feadfeca7d582cd5904b457c6",
+    "tests/unit/rc-g24-uat-rollup.test.ts": "07c2ef2dd3c1f0e8019269e04d22c637c4238c9f"
+  },
+  "fleetStateAbsorbed": {
+    "operatorFeasibility": "security-reviewer feasibility reproduction complete at exact pin on Linux including emitter on repaired posix bytes",
+    "remainingRun2Gate": "fresh independent non-operator verification cycle on final emitter+journal+launcher bytes",
+    "schemaV3Criticality": "generation-time coupling remains; v2.1 bytes cannot be post-hoc transformed if run-2 generates before v3 lands"
+  },
+  "reviewCreditBoundary": "prior exact-byte reviews do not review this fourth patch or WIT-collision semantics; fresh independent non-author review required",
+  "boundaries": [
+    "unlanded evidence-only patch candidate",
+    "does not clear immutable run-1 oversize artifact",
+    "does not decide gzip compaction versus exact-object exception",
+    "does not implement or decide CIG-004 semantics",
+    "does not repair or review posix cmdline emitter gap",
+    "does not unblock run-2 or certify anything"
+  ]
+}
