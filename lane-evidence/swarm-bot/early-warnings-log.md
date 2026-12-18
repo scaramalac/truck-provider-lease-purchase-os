@@ -1297,3 +1297,6 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-18T13:33:14.255Z
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-18T13:12:52.000Z; assignment: CO baseline/provisional report corrections
