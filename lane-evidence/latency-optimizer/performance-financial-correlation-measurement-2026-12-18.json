@@ -1,0 +1,107 @@
+{
+  "artifact": "performance-financial-correlation-measurement-2026-12-18",
+  "summary": {
+    "conclusion": "honest negative — the correlated category lateral is filter-selective, not redundant recomputation; the preaggregation pivot rewrite produces identical root buffer work (exactly 31,791 hits both variants) and statistically indistinguishable exec medians (859.4 vs 871.8ms in the final interleaved session); cost is inherent rolling-12-month aggregation work",
+    "rowEquivalence": {
+      "current": "4f316f38f1d7783e45b85fe687afde0af9bf42f7e6fc187400540a7db7b09e7a",
+      "rewrite": "4f316f38f1d7783e45b85fe687afde0af9bf42f7e6fc187400540a7db7b09e7a",
+      "rowCountCurrent": 30,
+      "rowCountRewrite": 30,
+      "match": true
+    },
+    "finalInterleavedProtocol": {
+      "currentMedianExecMs": 859.369,
+      "rewriteMedianExecMs": 871.765,
+      "currentMedianRootHits": 31791,
+      "rewriteMedianRootHits": 31791,
+      "currentSamples": [
+        1350.167,
+        895.917,
+        844.155,
+        859.369,
+        803.373
+      ],
+      "rewriteSamples": [
+        1239.686,
+        832.075,
+        871.765,
+        998.947,
+        866.254
+      ]
+    },
+    "initialSessionProbe": {
+      "execMs": [
+        317.4,
+        348.357,
+        357.616
+      ],
+      "note": "first-session warm timings were far lower — host noise across sessions is large; only within-session alternating medians are comparable"
+    },
+    "diagnosticCorrection": "loop-multiplied buffer counts in nested-loop plans are NOT evidence of redundant work when the correlated filter is selective; each lateral evaluation reads only its own contractor slice. Correct test: root-level shared hits + alternating interleaved medians"
+  },
+  "fullResults": {
+    "generatedAt": "2026-12-18T12:48:14.000Z",
+    "database": "lpos_latency_settlement_scratch",
+    "actor": "lpos_runtime_management",
+    "organizationId": "80b51c08-1993-4d7c-87ff-dd8698b8eea4",
+    "rowEquivalence": {
+      "current": "4f316f38f1d7783e45b85fe687afde0af9bf42f7e6fc187400540a7db7b09e7a",
+      "rewrite": "4f316f38f1d7783e45b85fe687afde0af9bf42f7e6fc187400540a7db7b09e7a",
+      "rowCountCurrent": 30,
+      "rowCountRewrite": 30,
+      "match": true
+    },
+    "current": {
+      "samples": [
+        {
+          "execMs": 1350.167,
+          "rootHits": 31791
+        },
+        {
+          "execMs": 895.917,
+          "rootHits": 31791
+        },
+        {
+          "execMs": 844.155,
+          "rootHits": 31791
+        },
+        {
+          "execMs": 859.369,
+          "rootHits": 31791
+        },
+        {
+          "execMs": 803.373,
+          "rootHits": 31791
+        }
+      ],
+      "medianExecMs": 859.369,
+      "medianHits": 31791
+    },
+    "rewrite": {
+      "samples": [
+        {
+          "execMs": 1239.686,
+          "rootHits": 31791
+        },
+        {
+          "execMs": 832.075,
+          "rootHits": 31791
+        },
+        {
+          "execMs": 871.765,
+          "rootHits": 31791
+        },
+        {
+          "execMs": 998.947,
+          "rootHits": 31791
+        },
+        {
+          "execMs": 866.254,
+          "rootHits": 31791
+        }
+      ],
+      "medianExecMs": 871.765,
+      "medianHits": 31791
+    }
+  }
+}
