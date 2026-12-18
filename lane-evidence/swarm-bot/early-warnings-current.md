@@ -1,15 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-18T08:56:13.612Z)
+# SWARM BOT early warnings — current (2026-12-18T09:02:31.893Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-18T08:36:00.000Z |
-| warning | cto | idle | 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T08:22:53.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-18T08:35:27.000Z |
-| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T08:33:25.000Z |
-| warning | security-reviewer | idle | 22m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T08:33:58.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-18T08:34:20.000Z |
+| warning | cto | idle | 39m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T08:22:53.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-18T08:42:07.000Z |
+| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-18T08:41:44.000Z |
+| warning | security-reviewer | idle | 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T08:33:58.000Z |
 
 ## Freeze-window warnings
 - **warning** 4325b7e is CTO-adjudicated as adjudicated-mis-targeted-restored: harden generation test fixtures against shared-contractor lifecycle pollution
