@@ -356,3 +356,20 @@ Deadness was independently classified by Code Health (`85006565`) and mechanical
 Bounded validation actually executed at exact post-pin canonical-LF bytes: forward/reverse apply OK; patched/restored target bytes exact; normal typecheck exit 0 with empty output; focused ESLint exit 0 with empty output; focused non-DB Vitest filters passed (`migration filename planning`: 5 passed/11 skipped; `migration CLI directory selection`: 2 passed/14 skipped). This is lane-level next-batch evidence only, not binding/certification evidence. DB-backed migration execution tests, full unit/e2e tests, build, migration-list validation, scanner execution, binding-run steps, and UAT were not executed or claimed.
 
 Because the target is certification-adjacent migration tooling, CR-DC-010 requires migration/tooling-owner review through the future controlled batch channel. It remains a staged patch only.
+
+## Tranche 7 addendum — CR-DC-011 dead classification-confirmation fixture (2026-12-18T11:48Z)
+
+Patch: `cr-dc-011-remove-dead-classification-confirmation-fixture.patch`
+SHA-256: `3c2f2ac12c35047231433f1a58e9b94dfbe1e371018e977fe594fcea31d9ad4b`
+Exact validation base: `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810`
+Validation report: `dead-code-crdc011-validation-2026-12-18.md`, sha256 `30a8c018086b7f576a6fd98c97fc426071c88494f108a9899bf9f4ba778710be`
+
+Removes one zero-reference exported test-fixture helper from `tests/unit/pass-through-correction-test-helper.ts`:
+
+- `createClassificationConfirmationApprovalFixture`
+
+Deadness was independently classified by Code Health (`85006565`) and mechanically reproduced by Code Reaper at current origin: exactly one repository-wide word-boundary occurrence exists, the export declaration. The only direct consumer of the helper module imports the live sibling `createPassThroughCorrectionApprovalFixture` only; all imports and the sibling fixture remain unchanged.
+
+Bounded validation actually executed at exact post-pin canonical-LF bytes: forward/reverse apply OK; patched/restored target bytes exact; normal typecheck exit 0 with empty output; focused ESLint exit 0 with empty output; tsx module-import smoke exit 0 with only the live sibling fixture exported among fixture functions. This is lane-level next-batch evidence only, not binding/certification evidence. DB-backed tests, full unit/e2e tests, build, migration validation, scanner execution, binding-run steps, and UAT were not executed or claimed.
+
+Because the target is a private test-helper module and the removed function is unreferenced, CR-DC-011 is lower production risk than product-surface candidates, but it remains a staged patch only and requires normal controlled-batch review.

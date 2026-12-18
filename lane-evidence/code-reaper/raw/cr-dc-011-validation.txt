@@ -1,0 +1,35 @@
+CR-DC-011 validation in detached exact-pin worktree
+base=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+target=tests/unit/pass-through-correction-test-helper.ts
+patch_sha256=3c2f2ac12c35047231433f1a58e9b94dfbe1e371018e977fe594fcea31d9ad4b
+host=Windows Git Bash; exact input tree materialized canonical-LF with git -c core.autocrlf=false archive
+node_version=v24.15.0
+typescript_version=5.9.3
+eslint_version=9.39.5
+tsx_module_smoke=yes
+original_blob_sha256=ee968460e60b9cd0542770e6a6b9f8fe0eb1612a70d5d326125c9b5f47e7f061
+patched_exact_sha256=8a8e6a0f7f7f31a7a7e4d50ab4f9ffb2c09c65d7bb61b31ee365bbdd1af72bd1
+forward_apply_check=OK
+forward_apply=OK
+patched_file_sha256_observed=8a8e6a0f7f7f31a7a7e4d50ab4f9ffb2c09c65d7bb61b31ee365bbdd1af72bd1
+createClassificationConfirmationApprovalFixture_count_after=0
+diff_check=OK
+tsc_normal_command=node node_modules/typescript/bin/tsc --noEmit --pretty false
+tsc_normal_exit=0
+tsc_normal_output_lines=0
+eslint_command=node node_modules/eslint/bin/eslint.js tests/unit/pass-through-correction-test-helper.ts
+eslint_exit=0
+eslint_output_lines=0
+module_import_smoke_command=node node_modules/tsx/dist/cli.mjs -e import-smoke
+module_import_smoke_exit=0
+module_import_smoke_exports=["createPassThroughCorrectionApprovalFixture","default","module.exports"]
+reverse_apply_check=OK
+reverse_apply=OK
+reverse_restored_sha256=ee968460e60b9cd0542770e6a6b9f8fe0eb1612a70d5d326125c9b5f47e7f061
+reverse_restored_exact=yes
+repo_wide_word_refs_at_origin_createClassificationConfirmationApprovalFixture=1 declaration only
+target_blob_pin_equals_origin=yes
+direct_module_consumer=tests/unit/ancillary-settlement-cycle.test.ts imports only createPassThroughCorrectionApprovalFixture
+db_backed_tests_executed=no
+full_unit_e2e_build_scanner_migration_uat_executed=no
+certification_evidence=no
