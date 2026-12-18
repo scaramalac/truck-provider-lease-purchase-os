@@ -1260,3 +1260,12 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-18T12:38:04.000Z; assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-18T13:06:27.833Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-18T12:43:49.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-18T12:46:10.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-18T12:46:19.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
