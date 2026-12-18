@@ -43,7 +43,7 @@ Lane: code-reaper. Single-table consumption artifact for the future controlled-b
 1. CR-DC-015 requires `npm ci` + build smoke on the batch branch.
 2. CR-DC-018 and CR-DC-019 touch the same file in non-overlapping regions — composition verified one direction plus reverse; apply both before validating either if batched together.
 3. CR-DC-009 must be re-checked against scanner-v7 hardening landing order; if v7 lands first, CR-DC-009 needs regeneration or retirement.
-4. All candidates: provenance is Windows-host lane-level evidence, non-certifying per `f464c08c`. If certification-grade provenance is required, reproduce validations on the canonical-LF/Linux host — the patches are byte-exact against canonical blobs, so reproduction is mechanical.
+4. All candidates: provenance is Windows-host lane-level evidence, non-certifying per `f464c08c`. If certification-grade provenance is required, reproduce validations on the canonical-LF/Linux host — the patches are byte-exact against canonical blobs, so reproduction is mechanical. UPDATE 2026-12-18T19:05Z: CR-DC-004/005/007R/008 have been revalidated under canonical-LF exact-pin provenance (`provenance-upgrade-crdc004-005-007r-008-canonical-lf-revalidation-2026-12-18.md`), closing the CRLF-provenance gap noted in their original artifacts — same results under stricter provenance (tsc 0 empty, ESLint 0 empty both batches, apply/reverse clean, zero residual diff).
 5. Landing order independence: candidates are independent by design (one-safe-pull-at-a-time); no ordering constraint except notes 2–3.
 
 ## Honest boundary
