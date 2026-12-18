@@ -1,0 +1,88 @@
+{
+  "base": {
+    "candidate_sha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "candidate_tree_sha": "44b340e59e16953c88a8c7ae01603b7ad1d71e33",
+    "script_bytes": 3348,
+    "script_file": "scripts/validate-integrated-validation-pack.ts",
+    "script_git_blob_sha1": "9158064acd3830d6155ed97cd2702e78562fa8e9",
+    "script_sha256": "6a5735e3d198266c873dfad3b721786617cdfc212ba28dea397f562d905288ea"
+  },
+  "boundaries": [
+    "candidate proposal only; CI Doctor did not modify scripts/ or tests/ in the committed tree",
+    "product/validation machinery is inside the pin freeze window; route through the next authorized validation-infrastructure/batch channel",
+    "the patch preserves the existing --artifact-root interface rather than renaming it",
+    "apply on Windows with autocrlf=false or git -c core.autocrlf=false apply"
+  ],
+  "defect_closed": {
+    "correct_bundle_root_control": "0 unreadable artifact findings and 0 hash mismatches",
+    "operator_ambiguity": "--artifact-root must be the bundle root containing artifacts/, but the CLI only documented <dir>",
+    "wrong_inner_directory_control": "65 unreadable artifact findings across IV-PROVENANCE/IV-CONTROLS/IV-ARTIFACTS classes"
+  },
+  "lane": "ci-doctor",
+  "patch": {
+    "bytes": 4134,
+    "cr_bytes": 0,
+    "file": "lane-evidence/ci-doctor/ivc-artifact-root-hardening-v1.patch",
+    "files_changed": [
+      "scripts/validate-integrated-validation-pack.ts",
+      "tests/unit/integrated-validation-pack-cli.test.ts"
+    ],
+    "nul_bytes": 0,
+    "sha256": "feab2e61a14fff6074412ba5fc58d798f1776884a323e3eb585eb72f8ed500ae"
+  },
+  "patched_exact_bytes": {
+    "script_bytes": 3775,
+    "script_git_blob_sha1": "6b183ed2ad7b70a5cc1607d92cae99418e989b89",
+    "script_sha256": "abf41a94da727fa4c1d1b29d51dc046c474755c9596ef241e6c98934f2efcecd",
+    "test_bytes": 1787,
+    "test_git_blob_sha1": "4a71fc085631b3ba74fdc543d8574ed548dee0ec",
+    "test_sha256": "997349430277df7144e5bd82e85b91d3b2289841ca3c96e847d8d60314dbc313"
+  },
+  "published_at_utc": "2026-12-18T09:16:00Z",
+  "review_request": "Independent prelanding review requested before any use in certification machinery.",
+  "schema_version": "ci-doctor-ivc-artifact-root-hardening-proposal/v1",
+  "status": "candidate-patch-proposed-not-landed",
+  "subject": "integrated-validation pack validator artifact-root operator-shape hardening",
+  "validation": {
+    "apply_check_exact_pin": {
+      "command": "git -c core.autocrlf=false apply --check ivc-artifact-root-hardening-v1.patch in clean LF exact-pin file tree",
+      "exit_code": 0
+    },
+    "apply_exact_bytes": {
+      "script_sha256": "abf41a94da727fa4c1d1b29d51dc046c474755c9596ef241e6c98934f2efcecd",
+      "test_sha256": "997349430277df7144e5bd82e85b91d3b2289841ca3c96e847d8d60314dbc313"
+    },
+    "eslint": {
+      "command": "eslint scripts/validate-integrated-validation-pack.ts tests/unit/integrated-validation-pack-cli.test.ts",
+      "exit_code": 0
+    },
+    "focused_integrated_validation_tests": {
+      "command": "vitest run tests/unit/integrated-validation-pack-cli.test.ts tests/unit/integrated-validation-collector.test.ts tests/unit/integrated-validation-executors.test.ts tests/unit/integrated-validation-gate.test.ts",
+      "exit_code": 0,
+      "test_files_passed": 4,
+      "tests_passed": 75,
+      "stdout_artifact": {
+        "file": "lane-evidence/ci-doctor/ivc-artifact-root-hardening-focused-tests-2026-12-18.txt",
+        "sha256": "1c868b66152b8cb1a48c93756514363997c422d5da55e964bfb9ca2ab5295450"
+      }
+    },
+    "patched_correct_root_control": {
+      "exit_code": 2,
+      "finding_count": 88,
+      "unreadable_artifact_findings": 0,
+      "artifact_hash_mismatch_findings": 0,
+      "meaning": "correct bundle root still evaluates the rehearsal pack without artifact-readability noise; fail verdict remains doctrinal host/inconclusive failure"
+    },
+    "patched_wrong_root_negative_control": {
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_sha256": "2142f3f5c23c0f9710a147e4b2429694c02c27e488b5ce184f2c5b185d35c20d",
+      "stderr_artifact": "lane-evidence/ci-doctor/ivc-artifact-root-hardening-negative-stderr-2026-12-18.txt",
+      "meaning": "inner artifacts directory fails fast with explicit operator-shape error before evaluation"
+    },
+    "typecheck": {
+      "command": "tsc --noEmit",
+      "exit_code": 0
+    }
+  }
+}
