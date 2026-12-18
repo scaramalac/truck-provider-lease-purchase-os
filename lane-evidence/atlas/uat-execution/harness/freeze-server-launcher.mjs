@@ -80,6 +80,22 @@ let buildId = null;
 try { buildId = fs.readFileSync(path.join(REPO, '.next', 'BUILD_ID'), 'utf8').trim(); } catch { die('.next/BUILD_ID unreadable — production build missing; never spawn an unbuilt server'); }
 
 // ---------- phase 1: negative startup probes, executed live same-run ----------
+// WIT-F3: spawn-env absence is necessary but NOT sufficient — Next production
+// startup statically dotenv-loads the project root AFTER spawn. the exact
+// production-mode loadable set must be absent from the worktree root, else a
+// hidden dotenv file reintroduces controlled credentials behind the launcher's
+// construction. measured before the probes even run — precondition-first: refuse
+// fast, never spend evidence-gathering work on a run that is void by construction.
+const DOTENV_LOADABLE = ['.env', '.env.local', '.env.production', '.env.production.local'];
+const dotenvResidue = DOTENV_LOADABLE.filter((f) => fs.existsSync(path.join(REPO, f)));
+const dotenvResidueEvidence = {};
+for (const f of dotenvResidue) {
+  const st = fs.statSync(path.join(REPO, f));
+  dotenvResidueEvidence[f] = { sizeBytes: st.size, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(REPO, f))).digest('hex') };
+}
+if (dotenvResidue.length > 0) {
+  die(`dotenv-loadable residue present in worktree root: ${dotenvResidue.join(', ')} — Next startup would load these behind the controlled spawn-env, defeating credential absence by construction (WIT-F3). remove the files and re-run; the launcher never spawns into this state`);
+}
 // the pin-tree product probe spawns its own throwaway servers with controlled
 // credentials present and verifies fail-closed startup — this is real probe
 // EXECUTION evidence on the exact-pin build the binding server will run.
@@ -148,6 +164,8 @@ const spawnPresence = {};
 for (const key of CONTROLLED_KEYS) spawnPresence[key] = Object.prototype.hasOwnProperty.call(spawnEnv, key);
 const controlledAbsenceProof = CONTROLLED_KEYS.every((key) => spawnPresence[key] === false);
 
+
+
 // ---------- phase 3: spawn the binding server, machine-recording identity ----------
 console.log(`phase 3: spawning binding server on 127.0.0.1:${port}`);
 const nextBin = path.join(REPO, 'node_modules', 'next', 'dist', 'bin', 'next');
@@ -206,6 +224,13 @@ const artifact = {
     note: 'controlled credential absence is construction-direct evidence for THIS server process — the launcher is its parent and built its environment'
   },
   negativeStartupProbes: negativeProbes,
+  dotenvLoadableAbsenceVerified: {
+    checkedSet: DOTENV_LOADABLE,
+    residueFound: dotenvResidue,
+    residueEvidence: dotenvResidueEvidence,
+    absentAtSpawnTime: dotenvResidue.length === 0,
+    mechanism: 'Next production startup statically dotenv-loads the project root after spawn — absence of the exact loadable set closes the framework-level reintroduction path that spawn-env construction alone cannot cover (WIT-F3)'
+  },
   toolProvenance: { git: gitProvenance, node: process.execPath, nodeVersion: process.version }
 };
 fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });

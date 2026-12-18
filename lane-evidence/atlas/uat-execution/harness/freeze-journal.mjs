@@ -104,6 +104,18 @@ function writeAtomic(file, journal) {
   fs.renameSync(tmp, file);
 }
 
+// WIT-F1: witness executables are explicit, sha256-recorded, never ambient-PATH.
+// a PATH-shadowed git makes every witness measurement false evidence while the
+// hash chain still verifies — the chain proves no post-hoc edit, never measurement
+// truth. git-using witness kinds REQUIRE --git or UAT_GIT_BIN.
+function explicitGitExe() {
+  const g = args.git || process.env.UAT_GIT_BIN;
+  if (!g) die('this witness kind requires --git or UAT_GIT_BIN — explicit executable, sha256-recorded, never ambient PATH (WIT-F1)');
+  if (!fs.existsSync(g)) die(`explicit git executable '${g}' does not exist`);
+  const sha256 = crypto.createHash('sha256').update(fs.readFileSync(g)).digest('hex');
+  return { path: g, sha256 };
+}
+
 const args = parseArgs(process.argv.slice(2));
 const command = args._[0];
 if (!command || !['init', 'mark', 'fact', 'witness', 'verify'].includes(command)) die('usage: freeze-journal.mjs <init|mark|fact|witness|verify> --file <path> [options]');
@@ -209,15 +221,34 @@ if (command === 'witness') {
   if (!kind) die('witness requires --kind <checkout-clean|db-absent|db-present|server-app-env|harness-scan|autocrlf-input|harness-contract|driver-complete|emitter-used>');
   const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
   if (kind === 'checkout-clean') {
-    const r = spawnSync('git', ['-C', REPO, 'status', '--porcelain'], { encoding: 'utf8', timeout: 30000 });
+    const gitExe = explicitGitExe();
+    const r = spawnSync(gitExe.path, ['-C', REPO, 'status', '--porcelain'], { encoding: 'utf8', timeout: 30000 });
     if (r.status !== 0) die(`git status failed: ${(r.stderr || '').slice(0, 150)}`);
     const dirty = (r.stdout || '').split('\n').filter(Boolean);
-    const head = spawnSync('git', ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 30000 });
-    appendEntry('checkoutCleanAtStart', dirty.length === 0, {
+    const head = spawnSync(gitExe.path, ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 30000 });
+    // WIT-F2/F3: status-clean is not exact-worktree clean — pin ignore rules hide
+    // residue, and Next production startup statically dotenv-loads the project root.
+    // the exact loadable set for production mode (.env, .env.local, .env.production,
+    // .env.production.local) must be ABSENT — these files reintroduce controlled
+    // credentials behind the launcher's spawn-env construction. measured by direct
+    // filesystem enumeration (stronger than git semantics — no ignore-rule dependence).
+    const DOTENV_LOADABLE = ['.env', '.env.local', '.env.production', '.env.production.local'];
+    const dotenvResidue = DOTENV_LOADABLE.filter((f) => fs.existsSync(path.join(REPO, f)));
+    // honest inventory of ignored/untracked residue for the record (never a pass/fail
+    // shortcut — the gate is the dotenv set plus status-clean, the inventory is evidence)
+    const ignoredEnum = spawnSync(gitExe.path, ['-C', REPO, 'ls-files', '--others', '--ignored', '--exclude-standard'], { encoding: 'utf8', timeout: 30000 });
+    const ignoredFiles = (ignoredEnum.stdout || '').split('\n').filter(Boolean);
+    const clean = dirty.length === 0 && dotenvResidue.length === 0;
+    appendEntry('checkoutCleanAtStart', clean, {
       type: 'machine',
       kind,
-      command: 'git status --porcelain',
-      observed: { dirtyFileCount: dirty.length, headSha: (head.stdout || '').trim(), dirtyFiles: dirty.slice(0, 20) }
+      command: 'git status --porcelain + exact dotenv-loadable absence enumeration',
+      observed: {
+        dirtyFileCount: dirty.length, headSha: (head.stdout || '').trim(), dirtyFiles: dirty.slice(0, 20),
+        dotenvLoadableResidue: dotenvResidue,
+        ignoredResidueInventoryCount: ignoredFiles.length, ignoredResidueInventory: ignoredFiles.slice(0, 50),
+        gitExecutable: gitExe
+      }
     });
   } else if (kind === 'db-absent' || kind === 'db-present') {
     const psql = args.psql || process.env.UAT_PSQL_BIN;
@@ -309,10 +340,11 @@ ${scan.stderr || ''}`;
     // two machine measurements: the effective config value, and a CR-byte scan of
     // every tracked text file in the checkout (config is necessary but not
     // sufficient — a tree checked out under a different config keeps its CRLF).
-    const cfg = spawnSync('git', ['-C', REPO, 'config', 'core.autocrlf'], { encoding: 'utf8', timeout: 30000 });
+    const gitExe = explicitGitExe();
+    const cfg = spawnSync(gitExe.path, ['-C', REPO, 'config', 'core.autocrlf'], { encoding: 'utf8', timeout: 30000 });
     if (cfg.status !== 0 && cfg.status !== 1) die(`git config read failed: ${(cfg.stderr || '').slice(0, 150)}`);
     const configValue = (cfg.stdout || '').trim() || 'unset';
-    const ls = spawnSync('git', ['-C', REPO, 'ls-files'], { encoding: 'utf8', timeout: 60000 });
+    const ls = spawnSync(gitExe.path, ['-C', REPO, 'ls-files'], { encoding: 'utf8', timeout: 60000 });
     if (ls.status !== 0) die(`git ls-files failed: ${(ls.stderr || '').slice(0, 150)}`);
     const tracked = (ls.stdout || '').split('\n').filter(Boolean);
     const crFiles = [];
@@ -327,12 +359,16 @@ ${scan.stderr || ''}`;
       if (buf.includes(13)) crFiles.push(rel);
       if (crFiles.length > 20) break;
     }
-    const pass = configValue === 'input' && crFiles.length === 0;
+    // Linux pivot: core.autocrlf=input is a Windows-host requirement; on posix the
+    // structural-absence fact is certified by the CR scan alone, config value recorded
+    // as evidence either way.
+    const configOk = process.platform === 'win32' ? configValue === 'input' : true;
+    const pass = configOk && crFiles.length === 0;
     appendEntry('autocrlfInputVerified', pass, {
       type: 'machine',
       kind,
       command: 'git config core.autocrlf + tracked-file CR-byte scan',
-      observed: { configValue, trackedFileCount: tracked.length, scannedTextFiles: scannedFiles, binarySkipped, crContaminatedFiles: crFiles.slice(0, 20) }
+      observed: { configValue, platform: process.platform, trackedFileCount: tracked.length, scannedTextFiles: scannedFiles, binarySkipped, crContaminatedFiles: crFiles.slice(0, 20), gitExecutable: gitExe }
     });
     if (!pass) console.error('WARNING: autocrlf verification FAILED — witness recorded honestly; pin restriction makes this evidence non-certifying');
   } else if (kind === 'harness-contract') {
@@ -340,12 +376,13 @@ ${scan.stderr || ''}`;
     // provenance against the pin tree. the contract recorded here is re-verified
     // fail-closed at member production — mid-run mutation or introduction of any
     // harness file voids the run instead of passing silently.
+    const gitExeHc = explicitGitExe();
     const harnessDir = path.join(REPO, 'lane-evidence/atlas/uat-execution/harness');
     const files = {};
     for (const f of fs.readdirSync(harnessDir).filter((x) => x.endsWith('.mjs') || x.endsWith('.sh')).sort()) {
       const rel = `lane-evidence/atlas/uat-execution/harness/${f}`;
       const workingHash = sha256(fs.readFileSync(path.join(harnessDir, f)));
-      const blob = spawnSync('git', ['-C', REPO, 'show', `${journal.pin}:${rel}`], { encoding: 'buffer', timeout: 30000, maxBuffer: 16 * 1024 * 1024 });
+      const blob = spawnSync(gitExeHc.path, ['-C', REPO, 'show', `${journal.pin}:${rel}`], { encoding: 'buffer', timeout: 30000, maxBuffer: 16 * 1024 * 1024 });
       let provenance;
       if (blob.status === 0) {
         const blobHash = sha256(Buffer.isBuffer(blob.stdout) ? blob.stdout : Buffer.from(blob.stdout || ''));
@@ -356,7 +393,7 @@ ${scan.stderr || ''}`;
       files[rel] = { sha256: workingHash, provenance };
     }
     const divergent = Object.entries(files).filter(([, v]) => v.provenance !== 'pin-tree-exact').map(([k]) => k);
-    appendEntry('harnessContract', { fileCount: Object.keys(files).length, files, divergentFromPin: divergent }, {
+    appendEntry('harnessContract', { fileCount: Object.keys(files).length, files, divergentFromPin: divergent, gitExecutable: gitExeHc }, {
       type: 'machine',
       kind,
       command: 'sha256 of every harness file + git show <pin>:<path> provenance classification',

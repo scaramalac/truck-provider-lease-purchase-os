@@ -651,6 +651,43 @@ control('FM-C35', 'CTO-A3: valid quarantine journal passes disposal validation �
   assert(!/destroyedAt\s*:\s*null/.test(src), 'producer source still carries a null-emitting destroyedAt path');
 });
 
+// ---------- WIT-F1/F2/F3 regression controls (arman witness-git-trust findings) ----------
+
+control('FM-C36', 'WIT-F1: checkout-clean witness refuses to run without explicit --git — ambient PATH never trusted', () => {
+  const JOURNAL = path.join(HARNESS, 'freeze-journal.mjs');
+  const f = path.join(scratch, 'c36.json');
+  buildWitnessedJournal(f, PIN_A);
+  const r = spawnSync(process.execPath, [JOURNAL, 'witness', '--file', f, '--kind', 'checkout-clean'], { encoding: 'utf8', timeout: 30000 });
+  assert(r.status !== 0, 'witness ran without explicit git — ambient fallback alive');
+  assert(/requires --git or UAT_GIT_BIN/.test(r.stderr || ''), `refusal does not name explicit-git doctrine: ${(r.stderr || '').slice(0, 200)}`);
+});
+
+control('FM-C37', 'WIT-F1: autocrlf-input and harness-contract witnesses also refuse ambient git', () => {
+  const JOURNAL = path.join(HARNESS, 'freeze-journal.mjs');
+  for (const kind of ['autocrlf-input', 'harness-contract']) {
+    const f = path.join(scratch, `c37-${kind}.json`);
+    buildWitnessedJournal(f, PIN_A);
+    const r = spawnSync(process.execPath, [JOURNAL, 'witness', '--file', f, '--kind', kind], { encoding: 'utf8', timeout: 30000 });
+    assert(r.status !== 0, `${kind} witness ran without explicit git`);
+    assert(/requires --git or UAT_GIT_BIN/.test(r.stderr || ''), `${kind} refusal wording wrong: ${(r.stderr || '').slice(0, 160)}`);
+  }
+});
+
+control('FM-C38', 'WIT-F1 static: zero ambient-PATH git invocations remain in journal source', () => {
+  const srcJ = fs.readFileSync(path.join(HARNESS, 'freeze-journal.mjs'), 'utf8');
+  assert(!srcJ.includes("spawnSync('git'"), 'ambient git invocation still present in freeze-journal source');
+  assert(/sha256.*readFileSync\(g\)|readFileSync\(g\).*sha256/s.test(srcJ) || /crypto\.createHash\('sha256'\)\.update\(fs\.readFileSync\(g\)\)/.test(srcJ), 'git executable sha256-recording construction missing');
+});
+
+control('FM-C39', 'WIT-F2/F3 static: checkout-clean witness enumerates exact dotenv-loadable absence independent of git ignore semantics', () => {
+  const srcJ = fs.readFileSync(path.join(HARNESS, 'freeze-journal.mjs'), 'utf8');
+  for (const f of ['.env', '.env.local', '.env.production', '.env.production.local']) {
+    assert(srcJ.includes(`'${f}'`), `loadable set member ${f} missing from witness gate`);
+  }
+  assert(/fs\.existsSync\(path\.join\(REPO, f\)\)/.test(srcJ), 'dotenv gate is not direct filesystem enumeration');
+  assert(/dirty\.length === 0 && dotenvResidue\.length === 0/.test(srcJ), 'witness truth value does not conjoin status-clean with dotenv absence');
+});
+
 
 const passed = results.filter((r) => r.pass).length;
 console.log(`\n${passed}/${results.length} controls pass`);

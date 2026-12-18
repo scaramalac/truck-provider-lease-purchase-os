@@ -54,12 +54,14 @@ grep -lP '
 ' lane-evidence/atlas/uat-execution/harness/*.mjs lane-evidence/atlas/uat-execution/harness/*.sh 2>/dev/null && { echo "FATAL: CR bytes in supplemented harness — extraction defect; STOP"; exit 2; }
 # pin the harness contract machine-side — pre-execution, never mid-run:
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
-  --file scratch/freeze-journal.json --kind harness-contract
+  --file scratch/freeze-journal.json --kind harness-contract \
+  --git "$UAT_GIT_BIN"  # WIT-F1: explicit pinned git, sha256-recorded — ambient PATH never trusted for certification witnesses
 # autocrlf machine witness (pin-mandatory restriction): machine-records the
 # effective config AND scans every tracked text file for CR bytes. narrative
 # verification is not evidence — this witness is mandatory.
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
-  --file scratch/freeze-journal.json --kind autocrlf-input
+  --file scratch/freeze-journal.json --kind autocrlf-input \
+  --git "$UAT_GIT_BIN"  # WIT-F1
 # MUST witness true — false means CRLF contamination or wrong config; the run is non-certifying.
 # journal v2 doctrine: single-run artifact, append-only hash-chained entries,
 # immutable keys. a contradicting fact means the run is VOID — never edit;
@@ -127,7 +129,8 @@ grep -qP '\r' package.json && { echo "FATAL: CR bytes in checked-out working tre
 # certification facts are MACHINE-WITNESSED (journal v2, pluto FM-R2): the
 # witness command computes the fact itself; operator entry is refused.
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
-  --file scratch/freeze-journal.json --kind checkout-clean
+  --file scratch/freeze-journal.json --kind checkout-clean \
+  --git "$UAT_GIT_BIN"  # WIT-F1 — witness now also enumerates exact dotenv-loadable absence (WIT-F2/F3)
 # MUST witness true — a false witness means the checkout is dirty; STOP, clean, restart the run.
 ```
 

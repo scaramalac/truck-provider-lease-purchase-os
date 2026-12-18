@@ -88,6 +88,22 @@ control('LA-C7', 'launcher refuses malformed --set-env pairs — key shape valid
   assert(r.status !== 0, 'malformed env key accepted');
   assert(/malformed/.test(r.stderr), `unexpected refusal basis: ${r.stderr.slice(0, 160)}`);
 });
+control('LA-C8', 'WIT-F3 static: dotenv-loadable absence gate present, precondition-ordered before spawn, artifact-recorded', () => {
+  const srcL = fs.readFileSync(LAUNCHER, 'utf8');
+  for (const f of ['.env', '.env.local', '.env.production', '.env.production.local']) {
+    assert(srcL.includes(`'${f}'`), `loadable set member ${f} missing from launcher gate`);
+  }
+  const gateIdx = srcL.indexOf('dotenv-loadable residue present in worktree root');
+  const spawnIdx = srcL.indexOf('const child = spawn(');
+  const probeIdx = srcL.indexOf('negative startup probes EXECUTED') >= 0 ? srcL.indexOf('probeRun = spawnSync') : -1;
+  assert(gateIdx > 0, 'gate refusal text absent');
+  assert(gateIdx < spawnIdx, 'gate is not positioned before the server spawn — residue could reach spawn');
+  assert(probeIdx < 0 || gateIdx < probeIdx, 'gate is not precondition-ordered before the expensive probes');
+  assert(/dotenvLoadableAbsenceVerified/.test(srcL), 'artifact does not record dotenv absence verification');
+  assert(/fs\.existsSync\(path\.join\(REPO, f\)\)/.test(srcL), 'gate is not direct filesystem enumeration (git-ignore-independent)');
+  assert(/never spawns into this state/.test(srcL), 'gate refusal does not carry fail-closed doctrine');
+});
+
 
 const passed = results.filter((r) => r.pass).length;
 console.log(`\n${passed}/${results.length} controls pass`);
