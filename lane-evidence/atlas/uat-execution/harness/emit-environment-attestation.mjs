@@ -314,20 +314,78 @@ if (socketOwnerPid === null) die(`no loopback listener socket exists on ${srv.ho
 if (socketOwnerPid !== srv.pid) {
   die(`listener socket on ${srv.host}:${srv.port} is owned by pid ${socketOwnerPid}, not the launcher-recorded pid ${srv.pid} — exact-identity binding refused: readiness would come from a different process than the one whose environment is attested (SL-G1/V3-F1)`);
 }
-// corroborating command line of the socket owner — measured live for the exact process
-const liveCmdline = process.platform === 'win32'
-  ? (psQuery(`(Get-CimInstance Win32_Process -Filter "ProcessId=${socketOwnerPid}").CommandLine`) || '')
-  : (() => { try { return fs.readFileSync(`/proc/${socketOwnerPid}/cmdline`, 'utf8').replace(/\0/g, ' ').trim(); } catch { return ''; } })();
-if (!liveCmdline) die(`socket-owning pid ${socketOwnerPid} command line unreadable — corroboration incomplete, fail closed`);
-const cmdTokens = liveCmdline.split(/\s+/);
-const portFlagIndex = cmdTokens.findIndex((t) => t === '--port' || t === '-p');
-const portTokenBinds = portFlagIndex >= 0 && cmdTokens[portFlagIndex + 1] === String(srv.port);
-const hostnameBinds = cmdTokens.some((t, i) => (t === '--hostname' || t === '-H') && /^127\.0\.0\.1$|^localhost$|^\[::1\]$/.test(cmdTokens[i + 1] || ''));
-if (!liveCmdline.includes('next') || !portTokenBinds) {
-  die(`socket-owning pid ${socketOwnerPid} command line is not the next start server binding --port ${srv.port} — process identity mismatch refused`);
-}
-if (!hostnameBinds) {
-  die(`socket-owning pid ${socketOwnerPid} command line carries no explicit loopback --hostname token — wildcard/external listener surfaces never certify (SL-G repair 2)`);
+// corroborating process identity of the socket owner — measured live for the exact process.
+// POSIX-CMDLINE-GAP (security-reviewer live repro): the next production server self-renames
+// its process title at startup ('next-server (vX)'), destroying the original argv memory —
+// /proc/pid/cmdline post-rename carries no port/hostname tokens, forever. the posix
+// corroboration therefore uses measurements the self-rename CANNOT destroy, and they are
+// strictly stronger than cmdline tokens for what this attestation certifies:
+//   1. /proc/pid/exe — exact equality with the launcher-recorded node executable binds
+//      executable identity of the live process
+//   2. /proc/pid/environ — the exec-time environment is a SEPARATE memory region the title
+//      rewrite does not touch. verifying it directly measures the certification property
+//      itself on the live process: controlled keys absent AT RUNTIME (stronger than
+//      construction-time evidence), plus positive launcher-construction markers.
+// win32 keeps Win32_Process.CommandLine corroboration (windows has no self-rename class).
+let processIdentityEvidence;
+let liveCmdline = '';
+if (process.platform === 'win32') {
+  liveCmdline = psQuery(`(Get-CimInstance Win32_Process -Filter "ProcessId=${socketOwnerPid}").CommandLine`) || '';
+  if (!liveCmdline) die(`socket-owning pid ${socketOwnerPid} command line unreadable — corroboration incomplete, fail closed`);
+  const cmdTokens = liveCmdline.split(/\s+/);
+  const portFlagIndex = cmdTokens.findIndex((t) => t === '--port' || t === '-p');
+  const portTokenBinds = portFlagIndex >= 0 && cmdTokens[portFlagIndex + 1] === String(srv.port);
+  const hostnameBinds = cmdTokens.some((t, i) => (t === '--hostname' || t === '-H') && /^127\.0\.0\.1$|^localhost$|^\[::1\]$/.test(cmdTokens[i + 1] || ''));
+  if (!liveCmdline.includes('next') || !portTokenBinds) {
+    die(`socket-owning pid ${socketOwnerPid} command line is not the next start server binding --port ${srv.port} — process identity mismatch refused`);
+  }
+  if (!hostnameBinds) {
+    die(`socket-owning pid ${socketOwnerPid} command line carries no explicit loopback --hostname token — wildcard/external listener surfaces never certify (SL-G repair 2)`);
+  }
+  processIdentityEvidence = { method: 'win32-cmdline-corroboration', portTokenBinds, hostnameBinds };
+} else {
+  // posix: exe-link + exec-time-environ corroboration (self-rename-immune by construction)
+  let exeTarget;
+  try { exeTarget = fs.readlinkSync(`/proc/${socketOwnerPid}/exe`); } catch { die(`socket-owning pid ${socketOwnerPid} /proc exe link unreadable — corroboration incomplete, fail closed`); }
+  const expectedNode = launcher.toolProvenance && launcher.toolProvenance.node;
+  if (!expectedNode) die('launcher artifact carries no toolProvenance.node — posix exe-link corroboration has no provenance anchor, refused');
+  if (exeTarget !== expectedNode) {
+    die(`socket-owning pid ${socketOwnerPid} executable '${exeTarget}' is not the launcher-recorded node '${expectedNode}' — process executable identity mismatch refused`);
+  }
+  let environRaw;
+  try { environRaw = fs.readFileSync(`/proc/${socketOwnerPid}/environ`); } catch { die(`socket-owning pid ${socketOwnerPid} /proc environ unreadable — runtime controlled-absence unmeasurable, fail closed`); }
+  const envPairs = {};
+  for (const e of environRaw.toString('utf8').split('\0').filter(Boolean)) {
+    const eq = e.indexOf('=');
+    if (eq > 0) envPairs[e.slice(0, eq)] = e.slice(eq + 1);
+  }
+  // controlled keys: the names come from the launcher artifact's own presence map —
+  // measurement anchored in recorded construction, never a hardcoded list here.
+  const controlledNames = Object.keys((launcher.spawnEnvironmentEvidence && launcher.spawnEnvironmentEvidence.controlledKeysPresentInSpawnEnv) || {});
+  if (controlledNames.length === 0) die('launcher artifact carries no controlled-keys presence map — runtime absence verification unanchored, refused');
+  const controlledPresentLive = controlledNames.filter((k) => Object.prototype.hasOwnProperty.call(envPairs, k));
+  if (controlledPresentLive.length > 0) {
+    die(`controlled keys present in the LIVE process environment: ${controlledPresentLive.join(', ')} — runtime measurement contradicts controlled absence, refused unconditionally`);
+  }
+  if (envPairs.NEXT_TELEMETRY_DISABLED !== '1') {
+    die('live process environ lacks NEXT_TELEMETRY_DISABLED=1 — the launcher-construction positive marker is absent; this process environment was not built by the launcher, refused');
+  }
+  const setEnvKeys = (launcher.spawnEnvironmentEvidence && launcher.spawnEnvironmentEvidence.operatorSetEnvKeys) || [];
+  const missingSetEnv = setEnvKeys.filter((k) => !Object.prototype.hasOwnProperty.call(envPairs, k));
+  if (missingSetEnv.length > 0) {
+    die(`live process environ missing launcher-recorded set-env keys: ${missingSetEnv.join(', ')} — environment continuity with the launcher construction broken, refused`);
+  }
+  let comm = '';
+  try { comm = fs.readFileSync(`/proc/${socketOwnerPid}/comm`, 'utf8').trim(); } catch { /* informational only */ }
+  processIdentityEvidence = {
+    method: 'posix-exe-environ-corroboration',
+    exeLinkBindsLauncherNode: true,
+    controlledKeysAbsentInLiveProcess: true,
+    telemetryMarkerPresent: true,
+    operatorSetEnvKeysPresentLive: setEnvKeys,
+    commObserved: comm,
+    note: 'environ content never recorded — presence/absence booleans only; the self-rename cannot touch the exec-time environ region'
+  };
 }
 // residual-2: path-boundary-aware checkout anchor — prefix lookalikes refuse
 // (C:\evidence-copy must not anchor C:\evidence)
@@ -338,20 +396,36 @@ if (!hostnameBinds) {
 // class the Linux pivot eliminated. comparison case-sensitivity follows the platform.
 const caseSensitive = process.platform !== 'win32';
 const normalize = (s) => (caseSensitive ? s : s.toLowerCase());
-const repoVariants = [REPO.replace(/\//g, '\\'), REPO.replace(/\\/g, '/')].map((r) => normalize(r).replace(/[\\/]+$/, ''));
-const cmdNorm = normalize(liveCmdline);
-const anchored = repoVariants.some((rv) => {
-  let idx = cmdNorm.indexOf(rv);
-  while (idx !== -1) {
-    const after = cmdNorm.charAt(idx + rv.length);
-    if (after === '' || after === '\\' || after === '/' || after === '"' || after === "'" || after === ' ') return true;
-    idx = cmdNorm.indexOf(rv, idx + 1);
-  }
-  return false;
-});
-if (!anchored) {
-  die(`socket-owning pid ${socketOwnerPid} command line is not anchored to this checkout — cross-checkout server surfaces never certify`);
+let anchored;
+let checkoutAnchorMethod;
+if (process.platform === 'win32') {
+  const repoVariants = [REPO.replace(/\//g, '\\'), REPO.replace(/\\/g, '/')].map((r) => normalize(r).replace(/[\\/]+$/, ''));
+  const cmdNorm = normalize(liveCmdline);
+  anchored = repoVariants.some((rv) => {
+    let idx = cmdNorm.indexOf(rv);
+    while (idx !== -1) {
+      const after = cmdNorm.charAt(idx + rv.length);
+      if (after === '' || after === '\\' || after === '/' || after === '"' || after === "'" || after === ' ') return true;
+      idx = cmdNorm.indexOf(rv, idx + 1);
+    }
+    return false;
+  });
+  checkoutAnchorMethod = 'win32-cmdline-path-anchor';
+} else {
+  // posix: cmdline anchoring is impossible post-self-rename — but the launcher spawns
+  // with cwd=REPO and next-server never chdirs. /proc/pid/cwd exact equality is the
+  // stronger measurement: exact path identity, no substring/boundary reasoning at all.
+  let cwdTarget;
+  try { cwdTarget = fs.readlinkSync(`/proc/${socketOwnerPid}/cwd`); } catch { die(`socket-owning pid ${socketOwnerPid} /proc cwd link unreadable — checkout anchoring unmeasurable, fail closed`); }
+  const repoNorm = normalize(REPO).replace(/[\\/]+$/, '');
+  anchored = normalize(cwdTarget).replace(/[\\/]+$/, '') === repoNorm;
+  checkoutAnchorMethod = 'posix-cwd-exact-equality';
+  if (!anchored) processIdentityEvidence.cwdObserved = cwdTarget;
 }
+if (!anchored) {
+  die(`socket-owning pid ${socketOwnerPid} is not anchored to this checkout (${checkoutAnchorMethod}) — cross-checkout server surfaces never certify`);
+}
+processIdentityEvidence.checkoutAnchorMethod = checkoutAnchorMethod;
 
 // residual-3: process creation-time binding — a pid is not a durable identity
 // across exit/reuse. the socket owner's creation time must not predate the
@@ -420,8 +494,7 @@ const artifact = {
     socketOwnershipBinding: 'listener socket owned by exactly the launcher-recorded pid — measured via explicit inspection executables; no family relaxation exists',
     exactPidEquality: true,
     socketOwnerCreationTime: socketOwnerCreationVerified,
-    liveCommandLineBindsPort: true,
-    loopbackHostnameTokenPresent: true,
+    processIdentityEvidence,
     checkoutAnchored: true,
     verifiedAt: new Date().toISOString()
   },

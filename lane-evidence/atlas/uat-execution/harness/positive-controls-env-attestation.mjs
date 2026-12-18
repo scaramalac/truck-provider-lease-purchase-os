@@ -533,6 +533,37 @@ control('EA-C28', 'PX-F4: checkout anchoring case-sensitivity follows platform s
   assert(winNorm('C:/BUILD') === winNorm('c:/build'), 'win32 normalization must case-fold — filesystem semantics incorrect');
 });
 
+control('EA-C29', 'POSIX-CMDLINE-GAP: posix identity corroboration is self-rename-immune — exe-link + environ, never cmdline tokens', () => {
+  const srcText = fs.readFileSync(EMITTER, 'utf8');
+  // 1. posix branch must exist and use /proc exe + environ
+  assert(/readlinkSync\(`\/proc\/\$\{socketOwnerPid\}\/exe`\)/.test(srcText), 'posix exe-link measurement absent');
+  assert(/readFileSync\(`\/proc\/\$\{socketOwnerPid\}\/environ`\)/.test(srcText), 'posix environ measurement absent');
+  // 2. exe equality with launcher-recorded node enforced exactly
+  assert(/exeTarget !== expectedNode/.test(srcText), 'exe-link exact equality with launcher node provenance absent');
+  // 3. controlled absence verified against the LIVE process environ, names anchored in the launcher artifact
+  assert(/controlledKeysPresentInSpawnEnv/.test(srcText) && /controlledPresentLive/.test(srcText), 'runtime controlled-absence verification absent');
+  assert(/controlled keys present in the LIVE process environment/.test(srcText), 'live-presence refusal wording absent');
+  // 4. positive construction markers enforced
+  assert(/NEXT_TELEMETRY_DISABLED !== '1'/.test(srcText), 'telemetry-marker positive enforcement absent');
+  assert(/missingSetEnv/.test(srcText), 'set-env continuity verification absent');
+  // 5. cmdline token parsing must be win32-scoped only — the posix branch must not depend on it
+  const posixBranch = srcText.slice(srcText.indexOf('posix-exe-environ-corroboration'));
+  const posixBranchBody = posixBranch.slice(0, posixBranch.indexOf('residual-2'));
+  assert(!/portTokenBinds|hostnameBinds/.test(posixBranchBody.replace('posix-exe-environ-corroboration', '')), 'posix branch still depends on cmdline tokens — self-rename gap open');
+  // 6. win32 branch keeps cmdline corroboration (no regression on the windows path)
+  assert(srcText.includes('win32-cmdline-corroboration'), 'win32 corroboration method missing');
+  // 7. artifact carries the identity evidence structure
+  assert(/processIdentityEvidence,/.test(srcText), 'artifact does not record processIdentityEvidence');
+  // 8. secrets discipline: environ content never recorded wholesale
+  assert(/environ content never recorded/.test(srcText), 'secrets-discipline note absent — verify environ values are never emitted');
+  // 9. posix checkout anchoring is cwd exact-equality, not cmdline substring
+  assert(/readlinkSync\(`\/proc\/\$\{socketOwnerPid\}\/cwd`\)/.test(srcText), 'posix cwd measurement absent');
+  assert(/posix-cwd-exact-equality/.test(srcText), 'cwd exact-equality method absent');
+  // 10. liveCmdline hoisted but only consumed in win32 paths
+  const posixAnchor = srcText.slice(srcText.indexOf('posix: cmdline anchoring is impossible'), srcText.indexOf('residual-3'));
+  assert(!/liveCmdline/.test(posixAnchor), 'posix anchoring depends on liveCmdline — self-rename gap open');
+});
+
 const passed = results.filter((r) => r.pass).length;
 console.log(`\n${passed}/${results.length} controls pass`);
 process.exit(passed === results.length ? 0 : 1);
