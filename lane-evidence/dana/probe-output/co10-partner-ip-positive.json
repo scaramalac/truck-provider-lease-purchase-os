@@ -1,0 +1,78 @@
+{
+  "generatedUtc": "2026-12-18T11:04:51.325Z",
+  "gitHead": "a1182e1e9f55e8d1d645cea13d7f1e0d05b6cb90",
+  "scope": "pure/static-source positive CO10 controls: legal execution boundary, deterministic applicability, artifact substitution detection, planning/governance boundary assertions, and organization-selection source primitives; no DB/RLS/browser/live tenant behavior certified",
+  "positiveControls": {
+    "legalExecutionBoundary": {
+      "exactly49Documents": true,
+      "allExecutionApprovalNotApproved": true,
+      "allAttorneyApprovalPending": true,
+      "allCounselReviewBlocking": true,
+      "privacyDisclosureGapExplicitBlocking": true,
+      "electronicCommunicationConsentGapExplicitBlocking": true,
+      "electronicSignatureConsentGapExplicitBlocking": true,
+      "validDraftOnlyManifestAccepted": true,
+      "executableMutationDetected": true,
+      "signatureAllowedMutationDetected": true,
+      "attorneyWaiverMutationDetected": true,
+      "approvalStatusMutationDetected": true,
+      "pass": true
+    },
+    "deterministicApplicabilityAndExecutionBlocks": {
+      "activationBlockedForCompleteFacts": true,
+      "workflowBlockersIncludePrivacyAndEsign": true,
+      "everyRequiredDocumentExecutionBlocked": true,
+      "everyRequiredDocumentCounselBlocked": true,
+      "deterministicHashStable": true,
+      "authoritativeFactChangesHash": true,
+      "missingFactsAwaitingInformation": true,
+      "missingFactsBlockActivation": true,
+      "contradictoryEquipmentFactsDoNotBypass": true,
+      "pass": true
+    },
+    "legalArtifactIntegrity": {
+      "exactSourceAccepted": true,
+      "financialMutationDetected": true,
+      "conflictingWaiverDetected": true,
+      "validZipAccepted": true,
+      "substitutedMemberDetected": true,
+      "missingMembersDetected": true,
+      "pass": true
+    },
+    "governanceBoundaryDocumentation": {
+      "phase18ExplicitlyPlanningOnly": true,
+      "phase18CommercializationNotAuthorized": true,
+      "phase18SchemaTenantButSingleCarrier": true,
+      "phase18CrossTenantAggregatesProhibitedSingleCarrier": true,
+      "phase18LegalPackageNotLicensableWithoutCounsel": true,
+      "phase18IndependentTenantIsolationRequired": true,
+      "phase19TenantIsolationAdversarialTaxonomyPresent": true,
+      "phase19SyntheticOnlyBoundaryPresent": true,
+      "counselMatrixEveryDocumentExecutionBlocked": true,
+      "counselMatrixNotLegalAdviceBoundary": true,
+      "pass": true
+    },
+    "tenantBoundarySourcePrimitives": {
+      "explicitTenantBoundaryUi": true,
+      "selectionCallsGovernedFunction": true,
+      "accessContextUsesSelectedOrganization": true,
+      "managementRequiresOrganizationContext": true,
+      "membershipGateInMigration": true,
+      "forcedRlsControlPlane": true,
+      "pass": true
+    }
+  },
+  "observations": {
+    "interpretationBoundary": "These controls verify strong adjacent execution-blocking, artifact-integrity, planning-boundary, and organization-selection machinery. They do not prove CO10 commercial tenant entitlement, tenant deletion, provider revocation, cross-company IP governance, two-tenant acceptance, or exact-release security execution.",
+    "exactCo10AcceptanceObjectsNotCertifiedHere": [
+      "signed historical contract reproducibility after draft policy changes",
+      "two tenants with same load number and separate ledgers across APIs/jobs/caches/exports/AI retrieval",
+      "feature flag off denies transaction route server-side",
+      "tenant deletion and provider revoke stop future access",
+      "commercial intelligence-only customer cannot post settlement or escrow",
+      "commercial capability/entitlement matrix and cross-company IP register",
+      "exact-release security/quality addendum test execution"
+    ]
+  },
+  "pass": true
+}
