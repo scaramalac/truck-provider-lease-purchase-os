@@ -1,0 +1,1296 @@
+{
+  "generatedUtc": "2026-12-18T16:13:56.758Z",
+  "gitHead": "95deb4336e687888f859d17b9c98a1d4fb64ad31",
+  "limitation": "static literal/regex scan on a Windows development host only; zero-hit canonical vocabulary is an evidence gap, not proof that no differently named capability exists; docs hits are design/plan evidence, not executed implementation evidence; adjacent approval/integration hits are generic substrate, not CO16 autonomous runtime; DB/live/browser/provider behavior not executed; non-certifying under the CTO Linux pivot",
+  "scanned": {
+    "implementationFileCount": 805,
+    "implementationCooccurrenceFileCount": 804,
+    "legalPackageAggregateExcludedFromCooccurrence": true,
+    "codeFileCount": 687,
+    "legalPackageTextAssetCount": 118,
+    "docsFileCount": 93
+  },
+  "co16AcceptanceNeedleHitCounts": {
+    "implementation": {
+      "L0 observe": 0,
+      "L1 notify": 0,
+      "L2 recommend/draft": 0,
+      "L3 approve-and-execute": 0,
+      "L4 preauthorized bounded low-risk execution": 0,
+      "canonical versioned recipe registry": 0,
+      "recipe registry": 0,
+      "recipe_registry": 0,
+      "per-action allowlist": 0,
+      "approval bound to exact tenant/entity/action payload digest": 0,
+      "durable state machine": 0,
+      "detected → evaluated": 0,
+      "approval pending": 0,
+      "queued → executing": 0,
+      "verified/failed/unknown": 0,
+      "reconciled → outcome measured": 0,
+      "immutable execution attempt": 0,
+      "separate business effect ID and stable idempotency key": 0,
+      "transactional outbox": 0,
+      "worker leases": 0,
+      "unknown external result": 0,
+      "manual reconciliation, never blindly retry": 0,
+      "dry run does not mutate": 0,
+      "provider receipt": 0,
+      "read-back where supported": 0,
+      "approved compensation plan": 0,
+      "irreversible actions are not eligible": 0,
+      "organization and recipe kill switch": 0,
+      "revoke credentials": 0,
+      "stop queued work": 0,
+      "mock/csv/sandbox/live capability states": 0,
+      "crash-after-send": 0,
+      "changed approvals": 0,
+      "unsupported provider": 0,
+      "invoice duplicate": 0,
+      "blocked financial writes": 0,
+      "no generic AI tool access": 0,
+      "executable user scripts": 0,
+      "arbitrary network destinations": 0,
+      "entitlement grants recipe availability": 0,
+      "never authorization": 0,
+      "Autonomous Control/Risk": 0,
+      "scoped analytical/internal actions": 0,
+      "narrow approved adapters": 0,
+      "no live write-back": 0,
+      "execution-blocked unless separately approved": 0
+    },
+    "docs": {
+      "L0 observe": 0,
+      "L1 notify": 0,
+      "L2 recommend/draft": 0,
+      "L3 approve-and-execute": 0,
+      "L4 preauthorized bounded low-risk execution": 0,
+      "canonical versioned recipe registry": 0,
+      "recipe registry": 0,
+      "recipe_registry": 0,
+      "per-action allowlist": 0,
+      "approval bound to exact tenant/entity/action payload digest": 0,
+      "durable state machine": 0,
+      "detected → evaluated": 0,
+      "approval pending": 4,
+      "queued → executing": 0,
+      "verified/failed/unknown": 0,
+      "reconciled → outcome measured": 0,
+      "immutable execution attempt": 0,
+      "separate business effect ID and stable idempotency key": 0,
+      "transactional outbox": 0,
+      "worker leases": 0,
+      "unknown external result": 0,
+      "manual reconciliation, never blindly retry": 0,
+      "dry run does not mutate": 0,
+      "provider receipt": 0,
+      "read-back where supported": 0,
+      "approved compensation plan": 0,
+      "irreversible actions are not eligible": 0,
+      "organization and recipe kill switch": 0,
+      "revoke credentials": 0,
+      "stop queued work": 0,
+      "mock/csv/sandbox/live capability states": 0,
+      "crash-after-send": 0,
+      "changed approvals": 0,
+      "unsupported provider": 0,
+      "invoice duplicate": 0,
+      "blocked financial writes": 0,
+      "no generic AI tool access": 0,
+      "executable user scripts": 0,
+      "arbitrary network destinations": 0,
+      "entitlement grants recipe availability": 0,
+      "never authorization": 0,
+      "Autonomous Control/Risk": 0,
+      "scoped analytical/internal actions": 0,
+      "narrow approved adapters": 0,
+      "no live write-back": 1,
+      "execution-blocked unless separately approved": 0
+    }
+  },
+  "co16AcceptanceNeedleHitFiles": {
+    "implementation": {
+      "L0 observe": [],
+      "L1 notify": [],
+      "L2 recommend/draft": [],
+      "L3 approve-and-execute": [],
+      "L4 preauthorized bounded low-risk execution": [],
+      "canonical versioned recipe registry": [],
+      "recipe registry": [],
+      "recipe_registry": [],
+      "per-action allowlist": [],
+      "approval bound to exact tenant/entity/action payload digest": [],
+      "durable state machine": [],
+      "detected → evaluated": [],
+      "approval pending": [],
+      "queued → executing": [],
+      "verified/failed/unknown": [],
+      "reconciled → outcome measured": [],
+      "immutable execution attempt": [],
+      "separate business effect ID and stable idempotency key": [],
+      "transactional outbox": [],
+      "worker leases": [],
+      "unknown external result": [],
+      "manual reconciliation, never blindly retry": [],
+      "dry run does not mutate": [],
+      "provider receipt": [],
+      "read-back where supported": [],
+      "approved compensation plan": [],
+      "irreversible actions are not eligible": [],
+      "organization and recipe kill switch": [],
+      "revoke credentials": [],
+      "stop queued work": [],
+      "mock/csv/sandbox/live capability states": [],
+      "crash-after-send": [],
+      "changed approvals": [],
+      "unsupported provider": [],
+      "invoice duplicate": [],
+      "blocked financial writes": [],
+      "no generic AI tool access": [],
+      "executable user scripts": [],
+      "arbitrary network destinations": [],
+      "entitlement grants recipe availability": [],
+      "never authorization": [],
+      "Autonomous Control/Risk": [],
+      "scoped analytical/internal actions": [],
+      "narrow approved adapters": [],
+      "no live write-back": [],
+      "execution-blocked unless separately approved": []
+    },
+    "docs": {
+      "L0 observe": [],
+      "L1 notify": [],
+      "L2 recommend/draft": [],
+      "L3 approve-and-execute": [],
+      "L4 preauthorized bounded low-risk execution": [],
+      "canonical versioned recipe registry": [],
+      "recipe registry": [],
+      "recipe_registry": [],
+      "per-action allowlist": [],
+      "approval bound to exact tenant/entity/action payload digest": [],
+      "durable state machine": [],
+      "detected → evaluated": [],
+      "approval pending": [
+        "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "docs/PRODUCTION_READINESS.md",
+        "docs/REQUIREMENTS_TRACEABILITY.md"
+      ],
+      "queued → executing": [],
+      "verified/failed/unknown": [],
+      "reconciled → outcome measured": [],
+      "immutable execution attempt": [],
+      "separate business effect ID and stable idempotency key": [],
+      "transactional outbox": [],
+      "worker leases": [],
+      "unknown external result": [],
+      "manual reconciliation, never blindly retry": [],
+      "dry run does not mutate": [],
+      "provider receipt": [],
+      "read-back where supported": [],
+      "approved compensation plan": [],
+      "irreversible actions are not eligible": [],
+      "organization and recipe kill switch": [],
+      "revoke credentials": [],
+      "stop queued work": [],
+      "mock/csv/sandbox/live capability states": [],
+      "crash-after-send": [],
+      "changed approvals": [],
+      "unsupported provider": [],
+      "invoice duplicate": [],
+      "blocked financial writes": [],
+      "no generic AI tool access": [],
+      "executable user scripts": [],
+      "arbitrary network destinations": [],
+      "entitlement grants recipe availability": [],
+      "never authorization": [],
+      "Autonomous Control/Risk": [],
+      "scoped analytical/internal actions": [],
+      "narrow approved adapters": [],
+      "no live write-back": [
+        "docs/SECURITY_ASSESSMENT.md"
+      ],
+      "execution-blocked unless separately approved": []
+    }
+  },
+  "adjacentControlNeedleHitCounts": {
+    "implementation": {
+      "sha256Canonical": 11,
+      "integrationRequestFingerprint": 1,
+      "executeIdempotentIntegrationOperation": 4,
+      "InMemoryIntegrationIdempotencyStore": 4,
+      "runExclusive": 1,
+      "integration idempotency key conflict": 1,
+      "retryable_failure": 7,
+      "permanent_failure": 7,
+      "executeIntegrationOperationWithRetry": 3,
+      "integrationRetryDelayMs": 3,
+      "retryOwnership": 3,
+      "mockOnly: true": 3,
+      "productionActivated: false": 3,
+      "productionWritebackEnabled: false": 4,
+      "production_activation_disabled": 1,
+      "operation_unsupported": 2,
+      "externalRecordId": 17,
+      "revisionIdentifier": 13,
+      "payloadHash": 14,
+      "controlTotals": 12,
+      "never writes legal or signature state": 1,
+      "never auto-applied": 3,
+      "approval_events": 59,
+      "evidence_references": 64,
+      "approval lifecycle requires a prepared or submitted event first": 2,
+      "approval decision requires independent review first": 2,
+      "posting or verification requires approval first": 2,
+      "requires an actor distinct from the preparer": 18,
+      "high-impact approval requires typed evidence": 19,
+      "approval.event_duplicate_retry": 1,
+      "approval.event_idempotency_conflict": 1,
+      "prevent_update_delete": 27,
+      "enable row level security": 34,
+      "force row level security": 33,
+      "typed evidence hash does not match the referenced document": 12,
+      "quarantined or suspicious documents cannot satisfy typed evidence": 1,
+      "mock integration adapters are restricted to synthetic development fixtures": 1
+    },
+    "docs": {
+      "scoped analytical/internal actions": 0,
+      "narrow approved adapters": 0,
+      "no live write-back": 1,
+      "execution-blocked unless separately approved": 0
+    }
+  },
+  "adjacentControlNeedleHitFiles": {
+    "implementation": {
+      "sha256Canonical": [
+        "lib/actions/settlements.ts",
+        "lib/ancillary/terms.ts",
+        "lib/canonical-json.ts",
+        "lib/evidence/approval-primitives.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/idempotency.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/canonical-json.test.ts",
+        "tests/unit/purchase-credit-rr061.test.ts",
+        "tests/unit/rob-portal-write-gate.test.ts",
+        "tests/unit/settlement-tractor-payment-linkage.test.ts"
+      ],
+      "integrationRequestFingerprint": [
+        "lib/integrations/idempotency.ts"
+      ],
+      "executeIdempotentIntegrationOperation": [
+        "lib/integrations/contract-runner.ts",
+        "lib/integrations/idempotency.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "InMemoryIntegrationIdempotencyStore": [
+        "lib/integrations/contract-runner.ts",
+        "lib/integrations/idempotency.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "runExclusive": [
+        "lib/integrations/idempotency.ts"
+      ],
+      "integration idempotency key conflict": [
+        "lib/integrations/idempotency.ts"
+      ],
+      "retryable_failure": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/idempotency.ts",
+        "lib/integrations/retry-executor.ts",
+        "lib/integrations/retry.ts",
+        "tests/unit/integration-contract-runner.test.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "permanent_failure": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/accounting-journal-export-reconciliation.test.ts",
+        "tests/unit/eld-gps-reconciliation-edge-cases.test.ts",
+        "tests/unit/integration-contract-runner.test.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "executeIntegrationOperationWithRetry": [
+        "lib/integrations/contract-runner.ts",
+        "lib/integrations/retry-executor.ts",
+        "tests/unit/integration-contract-runner.test.ts"
+      ],
+      "integrationRetryDelayMs": [
+        "lib/integrations/retry-executor.ts",
+        "lib/integrations/retry.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "retryOwnership": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "mockOnly: true": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "productionActivated: false": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "productionWritebackEnabled: false": [
+        "lib/actions/integrations.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "production_activation_disabled": [
+        "lib/integrations/contracts.ts"
+      ],
+      "operation_unsupported": [
+        "lib/integrations/contracts.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "externalRecordId": [
+        "app/(authenticated)/settlements/page.tsx",
+        "lib/actions/settlements.ts",
+        "lib/integrations/contract-runner.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/csv.ts",
+        "lib/integrations/datatruck-import.ts",
+        "lib/integrations/eld-gps-reference-mapping.ts",
+        "lib/integrations/mock-providers.ts",
+        "scripts/fixtures/phase14-integration-providers.json",
+        "scripts/performance-seed.ts",
+        "tests/e2e/settlement-escrow.spec.ts",
+        "tests/unit/accounting-journal-export-reconciliation.test.ts",
+        "tests/unit/eld-gps-reconciliation-edge-cases.test.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/integration-reconciliation-edge-cases.test.ts",
+        "tests/unit/rob-validation-guards-2.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "revisionIdentifier": [
+        "lib/evidence/approval-primitives.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/csv.ts",
+        "lib/integrations/datatruck-import.ts",
+        "lib/integrations/eld-gps-reference-mapping.ts",
+        "lib/integrations/mock-providers.ts",
+        "scripts/fixtures/phase14-integration-providers.json",
+        "scripts/simulate-lifecycle.ts",
+        "tests/unit/accounting-journal-export-reconciliation.test.ts",
+        "tests/unit/eld-gps-reconciliation-edge-cases.test.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/integration-reconciliation-edge-cases.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "payloadHash": [
+        "lib/actions/lifecycle.ts",
+        "lib/contracts/generation.ts",
+        "lib/evidence/approval-primitives.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/csv.ts",
+        "lib/integrations/datatruck-import.ts",
+        "lib/integrations/mock-providers.ts",
+        "lib/legal-workflow/signature-provider.ts",
+        "lib/legal-workflow/signature-service.ts",
+        "lib/performance/engine.ts",
+        "lib/performance/ingestion.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/performance-scoring.test.ts",
+        "tests/unit/signature-provider.test.ts"
+      ],
+      "controlTotals": [
+        "lib/integrations/contract-runner.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/csv.ts",
+        "lib/integrations/datatruck-import.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/accounting-journal-export-reconciliation.test.ts",
+        "tests/unit/datatruck-csv.test.ts",
+        "tests/unit/eld-gps-reconciliation-edge-cases.test.ts",
+        "tests/unit/integration-contract-runner.test.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/integration-reconciliation-edge-cases.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "never writes legal or signature state": [
+        "lib/integrations/mock-providers.ts"
+      ],
+      "never auto-applied": [
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "approval_events": [
+        "app/(authenticated)/ancillary-revenue/page.tsx",
+        "app/(authenticated)/settlements/page.tsx",
+        "lib/actions/ancillary.ts",
+        "lib/actions/settlements.ts",
+        "lib/evidence/approval-primitives.ts",
+        "lib/integrations/datatruck-import.ts",
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0145_evidence_approval_source_requirements.sql",
+        "db/migrations/0146_approval_event_lineage_independence.sql",
+        "db/migrations/0147_controlled_actor_context_binding.sql",
+        "db/migrations/0148_controlled_actor_function_resolution.sql",
+        "db/migrations/0149_approval_exact_stage_lineage.sql",
+        "db/migrations/0150_approval_lineage_guard_correction.sql",
+        "db/migrations/0151_contractor_evidence_submitter_validation.sql",
+        "db/migrations/0152_evidence_rls_approval_chain_serialization.sql",
+        "db/migrations/0158_approval_evidence_type_relevance.sql",
+        "db/migrations/0158z_approval_keying_lineage_bounds.sql",
+        "db/migrations/0172_management_consent_verification_gate.sql",
+        "db/migrations/0175_current_custodial_consent_verification.sql",
+        "db/migrations/0176_verified_decision_reason.sql",
+        "db/migrations/0177_election_activation_revalidation.sql",
+        "db/migrations/0178_verification_chain_leaf.sql",
+        "db/migrations/0179_verification_invalidation_quarantine.sql",
+        "db/migrations/0180_evidence_verification_actor_independence.sql",
+        "db/migrations/0181_legacy_nonindependent_verification_sweep.sql",
+        "db/migrations/0182_cancelled_nonindependent_verification_sweep.sql",
+        "db/migrations/0183_cancelled_current_verification_sweep.sql",
+        "db/migrations/0184_verification_submitter_chain_independence.sql",
+        "db/migrations/0185_external_reconciliation_verification.sql",
+        "db/migrations/0186_unreconciled_verification_sweep.sql",
+        "db/migrations/0189_consent_verification_scope_permissions.sql",
+        "db/migrations/0190_reconciled_reliance_charge_activation.sql",
+        "db/migrations/0191_full_service_terms_payload_comparison.sql",
+        "db/migrations/0194_reconciliation_chain_independence.sql",
+        "db/migrations/0195_reconciliation_independence_reliance_sweep.sql",
+        "db/migrations/0197_scoped_reconciliation_authority.sql",
+        "db/migrations/0199_reconciliation_artifact_approval_chain.sql",
+        "db/migrations/0200_reconciliation_artifact_chain_sweep.sql",
+        "db/migrations/0202_held_charge_resolution_chain.sql",
+        "db/migrations/0203_reconciliation_verification_recursion.sql",
+        "db/migrations/0204_exact_reversal_journal_lineage.sql",
+        "db/migrations/0205_current_financial_hold_approval.sql",
+        "db/migrations/0206_financial_approval_leaf_lineage.sql",
+        "db/migrations/0207_scoped_approval_permission_fail_closed.sql",
+        "db/migrations/0211_approval_scope_permission_registry.sql",
+        "db/migrations/0214_approval_scope_fail_closed.sql",
+        "db/migrations/0215_ancillary_charge_ledger_links.sql",
+        "db/migrations/0221_runtime_privilege_governance.sql",
+        "db/migrations/0222_pass_through_correction_governance.sql",
+        "db/migrations/0223_role_derived_actor_identity.sql",
+        "db/migrations/0224_contractor_signature_write_isolation.sql",
+        "db/migrations/0234_purchase_settlement_payment_linkage.sql",
+        "scripts/simulate-lifecycle.ts",
+        "tests/e2e/auth-shell.spec.ts",
+        "tests/unit/contractor-signing-isolation.test.ts",
+        "tests/unit/correction-action-permission-boundary.test.ts",
+        "tests/unit/evidence-approval-primitives.test.ts",
+        "tests/unit/lifecycle-state-idempotency.test.ts",
+        "tests/unit/rob-portal-write-gate.test.ts"
+      ],
+      "evidence_references": [
+        "app/(authenticated)/ancillary-revenue/page.tsx",
+        "lib/actions/ancillary.ts",
+        "lib/actions/settlements.ts",
+        "lib/evidence/approval-primitives.ts",
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0145_evidence_approval_source_requirements.sql",
+        "db/migrations/0147_controlled_actor_context_binding.sql",
+        "db/migrations/0148_controlled_actor_function_resolution.sql",
+        "db/migrations/0151_contractor_evidence_submitter_validation.sql",
+        "db/migrations/0152_evidence_rls_approval_chain_serialization.sql",
+        "db/migrations/0158_approval_evidence_type_relevance.sql",
+        "db/migrations/0158z_approval_keying_lineage_bounds.sql",
+        "db/migrations/0159_ancillary_election_consent_evidence.sql",
+        "db/migrations/0160_ancillary_election_projection_validation.sql",
+        "db/migrations/0161_ancillary_election_request_keys.sql",
+        "db/migrations/0162_ancillary_consent_retry_lineage.sql",
+        "db/migrations/0164_ancillary_terms_disclosure_payload.sql",
+        "db/migrations/0165_ancillary_disclosure_payload_lineage.sql",
+        "db/migrations/0166_ancillary_exact_disclosure_hash_binding.sql",
+        "db/migrations/0167_evidence_subject_content_hash.sql",
+        "db/migrations/0169_legacy_consent_subject_quarantine.sql",
+        "db/migrations/0170_ancillary_consent_lifecycle_hardening.sql",
+        "db/migrations/0172_management_consent_verification_gate.sql",
+        "db/migrations/0173_legacy_consent_lineage_quarantine.sql",
+        "db/migrations/0175_current_custodial_consent_verification.sql",
+        "db/migrations/0177_election_activation_revalidation.sql",
+        "db/migrations/0178_verification_chain_leaf.sql",
+        "db/migrations/0179_verification_invalidation_quarantine.sql",
+        "db/migrations/0180_evidence_verification_actor_independence.sql",
+        "db/migrations/0181_legacy_nonindependent_verification_sweep.sql",
+        "db/migrations/0182_cancelled_nonindependent_verification_sweep.sql",
+        "db/migrations/0183_cancelled_current_verification_sweep.sql",
+        "db/migrations/0184_verification_submitter_chain_independence.sql",
+        "db/migrations/0185_external_reconciliation_verification.sql",
+        "db/migrations/0186_unreconciled_verification_sweep.sql",
+        "db/migrations/0189_consent_verification_scope_permissions.sql",
+        "db/migrations/0190_reconciled_reliance_charge_activation.sql",
+        "db/migrations/0191_full_service_terms_payload_comparison.sql",
+        "db/migrations/0194_reconciliation_chain_independence.sql",
+        "db/migrations/0195_reconciliation_independence_reliance_sweep.sql",
+        "db/migrations/0197_scoped_reconciliation_authority.sql",
+        "db/migrations/0199_reconciliation_artifact_approval_chain.sql",
+        "db/migrations/0200_reconciliation_artifact_chain_sweep.sql",
+        "db/migrations/0202_held_charge_resolution_chain.sql",
+        "db/migrations/0203_reconciliation_verification_recursion.sql",
+        "db/migrations/0205_current_financial_hold_approval.sql",
+        "db/migrations/0207_scoped_approval_permission_fail_closed.sql",
+        "db/migrations/0211_approval_scope_permission_registry.sql",
+        "db/migrations/0214_approval_scope_fail_closed.sql",
+        "db/migrations/0221_runtime_privilege_governance.sql",
+        "db/migrations/0223_role_derived_actor_identity.sql",
+        "db/migrations/0224_contractor_signature_write_isolation.sql",
+        "db/migrations/0233_evidence_submission_resolver_anonymous_revoke.sql",
+        "db/migrations/0234_purchase_settlement_payment_linkage.sql",
+        "scripts/simulate-lifecycle.ts",
+        "tests/e2e/auth-shell.spec.ts",
+        "tests/unit/ancillary-charge-permission-boundary.test.ts",
+        "tests/unit/ancillary-consent-test-helper.ts",
+        "tests/unit/ancillary-database-controls.test.ts",
+        "tests/unit/contractor-signing-isolation.test.ts",
+        "tests/unit/correction-action-permission-boundary.test.ts",
+        "tests/unit/evidence-approval-primitives.test.ts",
+        "tests/unit/legal-fact-derivation.test.ts",
+        "tests/unit/runtime-privilege-governance.test.ts"
+      ],
+      "approval lifecycle requires a prepared or submitted event first": [
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0146_approval_event_lineage_independence.sql"
+      ],
+      "approval decision requires independent review first": [
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0146_approval_event_lineage_independence.sql"
+      ],
+      "posting or verification requires approval first": [
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0146_approval_event_lineage_independence.sql"
+      ],
+      "requires an actor distinct from the preparer": [
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0146_approval_event_lineage_independence.sql",
+        "db/migrations/0149_approval_exact_stage_lineage.sql",
+        "db/migrations/0150_approval_lineage_guard_correction.sql",
+        "db/migrations/0158z_approval_keying_lineage_bounds.sql",
+        "db/migrations/0180_evidence_verification_actor_independence.sql",
+        "db/migrations/0184_verification_submitter_chain_independence.sql",
+        "db/migrations/0185_external_reconciliation_verification.sql",
+        "db/migrations/0189_consent_verification_scope_permissions.sql",
+        "db/migrations/0190_reconciled_reliance_charge_activation.sql",
+        "db/migrations/0194_reconciliation_chain_independence.sql",
+        "db/migrations/0199_reconciliation_artifact_approval_chain.sql",
+        "db/migrations/0202_held_charge_resolution_chain.sql",
+        "db/migrations/0203_reconciliation_verification_recursion.sql",
+        "db/migrations/0205_current_financial_hold_approval.sql",
+        "db/migrations/0207_scoped_approval_permission_fail_closed.sql",
+        "db/migrations/0211_approval_scope_permission_registry.sql",
+        "db/migrations/0214_approval_scope_fail_closed.sql"
+      ],
+      "high-impact approval requires typed evidence": [
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0146_approval_event_lineage_independence.sql",
+        "db/migrations/0149_approval_exact_stage_lineage.sql",
+        "db/migrations/0150_approval_lineage_guard_correction.sql",
+        "db/migrations/0158z_approval_keying_lineage_bounds.sql",
+        "db/migrations/0180_evidence_verification_actor_independence.sql",
+        "db/migrations/0184_verification_submitter_chain_independence.sql",
+        "db/migrations/0185_external_reconciliation_verification.sql",
+        "db/migrations/0189_consent_verification_scope_permissions.sql",
+        "db/migrations/0190_reconciled_reliance_charge_activation.sql",
+        "db/migrations/0194_reconciliation_chain_independence.sql",
+        "db/migrations/0199_reconciliation_artifact_approval_chain.sql",
+        "db/migrations/0202_held_charge_resolution_chain.sql",
+        "db/migrations/0203_reconciliation_verification_recursion.sql",
+        "db/migrations/0205_current_financial_hold_approval.sql",
+        "db/migrations/0207_scoped_approval_permission_fail_closed.sql",
+        "db/migrations/0211_approval_scope_permission_registry.sql",
+        "db/migrations/0214_approval_scope_fail_closed.sql",
+        "tests/unit/evidence-approval-primitives.test.ts"
+      ],
+      "approval.event_duplicate_retry": [
+        "lib/evidence/approval-primitives.ts"
+      ],
+      "approval.event_idempotency_conflict": [
+        "lib/evidence/approval-primitives.ts"
+      ],
+      "prevent_update_delete": [
+        "db/migrations/0001_foundation.sql",
+        "db/migrations/0029_legal_document_lifecycle.sql",
+        "db/migrations/0032_financial_scenarios.sql",
+        "db/migrations/0033_contractor_equipment_ownership_lifecycle.sql",
+        "db/migrations/0040_settlement_escrow_operational_accounting.sql",
+        "db/migrations/0050_kpi_governance_workflow_notifications.sql",
+        "db/migrations/0062_document_scan_events.sql",
+        "db/migrations/0072_transaction_specific_contract_generation.sql",
+        "db/migrations/0098_performance_intelligence_foundation.sql",
+        "db/migrations/0106_legal_workflow_foundation.sql",
+        "db/migrations/0111_signature_operations_foundation.sql",
+        "db/migrations/0112_signature_webhook_processing.sql",
+        "db/migrations/0122_signature_webhook_quarantine_retention.sql",
+        "db/migrations/0139_purchase_payment_idempotency.sql",
+        "db/migrations/0140_legal_generation_immutability.sql",
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0215_ancillary_charge_ledger_links.sql",
+        "db/migrations/0221_runtime_privilege_governance.sql",
+        "db/migrations/0222_pass_through_correction_governance.sql",
+        "db/migrations/0223_role_derived_actor_identity.sql",
+        "db/migrations/0234_purchase_settlement_payment_linkage.sql",
+        "db/migrations/0235_purchase_credit_deferred_application.sql",
+        "db/migrations/0242_protected_floor_waterfall.sql",
+        "db/migrations/0244_protected_floor_lifecycle_repair.sql",
+        "tests/unit/contractor-signing-isolation.test.ts",
+        "tests/unit/runtime-actor-identity.test.ts",
+        "tests/unit/runtime-privilege-governance.test.ts"
+      ],
+      "enable row level security": [
+        "db/migrations/0001_foundation.sql",
+        "db/migrations/0029_legal_document_lifecycle.sql",
+        "db/migrations/0032_financial_scenarios.sql",
+        "db/migrations/0033_contractor_equipment_ownership_lifecycle.sql",
+        "db/migrations/0040_settlement_escrow_operational_accounting.sql",
+        "db/migrations/0041_settlement_freight_contract_reconciliation.sql",
+        "db/migrations/0046_supplemental_ifta_insurance_relocation.sql",
+        "db/migrations/0049_supplemental_insurance_contribution_jurisdictions.sql",
+        "db/migrations/0050_kpi_governance_workflow_notifications.sql",
+        "db/migrations/0053_ancillary_revenue_optional_services.sql",
+        "db/migrations/0060_integration_infrastructure_security_hardening.sql",
+        "db/migrations/0062_document_scan_events.sql",
+        "db/migrations/0065_audit_chain_sequence_ordering.sql",
+        "db/migrations/0072_transaction_specific_contract_generation.sql",
+        "db/migrations/0083_operating_kpi_source_records.sql",
+        "db/migrations/0092_equipment_group_financing_portfolio.sql",
+        "db/migrations/0098_performance_intelligence_foundation.sql",
+        "db/migrations/0100_performance_metric_observations.sql",
+        "db/migrations/0104_performance_alerting.sql",
+        "db/migrations/0106_legal_workflow_foundation.sql",
+        "db/migrations/0111_signature_operations_foundation.sql",
+        "db/migrations/0112_signature_webhook_processing.sql",
+        "db/migrations/0118_signature_webhook_intake_hardening.sql",
+        "db/migrations/0130_contractor_ancillary_disclosure_projections.sql",
+        "db/migrations/0139_purchase_payment_idempotency.sql",
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0215_ancillary_charge_ledger_links.sql",
+        "db/migrations/0222_pass_through_correction_governance.sql",
+        "db/migrations/0225_auth_control_plane_foundation.sql",
+        "db/migrations/0230_auth_control_plane_forced_rls.sql",
+        "db/migrations/0234_purchase_settlement_payment_linkage.sql",
+        "db/migrations/0235_purchase_credit_deferred_application.sql",
+        "db/migrations/0242_protected_floor_waterfall.sql",
+        "db/migrations/0244_protected_floor_lifecycle_repair.sql"
+      ],
+      "force row level security": [
+        "db/migrations/0001_foundation.sql",
+        "db/migrations/0029_legal_document_lifecycle.sql",
+        "db/migrations/0032_financial_scenarios.sql",
+        "db/migrations/0033_contractor_equipment_ownership_lifecycle.sql",
+        "db/migrations/0040_settlement_escrow_operational_accounting.sql",
+        "db/migrations/0041_settlement_freight_contract_reconciliation.sql",
+        "db/migrations/0046_supplemental_ifta_insurance_relocation.sql",
+        "db/migrations/0049_supplemental_insurance_contribution_jurisdictions.sql",
+        "db/migrations/0050_kpi_governance_workflow_notifications.sql",
+        "db/migrations/0053_ancillary_revenue_optional_services.sql",
+        "db/migrations/0060_integration_infrastructure_security_hardening.sql",
+        "db/migrations/0062_document_scan_events.sql",
+        "db/migrations/0065_audit_chain_sequence_ordering.sql",
+        "db/migrations/0072_transaction_specific_contract_generation.sql",
+        "db/migrations/0083_operating_kpi_source_records.sql",
+        "db/migrations/0092_equipment_group_financing_portfolio.sql",
+        "db/migrations/0098_performance_intelligence_foundation.sql",
+        "db/migrations/0100_performance_metric_observations.sql",
+        "db/migrations/0104_performance_alerting.sql",
+        "db/migrations/0106_legal_workflow_foundation.sql",
+        "db/migrations/0111_signature_operations_foundation.sql",
+        "db/migrations/0112_signature_webhook_processing.sql",
+        "db/migrations/0118_signature_webhook_intake_hardening.sql",
+        "db/migrations/0130_contractor_ancillary_disclosure_projections.sql",
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0215_ancillary_charge_ledger_links.sql",
+        "db/migrations/0222_pass_through_correction_governance.sql",
+        "db/migrations/0225_auth_control_plane_foundation.sql",
+        "db/migrations/0230_auth_control_plane_forced_rls.sql",
+        "db/migrations/0234_purchase_settlement_payment_linkage.sql",
+        "db/migrations/0235_purchase_credit_deferred_application.sql",
+        "db/migrations/0242_protected_floor_waterfall.sql",
+        "db/migrations/0244_protected_floor_lifecycle_repair.sql"
+      ],
+      "typed evidence hash does not match the referenced document": [
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0146_approval_event_lineage_independence.sql",
+        "db/migrations/0151_contractor_evidence_submitter_validation.sql",
+        "db/migrations/0153_internal_act_evidence_validation.sql",
+        "db/migrations/0154_contractor_evidence_context_validation.sql",
+        "db/migrations/0156_contractor_affirmative_act_context.sql",
+        "db/migrations/0157_external_affirmative_act_custody.sql",
+        "db/migrations/0185_external_reconciliation_verification.sql",
+        "db/migrations/0189_consent_verification_scope_permissions.sql",
+        "db/migrations/0197_scoped_reconciliation_authority.sql",
+        "db/migrations/0223_role_derived_actor_identity.sql",
+        "db/migrations/0231_enforcement_permission_resolvers_definer.sql"
+      ],
+      "quarantined or suspicious documents cannot satisfy typed evidence": [
+        "db/migrations/0144_evidence_approval_primitives.sql"
+      ],
+      "mock integration adapters are restricted to synthetic development fixtures": [
+        "lib/integrations/contracts.ts"
+      ]
+    },
+    "docs": {
+      "scoped analytical/internal actions": [],
+      "narrow approved adapters": [],
+      "no live write-back": [
+        "docs/SECURITY_ASSESSMENT.md"
+      ],
+      "execution-blocked unless separately approved": []
+    }
+  },
+  "cooccurrenceFiles": {
+    "implementation": {
+      "canonicalRecipeRegistryImplementation": [],
+      "canonicalEventEnvelopeImplementation": [],
+      "durableExecutionStateMachineImplementation": [],
+      "transactionalOutboxWorkerLeaseImplementation": [],
+      "killSwitchRevocationImplementation": [],
+      "unknownResultRecoveryImplementation": [],
+      "approvalDigestBindingImplementation": [],
+      "dryRunVerificationImplementation": [],
+      "boundedExternalActionAdapterImplementation": [],
+      "genericApprovalSubstrateSurface": [
+        "db/migrations/0144_evidence_approval_primitives.sql",
+        "db/migrations/0221_runtime_privilege_governance.sql",
+        "db/migrations/0223_role_derived_actor_identity.sql",
+        "db/migrations/0234_purchase_settlement_payment_linkage.sql",
+        "tests/unit/contractor-signing-isolation.test.ts"
+      ],
+      "integrationMockOnlyBoundarySurface": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "integrationIdempotencySurface": [
+        "lib/integrations/idempotency.ts"
+      ],
+      "integrationRetryCompositionSurface": [
+        "lib/integrations/contract-runner.ts"
+      ],
+      "integrationRetryOwnershipContractSurface": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "integrationReadOnlyReconciliationSurface": [
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "canonicalDigestPrimitiveSurface": [
+        "lib/actions/settlements.ts",
+        "lib/ancillary/terms.ts",
+        "lib/canonical-json.ts",
+        "lib/evidence/approval-primitives.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/idempotency.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/canonical-json.test.ts",
+        "tests/unit/purchase-credit-rr061.test.ts",
+        "tests/unit/rob-portal-write-gate.test.ts",
+        "tests/unit/settlement-tractor-payment-linkage.test.ts"
+      ]
+    },
+    "docs": {
+      "docsNoLiveWritebackBoundary": [
+        "docs/ARCHITECTURE-CURRENT-STATE.md",
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/INDEPENDENT_ASSURANCE_REGISTER.md",
+        "docs/PRODUCTION_READINESS.md",
+        "docs/SECURITY_ASSESSMENT.md",
+        "docs/USER_MANUAL.md",
+        "docs/integration-vendor-evaluation-template.md",
+        "docs/phase12-rc-validation-plan.md"
+      ],
+      "docsModularMonolithBoundary": [
+        "docs/ARCHITECTURE-CURRENT-STATE.md"
+      ],
+      "docsExecutionGateBoundary": [
+        "docs/ADMINISTRATOR_MANUAL.md",
+        "docs/FINAL_TARGETED_RELEASE_CANDIDATE.md",
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/INDEPENDENT_ASSURANCE_REGISTER.md",
+        "docs/INTEGRATION_SECURITY_INFRASTRUCTURE.md",
+        "docs/LEGAL_DOCUMENT_SYSTEM.md",
+        "docs/LIFECYCLE_MODULES.md",
+        "docs/PHASE10_ALGORITHM_LIMITATIONS_CALIBRATION.md",
+        "docs/PHASE10_ARCHITECTURE.md",
+        "docs/PHASE10_INTEGRATION_REQUIREMENTS.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "docs/PHASE13_STAGING_DEPLOYMENT.md",
+        "docs/PILOT_INFRASTRUCTURE.md",
+        "docs/REQUIREMENTS_TRACEABILITY.md",
+        "docs/SECURITY_ASSESSMENT.md",
+        "docs/SECURITY_CONTROLS.md",
+        "docs/counsel-decision-matrix-rr026.md",
+        "docs/document-screen-traceability.md",
+        "docs/fee-deduction-taxonomy.md",
+        "docs/legal-amendment-governance-spec.md",
+        "docs/operator-handbook.md",
+        "docs/phase11-execution-gate-uat-scripts.md",
+        "docs/phase12-rc-validation-plan.md",
+        "docs/phase13-production-infrastructure-spec.md",
+        "docs/phase19-extreme-qa-plan.md",
+        "docs/runbooks/incident-response.md"
+      ]
+    }
+  },
+  "expectedSurfaces": {
+    "digestAndIdempotencySurfaces": [
+      {
+        "file": "lib/canonical-json.ts",
+        "exists": true,
+        "sha256": "0f8873012985467f326cff819d9bff52493c4e2518f2d34abe315e10f2c27c86",
+        "bytes": 827,
+        "hits": {
+          "sha256Canonical": [
+            11
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/idempotency.ts",
+        "exists": true,
+        "sha256": "2ba6d4a376198fa0b721be26f5e596eafc5f47e2383611664739067d694584c5",
+        "bytes": 3108,
+        "hits": {
+          "IntegrationIdempotencyStore": [
+            15,
+            21,
+            54
+          ],
+          "runExclusive": [
+            10,
+            18,
+            34,
+            62
+          ],
+          "integration idempotency key conflict": [
+            65
+          ],
+          "retryable_failure": [
+            69
+          ],
+          "developmentOnly": [
+            22
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integration-provider-contracts.test.ts",
+        "exists": true,
+        "sha256": "364ab5e80417acae8071b1e089c3303363f9507a7d03a7a6fae7f434a9d6fe51",
+        "bytes": 43575,
+        "hits": {
+          "replays identical idempotent operations and rejects key reuse for changed requests": [
+            591
+          ],
+          "does not memoize retryable failures": [
+            604
+          ],
+          "serializes concurrent same-key execution": [
+            629
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "retryAndProviderBoundarySurfaces": [
+      {
+        "file": "lib/integrations/retry.ts",
+        "exists": true,
+        "sha256": "a5f86b13b88a926bf6767199e04150265bdd048636b18b82bc7bcfab6ed38786",
+        "bytes": 922,
+        "hits": {
+          "syntheticIntegrationRetryPolicy": [
+            10,
+            22
+          ],
+          "maxAttempts": [
+            4,
+            11,
+            23
+          ],
+          "baseDelayMs": [
+            5,
+            12,
+            19
+          ],
+          "maxDelayMs": [
+            6,
+            13,
+            19
+          ],
+          "backoffMultiplier": [
+            7,
+            14,
+            19
+          ],
+          "shouldRetryIntegrationResult": [
+            22
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/retry-executor.ts",
+        "exists": true,
+        "sha256": "38d166befcc7affa15b57f7457e3179ecaa21196e7bb481a3821354976a515c9",
+        "bytes": 1236,
+        "hits": {
+          "executeIntegrationOperationWithRetry": [
+            8
+          ],
+          "retryAfterMs": [
+            18
+          ],
+          "Math.min(policy.maxDelayMs": [
+            19
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/contracts.ts",
+        "exists": true,
+        "sha256": "0605ba6f3deae9f8add3f06cda1551139b41b343c6a95622e158430c626d1181",
+        "bytes": 8926,
+        "hits": {
+          "mockOnly: true": [
+            13
+          ],
+          "productionActivated: false": [
+            14
+          ],
+          "productionWritebackEnabled: false": [
+            15
+          ],
+          "idempotencyRequired: true": [
+            16
+          ],
+          "retryOwnership": [
+            17
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/contracts.ts",
+        "exists": true,
+        "sha256": "0605ba6f3deae9f8add3f06cda1551139b41b343c6a95622e158430c626d1181",
+        "bytes": 8926,
+        "hits": {
+          "mock integration adapters are restricted to synthetic development fixtures": [
+            209
+          ],
+          "operation_unsupported": [
+            210
+          ],
+          "production_activation_disabled": [
+            209
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/mock-providers.ts",
+        "exists": true,
+        "sha256": "cf2e2375dc5c76bd3e10657ffc42c08cde651d9a555a7cc4b3d7d6143d049385",
+        "bytes": 51110,
+        "hits": {
+          "never auto-applied": [
+            274,
+            376
+          ],
+          "never writes legal or signature state": [
+            226
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integration-provider-contracts.test.ts",
+        "exists": true,
+        "sha256": "364ab5e80417acae8071b1e089c3303363f9507a7d03a7a6fae7f434a9d6fe51",
+        "bytes": 43575,
+        "hits": {
+          "declares mock-only capabilities without production activation or writeback": [
+            45
+          ],
+          "fails closed outside synthetic development use": [
+            72
+          ],
+          "rejects operations outside declared capabilities": [
+            65
+          ],
+          "detects control-total tampering during reconciliation": [
+            535
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "genericApprovalEvidenceSubstrateSurfaces": [
+      {
+        "file": "db/migrations/0144_evidence_approval_primitives.sql",
+        "exists": true,
+        "sha256": "f3d72c6b56ecca636067cfaebc588f0a7390e58b9d742d144a482afed927f5a8",
+        "bytes": 12933,
+        "hits": {
+          "create table if not exists evidence_references": [
+            4
+          ],
+          "create table if not exists approval_events": [
+            142
+          ],
+          "approval lifecycle requires a prepared or submitted event first": [
+            199
+          ],
+          "approval decision requires independent review first": [
+            210
+          ],
+          "posting or verification requires approval first": [
+            221
+          ],
+          "requires an actor distinct from the preparer": [
+            233
+          ],
+          "high-impact approval requires typed evidence": [
+            240
+          ],
+          "prevent_update_delete": [
+            119,
+            255
+          ],
+          "enable row level security": [
+            121,
+            257
+          ],
+          "force row level security": [
+            122,
+            258
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/evidence/approval-primitives.ts",
+        "exists": true,
+        "sha256": "72726ee4677a401f38fc76c0ee940d84b0b9f94053d8ab0a4eb2679ee437cdd1",
+        "bytes": 9249,
+        "hits": {
+          "sha256Canonical(payload)": [
+            71,
+            137
+          ],
+          "on conflict do nothing": [
+            77,
+            142
+          ],
+          "approval.event_duplicate_retry": [
+            157
+          ],
+          "approval.event_idempotency_conflict": [
+            157
+          ],
+          "event_payload_hash": [
+            140,
+            151,
+            152,
+            156
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/evidence-approval-primitives.test.ts",
+        "exists": true,
+        "sha256": "a4ed69db64375aab878e206c32c36bdcd7f73dfacd26030fa9beb5eacb68c9d3",
+        "bytes": 34083,
+        "hits": {
+          "enforces approval lifecycle ordering, actor independence, high-impact evidence, correction lineage, and idempotent retry": [
+            145
+          ],
+          "treats approval keys as operation-scoped across lifecycle stages": [
+            221
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "integrationReconciliationSurfaces": [
+      {
+        "file": "lib/integrations/contracts.ts",
+        "exists": true,
+        "sha256": "0605ba6f3deae9f8add3f06cda1551139b41b343c6a95622e158430c626d1181",
+        "bytes": 8926,
+        "hits": {
+          "IntegrationRecordEnvelope": [
+            21,
+            69,
+            196,
+            200
+          ],
+          "externalRecordId": [
+            23,
+            98,
+            99,
+            100,
+            101,
+            102,
+            104,
+            112
+          ],
+          "revisionIdentifier": [
+            24,
+            117,
+            126,
+            135,
+            203
+          ],
+          "payloadHash": [
+            27,
+            196,
+            197,
+            203
+          ],
+          "IntegrationControlTotals": [
+            30,
+            46,
+            71,
+            82,
+            83,
+            200
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/mock-providers.ts",
+        "exists": true,
+        "sha256": "cf2e2375dc5c76bd3e10657ffc42c08cde651d9a555a7cc4b3d7d6143d049385",
+        "bytes": 51110,
+        "hits": {
+          "never writes legal or signature state": [
+            226
+          ],
+          "read-only projection": [
+            225
+          ],
+          "never auto-applied": [
+            274,
+            376
+          ],
+          "control totals": [
+            375,
+            679,
+            842
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integration-reconciliation-edge-cases.test.ts",
+        "exists": true,
+        "sha256": "9eed728fd96ac67e5022e72e3263b3492b32114574b83cf4f6f6e812bbf6eb6d",
+        "bytes": 15362,
+        "hits": {
+          "detects reordered provider events through control-total reconciliation": [
+            98
+          ],
+          "reports duplicate provider envelopes": [
+            168
+          ],
+          "requires exact TMS revision": [
+            237
+          ],
+          "rejects malformed rows": [
+            287
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "architectureBoundarySurfaces": [
+      {
+        "file": "docs/ARCHITECTURE-CURRENT-STATE.md",
+        "exists": true,
+        "sha256": "4dbce0c84a2c376e0568241edb085b5a2fcc78c54f1e2a7882add60c69a639e7",
+        "bytes": 29410,
+        "hits": {
+          "synthetic-data Next.js/PostgreSQL modular monolith": [
+            9
+          ],
+          "not a collection of independent microservices": [
+            9
+          ],
+          "no live Datatruck API connection, write-back, production accounting integration, bank feed": [
+            247
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "scripts/validate-integration-contracts.ts",
+        "exists": true,
+        "sha256": "4507d8ddf5f2299cd1c246a890f5700d7aace6c3490f5489a36eab4b14b38db1",
+        "bytes": 1130,
+        "hits": {
+          "synthetic": [
+            3,
+            8,
+            15
+          ],
+          "production": [
+            16
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "scripts/fixtures/phase14-integration-providers.json",
+        "exists": true,
+        "sha256": "73c4ea856f366d5754667b8d1ac374c192d0d39655480aa0146956186f2a17b3",
+        "bytes": 10071,
+        "hits": {
+          "syntheticOnly": [
+            2
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "summary": {
+    "implementationAcceptanceLiteralTotalHits": 0,
+    "docsAcceptanceLiteralTotalHits": 5,
+    "implementationAdjacentLiteralTotalHits": 394,
+    "docsAdjacentLiteralTotalHits": 1,
+    "missingExpectedSurfaceNeedleCount": 0,
+    "missingExpectedSurfaceNeedles": [],
+    "implementationCanonicalRecipeRegistryImplementationCount": 0,
+    "implementationCanonicalEventEnvelopeImplementationCount": 0,
+    "implementationDurableExecutionStateMachineImplementationCount": 0,
+    "implementationTransactionalOutboxWorkerLeaseImplementationCount": 0,
+    "implementationKillSwitchRevocationImplementationCount": 0,
+    "implementationUnknownResultRecoveryImplementationCount": 0,
+    "implementationApprovalDigestBindingImplementationCount": 0,
+    "implementationDryRunVerificationImplementationCount": 0,
+    "implementationBoundedExternalActionAdapterImplementationCount": 0,
+    "implementationGenericApprovalSubstrateSurfaceCount": 5,
+    "implementationIntegrationMockOnlyBoundarySurfaceCount": 3,
+    "implementationIntegrationIdempotencySurfaceCount": 1,
+    "implementationIntegrationRetryCompositionSurfaceCount": 1,
+    "implementationIntegrationRetryOwnershipContractSurfaceCount": 3,
+    "implementationIntegrationReadOnlyReconciliationSurfaceCount": 3,
+    "implementationCanonicalDigestPrimitiveSurfaceCount": 11,
+    "docsNoLiveWritebackBoundaryCount": 8,
+    "docsModularMonolithBoundaryCount": 1,
+    "docsExecutionGateBoundaryCount": 26
+  },
+  "pass": true
+}
