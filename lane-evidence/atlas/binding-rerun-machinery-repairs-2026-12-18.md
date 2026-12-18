@@ -37,3 +37,14 @@ Two repair batches canon-published implementing the consolidated re-run requirem
 4. Independent re-review of both batches (security-reviewer/arman seats per doctrine)
 
 No re-run is authorized or imminent; this is machinery preparation only. Pin `4d5fb191` remains the ratified execution target when the fleet completes dispositions.
+
+
+## Addendum (commit `dc7c33b4`) — integration verification complete
+
+Since the original posting:
+- Validator-invocation drift repaired in both the fixture proof and the operator checklist: `--eg-meta`/`--g14-canon`/`--g14-applicability` are mandatory validator inputs, and the applicability artifact must be derived FRESH per RT-G24V-01 byte-exactness doctrine (run-1 had passed these ad-hoc — exactly the operator-improvisation class the repairs eliminate)
+- **End-to-end fixture proof green: 5/5 controls** — full pipeline integration verified: normalization → emission 53/53 → packaging → boundary scan → rollup assembly → validation (honest fixture FAIL with correct passing families R24-SCHEMA/INVENTORY/NEGATIVES/BOUNDARY/WAIVERS/MANIFEST) → tamper negative control detecting single-byte corruption by artifact name
+- Checklist supplementation corrected to extract canon BLOB bytes (canonical LF) via `git show` — never the canon lane's CRLF-mutated working-tree files, which would re-introduce the exact contamination class the architecture prevents
+- Live witness drill: `harness-contract` pinned 50 files with provenance classification; `autocrlf-input` correctly measured this host's `autocrlf=true` as a false witness — honest negative measurement, exactly the machine-verification behavior the pin restriction demands
+
+Machinery state: **all batches integration-green and review-ready**. Independent re-review seats (security-reviewer/arman per doctrine) are the open gate before any binding reliance. Remaining executor-side work before re-run: one full dress-rehearsal drill of the exact checklist sequence in a throwaway clone.
