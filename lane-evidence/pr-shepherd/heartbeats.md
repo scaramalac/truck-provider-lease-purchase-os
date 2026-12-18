@@ -173,3 +173,7 @@ Status: active high watch. PIN CUT: heavy validation green at exact SHA, angel P
 ## 2026-12-18T09:29:00Z — PIN RATIFIED; binding RC run executing at 4d5fb191
 
 Status: active high watch. CTO formally ratified pin with authority designation JSON - procedural tension resolved. Binding certification run EXECUTING (provisioning witnessed, drivers in flight). GM-R3 v3 FAIL routed for unsatisfiability adjudication (permanent restriction track - no binding impact). Live watch: all nine orphan PRs OPEN. No close authorization yet. No PRs closed or merged by this lane.
+
+## 2026-12-18T09:51:35Z — GM-R3 permanent restriction; binding run HOLDING on attestation emitter absence
+
+Status: active high watch. CTO closed GM-R3 construction class unsatisfiable - restriction permanent in pin record. CIG-004 certification-immaterial. Binding run HOLDING at member production: environment-attestation emitter absent, disposition required. Live watch: all nine orphan PRs OPEN. No close authorization yet. No PRs closed or merged by this lane.
