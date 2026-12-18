@@ -1745,3 +1745,7 @@
 - RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-18T20:09:39.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-18T20:38:01.363Z
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-18T20:16:06.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
