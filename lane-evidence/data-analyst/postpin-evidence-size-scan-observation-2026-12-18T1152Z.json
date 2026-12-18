@@ -1,0 +1,19 @@
+{
+  "schema": "data-analyst/evidence-size-scan-observation/v1",
+  "generatedAtUtc": "2026-12-18T11:52Z",
+  "canonPin": "8330073bc2448079ccf07178fdbeb2eb0e6ff4f9",
+  "command": "npm run scan:evidence-artifacts --silent",
+  "exitCode": 1,
+  "result": "fail",
+  "findingCount": 1,
+  "findings": [
+    {
+      "path": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+      "rule": "oversize-raw-evidence",
+      "bytes": 570849,
+      "sha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d"
+    }
+  ],
+  "interpretation": "Current post-pin canon remains scanner-red on the run-1 raw CI-gate evidence artifact. This is an evidence-policy failure, not by itself invalidation of pin 4d5fb191 or of the binding run. It is also orthogonal to the CTO's conditional run-2 authorization doctrine unless the CTO/evidence-policy owner makes it a gate.",
+  "dispositionRequired": "CTO/evidence-policy owner decision: compressed/raw derivative replacement, bounded exception, or scanner-policy amendment. No in-place mutation made by Data Analyst."
+}
