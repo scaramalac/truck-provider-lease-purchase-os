@@ -158,3 +158,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T06:58Z replacement-staging-watch status=active scope=candidate independent reviewer; CTO abort/rebuild ruling ea780a44 observed, gzip compaction verified, op13 tree 46765b20 clarified pre-compaction diagnostic only, no replacement branch visible yet.
 
 - 2026-12-18T07:17Z freeze-restoration-residual-check status=complete verdict=noe-confirmed-exactly evidence=freeze-restoration-legal-package-residual-verification-2026-12-18.md; listed freeze surfaces zero diff, exactly one legal-package manifest residual remains violation-byte-identical; base capture requires CTO adjudication.
+
+- 2026-12-18T07:24Z replacement-reviewer-readiness status=armed scope=wait-for-RT-lock+section5-outputs; full extended restoration diff verified zero, legal manifest sha256 f2fda3ee restored, migration reconciliation 244/manifest aec94c50 confirmed, no replacement staging branch visible.
