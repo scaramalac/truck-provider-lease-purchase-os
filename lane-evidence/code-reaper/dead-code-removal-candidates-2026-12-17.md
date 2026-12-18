@@ -409,3 +409,20 @@ Deadness was independently classified by Code Health (`85006565`) and mechanical
 Bounded validation actually executed at exact post-pin canonical-LF bytes: forward/reverse apply OK; patched/restored target bytes exact; normal typecheck exit 0 with empty output; focused ESLint exit 0 with empty output; tsx module-import smoke exit 0 with expected live exports present and removed exports absent. This is lane-level next-batch evidence only, not binding/certification evidence. Component render tests, browser/accessibility tests, full unit/e2e tests, Next.js build, migration validation, scanner execution, binding-run steps, and UAT were not executed or claimed.
 
 Important adjudication caveat: these are generic reusable UI primitives, so zero current use is weaker evidence of permanent deadness than for private helpers. CR-DC-013 is staged as mechanically dead code requiring explicit UI-owner adjudication, not asserted as obviously correct design-system direction. It remains a staged patch only.
+
+## Tranche 10 addendum — CR-DC-014 dead contract-generation payload loader (2026-12-18T13:11Z)
+
+Patch: `cr-dc-014-remove-dead-loadPayloadForValidation.patch`
+SHA-256: `e45dc24ae8377f46b54de536d9be6682df10b58fa7b2f6ce99276420c908a8fa`
+Exact validation base: `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810`
+Validation report: `dead-code-crdc014-validation-2026-12-18.md`, sha256 `da89281d15628fe9dbcedd50117a63830cb400d18ae69885dd8ee1c21d8ec654`
+
+Removes one zero-reference exported database helper from `lib/contracts/generation.ts`:
+
+- `loadPayloadForValidation`
+
+Deadness was independently classified by Code Health (`85006565`) and mechanically reproduced by Code Reaper at current origin: exactly one repository-wide word-boundary occurrence exists, the export declaration. Direct module consumers import only the live generation APIs; the helper performed no validation despite its name.
+
+Bounded validation actually executed at exact post-pin canonical-LF bytes: forward/reverse apply OK; patched/restored target bytes exact; normal typecheck exit 0 with empty output; focused ESLint exit 0 with empty output; tsx module-import smoke exit 0 with expected live exports present and removed export absent. This is lane-level next-batch evidence only, not binding/certification evidence. DB-backed contract-generation tests, full unit/e2e tests, build, legal-package validation, scanner execution, binding-run steps, and UAT were not executed or claimed.
+
+Because the target is legal/contract-generation surface, CR-DC-014 is high-review-sensitivity despite its small mechanical shape. It remains a staged patch only and requires explicit legal/contracts-owner review through the future controlled batch channel.
