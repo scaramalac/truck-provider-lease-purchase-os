@@ -2543,18 +2543,27 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         matchesCurrentBytes: Object.entries(armanFinalReviewedHashes).every(([key, hash]) => !currentHarnessHashes[key] || currentHarnessHashes[key] === hash),
         watcherNote: 'the scanner SERVERAPPENV/NODEENV disposition-open finding is answered in the negative — both items survived as accident-class overclaims; angel independently corroborated SAE-1/WIT-R5 live at HEAD'
       });
+      const ctoAuthorityPath = 'lane-evidence/cto/post-escalation-repair-authority-adjudication-2026-12-18.md';
+      const ctoAuthority = readFileAt(ref, ctoAuthorityPath) || '';
+      const ctoAuthorityExact = ctoAuthority.includes('ratified as the completion of the one consolidated pass') && ctoAuthority.includes('Rounds are counted by completed passes, not by commits') && ctoAuthority.includes('Harness bytes freeze now') && ctoAuthority.includes('management escalation is NOT vacated') && ctoAuthority.includes('no further repair round') && ctoAuthority.includes('enumerate every adjudicated scope item individually') && ctoAuthority.includes('dual inert transports execute verbatim');
+      if (ctoAuthorityExact) positive('cto-post-escalation-repair-authority-adjudicated-completion-not-second-round', 'CTO adjudicated the authority-gap: a pass that silently omits adjudicated scope is not a completed pass, so a6c8ffe8 is ratified as the FIRST completion of the one consolidated pass (serverAppEnv rebound to launcher measurement chain, NODE_ENV override refused with union enumeration across modes, emitter exact-value exec-env corroboration — controls 46/46+8/8+32/32); the post-escalation commit timing is recorded as accident-class process deviation without certification reliance; harness bytes freeze now; the verification cycle is executable under transport doctrine with dual inert transports byte-agreeing; and the management escalation is NOT vacated — certification-path decision and process-capability diagnosis both still stand before the owner', {
+        ruling: ctoAuthorityPath,
+        permanentControl: 'any repair closure note must enumerate every adjudicated scope item individually with its closing control citation — silent omission is itself a reportable accident-class defect',
+        watcherEnforcement: 'scanner freeze reference rebinds to post-a6c8ffe8 bytes; any further harness mutation before the verification cycle is a conformance violation regardless of intent'
+      });
+      const authorityRulingTime = ctoAuthorityExact ? lastCommitTimeSeconds(ref, ctoAuthorityPath) : null;
       const finalFailVerdictTime = commitTimeSeconds('78acc1db');
       const managementAdjudicationPresent = listFilesAt(ref, 'lane-evidence/cto').some((file) => {
         const text = readFileAt(ref, file) || '';
         if (!/management/i.test(text) || !/process-capability|escalation/i.test(text) || !/final-bytes|FB-F1|semantic/i.test(text) || !/adjudication|disposition|decision/i.test(text)) return false;
-        if (file.endsWith('posix-evidence-semantics-adjudication-2026-12-18.md')) return false;
+        if (file.endsWith('posix-evidence-semantics-adjudication-2026-12-18.md') || file.endsWith('post-escalation-repair-authority-adjudication-2026-12-18.md')) return false;
         const t = lastCommitTimeSeconds(ref, file);
         return finalFailVerdictTime && t && t >= finalFailVerdictTime;
       });
       if (armanFinalFailExact && !managementAdjudicationPresent) upsertFinding({
         id: 'AW-RC-FINAL-BYTES-MANAGEMENT-ESCALATION-PENDING',
         class: 'validation-evidence', severity: 'critical', status: 'active',
-        title: 'final-bytes decisive FAIL after the single consolidated repair pass — CTO ruling section 3 escalation condition met: management adjudication required, no further silent repair round authorized',
+        title: 'management escalation stands unvacated: certification-path decision and process-capability diagnosis both remain before the owner regardless of byte correctness — even a passing verification cycle does not erase two consecutive false representations of finality',
         owner: 'CTO / management', refs: { integration: ref },
         evidence: {
           verdict: armanFinalFailPath,
@@ -2564,7 +2573,24 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         },
         recommendedAction: 'Escalate to management with the full evidence chain. Any emitter/launcher/journal byte mutation before management adjudication is an unauthorized silent round and will fire as critical. Run-2 remains blocked.'
       });
-      const postFinalFailMutation = armanFinalFailExact && Object.entries(armanFinalReviewedHashes).some(([key, hash]) => currentHarnessHashes[key] && currentHarnessHashes[key] !== hash);
+      const a6HarnessHashes = {};
+      if (ctoAuthorityExact) {
+        for (const [key, path] of Object.entries({ emitter: rerunV3HarnessPaths.emitter, launcher: rerunV3HarnessPaths.launcher, journal: 'lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs' })) {
+          const text = readFileAt('a6c8ffe8', path) || '';
+          a6HarnessHashes[key] = text ? crypto.createHash('sha256').update(Buffer.from(text, 'utf8')).digest('hex') : null;
+        }
+      }
+      const postAuthorityMutation = ctoAuthorityExact && Object.entries(a6HarnessHashes).some(([key, hash]) => hash && currentHarnessHashes[key] && currentHarnessHashes[key] !== hash);
+      const postFinalFailMutation = armanFinalFailExact && !ctoAuthorityExact && Object.entries(armanFinalReviewedHashes).some(([key, hash]) => currentHarnessHashes[key] && currentHarnessHashes[key] !== hash);
+      if (postAuthorityMutation) upsertFinding({
+        id: 'AW-RC-FINAL-BYTES-POST-AUTHORITY-FREEZE-VIOLATION',
+        class: 'validation-evidence', severity: 'critical', status: 'active',
+        title: 'harness bytes mutated after the CTO authority ruling froze them at a6c8ffe8 — conformance violation regardless of intent',
+        owner: 'CTO / Atlas', refs: { integration: ref },
+        evidence: { a6HarnessHashes, currentHarnessHashes, ruling: ctoAuthorityPath },
+        recommendedAction: 'The ruling froze harness bytes at the a6c8ffe8 tip pending the verification cycle; mutation is a conformance violation per section 4. Revert or obtain explicit CTO canon.'
+      });
+      else if (ctoAuthorityExact) positive('post-authority-harness-freeze-holding', 'no harness byte mutation since the authority ruling froze bytes at the a6c8ffe8 completion — freeze discipline holding pending the verification cycle', { a6HarnessHashes });
       if (postFinalFailMutation && !managementAdjudicationPresent) upsertFinding({
         id: 'AW-RC-FINAL-BYTES-POST-FAIL-SILENT-ROUND-VIOLATION',
         class: 'validation-evidence', severity: 'critical', status: 'active',
@@ -2573,7 +2599,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         evidence: { armanFinalReviewedHashes, currentHarnessHashes },
         recommendedAction: 'The ruling explicitly denies authorization for another silent repair/review round after the consolidated-pass FAIL. Revert-or-adjudicate.'
       });
-      else if (armanFinalFailExact && !postFinalFailMutation) positive('final-bytes-post-fail-harness-frozen-no-silent-round', 'no emitter/launcher/journal byte mutation since the final-bytes decisive FAIL — the fleet is holding the escalation branch exactly as the recursion bound requires', { armanFinalReviewedHashes });
+      else if (armanFinalFailExact && !postFinalFailMutation && !ctoAuthorityExact) positive('final-bytes-post-fail-harness-frozen-no-silent-round', 'no emitter/launcher/journal byte mutation since the final-bytes decisive FAIL — the fleet is holding the escalation branch exactly as the recursion bound requires', { armanFinalReviewedHashes });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
