@@ -201,3 +201,7 @@ Status: active high watch. CTO adjudicated run-1 A1/A2/A3 findings - stand perma
 ## 2026-12-18T12:08:31Z — emitter v3 FAILed adversarial re-review: 3 laundering variants; run-2 stays blocked
 
 Status: active high watch. Arman adversarial re-review found 3 further laundering variants in emitter v3 (PAT delta 47) despite viktor verification. Run-2 condition 1 cannot clear until another repair iteration + fresh PASS. Adversarial machinery working as designed. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T12:31:57Z — emitter v4 exact-identity binding; recursion ended per angel; arman re-review in flight
+
+Status: active high watch. Emitter v4 closes V3-F1..F4 with exact-identity binding; angel terminal threat-model analysis ends the laundering-variant recursion. Viktor verified; arman decisive re-review in flight - condition-1 gate for run-2. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
