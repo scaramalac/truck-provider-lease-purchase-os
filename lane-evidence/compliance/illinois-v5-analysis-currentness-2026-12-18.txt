@@ -1,0 +1,27 @@
+# Compliance Illinois/V5 analysis currentness evidence
+generated_utc: 2026-12-18
+reviewed_head: 27972169d66f681946094c033459dbb6cb63d918
+
+## reviewed head
+$ git rev-parse HEAD
+27972169d66f681946094c033459dbb6cb63d918
+# exit_code=0
+
+## compact probe rerun
+$ python lane-evidence/compliance/probe-illinois-v5-currentness.py
+Illinois/V5 currentness compact probe
+integration_head=27972169d66f681946094c033459dbb6cb63d918
+illinois_publication=109dc83f214cda110095a9c3ec5d0e3d5f0ea9eb
+checks_passed=39/39
+# exit_code=0
+
+## controlled legal/generation diff since Illinois baseline
+$ git diff --name-status dff7e6a8d86a0cbadf34e51e8a36033f222a3533..27972169d66f681946094c033459dbb6cb63d918 -- legal-package scripts/generate-legal-package-documents.ts scripts/validate-legal-package.ts lib/legal-package.ts tests/unit/legal-parity.test.ts
+# no stdout
+# exit_code=0
+
+## post-publication Illinois/V5 external artifact scan (filtered)
+$ git diff --name-only 109dc83f214cda110095a9c3ec5d0e3d5f0ea9eb..27972169d66f681946094c033459dbb6cb63d918 -- docs lane-evidence legal-package  # output filtered for illinois/legal-revision/v5-legal/redline outside lane-evidence/compliance
+# no external Illinois/V5 legal-revision/redline artifact paths after filtering compliance lane evidence
+# exit_code=0
+
