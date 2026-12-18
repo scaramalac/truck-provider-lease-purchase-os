@@ -80,15 +80,16 @@ gate applies unchanged.
 # inspection executables — explicit, sha256-pinnable paths; resolve ONCE and pin:
 export UAT_GIT_BIN=$(command -v git)          # typically /usr/bin/git
 export UAT_SS_BIN=$(command -v ss)            # iproute2 — typically /usr/bin/ss or /bin/ss
+export UAT_GETCONF_BIN=$(command -v getconf)  # clock-tick measurement (PX-F2) — typically /usr/bin/getconf
 export UAT_PSQL_BIN=$(command -v psql)        # postgres client — host or docker-provided
 # each must be a real file; the emitter/launcher sha256-pin them into provenance.
-ls -la "$UAT_GIT_BIN" "$UAT_SS_BIN" "$UAT_PSQL_BIN" || { echo "FATAL: inspection executable missing"; exit 2; }
+ls -la "$UAT_GIT_BIN" "$UAT_SS_BIN" "$UAT_PSQL_BIN" "$UAT_GETCONF_BIN" || { echo "FATAL: inspection executable missing"; exit 2; }
 
 # launcher invocation — same arguments, posix git path:
 node lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs   --pin $PIN --port 3110 --out scratch/server-launcher-attestation.json   --server-log scratch/server-rc.log   --set-env APP_ENV=test   --git "$UAT_GIT_BIN"
 
 # emitter invocation — posix socket-inspection executable REPLACES --powershell:
-node lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs   --pin $PIN --launcher-attestation scratch/server-launcher-attestation.json   --out scratch/environment-attestation.json   --git "$UAT_GIT_BIN"   --ss "$UAT_SS_BIN"
+node lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs   --pin $PIN --launcher-attestation scratch/server-launcher-attestation.json   --out scratch/environment-attestation.json   --git "$UAT_GIT_BIN"   --ss "$UAT_SS_BIN"   --getconf "$UAT_GETCONF_BIN"
 # posix measurement chain (PD-1/PD-2 repaired, controls EA-C26/27): socket ownership
 # is tuple-exact per-line ss parsing — the listener's local address must exactly equal
 # the attested host; wrong-family/wildcard listeners never satisfy. process creation

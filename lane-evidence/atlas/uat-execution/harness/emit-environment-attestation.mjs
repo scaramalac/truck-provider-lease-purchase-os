@@ -83,6 +83,19 @@ const psProvenance = process.platform === 'win32'
   : explicitExe(args.ss || '', 'ss');
 if (!args.powershell && process.platform === 'win32') die('--powershell is required on this platform — explicit inspection executable');
 if (!args.ss && process.platform !== 'win32') die('--ss is required on this platform — explicit inspection executable');
+// PX-F2: clock-tick units are MEASURED, never assumed. proc_pid_stat(5) licenses
+// dividing field 22 by sysconf(_SC_CLK_TCK) — not by a hardcoded constant. the
+// measurement executes through an explicit sha256-pinned getconf with the same
+// provenance discipline as git/ss, recorded in toolProvenance.
+let clkTck = null;
+let getconfProvenance = null;
+if (process.platform !== 'win32') {
+  if (!args.getconf) die('--getconf is required on this platform — clock-tick units are measured, never assumed (PX-F2)');
+  getconfProvenance = explicitExe(args.getconf, 'getconf');
+  const gr = spawnSync(args.getconf, ['CLK_TCK'], { encoding: 'utf8', timeout: 10000 });
+  clkTck = Number((gr.stdout || '').trim());
+  if (gr.status !== 0 || !Number.isInteger(clkTck) || clkTck <= 0 || clkTck > 100000) die(`getconf CLK_TCK measurement failed or implausible ('${(gr.stdout || '').trim()}') — creation-time units unmeasurable, fail closed`);
+}
 const maxAgeMinutes = Number(args['max-age-minutes'] || 240);
 if (!Number.isFinite(maxAgeMinutes) || maxAgeMinutes <= 0 || maxAgeMinutes > 1440) die('--max-age-minutes must be in (0, 1440]');
 if (fs.existsSync(args.out)) die(`output '${args.out}' already exists — attestation emission never overwrites evidence`);
@@ -241,6 +254,14 @@ function posixSocketOwnerPid(port, exactHost) {
   // identity and must neither satisfy nor confuse the measurement. filter the exact
   // tuple first, extract the pid from that line only.
   const wantedHost = exactHost.replace(/^\[/, '').replace(/\]$/, '');
+  // PX-F1: ambiguity refuses. every pid= entry across EVERY exact-tuple row is
+  // collected — shared-ownership shapes (SO_REUSEPORT groups, socket inheritance,
+  // forked holders) are a real benign-confusion class, and first-match-wins would
+  // silently bind whichever holder ss happened to list first. exactly ONE distinct
+  // pid may hold the exact tuple; zero or several both fail closed (one pid with
+  // multiple fds is one holder, not ambiguity).
+  const distinctPids = new Set();
+  let tupleSeen = false;
   for (const line of (r.stdout || '').split('\n')) {
     const cols = line.trim().split(/\s+/);
     if (cols.length < 4) continue;
@@ -248,17 +269,19 @@ function posixSocketOwnerPid(port, exactHost) {
     if (!local.endsWith(`:${port}`)) continue;
     const localHost = local.slice(0, local.length - `:${port}`.length).replace(/^\[/, '').replace(/\]$/, '');
     if (localHost !== wantedHost) continue;
-    const m = line.match(/pid=(\d+)/);
-    return m ? Number(m[1]) : null;
+    tupleSeen = true;
+    for (const m of line.matchAll(/pid=(\d+)/g)) distinctPids.add(Number(m[1]));
   }
-  return null;
+  if (!tupleSeen) return null;
+  if (distinctPids.size !== 1) return null;
+  return [...distinctPids][0];
 }
-function posixProcessCreationMs(pid) {
+function posixProcessCreationMs(pid, clkTckMeasured) {
   // PD-2 repair: process creation time on posix. /proc/<pid>/stat field 22
-  // (starttime) is clock ticks since boot in USER_HZ units (always 100 on
-  // mainstream linux — the kernel scales to USER_HZ for /proc regardless of
-  // CONFIG_HZ); combined with /proc/stat btime this yields epoch milliseconds
-  // on the same host clock the launcher recorded spawn with.
+  // (starttime) is clock ticks since boot; the divisor is sysconf(_SC_CLK_TCK)
+  // MEASURED on this host via pinned getconf (PX-F2 — never a hardcoded constant).
+  // combined with /proc/stat btime this yields epoch milliseconds on the same
+  // host clock the launcher recorded spawn with.
   try {
     const statTxt = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
     const closeParen = statTxt.lastIndexOf(')');
@@ -271,7 +294,7 @@ function posixProcessCreationMs(pid) {
     if (!btimeLine) return null;
     const bootEpochSec = Number(btimeLine.split(/\s+/)[1]);
     if (!Number.isFinite(bootEpochSec) || bootEpochSec <= 0) return null;
-    return Math.round(bootEpochSec * 1000 + (startTicks / 100) * 1000);
+    return Math.round(bootEpochSec * 1000 + (startTicks / clkTckMeasured) * 1000);
   } catch { return null; }
 }
 const socketOwnerPid = process.platform === 'win32' ? windowsSocketOwnerPid(srv.port, srv.host) : posixSocketOwnerPid(srv.port, srv.host);
@@ -327,7 +350,7 @@ let socketOwnerCreationVerified = null;
     if (!createdRaw) die(`socket-owning pid ${socketOwnerPid} creation time unreadable — pid-identity durability unverifiable, fail closed`);
     createdMs = Date.parse(createdRaw);
   } else {
-    createdMs = posixProcessCreationMs(socketOwnerPid);
+    createdMs = posixProcessCreationMs(socketOwnerPid, clkTck);
     if (createdMs === null) die(`socket-owning pid ${socketOwnerPid} creation time unreadable via /proc — pid-identity durability unverifiable, fail closed`);
   }
   if (!Number.isFinite(createdMs)) die('socket-owner creation timestamp unparseable');
@@ -400,7 +423,7 @@ const artifact = {
     launcherAttestationSha256: launcherSha256,
     launcherAttestationByteLength: Buffer.byteLength(launcherRaw)
   },
-  toolProvenance: { git: gitProvenance, processInspection: psProvenance }
+  toolProvenance: { git: gitProvenance, processInspection: psProvenance, ...(getconfProvenance ? { getconf: getconfProvenance, measuredClockTicksPerSecond: clkTck } : {}) }
 };
 fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });
 const tmp = `${args.out}.tmp-${crypto.randomUUID()}`;

@@ -13,8 +13,9 @@ import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const HARNESS = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const HARNESS = path.dirname(fileURLToPath(import.meta.url));
 const EMITTER = path.join(HARNESS, 'emit-environment-attestation.mjs');
 const results = [];
 function control(id, description, fn) {
@@ -32,12 +33,20 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'env-att-ctrl-'));
 const REPO = path.resolve(HARNESS, '../../../..');
 const head = spawnSync('git', ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim();
-const GITEXE = process.platform === 'win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : '/usr/bin/git';
-const PSEXE = process.platform === 'win32' ? 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe' : '/usr/bin/ss';
+// PX-F3: posix executable locations are host-layout-variable (ss lives at /usr/sbin/ss,
+// /usr/bin/ss, or /bin/ss across distributions; git likewise) — resolve dynamically,
+// never hardcode. absence surfaces fail-closed in the existence checks below regardless.
+function resolveExe(candidates) {
+  for (const c of candidates) { try { fs.accessSync(c, fs.constants.X_OK); return c; } catch {} }
+  return candidates[0];
+}
+const GITEXE = process.platform === 'win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : resolveExe(['/usr/bin/git', '/bin/git', '/usr/local/bin/git']);
+const PSEXE = process.platform === 'win32' ? 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe' : resolveExe(['/usr/sbin/ss', '/usr/bin/ss', '/bin/ss', '/sbin/ss']);
 if (!fs.existsSync(GITEXE)) throw new Error(`control host git not at ${GITEXE}`);
 if (!fs.existsSync(PSEXE)) throw new Error(`control host inspection executable not at ${PSEXE}`);
 const liveBuildId = fs.readFileSync(path.join(REPO, '.next', 'BUILD_ID'), 'utf8').trim();
-const psArgs = process.platform === 'win32' ? ['--powershell', PSEXE] : ['--ss', PSEXE];
+const GETCONFEXE = process.platform === 'win32' ? null : resolveExe(['/usr/bin/getconf', '/bin/getconf']);
+const psArgs = process.platform === 'win32' ? ['--powershell', PSEXE] : ['--ss', PSEXE, '--getconf', GETCONFEXE];
 
 function run(args) {
   const r = spawnSync(process.execPath, [EMITTER, ...args], { encoding: 'utf8', timeout: 60000 });
@@ -419,6 +428,18 @@ control('EA-C26', 'PD-1: posix socket-owner parsing binds the exact tuple — wr
     + 'LISTEN 0 511 [::1]:3110 [::]:* users:(("decoy",pid=9999,fd=20))\n'
     + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1234,fd=20))\n');
   assert(f4(3110, '127.0.0.1') === 1234, 'decoy-first ordering yielded wrong pid');
+  // 6. PX-F1: multiple distinct pids on ONE exact-tuple row — ambiguity refuses
+  const f6 = makeFn(hdr + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("a",pid=1234,fd=20),("b",pid=1235,fd=21))\n');
+  assert(f6(3110, '127.0.0.1') === null, 'multi-pid row did not refuse — first-match-wins ambiguity open (PX-F1)');
+  // 7. PX-F1: distinct pids across MULTIPLE exact-tuple rows — ambiguity refuses
+  const f7 = makeFn(hdr
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("a",pid=1234,fd=20))\n'
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("b",pid=1235,fd=21))\n');
+  assert(f7(3110, '127.0.0.1') === null, 'multi-row distinct pids did not refuse (PX-F1)');
+  // 8. PX-F1 non-ambiguity: SAME pid with multiple fds across rows is one holder — yields the pid
+  const f8 = makeFn(hdr
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1234,fd=20),("node",pid=1234,fd=21))\n');
+  assert(f8(3110, '127.0.0.1') === 1234, 'same-pid multiple fds wrongly treated as ambiguity');
   // 5. ipv6 exact tuple matches when it IS the attested host
   const f5 = makeFn(hdr + 'LISTEN 0 511 [::1]:3110 [::]:* users:(("node",pid=4321,fd=20))\n');
   assert(f5(3110, '[::1]') === 4321, 'exact ipv6 tuple did not yield pid');
@@ -448,13 +469,19 @@ control('EA-C27', 'PD-2: posix process creation derivation correct per /proc doc
   };
   const factory = new Function('fs', `${fnSrc}; return posixProcessCreationMs;`);
   const fn = factory(mockFs);
-  const ms = fn(1234);
+  const ms = fn(1234, 100);
   const expected = 1700000000 * 1000 + 100; // 100 ticks = 1s at USER_HZ 100 → wait: 100 ticks/100 = 1s = 1000ms
   assert(ms === 1700000000 * 1000 + 1000, `creation ms ${ms} != expected ${1700000000 * 1000 + 1000} — field indexing or tick math wrong`);
   // comm field with spaces/parens must not shift indexing
   const trickyStat = `1234 (weird ) name) S ${statFields.join(' ')}\n`;
-  const ms2 = factory({ readFileSync: (p) => p.includes('1234/stat') ? trickyStat : procStat })(1234);
+  const ms2 = factory({ readFileSync: (p) => p.includes('1234/stat') ? trickyStat : procStat })(1234, 100);
   assert(ms2 === ms, 'comm-field parens/spaces shifted indexing — parsing fragile');
+  // PX-F2: the divisor is the measured parameter, never hardcoded — same ticks at
+  // clkTck 50 must yield double the milliseconds
+  const msHalf = fn(1234, 50);
+  assert(msHalf === 1700000000 * 1000 + 2000, `measured divisor not honored — hardcoded-unit defect class (PX-F2): ${msHalf}`);
+  // static invariant: no hardcoded /100 divisor survives in the shipped function
+  assert(!/startTicks \/ 100/.test(fnSrc), 'hardcoded USER_HZ divisor present — PX-F2 open');
   // missing process fails closed
   assert(fn(9999) === null, 'nonexistent pid did not fail closed');
   // creation binding mandatory on posix — static invariant: no conditional that
@@ -464,11 +491,11 @@ control('EA-C27', 'PD-2: posix process creation derivation correct per /proc doc
   // checks execute unconditionally afterward. verified by ordering: both measurement
   // branches appear before the symmetric checks within the shared block.
   const win32MeasureIdx = bindingBlock.indexOf("process.platform === 'win32'");
-  const posixMeasureIdx = bindingBlock.indexOf('posixProcessCreationMs(socketOwnerPid)');
+  const posixMeasureIdx = bindingBlock.indexOf('posixProcessCreationMs(socketOwnerPid,');
   const symIdx = bindingBlock.indexOf('createdMs > spawnedMs + 1000');
   assert(win32MeasureIdx !== -1 && posixMeasureIdx !== -1 && symIdx !== -1, 'binding block structure incomplete — measurement branches or symmetric checks missing');
   assert(win32MeasureIdx < symIdx && posixMeasureIdx < symIdx, 'symmetric binding not ordered after measurement on both platforms');
-  assert(/posixProcessCreationMs\(socketOwnerPid\)/.test(bindingBlock), 'posix path does not measure creation time');
+  assert(/posixProcessCreationMs\(socketOwnerPid, clkTck\)/.test(bindingBlock), 'posix path does not measure creation time with the measured divisor');
   assert(/createdMs > spawnedMs \+ 1000/.test(bindingBlock) && /createdMs < spawnedMs - 2000/.test(bindingBlock), 'symmetric binding not platform-independent');
 });
 
