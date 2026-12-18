@@ -1,4 +1,4 @@
-# NOE — primary batch gate status (corrected 2026-12-17 ~23:59 UTC)
+# NOE — primary batch gate status (corrected 2026-12-18 ~00:10 UTC)
 
 Authoritative Co-CTO working snapshot. Detailed citations live in the critical-path register/manifest; this file is the short operational board. Nothing here authorizes staging/landing.
 
@@ -16,7 +16,7 @@ Authoritative Co-CTO working snapshot. Detailed citations live in the critical-p
 | synthetic-email estate validator v3 | **YELLOW** | v3 closes Security OBS-1. Noe first full independent PASS includes DB estate+canary; Security independently concurs on static-scan axis but did not execute DB axes. Mechanical 14th-candidate preflight is green. Full second PASS or explicit CTO acceptance of complementary-axis coverage plus batch-scope/repair adjudication remains required. Static-only remains non-certifying. |
 | staging assembly | **BLOCKED** | review/design gates above plus owner-directed local pause. Release Tester is local/paused; no staging write may begin. |
 | composed-tree dual pre-landing PASS | **PENDING** | after staging assembly. Patch-level PASSes do not substitute. |
-| pin restrictions draft | **GREEN pre-verification** | Security reviewed Noe draft conformant at `19038d2e`; binding verification remains pin-time only. |
+| pin restrictions draft | **YELLOW v2 re-review** | Security pre-verified original draft `19038d2e`; Pluto second review found holes. Noe amended draft v2 `39287bab` to carry GM-R3/validator/synthetic/settlement restrictions explicitly. Re-review required; binding verification remains pin-time only. |
 | exact pack/heavy validation/pin/binding run | **PENDING** | after landed exact batch commit and required evidence. |
 
 Immediate critical path: settlement companion second PASS + synthetic exact-unit full/complementary disposition + validator-v3 CTO scope decision + GM-R3 CTO design decision → owner unpauses/Release Tester staging assembly → composed dual PASS → single landing → exact pack/heavy validation/audit → pin.
