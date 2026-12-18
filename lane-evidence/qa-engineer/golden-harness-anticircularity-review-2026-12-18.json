@@ -1,0 +1,46 @@
+{
+  "comparisonPathAnalysis": {
+    "comparisonOperator": "node:util isDeepStrictEqual \u2014 type-sensitive, distinguishes number from string and structural shape",
+    "expectationSource": "canonicalGoldenExpectation copies doctrine fixture values verbatim into the expectation object; no canonical-representation enforcement",
+    "integerCentPrimitives": "requireIntegerCentAmount/assertExactIntegerCents enforce safe-integer values but are auxiliary utilities, NOT wired into the golden comparison path",
+    "jsNumberHole": "JavaScript cannot distinguish integer arithmetic from float arithmetic landing on integral doubles; value-level equality cannot bind arithmetic exactness"
+  },
+  "correctiveDesign": {
+    "elements": [
+      "loader validation: monetary expectation positions must use canonical representation (string-encoded integers or structured cent objects per doctrine), bare JSON numbers in monetary positions fail closed at load time",
+      "harness negative-space probe: synthetic bare-number correct-value handler output must produce status 'failed' against canonical-representation expectations \u2014 a permanent anti-circularity witness in the suite",
+      "representation policy decision belongs to doctrine/compliance: which positions are monetary and which canonical form (string vs structured) is authoritative \u2014 QA does not decide doctrine"
+    ],
+    "scope": "narrow amendment composing with the deferred V5 oracle machinery pair (batch input, not freeze bypass)"
+  },
+  "evidencePosture": "analysis only; no product mutation; machinery amendment is batch/review input",
+  "executionHead": "1b27ec5cbf03c7105819de84ffedc19c47c97bcb",
+  "findings": [
+    {
+      "detail": "if doctrine expectations ever encode monetary positions as bare JSON numbers, a float-arithmetic handler producing integral doubles passes deep-strict comparison invisibly \u2014 circular agreement in value-space. The negative-space control (R2) then cannot fail because representation-level binding was never required. Enforcement currently depends entirely on unverified doctrine encoding discipline.",
+      "evidence": "tests/helpers/v5-golden-fixtures.ts lines 109-123 (verbatim copy), 323 (deep-strict comparison), 293-305 (unwired integer-cent primitives)",
+      "id": "AC-1",
+      "severity": "machinery-gap-pre-handler",
+      "title": "loader does not enforce canonical monetary representation in expectation values"
+    },
+    {
+      "composesWith": "gino probe R2 \u2014 activates at first domain handler",
+      "detail": "the harness suite validates integer-cent primitive rejection of fractional values, but no probe demonstrates that a handler returning correct VALUES in non-canonical REPRESENTATION fails the golden comparison. Without this probe the harness cannot detect its own type-space blindness when handlers land.",
+      "id": "AC-2",
+      "severity": "probe-design-gap",
+      "title": "no negative-space self-test proves bare-number correct-value outputs fail"
+    },
+    {
+      "detail": "deep-strict equality DOES distinguish bare numbers from string-encoded or structured canonical cents \u2014 the comparison operator is sufficient; only the representation enforcement is missing. The corrective is narrow: loader-level representation policy plus one negative-space probe, not a harness redesign.",
+      "id": "AC-POSITIVE",
+      "severity": "positive",
+      "title": "structural type-space binding exists once representation is canonical"
+    }
+  ],
+  "generatedAt": "2026-12-18T10:45:00Z",
+  "schemaVersion": "qa-golden-harness-anticircularity-review-v1",
+  "subject": {
+    "doctrineContext": "gino probe R2 armed \u2014 bare-number-correct-cents handlers must FAIL at first handler landing",
+    "harness": "tests/helpers/v5-golden-fixtures.ts + tests/unit/v5-golden-fixture-harness.test.ts (landed 6005bce)"
+  }
+}
