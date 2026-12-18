@@ -1,12 +1,11 @@
-# SWARM BOT early warnings — current (2026-12-18T16:50:51.073Z)
+# SWARM BOT early warnings — current (2026-12-18T16:56:14.791Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **2**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-18T16:28:55.000Z |
-| critical | noe | dead | 2h 14m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T14:36:19.000Z |
-| critical | pluto | dead | 7h 24m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| critical | noe | dead | 2h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T14:36:19.000Z |
+| critical | pluto | dead | 7h 29m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state
