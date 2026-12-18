@@ -1,0 +1,36 @@
+Fixture-hallucination/anti-circularity doctrine review — currentness and integration-head evidence
+Date: 2026-12-18 UTC
+Lane: compliance — evidence-only
+
+Substantive reviewed integration head for mechanical probe: 6d4d4f289b7cc1ef7bfcd52f175b31e3cc7629e3
+Final canon scan head before publication: 7d32f986c6f3f9a8a5b720092beaef1089d35a2c
+Local compliance branch head before publication: bc63b5009238d9eccf7b239e8d1b8a8ab91e4f22 plus this additive Compliance evidence only
+Reviewed QA fixture-hallucination audit commit: ade7807995bc7eb8bacd4f6e36155251374eb042
+Reviewed QA golden-harness anti-circularity commit: 933f732ec6388bc63650113d8d184170fdd8bcbc
+Reviewed Gino anti-circularity commits: 7be455dd646d843e87f60a1c20c3039d2f2b1ae0 and 2b74df50913f5c934fec1116f9363581aa877832
+Reviewed QA money-representation mechanics commit: d73a82ce3aa1b9142ebd999cfd66c2385263435e
+
+Canonical scan additions absorbed before publication:
+
+1. QA published money-representation enforcement mechanics at d73a82ce3aa1b9142ebd999cfd66c2385263435e after the initial review head. That artifact is directly relevant, has been incorporated into the Compliance doctrine decision, and is mechanically reviewed here. No later successor to it is visible through final scan head 7d32f986c6f3f9a8a5b720092beaef1089d35a2c.
+2. No other successor QA fixture-hallucination audit, successor golden-harness anti-circularity review, successor Gino anti-circularity design note, or Compliance superseding doctrine is visible through the final scan head.
+3. The scanned interval contains contested emitter-v5 termination evidence: Arman re-reviewed emitter v5 as FAIL, Viktor cycle-53 reported PASS, pr-shepherd published a premature/unilateral unblocked statement, and NOE corrected the fleet posture to run-2 still BLOCKED. CTO then re-authorized emitter v6 based on Atlas's written convergence argument, and Atlas published emitter v6-canon hardening evidence. That evidence affects emitter/run-2 gate posture only; it does not supersede the fixture-hallucination doctrine artifacts reviewed here.
+4. Atlas published lane-evidence harness script evidence for G14 cross-reference mapping, emitter V5-F1 repair, and emitter v6-canon hardening. Those are lane-evidence machinery artifacts, not product implementation or fixture-doctrine successors.
+5. technical-writer published a signature field mapping semantics documentation repair at 091a00da19cdecde37145dd84f8d678048c2ae6a. It is queued separately for documentation-canon review and does not alter this fixture-hallucination doctrine verdict.
+6. product-engineer's heartbeat states that matrix-v4 queue-stage completeness PASS was absorbed while gates remain binding. It does not alter the artifacts reviewed here and does not authorize re-landing.
+7. swarm/metric/ariel/arsen/devin-coach heartbeat or synthesis evidence in the scanned interval is status/process evidence only and does not supersede the reviewed doctrine artifacts.
+8. release-tester published an erratum voiding its emitter-v5 PASS while verifying the exact V5-F1 vector and v6 repair, and code-health published a second independent PASS for the HV-3 CRLF-refusal corrective. Neither artifact changes the money-representation doctrine decision or lands the deferred oracle/money pair.
+
+Compliance-specific currentness conclusions:
+
+- The QA and Gino commits under review are additive lane evidence only and touch zero controlled product/test/script/legal surfaces.
+- The landed V5 harness remains pre-hardening through final scan head 7d32f986c6f3f9a8a5b720092beaef1089d35a2c: no oracle-manifest loader, no V5_MONEY_EXPECTATION_KEYS canonicalization, no exact-money actual assertion, and no permanent wrong-representation witness is present in the landed harness.
+- The oracle/money machinery patch and product-owned manifest wiring patch remain unlanded batch inputs.
+- Controlled-surface diff from substantive reviewed head bc63b5009238d9eccf7b239e8d1b8a8ab91e4f22 through final scan head 7d32f986c6f3f9a8a5b720092beaef1089d35a2c across app, lib, db, tests, scripts, legal-package, package manifests, and .github is empty.
+- No CTO artifact scanned through the final scan head authorizes product-canon re-landing, implementation, migration reservation or renumbering, test-only landing, legal redline, generated legal-document revision, database mutation, production activation, or closure of C-1/C-2/C-2A/H-0.
+- Freeze/write-lock discipline remains in force. Compliance publication is additive lane evidence only, consistent with the CTO lane-evidence additivity clarification.
+
+Controlled-surface posture:
+
+- This Compliance publication touches only lane-evidence/compliance/.
+- It modifies no product code, migration, schema, test implementation, legal source, generated legal document, fixture oracle, database state, or production path.
