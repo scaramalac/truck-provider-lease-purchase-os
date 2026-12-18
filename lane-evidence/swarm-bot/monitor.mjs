@@ -45,6 +45,9 @@ function git(gitArgs, options = {}) {
 function tryGit(gitArgs, options = {}) {
   try { return git(gitArgs, options); } catch { return ''; }
 }
+function tryGitOrNull(gitArgs, options = {}) {
+  try { return git(gitArgs, options); } catch { return null; }
+}
 function readState() {
   try { return JSON.parse(readFileSync(STATE_PATH, 'utf8')); } catch { return { lanes: {}, publish: {} }; }
 }
@@ -286,6 +289,7 @@ let evidenceAdjCacheDirty = false;
 function evidenceAdjCached(key, compute) {
   if (evidenceAdjCache.has(key)) return evidenceAdjCache.get(key);
   const result = compute();
+  if (result == null) return [];
   evidenceAdjCache.set(key, result);
   evidenceAdjCacheDirty = true;
   return result;
@@ -302,7 +306,8 @@ const docsDiffCache = new Map();
 function addedDocsDiffForCommit(commit) {
   if (docsDiffCache.has(commit.sha)) return docsDiffCache.get(commit.sha);
   const base = commit.parents?.[0] ?? `${commit.sha}^`;
-  const diff = tryGit(['diff', '--unified=0', base, commit.sha, '--', 'docs/'], { timeout: 10000 });
+  const diff = tryGitOrNull(['diff', '--unified=0', base, commit.sha, '--', 'docs/'], { timeout: 30000 });
+  if (diff == null) return null;
   const added = diff.split('\n').filter((line) => line.startsWith('+') && !line.startsWith('+++')).join('\n');
   docsDiffCache.set(commit.sha, added);
   return added;
@@ -312,6 +317,7 @@ function evidenceAdjacentDocsFiles(commit) {
   if (!proseDocs.length) return [];
   return evidenceAdjCached(`${commit.sha}:docs`, () => {
     const added = addedDocsDiffForCommit(commit);
+    if (added == null) return null;
     return (CERTIFICATION_CLAIM_RE.test(added) || UPPERCASE_PASS_RE.test(added)) ? proseDocs : [];
   });
 }
@@ -320,13 +326,14 @@ function evidenceAdjacentAnyPathFiles(commit) {
   if (!candidates.length) return [];
   return evidenceAdjCached(`${commit.sha}:any`, () => {
     const base = commit.parents?.[0] ?? `${commit.sha}^`;
-    const diff = tryGit(['diff', '--unified=0', base, commit.sha, '--', ...candidates], { timeout: 15000 });
+    const diff = tryGitOrNull(['diff', '--unified=0', base, commit.sha, '--', ...candidates], { timeout: 30000 });
+    if (diff == null) return null;
     const added = diff.split('\n').filter((line) => line.startsWith('+') && !line.startsWith('+++')).join('\n');
     return (CERTIFICATION_CLAIM_RE.test(added) || UPPERCASE_PASS_RE.test(added)) ? candidates : [];
   });
 }
 function latestCommitMsForPath(path) {
-  const out = tryGit(['log', '-1', '--format=%cI', REF, '--', path], { timeout: 10000 }).trim();
+  const out = tryGit(['log', '-1', '--format=%cI', REF, '--', path], { timeout: 30000 }).trim();
   const ms = Date.parse(out);
   return Number.isFinite(ms) ? ms : null;
 }
@@ -347,7 +354,9 @@ function parseFreezeWindow(commits24h) {
   const anchorOrConservative = (path) => {
     const ms = latestCommitMsForPath(path);
     if (ms != null) return ms;
-    return ctoFiles.includes(path) ? 0 : null;
+    // Null anchor = unknown, never negative knowledge. These rulings are established doctrine;
+    // suppression requires positive proof of absence, so any lookup failure applies the scan.
+    return ctoFiles.length === 0 || ctoFiles.includes(path) ? 0 : null;
   };
   const evidenceAdjacentDocsAtMs = anchorOrConservative('lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md');
   const evidenceAdjacentAnyPathAtMs = anchorOrConservative('lane-evidence/cto/freeze-classifier-semantic-gap-ruling-2026-12-17.md');

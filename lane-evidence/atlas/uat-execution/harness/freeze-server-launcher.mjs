@@ -59,6 +59,10 @@ for (const pair of args.setEnv) {
   const key = pair.slice(0, eq);
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) die(`--set-env key '${key}' malformed`);
   if (CONTROLLED_KEYS.includes(key)) die(`--set-env '${key}' is a controlled credential key — controlled keys can never enter the request-server environment, construction refused`);
+  // WIT-R5: NODE_ENV chooses the framework dotenv-loadable set. operator-controllable
+  // mode makes any fixed gate bypassable (.env.test under NODE_ENV=test reproduces).
+  // the launcher constructs production mode deterministically — operator override refused.
+  if (key === 'NODE_ENV') die(`--set-env NODE_ENV refused — the framework dotenv mode is launcher-controlled (production) for binding next start; operator-controllable mode reopens the mode-specific loadable set (WIT-R5)`);
   validatedSetEnv.push({ key, value: pair.slice(eq + 1) });
 }
 
@@ -113,7 +117,11 @@ try { buildId = fs.readFileSync(path.join(REPO, '.next', 'BUILD_ID'), 'utf8').tr
 // hidden dotenv file reintroduces controlled credentials behind the launcher's
 // construction. measured before the probes even run — precondition-first: refuse
 // fast, never spend evidence-gathering work on a run that is void by construction.
-const DOTENV_LOADABLE = ['.env', '.env.local', '.env.production', '.env.production.local'];
+// union across every NODE_ENV mode's loadable set — the launcher constructs production
+// mode deterministically, but defense-in-depth enumeration costs nothing and closes even
+// a construction-bypass confusion class: .env.test/.env.development residue is exactly
+// the developer-residue shape this gate exists for.
+const DOTENV_LOADABLE = ['.env', '.env.local', '.env.production', '.env.production.local', '.env.development', '.env.development.local', '.env.test', '.env.test.local'];
 function enumerateDotenvResidue() {
   const residue = DOTENV_LOADABLE.filter((f) => fs.existsSync(path.join(REPO, f)));
   const evidence = {};
@@ -184,6 +192,10 @@ for (const key of ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 
   if (process.env[key]) spawnEnv[key] = process.env[key];
 }
 spawnEnv.NEXT_TELEMETRY_DISABLED = '1';
+// WIT-R5: production mode by explicit construction — never by absence-default reliance.
+// next start would default to production, but constructed determinism is stronger than
+// verified absence: the mode is what the launcher says it is, recorded exactly.
+spawnEnv.NODE_ENV = 'production';
 const parentPresence = {};
 for (const key of CONTROLLED_KEYS) parentPresence[key] = Object.prototype.hasOwnProperty.call(process.env, key);
 const setEnvRecord = {};
@@ -261,6 +273,15 @@ const artifact = {
     controlledAbsenceByConstruction: controlledAbsenceProof,
     operatorSetEnvKeys: Object.keys(setEnvRecord).sort(),
     operatorSetEnvValuesRedacted: true,
+    // SAE-1: APP_ENV is a non-secret operational parameter, explicitly allowlisted —
+    // the certification canary chain derives appEnvProduction from this value, so it
+    // must be reconstructible downstream. recording the exact constructor-measured
+    // value binds the journal witness to the server measurement chain instead of the
+    // operator shell. absence is recorded as null honestly (never 'unset' conflation).
+    nonSecretOperationalParameters: {
+      APP_ENV: Object.prototype.hasOwnProperty.call(spawnEnv, 'APP_ENV') ? spawnEnv.APP_ENV : null,
+      allowlistRationale: 'APP_ENV only — certification-relevant operational mode, not a credential; no other operator values recorded'
+    },
     note: 'controlled credential absence is construction-direct evidence for THIS server process — the launcher is its parent and built its environment'
   },
   negativeStartupProbes: negativeProbes,

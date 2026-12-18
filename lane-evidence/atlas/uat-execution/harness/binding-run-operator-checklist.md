@@ -174,10 +174,12 @@ node lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs \
 # unproven; the artifact records honestly and the validator fails closed.
 # controlled absence by construction MUST print true — construction proof can
 # only fail if the launcher itself is defective; STOP.
-# the journal server-app-env witness is retained as shell corroboration, but the
-# binding evidence is now the launcher's spawn-env construction record.
+# the journal server-app-env witness is bound to the launcher measurement chain
+# (SAE-1 repair) — it reads the constructor-recorded non-secret APP_ENV from the
+# launcher attestation, pin-verified, never the operator shell environment.
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
-  --file scratch/freeze-journal.json --kind server-app-env
+  --file scratch/freeze-journal.json --kind server-app-env \
+  --launcher-attestation scratch/server-launcher-attestation.json
 # attestation emission consumes ONLY the launcher artifact — never a deployment
 # attestation transplanted from another process:
 node lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs \

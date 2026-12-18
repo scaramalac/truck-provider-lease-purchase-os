@@ -766,6 +766,40 @@ control('FM-C43', 'WIT-R4 static: non-whitelisted ignored residue witnesses fals
   assert(/verifyRepoIdentity/.test(srcJ), 'repository identity verification absent — WIT-R1c open');
 });
 
+// ---------- SAE-1 regression controls ----------
+
+control('FM-C44', 'SAE-1: server-app-env witness refuses without --launcher-attestation — shell capture path eliminated', () => {
+  const JOURNAL = path.join(HARNESS, 'freeze-journal.mjs');
+  const f = path.join(scratch, 'c44.json');
+  buildWitnessedJournal(f, PIN_A);
+  const r = spawnSync(process.execPath, [JOURNAL, 'witness', '--file', f, '--kind', 'server-app-env'], {
+    encoding: 'utf8', timeout: 30000,
+    env: { ...process.env, APP_ENV: 'production' }
+  });
+  assert(r.status !== 0, 'witness ran without launcher attestation — shell capture path alive (SAE-1 open)');
+  assert(/launcher-attestation/.test(r.stderr || ''), `refusal does not name the binding requirement: ${(r.stderr || '').slice(0, 160)}`);
+});
+
+control('FM-C45', 'SAE-1 static: shell process.env never the measurement source; pin-binding enforced', () => {
+  const srcJ = fs.readFileSync(path.join(HARNESS, 'freeze-journal.mjs'), 'utf8');
+  const saeRegion = srcJ.slice(srcJ.indexOf("kind === 'server-app-env'"), srcJ.indexOf("kind === 'autocrlf-input'"));
+  assert(!/process\.env\.APP_ENV/.test(saeRegion), 'shell process.env.APP_ENV still the measurement source — SAE-1 open');
+  assert(/commitSha !== journal\.pin/.test(saeRegion), 'pin-binding enforcement absent');
+  assert(/nonSecretOperationalParameters/.test(saeRegion), 'launcher non-secret record consumption absent');
+  assert(/artifactType !== 'server-launcher-attestation'/.test(saeRegion), 'wrong-class source refusal absent');
+});
+
+control('FM-C46', 'WIT-R5 static: launcher controls NODE_ENV deterministically, operator override refused, union dotenv enumeration', () => {
+  const srcL = fs.readFileSync(path.join(HARNESS, 'freeze-server-launcher.mjs'), 'utf8');
+  assert(/key === 'NODE_ENV'/.test(srcL) && /NODE_ENV refused/.test(srcL), 'operator NODE_ENV override not refused — WIT-R5 open');
+  assert(/spawnEnv\.NODE_ENV = 'production'/.test(srcL), 'production mode not explicitly constructed');
+  for (const f of ['.env.test', '.env.development', '.env.test.local', '.env.development.local']) {
+    assert(srcL.includes(`'${f}'`), `union enumeration missing ${f} — mode-specific residue invisible`);
+  }
+  // APP_ENV non-secret recording present
+  assert(/nonSecretOperationalParameters/.test(srcL), 'APP_ENV non-secret recording absent — SAE-1 launcher side open');
+});
+
 
 const passed = results.filter((r) => r.pass).length;
 console.log(`\n${passed}/${results.length} controls pass`);

@@ -2262,12 +2262,14 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
   const currentEmitterSource = readFileAt(ref, rerunV3HarnessPaths.emitter) || '';
   const currentEmitterControlsSource = readFileAt(ref, rerunV3HarnessPaths.emitterControls) || '';
   const currentLauncherSource = readFileAt(ref, rerunV3HarnessPaths.launcher) || '';
+  const currentJournalSource = readFileAt(ref, 'lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs') || '';
   const currentLauncherControlsSource = readFileAt(ref, rerunV3HarnessPaths.launcherControls) || '';
   const currentHarnessHashes = {
     emitter: currentEmitterSource ? crypto.createHash('sha256').update(Buffer.from(currentEmitterSource, 'utf8')).digest('hex') : null,
     emitterControls: currentEmitterControlsSource ? crypto.createHash('sha256').update(Buffer.from(currentEmitterControlsSource, 'utf8')).digest('hex') : null,
     launcher: currentLauncherSource ? crypto.createHash('sha256').update(Buffer.from(currentLauncherSource, 'utf8')).digest('hex') : null,
-    launcherControls: currentLauncherControlsSource ? crypto.createHash('sha256').update(Buffer.from(currentLauncherControlsSource, 'utf8')).digest('hex') : null
+    launcherControls: currentLauncherControlsSource ? crypto.createHash('sha256').update(Buffer.from(currentLauncherControlsSource, 'utf8')).digest('hex') : null,
+    journal: currentJournalSource ? crypto.createHash('sha256').update(Buffer.from(currentJournalSource, 'utf8')).digest('hex') : null
   };
   const rerunV5MachineShape = rerunV5Present && rerunV5EmitterSource.includes('if (socketOwnerPid !== srv.pid)') && rerunV5EmitterSource.includes('createdMs > spawnedMs + 1000') && rerunV5EmitterSource.includes('postdates launcher-recorded spawn return') && rerunV5EmitterSource.includes('not the run-pinned emitter --git') && rerunV5EmitterSource.includes('single-pinned-toolchain doctrine') && rerunV5EmitterSource.includes('deltaMs: createdMs - spawnedMs') && rerunV5EmitterControlsSource.includes('EA-C21') && rerunV5EmitterControlsSource.includes('exact-owner GREEN positive') && rerunV5EmitterControlsSource.includes('EA-C22') && rerunV5EmitterControlsSource.includes('EA-C23') && rerunV5EmitterControlsSource.includes('EA-C24');
   const rerunV5ClosureEvidenceExact = rerunV5ClosureEvidence.includes('V4-F1..F3 closure evidence') && rerunV5ClosureEvidence.includes('creation-after-spawn') && rerunV5ClosureEvidence.includes('single-pinned-toolchain doctrine') && rerunV5ClosureEvidence.includes('EA-C21 green') && rerunV5ClosureEvidence.includes('emitter **27/27**') && rerunV5ClosureEvidence.includes('awaits fresh independent re-review');
@@ -2527,6 +2529,51 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         commitHint: posixRound2RepairSha,
         boundary: 'implementer evidence; the round-1 FAIL verdicts bind superseded pre-repair bytes and the designated final-bytes verification cycle on current bytes is the gate'
       });
+      const armanFinalFailPath = 'lane-evidence/arman/final-bytes-decisive-fail-management-escalation-2026-12-18.md';
+      const armanFinalFail = readFileAt(ref, armanFinalFailPath) || '';
+      const armanFinalFailExact = armanFinalFail.includes('FAIL for the entire final emitter+launcher+journal byte set') && armanFinalFail.includes('FB-F1') && armanFinalFail.includes('NODE_ENV/framework dotenv closure is still open') && armanFinalFail.includes('FB-F2') && armanFinalFail.includes('serverAppEnv') && armanFinalFail.includes('unbound shell witness') && armanFinalFail.includes('management-escalation evidence, not authorization for another silent repair') && armanFinalFail.includes('pre-registered oracle');
+      const armanFinalReviewedHashes = {
+        emitter: '5dc8a2c643be19abe2eb951c4820d72a4e3d892adec3438fc621d225a070e710',
+        launcher: 'cfdd303729cff827e44b0d9db15133ac7e23592d408fa39686ee7d9d358dc39e',
+        journal: 'e387688dc1e52006159e5d2f0ab8ca8a88181880cd95fde8d501d0d05bb303ca'
+      };
+      if (armanFinalFailExact) positive('final-bytes-oracle-governed-decisive-fail-machinery-success', 'the pre-registered oracle made the final-bytes verification decisive: FB-F1 NODE_ENV-mode dotenv bypass survives in final launcher bytes (rc=0 green-shaped evidence with .env.test present and NODE_ENV=test while only production dotenv filenames are checked), FB-F2 serverAppEnv remains an unbound shell witness feeding the certification canary appEnvProduction, FB-F3 win32 inherited-environment residual — with honest closure credit preserved (11/0 journal fixture probes, git-env substitution/dotenv-race/pin classes closed). Improvement-over-prior-bytes is not the termination test.', {
+        evidence: armanFinalFailPath,
+        reviewedExactHashes: armanFinalReviewedHashes,
+        matchesCurrentBytes: Object.entries(armanFinalReviewedHashes).every(([key, hash]) => !currentHarnessHashes[key] || currentHarnessHashes[key] === hash),
+        watcherNote: 'the scanner SERVERAPPENV/NODEENV disposition-open finding is answered in the negative — both items survived as accident-class overclaims; angel independently corroborated SAE-1/WIT-R5 live at HEAD'
+      });
+      const finalFailVerdictTime = commitTimeSeconds('78acc1db');
+      const managementAdjudicationPresent = listFilesAt(ref, 'lane-evidence/cto').some((file) => {
+        const text = readFileAt(ref, file) || '';
+        if (!/management/i.test(text) || !/process-capability|escalation/i.test(text) || !/final-bytes|FB-F1|semantic/i.test(text) || !/adjudication|disposition|decision/i.test(text)) return false;
+        if (file.endsWith('posix-evidence-semantics-adjudication-2026-12-18.md')) return false;
+        const t = lastCommitTimeSeconds(ref, file);
+        return finalFailVerdictTime && t && t >= finalFailVerdictTime;
+      });
+      if (armanFinalFailExact && !managementAdjudicationPresent) upsertFinding({
+        id: 'AW-RC-FINAL-BYTES-MANAGEMENT-ESCALATION-PENDING',
+        class: 'validation-evidence', severity: 'critical', status: 'active',
+        title: 'final-bytes decisive FAIL after the single consolidated repair pass — CTO ruling section 3 escalation condition met: management adjudication required, no further silent repair round authorized',
+        owner: 'CTO / management', refs: { integration: ref },
+        evidence: {
+          verdict: armanFinalFailPath,
+          survivingAccidentClassOverclaims: ['FB-F1 NODE_ENV-mode dotenv bypass in final launcher bytes', 'FB-F2 serverAppEnv unbound shell witness feeding certification canary', 'FB-F3 win32 inherited-environment invocation (scope-limited)'],
+          escalationLogic: 'findings appearing AFTER the single consolidated repair pass are management-escalation evidence per posix-evidence-semantics-adjudication section 3 — the lanes could not correctly describe their own measurements even with defects enumerated',
+          fleetPosture: 'escalation branch holding — corroboration stack complete (angel live at HEAD, viktor cycle-67); oracle-governed FAIL is machinery success, not machinery failure'
+        },
+        recommendedAction: 'Escalate to management with the full evidence chain. Any emitter/launcher/journal byte mutation before management adjudication is an unauthorized silent round and will fire as critical. Run-2 remains blocked.'
+      });
+      const postFinalFailMutation = armanFinalFailExact && Object.entries(armanFinalReviewedHashes).some(([key, hash]) => currentHarnessHashes[key] && currentHarnessHashes[key] !== hash);
+      if (postFinalFailMutation && !managementAdjudicationPresent) upsertFinding({
+        id: 'AW-RC-FINAL-BYTES-POST-FAIL-SILENT-ROUND-VIOLATION',
+        class: 'validation-evidence', severity: 'critical', status: 'active',
+        title: 'harness bytes mutated after the final-bytes decisive FAIL without management adjudication — unauthorized silent repair round',
+        owner: 'CTO / management / Atlas', refs: { integration: ref },
+        evidence: { armanFinalReviewedHashes, currentHarnessHashes },
+        recommendedAction: 'The ruling explicitly denies authorization for another silent repair/review round after the consolidated-pass FAIL. Revert-or-adjudicate.'
+      });
+      else if (armanFinalFailExact && !postFinalFailMutation) positive('final-bytes-post-fail-harness-frozen-no-silent-round', 'no emitter/launcher/journal byte mutation since the final-bytes decisive FAIL — the fleet is holding the escalation branch exactly as the recursion bound requires', { armanFinalReviewedHashes });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
@@ -2660,7 +2707,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       else if (ctoPosixSemanticsExact && consolidatedClosure) positive('evidence-semantics-consolidated-repair-pass-closure-published', 'Atlas published consolidated evidence-semantics repair closure covering PC-R1..R4, WIT residuals, serverAppEnv, and NODE_ENV in a single pass as the ruling requires — touching emitter+journal+launcher+controls together, with angel independently verifying implementation, whitelist construction exact, both mutation surfaces closed', { evidence: consolidatedClosure, angelIndependentVerification: angelConsolidatedVerification || null, boundary: 'implementer evidence plus angel implementation verification; the ONE final-bytes live verification cycle measuring emitter+launcher+journal together remains the acceptance gate — bytes mutated again so all prior fixture verdicts bind superseded bytes' });
       const armanPosixVerdicts = [];
       for (const file of listFilesAt(ref, 'lane-evidence/arman')) {
-        if (!/posix|linux/i.test(file) || !file.endsWith('.md')) continue;
+        if (!/posix|linux|final-bytes/i.test(file) || !file.endsWith('.md')) continue;
         const text = readFileAt(ref, file) || '';
         if (!/posix|linux/i.test(text) || !/verif/i.test(text)) continue;
         const proximate = text.split(/\r?\n/).slice(0, 140).join('\n');

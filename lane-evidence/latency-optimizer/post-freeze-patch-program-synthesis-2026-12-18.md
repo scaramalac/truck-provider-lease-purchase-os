@@ -34,6 +34,8 @@ The lane measured every application page surface and every hot-path query family
 **P3. Driver-dimension prefetch** (calculation scan) — same equivalence artifact
 - Exact across all 16,896 fixture rows; combined with P2 the measured scan path is 1,473.8→221.9ms (~6.6×).
 
+**P3b. Predicate-explicitness repair (new family, semantics-preserving by construction)** — `inventory-triage-measurement-2026-12-18.md`: queries lacking explicit org predicates foreclose ALL index remediation because the planner cannot use org-leading access paths for RLS-only predicates. Adding the predicate RLS already implies is behavior-preserving by construction and enables index access + limit-first rewrites. First members: `equipment/page.tsx:15-18` — home of the worst hits total in the program (history feed 40,839 hits/page view; assignments feed 8.0s/16,762 hits with NO LIMIT — the unboundedness itself is a product-semantics defect requiring a pagination decision). Equipment history feed join-deferral rewrite validation follows once predicates exist.
+
 **P4. Command-center Q9 preaggregation** — `performance-command-center-q9-rewrite-measurement-2026-12-18.md`
 - 41.9→8.9ms (4.7×), hits 325→62, exact row-multiset hash. Lateral fallback explicitly insufficient.
 
@@ -45,6 +47,8 @@ The lane measured every application page surface and every hot-path query family
 - `freight_transactions(organization_id, settlement_statement_id, freight_date)` — production detail query is a whole-table seq scan per page view (`settlement-detail-writepath-measurement-2026-12-18.md`). **VALIDATED-strong 2026-12-18** (`candidate-index-validation-2026-12-18.md`): exact-multiset, planner-adopted, deterministic 2,089→558 hits at 63k rows converting table-size-scaling to rows-per-statement-scaling, no measurable write amplification.
 - `equipment_assignments(organization_id, contractor_id, assigned_at desc)` — portal dashboard's dominant query seq-scans the whole table per view, amplified by the 3-probe contractor rate (`portal-dashboard-measurement-2026-12-18.md`). **Validated-PARTIAL 2026-12-18** (`candidate-index-validation-2026-12-18.md`): exact-multiset and planner-adopted, but benefit magnitude is scale-dependent (bitmap page-scatter math) and partially derivative of serving the per-unit contractor-RLS EXISTS probes that dominate the query at scale — independent corroboration of scalar-RLS primacy. Production-scale EXPLAIN validation is load-bearing; ordering relative to P1 matters.
 - Both are equality-selective access paths eliminating whole-table scans — complementary to P1, not subsumed by it.
+- **P6c `equipment_history_events(organization_id, occurred_at desc)` — VALIDATED-strong 2026-12-18** (`equipment-recency-index-validation-2026-12-18.md`): exact-multiset, planner-adopted, **95.8× hits reduction** (40,839→426) on the worst-hits query in the program; requires P3b predicate repair on `equipment/page.tsx:18`.
+- **P6d `equipment_assignments(organization_id, assigned_at desc)` — VALIDATED-strong contingent on pagination**: exact-multiset, planner-adopted, 30× hits reduction (16,700→557) with limit 100; pays only once the missing-LIMIT product decision lands. Distinct access pattern from portal-oriented P6b — both may coexist.
 
 ### Tier 3 — write-path structural, honest ceilings recorded
 
@@ -68,7 +72,7 @@ The lane measured every application page surface and every hot-path query family
 
 | rejected item | evidence |
 |---|---|
-| Org-time recency indexes on operations/inspection/telematics/load/obligation/complaint/compliance tables | planner rejects even after ANALYZE; cannot address join-before-limit cost (`performance-operations-feeds-measurement-2026-12-18.md`); equipment recency same class (`equipment-recency-index-measurement-2026-12-18.md`) |
+| Org-time recency indexes **for join-multiplication-dominated shapes** (operations/inspection/telematics/load/obligation/complaint/compliance tables) | planner rejects even after ANALYZE; cannot address join-before-limit cost (`performance-operations-feeds-measurement-2026-12-18.md`); equipment recency same class (`equipment-recency-index-measurement-2026-12-18.md`). **BOUNDARY CORRECTED 2026-12-18: the prohibition does NOT extend to scan-dominated single-table recency shapes — those are VALIDATED, see P6c/P6d** (`equipment-recency-index-validation-2026-12-18.md`) |
 | Dropping `performance_metric_results.snapshot_idx` | ~7% noise-edge write win vs genuine service of two heaviest read shapes (`performance-metric-results-index-write-amplification-2026-12-18.md`) |
 | Scalar write-policy conversion for insert performance | no first-order benefit; insert cost is FK-validation/btree dominated (`performance-scalar-write-policy-probe-2026-12-18.md`) |
 | Financial-correlation pivot-preaggregation rewrite | byte-identical rows AND identical root hits — lateral is filter-selective, not redundant (`performance-financial-correlation-measurement-2026-12-18.md`) |
@@ -82,6 +86,7 @@ The lane measured every application page surface and every hot-path query family
 
 1. **Backtest output ordering non-total** — evidence arrays and FP rounding already plan-dependent in production (`performance-backtest-scan-rewrite-validation-2026-12-18.md` §5).
 2. **Compliance feed tie-straddled limit boundary** — page contents around row 100 nondeterministic (`performance-operations-feeds-measurement-2026-12-18.md` §5).
+2b. **Equipment assignments feed missing boundedness** — `equipment/page.tsx:17` returns ALL org assignment rows (no LIMIT) per page view, cost growing linearly forever; requires product pagination decision (`inventory-triage-measurement-2026-12-18.md` §2).
 3. **Snapshot-history nullsafe-driver comparison** and **metric-rate aggregate missing period_type grain** — semantics prerequisites canonized in `performance-index-measurement-reconciliation.md` step 7; performance impact minor, correctness motivation primary.
 
 ## 5. Cloud-validation requirements before landing

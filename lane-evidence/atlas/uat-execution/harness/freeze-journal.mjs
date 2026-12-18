@@ -22,7 +22,7 @@
 //               db-absent             database does not exist (pre-provisioning freshness)
 //               db-present            database exists (post-creation)
 //               harness-scan          runs the canon harness scanner, records parsed results
-//               server-app-env        captures spawning-shell APP_ENV
+//               server-app-env        binds launcher constructor measurement of APP_ENV (never shell state)
 //   verify    --file <j>                               verify hash chain + print state
 //
 // Synthetic development evidence tooling only — authorizes nothing.
@@ -379,15 +379,31 @@ ${scan.stderr || ''}`;
     appendEntry('scans.harnessScanRef', { path: path.basename(args.out), sha256: artifactSha, byteLength: fs.statSync(args.out).size, contentType: 'application/json' }, witnessMeta);
     if (!passed) console.error('WARNING: harness scanner reported FAIL — witness recorded honestly; validator fails closed downstream');
   } else if (kind === 'server-app-env') {
-    // machine capture of the server-spawning shell's APP_ENV at witness time —
-    // run this in the same shell that starts the freeze server. the operator
-    // cannot enter a value; the witness records what the environment actually is.
-    const observed = process.env.APP_ENV || 'unset';
+    // SAE-1: this witness is bound to the SERVER measurement chain, never the shell.
+    // the launcher constructs the server environment key-by-key as the server's parent
+    // and records the non-secret APP_ENV value in its attestation; this witness reads
+    // that constructor measurement, verifying pin continuity with the journal. the old
+    // shell-env capture measured procedural state — a server need not even exist.
+    const launcherPath = args['launcher-attestation'];
+    if (!launcherPath) die('server-app-env requires --launcher-attestation <path> — the witness binds the launcher construction record, never the shell environment (SAE-1)');
+    if (!fs.existsSync(launcherPath)) die(`launcher attestation '${launcherPath}' does not exist — no server measurement chain to bind`);
+    let launcherArtifact;
+    try { launcherArtifact = JSON.parse(fs.readFileSync(launcherPath, 'utf8')); } catch (e) { die(`launcher attestation unparseable: ${e.message}`); }
+    if (launcherArtifact.artifactType !== 'server-launcher-attestation') die(`artifact '${launcherPath}' is not a server-launcher attestation — wrong-class source refused`);
+    if (launcherArtifact.commitSha !== journal.pin) die(`launcher artifact commit ${launcherArtifact.commitSha} != journal pin ${journal.pin} — the witness binds exact-pin server measurement only`);
+    const nsp = launcherArtifact.spawnEnvironmentEvidence && launcherArtifact.spawnEnvironmentEvidence.nonSecretOperationalParameters;
+    if (!nsp || !Object.prototype.hasOwnProperty.call(nsp, 'APP_ENV')) die('launcher artifact carries no non-secret APP_ENV record — the measurement chain is incomplete, witness refuses rather than falling back to shell state');
+    const observed = nsp.APP_ENV === null ? 'absent-from-spawn-env' : nsp.APP_ENV;
     appendEntry('serverAppEnv', observed, {
       type: 'machine',
       kind,
-      command: 'process.env.APP_ENV capture at witness time',
-      observed: { APP_ENV: observed }
+      command: 'launcher-attestation constructor measurement, pin-bound',
+      observed: {
+        APP_ENV: observed,
+        source: 'launcher spawnEnvironmentEvidence.nonSecretOperationalParameters — constructed by the server parent, never the operator shell',
+        launcherArtifactSha256: crypto.createHash('sha256').update(fs.readFileSync(launcherPath)).digest('hex'),
+        launcherCommitSha: launcherArtifact.commitSha
+      }
     });
   } else if (kind === 'autocrlf-input') {
     // pin-restriction compliance: Windows-host binding evidence requires verified
