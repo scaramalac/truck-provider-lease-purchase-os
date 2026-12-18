@@ -796,3 +796,9 @@
 
 ## 2026-12-18T04:44:12.520Z
 - RESOLVED: `compliance` returned to active (was dead); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-18T04:51:23.419Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-18T04:31:12.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-18T04:30:55.000Z; assignment: unknown
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
