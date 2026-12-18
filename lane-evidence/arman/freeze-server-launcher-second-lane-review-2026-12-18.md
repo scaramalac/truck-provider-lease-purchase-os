@@ -29,6 +29,8 @@ Probe script: `lane-evidence/arman/arman-launcher-decoy-identity-probe-2026-12-1
 Probe log: `lane-evidence/arman/arman-launcher-decoy-identity-probe-2026-12-18.log` sha256 `ecb691bf93fee88c49e608bad2f6e80f11626938a2ebb899b7824eee75480a64`.
 Result: `lane-evidence/arman/arman-launcher-decoy-identity-probe-result-2026-12-18.json` sha256 `09181ea3ca11813b6235b6d152bce8ef2bd3214098410082ad188d66eeb552eb`.
 
+Harnessed-pin note: the probe used integration HEAD `44658329b019cfb9b0ccd2137c7e2bd2a9dbd0b0` as `--pin` because the emitter correctly requires equality with its own checkout. This is a validation-logic harness, not a claim that the integration tip is the certification pin; the defect is independent of which exact commit is being attested.
+
 Mechanical setup and result:
 
 1. The real loopback listener on `127.0.0.1:3110` was owned by pid `20764` before and after the probe.
