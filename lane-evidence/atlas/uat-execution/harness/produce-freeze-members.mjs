@@ -227,6 +227,15 @@ if (checkoutWitnessObserved.headSha !== args.pin) {
 const dbAbsentAtInit = requireMachineWitness('dbAbsentAtInit');
 const dbPresentAfterProvisioning = requireMachineWitness('dbPresentAfterProvisioning');
 const serverAppEnv = requireMachineWitness('serverAppEnv');
+// pin-mandatory restriction: Windows-host binding evidence requires verified
+// autocrlf=input machine-witnessed in the execution record — never narrative.
+// absent/operator-entered refuses; a false witness emits honestly and the
+// validator fails closed downstream.
+const autocrlfInputVerified = requireMachineWitness('autocrlfInputVerified');
+const autocrlfObserved = journalWitness.autocrlfInputVerified.observed || {};
+if (autocrlfInputVerified !== true) {
+  console.error('WARNING: autocrlf=input verification witness is false — member emitted honestly; pin restriction makes this evidence non-certifying');
+}
 const freshnessChainHolds = dbAbsentAtInit === true && dbPresentAfterProvisioning === true;
 const derivedFreshDisposable = freshnessChainHolds;
 const derivedPriorLifecycle = freshnessChainHolds ? 'created_for_this_run' : 'not_created_for_this_run';
@@ -240,6 +249,80 @@ if (checkoutCleanWitnessed !== true) {
 // scans witness validation is input validation — it runs before any db work so
 // a forgery-shaped journal refuses with the doctrinally-primary message.
 const witnessedScans = buildWitnessedScans();
+
+// harness contract verification is pure input validation — it runs before any
+// db/transcript work so drift and pinning refusals surface with doctrinal primacy
+// (FM-R3/R4: upfront input validation).
+const harnessDir = path.join(REPO, 'lane-evidence/atlas/uat-execution/harness');
+// harness contract pinning: the pre-execution journal witness (kind harness-contract)
+// is the pinned contract; member production re-hashes every contract file and any
+// mutation, deletion, or addition refuses unconditionally — mid-run harness drift
+// voids the run instead of passing silently (alva drift axis, security-reviewer OBS-2).
+const contractEntry = journalWitness['harnessContract'];
+if (!contractEntry || contractEntry.type !== 'machine') {
+  refuse('journal carries no machine-witnessed harnessContract — the harness contract must be pinned pre-execution (freeze-journal witness --kind harness-contract); unpinned evidence code is fail-closed');
+}
+const contract = journal.harnessContract;
+if (!contract || typeof contract !== 'object' || !contract.files) {
+  refuse('journal harnessContract entry malformed — cannot verify harness drift');
+}
+const drift = [];
+const contractRelPaths = Object.keys(contract.files);
+for (const [rel, meta] of Object.entries(contract.files)) {
+  const abs = path.join(REPO, rel);
+  if (!fs.existsSync(abs)) { drift.push(`${rel}: deleted mid-run`); continue; }
+  const nowHash = sha256(fs.readFileSync(abs));
+  if (nowHash !== meta.sha256) drift.push(`${rel}: mutated mid-run (contract ${meta.sha256.slice(0, 12)} now ${nowHash.slice(0, 12)})`);
+}
+const currentHarnessFiles = fs.readdirSync(harnessDir).filter((x) => x.endsWith('.mjs') || x.endsWith('.sh')).sort().map((f) => `lane-evidence/atlas/uat-execution/harness/${f}`);
+for (const rel of currentHarnessFiles) {
+  if (!contractRelPaths.includes(rel)) drift.push(`${rel}: introduced mid-run outside the pinned contract`);
+}
+if (drift.length) {
+  refuse(`harness drift detected at member production — fail closed:\n - ${drift.join('\n - ')}`);
+}
+// structured per-contract files block (validator shape): the core harness pin,
+// contributing drivers with roles derived exclusively from machine-witnessed
+// driver completion entries, emitters from machine-witnessed use entries, the
+// canonical inputs, and the UAT contract document — every entry hash-bound.
+const harnessFileHash = (rel) => sha256(fs.readFileSync(path.join(REPO, rel)));
+const coreHarnessPath = 'lane-evidence/atlas/uat-execution/harness/harness2.mjs';
+const driverEntries = [];
+const emitterEntries = [];
+for (const [key, witness] of Object.entries(journalWitness)) {
+  if (!key.startsWith('driver.') || !key.endsWith('.completed') || !witness || witness.type !== 'machine') continue;
+  const obs = witness.observed || {};
+  if (!obs.driver || !obs.driverSha256 || !obs.role) refuse(`driver completion entry '${key}' lacks machine-observed driver/sha256/role`);
+  if (harnessFileHash(obs.driver) !== obs.driverSha256) refuse(`driver '${obs.driver}' hash drifted since completion witness — fail closed`);
+  driverEntries.push({ path: obs.driver, sha256: obs.driverSha256, role: obs.role });
+}
+for (const [key, witness] of Object.entries(journalWitness)) {
+  if (!key.startsWith('emitter.') || !key.endsWith('.used') || !witness || witness.type !== 'machine') continue;
+  const obs = witness.observed || {};
+  if (!obs.emitter || !obs.emitterSha256) refuse(`emitter use entry '${key}' lacks machine-observed emitter/sha256`);
+  if (harnessFileHash(obs.emitter) !== obs.emitterSha256) refuse(`emitter '${obs.emitter}' hash drifted since use witness — fail closed`);
+  emitterEntries.push({ path: obs.emitter, sha256: obs.emitterSha256 });
+}
+if (!driverEntries.length) refuse('no machine-witnessed driver completions in journal — contributing drivers cannot be hash-listed honestly');
+if (!emitterEntries.length) refuse('no machine-witnessed emitter uses in journal — emission machinery cannot be hash-listed honestly');
+driverEntries.sort((a, b) => (a.path < b.path ? -1 : 1));
+emitterEntries.sort((a, b) => (a.path < b.path ? -1 : 1));
+const canonInputNames = ['eg-meta.json', 'eg-sections.json', 'synthetic-evidence.pdf'];
+const canonInputs = canonInputNames.map((name) => {
+  const abs = path.join(harnessDir, name);
+  if (!fs.existsSync(abs)) refuse(`canon input '${name}' missing from harness directory`);
+  return { path: `lane-evidence/atlas/uat-execution/harness/${name}`, sha256: sha256(fs.readFileSync(abs)) };
+});
+const uatContractPath = 'docs/phase11-execution-gate-uat-scripts.md';
+if (!fs.existsSync(path.join(REPO, uatContractPath))) refuse('UAT contract document missing from checkout');
+const harnessFiles = {
+  coreHarness: { path: coreHarnessPath, sha256: harnessFileHash(coreHarnessPath) },
+  drivers: driverEntries,
+  emitters: emitterEntries,
+  canonInputs,
+  uatContract: { path: uatContractPath, sha256: harnessFileHash(uatContractPath) },
+  driftVerifiedCleanAtMemberProduction: true
+};
 
 if (!args.migrationLog) refuse('--migration-log required — the complete migration transcript is certification evidence per CTO binding-rc-blocker adjudication; provisioning output that was never captured cannot be reconstructed');
 if (!args.seedLog) refuse('--seed-log required — same doctrine');
@@ -380,7 +463,7 @@ const provisioningTranscript = {
   seedTranscript,
   canaries,
   disposal: journal.disposal && typeof journal.disposal.quarantinedForReview === 'boolean'
-    ? journal.disposal
+    ? { quarantinedForReview: journal.disposal.quarantinedForReview, destroyedAt: journal.disposal.destroyedAt != null ? journal.disposal.destroyedAt : null }
     : { quarantinedForReview: false, destroyedAt: null }
 };
 
@@ -396,11 +479,7 @@ const shallow = git(['rev-parse', '--is-shallow-repository']) === 'true';
 if (shallow) refuse('repository is shallow — freeze harness provenance requires full history');
 const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
 const dirtyFiles = git(['status', '--porcelain']).split('\n').filter(Boolean);
-const harnessDir = path.join(REPO, 'lane-evidence/atlas/uat-execution/harness');
-const harnessFiles = {};
-for (const f of fs.readdirSync(harnessDir).filter((x) => x.endsWith('.mjs') || x.endsWith('.sh')).sort()) {
-  harnessFiles[`lane-evidence/atlas/uat-execution/harness/${f}`] = sha256(fs.readFileSync(path.join(harnessDir, f)));
-}
+
 function buildWitnessedScans() {
   const scans = journal.scans;
   if (!scans || typeof scans !== 'object') {
@@ -459,7 +538,13 @@ const harnessProvenance = {
     cleanAtStart: checkoutCleanWitnessed === true,
     shallowRepository: false,
     branch,
-    dirtyFilesAtMemberProduction: dirtyFiles
+    dirtyFilesAtMemberProduction: dirtyFiles,
+    autocrlfInput: autocrlfInputVerified === true,
+    autocrlfObserved: {
+      configValue: autocrlfObserved.configValue ?? null,
+      scannedTextFiles: autocrlfObserved.scannedTextFiles ?? null,
+      crContaminatedFiles: autocrlfObserved.crContaminatedFiles ?? []
+    }
   },
   files: harnessFiles,
   // FM-V1: scan gates are never operator-entered. every scalar must arrive as a

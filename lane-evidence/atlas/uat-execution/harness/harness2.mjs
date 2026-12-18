@@ -406,6 +406,7 @@ export async function beginUatRun({ name, mutating, mode = '' }) {
     runId,
     name,
     mode,
+    startedAt,
     config: c,
     environment: env,
     preflight: facts,
@@ -457,6 +458,11 @@ export function writeResult(run, obj, suffix = '') {
     environment: run.environment,
     preflight: run.preflight,
     artifactInventory: run.artifacts || [],
+    // execution timestamps are machine-captured at the shared abstraction so every
+    // driver — present and future — emits them; a driver may still override with
+    // its own finer-grained measurement through obj (spread last).
+    started: run.startedAt || null,
+    finished: new Date().toISOString(),
     ...obj,
   };
   const serialized = JSON.stringify(envelope, null, 2);

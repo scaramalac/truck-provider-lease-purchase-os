@@ -196,7 +196,7 @@ if (command === 'fact') {
 
 if (command === 'witness') {
   const kind = args.kind;
-  if (!kind) die('witness requires --kind <checkout-clean|db-absent|db-present|server-app-env>');
+  if (!kind) die('witness requires --kind <checkout-clean|db-absent|db-present|server-app-env|harness-scan|autocrlf-input|harness-contract|driver-complete|emitter-used>');
   const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
   if (kind === 'checkout-clean') {
     const r = spawnSync('git', ['-C', REPO, 'status', '--porcelain'], { encoding: 'utf8', timeout: 30000 });
@@ -280,7 +280,7 @@ ${scan.stderr || ''}`;
     appendEntry('scans.result', artifact.result, witnessMeta);
     appendEntry('scans.v1ImportCount', v1ImportCount, witnessMeta);
     appendEntry('scans.forbiddenLiteralCount', forbiddenLiteralCount, witnessMeta);
-    appendEntry('scans.harnessScanRef', { path: path.basename(args.out), sha256: artifactSha }, witnessMeta);
+    appendEntry('scans.harnessScanRef', { path: path.basename(args.out), sha256: artifactSha, byteLength: fs.statSync(args.out).size, contentType: 'application/json' }, witnessMeta);
     if (!passed) console.error('WARNING: harness scanner reported FAIL — witness recorded honestly; validator fails closed downstream');
   } else if (kind === 'server-app-env') {
     // machine capture of the server-spawning shell's APP_ENV at witness time —
@@ -292,6 +292,103 @@ ${scan.stderr || ''}`;
       kind,
       command: 'process.env.APP_ENV capture at witness time',
       observed: { APP_ENV: observed }
+    });
+  } else if (kind === 'autocrlf-input') {
+    // pin-restriction compliance: Windows-host binding evidence requires verified
+    // autocrlf=input, machine-witnessed in the execution record — never narrative.
+    // two machine measurements: the effective config value, and a CR-byte scan of
+    // every tracked text file in the checkout (config is necessary but not
+    // sufficient — a tree checked out under a different config keeps its CRLF).
+    const cfg = spawnSync('git', ['-C', REPO, 'config', 'core.autocrlf'], { encoding: 'utf8', timeout: 30000 });
+    if (cfg.status !== 0 && cfg.status !== 1) die(`git config read failed: ${(cfg.stderr || '').slice(0, 150)}`);
+    const configValue = (cfg.stdout || '').trim() || 'unset';
+    const ls = spawnSync('git', ['-C', REPO, 'ls-files'], { encoding: 'utf8', timeout: 60000 });
+    if (ls.status !== 0) die(`git ls-files failed: ${(ls.stderr || '').slice(0, 150)}`);
+    const tracked = (ls.stdout || '').split('\n').filter(Boolean);
+    const crFiles = [];
+    let scannedFiles = 0;
+    let binarySkipped = 0;
+    for (const rel of tracked) {
+      const abs = path.join(REPO, rel);
+      let buf;
+      try { buf = fs.readFileSync(abs); } catch { continue; }
+      if (buf.includes(0)) { binarySkipped++; continue; } // binary heuristic — CR bytes occur naturally
+      scannedFiles++;
+      if (buf.includes(13)) crFiles.push(rel);
+      if (crFiles.length > 20) break;
+    }
+    const pass = configValue === 'input' && crFiles.length === 0;
+    appendEntry('autocrlfInputVerified', pass, {
+      type: 'machine',
+      kind,
+      command: 'git config core.autocrlf + tracked-file CR-byte scan',
+      observed: { configValue, trackedFileCount: tracked.length, scannedTextFiles: scannedFiles, binarySkipped, crContaminatedFiles: crFiles.slice(0, 20) }
+    });
+    if (!pass) console.error('WARNING: autocrlf verification FAILED — witness recorded honestly; pin restriction makes this evidence non-certifying');
+  } else if (kind === 'harness-contract') {
+    // pre-execution harness pinning: machine-hash every harness file and classify
+    // provenance against the pin tree. the contract recorded here is re-verified
+    // fail-closed at member production — mid-run mutation or introduction of any
+    // harness file voids the run instead of passing silently.
+    const harnessDir = path.join(REPO, 'lane-evidence/atlas/uat-execution/harness');
+    const files = {};
+    for (const f of fs.readdirSync(harnessDir).filter((x) => x.endsWith('.mjs') || x.endsWith('.sh')).sort()) {
+      const rel = `lane-evidence/atlas/uat-execution/harness/${f}`;
+      const workingHash = sha256(fs.readFileSync(path.join(harnessDir, f)));
+      const blob = spawnSync('git', ['-C', REPO, 'show', `${journal.pin}:${rel}`], { encoding: 'buffer', timeout: 30000, maxBuffer: 16 * 1024 * 1024 });
+      let provenance;
+      if (blob.status === 0) {
+        const blobHash = sha256(Buffer.isBuffer(blob.stdout) ? blob.stdout : Buffer.from(blob.stdout || ''));
+        provenance = blobHash === workingHash ? 'pin-tree-exact' : 'divergent-from-pin';
+      } else {
+        provenance = 'absent-at-pin-canon-supplement';
+      }
+      files[rel] = { sha256: workingHash, provenance };
+    }
+    const divergent = Object.entries(files).filter(([, v]) => v.provenance !== 'pin-tree-exact').map(([k]) => k);
+    appendEntry('harnessContract', { fileCount: Object.keys(files).length, files, divergentFromPin: divergent }, {
+      type: 'machine',
+      kind,
+      command: 'sha256 of every harness file + git show <pin>:<path> provenance classification',
+      observed: { fileCount: Object.keys(files).length, divergentCount: divergent.length }
+    });
+  } else if (kind === 'driver-complete') {
+    // driver completion is a certification fact and machine-witnessed: the driver
+    // file and output artifact are hashed at witness time; the exit code is
+    // runner-reported inside the harness trust boundary (the harness is itself
+    // pinned by the harness contract). member production derives the contributing
+    // driver list exclusively from these entries — never operator-entered lists.
+    if (!args.driver) die('driver-complete requires --driver <harness-relative driver filename>');
+    if (!args.role) die('driver-complete requires --role <descriptive role>');
+    if (args['exit-code'] === undefined) die('driver-complete requires --exit-code <n>');
+    const driverRel = `lane-evidence/atlas/uat-execution/harness/${path.basename(args.driver)}`;
+    const driverAbs = path.join(REPO, driverRel);
+    if (!fs.existsSync(driverAbs)) die(`driver '${driverRel}' not present in checkout`);
+    const driverHash = sha256(fs.readFileSync(driverAbs));
+    const exitCode = Number(args['exit-code']);
+    if (!Number.isInteger(exitCode)) die('exit-code must be an integer');
+    const key = `driver.${path.basename(args.driver, '.mjs').replace(/-/g, '_')}.completed`;
+    appendEntry(key, exitCode === 0, {
+      type: 'machine',
+      kind,
+      command: 'driver file + completion machine witness',
+      observed: { driver: driverRel, driverSha256: driverHash, role: args.role, exitCode }
+    });
+  } else if (kind === 'emitter-used') {
+    // emission machinery pinning: which emitters produced this run's evidence,
+    // machine-hashed at use time. member production derives the emitters list
+    // exclusively from these entries.
+    if (!args.emitter) die('emitter-used requires --emitter <harness-relative emitter filename>');
+    const emitterRel = `lane-evidence/atlas/uat-execution/harness/${path.basename(args.emitter)}`;
+    const emitterAbs = path.join(REPO, emitterRel);
+    if (!fs.existsSync(emitterAbs)) die(`emitter '${emitterRel}' not present in checkout`);
+    const emitterHash = sha256(fs.readFileSync(emitterAbs));
+    const key = `emitter.${path.basename(args.emitter, '.mjs').replace(/-/g, '_')}.used`;
+    appendEntry(key, true, {
+      type: 'machine',
+      kind,
+      command: 'emitter file machine witness at use time',
+      observed: { emitter: emitterRel, emitterSha256: emitterHash }
     });
   } else {
     die(`unknown witness kind '${kind}'`);

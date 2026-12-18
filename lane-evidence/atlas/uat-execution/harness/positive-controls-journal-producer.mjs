@@ -163,7 +163,7 @@ function genesisHashFor(header) {
   })).digest('hex');
 }
 
-function buildWitnessedJournal(file, pin, dbNameOverride) {
+function buildWitnessedJournal(file, pin, dbNameOverride, opts = {}) {
   // CI-FM-3: scans corroboration requires a resolvable artifact whose content
   // agrees with the witnessed scalars — fixtures write one beside the journal.
   const artifactContent = JSON.stringify({
@@ -204,7 +204,30 @@ function buildWitnessedJournal(file, pin, dbNameOverride) {
   add('scans.result', 'pass', machine('harness-scan'));
   add('scans.v1ImportCount', 0, machine('harness-scan'));
   add('scans.forbiddenLiteralCount', 0, machine('harness-scan'));
-  add('scans.harnessScanRef', { path: 'fixture-scan.json', sha256: artifactSha }, machine('harness-scan'));
+  add('scans.harnessScanRef', { path: 'fixture-scan.json', sha256: artifactSha, byteLength: Buffer.byteLength(artifactContent), contentType: 'application/json' }, machine('harness-scan'));
+  add('autocrlfInputVerified', true, { type: 'machine', kind: 'autocrlf-input', command: 'fixture', observed: { configValue: 'input', scannedTextFiles: 100, crContaminatedFiles: [] } });
+  // live-computed harness contract: hash the real harness files so the producer's
+  // drift verification passes honestly — fixtures must never fabricate hashes.
+  const harnessDir = path.join(HARNESS);
+  const contractFiles = {};
+  for (const f of fs.readdirSync(harnessDir).filter((x) => x.endsWith('.mjs') || x.endsWith('.sh')).sort()) {
+    const rel = `lane-evidence/atlas/uat-execution/harness/${f}`;
+    contractFiles[rel] = { sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(harnessDir, f))).digest('hex'), provenance: 'pin-tree-exact' };
+  }
+  if (opts.contractMutator) opts.contractMutator(contractFiles);
+  add('harnessContract', { fileCount: Object.keys(contractFiles).length, files: contractFiles, divergentFromPin: [] }, machine('harness-contract'));
+  if (!opts.omitDrivers) {
+    for (const [driver, role] of [['exec-g11.mjs', 'database-uat-driver'], ['exec-g14-v2.mjs', 'legal-mutation-gate-probes']]) {
+      const rel = `lane-evidence/atlas/uat-execution/harness/${driver}`;
+      const sha = crypto.createHash('sha256').update(fs.readFileSync(path.join(harnessDir, driver))).digest('hex');
+      add(`driver.${driver.replace(/\.mjs$/, '').replace(/-/g, '_')}.completed`, true, { type: 'machine', kind: 'driver-complete', command: 'fixture', observed: { driver: rel, driverSha256: sha, role, exitCode: 0 } });
+    }
+  }
+  if (!opts.omitEmitters) {
+    const rel = 'lane-evidence/atlas/uat-execution/harness/emit-script-evidence.mjs';
+    const sha = crypto.createHash('sha256').update(fs.readFileSync(path.join(harnessDir, 'emit-script-evidence.mjs'))).digest('hex');
+    add('emitter.emit_script_evidence.used', true, { type: 'machine', kind: 'emitter-used', command: 'fixture', observed: { emitter: rel, emitterSha256: sha } });
+  }
   fs.writeFileSync(file, JSON.stringify({ ...header, entries }));
 }
 
@@ -459,6 +482,92 @@ control('FM-C26', 'producer refuses journal missing runUuid — single execution
 });
 
 // ---------- summary ----------
+
+// ---------- harness contract pinning controls (re-run machinery hardening) ----------
+
+control('FM-C27', 'producer refuses journal with no machine-witnessed harnessContract — unpinned evidence code fail-closed', () => {
+  const f = path.join(scratch, 'c27.json');
+  buildWitnessedJournal(f, PIN_A);
+  // strip the contract entry but keep the chain valid — rebuild via a journal missing the key entirely
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  j.entries = j.entries.filter((e) => e.key !== 'harnessContract');
+  // re-chain
+  for (let i = 0; i < j.entries.length; i++) {
+    j.entries[i].seq = i + 1;
+    j.entries[i].prevEntryHash = i ? j.entries[i - 1].entryHash : genesisHashFor(JSON.parse(fs.readFileSync(f, 'utf8')));
+    j.entries[i].entryHash = crypto.createHash('sha256').update(JSON.stringify({
+      seq: j.entries[i].seq, key: j.entries[i].key, value: j.entries[i].value, recordedAt: j.entries[i].recordedAt,
+      prevEntryHash: j.entries[i].prevEntryHash, witness: j.entries[i].witness
+    })).digest('hex');
+  }
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c27-out')));
+  assert(r.status !== 0, 'producer produced members without a pinned harness contract');
+  assert(/harnessContract/.test(r.stderr), `refusal does not name the contract requirement: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C28', 'producer refuses mid-run harness mutation — contract hash mismatch fails closed', () => {
+  const f = path.join(scratch, 'c28.json');
+  buildWitnessedJournal(f, PIN_A, undefined, {
+    contractMutator: (files) => {
+      const key = Object.keys(files).find((k) => k.endsWith('harness2.mjs'));
+      files[key].sha256 = '0'.repeat(64); // falsified pin — simulates post-pinning mutation
+    }
+  });
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c28-out')));
+  assert(r.status !== 0, 'mutated harness file accepted at member production');
+  assert(/drift|mutated/.test(r.stderr), `refusal does not name the drift doctrine: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C29', 'producer refuses mid-run harness introduction — unpinned new file fails closed', () => {
+  const f = path.join(scratch, 'c29.json');
+  buildWitnessedJournal(f, PIN_A);
+  const stray = path.join(HARNESS, 'zz-control29-stray.mjs');
+  fs.writeFileSync(stray, '// control fixture — introduced after contract pinning' + String.fromCharCode(10));
+  try {
+    const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c29-out')));
+    assert(r.status !== 0, 'mid-run introduced harness file accepted');
+    assert(/drift|introduced/.test(r.stderr), `refusal does not name the introduction doctrine: ${r.stderr.slice(0, 200)}`);
+  } finally {
+    fs.rmSync(stray, { force: true });
+  }
+});
+
+control('FM-C30', 'producer refuses when no driver completions are machine-witnessed', () => {
+  const f = path.join(scratch, 'c30.json');
+  buildWitnessedJournal(f, PIN_A, undefined, { omitDrivers: true });
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c30-out')));
+  assert(r.status !== 0, 'members produced with no contributing-driver evidence');
+  assert(/driver/.test(r.stderr), `refusal does not name the driver requirement: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C31', 'producer refuses when no emitter uses are machine-witnessed', () => {
+  const f = path.join(scratch, 'c31.json');
+  buildWitnessedJournal(f, PIN_A, undefined, { omitEmitters: true });
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c31-out')));
+  assert(r.status !== 0, 'members produced with no emitter pinning');
+  assert(/emitter/.test(r.stderr), `refusal does not name the emitter requirement: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C32', 'producer refuses journal missing the autocrlf machine witness — pin restriction is mandatory', () => {
+  const f = path.join(scratch, 'c32.json');
+  buildWitnessedJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  j.entries = j.entries.filter((e) => e.key !== 'autocrlfInputVerified');
+  for (let i = 0; i < j.entries.length; i++) {
+    j.entries[i].seq = i + 1;
+    j.entries[i].prevEntryHash = i ? j.entries[i - 1].entryHash : genesisHashFor(JSON.parse(fs.readFileSync(f, 'utf8')));
+    j.entries[i].entryHash = crypto.createHash('sha256').update(JSON.stringify({
+      seq: j.entries[i].seq, key: j.entries[i].key, value: j.entries[i].value, recordedAt: j.entries[i].recordedAt,
+      prevEntryHash: j.entries[i].prevEntryHash, witness: j.entries[i].witness
+    })).digest('hex');
+  }
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c32-out')));
+  assert(r.status !== 0, 'producer produced members without autocrlf machine witness');
+  assert(/autocrlfInputVerified/.test(r.stderr), `refusal does not name the autocrlf requirement: ${r.stderr.slice(0, 200)}`);
+});
+
 const passed = results.filter((r) => r.pass).length;
 console.log(`\n${passed}/${results.length} controls pass`);
 fs.rmSync(scratch, { recursive: true, force: true });
