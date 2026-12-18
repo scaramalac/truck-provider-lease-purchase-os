@@ -46,6 +46,10 @@ Lane: code-reaper. Single-table consumption artifact for the future controlled-b
 4. All candidates: provenance is Windows-host lane-level evidence, non-certifying per `f464c08c`. If certification-grade provenance is required, reproduce validations on the canonical-LF/Linux host — the patches are byte-exact against canonical blobs, so reproduction is mechanical. UPDATE 2026-12-18T19:05Z: CR-DC-004/005/007R/008 have been revalidated under canonical-LF exact-pin provenance (`provenance-upgrade-crdc004-005-007r-008-canonical-lf-revalidation-2026-12-18.md`), closing the CRLF-provenance gap noted in their original artifacts — same results under stricter provenance (tsc 0 empty, ESLint 0 empty both batches, apply/reverse clean, zero residual diff).
 5. Landing order independence: candidates are independent by design (one-safe-pull-at-a-time); no ordering constraint except notes 2–3.
 
+## Independent cross-family corroboration (2026-12-18T20:35Z update)
+
+Code Health's full-family batch composition dry-run (`372965bf`) sequentially applied the entire validated patch queue — all 15 canonical CR-DC candidates plus validation-infrastructure, qa-corrective, and v7 families — at canon tip: **28/28 exit 0, zero textual conflicts**, including clean recomposition of the CR-DC-018/019 same-file pair, and no additional ordering dependencies involving the reaper tranche. This is independent corroboration of the applicability claims in this manifest at composition scale, not just per-candidate. The batch's one semantic blocker (control-ID namespacing) is outside the reaper tranche.
+
 ## Honest boundary
 
 This manifest asserts applicability and lane-level validation status only. No unit/e2e/DB suite, build, scanner run, migration execution, integrated-validation/binding-run step, or UAT is claimed for any candidate beyond what each row's validation line states exactly.
