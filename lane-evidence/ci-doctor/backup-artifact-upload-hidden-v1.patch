@@ -1,0 +1,13 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 41acb494..174173e7 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -123,6 +123,8 @@ jobs:
+           name: backup-restore-evidence
+           path: .backup-evidence/*-evidence.json
+           retention-days: 30
++          if-no-files-found: error
++          include-hidden-files: true
+       - id: align_runtime_database_access
+         name: Verify registry-backed runtime privilege alignment
+         run: |
