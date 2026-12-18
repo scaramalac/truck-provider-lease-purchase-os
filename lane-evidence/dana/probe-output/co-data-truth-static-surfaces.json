@@ -1,0 +1,308 @@
+{
+  "generatedUtc": "2026-12-18T05:16:15.741Z",
+  "gitHead": "07f3983ab814d113f7dd269689500e95a7997567",
+  "limitation": "static implementing-surface inventory only; presence is not runtime proof and absence of correction machinery is not itself a runtime defect claim",
+  "groups": {
+    "sourceEnvelopeSchema": [
+      {
+        "file": "db/migrations/0001_foundation.sql",
+        "exists": true,
+        "sha256": "a9125a3bbaa091dfcc4d717ca283ffc9bacb42cdf2279efa133d70bf44d486e1",
+        "bytes": 50244,
+        "hits": {
+          "create table integration_import_batches": [
+            557
+          ],
+          "create table integration_import_rows": [
+            578
+          ],
+          "file_sha256 text": [
+            565
+          ],
+          "control_totals jsonb": [
+            568
+          ],
+          "external_record_id text not null": [
+            585,
+            707
+          ],
+          "revision_identifier text not null default 'original'": [
+            586,
+            708
+          ],
+          "correction_of_row_id uuid": [
+            587
+          ],
+          "voided boolean not null default false": [
+            588
+          ],
+          "payload_hash text not null": [
+            590
+          ],
+          "unique (organization_id, provider, environment, entity_type, external_record_id, revision_identifier)": [
+            596
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0014_integration_file_replay_protection.sql",
+        "exists": true,
+        "sha256": "c004d2fea80cc38a9330b35c1c694591c640e12241327f575f747f0d3f35cf00",
+        "bytes": 263,
+        "hits": {
+          "integration_import_batches_unique_file_replay": [
+            2
+          ],
+          "organization_id, provider, environment, file_sha256": [
+            3
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0016_integration_hash_validation.sql",
+        "exists": true,
+        "sha256": "af2047f24a7e496d4f992260a1ee8ef26980989bf113bf50bef5d8bdb6e769c3",
+        "bytes": 308,
+        "hits": {
+          "integration_import_batches_file_sha256_format": [
+            2
+          ],
+          "integration_import_rows_payload_hash_format": [
+            6
+          ],
+          "^[0-9a-f]{64}$": [
+            3,
+            7
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0060_integration_infrastructure_security_hardening.sql",
+        "exists": true,
+        "sha256": "8b2db7c54cd1ff0c33be538ccae5cf021f9319ef8aebcb1ae4803b26b0e85941",
+        "bytes": 6583,
+        "hits": {
+          "create table integration_entity_mappings": [
+            24
+          ],
+          "revision_identifier text not null default 'original'": [
+            31
+          ],
+          "source_payload_hash": [
+            38,
+            51
+          ],
+          "mapping_status": [
+            37
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "freightTruthSchema": [
+      {
+        "file": "db/migrations/0041_settlement_freight_contract_reconciliation.sql",
+        "exists": true,
+        "sha256": "35a4bd796a8a3ae2493cd13f533c83a8a2e405acf30a44379ca47c5042138dc2",
+        "bytes": 3174,
+        "hits": {
+          "create table if not exists freight_transactions": [
+            11
+          ],
+          "provider text not null default 'synthetic'": [
+            17
+          ],
+          "external_record_id text not null": [
+            18
+          ],
+          "revision_identifier text not null default 'original'": [
+            19
+          ],
+          "linehaul_cents bigint not null check (linehaul_cents >= 0)": [
+            21
+          ],
+          "accessorial_cents bigint not null default 0 check (accessorial_cents >= 0)": [
+            22
+          ],
+          "unique (organization_id, provider, contractor_id, external_record_id, revision_identifier)": [
+            34
+          ],
+          "foreign key (voided_by_id, organization_id) references freight_transactions(id, organization_id)": [
+            33
+          ],
+          "check (status <> 'void' or voided_by_id is not null)": [
+            36
+          ],
+          "alter table freight_transactions enable row level security": [
+            54
+          ],
+          "alter table freight_transactions force row level security": [
+            55
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "importRuntimeControls": [
+      {
+        "file": "lib/integrations/datatruck-import.ts",
+        "exists": true,
+        "sha256": "58401a0f9f100662b8dba3d1a61096727b51cccd52df4d15770d27252e052e6f",
+        "bytes": 41832,
+        "hits": {
+          "duplicate external record/revision within file": [
+            87
+          ],
+          "duplicate external record/revision already exists in an earlier import batch": [
+            97
+          ],
+          "Import cannot be approved until validation and duplicate exceptions are resolved": [
+            160
+          ],
+          "Import control totals do not reconcile to the validated row payload": [
+            175
+          ],
+          "Mapping revision ${revision} for ${entityType} ${externalRecordId} requires approved immutable revision-lineage schema support": [
+            217
+          ],
+          "Freight ${row.external_record_id} conflicts with existing imported payload; import does not overwrite freight records": [
+            418
+          ],
+          "on conflict(organization_id,provider,contractor_id,external_record_id,revision_identifier) do nothing": [
+            406
+          ],
+          "status in ('validated','needs_review')": [
+            438
+          ],
+          "integration.csv_import_previewed": [
+            130,
+            149,
+            461
+          ],
+          "integration.csv_import_processed": [
+            440,
+            444
+          ],
+          "integration.csv_import_reviewed": [
+            515,
+            524
+          ],
+          "integration.csv_import_approved": [
+            572
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/csv.ts",
+        "exists": true,
+        "sha256": "84a3c43c5666260347b66bc02c1d8f1c8cddb03eded5af71d0048f92d0588515",
+        "bytes": 6837,
+        "hits": {
+          "integrationIdentityKey": [
+            5
+          ],
+          "payloadHash": [
+            104
+          ],
+          "controlTotals": [
+            109
+          ],
+          "settlement_line: import processing is not implemented; failing closed rather than marking unimported rows linked": [
+            80
+          ],
+          "delivery_document: required for freight_transaction settlement approval evidence": [
+            98
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "tenancyControls": [
+      {
+        "file": "db/migrations/0021_contractor_internal_access_deny.sql",
+        "exists": true,
+        "sha256": "25b0749199c01594d16c81baf45282ea9b698175065a789ba36d2502b78bebd3",
+        "bytes": 3829,
+        "hits": {
+          "integration_connections": [
+            10
+          ],
+          "integration_import_batches": [
+            10
+          ],
+          "integration_import_rows": [
+            10
+          ],
+          "tenant_internal_contractor_deny": [
+            15,
+            20
+          ],
+          "app_actor_type() <> 'contractor'": [
+            21,
+            22,
+            29,
+            41,
+            61,
+            73
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0042_freight_contractor_rls.sql",
+        "exists": true,
+        "sha256": "e91b1ed9953e4eab4de8020f4dbd4e3642944b22d58059ae502466890996a2c8",
+        "bytes": 660,
+        "hits": {
+          "freight_transactions": [
+            1,
+            2,
+            3
+          ],
+          "app_current_organization_id": [
+            7,
+            14
+          ],
+          "app_current_contractor_id": [
+            8,
+            15
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "crossChecks": {
+    "correctionRuntimeUse": {
+      "schemaFieldsPresent": true,
+      "correctionOfRowRuntimeUses": 0,
+      "correctionCandidateRuntimeUses": 0,
+      "importRowVoidedRuntimeUses": 0,
+      "revisionUnsupportedFailClosed": true
+    },
+    "mappingRevisionSupport": {
+      "mappingUniqueOmitsRevisionIdentifier": true,
+      "revisionColumnPresent": true,
+      "runtimeRejectsDivergentRevision": true,
+      "supportsMultiRevisionLineage": false
+    },
+    "voidPathStaticConsistency": {
+      "voidedByForeignKeyTargetsFreight": true,
+      "runtimePassesActorUserIdToVoidedById": true,
+      "consistent": false,
+      "note": "static type/lineage consistency check only; no DB execution performed locally"
+    }
+  },
+  "summary": {
+    "totalMissingFiles": 0,
+    "totalMissingNeedles": 0,
+    "surfaceScanPass": true,
+    "correctionRuntimeUsePresent": false,
+    "mappingRevisionSupportPresent": false,
+    "voidPathStaticConsistencyPass": false
+  }
+}
