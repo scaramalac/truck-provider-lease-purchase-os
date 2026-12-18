@@ -96,3 +96,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T01:42Z security-lane-behavior-assessment status=complete verdict=ACTIVELY-REVIEWING evidence=security-lane-behavior-assessment-2026-12-18.md; Security was monitor-looping through ~00:27Z, then self-routed at ~00:29Z into settlement companion exact-bytes review; no direct contact recommended.
 
 - 2026-12-18T01:52Z preview-ownership-control-path-assessment status=complete verdict=CTO-OWNER-HOST-ONLY-EVIDENCED evidence=preview-ownership-control-path-assessment-2026-12-18.md; no alternate managing session/app found, no host mutation or secret access performed.
+
+- 2026-12-18T01:56Z cto-brief-v2-delta-verification status=claim lane=pluto assignment=cto-brief-v2-current-bytes-delta-review artifact=lane-evidence/noe/cto-consolidated-decision-brief-v2-2026-12-18.md; claiming before execution per reviewer-claim canon.
