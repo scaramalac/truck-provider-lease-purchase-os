@@ -1,0 +1,33 @@
+# Compliance E-SIGN consent-withdrawal documentation-review currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: 192bb762c67e3e0603298f70a7b3a6235bb8403a
+reviewed_docs_commit: 12edffe56eca133e93119dae8bfbbfe2df4c24c6
+
+## reviewed commit identity
+$ git show -s --format=%H%n%P%n%s 12edffe56eca133e93119dae8bfbbfe2df4c24c6
+12edffe56eca133e93119dae8bfbbfe2df4c24c6
+525968afc07b5d4e08d028799f24ffc7d51d64c4
+docs(technical-writer): correct consent-withdrawal traceability semantics
+# exit_code=0
+
+## reviewed commit name-status
+$ git diff-tree --no-commit-id --name-status -r 12edffe56eca133e93119dae8bfbbfe2df4c24c6
+M	docs/ARCHITECTURE-CURRENT-STATE.md
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/esign-consent-withdrawal-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## compact canon probe
+$ python lane-evidence/compliance/probe-esign-consent-withdrawal-docs-review.py
+E-SIGN consent-withdrawal documentation canon compact probe
+reviewed_commit=12edffe56eca133e93119dae8bfbbfe2df4c24c6
+reviewed_head=192bb762c67e3e0603298f70a7b3a6235bb8403a
+checks_passed=31/31
+# exit_code=0
+
+## phase12 static validation at reviewed-head working tree
+$ npx tsx scripts/validate-phase12-traceability.ts
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 85; Missing: 6; Partially implemented: 52)
+# exit_code=0
+
