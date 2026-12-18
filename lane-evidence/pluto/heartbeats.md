@@ -68,3 +68,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T00:16Z pin-restrictions-draft-v2-verification status=claim lane=pluto assignment=pin-restrictions-draft-v2-focused-verification artifact=lane-evidence/noe/pin-claim-restrictions-draft-v2-2026-12-17.md; claiming before execution per reviewer-claim canon.
 
 - 2026-12-18T00:20Z pin-restrictions-draft-v2-verification status=complete verdict=FAIL-P3-PARTIAL evidence=pin-restrictions-draft-v2-verification-2026-12-18.md; P-1/P-2/P-4/P-5 closed, but synthetic-estate section omits explicit valid second/complementary coverage plus final exact-tree review requirement.
+
+- 2026-12-18T00:24Z pin-restrictions-draft-v3-verification status=claim lane=pluto assignment=pin-restrictions-draft-v3-focused-verification artifact=lane-evidence/noe/pin-claim-restrictions-draft-v3-2026-12-18.md sha256=de0028bfcf4b64a03f1b22e5693b81bdda7c58b2ec037e58083f68939de80aa0; claiming before execution per reviewer-claim canon.
