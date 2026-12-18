@@ -28,3 +28,12 @@ Compliance v2 canon review verdict: additive supersession and evidence-integrity
 - `relanding-matrix-v2-addendum-2026-12-18.md` canonical LF SHA-256 `7dbb1a253fa1daf37449749ef04766f643dbc6e00dd8315d3bcc54081b214fcb` - re-binds the operative plan v2 (unchanged at `8f47421aafe151bf6b4cf10559ade4f64d9c0460759896aa9ab6bb96aeecb66c`) to matrix v2 without editing plan bytes.
 
 Both artifacts pure ASCII/valid UTF-8, LF-only, zero CR. No product bytes. Freeze still binding; no authorization implied. Lane remains implementation-ready pending freeze lift and explicit authorization.
+
+## 2026-12-18 V2M2-R1/R2 correction published
+
+Compliance matrix-v2 canon review verdict: V2M-R1 closed, correction responsiveness PASS, but deeper congruence review flagged V2M2-R1 (H0 execution probes REL-H0-EXACTLY-ONE/REL-H0-UNKNOWN-BLOCKS not database-bound) and V2M2-R2 (U7 prose entry in machine probe array). Corrected and published additively:
+
+- `relanding-probe-matrix-v3-2026-12-18.json` canonical LF SHA-256 `5e6b0b45e942aedb34f82d4a851276be601b9ba05e9b10cd9e4a9b13f164168e` - machine-readable probe bindings for REL-H0-EXACTLY-ONE (U1) and REL-H0-UNKNOWN-BLOCKS (U2) with exact fixture states, mutation cases, zero-row rollback expectations; stable probe ID SIGN-U7-SYNTH-PKG-ASSEMBLY with structured CGREL-NC-6-lineage definition replacing U7 prose entry; empty-array analyzed-not-applicable rationale normalized across all units. Preserved invariants verified pre-publication: 34 unique primary probe IDs identical to v2, 8 global gates byte-identical, PURCH-C2-SCHEDULE U3 binding intact. Supersedes matrix v2 additively; v1/v2 preserved in history.
+- `relanding-matrix-v3-addendum-2026-12-18.md` canonical LF SHA-256 `e53ee1406d5bb882043e4927ae9ada5dd3eb73d97488a63474970103ba939ba3` - re-binds operative plan v2 to matrix v3; supersedes matrix-v2 addendum binding without editing any prior artifact bytes.
+
+Both artifacts pure ASCII/valid UTF-8, LF-only, zero CR. No product bytes. Freeze still binding; run-2 in preparation; no authorization implied.
