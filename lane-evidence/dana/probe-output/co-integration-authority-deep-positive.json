@@ -1,0 +1,57 @@
+{
+  "generatedUtc": "2026-12-18T08:12:36.727Z",
+  "gitHead": "1a92f6ac34c8441410c782bbbd67ab560d4b3292",
+  "scope": "pure synthetic CO04 universal-integration adapter-contract primitives; no DB/live-provider behavior certified",
+  "positiveControls": {
+    "thousandRowPaginationAndReplay": {
+      "exactRowsPulled": true,
+      "exactUniqueRows": true,
+      "pageShapeExact": true,
+      "controlTotalsExact": true,
+      "idempotentOperationReplayed": true,
+      "replayedResultByteEqual": true,
+      "pass": true
+    },
+    "retryAndRateLimitAdjacentControls": {
+      "retryAfterHonored": true,
+      "exponentialBackoffExact": true,
+      "noActualSleepInProbe": true,
+      "pass": true
+    },
+    "lateCorrectionRevisionControls": {
+      "revisionIdentityDistinct": true,
+      "staleRevisionDiffExact": true,
+      "matchingRevisionClean": true,
+      "pass": true
+    },
+    "duplicateAmbiguityControls": {
+      "duplicateProviderStateReported": true,
+      "ambiguousPairwiseComparisonSuppressed": true,
+      "pass": true
+    },
+    "controlTotalMismatchControls": {
+      "countMismatchReported": true,
+      "hashMismatchReported": true,
+      "reconcileDidNotMutateProviderFixture": true,
+      "pass": true
+    },
+    "mockOnlyBoundaryControls": {
+      "developmentMockReady": true,
+      "nonDevelopmentDisabled": true,
+      "productionFlagsFalse": true,
+      "pass": true
+    }
+  },
+  "observations": {
+    "referenceOnlyReplayedRowDedupeCount": 1000,
+    "referenceOnlyReplayedRowDedupeYields1000": true,
+    "boundary": "The 1,000-row dedupe count is a reference oracle using the product identity-key helper, not DB ingestion runtime proof. The executed product behavior here is cursor pagination plus operation-level idempotent replay.",
+    "absentRuntimeMatrix": [
+      "credential revocation",
+      "unmapped driver end-to-end import",
+      "inconsistent odometer",
+      "provider outage stale flags"
+    ]
+  },
+  "pass": true
+}

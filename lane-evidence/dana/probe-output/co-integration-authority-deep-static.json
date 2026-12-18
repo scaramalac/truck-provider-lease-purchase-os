@@ -1,0 +1,567 @@
+{
+  "generatedUtc": "2026-12-18T08:13:56.575Z",
+  "gitHead": "1a92f6ac34c8441410c782bbbd67ab560d4b3292",
+  "limitation": "static exact/semantic scan only; zero hits are evidence gaps rather than proof that no differently named implementation exists; DB/live-provider behavior not executed",
+  "scannedFileCount": 678,
+  "exactFixtureHitCounts": {
+    "1,000 synthetic rows twice": 0,
+    "1000 synthetic rows twice": 0,
+    "1,000 unique eligible records": 0,
+    "1000 unique eligible records": 0,
+    "not 2,000": 0,
+    "not 2000": 0,
+    "credential revocation": 0,
+    "inconsistent odometer": 0,
+    "unmapped driver": 0,
+    "stale flags": 0,
+    "late correction": 0
+  },
+  "semanticHitCounts": {
+    "snapshot_cursor_backfill": 0,
+    "snapshot": 69,
+    "cursor": 12,
+    "backfill": 10,
+    "replay": 28,
+    "idempotency": 90,
+    "source hash": 2,
+    "payload hash": 5,
+    "late correction": 0,
+    "revision differs": 5,
+    "deletion": 5,
+    "revocation": 12,
+    "credential revocation": 0,
+    "provider outage": 1,
+    "stale flag": 0,
+    "stale flags": 0,
+    "unmapped driver": 0,
+    "unmapped contractor": 1,
+    "inconsistent odometer": 0,
+    "odometer": 9,
+    "rate limit": 8,
+    "retryAfterMs": 3,
+    "bank_statement": 2,
+    "load_board": 0,
+    "fmcsa": 10,
+    "production approved": 0,
+    "productionConnectivity": 2,
+    "mock_ready": 3,
+    "read-only by default": 0,
+    "control totals": 19,
+    "no forced joins": 0
+  },
+  "cooccurrenceFiles": {
+    "sharedAdapterContract": [
+      "lib/integrations/contract-runner.ts",
+      "lib/integrations/mock-providers.ts",
+      "tests/unit/integration-provider-contracts.test.ts"
+    ],
+    "authorityFailureMatrix": [],
+    "providerInventory": [
+      "scripts/seed.ts"
+    ]
+  },
+  "expectedAdjacentSurfaces": {
+    "sharedAdapterContract": [
+      {
+        "file": "lib/integrations/contracts.ts",
+        "exists": true,
+        "sha256": "0605ba6f3deae9f8add3f06cda1551139b41b343c6a95622e158430c626d1181",
+        "bytes": 8926,
+        "hits": {
+          "IntegrationRecordEnvelope": [
+            21,
+            69,
+            196,
+            200
+          ],
+          "revisionIdentifier": [
+            24,
+            117,
+            126,
+            135,
+            203
+          ],
+          "payloadHash": [
+            27,
+            196,
+            197,
+            203
+          ],
+          "cursor": [
+            42,
+            45,
+            70
+          ],
+          "expectedControlTotals": [
+            46
+          ],
+          "idempotencyRequired": [
+            16
+          ],
+          "productionActivated: false": [
+            14
+          ],
+          "productionWritebackEnabled: false": [
+            15
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/mock-providers.ts",
+        "exists": true,
+        "sha256": "cf2e2375dc5c76bd3e10657ffc42c08cde651d9a555a7cc4b3d7d6143d049385",
+        "bytes": 51110,
+        "hits": {
+          "cursorOffset": [
+            117,
+            211,
+            776
+          ],
+          "invalid synthetic integration cursor": [
+            119,
+            785,
+            847
+          ],
+          "integrationControlTotals": [
+            5,
+            782,
+            849
+          ],
+          "reconcile": [
+            35,
+            46,
+            57,
+            68,
+            79,
+            90,
+            101,
+            112
+          ],
+          "mock_ready": [
+            867
+          ],
+          "productionConnectivity": [
+            865,
+            867
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/idempotency.ts",
+        "exists": true,
+        "sha256": "2ba6d4a376198fa0b721be26f5e596eafc5f47e2383611664739067d694584c5",
+        "bytes": 3108,
+        "hits": {
+          "runExclusive": [
+            10,
+            18,
+            34,
+            62
+          ],
+          "same key used for a different request": [
+            65
+          ],
+          "retryable_failure": [
+            69
+          ],
+          "requestHash": [
+            5,
+            61,
+            65,
+            70
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/retry.ts",
+        "exists": true,
+        "sha256": "a5f86b13b88a926bf6767199e04150265bdd048636b18b82bc7bcfab6ed38786",
+        "bytes": 922,
+        "hits": {
+          "maxAttempts": [
+            4,
+            11,
+            23
+          ],
+          "baseDelayMs": [
+            5,
+            12,
+            19
+          ],
+          "maxDelayMs": [
+            6,
+            13,
+            19
+          ],
+          "backoffMultiplier": [
+            7,
+            14,
+            19
+          ],
+          "shouldRetryIntegrationResult": [
+            22
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/retry-executor.ts",
+        "exists": true,
+        "sha256": "38d166befcc7affa15b57f7457e3179ecaa21196e7bb481a3821354976a515c9",
+        "bytes": 1236,
+        "hits": {
+          "retryAfterMs": [
+            18
+          ],
+          "integrationRetryDelayMs": [
+            2,
+            19
+          ],
+          "shouldRetryIntegrationResult": [
+            2,
+            17
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "csvImportAndRevisionBoundary": [
+      {
+        "file": "lib/integrations/csv.ts",
+        "exists": true,
+        "sha256": "84a3c43c5666260347b66bc02c1d8f1c8cddb03eded5af71d0048f92d0588515",
+        "bytes": 6837,
+        "hits": {
+          "integrationIdentityKey": [
+            5
+          ],
+          "duplicate header": [
+            49
+          ],
+          "gross_amount_cents: must be integer cents": [
+            82
+          ],
+          "controlTotals": [
+            109
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/datatruck-import.ts",
+        "exists": true,
+        "sha256": "58401a0f9f100662b8dba3d1a61096727b51cccd52df4d15770d27252e052e6f",
+        "bytes": 41832,
+        "hits": {
+          "duplicate external record/revision within file": [
+            87
+          ],
+          "duplicate external record/revision already exists in an earlier import batch": [
+            97
+          ],
+          "Import control totals do not reconcile to the validated row payload": [
+            175
+          ],
+          "requires approved immutable revision-lineage schema support": [
+            217
+          ],
+          "unmapped contractor": [
+            296,
+            325
+          ],
+          "unmapped truck": [
+            297
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0001_foundation.sql",
+        "exists": true,
+        "sha256": "a9125a3bbaa091dfcc4d717ca283ffc9bacb42cdf2279efa133d70bf44d486e1",
+        "bytes": 50244,
+        "hits": {
+          "integration_import_batches": [
+            557,
+            594,
+            1129
+          ],
+          "integration_import_rows": [
+            578,
+            595,
+            1129
+          ],
+          "correction_of_row_id": [
+            587,
+            595
+          ],
+          "correction_candidate": [
+            591
+          ],
+          "payload_hash": [
+            590
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0014_integration_file_replay_protection.sql",
+        "exists": true,
+        "sha256": "c004d2fea80cc38a9330b35c1c694591c640e12241327f575f747f0d3f35cf00",
+        "bytes": 263,
+        "hits": {
+          "integration_import_batches_unique_file_replay": [
+            2
+          ],
+          "file_sha256": [
+            3,
+            4
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0060_integration_infrastructure_security_hardening.sql",
+        "exists": true,
+        "sha256": "8b2db7c54cd1ff0c33be538ccae5cf021f9319ef8aebcb1ae4803b26b0e85941",
+        "bytes": 6583,
+        "hits": {
+          "integration_connections_production_writeback_disabled": [
+            13,
+            15
+          ],
+          "credentials_reference_format": [
+            18,
+            20
+          ],
+          "integration_entity_mappings": [
+            24,
+            54,
+            55,
+            56
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "providerInventoryAndMockBoundary": [
+      {
+        "file": "scripts/seed.ts",
+        "exists": true,
+        "sha256": "5da8e6c97016d57f4dd1f0294e9b3010c68f80aa816a2192fe3cd8c01ab2e680",
+        "bytes": 111119,
+        "hits": {
+          "bank_statement": [
+            1055
+          ],
+          "fuel_card": [
+            1056
+          ],
+          "tms_provider": [
+            1057
+          ],
+          "eld_provider": [
+            1058
+          ],
+          "maintenance_system": [
+            1059
+          ],
+          "insurance_provider": [
+            1062
+          ],
+          "adapter_interface_only": [
+            1054,
+            1055,
+            1056,
+            1057,
+            1058,
+            1059,
+            1060,
+            1062
+          ],
+          "liveConnectionConfigured: false": [
+            1054,
+            1055,
+            1056,
+            1057,
+            1058,
+            1059,
+            1060,
+            1062
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "app/(authenticated)/integrations/page.tsx",
+        "exists": true,
+        "sha256": "04c5bf63e47a3367e547f576f021de9181b547669a34b51177b92c624e884ef8",
+        "bytes": 9891,
+        "hits": {
+          "integration_connections": [
+            10
+          ],
+          "production_writeback_enabled": [
+            10,
+            19,
+            20
+          ],
+          "adapter_type": [
+            10,
+            19,
+            20
+          ],
+          "supported_entity_types": [
+            10,
+            19
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integration-contract-runner.test.ts",
+        "exists": true,
+        "sha256": "5fc082f65d0d71fc947eb5220e66e66323d6249b73a98f14face08159a904e40",
+        "bytes": 4020,
+        "hits": {
+          "runSyntheticIntegrationContractChecks": [
+            3,
+            11
+          ],
+          "synthetic": [
+            3,
+            9,
+            11,
+            35,
+            36,
+            51
+          ],
+          "production: false": [
+            35,
+            36,
+            51
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "scripts/fixtures/phase14-integration-providers.json",
+        "exists": true,
+        "sha256": "73c4ea856f366d5754667b8d1ac374c192d0d39655480aa0146956186f2a17b3",
+        "bytes": 10071,
+        "hits": {
+          "syntheticOnly": [
+            2
+          ],
+          "datatruck": [
+            5
+          ],
+          "eld_provider": [
+            32
+          ],
+          "gps_provider": [
+            47
+          ],
+          "accounting_system": [
+            62
+          ],
+          "electronic_signature": [
+            118
+          ],
+          "fuel_card": [
+            160,
+            163,
+            185,
+            200,
+            206,
+            225
+          ],
+          "tms_provider": [
+            233
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "reconciliationNegativeControls": [
+      {
+        "file": "tests/unit/tms-settlement-import-reconciliation.test.ts",
+        "exists": true,
+        "sha256": "fbb5cce63358641fb0c3bc5294c042f9f7b1ae8bb6a822b2ac9de785b237986f",
+        "bytes": 17037,
+        "hits": {
+          "paginates TMS pulls through cursor windows without loss or duplication": [
+            87
+          ],
+          "replays an identical pull through the idempotency store without re-executing": [
+            128
+          ],
+          "fails closed when the same idempotency key is reused for a different request": [
+            141
+          ],
+          "reports count and hash mismatches as explicit differences without mutating provider state": [
+            173
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integration-reconciliation-edge-cases.test.ts",
+        "exists": true,
+        "sha256": "9eed728fd96ac67e5022e72e3263b3492b32114574b83cf4f6f6e812bbf6eb6d",
+        "bytes": 15362,
+        "hits": {
+          "rejects duplicate TMS settlement-import projections instead of selecting one silently": [
+            267
+          ],
+          "rejects duplicate provider settlement exports competing for the same settlement identity": [
+            276
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/eld-gps-reconciliation-edge-cases.test.ts",
+        "exists": true,
+        "sha256": "656c32e12193a58233ec40d592060cd5e950376f4f435615f74d53d96a12ae4e",
+        "bytes": 17564,
+        "hits": {
+          "reports duplicate projection rows and excludes the ambiguous id from pairwise comparison": [
+            73
+          ],
+          "reports duplicate provider states from a mutated fixture": [
+            82
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/accounting-journal-export-reconciliation.test.ts",
+        "exists": true,
+        "sha256": "b7352a0fbc025ffd97968f99a7f7e97b3ce7b15789379c5697a73020321f274b",
+        "bytes": 17112,
+        "hits": {
+          "double-entry-imbalanced projection entries": [
+            96
+          ],
+          "reports duplicates on both sides with ambiguity exclusion from pairwise comparison": [
+            192
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "summary": {
+    "exactFixtureTotalHits": 0,
+    "semanticTotalHits": 296,
+    "sharedAdapterCooccurrenceFileCount": 3,
+    "authorityFailureMatrixCooccurrenceFileCount": 0,
+    "providerInventoryCooccurrenceFileCount": 1,
+    "missingExpectedSurfaceNeedleCount": 0,
+    "missingExpectedSurfaceNeedles": []
+  }
+}

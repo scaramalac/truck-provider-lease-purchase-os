@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+
+ Test Files  6 passed (6)
+      Tests  123 passed (123)
+   Start at  00:13:59
+   Duration  4.85s (import 63%, tests 17%, transform 14%, worker 5%)
+
+    Isolate  6 workers spawned · ~447ms startup each (spawn + environment, per file)
+             at least ~2.23s faster with isolate: false — reuses workers across files instead of one per file
+
