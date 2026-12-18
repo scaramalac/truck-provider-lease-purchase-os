@@ -82,3 +82,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T00:55Z batch-assembly-runbook-v2-verification status=complete verdict=PASS evidence=batch-assembly-runbook-v2-verification-2026-12-18.md artifact-sha256=9df8037541a4e6faddca4b5b1fee6cb19f0cff21f1268f170b4e6724ca845ea1; R-1..R-7 closed without material new overstatement; still no assembly/staging/landing authorization.
 
 - 2026-12-18T01:00Z cto-consolidated-decision-brief-review status=claim lane=pluto assignment=cto-consolidated-decision-brief-nonauthor-review artifact=lane-evidence/noe/cto-consolidated-decision-brief-2026-12-18.md; claiming before execution per reviewer-claim canon.
+
+- 2026-12-18T01:08Z cto-consolidated-decision-brief-review status=complete verdict=HOLES-FOUND evidence=cto-consolidated-decision-brief-review-2026-12-18.md; brief requires amendment for superseded runbook reference, stale pin posture, missing synthetic-estate atomicity, missing GM-R3 dynamic-import closure, and composition-count alignment; no accidental direct authorization found.
