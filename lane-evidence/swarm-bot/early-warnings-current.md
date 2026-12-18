@@ -1,12 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-18T13:59:36.691Z)
+# SWARM BOT early warnings — current (2026-12-18T14:04:56.518Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | noe | idle | 40m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T13:18:57.000Z |
-| critical | pluto | dead | 4h 33m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
-| critical | security-reviewer | dead | 3h 52m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-18T13:43:34.000Z |
+| warning | code-reaper | idle | 22m | adjoining-fanatic | — | 2026-12-18T13:42:13.000Z |
+| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T13:42:36.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-18T13:44:44.000Z |
+| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-18T13:43:22.000Z |
+| critical | pluto | dead | 4h 38m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-18T13:44:27.000Z |
+| critical | security-reviewer | dead | 3h 57m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | viktor | idle | 23m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T13:41:41.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state

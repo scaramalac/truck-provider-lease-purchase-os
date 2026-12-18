@@ -1324,3 +1324,13 @@
 ## 2026-12-18T13:59:36.691Z
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T14:04:56.518Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-18T13:43:34.000Z; assignment: CI-truth corroboration
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-18T13:42:13.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-18T13:42:36.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-18T13:44:44.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-18T13:43:22.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-18T13:44:27.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-18T13:41:41.000Z; assignment: Independent wave verification; note stale heavy-green caveat
