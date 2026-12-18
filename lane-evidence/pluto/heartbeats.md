@@ -118,3 +118,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T03:01Z cto-decision-package-index-v3 status=complete evidence=cto-decision-package-index-v3-2026-12-18.md; corrects synthetic-estate reviewer identity: Noe authored trio, Pluto full PASS 82d79d9d, Security static-axis only.
 
 - 2026-12-18T03:14Z synthetic-estate-trio-complementary-reviewer-runbook status=complete evidence=synthetic-estate-trio-complementary-reviewer-runbook-2026-12-18.md; runbook only, independent reproduction required, no verdict/batch action.
+
+- 2026-12-18T03:22Z cto-decision-record-template-set status=complete evidence=cto-decision-record-template-set-2026-12-18.md; template only, no decision drafted or action authorized.
