@@ -444,3 +444,7 @@ Patches and validation: `dead-code-crdc016-017-018-validation-2026-12-18.md`; an
 - CR-DC-018 `RollupWaiver` (rc-g24-uat-rollup.ts) — patch sha256 `abd01539…` — certification-machinery, controlled batch.
 
 Each symbol has exactly one repository-wide occurrence at pin — the declaration. Type-only, zero runtime semantics. Validated: per-patch apply/reverse exact, combined-state tsc exit 0 empty, focused ESLint exit 0 empty, reverse-restore exact. Six zero-reference integration projection types in `lib/integrations/contracts.ts` deliberately NOT patched (integration-runway deferral precedent). The 98-row redundant-export class (zero external, internally used) is partitioned for owner adjudication — no unilateral pruning patches.
+
+## INVENTORY RECONCILIATION CORRECTION (2026-12-18T16:00Z) — read before batch planning
+
+See `inventory-reconciliation-and-applicability-reverification-2026-12-18.md`. CR-DC-012/013/014/015 duplicate removals already staged as CR-DC-001/002/003/006 (root cause: missing cross-check against this inventory; process correction adopted). Canonical IDs for batch planning: **CR-DC-012, CR-DC-013, CR-DC-014, CR-DC-015** (pin-exact provenance); CR-DC-001/002 are byte-identical aliases; CR-DC-003/006 are superseded pre-batch generations. Unique active candidates: **14** (004, 005, 007R, 008, 009–018 inclusive). All target blobs byte-identical pin-vs-origin at `cae7e6be`; all canonical patches pass `git apply --check` at origin.
