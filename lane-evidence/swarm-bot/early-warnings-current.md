@@ -1,11 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-18T04:51:23.419Z)
+# SWARM BOT early warnings — current (2026-12-18T05:19:40.050Z)
 
-Fleet alerts: **0**; lane alerts: **2**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-18T04:31:12.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-18T04:30:55.000Z |
+| warning | noe | idle | 21m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T04:57:55.000Z |
+| warning | security-reviewer | idle | 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T04:52:09.000Z |
+| warning | technical-writer | idle | 23m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-18T04:56:14.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
@@ -15,7 +16,6 @@ Fleet alerts: **0**; lane alerts: **2**; freeze alerts: **11**.
 - **warning** ee7e8cb is batch-adjudicated as batch-adjudicated-repair-forward; action/review must flow through the single pre-reviewed batch: fix(validation-witness): de-hardcode host user-profile path — repair scan:host-paths gate failure
 - **warning** 71f7469 is batch-adjudicated as batch-adjudicated-repair-forward; action/review must flow through the single pre-reviewed batch: release-tester: repair pluto IVC-R5..R8 — write-time containment, TOCTOU-free input copies, mkdtemp staging, debris quarantine
 - **warning** 177121a is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: test(performance): pin trailing-window synthesis contract — METRIC-EDGE-1 adjudication 1c148df
-- **warning** 6ac16f7 is batch-adjudicated as batch-adjudicated-repair-forward; action/review must flow through the single pre-reviewed batch: release-tester: repair pluto collector residuals IVC-R1..R4 — containment, authority/matrix binding, shallow refusal, output boundary
 - **warning** 04f06c3 is CTO-adjudicated as procedural-violation-repair-forward: fix(gate-c): reanchor scan-304/305 (+10 line drift) + register scan-371 performance-trailing-window users fixture insert — rescan 0 violations
 - **warning** 2d3f950 is CTO-adjudicated as procedural-violation-repair-forward: lane-evidence(metric): validation-witness machinery — interference-exclusion attestations per pluto doctrine
 - **warning** f6ac479 is CTO-adjudicated as conditional-ratified-procedure-violation: merge remote integration before pr-shepherd publish

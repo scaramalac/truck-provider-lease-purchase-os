@@ -566,6 +566,21 @@ function publishOutputs(outputs, report) {
   }
   return { status: 'failed', error: lastError };
 }
+function readAssemblyWindow(commits24h) {
+  const authPath = 'lane-evidence/cto/assembly-window-authorization-2026-12-18.md';
+  if (!gitShow(authPath)) return { open: false };
+  const authMs = latestCommitMsForPath(authPath) ?? 0;
+  const touched = new Set();
+  for (const c of commits24h) {
+    if (Date.parse(c.committedAt) <= authMs) continue;
+    for (const f of c.files) if (f.startsWith('lane-evidence/cto/') && f.endsWith('.md')) touched.add(f);
+  }
+  for (const f of touched) {
+    const content = gitShow(f) || '';
+    if (/assembly[ -]window/i.test(content) && /(window (is )?(closed|complete)|abort(ed)?|landing (complete|aborted)|successfully landed)/i.test(content)) return { open: false, closedBy: f, authPath };
+  }
+  return { open: true, authPath };
+}
 function scanAndPublish(state) {
   const now = Date.now();
   if (!NO_FETCH) tryGit(['fetch', 'origin', BRANCH]);
@@ -652,6 +667,7 @@ function scanAndPublish(state) {
   for (const c of freezeWindow.unratifiedCommits ?? []) warnings.push({ kind: 'freeze', severity: (c.freezeStatus === 'unratified-product-touch' || c.freezeStatus === 'hard-freeze-violation') ? 'critical' : 'warning', message: c.freezeStatus === 'hard-freeze-violation' ? `${c.shortSha} landed on a frozen product surface after HARD FREEZE with no exemption channel: ${c.subject}` : `${c.shortSha} touched ${c.classification} during active freeze without detected ratification: ${c.subject}` });
   for (const c of freezeWindow.batchPendingCommits ?? []) warnings.push({ kind: 'freeze', severity: c.freezeStatus === 'batch-adjudicated-split-artifact-restore' || c.freezeStatus === 'batch-adjudicated-revert' ? 'critical' : 'warning', message: `${c.shortSha} is batch-adjudicated as ${c.freezeStatus}; action/review must flow through the single pre-reviewed batch: ${c.subject}` });
   for (const c of freezeWindow.proceduralCommits ?? []) warnings.push({ kind: 'freeze', severity: 'warning', message: `${c.shortSha} is CTO-adjudicated as ${c.freezeStatus}: ${c.subject}` });
+  const assemblyWindow = readAssemblyWindow(commits24h);
   const report = {
     schemaVersion: 1,
     generatedAt: iso(now),
@@ -664,6 +680,7 @@ function scanAndPublish(state) {
     summary: { laneStates, laneCount: Object.keys(lanes).length, warningCount: warnings.length },
     lanes,
     freezeWindow,
+    assemblyWindow,
     integrationVelocity: { windows: velocityRows(commits24h, now), observedCommitCount24h: commits24h.length },
     warnings
   };
@@ -698,7 +715,12 @@ function scanAndPublish(state) {
   let publishResult = { status: 'skipped-not-due' };
   if (NO_PUSH) publishResult = { status: 'disabled' };
   else if ((urgent || due || transitions.length) && now >= nextRetry) {
-    publishResult = publishOutputs(outputs, report);
+    const emergencyPublish = warnings.some((w) => w.severity === 'critical' && (w.kind === 'fleet' || w.kind === 'freeze'));
+    if (assemblyWindow.open && !emergencyPublish) {
+      publishResult = { status: 'assembly-window-frozen', note: 'lane-evidence writes frozen by CTO assembly-window authorization; only lock/emergency records may publish' };
+    } else {
+      publishResult = publishOutputs(outputs, report);
+    }
     state.publish = {
       ...(state.publish ?? {}),
       lastAttemptAt: report.generatedAt,
