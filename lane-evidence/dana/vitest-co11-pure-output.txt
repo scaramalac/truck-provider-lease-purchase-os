@@ -1,0 +1,64 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > resolves the four approved compensation structures without inventing rejected structures 54ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > separates contractor-owned equipment from financed-equipment documents 5ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > requires authoritative missing facts instead of silently skipping conditional documents 7ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > applies optional service documents only when the covered service is actually elected 5ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > keeps internal policies internal and incident/exit forms event-driven 5ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > blocks contradictory equipment facts instead of bypassing population restrictions 7ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > preserves execution blockers and missing workflow document gaps 19ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > is deterministic for identical facts and changes when authoritative facts change 10ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > keeps Indiana relocation governance not-applicable even when a legacy trigger is supplied 4ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > directly evaluates missing contractor type as awaiting information 3ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > loads a synthetic reference fixture file, pins exact V5-F01..F12 coverage, and records source identity 20ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > preserves optional heterogeneous input payloads, including omitted inputs and array inputs 1ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > executes handler adapters against canonical expectations with exact positive controls 4ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > provides a drop-in load-and-execute seam for future domain adapters 14ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > fails closed on a wrong domain result without weakening the expected value 3ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > treats missing handlers and handler errors as failures rather than skipped coverage 3ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > canonicalizes top-level expected_* keys and rejects ambiguous duplicate expectations 3ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > rejects non-synthetic, duplicate, missing-expectation, and coverage-mismatched fixture documents 6ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > projects only oracle-contract fields so adapters can hide implementation metadata without weakening comparisons 3ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > provides exact integer-cent primitives without tolerance or float coercion 2ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > resolves repository fixture candidates and fails closed for a missing explicit environment path 24ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > parses the V4 doctrine markdown into exactly twelve ordered synthetic golden-spec items 6ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > loads the V4 doctrine markdown source with integrity metadata without depending on repository-confidential content 14ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > fails closed when V4 doctrine markdown is non-synthetic, incomplete, or out of order 3ms
+ ✓ tests/unit/v5-golden-fixture-harness.test.ts > v5 golden fixture harness > keeps the generic golden runner available for V4-derived executable cases without hard-coding V5 ids 1ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves canonical per-program profitability baselines 12ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves 5/5/5 fleet separation baselines 16ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves trailer-inclusive contractor comparison baselines 1ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > models supplemental IFTA and physical damage assumptions separately from government pass-throughs 25ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > integrates enabled catalog services without double-counting legacy services and separates entity economics 4ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > uses carrier operating profit after applicable incremental expenses for the target assessment and exposes a profit bridge 1ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > gates Indiana relocation economics as not used while retaining inactive machinery 3ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > rejects invalid fleet sizes rather than fabricating financial projections 4ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > charts sensitivity from the shared engine rather than hard-coded outputs 6ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > settlement exact arithmetic and documented deduction reconciliation > half_up_linehaul_full_deduction_reconciliation: independent reference, stored golden vector, and engine reconcile exactly 13ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > settlement exact arithmetic and documented deduction reconciliation > negative_settlement_requires_review: independent reference, stored golden vector, and engine reconcile exactly 2ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > escrow daily principal and exact actual/actual interest > non_leap_constant_principal_exact_year: independent reference, stored golden vector, and engine reconcile exactly 21ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > escrow daily principal and exact actual/actual interest > leap_constant_principal_exact_year: independent reference, stored golden vector, and engine reconcile exactly 17ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > escrow daily principal and exact actual/actual interest > cross_year_actual_actual_denominators_round_once: independent reference, stored golden vector, and engine reconcile exactly 1ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > escrow daily principal and exact actual/actual interest > transaction_effective_daily_closing_principal: independent reference, stored golden vector, and engine reconcile exactly 27ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > equipment financing allocation and payoff reconciliation > zero_interest_exact_full_payoff: independent reference, stored golden vector, and engine reconcile exactly 16ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > equipment financing allocation and payoff reconciliation > explicit_one_percent_weekly_allocation_underpayment: independent reference, stored golden vector, and engine reconcile exactly 8ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > equipment financing allocation and payoff reconciliation > zero_interest_startup_deferral_moved_to_final_weeks: independent reference, stored golden vector, and engine reconcile exactly 14ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > creates deterministic DOCX bytes for identical authoritative content 55ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > uses explicit field mappings without substituting effective dates for unrelated future or legal dates 58ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > treats replacement values literally when transaction text contains dollar substitution metacharacters 5ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > reports unresolved decisions separately from intentional future-event blanks 6ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > populates the dual-track weekly payment line transaction-type-aware without injecting into the wrong track label 8ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > populates walk-away bracket forms including the modeled-range variant 4ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > classifies surviving 500–850 bracket forms as missing transaction input 2ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > populates the TP-LP-007 deduction-authorization dual-track line transaction-type-aware 10ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > never renders a single transaction payment into both TP-LP-007 track slots 6ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > classifies a surviving unfilled TP-LP-007 dual-track line as missing transaction input 1ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > leaves no unresolved transaction-input brackets after rendering the genuine TP-LP-007 source section for both transaction types 7ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > detects cross-document controlled-term inconsistency 10ms
+
+ Test Files  5 passed (5)
+      Tests  55 passed (55)
+   Start at  06:38:24
+   Duration  1.81s (transform 45%, import 32%, tests 19%, worker 4%)
+
