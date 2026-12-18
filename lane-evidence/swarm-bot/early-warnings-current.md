@@ -1,12 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-18T11:57:28.204Z)
+# SWARM BOT early warnings — current (2026-12-18T12:02:46.172Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | pluto | dead | 2h 30m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
-| warning | security-reviewer | idle | 1h 50m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T11:36:53.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-18T11:40:51.000Z |
+| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-18T11:42:17.000Z |
+| warning | noe | idle | 23m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T11:39:05.000Z |
+| critical | pluto | dead | 2h 36m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| warning | security-reviewer | idle | 1h 55m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state

@@ -1181,3 +1181,9 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-18T11:36:53.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T12:02:46.172Z
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-18T11:40:51.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-18T11:42:17.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `noe` entered idle (was active), age 23m, last activity 2026-12-18T11:39:05.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
