@@ -1,0 +1,113 @@
+{
+  "generatedUtc": "2026-12-17T19:24:45.767Z",
+  "gitHead": "9e607c5bb280bdbee8868a120a477eb1f17b8eb3",
+  "positiveControls": {
+    "totp": {
+      "secretBytes": 20,
+      "validCodeAccepted": true,
+      "exactStepReturned": true,
+      "malformedRejected": true,
+      "emptyRejected": true,
+      "pass": true
+    },
+    "encryption": {
+      "roundTrip": true,
+      "ciphertextOmitsPlaintext": true,
+      "tamperRejected": true,
+      "tokenHashShape": true,
+      "tokenHashNotPlaintext": true,
+      "pass": true
+    },
+    "documentScanning": {
+      "cleanPdf": "clean",
+      "activePdf": "suspicious",
+      "executable": "infected",
+      "pass": true
+    },
+    "previewBoundary": {
+      "devExact": true,
+      "devWrongEmail": false,
+      "prodExact": false,
+      "pass": true
+    },
+    "integrationBoundary": {
+      "providerRows": [
+        {
+          "provider": "datatruck",
+          "mockOnly": true,
+          "productionActivated": false,
+          "productionWritebackEnabled": false,
+          "idempotencyRequired": true,
+          "retryOwnership": "application"
+        },
+        {
+          "provider": "eld_provider",
+          "mockOnly": true,
+          "productionActivated": false,
+          "productionWritebackEnabled": false,
+          "idempotencyRequired": true,
+          "retryOwnership": "application"
+        },
+        {
+          "provider": "gps_provider",
+          "mockOnly": true,
+          "productionActivated": false,
+          "productionWritebackEnabled": false,
+          "idempotencyRequired": true,
+          "retryOwnership": "application"
+        },
+        {
+          "provider": "accounting_system",
+          "mockOnly": true,
+          "productionActivated": false,
+          "productionWritebackEnabled": false,
+          "idempotencyRequired": true,
+          "retryOwnership": "application"
+        },
+        {
+          "provider": "electronic_signature",
+          "mockOnly": true,
+          "productionActivated": false,
+          "productionWritebackEnabled": false,
+          "idempotencyRequired": true,
+          "retryOwnership": "application"
+        },
+        {
+          "provider": "fuel_card",
+          "mockOnly": true,
+          "productionActivated": false,
+          "productionWritebackEnabled": false,
+          "idempotencyRequired": true,
+          "retryOwnership": "application"
+        },
+        {
+          "provider": "tms_provider",
+          "mockOnly": true,
+          "productionActivated": false,
+          "productionWritebackEnabled": false,
+          "idempotencyRequired": true,
+          "retryOwnership": "application"
+        }
+      ],
+      "pass": true
+    },
+    "auditInventory": {
+      "runtimeReadCount": 8,
+      "registrationCount": 8,
+      "allStaticallyAnalyzable": true,
+      "allOrganizationScoped": true,
+      "ids": [
+        "reports-audit-event-search",
+        "uat-audit-evidence-count",
+        "audit-evidence-export",
+        "datatruck-process-uploader-lineage",
+        "datatruck-process-audit-idempotency",
+        "datatruck-batch-context-uploader-lineage",
+        "datatruck-batch-audit-idempotency",
+        "datatruck-approval-reviewer-lineage"
+      ],
+      "pass": true
+    }
+  },
+  "pass": true
+}
