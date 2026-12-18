@@ -41,8 +41,16 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs init \
 # the exact bytes; member production re-verifies fail-closed. supplementation
 # confined to lane-evidence/atlas/uat-execution/harness/ paths only — any product
 # surface mutation voids the run.
-cp -f /c/Users/scara/lane-work/atlas/lane-evidence/atlas/uat-execution/harness/*.mjs lane-evidence/atlas/uat-execution/harness/
-cp -f /c/Users/scara/lane-work/atlas/lane-evidence/atlas/uat-execution/harness/*.sh lane-evidence/atlas/uat-execution/harness/ 2>/dev/null || true
+# CRITICAL: supplementation extracts canon BLOB bytes (canonical LF), never the
+# canon lane's working-tree files — those are CRLF-mutated by the host's
+# system-level autocrlf=true and copying them would re-introduce the exact
+# provenance contamination the run architecture exists to prevent.
+CANON_REPO=/c/Users/scara/lane-work/atlas
+for f in $(git -C "$CANON_REPO" ls-tree -r --name-only HEAD lane-evidence/atlas/uat-execution/harness/ | grep -E '\.(mjs|sh)$'); do
+  git -C "$CANON_REPO" show "HEAD:$f" > "$f"
+done
+# verify zero CR bytes in supplemented harness files before proceeding:
+grep -lP '' lane-evidence/atlas/uat-execution/harness/*.mjs lane-evidence/atlas/uat-execution/harness/*.sh 2>/dev/null && { echo "FATAL: CR bytes in supplemented harness — extraction defect; STOP"; exit 2; }
 # pin the harness contract machine-side — pre-execution, never mid-run:
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
   --file scratch/freeze-journal.json --kind harness-contract
