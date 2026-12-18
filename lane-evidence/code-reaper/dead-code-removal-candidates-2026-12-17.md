@@ -434,3 +434,13 @@ Patch: `cr-dc-015-remove-dead-deps-cva-tailwind-merge.patch` — SHA-256 `66e70b
 Removes two zero-reference leaf dependencies from `package.json`/`package-lock.json` (26 deletions, no unrelated lockfile churn; mutation produced mechanically by npm, not hand-edited). Deadness evidence: zero textual references repository-wide outside the manifests, and zero transitive consumers — proven mechanically by the packages' complete disappearance from the npm-regenerated lockfile. `postcss` is explicitly contrasted as textually zero-reference but alive via the build-pipeline plugin host.
 
 Validation actually executed at exact pin bytes (canonical LF): forward/reverse apply exact, `git diff --check` exit 0, `tsc --noEmit` exit 0 empty output with patched manifests in place. Not executed/not claimed: `npm ci` clean-install verification (network-dependent; batch-time obligation), unit/e2e/DB tests, build, scanner execution, binding-run steps, UAT. Windows-host lane-level evidence only per `f464c08c`. Requires dependency/build-owner review through the controlled batch channel.
+
+## CR-DC-016/017/018 — zero-reference type-export removals (staged 2026-12-18)
+
+Patches and validation: `dead-code-crdc016-017-018-validation-2026-12-18.md`; analysis: `redundant-export-and-dead-type-partition-2026-12-18.md`.
+
+- CR-DC-016 `LegalReportFormat` (legal-workflow/reports.ts) — patch sha256 `ce5e6eeb…` — legal-owner review.
+- CR-DC-017 `IntegratedValidationWaiver` (integrated-validation-manifest.ts) — patch sha256 `e4a0a3b7…` — certification-machinery, controlled batch.
+- CR-DC-018 `RollupWaiver` (rc-g24-uat-rollup.ts) — patch sha256 `abd01539…` — certification-machinery, controlled batch.
+
+Each symbol has exactly one repository-wide occurrence at pin — the declaration. Type-only, zero runtime semantics. Validated: per-patch apply/reverse exact, combined-state tsc exit 0 empty, focused ESLint exit 0 empty, reverse-restore exact. Six zero-reference integration projection types in `lib/integrations/contracts.ts` deliberately NOT patched (integration-runway deferral precedent). The 98-row redundant-export class (zero external, internally used) is partitioned for owner adjudication — no unilateral pruning patches.
