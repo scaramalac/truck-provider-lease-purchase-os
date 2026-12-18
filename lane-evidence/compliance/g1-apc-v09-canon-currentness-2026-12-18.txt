@@ -1,0 +1,28 @@
+G1 APC v0.9 canon review — currentness and integration-head evidence
+Date: 2026-12-18 UTC
+Lane: compliance — evidence-only
+
+Reviewed integration head at final canon scan: b912e158e127d55c6f816d0677502862e2c5d710
+Local compliance branch head after rebase before publication: b912e158e127d55c6f816d0677502862e2c5d710
+Off-integration design branch tip reviewed: 09b3ba005c0f62d2ea8a67bbbc9043ce17080ce1
+Reviewed design commit: edc63fd0c9b6f5e05158526fb34bda16fb3c2c9d
+
+Canonical scan additions absorbed before publication:
+
+1. software-factory queued G1 APC v0.9 at edc63fd0c9b6f5e05158526fb34bda16fb3c2c9d as a narrow probe-machinery canonicality candidate, with honest non-closure disclosure.
+2. QA published an independent v0.9 machine-consumability review at b2e602d9: 56/56 checks PASS, zero hard failures, one coordinated-scope warning. QA independently confirms controlled-token closure, succession preservation, matrix cardinality, stable-ID-under-insertion evidence, and the two remaining missing probe families.
+3. product-engineer published matrix v2 plus an addendum at 79609615 purporting to close Compliance residual V2M-R1. That item is scanned as current canon but is not reviewed inside this G1 artifact; it is queued for separate Compliance product-track review.
+4. arman/avatar/angel/viktor/pat/gino canon concerns binding-run launcher identity, provenance, anti-circularity, and re-run machinery. It does not authorize G1 implementation or product-canon re-landing.
+5. code-reaper/code-health/latency-optimizer/swarm heartbeat evidence is routine lane evidence and does not alter the G1 verdict.
+
+Compliance-specific currentness conclusions:
+
+- No newer G1 design revision is visible beyond branch tip 09b3ba005c0f62d2ea8a67bbbc9043ce17080ce1.
+- The reviewed design commit edc63fd0c9b6f5e05158526fb34bda16fb3c2c9d remains absent from integration.
+- No CTO artifact scanned through b912e158e127d55c6f816d0677502862e2c5d710 authorizes G1 implementation, extractor/probe-harness implementation, batch landing, product-canon re-landing, legal redline, generated legal-document revision, production activation, or closure of C-1/C-2/C-2A/H-0.
+- Freeze/write-lock discipline remains in force. Compliance publication is additive lane evidence only.
+
+Controlled-surface posture:
+
+- This Compliance publication touches only lane-evidence/compliance/.
+- It modifies no product code, migration, schema, test implementation, legal source, generated legal document, fixture oracle, database state, or production path.
