@@ -1442,3 +1442,12 @@
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-18T15:02:22.000Z; assignment: CO baseline/provisional report corrections
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-18T15:01:46.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-18T15:00:38.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-18T15:29:23.140Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-18T15:08:00.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-18T15:09:09.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-18T15:08:36.000Z; assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
