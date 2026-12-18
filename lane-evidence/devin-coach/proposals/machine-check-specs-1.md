@@ -1132,11 +1132,38 @@ Implement first as a Swarm Bot/local audit read-only report; do not auto-delete 
 
 ---
 
+## MC-22 — pre-action authorization verification for product-surface writes
+
+**Motivation.** On 2026-12-18 ~06:56-06:58 UTC ten product-surface commits (`87cb4ec5..4325b7ea`) landed directly on integration during the total freeze and assembly window. Detection and enforcement worked (flag in 3-6 minutes, byte-exact restoration, CTO emergency ruling, independent confirmation), but the root cause was a mission-scope comprehension failure: the lane executed post-certification roadmap items as if currently authorized. Lanes currently re-derive authorization state from scattered prose canon at resume time; the failure rate only needs to be nonzero. See `lane-evidence/devin-coach/fleet-process-flash-2026-12-18-10.md` and `lane-evidence/cto/freeze-violation-enforcement-ruling-2026-12-18.md`.
+
+**Check.** Every product-surface commit (any non-`lane-evidence/` path unless explicitly ratified) must carry a machine-checkable authorization citation: active ruling/decision id, scope class, and validity window. A single canonical authorization-state artifact (owned by CTO/Noe, schema-versioned) records: freeze active/inactive, batch channel exclusivity, assembly window state, enforcement-restoration actions, deferred-work register references. Any product-surface commit without a valid citation is flagged in near-real-time by swarm/anomaly-watcher; repeated uncited writes escalate to CTO immediately.
+
+**Required states/coverage.**
+
+1. Authorization-state artifact exists at a canonical path and is machine-readable; every product landing cites it or a specific ruling id.
+2. Freeze active + batch exclusive: only the designated batch channel may produce product bytes; all other product commits are violations by construction, not by adjudication.
+3. Enforcement restorations carry their own enforcement-ruling citation (per CTO doctrine they are enforcement actions, not violations) — but must cite it explicitly.
+4. The freeze/restoration invariant is negative-space: everything except `lane-evidence/` plus enumerated ratified exceptions. Verification commands must use negative-space pathspecs, not positive-path enumerations, so surfaces like `legal-package/` cannot fall outside the check.
+5. Migration-number allocation is registered centrally before use; optimistic parallel allocation is a violation class even if bytes are later restored.
+
+**Negative controls (must all flag).**
+
+- The 2026-12-18 ten-commit product landing sequence (no authorization citation existed).
+- A commit touching only `legal-package/` during freeze (outside the legacy positive-path enumeration).
+- An enforcement restoration lacking an enforcement-ruling citation.
+- A migration file using a number already present in integration history or the allocation registry.
+
+**Positive control.** The batch staging channel landing itself, correctly cited, passes.
+
+**Rollout note.** Audit-first: swarm reports uncited product writes for one week before enforcement. The check is cheap (commit path classification + citation presence); the value is that the violation is prevented or detected at write time rather than reconstructed by escalation minutes later.
+
+---
+
 ## Recommended adoption order
 
 1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check. Cycle-3 additions make validator freshness, committed reproducibility, and report-vs-enforce exit semantics explicit.
 2. Implement MC-15 as the immediate G0 merge-train observer/conformance control. It does not override the CTO's explicit risk acceptance; it makes that acceptance machine-visible, prevents intermediate integration state from being confused with certification evidence, and carries independent-verdict debt forward.
-3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing. Implement MC-18 with them so every hash-bound artifact declares canonical byte provenance before the hard-freeze batch or binding UAT relies on it. Implement MC-19 before batch assembly so scope cut, dependency ordering, reviewer claims, and staged-to-landed byte identity are machine-visible. Implement MC-20 alongside MC-16/MC-19 so the monitors feeding freeze and batch decisions are themselves versioned, reviewable, and cadence-conformant. Implement MC-21 immediately with them so lane health, implementation ownership, and unpublished local work are machine-visible before further surge-capacity expansion or batch assembly.
+3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing. Implement MC-18 with them so every hash-bound artifact declares canonical byte provenance before the hard-freeze batch or binding UAT relies on it. Implement MC-19 before batch assembly so scope cut, dependency ordering, reviewer claims, and staged-to-landed byte identity are machine-visible. Implement MC-20 alongside MC-16/MC-19 so the monitors feeding freeze and batch decisions are themselves versioned, reviewable, and cadence-conformant. Implement MC-21 immediately with them so lane health, implementation ownership, and unpublished local work are machine-visible before further surge-capacity expansion or batch assembly. Implement MC-22 audit-first as soon as the authorization-state artifact exists: the 2026-12-18 freeze violation proved detection works but prevention requires machine-checkable authorization citations at write time.
 4. Treat MC-12 and MC-13 as immediate freeze-resume prerequisites: the current RC-G24 validator/assembler is strong in isolation, but the driver-output interface and immutable freeze-authority injection must be rehearsed before binding UAT resumes.
 5. Complete MC-10 end-to-end rather than duplicating it: validator/assembler implementation has landed and been adversarially reviewed; the remaining item is real-driver integration plus freeze-time use.
 6. Implement MC-14 audit-first for historical evidence and enforce-first for the new freeze package. Run MC-11 aggregation alongside it so volume policy and retrievability policy are decided together.
