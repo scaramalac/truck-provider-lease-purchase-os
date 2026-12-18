@@ -74,3 +74,4 @@
 - 15:36Z run-2 prep: RT G14 verification oracle pre-registered (never post-fitted), posix repairs closed. No metric routing. Lane idle-correct.
 - 16:00Z posix verification cycle caught PX-F1-R1/F4 — run-2 stays blocked; repairs landed (31/31 + fixtures). Verification depth working as designed. No metric routing. Lane idle-correct.
 - 16:23Z posix final bytes declared, run-2 IMMINENT — final verification cycle executing. No metric routing. Lane idle-correct.
+- 16:46Z run-2 operator assignment ACCEPTED by security-reviewer — feasibility reproduction starting; WIT-F1..F3 repair scope expansion in flight. No metric routing. Lane idle-correct.
