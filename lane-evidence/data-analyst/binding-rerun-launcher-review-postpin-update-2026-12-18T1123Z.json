@@ -1,0 +1,90 @@
+{
+  "schema": "data-analyst/binding-rerun-launcher-review-postpin-update/v1",
+  "generatedAtUtc": "2026-12-18T11:23Z",
+  "canonPin": "02c972badcbe9d0dc3f0ae417930dcd47bbe2f9f",
+  "relationshipToPriorSupplement": "post-pin correction/update to binding-rerun-readiness-throughput-co-additive-supplement-2026-12-18.md, whose analysis pin a6dbe62f predated the Arman verdict",
+  "authority": "Data Analyst synthesis only; not certification, not repair authorization, not re-run authorization",
+  "sourceArtifacts": {
+    "armanLauncherReview": {
+      "path": "lane-evidence/arman/freeze-server-launcher-second-lane-review-2026-12-18.md",
+      "canonicalSha256": "0e779fd45de5aa263d92c68712d56595eb4be9c0d251ba6de197adbb0e36ec76",
+      "verdict": "FAIL for binding reliance"
+    },
+    "armanDecoyProbeResult": {
+      "path": "lane-evidence/arman/arman-launcher-decoy-identity-probe-result-2026-12-18.json",
+      "sha256": "09181ea3ca11813b6235b6d152bce8ef2bd3214098410082ad188d66eeb552eb"
+    },
+    "viktorCycle48": {
+      "path": "lane-evidence/viktor/resume-cycle-48-2026-12-18.md",
+      "sha256": "263fb1c0e742800838bf81d3810bcf06af0ee4f51da9f91390c86d1777e9cae2",
+      "verdict": "10/10 positive controls reproduced; architecture assessed sound"
+    },
+    "patDelta45": {
+      "path": "lane-evidence/pat/v5-conformance-delta45-2026-12-18.md",
+      "sha256": "1ef9116e5517ccfad744775ece6dc08bef48a777f02059d806fbcb75cae65f35",
+      "verdict": "conformant adversarial review cycle; FAIL caught pre-reliance"
+    }
+  },
+  "reviewState": {
+    "priorPinState": "at a6dbe62f the final-v2 launcher/emitter review was claimed but no verdict was published",
+    "currentState": "the final-v2 second-lane adversarial review is now published and is FAIL for binding reliance",
+    "positiveControlState": "Arman and Viktor both reproduce the emitter control suite 10/10; that positive-control pass does not override Arman's live decoy identity-laundering reproduction",
+    "reviewSeatInterpretation": "the independent-review seat is no longer open; it is occupied by a dissenting FAIL requiring repair and re-review"
+  },
+  "reproducedDefectChain": {
+    "realListener": "pid 20764 owned 127.0.0.1:3110",
+    "decoy": "pid 1064 carried next/--port 3110 command-line tokens but did not own the listener",
+    "emittedResult": "emitter exited 0 and emitted readinessStatus 200, controlled credentials false, negativeStartupProbesPassed true, buildId forged-decoy-build, and serverIdentityCorroboration.pid 1064",
+    "forgedSourceProperties": [
+      "only one negative-probe record rather than the required 2x2 key/value-kind matrix",
+      "self-asserted controlled absence",
+      "forged build identity",
+      "decoy pid attributed as server"
+    ],
+    "identityLaunderingReproduced": true
+  },
+  "findingFamilies": {
+    "SL-G1": "command-line token matching is not server identity/socket-ownership binding",
+    "SL-G2": "negative-probe validation is shallow/self-asserted and does not enforce exact matrix coverage",
+    "SL-G3": "build identity and start time are transcribed rather than measured/corroborated",
+    "SL-G4": "controlled-absence proof is not consistency-checked",
+    "SL-G5": "launcher still permits ambient PATH git and emitter does not refuse that degraded provenance",
+    "SL-G6": "process-inspection executables are ambient/unrecorded",
+    "SL-G7": "precheck+rename is not true cross-platform atomic no-overwrite publication",
+    "SL-G8": "launcher lacks a direct positive-control suite",
+    "SL-G9": "downstream enforcement of strong fields cannot cure falsely bound strong readiness"
+  },
+  "requiredBeforeBindingReliance": [
+    "bind recorded pid to actual loopback socket ownership on exact host/port",
+    "validate live command line as expected pinned-repo Next production server with loopback hostname",
+    "re-read .next/BUILD_ID at emission and require exact equality",
+    "validate exact 2x2 negative-probe matrix with exit/guard/no-readiness/no-leak/no-duplicates semantics",
+    "recompute controlled absence from per-key spawn presence",
+    "require explicit evidence executables end-to-end with paths and hashes",
+    "implement true no-overwrite atomic publication or honestly narrow the claim",
+    "add direct launcher controls and decoy-listener regression acceptance",
+    "adjudicate freshness/run identity"
+  ],
+  "run2ReadinessDelta": {
+    "batch1": "unchanged: independently verified 32/32 at machinery-control level",
+    "batch2": "red for binding reliance: adversarial FAIL reproduced on final v2 bytes",
+    "fixtureIntegration": "still useful executor-level evidence but insufficient to cure identity laundering",
+    "dressRehearsal": "should not be treated as certification-preparatory reliance on current launcher bytes; repair and independent re-review must precede reliance",
+    "authorization": "no re-run authorization observed; current FAIL is an additional blocker"
+  },
+  "coImpact": {
+    "classCountsUnchanged": {
+      "satisfied": 0,
+      "verified-gap": 9,
+      "current-horizon-inapplicable": 1,
+      "blocked": 10
+    },
+    "co20": "remains blocked; adversarial review correctly caught the identity-laundering channel before run-2 reliance, but this is negative certification evidence, not readiness"
+  },
+  "metricGuidance": [
+    "represent positive-control verification and adversarial review as separate dimensions",
+    "do not collapse Viktor 10/10 or Ariel 9/9 into launcher acceptance",
+    "record Arman verdict as FAIL for binding reliance on exact reviewed bytes",
+    "record that the FAIL was caught pre-run-2 and is machinery-positive governance but certification-negative evidence"
+  ]
+}

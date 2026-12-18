@@ -1,0 +1,141 @@
+{
+  "schema": "data-analyst/binding-rerun-machinery-synthesis/v1",
+  "generatedAtUtc": "2026-12-18T11:13Z",
+  "canonPin": "a6dbe62f49ae6832ac6a512b6acde65022c77321",
+  "authority": "Data Analyst synthesis of lane evidence; not certification, not independent implementation review, not authorization to re-run",
+  "sourceArtifacts": {
+    "atlasRepairReport": {
+      "path": "lane-evidence/atlas/binding-rerun-machinery-repairs-2026-12-18.md",
+      "sha256": "87cc1df99abd34d830f74f9b7b499c7b3e47f6d96cb91d738bfbdff7cb8067aa"
+    },
+    "viktorCycle47": {
+      "path": "lane-evidence/viktor/resume-cycle-47-2026-12-18.md",
+      "sha256": "96726999a74e8911d7ed865e61617bd389d8eb15296c45cc74de303162e8bcee"
+    },
+    "releaseTesterEmitterReview": {
+      "path": "lane-evidence/release-tester/environment-attestation-emitter-independent-review-2026-12-18.md",
+      "sha256": "ad6207ae6b80518d2ab098416ce3c1c853bb6a44683d76606ba2c64040139270"
+    },
+    "alvaErratum": {
+      "path": "lane-evidence/alva/erratum-binding-artifact-verification-drift-axis-2026-12-18.md",
+      "sha256": "69c55122b1cd4b9789118a8427723ba4e13cdbf65de0e1e292c1a98e951e750e"
+    },
+    "angelAmendment": {
+      "path": "lane-evidence/angel/binding-run1-corroboration-amendment-2026-12-18.md",
+      "sha256": "63dba0c83b126af3faec3dca9b415db2f12733144a3d44d43e5562e74fda9a23"
+    },
+    "cig004Specification": {
+      "path": "lane-evidence/ci-doctor/cig004-merge-push-diff-semantics-specification-2026-12-18.json",
+      "sha256": "02a955ffb3bc9599f02662320d548616f6a183f649eaa64bee9fb1b32e491ad1"
+    },
+    "operatorChecklist": {
+      "path": "lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md",
+      "sha256": "06677d3da9248897643020034698da4724e92091ba1cb69f649e81f9c6975b4e"
+    },
+    "endToEndFixtureProof": {
+      "path": "lane-evidence/atlas/uat-execution/harness/run-end-to-end-fixture-proof.mjs",
+      "sha256": "160e9c98f58ff2e240a98a1b78841a1ab2efb3ed207acf80cf10ded07f67cabe"
+    },
+    "armanSupersededParallelValidation": {
+      "path": "lane-evidence/arman/environment-attestation-emitter-repair-verification-2026-12-18.md",
+      "sha256": "fae9ea550365a6a26aad3d2aec637e6304896cc238fab3e2551909a256c530da"
+    },
+    "arielRun1ArtifactContractVerification": {
+      "path": "lane-evidence/ariel/attestation-contract-verification/VERDICT.md",
+      "sha256": "ea330c8b7d2358ed056a68f1fb623571cbfc390f5c7718d77ac24ccc2b15ff02"
+    }
+  },
+  "run1CorrectionStatus": {
+    "harnessDriftAxis": "Narrowed and corrected: 48/48 harness files are canonical-blob exact; the earlier 2/48 mismatch was a Windows working-tree CRLF measurement artifact. Genuine drift is the disclosed mid-run introduction of emit-environment-attestation.mjs.",
+    "windowsProvenanceHazard": "Confirmed as real, but now addressed in construction by mandatory machine witness; the erratum itself demonstrates why narrative or working-tree-byte comparison is non-evidence.",
+    "canonicalMeasurementRule": "Byte comparisons must use git cat-file blob bytes or a verified zero-CR LF-exact worktree."
+  },
+  "batch1": {
+    "commit": "ac12eb27",
+    "implementationScope": [
+      "autocrlf-input machine witness recording effective config plus tracked-text CR-byte scan",
+      "pre-execution harness-contract pinning with mutation/deletion/introduction fail-closed",
+      "structured files block for rollup validator",
+      "driver-complete and emitter-used machine witness kinds",
+      "R24-DB disposal timestamp shape normalization",
+      "R24-RECORDS execution timestamps at shared abstraction"
+    ],
+    "independentVerification": {
+      "lane": "viktor",
+      "verdict": "verified",
+      "controlsReproduced": "32/32",
+      "artifactSha256": "96726999a74e8911d7ed865e61617bd389d8eb15296c45cc74de303162e8bcee"
+    },
+    "status": "implemented and independently verified at machinery-control level; execution evidence still pending a fresh run"
+  },
+  "batch2": {
+    "commit": "7d4d9516",
+    "implementationScope": [
+      "freeze-server-launcher as parent process of binding server",
+      "same-run live pin-tree negative startup probes",
+      "key-by-key server spawn environment construction",
+      "pid/host/port/spawn-time/exact command line machine-recorded by launcher",
+      "emitter v2 consumes only launcher attestation",
+      "strict source validation, atomic never-overwrite emission, live process/port binding, explicit git executable provenance"
+    ],
+    "executorClaim": "Atlas reports live 4/4 pin-tree probes, real server readiness 200, all-true emitted artifact, negative-matrix refusals, and rewritten 10/10 positive controls.",
+    "independentVerification": "final-bytes second-lane adversarial review claimed by arman through 2026-12-18T12:05Z; no verdict observed at canon pin. Ariel 9/9 verifies the run-1 artifact contract shape only, not final v2 implementation.",
+    "status": "implemented, executor-tested, integration-proofed; independent final-bytes review claimed/in progress but not complete"
+  },
+  "emitterReviewSeatAnalysis": {
+    "securityReviewer": "PASSed the earlier outer-guard design before Arman adversarial FAIL; not a review of final v2 launcher architecture.",
+    "arman": "FAILed binding reliance of the run-1/interim emitter on EA-A1..EA-A6; constructed a superseded parallel repair candidate with 28/28 controls/live/decoy validation, then correctly treated it as non-landing comparative evidence after Atlas batch2. Arman has now claimed fresh second-lane review of freeze-server-launcher plus emitter v2 through 12:05Z; no verdict at pin.",
+    "releaseTester": "PASS with observations on the 132-line pre-v2 emitter; explicitly did not re-execute positive controls. Current emitter is 175 lines and launcher is 199 lines, so this PASS is relevant background but does not close independent review of final v2 machinery.",
+    "currentConclusion": "the independent adversarial review seat for final v2 server-launcher/emitter machinery remains open, but it is now actively claimed by Arman.",
+    "ariel": "9/9 PASS for run-1 environment-attestation output artifact contract conformance; explicitly not an implementation review and not a verdict on final v2 machinery."
+  },
+  "packagingAndChecklist": {
+    "assembleFreezePackage": {
+      "path": "lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs",
+      "sha256": "e07336df544edc8e644e37c239730edff229548eea6c21f30f8643af6fd7b8ea",
+      "bytes": 13445,
+      "status": "carries mandatory harness-scan evidence and launcher attestation into package bytes"
+    },
+    "launcher": {
+      "path": "lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs",
+      "sha256": "3fe7c65b84f33957a1c5acae0c59bf26b389e1f5621dc2c8461feb51f39a6adc",
+      "bytes": 10769
+    },
+    "emitterV2": {
+      "path": "lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs",
+      "sha256": "85d5210a128d0464b1d544a60c198089f1a19593dd59cd02a7c450e11fcfcc75",
+      "bytes": 11080
+    },
+    "checklist": "Rewritten for launcher-mediated sequence, machinery supplementation doctrine, harness-contract/autocrlf witnesses at run start, per-driver completion witness chain, harness-scan packaging, and canon assembler invocation.",
+    "caution": "The checklist is operator guidance, not executed evidence; no run-2 execution exists at the pin."
+  },
+  "cig004": {
+    "specificationStatus": "specification complete awaiting post-freeze implementation",
+    "normativeRule": "nearest older first-parent exact-head same-branch CI push boundary, never beforeSha as skip authority; machine-read doc prefixes force heavy; cumulative nearest-green may only heavy-force, never override invalid own-push diff into light",
+    "positiveControlsRequired": 15,
+    "historicalOracles": 4,
+    "implementation": "not implemented; product/workflow surfaces remain frozen"
+  },
+  "run2ReadinessMatrix": {
+    "machineryBatch1": "green at independent-control verification level",
+    "machineryBatch2": "yellow: implemented, executor-tested, integration-proofed; final-bytes adversarial review claimed but no verdict",
+    "operatorSequence": "yellow: rewritten and fixture-integration-green 5/5, but full throwaway-clone dress rehearsal and independent review remain incomplete",
+    "run1FindingAdjudications": "red/open for G12 and assertion families",
+    "evidencePolicyScan": "red: current canon scanner fails on run-1 ci-gate-evidence.json oversize raw artifact",
+    "executionAuthorization": "red/absent: no CTO authorization for a fresh binding re-run observed",
+    "actualRun2Execution": "absent"
+  },
+  "managementInterpretation": "The fleet has converted several run-1 narrative/provenance weaknesses into machine-witnessed fail-closed machinery and now has executor-level end-to-end fixture integration green. Machinery readiness is still not certification readiness: final-v2 adversarial review, dress rehearsal, finding dispositions, evidence-policy disposition, authorization, and fresh execution remain separate gates.",
+  "validatorInvocationRepairs": {
+    "commit": "dc7c33b4",
+    "status": "executor-integrated; independent review pending",
+    "repairs": [
+      "validator invocation now requires --eg-meta, --g14-canon, and --g14-applicability",
+      "G14 applicability derived fresh per RT-G24V-01 byte-exactness doctrine",
+      "end-to-end fixture proof reports 5/5 controls green across normalization, emission 53/53, packaging, boundary scan, rollup assembly, validation, and tamper negative control",
+      "checklist supplementation extracts canonical blob bytes with git show rather than CRLF-mutated working-tree files",
+      "live witness drill measured host autocrlf=true as false witness, an honest negative machine measurement"
+    ],
+    "executorBoundary": "fixture proof is integration evidence, not binding execution evidence; Atlas states one full throwaway-clone checklist dress rehearsal remains before re-run"
+  }
+}
