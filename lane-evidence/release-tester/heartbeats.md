@@ -152,3 +152,8 @@
 ## 2026-12-17T19:20Z — watch posture; batch assembly continues on noe-critical-ci-repair branch
 - Batch composition not yet landed for RT items; fleet deep in GM-R3 redesign doctrine (CTO complementary-axis dual-coverage acceptance ruling).
 - No lane action available; patches verified, hash-pinned in manifest, dual-PASS complete.
+
+## 2026-12-18T05:05Z — lane resuming after overnight gap; batch assembly at 13-patch chain + preflight stage
+- Fleet progressed through GM-R3 doctrine + security verification tranches; batch composition validated in scratch preflights (authoritative 13-patch chain carrying RT items 2/3/10); 14th candidate (synthetic-email validator v3) mechanical preflight clean pending CTO ratification.
+- No RT-directed items opened during gap; patches unchanged, hash-pins verified.
+- Post-landing queue stands: exact pack rerun at batch commit + landed-byte verification.
