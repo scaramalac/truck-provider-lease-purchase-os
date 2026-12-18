@@ -1,0 +1,70 @@
+{
+  "schema": "ci-doctor-gmr3-exact-corpus-design-input/v1",
+  "artifact": "gmr3-exact-corpus-design-gap-capability-inventory-2026-12-18",
+  "status": "prepared-locally-during-assembly-freeze",
+  "finding": {
+    "id": "CI-GMR3-DESIGN-CAPABILITY-1",
+    "severity": "design-blocking-ambiguity-before-one-cycle-handoff",
+    "summary": "capability policy is blacklist-shaped and does not define a finite exact-corpus inventory; setPrototypeOf, process environment mutation, and Proxy interposition are constructible zero-finding cases in the inherited v2 executable surface",
+    "recommendation": "amend the handoff/specification before immutable implementation with a finite capability allowlist, explicit setPrototypeOf/process-namespace/Proxy adjudication, and positive controls"
+  },
+  "inputs": {
+    "ctoRulingSha256": "c966db04da73d53d6c8802f02771b50a5aaebe7d5e95447d4f667392c283595e",
+    "restrictedSpecificationSha256": "7381be8adf4b87263c3b5a4f463554c284695932811f1b22f58d82b5d2129067",
+    "handoffContractSha256": "70acd800525f24922b8d69da824d77f1d2d7da20b4c620ea8db10e79f8e8024e",
+    "auditorV2Sha256": "8111fd7fbea8ed16b3078c34905d297e11834e8ceb60e4d217e50f9a7d01109a"
+  },
+  "probeResults": [
+    {
+      "case": "object-setprototypeof-zero",
+      "probeSha256": "729e6ad3aa0d9fa1752f891e8237fb1dd2f5e9dd83f89963db6bdec12961efd7",
+      "exit": 0,
+      "verdict": "pass",
+      "findingCount": 0,
+      "outputSha256": "e928265229fdec7e58e30ea01e41103ce310710ecc9434b2251fb958aaf938ae",
+      "isolatedTypecheckExit": 0
+    },
+    {
+      "case": "object-getprototypeof-positive-control",
+      "probeSha256": "b3fe41cab479afe27b051c5f1390f688bb436cd0c0f985bc8430b2330fa86a4f",
+      "exit": 1,
+      "verdict": "fail",
+      "findingCount": 1,
+      "outputSha256": "5a0d4c3273fadf7d37bed118a542619241a47156f4a5d4edf57ebb213e2fc64f"
+    },
+    {
+      "case": "process-env-mutation-zero",
+      "probeSha256": "e101f4dda7807c7985efe43b3f0972e3ee92942c092cb44030e21e08590f672f",
+      "exit": 0,
+      "verdict": "pass",
+      "findingCount": 0,
+      "outputSha256": "6b7e69fb4e7134344e6fdef262a87ece9a0421767ed94da5a74991c498605f9e"
+    },
+    {
+      "case": "proxy-interposition-zero",
+      "probeSha256": "0d3b4fa9115369a06265ac9ddefa04b75a492c035839ef1db20b8f9a9ec14ef7",
+      "exit": 0,
+      "verdict": "pass",
+      "findingCount": 0,
+      "outputSha256": "23e207adbbd3742230ac08fd4634b4e3e1c8f1dfc207a1afa46038168abf981d"
+    }
+  ],
+  "currentCorpusInventory": {
+    "artifactSha256": "79a1dfcac265277ba413f9e1b2b657f9e7894e442f6ab86a05f05d0a197e1bcc",
+    "basisHead": "929258872e5490c130c2ad678c12f5427cefd10a",
+    "matrixSha256": "dbb857fa30c030e9894e2c388290ff6385d24b85b5fbb6d6509e67391389a31f",
+    "registeredFileCount": 17,
+    "surfaceMatchCount": 16,
+    "objectEntries": 16,
+    "objectOther": 0,
+    "capabilityIdentifiers": 0,
+    "capabilityConstructors": 0,
+    "finality": "pre-batch non-final reference only"
+  },
+  "limitations": [
+    "probes execute auditor v2, not unwritten auditor v3",
+    "current corpus inventory is pre-batch and must be rebound at final exact candidate",
+    "Proxy is a design-boundary adjudication input rather than an already-promised detection class",
+    "no product bytes or arrangement-helper corpus bytes were modified"
+  ]
+}
