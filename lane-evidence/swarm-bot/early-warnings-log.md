@@ -1306,3 +1306,9 @@
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-18T13:17:27.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-18T13:16:14.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T13:43:44.544Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-18T13:18:57.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
