@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T08:18:43Z",
+  "generatedAt": "2026-12-18T08:41:40Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "21833bc86b3b22e3a2d237e8908a322438b55c83",
+    "originIntegration": "3460c9832481df6a18a4223d5f15f8ae9df3acd0",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,7 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/landing-authorization-staging-v2-2026-12-18.md",
       "lane-evidence/cto/crlf-evidence-substitution-ruling-2026-12-18.md",
       "lane-evidence/cto/freeze-violation-enforcement-ruling-2026-12-18.md",
       "lane-evidence/cto/staging-abort-rebuild-ruling-2026-12-18.md",
@@ -84,7 +85,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "DUAL FINAL PASS COMPLETE on staging v2 ecd594c6: alva final PASS + PLUTO FINAL PASS (5762fa47). CTO c454b0b1 CRLF evidence substitution ruling resolved the raw-machine-output dispute: canonical-LF reproductions official, pluto seat unblocked. Viktor cycle-40 verified: blob LF-clean, RT artifact was working-tree mutation (Windows autocrlf hazard - both Windows hazard loops now closed per angel, zero-CR verified direct). RT exact-byte rerun plus missing logs published (45ce8d00). PAT delta 37: LANDING IMMINENT. Remaining before landing: exact-SHA heavy validation at ecd594c6. Not yet landed as of this generation. New pin-mandatory restriction added: atlas CRLF provenance precondition in binding checklist (ad6d6ec1). Compliance bounding primary batch certification claims."
+      "batchAdjudication": "BATCH LANDED: merge 4d5fb191 \"Merge staging/batch-assembly-v2-2026-12-18: first convergence batch (op0 + patches 1-13)\" per CTO a8482e9b exact LANDING AUTHORIZATION. ecd594c6 confirmed ancestor of integration. ANGEL: TRIGGER 3/4 PASS - landed product bytes byte-identical to reviewed bytes, FIRST CORRECT LANDING IN PROGRAM HISTORY. PAT delta 38 verified landed bytes == reviewed bytes zero product diff. Alva TRIGGER 3 PASS merge structurally exact. Security-reviewer post-hoc verification PASS. Ariel trigger-3 ALL PASS. HEAVY VALIDATION EXECUTING at exact landing commit (atlas trigger-5 watch). NEXT: heavy green at exact commit -> pin-cut with named restrictions -> binding run -> freeze release -> G0 consolidation (orphan-close execution context)."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -151,9 +152,9 @@
     "requiredFinalSequence": [
       "COMPLETE: synthetic-email sweep closed patch-level (validator-v3 operation 14).",
       "COMPLETE: assurance precondition discharged.",
-      "DUAL COMPOSED-TREE PASS COMPLETE (alva + pluto final PASS on ecd594c6). NEXT: exact-SHA heavy validation at ecd594c6, then single landing to integration, then pin-cut with named restrictions.",
-      "Single batch landing (potentially scanner-decoupled) on staging with two independent pre-landing PASS reviews, including 59150cb4 artifact byte-restore.",
-      "Heavy validation green AT THE EXACT BATCH COMMIT with zero failures.",
+      "COMPLETE: batch landed as merge 4d5fb191 - byte-identical to reviewed bytes, first correct landing in program history.",
+      "IN PROGRESS: exact-SHA heavy validation executing at landing commit (trigger-5 watch).",
+      "Pin selection by CTO at exact commit once heavy green, with named restrictions (validator-v4 deferral, GM-R3 compensating audit, no V5-oracle claims, CRLF provenance precondition).",
       "Pin selection by CTO/lane canon at that exact commit.",
       "Binding certification run on post-pin migrated certification DB with migration transcript artifact, then integration-to-main convergence and authorization review; post-certification G0 repo consolidation + merge train pre-authorized - orphan-close execution follows in that context."
     ],
@@ -204,21 +205,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-18T08:18:43Z",
+      "generatedAt": "2026-12-18T08:41:40Z",
       "allNineObservedOpen": true,
       "states": {
-        "132": "OPEN",
-        "77": "OPEN",
         "105": "OPEN",
+        "132": "OPEN",
         "136": "OPEN",
         "72": "OPEN",
+        "77": "OPEN",
         "114": "OPEN",
         "44": "OPEN",
         "55": "OPEN",
         "42": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Dual PASS complete, landing imminent per PAT delta 37. No orphan-close authorization; #114 still requires Security concurrence. G0 consolidation context approaching."
+      "note": "BATCH LANDED - heavy validation executing. Pin then binding run then freeze release then G0 consolidation. No orphan-close authorization yet; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
