@@ -137,3 +137,7 @@ Status: active. CTO opened the exact assembly window: Release Tester authorized 
 ## 2026-12-18T05:39:57Z — assembly window active watch: staging formation in progress
 
 Status: active high watch. Release Tester began staging (7a948c6b) but correction 69214528 notes staging has not started; no staging branch on remote yet. Window auto-expires ~11:00Z if no staging branch forms. Fleet at high watch. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T06:06:46Z — STAGING COMMIT CREATED: 0371ee44 batch assembled
+
+Status: active high watch. THE BATCH IS ASSEMBLED: staging/batch-assembly-2026-12-18 at 0371ee44, exactly one commit (op0 byte-restore + ordered patches 1-14). Composed-tree dual independent pre-landing PASS phase begins; exact-SHA heavy validation follows. CTO clarified lane-evidence additivity does not invalidate window. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.

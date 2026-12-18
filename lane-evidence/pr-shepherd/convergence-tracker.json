@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T05:39:57Z",
+  "generatedAt": "2026-12-18T06:06:46Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "d0030bf0c2a27e77ff3b3273252fdae0bbf2db36",
+    "originIntegration": "f78942f279d5e74197bba53ddffaf1750e4bf92e",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,7 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/lane-evidence-additivity-staging-window-ruling-2026-12-18.md",
       "lane-evidence/cto/obs1-legal-template-carrier-ruling-2026-12-18.md",
       "lane-evidence/cto/assembly-window-authorization-2026-12-18.md",
       "lane-evidence/cto/gmr3-redesign-complementary-axis-rulings-2026-12-18.md",
@@ -80,7 +81,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "ASSEMBLY WINDOW OPEN (CTO 935e7268 exact authorization 2026-12-18): all preconditions verified closed - doctrine/design/scope decisions closed, validator v3 ratified op-14, settlement re-pin patch-level dual PASS, OBS-1 disposed with guardrail probe PASS 1855b558, Release Tester active. Release Tester authorized to create EXACTLY ONE staging branch now; exact base freshly captured at staging start; scope runbook v2 op0 + operations 1-14 including validator v3; integration write-lock active for product surfaces; lane-evidence writes frozen except lock/emergency records until landing or abort; exactly one staging commit + dual independent composed-tree pre-landing PASS + exact-SHA heavy validation mandatory; any base/product movement or staging byte mutation after review begins aborts/restarts. Window closes automatically on: single staging commit creation + lock confirmation, OR explicit abort, OR 6 hours elapsed without staging branch formation. OBS-1 legal-template carrier identity ruled (0e6606a1): guardrail + option-5 fast-follow; alva verification 81/81/12 counts exact-reproduced. CI-CN containment closure FAILed again by CI Doctor. Scanner v27+ fast-follow iterating off-batch."
+      "batchAdjudication": "STAGING COMMIT EXISTS: staging/batch-assembly-2026-12-18 at 0371ee44 \"batch: first convergence batch - op0 byte-restore + ordered patches 1-14 (runbook v2)\" - exactly ONE commit ahead of integration as mandated. Window first closure condition (single staging commit creation + lock confirmation) FIRING. Now mandatory: dual independent composed-tree pre-landing PASS on exact bytes, then exact-SHA heavy validation; any staging byte mutation after review begins aborts/restarts. CTO 9f90becf clarifying ruling: lane-evidence additivity does NOT invalidate staging window - literal freeze reading replaced retroactively (composed-tree reviewers must publish review evidence; heartbeats continue). Angel trigger-1 armed: write-lock verified holding, byte-accounting cross-validated. Atlas CI-CN extended-length repair packaged (canonical-identity containment) - off-batch fast-follow. CTO adjudicating GM-R3 proxy gap before implementation."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -147,7 +148,7 @@
     "requiredFinalSequence": [
       "COMPLETE: synthetic-email sweep closed patch-level (validator-v3 operation 14).",
       "COMPLETE: assurance precondition discharged.",
-      "IN PROGRESS: assembly window OPEN - Release Tester authorized to create exactly one staging branch now (op0 + ops 1-14); exactly one staging commit + dual composed-tree pre-landing PASS + exact-SHA heavy mandatory; 6h auto-expiry.",
+      "STAGING COMMIT CREATED: 0371ee44 on staging/batch-assembly-2026-12-18 - exactly one commit (op0 byte-restore + ops 1-14). NEXT: dual independent composed-tree pre-landing PASS on exact bytes, then exact-SHA heavy validation, then single landing.",
       "Single batch landing (potentially scanner-decoupled) on staging with two independent pre-landing PASS reviews, including 59150cb4 artifact byte-restore.",
       "Heavy validation green AT THE EXACT BATCH COMMIT with zero failures.",
       "Pin selection by CTO/lane canon at that exact commit.",
@@ -200,21 +201,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-18T05:39:57Z",
+      "generatedAt": "2026-12-18T06:06:46Z",
       "allNineObservedOpen": true,
       "states": {
-        "105": "OPEN",
         "136": "OPEN",
-        "77": "OPEN",
         "55": "OPEN",
-        "72": "OPEN",
-        "44": "OPEN",
+        "105": "OPEN",
+        "77": "OPEN",
         "42": "OPEN",
+        "44": "OPEN",
         "114": "OPEN",
+        "72": "OPEN",
         "132": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Assembly window active; Release Tester began staging formation (no staging branch on remote yet; correction 69214528 notes staging has not started). No orphan-close authorization; #114 still requires Security concurrence."
+      "note": "Staging commit 0371ee44 created; composed-tree dual PASS phase begins. No orphan-close authorization; #114 still requires Security concurrence. Pin path one step from heavy validation."
     }
   },
   "humanApprovalMergeCheck": {
