@@ -60,3 +60,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-17T21:24Z synthetic-estate-unit-review status=complete verdict=PASS-WITH-HASH-ONLY-DEPENDENCY evidence=synthetic-estate-three-artifact-unit-review-PASS-2026-12-17.md; estate scan clean, matrix hash exact, full-chain Gate-C zero, standalone Gate-C red only due line-shift dependency, no landing.
 
 - 2026-12-17T21:30Z synthetic-email-validator-v2 status=complete verdict=PACKAGED evidence=synthetic-email-estate-validator-v2-proposal-2026-12-17.md patch-sha256=d2d633a6b5766679a090ec37f1bbd978c5c3415eabe6f4a084f6c0d76c5fed11; fail-closed literal scan, multiline probe positive control exit 1, sweep composition static scan pass 689 files/312 occurrences/2 controls/0 violations, no landing.
+
+- 2026-12-18T00:05Z pin-restrictions-draft-second-review status=claim lane=pluto assignment=pin-restrictions-draft-second-non-author-review artifact=lane-evidence/noe/pin-claim-restrictions-draft-2026-12-17.md; claiming before completion per reviewer-claim canon.
