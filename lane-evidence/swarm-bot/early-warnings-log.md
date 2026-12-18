@@ -1764,3 +1764,13 @@
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-18T20:32:58.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-18T20:33:34.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-18T20:32:58.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-18T21:00:59.974Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-18T20:38:29.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-18T20:40:01.000Z; assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-18T20:39:14.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
