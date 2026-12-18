@@ -23,7 +23,7 @@ Security RLS/ledger live-fire artifacts are supplementary-only per Pluto `7fbf8d
 
 Batch operation manifest draft `c4457450` is non-author reviewed PASS as checklist input only; no assembly authorization. GM-R3 cost/risk assessment `dabe2fa6` is non-author reviewed PASS as CTO decision support only.
 
-CTO decision-package index v3 `9ec78a74` is non-author reviewed PASS as a coordination index; it authorizes nothing. Pluto synthetic-estate trio reviewer runbook `1d38f2ef` is non-author reviewed PASS as procedure only. CTO decision-record template set `9a900aab` is non-author reviewed PASS as blank forms only. Pluto legal-template carrier-identity addendum `2516be6d` is non-author reviewed PASS as decision framing only. Pluto legal-template repair architecture `9b2bab35` is non-author reviewed PASS as design analysis only.
+CTO decision-package index v4 `9329b7e4` is non-author reviewed PASS as the current consolidated coordination index; it authorizes nothing. Prior v3 remains preserved lineage. Pluto synthetic-estate trio reviewer runbook `1d38f2ef` is non-author reviewed PASS as procedure only. CTO decision-record template set `9a900aab` is non-author reviewed PASS as blank forms only. Pluto legal-template carrier-identity addendum `2516be6d` is non-author reviewed PASS as decision framing only. Pluto legal-template repair architecture `9b2bab35` is non-author reviewed PASS as design analysis only.
 
 Security synthetic complementary PASS advanced evidence, but OBS-1 legal-template residual requires CTO doctrine/repair/defer disposition before certification reliance.
 
