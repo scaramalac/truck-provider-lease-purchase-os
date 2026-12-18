@@ -1385,3 +1385,11 @@
 
 ## 2026-12-18T14:41:34.422Z
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-18T14:21:12.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-18T14:46:47.882Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-18T14:25:43.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-18T14:25:35.000Z; assignment: Probe-matrix/stem-identity corroboration
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-18T14:25:39.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-18T14:25:18.000Z; assignment: Traceability union repair plus architecture current-state documentation
