@@ -1,7 +1,7 @@
 # Hybrid Operating Model Acceptance Probe Contract
 
-**Status:** G1 design contract, v0.3 — queued off-integration additive acceptance-probe candidate responsive to Compliance APC-R1 through APC-R5 and DS3-R1 through DS3-R4 after the upstream DS3 design-suite revision.
-**Date:** 2026-12-17 UTC
+**Status:** G1 design contract, v0.4 — queued off-integration additive acceptance-probe candidate responsive to Compliance APC-R1 through APC-R5 and DS3-R1 through DS3-R4 after the upstream DS3 design-suite revision. v0.4 adds exact logical fixture-case specification digest grammar and fixture-input digest semantics identified in software-factory self-review before external Compliance re-review.
+**Date:** 2026-12-18 UTC
 **Lane:** software-factory / domain architecture
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, test implementation, resolver implementation, adapter implementation, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
 **Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts or the pinned source/entity/resolver/grammar candidates. Adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
@@ -12,19 +12,21 @@ Compliance review of the G1 design suite requires named acceptance probes before
 
 This is a probe contract, not a test implementation. It exists so future probes cannot be reduced to presence-of-text checks, happy-path demonstrations, or confidential oracle comparisons that cannot be independently reproduced.
 
+The canonical probe-contract version identifier for this v0.4 artifact is `HS-PROBE-CONTRACT-2026-12-18.v0.4`. Coverage-matrix `probeVersion` values must equal this exact identifier for rows governed by this artifact. The identifier is not floating: any semantic correction requires a new identifier, artifact version, canonical LF digest, and exact re-review. Logical fixture-case rows in coverage matrix `HS-PROBE-COVERAGE-2026-12-18.v2` use exact fixture-case version identifier `HS-FIXTURE-CASE-2026-12-18.v2`; a semantic row/specification correction requires a new fixture-case version or an explicitly reviewed narrower exception.
+
 ## 1. Pinned design objects
 
 This v0.3 acceptance-probe contract composes the following exact canonical LF/git-blob design objects:
 
 | Design object | Version | Canonical LF SHA-256 |
 |---|---|---|
-| `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` | v0.3 candidate | `dde2960cced7c44dced6f5fb0de963ca0f419e110813991f2dd39bbcaf41fb7a` |
+| `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` | v0.3 | `dde2960cced7c44dced6f5fb0de963ca0f419e110813991f2dd39bbcaf41fb7a` |
 | `docs/HYBRID_OPERATING_MODEL_CONTROLLED_VOCABULARY_REGISTRY.json` | `HS-VOCAB-REG-2026-12-17.v1` | `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` |
 | `docs/HYBRID_OPERATING_MODEL_GOVERNANCE_POLICY_REGISTRY.json` | `HS-GOV-POLICY-REG-2026-12-17.v1` | `9e5701a8a9e8d87c299184dae084654150f614d320273de323370a6272a2d0e5` |
-| `docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json` | `HS-PROBE-COVERAGE-2026-12-18.v1` | `d286fa9a10c71dae625cf855366570b58e523ce15d88c79a475e635d191e18fc` |
-| `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` | v0.4 candidate | `205de59c86e89ced9a73d0da8bb64b352158ff0ecca1e99ed583f7867dbb4a97` |
-| `docs/HYBRID_OPERATING_MODEL_ENTITY_CONTRACT.md` | v0.4 candidate | `0aff8cd5f5508d14b22c3ead3a3017cd9802019229ea8dfefa0d6e8d43709372` |
-| `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` | v0.4 candidate | `e96566642cc1acbf8c36a3ad620ad986475eb68b63b857b90d4da86b56e2ea1a` |
+| `docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json` | `HS-PROBE-COVERAGE-2026-12-18.v2` | `0674f44019dfa59b142235a6a5d50133290ecdca2fe3163a4822515610de9a00` |
+| `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` | v0.4 | `205de59c86e89ced9a73d0da8bb64b352158ff0ecca1e99ed583f7867dbb4a97` |
+| `docs/HYBRID_OPERATING_MODEL_ENTITY_CONTRACT.md` | v0.4 | `0aff8cd5f5508d14b22c3ead3a3017cd9802019229ea8dfefa0d6e8d43709372` |
+| `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` | v0.4 | `e96566642cc1acbf8c36a3ad620ad986475eb68b63b857b90d4da86b56e2ea1a` |
 
 Context objects whose exact v0.3 hashes must remain unchanged:
 
@@ -33,7 +35,7 @@ Context objects whose exact v0.3 hashes must remain unchanged:
 | `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md` | `373a93f60fd6a7afcc4cc0004d3082848887ede00ccb848f07d37b2bc51707e2` |
 | `docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md` | `52146f12f5c986bf8d15722b3834a701297d0bde366e62c7d556f5749192b3ec` |
 
-If any pinned design object changes, this probe contract must either be revised/repinned or explicitly review the newer exact object. A probe result against one artifact hash must never be represented as a result against another hash. The controlled-vocabulary registry also has canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931` under `HS-CANON-JSON-1`; the governance-policy registry has canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`; both repository byte identity and canonical JSON identity must be verified. The probe coverage matrix has canonical JSON SHA-256 `bda40b1c545779f737d2c3f3f2e291abe478e0b091de1a6c9e8e781e2b7e086c`, 7,296 canonical LF lines, and 260,896 canonical LF bytes; both repository byte identity and canonical JSON identity must be verified. The matrix intentionally does not embed its own digest inside itself. Self-referential digest bootstrap is resolved by this external exact pin plus independent recomputation in every evidence envelope.
+If any pinned design object changes, this probe contract must either be revised/repinned or explicitly review the newer exact object. A probe result against one artifact hash must never be represented as a result against another hash. The controlled-vocabulary registry also has canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931` under `HS-CANON-JSON-1`; the governance-policy registry has canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`; both repository byte identity and canonical JSON identity must be verified. The probe coverage matrix has canonical JSON SHA-256 `e67f3bf28911e529860f4d1435872428fa93e2b14f983950d2d37e26fe3d1d46`, 7,296 canonical LF lines, and 260,896 canonical LF bytes; both repository byte identity and canonical JSON identity must be verified. The matrix intentionally does not embed its own digest inside itself. Self-referential digest bootstrap is resolved by this external exact pin plus independent recomputation in every evidence envelope.
 
 ## 2. Probe canon
 
@@ -172,10 +174,13 @@ interface ControlledReasonCodeUse {
 Rules:
 
 1. Repository-safe fixtures must be synthetic. `syntheticProvenanceClass` cannot be `live_external`, and confidential oracle parity cannot be represented by copying oracle content into a fixture.
-2. Design-tier evidence uses the versioned probe coverage matrix as the logical fixture-set reference. For design-tier rows, `fixtureRegistryRef` references that coverage-matrix artifact even though its artifact class remains `probe_coverage_matrix`; no physical fixture registry is claimed. `fixtureDigestKind` is `logical_case_specification`, `fixtureId` equals `fixtureCaseId`, `fixtureVersion` equals `fixtureCaseVersion`, and `fixtureDigest` independently recomputes the matrix row's `fixtureCaseSpecDigest`. Implementation-tier evidence must additionally reference an exact versioned fixture registry/build artifact once implementation is authorized; implementation rows use `generated_fixture_object`, and `fixtureDigest` is the digest of the exact generated fixture object rather than merely its logical specification.
-3. `environmentRef` is mandatory for `implementation_executable`, `integration_negative`, and `replay_verification` tiers. It is optional for `design_structural` only when the extractor identity and exact reviewed artifact identity fully determine the check. Host-local paths and secret material are always prohibited in evidence. For database-backed, migration, resolver-persistence, or integration probes, `applicationSchemaVersion`, `migrationManifestDigest`, and `databaseShapeDigest` are non-null. They may be null only for probes whose coverage-matrix input class is purely in-memory/design structural, and that nullity must be consistent with the matrix row rather than omitted convenience.
-4. Every failure reason code must resolve to an active value in the exact controlled-vocabulary registry reference carried in evidence. Unregistered, deprecated-for-new-write, misspelled, or free-text reason codes fail schema validation.
-5. Final cross-plane ownership of controlled reason codes remains an open CTO/architecture decision. Probe evidence that omits exact registry pinning while ownership is unresolved is `inconclusive`, never a silent PASS. Exact pinning to the candidate registry makes the evidence mechanically interpretable but does not itself close the ownership decision.
+2. Design-tier evidence uses the versioned probe coverage matrix as the logical fixture-set reference. For design-tier rows, `fixtureRegistryRef` references that coverage-matrix artifact even though its artifact class remains `probe_coverage_matrix`; no physical fixture registry is claimed. `fixtureDigestKind` is `logical_case_specification`, `fixtureId` equals `fixtureCaseId`, `fixtureVersion` equals `fixtureCaseVersion`, and `fixtureDigest` independently recomputes the matrix row's `fixtureCaseSpecDigest`.
+3. For matrix schema `HS-PROBE-COVERAGE-SCHEMA-1`, the logical fixture-case specification is the complete matrix row object with only the `fixtureCaseSpecDigest` member omitted. No other member is added, removed, renamed, paraphrased, or retyped. `fixtureCaseSpecDigest` is lowercase SHA-256 over the `HS-CANON-JSON-1` serialization of that row-minus-digest object. Because canonical JSON object-key order is insignificant, presentation order does not alter the digest; any semantic row mutation does. This digest identifies the logical case specification, not generated implementation input bytes.
+4. `fixtureInputDigest` is lowercase SHA-256 over the canonical fixture input object actually supplied to the probe subject. For `design_structural` rows no generated executable fixture exists; `fixtureInputDigest` must equal `fixtureCaseSpecDigest` and is explicitly a logical-input-specification digest, not a false claim of executable input. For implementation-capable rows, the fixture builder must produce a canonical JSON input object or input-object array supplied to the system under test, excluding expected outcomes, probe results, reviewer decisions, audit artifacts, and harness metadata; `fixtureInputDigest` is the independent `HS-CANON-JSON-1` SHA-256 over that input object/array. `fixtureDigest` remains the digest of the complete generated fixture object, including provenance/expectation metadata, so the two digests differ whenever the generated fixture contains non-input metadata. If the generated fixture object consists solely of the exact input object, the digests may be equal. Missing, mismatched, or producer-supplied-but-not-recomputed fixture input digests fail closed.
+5. Implementation-tier evidence must additionally reference an exact versioned fixture registry/build artifact once implementation is authorized; implementation rows use `generated_fixture_object`, and `fixtureDigest` is the digest of the exact generated fixture object rather than merely its logical specification.
+6. `environmentRef` is mandatory for `implementation_executable`, `integration_negative`, and `replay_verification` tiers. It is optional for `design_structural` only when the extractor identity and exact reviewed artifact identity fully determine the check. Host-local paths and secret material are always prohibited in evidence. For database-backed, migration, resolver-persistence, or integration probes, `applicationSchemaVersion`, `migrationManifestDigest`, and `databaseShapeDigest` are non-null. They may be null only for probes whose coverage-matrix input class is purely in-memory/design structural, and that nullity must be consistent with the matrix row rather than omitted convenience.
+7. Every failure reason code must resolve to an active value in the exact controlled-vocabulary registry reference carried in evidence. Unregistered, deprecated-for-new-write, misspelled, or free-text reason codes fail schema validation.
+8. Final cross-plane ownership of controlled reason codes remains an open CTO/architecture decision. Probe evidence that omits exact registry pinning while ownership is unresolved is `inconclusive`, never a silent PASS. Exact pinning to the candidate registry makes the evidence mechanically interpretable but does not itself close the ownership decision.
 
 ### 3.3 Versioned evidence envelope
 
@@ -284,7 +289,7 @@ Rules:
 
 Fixture identifiers are logical labels. Implementations must generate deterministic synthetic keys/IDs through a reviewed fixture-builder mechanism rather than hard-coding production-shaped values.
 
-Fixture identity is exact. `HS-PROBE-COVERAGE-2026-12-18.v1` is the design-tier logical fixture registry: it binds probe IDs to concrete fixture family/case IDs, probe versions, fixture-case versions, fixture-case specification digests, tiers, input classes, positive/negative control classes, expected outcome classes, required artifact/policy references, mandatory evidence fields, and audit requirement classes. Before implementation is authorized, no physical fixture registry exists and none is claimed. After implementation authorization, a versioned fixture registry/build artifact must bind every logical fixture case to exact generated input objects, fixture versions, generated-object digests, input digests, builder version, and synthetic provenance while preserving the logical case-specification digest. That future registry becomes mandatory implementation-tier evidence; it does not silently replace the design-tier coverage matrix.
+Fixture identity is exact. `HS-PROBE-COVERAGE-2026-12-18.v2` is the design-tier logical fixture registry: it binds probe IDs to concrete fixture family/case IDs, probe versions, fixture-case versions, fixture-case specification digests, tiers, input classes, positive/negative control classes, expected outcome classes, required artifact/policy references, mandatory evidence fields, and audit requirement classes. Before implementation is authorized, no physical fixture registry exists and none is claimed. After implementation authorization, a versioned fixture registry/build artifact must bind every logical fixture case to exact generated input objects, fixture versions, generated-object digests, input digests, builder version, and synthetic provenance while preserving the logical case-specification digest. That future registry becomes mandatory implementation-tier evidence; it does not silently replace the design-tier coverage matrix.
 
 Minimum synthetic fixture families:
 
@@ -840,13 +845,14 @@ Required positive controls:
 2. verify exact artifact version/digest identity for artifact under test, pinned design refs, vocabulary registry, coverage matrix, artifact matrix, derivation policy, access policy, reason-code registry, fixture set, fixtures, probe harness, environment, and correction lineage;
 3. verify conditional non-null rules for canonical LF digests, canonical JSON digests, content digests, git commit identity, environment identity, review artifact identity, and fixture registry identity;
 4. recompute input/output/probe-run evidence digests independently;
-5. verify correction lineage points to exact prior probe-run ID and evidence digest without rewriting the original.
+5. recompute each design-tier `fixtureCaseSpecDigest` from the exact coverage-matrix row-minus-digest object and apply the tiered `fixtureInputDigest` rule: logical-specification equality for design-structural evidence, generated canonical input-object recomputation for implementation-capable evidence;
+6. verify correction lineage points to exact prior probe-run ID and evidence digest without rewriting the original.
 
 Required negative controls:
 
 - floating version labels, branch names, mutable tags, prose versions, uncontrolled version strings, or missing artifact versions fail closed;
 - null canonical LF digest on a repository Markdown artifact, missing canonical JSON digest on a JSON artifact, missing implementation commit identity, or digest/null-reason contradiction fails closed;
-- fixture IDs without fixture version/digest/registry identity fail closed;
+- fixture IDs without fixture version/digest/registry identity, a row specification digest that does not recompute from the row-minus-digest object, or a fixture input digest inconsistent with its evidence tier fail closed;
 - implementation-tier evidence without environment/runtime/schema identity fails closed;
 - policy references that name a section but omit containing artifact hash, extraction grammar, anchor, or policy digest fail closed;
 - unregistered or unpinned controlled reason-code registry use is inconclusive/fail closed as specified, never a silent pass;
@@ -861,7 +867,7 @@ Purpose: prove the machine-verifiable coverage matrix completely binds probe IDs
 Required positive controls:
 
 1. recompute canonical LF/git-blob and canonical JSON digests of `docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json` independently;
-2. validate matrix version `HS-PROBE-COVERAGE-2026-12-18.v1`, schema version `HS-PROBE-COVERAGE-SCHEMA-1`, status, controlled enum values, artifact catalog, policy catalog, and row schema;
+2. validate matrix version `HS-PROBE-COVERAGE-2026-12-18.v2`, schema version `HS-PROBE-COVERAGE-SCHEMA-1`, status, controlled enum values, artifact catalog, policy catalog, and row schema;
 3. verify every canonical probe ID in this contract has at least one positive row and at least one negative row in the matrix;
 4. verify probe/case keys are unique, case IDs are concrete, probe versions and fixture-case versions are controlled, fixture-case specification digests independently recompute, tier values are controlled, outcome classes are controlled, input/negative-control classes are non-empty/controlled where applicable, required artifact/policy keys resolve to catalog entries, mandatory evidence fields are present, and audit requirement class is controlled;
 5. verify rows requiring implementation evidence include `environmentRef` in mandatory evidence fields;
@@ -1002,10 +1008,10 @@ This acceptance-probe contract is not acceptable unless all of the following are
 9. Exact pinned design hashes are present and mutation requires repinning/re-review.
 10. No activation, payroll, settlement, contract generation, worker classification, legal readiness, production connector, migration, or freeze exemption is claimed.
 11. `HS-PROBE-EVIDENCE-2` exact envelope identity, conditional digest/environment/fixture/review/correction requirements, and controlled reason-code references are represented.
-12. `HS-PROBE-COVERAGE-2026-12-18.v1` is pinned by exact canonical LF and canonical JSON digests and contains complete positive/negative probe-to-fixture coverage for 41 probes/86 rows.
-15. `G1-ACCESS-DECISION-ALGORITHM-EXACTNESS` binds access behavior to the exact machine-readable governance policy registry, controlled entitlement predicates, deterministic precedence/merge rules, and exact identity-field granularity.
-13. `HS-DESIGN-EXTRACT-1` distinguishes machine structural extraction, human canon review, and executable implementation verification; keyword-only PASS is invalid.
-14. Conditional audit-reference requirements are machine-visible and mandatory operations cannot pass with null audit evidence.
+12. `HS-PROBE-COVERAGE-2026-12-18.v2` is pinned by exact canonical LF and canonical JSON digests and contains complete positive/negative probe-to-fixture coverage for 41 probes/86 rows.
+13. `G1-ACCESS-DECISION-ALGORITHM-EXACTNESS` binds access behavior to the exact machine-readable governance policy registry, controlled entitlement predicates, deterministic precedence/merge rules, and exact identity-field granularity.
+14. `HS-DESIGN-EXTRACT-1` distinguishes machine structural extraction, human canon review, and executable implementation verification; keyword-only PASS is invalid.
+15. Conditional audit-reference requirements are machine-visible and mandatory operations cannot pass with null audit evidence.
 
 ## 13. Open decisions requiring disposition
 
