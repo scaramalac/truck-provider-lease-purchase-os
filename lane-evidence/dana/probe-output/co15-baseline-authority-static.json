@@ -1,0 +1,1553 @@
+{
+  "generatedUtc": "2026-12-18T15:36:20.329Z",
+  "gitHead": "e602aacf82495f3126085b1987b3f0ff49cfb16d",
+  "limitation": "static literal/regex scan on a Windows development host only; zero-hit canonical vocabulary is an evidence gap, not proof that no differently named capability exists; docs hits are design/plan evidence, not executed implementation evidence; scripts/daily-report hits are reporting machinery, not CO15 baseline-consolidation execution; DB/live/browser/provider behavior not executed; non-certifying under the CTO Linux pivot",
+  "scanned": {
+    "implementationFileCount": 805,
+    "implementationCooccurrenceFileCount": 804,
+    "legalPackageAggregateExcludedFromCooccurrence": true,
+    "codeFileCount": 687,
+    "legalPackageTextAssetCount": 118,
+    "docsFileCount": 93
+  },
+  "co15AcceptanceNeedleHitCounts": {
+    "implementation": {
+      "baseline consolidation": 0,
+      "hybrid authority": 0,
+      "canonical authority model": 0,
+      "inventory submissions/PRs/migrations": 1,
+      "dependency graph": 1,
+      "migration replay": 1,
+      "independent CI": 1,
+      "blocker register": 1,
+      "integrated baseline": 2,
+      "exact baseline SHA": 0,
+      "independent 3-model": 0,
+      "three-model/worker": 0,
+      "independent LP/managed-OO/company-fleet": 0,
+      "W-2/observed-1099/unknown": 0,
+      "managed owner-operator fixture": 0,
+      "company-fleet W-2": 0,
+      "Connect/Data Fabric": 0,
+      "Truth/Financial": 0,
+      "Opportunity/Portfolio": 0,
+      "Autonomous Control/Risk": 0,
+      "Outcome/Value": 0,
+      "Decision/AI": 0,
+      "85-90 managed OO": 0,
+      "company-truck 1099": 0,
+      "no global 1099 default": 0,
+      "clean baseline migration": 0,
+      "prior tests": 0,
+      "no duplicate systems": 0,
+      "domain_parties": 0,
+      "operating_arrangements": 0,
+      "worker_engagements": 0,
+      "classification_reviews": 0,
+      "asset_arrangements": 0,
+      "program_enrollments": 0,
+      "dimension_snapshot_projections": 0,
+      "DimensionSnapshotResolver": 0,
+      "SourceAuthorityRegistry": 0,
+      "OperatingArrangementRegistry": 0,
+      "WorkerEngagementRegister": 0,
+      "AssetArrangementRegistry": 0,
+      "canonical domain service catalog": 0,
+      "W-2 percentage pay is wages": 0
+    },
+    "docs": {
+      "baseline consolidation": 0,
+      "hybrid authority": 0,
+      "canonical authority model": 0,
+      "inventory submissions/PRs/migrations": 0,
+      "dependency graph": 1,
+      "migration replay": 0,
+      "independent CI": 0,
+      "blocker register": 0,
+      "integrated baseline": 0,
+      "exact baseline SHA": 0,
+      "independent 3-model": 0,
+      "three-model/worker": 0,
+      "independent LP/managed-OO/company-fleet": 0,
+      "W-2/observed-1099/unknown": 0,
+      "managed owner-operator fixture": 0,
+      "company-fleet W-2": 1,
+      "Connect/Data Fabric": 1,
+      "Truth/Financial": 1,
+      "Opportunity/Portfolio": 1,
+      "Autonomous Control/Risk": 0,
+      "Outcome/Value": 1,
+      "Decision/AI": 1,
+      "85-90 managed OO": 0,
+      "company-truck 1099": 0,
+      "no global 1099 default": 1,
+      "clean baseline migration": 0,
+      "prior tests": 0,
+      "no duplicate systems": 0,
+      "domain_parties": 2,
+      "operating_arrangements": 1,
+      "worker_engagements": 1,
+      "classification_reviews": 1,
+      "asset_arrangements": 1,
+      "program_enrollments": 1,
+      "dimension_snapshot_projections": 1,
+      "DimensionSnapshotResolver": 1,
+      "SourceAuthorityRegistry": 1,
+      "OperatingArrangementRegistry": 1,
+      "WorkerEngagementRegister": 1,
+      "AssetArrangementRegistry": 1,
+      "canonical domain service catalog": 2,
+      "W-2 percentage pay is wages": 1
+    }
+  },
+  "co15AcceptanceNeedleHitFiles": {
+    "implementation": {
+      "baseline consolidation": [],
+      "hybrid authority": [],
+      "canonical authority model": [],
+      "inventory submissions/PRs/migrations": [
+        "scripts/daily-report.mjs"
+      ],
+      "dependency graph": [
+        "scripts/daily-report.mjs"
+      ],
+      "migration replay": [
+        "scripts/daily-report.mjs"
+      ],
+      "independent CI": [
+        "scripts/daily-report.mjs"
+      ],
+      "blocker register": [
+        "scripts/daily-report.mjs"
+      ],
+      "integrated baseline": [
+        "db/migrations/0222_pass_through_correction_governance.sql",
+        "scripts/daily-report.mjs"
+      ],
+      "exact baseline SHA": [],
+      "independent 3-model": [],
+      "three-model/worker": [],
+      "independent LP/managed-OO/company-fleet": [],
+      "W-2/observed-1099/unknown": [],
+      "managed owner-operator fixture": [],
+      "company-fleet W-2": [],
+      "Connect/Data Fabric": [],
+      "Truth/Financial": [],
+      "Opportunity/Portfolio": [],
+      "Autonomous Control/Risk": [],
+      "Outcome/Value": [],
+      "Decision/AI": [],
+      "85-90 managed OO": [],
+      "company-truck 1099": [],
+      "no global 1099 default": [],
+      "clean baseline migration": [],
+      "prior tests": [],
+      "no duplicate systems": [],
+      "domain_parties": [],
+      "operating_arrangements": [],
+      "worker_engagements": [],
+      "classification_reviews": [],
+      "asset_arrangements": [],
+      "program_enrollments": [],
+      "dimension_snapshot_projections": [],
+      "DimensionSnapshotResolver": [],
+      "SourceAuthorityRegistry": [],
+      "OperatingArrangementRegistry": [],
+      "WorkerEngagementRegister": [],
+      "AssetArrangementRegistry": [],
+      "canonical domain service catalog": [],
+      "W-2 percentage pay is wages": []
+    },
+    "docs": {
+      "baseline consolidation": [],
+      "hybrid authority": [],
+      "canonical authority model": [],
+      "inventory submissions/PRs/migrations": [],
+      "dependency graph": [
+        "docs/counsel-decision-matrix-rr026.md"
+      ],
+      "migration replay": [],
+      "independent CI": [],
+      "blocker register": [],
+      "integrated baseline": [],
+      "exact baseline SHA": [],
+      "independent 3-model": [],
+      "three-model/worker": [],
+      "independent LP/managed-OO/company-fleet": [],
+      "W-2/observed-1099/unknown": [],
+      "managed owner-operator fixture": [],
+      "company-fleet W-2": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "Connect/Data Fabric": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "Truth/Financial": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "Opportunity/Portfolio": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "Autonomous Control/Risk": [],
+      "Outcome/Value": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "Decision/AI": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "85-90 managed OO": [],
+      "company-truck 1099": [],
+      "no global 1099 default": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "clean baseline migration": [],
+      "prior tests": [],
+      "no duplicate systems": [],
+      "domain_parties": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md"
+      ],
+      "operating_arrangements": [
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md"
+      ],
+      "worker_engagements": [
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md"
+      ],
+      "classification_reviews": [
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md"
+      ],
+      "asset_arrangements": [
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md"
+      ],
+      "program_enrollments": [
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md"
+      ],
+      "dimension_snapshot_projections": [
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md"
+      ],
+      "DimensionSnapshotResolver": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "SourceAuthorityRegistry": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "OperatingArrangementRegistry": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "WorkerEngagementRegister": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "AssetArrangementRegistry": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "canonical domain service catalog": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md"
+      ],
+      "W-2 percentage pay is wages": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ]
+    }
+  },
+  "adjacentControlNeedleHitCounts": {
+    "implementation": {
+      "77% contractor-owned trailer": 1,
+      "77% standard trailer at $350": 2,
+      "77% newer trailer at $400": 1,
+      "70% trailer and tires included": 1,
+      "A_OWNER": 21,
+      "B_STANDARD": 25,
+      "C_NEWER": 17,
+      "D_INCLUSIVE": 17,
+      "contractor_percent + gross_pool_percent = 100": 1,
+      "synthetic-data Next.js/PostgreSQL modular monolith": 0,
+      "not a collection of independent microservices": 0,
+      "no live Datatruck API connection, write-back, production accounting integration, bank feed": 0,
+      "mockOnly: true": 3,
+      "productionActivated: false": 3,
+      "productionWritebackEnabled: false": 4,
+      "externalRecordId": 17,
+      "revisionIdentifier": 13,
+      "payloadHash": 14,
+      "failing closed": 1,
+      "820 ILCS 405/212.1": 11,
+      "illinois-compliance-structural-addendum": 9,
+      "COUNSEL REVIEW REQUIRED": 123,
+      "NOT FOR SIGNATURE": 125,
+      "indiana-relocation-not-used-illinois-permanent": 1,
+      "INDIANA_RELOCATION_NOT_USED": 1,
+      "244 SQL migration files": 0,
+      "runtime-dynamic exact reconciliation": 1,
+      "never canonize a replacement handwritten static array": 1,
+      "duplicate numeric IDs": 1,
+      "documented legacy z-pair exceptions": 1,
+      "pack candidateSha differs from externally supplied expected candidate SHA": 1,
+      "authority designation artifact hash mismatch": 1,
+      "Inventory submissions/PRs/migrations": 1,
+      "base+candidate SHA, dependency graph, migration replay, independent CI, blocker register": 1
+    },
+    "docs": {
+      "77% contractor-owned trailer": 0,
+      "77% standard trailer at $350": 0,
+      "77% newer trailer at $400": 0,
+      "70% trailer and tires included": 0,
+      "A_OWNER": 5,
+      "B_STANDARD": 5,
+      "C_NEWER": 5,
+      "D_INCLUSIVE": 5,
+      "contractor_percent + gross_pool_percent = 100": 0,
+      "synthetic-data Next.js/PostgreSQL modular monolith": 1,
+      "not a collection of independent microservices": 1,
+      "no live Datatruck API connection, write-back, production accounting integration, bank feed": 1,
+      "mockOnly: true": 1,
+      "productionActivated: false": 2,
+      "productionWritebackEnabled: false": 1,
+      "externalRecordId": 1,
+      "revisionIdentifier": 1,
+      "payloadHash": 1,
+      "failing closed": 0,
+      "820 ILCS 405/212.1": 3,
+      "illinois-compliance-structural-addendum": 2,
+      "COUNSEL REVIEW REQUIRED": 3,
+      "NOT FOR SIGNATURE": 1,
+      "indiana-relocation-not-used-illinois-permanent": 0,
+      "INDIANA_RELOCATION_NOT_USED": 0,
+      "244 SQL migration files": 1,
+      "runtime-dynamic exact reconciliation": 0,
+      "never canonize a replacement handwritten static array": 0,
+      "duplicate numeric IDs": 1,
+      "documented legacy z-pair exceptions": 0,
+      "pack candidateSha differs from externally supplied expected candidate SHA": 0,
+      "authority designation artifact hash mismatch": 0,
+      "Inventory submissions/PRs/migrations": 0,
+      "base+candidate SHA, dependency graph, migration replay, independent CI, blocker register": 0
+    }
+  },
+  "adjacentControlNeedleHitFiles": {
+    "implementation": {
+      "77% contractor-owned trailer": [
+        "lib/finance/engine.ts"
+      ],
+      "77% standard trailer at $350": [
+        "lib/finance/engine.ts",
+        "tests/e2e/profitability.spec.ts"
+      ],
+      "77% newer trailer at $400": [
+        "lib/finance/engine.ts"
+      ],
+      "70% trailer and tires included": [
+        "lib/finance/engine.ts"
+      ],
+      "A_OWNER": [
+        "app/(authenticated)/contractors/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "lib/actions/lifecycle.ts",
+        "lib/contracts/document-selection.ts",
+        "lib/legal-workflow/fact-derivation.ts",
+        "lib/legal-workflow/rules-engine.ts",
+        "db/migrations/0001_foundation.sql",
+        "db/migrations/0041_settlement_freight_contract_reconciliation.sql",
+        "scripts/generate-phase11-legal-manifest.ts",
+        "scripts/seed.ts",
+        "scripts/simulate-lifecycle.ts",
+        "tests/unit/contract-generation.test.ts",
+        "tests/unit/database-foundation.test.ts",
+        "tests/unit/kpi-operating-calculations.test.ts",
+        "tests/unit/legal-fact-derivation.test.ts",
+        "tests/unit/legal-signature-fixture.ts",
+        "tests/unit/legal-workflow-persistence.test.ts",
+        "tests/unit/legal-workflow-rules.test.ts",
+        "tests/unit/purchase-credit-rr061.test.ts",
+        "tests/unit/rob-management-lifecycle-gates.test.ts",
+        "legal-package/phase11-legal-document-manifest.json"
+      ],
+      "B_STANDARD": [
+        "app/(authenticated)/contractors/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "lib/actions/lifecycle.ts",
+        "lib/contracts/document-selection.ts",
+        "lib/legal-workflow/fact-derivation.ts",
+        "lib/legal-workflow/rules-engine.ts",
+        "db/migrations/0001_foundation.sql",
+        "db/migrations/0041_settlement_freight_contract_reconciliation.sql",
+        "scripts/generate-phase11-legal-manifest.ts",
+        "scripts/seed.ts",
+        "scripts/simulate-lifecycle.ts",
+        "tests/e2e/legal-documents.spec.ts",
+        "tests/e2e/lifecycle.spec.ts",
+        "tests/e2e/settlement-escrow.spec.ts",
+        "tests/unit/contract-generation.test.ts",
+        "tests/unit/contract-rendering.test.ts",
+        "tests/unit/database-foundation.test.ts",
+        "tests/unit/legal-fact-derivation.test.ts",
+        "tests/unit/legal-signature-fixture.ts",
+        "tests/unit/legal-workflow-persistence.test.ts",
+        "tests/unit/legal-workflow-rls.test.ts",
+        "tests/unit/legal-workflow-rules.test.ts",
+        "tests/unit/lifecycle-state-idempotency.test.ts",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+        "legal-package/phase11-legal-document-manifest.json"
+      ],
+      "C_NEWER": [
+        "app/(authenticated)/contractors/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "lib/actions/lifecycle.ts",
+        "lib/contracts/document-selection.ts",
+        "lib/legal-workflow/fact-derivation.ts",
+        "lib/legal-workflow/rules-engine.ts",
+        "db/migrations/0001_foundation.sql",
+        "db/migrations/0041_settlement_freight_contract_reconciliation.sql",
+        "scripts/generate-phase11-legal-manifest.ts",
+        "scripts/seed.ts",
+        "scripts/simulate-lifecycle.ts",
+        "tests/unit/contract-generation.test.ts",
+        "tests/unit/database-foundation.test.ts",
+        "tests/unit/legal-fact-derivation.test.ts",
+        "tests/unit/legal-signature-fixture.ts",
+        "tests/unit/legal-workflow-rules.test.ts",
+        "legal-package/phase11-legal-document-manifest.json"
+      ],
+      "D_INCLUSIVE": [
+        "app/(authenticated)/contractors/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "lib/actions/lifecycle.ts",
+        "lib/contracts/document-selection.ts",
+        "lib/legal-workflow/fact-derivation.ts",
+        "lib/legal-workflow/rules-engine.ts",
+        "db/migrations/0001_foundation.sql",
+        "db/migrations/0041_settlement_freight_contract_reconciliation.sql",
+        "scripts/generate-phase11-legal-manifest.ts",
+        "scripts/seed.ts",
+        "scripts/simulate-lifecycle.ts",
+        "tests/unit/contract-generation.test.ts",
+        "tests/unit/database-foundation.test.ts",
+        "tests/unit/legal-fact-derivation.test.ts",
+        "tests/unit/legal-signature-fixture.ts",
+        "tests/unit/legal-workflow-rules.test.ts",
+        "legal-package/phase11-legal-document-manifest.json"
+      ],
+      "contractor_percent + gross_pool_percent = 100": [
+        "db/migrations/0001_foundation.sql"
+      ],
+      "synthetic-data Next.js/PostgreSQL modular monolith": [],
+      "not a collection of independent microservices": [],
+      "no live Datatruck API connection, write-back, production accounting integration, bank feed": [],
+      "mockOnly: true": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "productionActivated: false": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "productionWritebackEnabled: false": [
+        "lib/actions/integrations.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "externalRecordId": [
+        "app/(authenticated)/settlements/page.tsx",
+        "lib/actions/settlements.ts",
+        "lib/integrations/contract-runner.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/csv.ts",
+        "lib/integrations/datatruck-import.ts",
+        "lib/integrations/eld-gps-reference-mapping.ts",
+        "lib/integrations/mock-providers.ts",
+        "scripts/fixtures/phase14-integration-providers.json",
+        "scripts/performance-seed.ts",
+        "tests/e2e/settlement-escrow.spec.ts",
+        "tests/unit/accounting-journal-export-reconciliation.test.ts",
+        "tests/unit/eld-gps-reconciliation-edge-cases.test.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/integration-reconciliation-edge-cases.test.ts",
+        "tests/unit/rob-validation-guards-2.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "revisionIdentifier": [
+        "lib/evidence/approval-primitives.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/csv.ts",
+        "lib/integrations/datatruck-import.ts",
+        "lib/integrations/eld-gps-reference-mapping.ts",
+        "lib/integrations/mock-providers.ts",
+        "scripts/fixtures/phase14-integration-providers.json",
+        "scripts/simulate-lifecycle.ts",
+        "tests/unit/accounting-journal-export-reconciliation.test.ts",
+        "tests/unit/eld-gps-reconciliation-edge-cases.test.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/integration-reconciliation-edge-cases.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "payloadHash": [
+        "lib/actions/lifecycle.ts",
+        "lib/contracts/generation.ts",
+        "lib/evidence/approval-primitives.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/csv.ts",
+        "lib/integrations/datatruck-import.ts",
+        "lib/integrations/mock-providers.ts",
+        "lib/legal-workflow/signature-provider.ts",
+        "lib/legal-workflow/signature-service.ts",
+        "lib/performance/engine.ts",
+        "lib/performance/ingestion.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/performance-scoring.test.ts",
+        "tests/unit/signature-provider.test.ts"
+      ],
+      "failing closed": [
+        "lib/integrations/csv.ts"
+      ],
+      "820 ILCS 405/212.1": [
+        "legal-package/documents-data.json",
+        "legal-package/documents/illinois-compliance-structural-addendum.html",
+        "legal-package/documents/independent-contractor-operating-agreement.html",
+        "legal-package/documents/same-day-launch-readiness-checklist.html",
+        "legal-package/legal-document-assessments.json",
+        "legal-package/management-decision-workbook.html",
+        "legal-package/phase11-legal-document-manifest.json",
+        "legal-package/redlines/illinois-compliance-structural-addendum.docx-text-redline.diff",
+        "legal-package/redlines/illinois-compliance-structural-addendum.html-redline.diff",
+        "legal-package/redlines/independent-contractor-operating-agreement.docx-text-redline.diff",
+        "legal-package/redlines/independent-contractor-operating-agreement.html-redline.diff"
+      ],
+      "illinois-compliance-structural-addendum": [
+        "lib/contracts/field-dictionary.ts",
+        "tests/unit/legal-parity.test.ts",
+        "legal-package/document-inventory.json",
+        "legal-package/documents-data.json",
+        "legal-package/documents/illinois-compliance-structural-addendum.html",
+        "legal-package/legal-document-assessments.json",
+        "legal-package/phase11-legal-document-manifest.json",
+        "legal-package/redlines/illinois-compliance-structural-addendum.docx-text-redline.diff",
+        "legal-package/redlines/illinois-compliance-structural-addendum.html-redline.diff"
+      ],
+      "COUNSEL REVIEW REQUIRED": [
+        "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+        "app/(authenticated)/legal-documents/[templateId]/page.tsx",
+        "lib/legal-package.ts",
+        "scripts/generate-legal-package-documents.ts",
+        "scripts/generate-phase11-legal-manifest.ts",
+        "scripts/validate-legal-package.ts",
+        "tests/e2e/legal-workflows.spec.ts",
+        "legal-package/document-inventory.json",
+        "legal-package/documents-data.json",
+        "legal-package/documents/ancillary-tax-permit-maintenance-rental-terms.html",
+        "legal-package/documents/business-training-acknowledgment.html",
+        "legal-package/documents/cargo-property-damage-chargeback-packet.html",
+        "legal-package/documents/compensation-accessorial-addendum.html",
+        "legal-package/documents/contractor-equipment-financing-election-acknowledgment.html",
+        "legal-package/documents/downtime-repair-market-hardship-policy.html",
+        "legal-package/documents/driver-facing-total-cost-disclosure.html",
+        "legal-package/documents/equipment-default-cure-repossession-disposition-procedure.html",
+        "legal-package/documents/equipment-delivery-condition-report.html",
+        "legal-package/documents/equipment-financing-cost-payment-disclosure.html",
+        "legal-package/documents/equipment-group-tri-party-lease-consent.html",
+        "legal-package/documents/equipment-lease-part-376-addendum.html",
+        "legal-package/documents/equipment-purchase-agreement.html",
+        "legal-package/documents/equipment-purchase-financial-disclosure.html",
+        "legal-package/documents/equipment-return-checklist.html",
+        "legal-package/documents/equipment-schedule.html",
+        "legal-package/documents/final-settlement-statement.html",
+        "legal-package/documents/flatbed-equipment-inventory.html",
+        "legal-package/documents/fuel-card-toll-advance-agreement.html",
+        "legal-package/documents/gfs-service-documentation.html",
+        "legal-package/documents/ifta-administration-service-addendum.html",
+        "legal-package/documents/illinois-compliance-structural-addendum.html",
+        "legal-package/documents/independent-contractor-1099-onboarding-certification.html",
+        "legal-package/documents/independent-contractor-operating-agreement.html",
+        "legal-package/documents/indiana-relocation-evidence-artifact-set.html",
+        "legal-package/documents/indiana-relocation-governance-checklist.html",
+        "legal-package/documents/insurance-elections-certificates.html",
+        "legal-package/documents/internal-control-inventory.html",
+        "legal-package/documents/lease-purchase-agreement.html",
+        "legal-package/documents/maintenance-reserve-agreement.html",
+        "legal-package/documents/optional-services-election-disclosure.html",
+        "legal-package/documents/part-376-schedule-a-operating-cost-allocation.html",
+        "legal-package/documents/preventive-maintenance-schedule.html",
+        "legal-package/documents/related-party-disclosure-attachment.html",
+        "legal-package/documents/same-day-launch-readiness-checklist.html",
+        "legal-package/documents/security-escrow-agreement.html",
+        "legal-package/documents/security-interest-ucc-authorization.html",
+        "legal-package/documents/settlement-deduction-chargeback-authorization.html",
+        "legal-package/documents/settlement-dispute-form.html",
+        "legal-package/documents/startup-deferral-confirmation.html",
+        "legal-package/documents/supplemental-insurance-participation-disclosure.html",
+        "legal-package/documents/thirty-day-inspection-form.html",
+        "legal-package/documents/tire-reserve-agreement.html",
+        "legal-package/documents/title-transfer-bill-sale-lien-release.html",
+        "legal-package/documents/trailer-inspection-report.html",
+        "legal-package/documents/trailer-interchange-lease-addendum.html",
+        "legal-package/documents/trailer-program-selection-cost-disclosure.html",
+        "legal-package/documents/walk-away-lease-option-addendum.html",
+        "legal-package/documents/walk-away-voluntary-termination-notice.html",
+        "legal-package/phase11-legal-document-manifest.json",
+        "legal-package/redlines/business-training-acknowledgment.docx-text-redline.diff",
+        "legal-package/redlines/business-training-acknowledgment.html-redline.diff",
+        "legal-package/redlines/cargo-property-damage-chargeback-packet.docx-text-redline.diff",
+        "legal-package/redlines/cargo-property-damage-chargeback-packet.html-redline.diff",
+        "legal-package/redlines/compensation-accessorial-addendum.docx-text-redline.diff",
+        "legal-package/redlines/compensation-accessorial-addendum.html-redline.diff",
+        "legal-package/redlines/downtime-repair-market-hardship-policy.docx-text-redline.diff",
+        "legal-package/redlines/downtime-repair-market-hardship-policy.html-redline.diff",
+        "legal-package/redlines/driver-facing-total-cost-disclosure.docx-text-redline.diff",
+        "legal-package/redlines/driver-facing-total-cost-disclosure.html-redline.diff",
+        "legal-package/redlines/equipment-delivery-condition-report.docx-text-redline.diff",
+        "legal-package/redlines/equipment-delivery-condition-report.html-redline.diff",
+        "legal-package/redlines/equipment-group-tri-party-lease-consent.docx-text-redline.diff",
+        "legal-package/redlines/equipment-group-tri-party-lease-consent.html-redline.diff",
+        "legal-package/redlines/equipment-lease-part-376-addendum.docx-text-redline.diff",
+        "legal-package/redlines/equipment-lease-part-376-addendum.html-redline.diff",
+        "legal-package/redlines/equipment-purchase-financial-disclosure.docx-text-redline.diff",
+        "legal-package/redlines/equipment-purchase-financial-disclosure.html-redline.diff",
+        "legal-package/redlines/equipment-return-checklist.docx-text-redline.diff",
+        "legal-package/redlines/equipment-return-checklist.html-redline.diff",
+        "legal-package/redlines/equipment-schedule.docx-text-redline.diff",
+        "legal-package/redlines/equipment-schedule.html-redline.diff",
+        "legal-package/redlines/final-settlement-statement.docx-text-redline.diff",
+        "legal-package/redlines/final-settlement-statement.html-redline.diff",
+        "legal-package/redlines/flatbed-equipment-inventory.docx-text-redline.diff",
+        "legal-package/redlines/flatbed-equipment-inventory.html-redline.diff",
+        "legal-package/redlines/fuel-card-toll-advance-agreement.docx-text-redline.diff",
+        "legal-package/redlines/fuel-card-toll-advance-agreement.html-redline.diff",
+        "legal-package/redlines/illinois-compliance-structural-addendum.docx-text-redline.diff",
+        "legal-package/redlines/illinois-compliance-structural-addendum.html-redline.diff",
+        "legal-package/redlines/independent-contractor-1099-onboarding-certification.docx-text-redline.diff",
+        "legal-package/redlines/independent-contractor-1099-onboarding-certification.html-redline.diff",
+        "legal-package/redlines/independent-contractor-operating-agreement.docx-text-redline.diff",
+        "legal-package/redlines/independent-contractor-operating-agreement.html-redline.diff",
+        "legal-package/redlines/insurance-elections-certificates.docx-text-redline.diff",
+        "legal-package/redlines/insurance-elections-certificates.html-redline.diff",
+        "legal-package/redlines/lease-purchase-agreement.docx-text-redline.diff",
+        "legal-package/redlines/lease-purchase-agreement.html-redline.diff",
+        "legal-package/redlines/maintenance-reserve-agreement.docx-text-redline.diff",
+        "legal-package/redlines/maintenance-reserve-agreement.html-redline.diff",
+        "legal-package/redlines/part-376-schedule-a-operating-cost-allocation.docx-text-redline.diff",
+        "legal-package/redlines/part-376-schedule-a-operating-cost-allocation.html-redline.diff",
+        "legal-package/redlines/same-day-launch-readiness-checklist.docx-text-redline.diff",
+        "legal-package/redlines/same-day-launch-readiness-checklist.html-redline.diff",
+        "legal-package/redlines/security-escrow-agreement.docx-text-redline.diff",
+        "legal-package/redlines/security-escrow-agreement.html-redline.diff",
+        "legal-package/redlines/security-interest-ucc-authorization.docx-text-redline.diff",
+        "legal-package/redlines/security-interest-ucc-authorization.html-redline.diff",
+        "legal-package/redlines/settlement-deduction-chargeback-authorization.docx-text-redline.diff",
+        "legal-package/redlines/settlement-deduction-chargeback-authorization.html-redline.diff",
+        "legal-package/redlines/settlement-dispute-form.docx-text-redline.diff",
+        "legal-package/redlines/settlement-dispute-form.html-redline.diff",
+        "legal-package/redlines/tire-reserve-agreement.docx-text-redline.diff",
+        "legal-package/redlines/tire-reserve-agreement.html-redline.diff",
+        "legal-package/redlines/title-transfer-bill-sale-lien-release.docx-text-redline.diff",
+        "legal-package/redlines/title-transfer-bill-sale-lien-release.html-redline.diff",
+        "legal-package/redlines/trailer-interchange-lease-addendum.docx-text-redline.diff",
+        "legal-package/redlines/trailer-interchange-lease-addendum.html-redline.diff",
+        "legal-package/redlines/trailer-program-selection-cost-disclosure.docx-text-redline.diff",
+        "legal-package/redlines/trailer-program-selection-cost-disclosure.html-redline.diff",
+        "legal-package/redlines/walk-away-lease-option-addendum.docx-text-redline.diff",
+        "legal-package/redlines/walk-away-lease-option-addendum.html-redline.diff",
+        "legal-package/redlines/walk-away-voluntary-termination-notice.docx-text-redline.diff",
+        "legal-package/redlines/walk-away-voluntary-termination-notice.html-redline.diff"
+      ],
+      "NOT FOR SIGNATURE": [
+        "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+        "app/(authenticated)/legal-documents/[templateId]/page.tsx",
+        "lib/contracts/generation.ts",
+        "lib/contracts/rendering.ts",
+        "lib/legal-parity.ts",
+        "scripts/generate-legal-package-documents.ts",
+        "scripts/generate-phase11-legal-manifest.ts",
+        "tests/unit/contract-generation.test.ts",
+        "tests/unit/legal-parity.test.ts",
+        "legal-package/document-inventory.json",
+        "legal-package/documents-data.json",
+        "legal-package/documents/ancillary-tax-permit-maintenance-rental-terms.html",
+        "legal-package/documents/business-training-acknowledgment.html",
+        "legal-package/documents/cargo-property-damage-chargeback-packet.html",
+        "legal-package/documents/compensation-accessorial-addendum.html",
+        "legal-package/documents/contractor-equipment-financing-election-acknowledgment.html",
+        "legal-package/documents/downtime-repair-market-hardship-policy.html",
+        "legal-package/documents/driver-facing-total-cost-disclosure.html",
+        "legal-package/documents/equipment-default-cure-repossession-disposition-procedure.html",
+        "legal-package/documents/equipment-delivery-condition-report.html",
+        "legal-package/documents/equipment-financing-cost-payment-disclosure.html",
+        "legal-package/documents/equipment-group-tri-party-lease-consent.html",
+        "legal-package/documents/equipment-lease-part-376-addendum.html",
+        "legal-package/documents/equipment-purchase-agreement.html",
+        "legal-package/documents/equipment-purchase-financial-disclosure.html",
+        "legal-package/documents/equipment-return-checklist.html",
+        "legal-package/documents/equipment-schedule.html",
+        "legal-package/documents/final-settlement-statement.html",
+        "legal-package/documents/flatbed-equipment-inventory.html",
+        "legal-package/documents/fuel-card-toll-advance-agreement.html",
+        "legal-package/documents/gfs-service-documentation.html",
+        "legal-package/documents/ifta-administration-service-addendum.html",
+        "legal-package/documents/illinois-compliance-structural-addendum.html",
+        "legal-package/documents/independent-contractor-1099-onboarding-certification.html",
+        "legal-package/documents/independent-contractor-operating-agreement.html",
+        "legal-package/documents/indiana-relocation-evidence-artifact-set.html",
+        "legal-package/documents/indiana-relocation-governance-checklist.html",
+        "legal-package/documents/insurance-elections-certificates.html",
+        "legal-package/documents/internal-control-inventory.html",
+        "legal-package/documents/lease-purchase-agreement.html",
+        "legal-package/documents/maintenance-reserve-agreement.html",
+        "legal-package/documents/optional-services-election-disclosure.html",
+        "legal-package/documents/part-376-schedule-a-operating-cost-allocation.html",
+        "legal-package/documents/preventive-maintenance-schedule.html",
+        "legal-package/documents/related-party-disclosure-attachment.html",
+        "legal-package/documents/same-day-launch-readiness-checklist.html",
+        "legal-package/documents/security-escrow-agreement.html",
+        "legal-package/documents/security-interest-ucc-authorization.html",
+        "legal-package/documents/settlement-deduction-chargeback-authorization.html",
+        "legal-package/documents/settlement-dispute-form.html",
+        "legal-package/documents/startup-deferral-confirmation.html",
+        "legal-package/documents/supplemental-insurance-participation-disclosure.html",
+        "legal-package/documents/thirty-day-inspection-form.html",
+        "legal-package/documents/tire-reserve-agreement.html",
+        "legal-package/documents/title-transfer-bill-sale-lien-release.html",
+        "legal-package/documents/trailer-inspection-report.html",
+        "legal-package/documents/trailer-interchange-lease-addendum.html",
+        "legal-package/documents/trailer-program-selection-cost-disclosure.html",
+        "legal-package/documents/walk-away-lease-option-addendum.html",
+        "legal-package/documents/walk-away-voluntary-termination-notice.html",
+        "legal-package/phase11-legal-document-manifest.json",
+        "legal-package/redlines/business-training-acknowledgment.docx-text-redline.diff",
+        "legal-package/redlines/business-training-acknowledgment.html-redline.diff",
+        "legal-package/redlines/cargo-property-damage-chargeback-packet.docx-text-redline.diff",
+        "legal-package/redlines/cargo-property-damage-chargeback-packet.html-redline.diff",
+        "legal-package/redlines/compensation-accessorial-addendum.docx-text-redline.diff",
+        "legal-package/redlines/compensation-accessorial-addendum.html-redline.diff",
+        "legal-package/redlines/downtime-repair-market-hardship-policy.docx-text-redline.diff",
+        "legal-package/redlines/downtime-repair-market-hardship-policy.html-redline.diff",
+        "legal-package/redlines/driver-facing-total-cost-disclosure.docx-text-redline.diff",
+        "legal-package/redlines/driver-facing-total-cost-disclosure.html-redline.diff",
+        "legal-package/redlines/equipment-delivery-condition-report.docx-text-redline.diff",
+        "legal-package/redlines/equipment-delivery-condition-report.html-redline.diff",
+        "legal-package/redlines/equipment-group-tri-party-lease-consent.docx-text-redline.diff",
+        "legal-package/redlines/equipment-group-tri-party-lease-consent.html-redline.diff",
+        "legal-package/redlines/equipment-lease-part-376-addendum.docx-text-redline.diff",
+        "legal-package/redlines/equipment-lease-part-376-addendum.html-redline.diff",
+        "legal-package/redlines/equipment-purchase-financial-disclosure.docx-text-redline.diff",
+        "legal-package/redlines/equipment-purchase-financial-disclosure.html-redline.diff",
+        "legal-package/redlines/equipment-return-checklist.docx-text-redline.diff",
+        "legal-package/redlines/equipment-return-checklist.html-redline.diff",
+        "legal-package/redlines/equipment-schedule.docx-text-redline.diff",
+        "legal-package/redlines/equipment-schedule.html-redline.diff",
+        "legal-package/redlines/final-settlement-statement.docx-text-redline.diff",
+        "legal-package/redlines/final-settlement-statement.html-redline.diff",
+        "legal-package/redlines/flatbed-equipment-inventory.docx-text-redline.diff",
+        "legal-package/redlines/flatbed-equipment-inventory.html-redline.diff",
+        "legal-package/redlines/fuel-card-toll-advance-agreement.docx-text-redline.diff",
+        "legal-package/redlines/fuel-card-toll-advance-agreement.html-redline.diff",
+        "legal-package/redlines/illinois-compliance-structural-addendum.docx-text-redline.diff",
+        "legal-package/redlines/illinois-compliance-structural-addendum.html-redline.diff",
+        "legal-package/redlines/independent-contractor-1099-onboarding-certification.docx-text-redline.diff",
+        "legal-package/redlines/independent-contractor-1099-onboarding-certification.html-redline.diff",
+        "legal-package/redlines/independent-contractor-operating-agreement.docx-text-redline.diff",
+        "legal-package/redlines/independent-contractor-operating-agreement.html-redline.diff",
+        "legal-package/redlines/insurance-elections-certificates.docx-text-redline.diff",
+        "legal-package/redlines/insurance-elections-certificates.html-redline.diff",
+        "legal-package/redlines/lease-purchase-agreement.docx-text-redline.diff",
+        "legal-package/redlines/lease-purchase-agreement.html-redline.diff",
+        "legal-package/redlines/maintenance-reserve-agreement.docx-text-redline.diff",
+        "legal-package/redlines/maintenance-reserve-agreement.html-redline.diff",
+        "legal-package/redlines/part-376-schedule-a-operating-cost-allocation.docx-text-redline.diff",
+        "legal-package/redlines/part-376-schedule-a-operating-cost-allocation.html-redline.diff",
+        "legal-package/redlines/same-day-launch-readiness-checklist.docx-text-redline.diff",
+        "legal-package/redlines/same-day-launch-readiness-checklist.html-redline.diff",
+        "legal-package/redlines/security-escrow-agreement.docx-text-redline.diff",
+        "legal-package/redlines/security-escrow-agreement.html-redline.diff",
+        "legal-package/redlines/security-interest-ucc-authorization.docx-text-redline.diff",
+        "legal-package/redlines/security-interest-ucc-authorization.html-redline.diff",
+        "legal-package/redlines/settlement-deduction-chargeback-authorization.docx-text-redline.diff",
+        "legal-package/redlines/settlement-deduction-chargeback-authorization.html-redline.diff",
+        "legal-package/redlines/settlement-dispute-form.docx-text-redline.diff",
+        "legal-package/redlines/settlement-dispute-form.html-redline.diff",
+        "legal-package/redlines/tire-reserve-agreement.docx-text-redline.diff",
+        "legal-package/redlines/tire-reserve-agreement.html-redline.diff",
+        "legal-package/redlines/title-transfer-bill-sale-lien-release.docx-text-redline.diff",
+        "legal-package/redlines/title-transfer-bill-sale-lien-release.html-redline.diff",
+        "legal-package/redlines/trailer-interchange-lease-addendum.docx-text-redline.diff",
+        "legal-package/redlines/trailer-interchange-lease-addendum.html-redline.diff",
+        "legal-package/redlines/trailer-program-selection-cost-disclosure.docx-text-redline.diff",
+        "legal-package/redlines/trailer-program-selection-cost-disclosure.html-redline.diff",
+        "legal-package/redlines/walk-away-lease-option-addendum.docx-text-redline.diff",
+        "legal-package/redlines/walk-away-lease-option-addendum.html-redline.diff",
+        "legal-package/redlines/walk-away-voluntary-termination-notice.docx-text-redline.diff",
+        "legal-package/redlines/walk-away-voluntary-termination-notice.html-redline.diff"
+      ],
+      "indiana-relocation-not-used-illinois-permanent": [
+        "lib/actions/launch-gates.ts"
+      ],
+      "INDIANA_RELOCATION_NOT_USED": [
+        "lib/finance/engine.ts"
+      ],
+      "244 SQL migration files": [],
+      "runtime-dynamic exact reconciliation": [
+        "scripts/sync-migration-list.mjs"
+      ],
+      "never canonize a replacement handwritten static array": [
+        "scripts/sync-migration-list.mjs"
+      ],
+      "duplicate numeric IDs": [
+        "scripts/sync-migration-list.mjs"
+      ],
+      "documented legacy z-pair exceptions": [
+        "scripts/sync-migration-list.mjs"
+      ],
+      "pack candidateSha differs from externally supplied expected candidate SHA": [
+        "lib/integrated-validation-gate.ts"
+      ],
+      "authority designation artifact hash mismatch": [
+        "lib/integrated-validation-gate.ts"
+      ],
+      "Inventory submissions/PRs/migrations": [
+        "scripts/daily-report.mjs"
+      ],
+      "base+candidate SHA, dependency graph, migration replay, independent CI, blocker register": [
+        "scripts/daily-report.mjs"
+      ]
+    },
+    "docs": {
+      "77% contractor-owned trailer": [],
+      "77% standard trailer at $350": [],
+      "77% newer trailer at $400": [],
+      "70% trailer and tires included": [],
+      "A_OWNER": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+        "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "docs/runbooks/contractor-onboarding-offboarding.md"
+      ],
+      "B_STANDARD": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+        "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "docs/runbooks/contractor-onboarding-offboarding.md"
+      ],
+      "C_NEWER": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+        "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "docs/runbooks/contractor-onboarding-offboarding.md"
+      ],
+      "D_INCLUSIVE": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+        "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "docs/runbooks/contractor-onboarding-offboarding.md"
+      ],
+      "contractor_percent + gross_pool_percent = 100": [],
+      "synthetic-data Next.js/PostgreSQL modular monolith": [
+        "docs/ARCHITECTURE-CURRENT-STATE.md"
+      ],
+      "not a collection of independent microservices": [
+        "docs/ARCHITECTURE-CURRENT-STATE.md"
+      ],
+      "no live Datatruck API connection, write-back, production accounting integration, bank feed": [
+        "docs/ARCHITECTURE-CURRENT-STATE.md"
+      ],
+      "mockOnly: true": [
+        "docs/synthetic-data-governance-spec.md"
+      ],
+      "productionActivated: false": [
+        "docs/integration-vendor-evaluation-template.md",
+        "docs/synthetic-data-governance-spec.md"
+      ],
+      "productionWritebackEnabled: false": [
+        "docs/integration-vendor-evaluation-template.md"
+      ],
+      "externalRecordId": [
+        "docs/integration-vendor-evaluation-template.md"
+      ],
+      "revisionIdentifier": [
+        "docs/integration-vendor-evaluation-template.md"
+      ],
+      "payloadHash": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "failing closed": [],
+      "820 ILCS 405/212.1": [
+        "docs/PHASE10_LEGAL_PRIVACY_REGISTER.md",
+        "docs/PHASE11_LEGAL_RESEARCH_REGISTER.md",
+        "docs/counsel-decision-matrix-rr026.md"
+      ],
+      "illinois-compliance-structural-addendum": [
+        "docs/counsel-decision-matrix-rr026.md",
+        "docs/document-screen-traceability.md"
+      ],
+      "COUNSEL REVIEW REQUIRED": [
+        "docs/PHASE10_LEGAL_PRIVACY_REGISTER.md",
+        "docs/legal-amendment-governance-spec.md",
+        "docs/phase17-launch-spec.md"
+      ],
+      "NOT FOR SIGNATURE": [
+        "docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md"
+      ],
+      "indiana-relocation-not-used-illinois-permanent": [],
+      "INDIANA_RELOCATION_NOT_USED": [],
+      "244 SQL migration files": [
+        "docs/ARCHITECTURE-CURRENT-STATE.md"
+      ],
+      "runtime-dynamic exact reconciliation": [],
+      "never canonize a replacement handwritten static array": [],
+      "duplicate numeric IDs": [
+        "docs/ARCHITECTURE-CURRENT-STATE.md"
+      ],
+      "documented legacy z-pair exceptions": [],
+      "pack candidateSha differs from externally supplied expected candidate SHA": [],
+      "authority designation artifact hash mismatch": [],
+      "Inventory submissions/PRs/migrations": [],
+      "base+candidate SHA, dependency graph, migration replay, independent CI, blocker register": []
+    }
+  },
+  "cooccurrenceFiles": {
+    "implementation": {
+      "canonicalHybridAuthorityImplementation": [],
+      "canonicalDimensionSnapshotImplementation": [],
+      "independentThreeModelWorkerFixtureImplementation": [],
+      "baselineConsolidationExecutionImplementation": [],
+      "baselineReportingMachinerySurface": [
+        "scripts/daily-report.mjs"
+      ],
+      "legacyLpProgramVocabularySurface": [
+        "app/(authenticated)/contractors/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "lib/actions/lifecycle.ts",
+        "lib/contracts/document-selection.ts",
+        "lib/legal-workflow/fact-derivation.ts",
+        "lib/legal-workflow/rules-engine.ts",
+        "db/migrations/0001_foundation.sql",
+        "db/migrations/0041_settlement_freight_contract_reconciliation.sql",
+        "scripts/generate-phase11-legal-manifest.ts",
+        "scripts/seed.ts",
+        "scripts/simulate-lifecycle.ts",
+        "tests/unit/contract-generation.test.ts",
+        "tests/unit/database-foundation.test.ts",
+        "tests/unit/legal-fact-derivation.test.ts",
+        "tests/unit/legal-signature-fixture.ts",
+        "tests/unit/legal-workflow-rules.test.ts",
+        "legal-package/phase11-legal-document-manifest.json"
+      ],
+      "legacyFinanceProgramVocabularySurface": [
+        "app/api/finance/profitability-pdf/route.ts",
+        "lib/finance/engine.ts",
+        "scripts/simulate-lifecycle.ts",
+        "tests/unit/equipment-group.test.ts",
+        "tests/unit/financial-engine.test.ts",
+        "tests/unit/financial-reconciliation.test.ts",
+        "tests/unit/financial-scenario-lifecycle.test.ts",
+        "tests/unit/financial-scenarios.test.ts"
+      ],
+      "exactLegacyFinancialRegressionSurface": [
+        "tests/unit/financial-engine.test.ts"
+      ],
+      "integrationSourceEnvelopeSurface": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/csv.ts",
+        "lib/integrations/datatruck-import.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "integrationMockOnlyBoundarySurface": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "migrationDynamicValidationSurface": [
+        "scripts/sync-migration-list.mjs"
+      ],
+      "exactCandidateValidationSurface": [
+        "lib/integrated-validation-gate.ts"
+      ],
+      "illinoisLegalControlSurface": [
+        "legal-package/documents/illinois-compliance-structural-addendum.html",
+        "legal-package/documents/independent-contractor-operating-agreement.html",
+        "legal-package/documents/same-day-launch-readiness-checklist.html",
+        "legal-package/phase11-legal-document-manifest.json",
+        "legal-package/redlines/illinois-compliance-structural-addendum.docx-text-redline.diff",
+        "legal-package/redlines/illinois-compliance-structural-addendum.html-redline.diff",
+        "legal-package/redlines/independent-contractor-operating-agreement.docx-text-redline.diff",
+        "legal-package/redlines/independent-contractor-operating-agreement.html-redline.diff"
+      ],
+      "relocationNotUsedSurface": [
+        "lib/actions/launch-gates.ts",
+        "lib/finance/engine.ts"
+      ]
+    },
+    "docs": {
+      "docsHybridDomainDesign": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "docsCanonicalServiceCatalogDesign": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "docsImplementationPlanGates": [
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md"
+      ],
+      "docsVerificationMatrix": [
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md"
+      ],
+      "docsEngineInterfaceDesign": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "docsNoDuplicateSystemBoundary": [
+        "docs/ARCHITECTURE-CURRENT-STATE.md"
+      ]
+    }
+  },
+  "expectedSurfaces": {
+    "legacyLpRegressionSurfaces": [
+      {
+        "file": "lib/finance/engine.ts",
+        "exists": true,
+        "sha256": "0c3caad1974e992613388fcac0974fe18a854aa1858a14ede9702a94fb7d91c5",
+        "bytes": 42803,
+        "hits": {
+          "77% contractor-owned trailer": [
+            174
+          ],
+          "77% standard trailer at $350": [
+            175
+          ],
+          "77% newer trailer at $400": [
+            176
+          ],
+          "70% trailer and tires included": [
+            177
+          ],
+          "INDIANA_RELOCATION_NOT_USED": [
+            278,
+            294
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/financial-engine.test.ts",
+        "exists": true,
+        "sha256": "6641c21ec479694a32361e7e8748ac0cbdbd072f415a635ee70d6718e7b8ef5c",
+        "bytes": 10898,
+        "hits": {
+          "preserves canonical per-program profitability baselines": [
+            12
+          ],
+          "66483.85": [
+            14,
+            88,
+            103,
+            129
+          ],
+          "74283.85": [
+            15,
+            85,
+            149
+          ],
+          "76883.85": [
+            16
+          ],
+          "89083.85": [
+            17
+          ],
+          "gates Indiana relocation economics as not used": [
+            114
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0001_foundation.sql",
+        "exists": true,
+        "sha256": "a9125a3bbaa091dfcc4d717ca283ffc9bacb42cdf2279efa133d70bf44d486e1",
+        "bytes": 50244,
+        "hits": {
+          "create table program_options": [
+            224
+          ],
+          "code in ('A_OWNER','B_STANDARD','C_NEWER','D_INCLUSIVE')": [
+            228
+          ],
+          "check (contractor_percent + gross_pool_percent = 100)": [
+            239
+          ],
+          "business configuration terms are immutable": [
+            281
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "legal-package/documents/driver-facing-total-cost-disclosure.html",
+        "exists": true,
+        "sha256": "e659e2fae5f9cc09b4bc839684cd0cc3dbe78082f72fd20d4a644d46f9967819",
+        "bytes": 17011,
+        "hits": {
+          "A contractor-owned, no rent / B standard rental $350/week / C newer-model rental $400/week / D all-inclusive trailer program at 70% contractor share": [
+            3
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "legal-package/documents/part-376-schedule-a-operating-cost-allocation.html",
+        "exists": true,
+        "sha256": "3b76c2f4ee7d5f4f8d205fd80f10a6134c2729a09cb61a1a0a89f927c8b68f77",
+        "bytes": 12246,
+        "hits": {
+          "77% under Option A/B/C / 70% under Option D": [
+            3
+          ],
+          "49 CFR 376.12(g)": [
+            3
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/contracts/rendering.ts",
+        "exists": true,
+        "sha256": "1b72b4ecbcdc15e7efc3c3b160976a2f317879aab6c70f1b129825edac2d40c6",
+        "bytes": 37747,
+        "hits": {
+          "compensation.selected_program_percent": [
+            154
+          ],
+          "program.selected_option": [
+            155
+          ],
+          "Governing law input": [
+            74,
+            262
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "illinoisLegalAndRelocationSurfaces": [
+      {
+        "file": "legal-package/documents/illinois-compliance-structural-addendum.html",
+        "exists": true,
+        "sha256": "a102f1219bafe0377fa83036731f41b83d3fa64bd7f20085858494dc2b9f0f7b",
+        "bytes": 16791,
+        "hits": {
+          "820 ILCS 405/212.1": [
+            3
+          ],
+          "COUNSEL REVIEW REQUIRED": [
+            3
+          ],
+          "NOT FOR SIGNATURE": [
+            3
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "legal-package/document-inventory.json",
+        "exists": true,
+        "sha256": "1b04b7c9b218821d843c4c7b0a7746322b2c41610f1896a519316e913b4f06e8",
+        "bytes": 67856,
+        "hits": {
+          "illinois-compliance-structural-addendum": [
+            23,
+            650,
+            654,
+            655
+          ],
+          "Illinois Compliance and Structural Addendum": [
+            651
+          ],
+          "COUNSEL REVIEW REQUIRED": [
+            15,
+            45,
+            76,
+            105,
+            134,
+            159,
+            182,
+            205
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/PHASE11_LEGAL_RESEARCH_REGISTER.md",
+        "exists": true,
+        "sha256": "48b0e9c50be545dc7745256defba57ca89a3845e6936a8c6c9d517f271ee0f4b",
+        "bytes": 14873,
+        "hits": {
+          "Illinois Secretary of State ELT program": [
+            41
+          ],
+          "820 ILCS 405/212.1": [
+            38,
+            53
+          ],
+          "Worker classification under Illinois and Indiana law": [
+            61
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/actions/supplemental.ts",
+        "exists": true,
+        "sha256": "c7e9325b4c060c84969dfc6a9f071cefc40fb2d2a2979dfec15b68323e4653a0",
+        "bytes": 8294,
+        "hits": {
+          "relocation-not-used-illinois-permanent": [
+            86
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/actions/launch-gates.ts",
+        "exists": true,
+        "sha256": "70f01a6000c3ece47645525418201cdff7b9a6bf332d5f9a670e99800989e436",
+        "bytes": 6409,
+        "hits": {
+          "indiana-relocation-not-used-illinois-permanent": [
+            40
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "integrationAndMonolithBoundarySurfaces": [
+      {
+        "file": "docs/ARCHITECTURE-CURRENT-STATE.md",
+        "exists": true,
+        "sha256": "4dbce0c84a2c376e0568241edb085b5a2fcc78c54f1e2a7882add60c69a639e7",
+        "bytes": 29410,
+        "hits": {
+          "synthetic-data Next.js/PostgreSQL modular monolith": [
+            9
+          ],
+          "not a collection of independent microservices": [
+            9
+          ],
+          "no live Datatruck API connection, write-back, production accounting integration, bank feed": [
+            247
+          ],
+          "244 SQL migration files": [
+            30
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/contracts.ts",
+        "exists": true,
+        "sha256": "0605ba6f3deae9f8add3f06cda1551139b41b343c6a95622e158430c626d1181",
+        "bytes": 8926,
+        "hits": {
+          "IntegrationRecordEnvelope": [
+            21,
+            69,
+            196,
+            200
+          ],
+          "externalRecordId": [
+            23,
+            98,
+            99,
+            100,
+            101,
+            102,
+            104,
+            112
+          ],
+          "revisionIdentifier": [
+            24,
+            117,
+            126,
+            135,
+            203
+          ],
+          "payloadHash": [
+            27,
+            196,
+            197,
+            203
+          ],
+          "mockOnly": [
+            13
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/csv.ts",
+        "exists": true,
+        "sha256": "84a3c43c5666260347b66bc02c1d8f1c8cddb03eded5af71d0048f92d0588515",
+        "bytes": 6837,
+        "hits": {
+          "integrationIdentityKey": [
+            5
+          ],
+          "payloadHash": [
+            104
+          ],
+          "controlTotals": [
+            109
+          ],
+          "failing closed": [
+            80
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/mock-providers.ts",
+        "exists": true,
+        "sha256": "cf2e2375dc5c76bd3e10657ffc42c08cde651d9a555a7cc4b3d7d6143d049385",
+        "bytes": 51110,
+        "hits": {
+          "mockOnly: true": [
+            37,
+            48,
+            59,
+            70,
+            81,
+            92,
+            103
+          ],
+          "productionActivated: false": [
+            38,
+            49,
+            60,
+            71,
+            82,
+            93,
+            104
+          ],
+          "productionWritebackEnabled: false": [
+            39,
+            50,
+            61,
+            72,
+            83,
+            94,
+            105
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "baselineValidationMachinerySurfaces": [
+      {
+        "file": "scripts/daily-report.mjs",
+        "exists": true,
+        "sha256": "0db8f04ae2c05292ec73a024a338f88e0143cf0375877f95679b936687412ac2",
+        "bytes": 16807,
+        "hits": {
+          "Inventory submissions/PRs/migrations": [
+            48
+          ],
+          "base+candidate SHA, dependency graph, migration replay, independent CI, blocker register": [
+            48
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "scripts/sync-migration-list.mjs",
+        "exists": true,
+        "sha256": "897617f0858eb600c96f61bfa88b17d4753b4a8aaf1638e57c4cacad07b7555e",
+        "bytes": 9787,
+        "hits": {
+          "never canonize a replacement handwritten static array": [
+            4
+          ],
+          "runtime-dynamic exact reconciliation": [
+            3
+          ],
+          "duplicate numeric IDs": [
+            10
+          ],
+          "documented legacy z-pair exceptions": [
+            11
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/database-foundation.test.ts",
+        "exists": true,
+        "sha256": "f46d79b9ab20449851227d4f8463b69129fd1d7d109b9f73e0346912cf90d2bc",
+        "bytes": 69874,
+        "hits": {
+          "readdirSync('db/migrations')": [
+            62
+          ],
+          ".filter((file) => file.endsWith('.sql')).sort()": [
+            62
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrated-validation-gate.ts",
+        "exists": true,
+        "sha256": "74144f1c85f23a873add32f157c9e12f4cd501cfc95bf62e6b757d0ee889722a",
+        "bytes": 35582,
+        "hits": {
+          "pack candidateSha differs from externally supplied expected candidate SHA": [
+            185
+          ],
+          "pack candidateTreeHash differs from externally supplied expected candidate tree hash": [
+            193
+          ],
+          "authority designation artifact hash mismatch": [
+            238
+          ],
+          "independent recomputation": [
+            229,
+            234,
+            258
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integrated-validation-gate.test.ts",
+        "exists": true,
+        "sha256": "f5ee2dbc004f57ebd7d85ff854b3a442bc013f16cc214a75b8983a766c28aacb",
+        "bytes": 30073,
+        "hits": {
+          "positive control: fully valid pack evaluates pass with zero findings": [
+            128
+          ],
+          "negative: probe executed at wrong candidate SHA fails closed": [
+            135
+          ],
+          "negative: externally expected candidate SHA mismatch fails closed": [
+            422
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "hybridDesignOnlySurfaces": [
+      {
+        "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "exists": true,
+        "sha256": "8c02fd3a9111f659699dabbb2734e47ed76103ec7f74b927d0e3758026a5d69f",
+        "bytes": 28844,
+        "hits": {
+          "Binding posture:** design-only": [
+            6
+          ],
+          "lease_purchase": [
+            35,
+            145,
+            367
+          ],
+          "managed_owner_operator": [
+            36,
+            146,
+            292,
+            368
+          ],
+          "company_fleet": [
+            37,
+            147,
+            257,
+            293
+          ],
+          "observed_1099": [
+            39,
+            196,
+            246,
+            371
+          ],
+          "No global 1099 default": [
+            68
+          ],
+          "W-2 percentage pay is wages": [
+            69
+          ],
+          "Connect/Data Fabric": [
+            393
+          ],
+          "Truth/Financial": [
+            397
+          ],
+          "Outcome/Value Ledger": [
+            409
+          ],
+          "Decision/AI": [
+            413
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+        "exists": true,
+        "sha256": "5f0805e5f499bce05e965966aed1b096b812d7e07fd0c650d29bfd27ba24ae05",
+        "bytes": 18266,
+        "hits": {
+          "this plan authorizes no implementation by itself": [
+            7
+          ],
+          "Decision gate before code": [
+            19
+          ],
+          "W-2 pay routed into contractor settlement": [
+            222
+          ],
+          "Two-tenant identical-external-ID test": [
+            228
+          ],
+          "Effective-dated split": [
+            232
+          ],
+          "Legacy LP regression": [
+            203,
+            227
+          ],
+          "G1 exit cannot be claimed": [
+            207
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "summary": {
+    "implementationAcceptanceLiteralTotalHits": 7,
+    "docsAcceptanceLiteralTotalHits": 24,
+    "implementationAdjacentLiteralTotalHits": 419,
+    "docsAdjacentLiteralTotalHits": 41,
+    "missingExpectedSurfaceNeedleCount": 0,
+    "missingExpectedSurfaceNeedles": [],
+    "implementationCanonicalHybridAuthorityImplementationCount": 0,
+    "implementationCanonicalDimensionSnapshotImplementationCount": 0,
+    "implementationIndependentThreeModelWorkerFixtureImplementationCount": 0,
+    "implementationBaselineConsolidationExecutionImplementationCount": 0,
+    "implementationBaselineReportingMachinerySurfaceCount": 1,
+    "implementationLegacyLpProgramVocabularySurfaceCount": 17,
+    "implementationLegacyFinanceProgramVocabularySurfaceCount": 8,
+    "implementationExactLegacyFinancialRegressionSurfaceCount": 1,
+    "implementationIntegrationSourceEnvelopeSurfaceCount": 5,
+    "implementationIntegrationMockOnlyBoundarySurfaceCount": 3,
+    "implementationMigrationDynamicValidationSurfaceCount": 1,
+    "implementationExactCandidateValidationSurfaceCount": 1,
+    "implementationIllinoisLegalControlSurfaceCount": 8,
+    "implementationRelocationNotUsedSurfaceCount": 2,
+    "docsHybridDomainDesignCount": 1,
+    "docsCanonicalServiceCatalogDesignCount": 1,
+    "docsImplementationPlanGatesCount": 1,
+    "docsVerificationMatrixCount": 1,
+    "docsEngineInterfaceDesignCount": 1,
+    "docsNoDuplicateSystemBoundaryCount": 1
+  },
+  "pass": true
+}
