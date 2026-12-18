@@ -1,14 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-18T10:16:21.459Z)
+# SWARM BOT early warnings — current (2026-12-18T10:21:31.488Z)
 
 Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-18T09:55:37.000Z |
-| warning | cto | idle | 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T09:46:21.000Z |
-| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-18T09:55:57.000Z |
-| warning | noe | idle | 48m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T09:27:43.000Z |
-| warning | pluto | idle | 49m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-18T10:00:44.000Z |
+| warning | cto | idle | 35m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T09:46:21.000Z |
+| warning | dana | idle | 20m | silk-field | — | 2026-12-18T10:00:40.000Z |
+| warning | noe | idle | 53m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T09:27:43.000Z |
+| warning | pluto | idle | 54m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state
