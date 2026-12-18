@@ -1066,3 +1066,10 @@
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-18T10:00:40.000Z; assignment: unknown
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-18T10:26:49.082Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T10:06:45.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-18T10:04:40.000Z; assignment: Independent wave verification; note stale heavy-green caveat
