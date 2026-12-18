@@ -1,0 +1,22 @@
+diff --git a/lib/rc-g24-uat-rollup.ts b/lib/rc-g24-uat-rollup.ts
+index 3bef4fea..16efd10d 100644
+--- a/lib/rc-g24-uat-rollup.ts
++++ b/lib/rc-g24-uat-rollup.ts
+@@ -333,17 +333,6 @@ export const EG_REQUIRED_ASSERTION_KEYS: readonly string[] = Object.freeze([
+   'evidence_artifact_present'
+ ]);
+ 
+-// EG gates whose consequential mutation class requires a UAT-G14 cross-reference.
+-export const G14_CROSS_REFERENCE_EFFECTS: readonly string[] = Object.freeze([
+-  'contract_execution',
+-  'contractor_activation',
+-  'equipment_assignment_activation',
+-  'settlement_posting',
+-  'settlement_deduction',
+-  'ancillary_authorization',
+-  'title_transfer'
+-]);
+-
+ // ---------- main validator ----------
+ 
+ interface ValidationState {

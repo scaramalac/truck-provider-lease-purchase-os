@@ -448,3 +448,7 @@ Each symbol has exactly one repository-wide occurrence at pin — the declaratio
 ## INVENTORY RECONCILIATION CORRECTION (2026-12-18T16:00Z) — read before batch planning
 
 See `inventory-reconciliation-and-applicability-reverification-2026-12-18.md`. CR-DC-012/013/014/015 duplicate removals already staged as CR-DC-001/002/003/006 (root cause: missing cross-check against this inventory; process correction adopted). Canonical IDs for batch planning: **CR-DC-012, CR-DC-013, CR-DC-014, CR-DC-015** (pin-exact provenance); CR-DC-001/002 are byte-identical aliases; CR-DC-003/006 are superseded pre-batch generations. Unique active candidates: **14** (004, 005, 007R, 008, 009–018 inclusive). All target blobs byte-identical pin-vs-origin at `cae7e6be`; all canonical patches pass `git apply --check` at origin.
+
+## CR-DC-019 — remove dead `G14_CROSS_REFERENCE_EFFECTS` constant (staged 2026-12-18, certification-machinery)
+
+Patch: `cr-dc-019-remove-dead-g14-cross-reference-effects-constant.patch` — sha256 `492f2b13…`. Validation: `dead-code-crdc019-validation-2026-12-18.md`. Unblocked by Code Health's signal-resolution artifact (canon relocation without cleanup; superseded predecessor of the schema-pinned canon JSON; dual-authority drift hazard while both exist). Validated: apply/reverse exact at pin, composition-compatible with CR-DC-018 (same file, non-overlapping regions), tsc exit 0 empty, ESLint exit 0 empty. Controlled validation-infrastructure batch channel only. Unique active candidates now: **15**.
