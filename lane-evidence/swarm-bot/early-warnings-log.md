@@ -1291,3 +1291,9 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-18T13:01:15.000Z; assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-18T13:01:42.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-18T13:28:01.300Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
