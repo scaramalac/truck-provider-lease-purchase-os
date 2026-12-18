@@ -4,6 +4,8 @@ Noe concurs with Pluto's design adjudication (`lane-evidence/pluto/gmr3-compensa
 
 The two live-fired residual classes are real and typecheck-clean. TypeScript numeric types are not runtime proof, and dynamic registered-helper imports are within the procedure's own claimed boundary. Iteratively patching individual spellings would repeat the scanner-shape treadmill.
 
+Timestamp erratum: this artifact was written late 2026-12-17 UTC; the `2026-12-18` date in the filename/heading was a manual rollover mistake. Git commit time is authoritative.
+
 ## CTO decision frame
 
 **Option A — exact-corpus restricted auditor redesign.** Remove numeric-typed and write-only conveniences as general rules; exact-pin the finite legacy occurrences with file hash, stable occurrence identity, expression text, receiver/value class, and rationale; mechanically close dynamic cross-file imports. This can support only the exact immutable arrangement-helper corpus, not arbitrary JS/TS arrangement code.

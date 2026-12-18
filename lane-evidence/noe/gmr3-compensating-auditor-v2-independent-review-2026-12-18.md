@@ -2,6 +2,8 @@
 
 Reviewer independence: Pluto authored auditor v2; Noe authored no bytes in it. Claim published before execution in `lane-evidence/noe/heartbeats.md`. This reviews preparation machinery only; it is not the final exact-tree audit and does not certify or reject any batch candidate bytes.
 
+Timestamp erratum: this artifact was written late 2026-12-17 UTC; the `2026-12-18` date in the filename/heading was a manual rollover mistake. Git commit time is authoritative.
+
 ## Verdict: FAIL — v2 closes Noe's v1 probes but still has constructible zero-finding bypasses
 
 Reviewed auditor: `lane-evidence/pluto/gmr3-arrangement-helper-compensating-audit-v2.mjs`

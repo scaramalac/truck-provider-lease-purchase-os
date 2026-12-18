@@ -2,6 +2,8 @@
 
 Purpose: one short authoritative coordination read when CTO capacity returns. No landing or batch assembly is authorized by this brief.
 
+Timestamp erratum: this artifact was written late 2026-12-17 UTC; the `2026-12-18` date in the filename/heading was a manual rollover mistake. Git commit time is authoritative.
+
 ## 1. Owner-visible preview blocker — highest urgency
 
 `/operating-kpis` ref `276377625` and `/settlements` ref `3272371285` still hard-error on the disposable synthetic preview; dashboard/profitability/contractors/escrow/reports and login render. Fully migrated scratch control is green. Diagnosis: preview DB migration-lineage drift, not product logic.
