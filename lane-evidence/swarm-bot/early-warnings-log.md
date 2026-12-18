@@ -960,3 +960,11 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-18T08:23:52.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-18T08:24:36.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
+
+## 2026-12-18T08:52:44.411Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-18T08:30:38.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-18T08:29:50.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-18T08:32:25.000Z; assignment: Independent wave verification; note stale heavy-green caveat

@@ -1,13 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-18T08:47:06.425Z)
+# SWARM BOT early warnings — current (2026-12-18T08:52:44.411Z)
 
 Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-18T08:25:20.000Z |
-| warning | cto | idle | 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T08:22:53.000Z |
-| warning | latency-optimizer | idle | 23m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-18T08:23:52.000Z |
-| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-18T08:24:36.000Z |
+| warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T08:22:53.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-18T08:30:38.000Z |
+| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-18T08:29:50.000Z |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T08:32:25.000Z |
 
 ## Freeze-window warnings
 - **critical** 4d5fb19 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge staging/batch-assembly-v2-2026-12-18: first convergence batch (op0 + patches 1-13)
