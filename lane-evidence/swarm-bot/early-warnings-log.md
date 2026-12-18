@@ -1727,3 +1727,10 @@
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-18T19:52:11.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-18T20:20:31.921Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-18T19:58:44.000Z; assignment: Merge-train regression watch
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-18T19:57:58.000Z; assignment: Independent wave verification; note stale heavy-green caveat
