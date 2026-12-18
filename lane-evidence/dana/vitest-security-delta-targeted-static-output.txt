@@ -1,0 +1,61 @@
+$ npx vitest run tests/unit/request-system-credential-inventory.test.ts -t selected-static-request-credential-tests
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 13 skipped (18)
+   Start at  11:14:42
+   Duration  48.13s (import 54%, tests 30%, transform 15%, worker 1%)
+
+inventory_vitest_rc=0
+
+$ npx vitest run tests/unit/auth-security.test.ts -t selected-pure-static-auth-tests
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ❯ tests/unit/auth-security.test.ts (17 tests | 1 failed | 10 skipped) 404ms
+   ❯ authentication and authorization controls (17)
+     × encrypts MFA secrets reversibly without storing plaintext shape 273ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > encrypts MFA secrets reversibly without storing plaintext shape
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ encryptionKey lib/crypto.ts:17:45
+ ❯ encryptSecret lib/crypto.ts:22:55
+ ❯ tests/unit/auth-security.test.ts:70:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 10 skipped (17)
+   Start at  11:17:16
+   Duration  10.65s (import 84%, transform 7%, tests 6%, worker 3%)
+
+auth_vitest_rc=1

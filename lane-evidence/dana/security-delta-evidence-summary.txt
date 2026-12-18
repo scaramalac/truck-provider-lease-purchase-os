@@ -1,0 +1,39 @@
+lane-evidence/dana/probe-co20-security-traceability-delta-positive-output.json {"pass": true, "groupsPassed": 6, "groupCount": 6, "controlsPassed": 89, "controlCount": 89}
+lane-evidence/dana/probe-co20-security-traceability-delta-static-output.json {"pass": true, "implementationFileCount": 676, "productFileCount": 483, "docsFileCount": 93, "missingExpectedSurfaceNeedleCount": 0, "productionImplementationHitCount": 0, "expiryInvocationCountOutsideDefinitionAndTests": 0}
+
+lane-evidence/dana/vitest-security-delta-targeted-static-output.txt
+ Test Files  1 passed (1)
+      Tests  5 passed | 13 skipped (18)
+inventory_vitest_rc=0
+
+lane-evidence/dana/vitest-security-delta-auth-pure-synthetic-env-output.txt
+ Test Files  1 passed (1)
+      Tests  7 passed | 10 skipped (17)
+auth_vitest_rc=0
+
+lane-evidence/dana/vitest-security-delta-pure-output.txt
+ Test Files  1 failed | 2 passed (3)
+      Tests  12 failed | 17 passed | 4 skipped (33)
+vitest_rc=1
+note: the 12 failures are all Windows/shim subprocess TestTimeoutError results in phase13-environment-validation, not product assertion failures; the file is host-inconclusive for those cases.
+
+lane-evidence/dana/vitest-security-delta-db-attempt-output.txt
+ Test Files  15 failed (15)
+      Tests  87 failed | 15 passed | 12 todo (114)
+vitest_rc=1
+note: DB failures are environmental before assertions because DATABASE_URL, AUTH_SECRET, and MIGRATION_DATABASE_URL are absent; result is INCONCLUSIVE, not a product failure.
+
+lane-evidence/dana/typecheck-security-delta-output.txt
+typecheck_rc=0
+
+lane-evidence/dana/validate-migration-list-security-delta-output.txt
+sync-migration-list: dynamic reconciliation conformant (244 migrations)
+sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+validate_migration_list_rc=0
+
+lane-evidence/dana/validate-integration-contracts-security-delta-output.txt
+validate_integration_contracts_rc=0
+
+lane-evidence/dana/validate-phase12-security-delta-output.txt
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+validate_phase12_rc=0
