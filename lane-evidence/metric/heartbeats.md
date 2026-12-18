@@ -70,3 +70,4 @@
 - 14:06Z emitter v6 final re-review FAIL — V6-F1 Windows env-case accident; binding host-migration decision input now open: Linux option under consideration. Run-2 remains blocked. No metric routing. Lane idle-correct.
 - 14:28Z Linux pivot RULED (Windows class closed by invariant) but feasibility BLOCKED — cloud session billing limit, owner escalation in flight. POSIX hardening precedes verification per NOE sequencing. No metric routing. Lane idle-correct.
 - 14:51Z Linux feasibility MACHINE-WITNESSED at exact pin — build+serve+db chain green on Linux, zero-cost host available; posix PD-1..3 hardening verified. Migration path de-risked. No metric routing. Lane idle-correct.
+- 15:13Z CTO ruling: security-reviewer assigned binding run-2 OPERATOR — fastest warm host, independence cost absorbed by deep verification layer, backfill doctrine mandatory. Self-executing sequence armed. No metric routing. Lane idle-correct.
