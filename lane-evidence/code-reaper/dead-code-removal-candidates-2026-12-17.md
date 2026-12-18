@@ -373,3 +373,20 @@ Deadness was independently classified by Code Health (`85006565`) and mechanical
 Bounded validation actually executed at exact post-pin canonical-LF bytes: forward/reverse apply OK; patched/restored target bytes exact; normal typecheck exit 0 with empty output; focused ESLint exit 0 with empty output; tsx module-import smoke exit 0 with only the live sibling fixture exported among fixture functions. This is lane-level next-batch evidence only, not binding/certification evidence. DB-backed tests, full unit/e2e tests, build, migration validation, scanner execution, binding-run steps, and UAT were not executed or claimed.
 
 Because the target is a private test-helper module and the removed function is unreferenced, CR-DC-011 is lower production risk than product-surface candidates, but it remains a staged patch only and requires normal controlled-batch review.
+
+## Tranche 8 addendum — CR-DC-012 dead validation-date ordering helper (2026-12-18T12:15Z)
+
+Patch: `cr-dc-012-remove-dead-isoDatesOrdered-validation-helper.patch`
+SHA-256: `a978ff969ab62602d787508bf8dbb424d065e7eed578283928915e942605d005`
+Exact validation base: `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810`
+Validation report: `dead-code-crdc012-validation-2026-12-18.md`, sha256 `630868db5622df8b3e09ed4f3dc8a04a0487d9eaae71552e3b344563e2bfde76`
+
+Removes one zero-reference exported helper from `lib/validation-guards.ts`:
+
+- `isoDatesOrdered`
+
+Deadness was independently classified by Code Health (`85006565`) and mechanically reproduced by Code Reaper at current origin: exactly one repository-wide word-boundary occurrence exists, the export declaration. All live validation guards and all module consumers remain unchanged.
+
+Bounded validation actually executed at exact post-pin canonical-LF bytes: forward/reverse apply OK; patched/restored target bytes exact; normal typecheck exit 0 with empty output; focused ESLint exit 0 with empty output; tsx module-import smoke exit 0 with expected live exports and pure-guard boolean checks. This is lane-level next-batch evidence only, not binding/certification evidence. DB-backed validation-guard action tests, full unit/e2e tests, build, migration validation, scanner execution, binding-run steps, and UAT were not executed or claimed.
+
+Because the target is production validation-library surface, CR-DC-012 requires validation-owner review through the future controlled batch channel even though the removed symbol is unreferenced. It remains a staged patch only.
