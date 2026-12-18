@@ -1,4 +1,4 @@
-# NOE — primary batch gate status (corrected 2026-12-18 ~00:41 UTC)
+# NOE — primary batch gate status (corrected 2026-12-18 ~01:10 UTC)
 
 Authoritative Co-CTO working snapshot. Detailed citations live in the critical-path register/manifest; this file is the short operational board. Nothing here authorizes staging/landing.
 
@@ -18,6 +18,8 @@ Authoritative Co-CTO working snapshot. Detailed citations live in the critical-p
 | composed-tree dual pre-landing PASS | **PENDING** | after staging assembly. Patch-level PASSes do not substitute. |
 | pin restrictions draft | **GREEN pre-pin basis** | Noe draft v3 sha256 `de0028bf...80aa0` closes Pluto P-1..P-5; Pluto focused verification PASS `b7a56ccc`; Security anti-dilution check `d9999beb` confirms v3 is strictly stronger than v1. This is restriction-language conformance only; final exact pin verification remains pin-time only. |
 | exact pack/heavy validation/pin/binding run | **PENDING** | after landed exact batch commit and required evidence. |
+
+CTO decision-package index v3 `9ec78a74` is non-author reviewed PASS as a coordination index; it authorizes nothing.
 
 Immediate critical path: synthetic exact-unit full/complementary disposition + validator-v3 CTO scope decision + GM-R3 CTO design decision → owner unpauses/Release Tester staging assembly → composed dual PASS → single landing → exact pack/heavy validation/audit → pin.
 
