@@ -1,0 +1,41 @@
+PASS FM-C1: journal refuses operator entry of certification-shaping keys
+PASS FM-C2: journal refuses re-entry of an immutable key — facts never edited
+PASS FM-C3: journal refuses overwrite of an existing journal file at init
+PASS FM-C4: journal verify detects retroactive entry mutation (hash chain break)
+PASS FM-C5: journal refuses malformed RFC3339 timestamps
+PASS FM-C6: producer refuses when journal pin does not match --pin (FM-R1)
+PASS FM-C7: producer refuses v1 flat journals — schema gate
+PASS FM-C8: producer refuses mutated journal (hash chain verified before use)
+PASS FM-C9: producer refuses missing machine witnesses for certification facts (FM-R2)
+PASS FM-C10: producer refuses a non-empty output directory — never overwrites or merges (FM-R3/R4)
+PASS FM-C11: producer refuses when psql executable is not explicitly configured (FM-R5)
+PASS FM-C12: journal refuses operator entry of scans.* — certification-forgery channel closed (FM-V1)
+PASS FM-C13: journal refuses prototype-pollution key segments unconditionally (FM-V2)
+PASS FM-C14: producer refuses scans entries that are not machine-witnessed (FM-V1 producer gate)
+PASS FM-C15: producer refuses prototype-pollution keys even in chain-valid hand-crafted journals (FM-V2 defense in depth)
+PASS FM-C16: producer refuses checkout-clean witness bound to a different commit (FM-V3)
+PASS FM-C17: producer refuses fabrication-class timestamps — predating journal creation (FM-V4)
+PASS FM-C18: producer refuses fabrication-class future timestamps (FM-V4)
+PASS FM-C19: producer refuses scalar/artifact divergence — hash-equal but meaning-divergent (OBS-1)
+PASS FM-C20: producer refuses checkout witness with MISSING headSha — presence mandatory (CI-FM-1)
+PASS FM-C21: producer detects createdAt header mutation — genesis-bound chain (CI-FM-2)
+PASS FM-C22: producer refuses when scan artifact is unresolvable — corroboration mandatory (CI-FM-3)
+PASS FM-C23: producer refuses non-canonical db name — pin+execution composition mandatory (TRIGGER 6.1)
+PASS FM-C24: producer refuses db name binding the wrong pin — cross-pin substitution impossible
+PASS FM-C25: producer refuses db runtag not derived from journal runUuid — execution identity binding (CI-CN-2)
+PASS FM-C26: producer refuses journal missing runUuid — single execution identity mandatory
+PASS FM-C27: producer refuses journal with no machine-witnessed harnessContract — unpinned evidence code fail-closed
+PASS FM-C28: producer refuses mid-run harness mutation — contract hash mismatch fails closed
+PASS FM-C29: producer refuses mid-run harness introduction — unpinned new file fails closed
+PASS FM-C30: producer refuses when no driver completions are machine-witnessed
+PASS FM-C31: producer refuses when no emitter uses are machine-witnessed
+PASS FM-C32: producer refuses journal missing the autocrlf machine witness — pin restriction is mandatory
+PASS FM-C33: CTO-A3: producer refuses journal recording both quarantine and destruction timestamp — contradictory lifecycle
+PASS FM-C34: CTO-A3: producer refuses destruction-path disposal missing the destruction timestamp — incomplete evidence
+PASS FM-C35: CTO-A3: valid quarantine journal passes disposal validation — omission-form construction carries no null path
+PASS FM-C36: WIT-F1: checkout-clean witness refuses to run without explicit --git — ambient PATH never trusted
+PASS FM-C37: WIT-F1: autocrlf-input and harness-contract witnesses also refuse ambient git
+PASS FM-C38: WIT-F1 static: zero ambient-PATH git invocations remain in journal source
+PASS FM-C39: WIT-F2/F3 static: checkout-clean witness enumerates exact dotenv-loadable absence independent of git ignore semantics
+
+39/39 controls pass
