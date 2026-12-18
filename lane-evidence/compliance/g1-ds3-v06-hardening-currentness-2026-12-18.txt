@@ -1,0 +1,103 @@
+Compliance G1 DS3/v0.6 canon-review currentness evidence — 2026-12-18 UTC
+reviewed integration head: 5400ea4f370a11e6d5f35e3ce4de51582bbde4d0
+origin head at final generation fetch: 5400ea4f370a11e6d5f35e3ce4de51582bbde4d0
+command: git rev-parse origin/devin/phase11-ancillary-election-consent
+exit=0
+
+local head before evidence commit: fa61f2af35325e783e0fe8abbd0c0a7fb1ebfec1
+command: git rev-parse HEAD
+exit=0
+
+candidate queue branch tip: ac0bea6cb38f024c696e3b8fcb89e691a817e84d
+command: git rev-parse ac0bea6cb38f024c696e3b8fcb89e691a817e84d
+exit=0
+
+candidate design commit: aba7d64af3818a9518c14f394ec67246756f113e
+command: git rev-parse aba7d64af3818a9518c14f394ec67246756f113e
+exit=0
+
+qa v0.6 review commit: da83933ea147361231fdc9a041f87f1fb401c793
+command: git rev-parse da83933ea147361231fdc9a041f87f1fb401c793
+exit=0
+
+freeze enforcement restoration commit: 2b46dc2f8212fe8522a9e17829ed988dc34cd705
+command: git rev-parse 2b46dc2f8212fe8522a9e17829ed988dc34cd705
+exit=0
+
+command: git log --oneline fa61f2af35325e783e0fe8abbd0c0a7fb1ebfec1..5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- lane-evidence
+exit=0
+stdout:
+5400ea4f release-tester: additive cure pack for pluto staging-v2 HOLD — all 5 items, zero staging mutation
+357bed8e NOE critical: RT CRLF artifact cannot cure hold
+66d0651f lane-evidence(avatar): staging v2 final review heartbeat
+575dcd30 lane-evidence(metric): heartbeat
+90c99f8c lane-evidence(ci-doctor): correct RT artifact corroboration scope
+12edffe5 docs(technical-writer): correct consent-withdrawal traceability semantics
+525968af lane-evidence(ci-doctor): expose CRLF mutation in RT Gate-C artifact
+fac20888 arsen heartbeat — staging v2 byte-verified, procedural gate watch
+4742984d lane-evidence(data-analyst): correct staging v2 decision-request status
+a859d712 lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T07:58:17.242Z
+7b79203f lane-evidence(data-analyst): additive staging v2 throughput and CO supplement
+8c1b7f25 CTO decision: RT cure or independent-output substitution
+f883d6df lane-evidence(pr-shepherd): track staging v2 gate-discipline state
+70415c46 lane-evidence(ci-doctor): propose batched evidence-size scan probes
+42c8d888 lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T07:53:05.213Z
+abb6d99c NOE correction: one potential PASS, dual gate blocked
+da83933e lane-evidence(qa-engineer): review G1 probe v0.6 machine consumability
+b97eeaab angel: trigger-1 v2 composition PASS + gate-discipline corroboration — PASS-count-zero correction endorsed
+
+command: git log --oneline fa61f2af35325e783e0fe8abbd0c0a7fb1ebfec1..5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- app lib db tests scripts docs/evidence legal-package package.json package-lock.json .github
+exit=0
+stdout:
+
+command: git merge-base --is-ancestor aba7d64af3818a9518c14f394ec67246756f113e 5400ea4f370a11e6d5f35e3ce4de51582bbde4d0
+exit=1
+stdout:
+
+command: git ls-tree -r --name-only 5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md docs/HYBRID_OPERATING_MODEL_ENTITY_CONTRACT.md docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md docs/HYBRID_OPERATING_MODEL_ACCEPTANCE_PROBE_CONTRACT.md docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md docs/HYBRID_OPERATING_MODEL_CONTROLLED_VOCABULARY_REGISTRY.json docs/HYBRID_OPERATING_MODEL_GOVERNANCE_POLICY_REGISTRY.json
+exit=0
+stdout:
+
+command: git diff --name-only 29767330fe834956428afd5abb8e68cc691c22fc..5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- app lib db tests scripts docs/evidence
+exit=0
+stdout:
+
+command: git diff --name-only 29767330fe834956428afd5abb8e68cc691c22fc..5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- app lib db tests scripts docs/evidence legal-package package.json package-lock.json .github
+exit=0
+stdout:
+
+command: git grep -l applicability_facts_sha256 5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- lib tests db
+exit=1
+stdout:
+
+command: git grep -l transaction_completion_facts_sha256 5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- lib tests db
+exit=1
+stdout:
+
+command: git grep -l ancillary_election_evidence_hashes 5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- lib tests db
+exit=1
+stdout:
+
+command: git grep -l canonical_economics_sha256 5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- lib tests db
+exit=1
+stdout:
+
+command: git grep -l walkaway_terms_sha256 5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- lib tests db
+exit=1
+stdout:
+
+command: git grep -l related_party_matrix_artifact_sha256 5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- lib tests db
+exit=1
+stdout:
+
+command: git grep -l financing_election_artifact_sha256 5400ea4f370a11e6d5f35e3ce4de51582bbde4d0 -- lib tests db
+exit=1
+stdout:
+
+legal-package manifest sha256 at pre-violation: f2fda3ee61aa767f9827ed52693c5c53258c428b0d6fe9e2e4caef1f5277ece3 bytes=264874
+
+legal-package manifest sha256 at reviewed-head: f2fda3ee61aa767f9827ed52693c5c53258c428b0d6fe9e2e4caef1f5277ece3 bytes=264874
+
+scan interpretation: lane-evidence canon from the prior compliance publication fa61f2af through the reviewed integration head was scanned for QA's exact G1 v0.6 machine-consumability review, staging v2 final-review/evidence-cure churn, CRLF evidence-artifact criticism, the CTO/NOE evidence-substitution decision request, Release Tester's additive cure pack, technical-writer's E-SIGN consent-withdrawal traceability truth repair, and related fleet/batch evidence. No artifact superseded the compliance two-track legal/canon mission or assigned a different compliance-specific deliverable. The reviewed G1 candidate remains absent from integration.
+product remediation posture: product-engineer remediation implementation bytes remain preserved in git history only after CTO freeze-violation enforcement/restoration. Exact snake_case manifest/artifact evidence keys are absent from the reviewed integration tree, so those bytes are not current controlled implementation state or Compliance closure evidence. They may only be considered through proper post-certification/relanding channels.
+legal-package posture: at the reviewed head the extended surface diff versus pre-violation 29767330 across app/lib/db/tests/scripts/docs-evidence/legal-package/package.json/package-lock.json/.github is empty and the reviewed legal-manifest hash equals the pre-violation hash. Legal redline/document regeneration remains prohibited pending Compliance verification and applicable legal/CTO authorization.
