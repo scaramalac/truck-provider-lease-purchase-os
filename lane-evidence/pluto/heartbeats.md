@@ -132,3 +132,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T04:12Z security-parallel-preview-stopgap-assessment status=complete verdict=useful-environmental-stopgap-not-canonical evidence=security-parallel-preview-stopgap-assessment-2026-12-18.md; partial scratch composition, render evidence sufficient only for owner visual inspection.
 
 - 2026-12-18T04:52Z security-livefire-scope-consistency status=complete verdict=supplementary-only-ambiguities-found evidence=security-livefire-artifacts-scope-consistency-review-2026-12-18.md; output binding/composition/actor-class limitations documented.
+
+- 2026-12-18T05:05Z security-rls-livefire-v2-review status=complete verdict=stronger-supplementary-scratch-evidence evidence=security-rls-livefire-v2-consistency-review-2026-12-18.md; narrow RLS findings mostly closed, ledger only narrowed.
