@@ -1,0 +1,76 @@
+{
+  "schema": "data-analyst/postpin-evidence-size-scan-observation/v1",
+  "generatedAtUtc": "2026-12-18T15:25Z",
+  "canonPin": "3186a525ff21ccd95d7478ec795effe96e1a4abf",
+  "scanner": {
+    "path": "scripts/evidence-artifact-size-scan.ts",
+    "sha256AtPin": "468e58ad1d842d1766a4ef672be3a734dc9a5fe801d43efa97234cbe9be74d2e",
+    "gitBlobSha1AtPin": "ea5e445aa258214e83fce5e5c0b2b383041f7923",
+    "lastScannerChangeCommit": "08f02b96",
+    "policyLimitBytes": 500000
+  },
+  "method": "exact-tree reproduction of scanner-relevant oversize evidence enumeration at the analysis pin: git ls-tree -r -l filtered to lane-evidence/ and docs/evidence/, scanner content-class/grandfathering semantics applied. Binary visual captures outside raw scan-output scope; exact grandfathered objects are exceptions.",
+  "currentState": "fail",
+  "findings": [
+    {
+      "file": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+      "sizeBytes": 570849,
+      "sha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+      "gitBlobSha1": "5405097a9f196936fdc5ef1429ee633db0c8e585",
+      "reason": "oversize-raw-evidence",
+      "contentClass": "text",
+      "grandfathered": false
+    },
+    {
+      "file": "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.json",
+      "sizeBytes": 11063882,
+      "sha256": "5c0d55cd8e3272b662a721a57996b49cc0cec038da5160ac892b30918aab3251",
+      "gitBlobSha1": "40cc19d7b7a173cc4fd037516dc6f842c08d573f",
+      "reason": "oversize-raw-evidence",
+      "contentClass": "text",
+      "grandfathered": false
+    },
+    {
+      "file": "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.md",
+      "sizeBytes": 896309,
+      "sha256": "b67222aabf7057eb815689c54a71e3bb4967a973286e8d3e198a2083a231e077",
+      "gitBlobSha1": "366b1a6b6f46eb96794576b3bd58e6e8ca2374f8",
+      "reason": "oversize-raw-evidence",
+      "contentClass": "text",
+      "grandfathered": false
+    },
+    {
+      "file": "lane-evidence/release-tester/api-evidence/runs-branch-page1.json",
+      "sizeBytes": 1552290,
+      "sha256": "e0c4e8ab4c6a8e34de5d054764d3bd56fd3b6487244421a118b37483bf10dbfa",
+      "gitBlobSha1": "83aee6e7ef7aac3f8eed8961910935455fc26d6c",
+      "reason": "oversize-raw-evidence",
+      "contentClass": "text",
+      "grandfathered": false
+    },
+    {
+      "file": "lane-evidence/release-tester/api-evidence/runs-branch-page2.json",
+      "sizeBytes": 1554176,
+      "sha256": "fe25fb502d6d7475957721300fb63215831909c11090bf1a775743ddfd686650",
+      "gitBlobSha1": "a6992ad8e452339cf1fcf94bf567b155dec3af2a",
+      "reason": "oversize-raw-evidence",
+      "contentClass": "text",
+      "grandfathered": false
+    },
+    {
+      "file": "lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json",
+      "sizeBytes": 1548391,
+      "sha256": "7e04e85f8777e72a6f64a9871150e5df5304fde5d04b07c5caadf1ace50be7d6",
+      "gitBlobSha1": "88dc83965a66c9296d6d10e661bc27b3cfc8606a",
+      "reason": "oversize-raw-evidence",
+      "contentClass": "text",
+      "grandfathered": false
+    }
+  ],
+  "excludedExamples": {
+    "grandfatheredDocsEvidence": "docs/evidence/gate-c-final-zero-count-scan.json exact sha256 dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5 is a pre-policy exception",
+    "binaryVisualEvidence": "PNG screenshots over 500000 bytes are inspected but outside raw scan-output policy when genuinely binary"
+  },
+  "interpretation": "the finding does not invalidate the exact certification pin by itself; it means current post-pin canon is scanner-red pending compaction/disposition. The object is hash-bound run-1 evidence, so mutation or deletion is an evidence-policy/CTO decision, not a Data Analyst action.",
+  "remediationEvidence": "ci-doctor compact schema v3 implementation patch has independent prelanding PASS but remains unlanded; the immutable run-1 object remains scanner-red pending governed landing plus object-level disposition."
+}
