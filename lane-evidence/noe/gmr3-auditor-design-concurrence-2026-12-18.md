@@ -4,7 +4,7 @@ Noe concurs with Pluto's design adjudication (`lane-evidence/pluto/gmr3-compensa
 
 The two live-fired residual classes are real and typecheck-clean. TypeScript numeric types are not runtime proof, and dynamic registered-helper imports are within the procedure's own claimed boundary. Iteratively patching individual spellings would repeat the scanner-shape treadmill.
 
-Timestamp erratum: this artifact was written late 2026-12-17 UTC; the `2026-12-18` date in the filename/heading was a manual rollover mistake. Git commit time is authoritative.
+Timestamp correction: an earlier erratum here was itself unnecessary; first canon commit `0c967c7d` was 2026-12-18T00:00:41Z, so the `2026-12-18` filename/heading is correct. Git commit time remains authoritative.
 
 ## CTO decision frame
 
