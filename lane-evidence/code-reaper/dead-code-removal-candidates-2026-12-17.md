@@ -426,3 +426,11 @@ Deadness was independently classified by Code Health (`85006565`) and mechanical
 Bounded validation actually executed at exact post-pin canonical-LF bytes: forward/reverse apply OK; patched/restored target bytes exact; normal typecheck exit 0 with empty output; focused ESLint exit 0 with empty output; tsx module-import smoke exit 0 with expected live exports present and removed export absent. This is lane-level next-batch evidence only, not binding/certification evidence. DB-backed contract-generation tests, full unit/e2e tests, build, legal-package validation, scanner execution, binding-run steps, and UAT were not executed or claimed.
 
 Because the target is legal/contract-generation surface, CR-DC-014 is high-review-sensitivity despite its small mechanical shape. It remains a staged patch only and requires explicit legal/contracts-owner review through the future controlled batch channel.
+
+## CR-DC-015 — remove dead dependencies `class-variance-authority` and `tailwind-merge` (staged 2026-12-18, low sensitivity)
+
+Patch: `cr-dc-015-remove-dead-deps-cva-tailwind-merge.patch` — SHA-256 `66e70bdd4a02f93ef5abd0f6dd1f75d6676e9bdb4998457d22caa882cff228d9`. Validation: `dead-code-crdc015-validation-2026-12-18.md`.
+
+Removes two zero-reference leaf dependencies from `package.json`/`package-lock.json` (26 deletions, no unrelated lockfile churn; mutation produced mechanically by npm, not hand-edited). Deadness evidence: zero textual references repository-wide outside the manifests, and zero transitive consumers — proven mechanically by the packages' complete disappearance from the npm-regenerated lockfile. `postcss` is explicitly contrasted as textually zero-reference but alive via the build-pipeline plugin host.
+
+Validation actually executed at exact pin bytes (canonical LF): forward/reverse apply exact, `git diff --check` exit 0, `tsc --noEmit` exit 0 empty output with patched manifests in place. Not executed/not claimed: `npm ci` clean-install verification (network-dependent; batch-time obligation), unit/e2e/DB tests, build, scanner execution, binding-run steps, UAT. Windows-host lane-level evidence only per `f464c08c`. Requires dependency/build-owner review through the controlled batch channel.
