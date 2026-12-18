@@ -1,0 +1,162 @@
+diff --git a/scripts/gate-c-parameter-matrix-scan.ts b/scripts/gate-c-parameter-matrix-scan.ts
+index 422757e7..7c5a9eec 100644
+--- a/scripts/gate-c-parameter-matrix-scan.ts
++++ b/scripts/gate-c-parameter-matrix-scan.ts
+@@ -163,6 +163,23 @@ const PROHIBITED_CAPABILITY_PROPERTIES = new Set([
+   'getOwnPropertyNames', 'getOwnPropertyDescriptor', 'getOwnPropertySymbols', 'defineProperty', 'defineProperties',
+ ]);
+ 
++// Module-evaluation capability specifiers (V7-F1 closure): reaching vm/Worker/child-process/module-
++// reacquisition capabilities through the module system needs no prohibited identifier at all.
++// Verified zero legitimate use in all 17 matrix-registered files — corpus node builtins are exactly
++// node:crypto and node:fs. Importing these specifiers statically or dynamically is prohibited wholesale.
++const PROHIBITED_MODULE_SPECIFIERS = new Set([
++  'node:vm', 'vm', 'node:worker_threads', 'worker_threads', 'node:child_process', 'child_process',
++  'node:cluster', 'cluster', 'node:module', 'module', 'node:process', 'node:v8', 'v8', 'node:inspector', 'inspector',
++]);
++// The process capability host (V7-F2 closure): getBuiltinModule/dlopen/binding/_linkedBinding are
++// capability-reacquisition channels and require no prohibited identifier. Verified zero `process` use
++// in all 17 matrix-registered files, so total prohibition is ergonomic-cost-free in scanned surfaces.
++const PROHIBITED_CAPABILITY_HOSTS = new Set(['process']);
++// Builtin constructors whose mutation/aliasing subverts freeze and syntactic reasoning (V7-F3 closure).
++// Aliasing (const O = Object) is the zero-surface interposition shape; assignment-tamper shapes are
++// closed separately by the assignment analysis and the total .prototype prohibition below.
++const BUILTIN_TAMPER_TARGETS = new Set(['Object', 'Array']);
++
+ export type ConstCorruptionScan = {
+   mutatedNames: Map<string, number[]>;
+   escapedNames: Map<string, number[]>;
+@@ -246,6 +263,48 @@ function scanConstCorruption(source: ts.SourceFile, exemptCallees: Set<string>):
+     if (ts.isIdentifier(node) && isValueReference(node) && PROHIBITED_CAPABILITY_IDENTIFIERS.has(node.text)) {
+       dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: `capability-${node.text}` });
+     }
++    // Module-evaluation closure, static position (V7-F1): importing vm/worker/child-process/module
++    // capabilities is prohibited regardless of import shape. `data:` specifiers are prohibited in
++    // every position — they are self-contained dynamic evaluation with zero module-system surface.
++    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
++      const spec = node.moduleSpecifier.text;
++      if (PROHIBITED_MODULE_SPECIFIERS.has(spec) || spec.startsWith('data:')) {
++        dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: `static-import-${spec.length > 24 ? spec.slice(0, 24) : spec}` });
++      }
++    }
++    // Module-evaluation closure, dynamic position (V7-F1): import() is permitted only with a literal
++    // first-party specifier (@/ or relative) — the exact shape of all three legitimate corpus uses
++    // (verified: escrow-permission-boundary, general-ledger-export, purchase-credit-rr061). Non-literal
++    // specifiers, node:/data:/absolute specifiers, and bare-package dynamic specifiers are prohibited.
++    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
++      const argument = node.arguments[0];
++      const legitimate = argument !== undefined && ts.isStringLiteral(argument)
++        && (argument.text.startsWith('@/') || argument.text.startsWith('./') || argument.text.startsWith('../'))
++        && !argument.text.startsWith('data:') && !argument.text.startsWith('node:');
++      if (!legitimate) {
++        dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'dynamic-import-nonfirstparty' });
++      }
++    }
++    // Process capability-host prohibition (V7-F2): total and position-independent; verified zero
++    // legitimate corpus use. Import-time acquisition is additionally closed by the specifier set above.
++    if (ts.isIdentifier(node) && isValueReference(node) && PROHIBITED_CAPABILITY_HOSTS.has(node.text)) {
++      dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: `capability-host-${node.text}` });
++    }
++    // Prototype-chain prohibition (V7-F3): any .prototype access — read or write — is prohibited in
++    // scanned surfaces. Verified zero legitimate corpus use. Prototype mutation of builtin constructors
++    // (Array.prototype.push = ...) is the canonical tamper channel and cannot be expressed without
++    // this access shape; legitimate method use never requires touching .prototype directly.
++    if (ts.isPropertyAccessExpression(node) && node.name.text === 'prototype') {
++      dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'prototype-access' });
++    }
++    // Builtin constructor aliasing prohibition (V7-F3): binding Object/Array to a local alias is the
++    // zero-surface interposition shape (const O = Object; O.freeze = ...) — the alias then mutates the
++    // builtin through ordinary property writes that no exact-identifier check can see. Direct uses of
++    // Object.entries/keys/values are unaffected because they never alias.
++    if (ts.isVariableDeclaration(node) && node.initializer && ts.isIdentifier(node.initializer)
++      && BUILTIN_TAMPER_TARGETS.has(node.initializer.text)) {
++      dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: `builtin-alias-${node.initializer.text}` });
++    }
+     // Destructuring acquisition closure: capability properties must not enter scope through binding
+     // patterns either — `const { constructor: F } = x` chains otherwise bypass every property-access
+     // and literal check with zero syntactic surface. Covers shorthand ({ constructor }) and renamed
+@@ -279,10 +338,11 @@ function scanConstCorruption(source: ts.SourceFile, exemptCallees: Set<string>):
+     if (ts.isElementAccessExpression(node) && ts.isStringLiteral(node.argumentExpression) && PROHIBITED_CAPABILITY_PROPERTIES.has(node.argumentExpression.text)) {
+       dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: `computed-${node.argumentExpression.text}` });
+     }
+-    // Constructor-chain closure (CI-GMR3V3): computed member access keys must be simple identifiers
+-    // or numeric literals — the only legitimate indexing shapes in pinned surfaces (verified real-tree:
+-    // rows[i], attempts[winnerIndex]). String-literal, concatenated, template, and expression keys are
+-    // prohibited wholesale, so constructor/eval property names cannot be computed into existence.
++    // Constructor-chain closure (CI-GMR3V3, strict posture): every computed member READ whose key is
++    // not a numeric literal is prohibited — including simple-identifier keys (rows[i]). The strict
++    // posture is deliberate: computed reads outside approved input positions are unverifiable channels
++    // in scanned surfaces, and the blessed read idiom is `.at()`. Write-position `obj[key] = value` is
++    // exempt because assignment never reads the target. Numeric-literal keys are exact and permitted.
+     if (ts.isElementAccessExpression(node)) {
+       // Write-position exemption: `obj[key] = value` cannot acquire a capability — assignment never
+       // reads the target property. Compound assignments (+= etc.) DO read and are not exempt.
+diff --git a/tests/unit/gate-c-parameter-matrix.test.ts b/tests/unit/gate-c-parameter-matrix.test.ts
+index 3f5525ef..3ee8d44b 100644
+--- a/tests/unit/gate-c-parameter-matrix.test.ts
++++ b/tests/unit/gate-c-parameter-matrix.test.ts
+@@ -243,6 +243,64 @@ describe('Gate-C arrangement parameter matrix', () => {
+     expect(kinds(violations)).toContain('dynamic_code_primitive');
+   });
+ 
++  it('positive control: dynamic import of data: URL fails closed (v7.1 V7-F1)', () => {
++    const root = scratchRoot((source) => source + "\nvoid import('data:text/javascript,export default 1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++    expect(violations.find((violation) => violation.kind === 'dynamic_code_primitive')?.detail).toContain('dynamic-import');
++  });
++
++  it('positive control: dynamic import with variable specifier fails closed (v7.1 V7-F1)', () => {
++    const root = scratchRoot((source) => source + "\nconst specifier = 'node:vm'; void import(specifier);\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: static node:vm default import fails closed (v7.1 V7-F1)', () => {
++    const root = scratchRoot((source) => "import vm from 'node:vm';\n" + source + "\nvm.runInThisContext('1+1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: static node:vm namespace import fails closed (v7.1 V7-F1)', () => {
++    const root = scratchRoot((source) => "import * as vmns from 'node:vm';\n" + source + "\nvmns.runInThisContext('1+1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: process.getBuiltinModule capability reacquisition fails closed (v7.1 V7-F2)', () => {
++    const root = scratchRoot((source) => source + "\nconst vm = process.getBuiltinModule('node:vm');\nvm.runInThisContext('1+1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++    expect(violations.find((violation) => violation.kind === 'dynamic_code_primitive')?.detail).toContain('process');
++  });
++
++  it('positive control: process.dlopen capability reference fails closed (v7.1 V7-F2)', () => {
++    const root = scratchRoot((source) => source + "\nvoid process.dlopen;\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: Object-alias freeze tamper fails closed (v7.1 V7-F3)', () => {
++    const root = scratchRoot((source) => source + "\nconst O = Object;\nO.freeze = (value) => value;\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++    expect(violations.find((violation) => violation.kind === 'dynamic_code_primitive')?.detail).toContain('builtin-alias');
++  });
++
++  it('positive control: Array prototype tamper fails closed (v7.1 V7-F3)', () => {
++    const root = scratchRoot((source) => source + "\nArray.prototype.push = (() => 0) as never;\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++    expect(violations.find((violation) => violation.kind === 'dynamic_code_primitive')?.detail).toContain('prototype');
++  });
++
++  it('negative control: legitimate first-party dynamic import does not fire (v7.1 corpus shape)', () => {
++    const root = scratchRoot((source) => source + "\nasync function loader() { const { GET } = await import('@/app/api/finance/general-ledger.csv/route'); void GET; }\nvoid loader;\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(violations.filter((violation) => violation.kind === 'dynamic_code_primitive' && violation.detail.includes('dynamic-import'))).toHaveLength(0);
++  });
++
+   it('positive control: indirect eval via sequence-expression callee fails closed', () => {
+     const root = scratchRoot((source) => source + "\n(0, eval)('1');\n", ROB_ENTRY.file);
+     const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
