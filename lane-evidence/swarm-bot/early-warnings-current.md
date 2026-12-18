@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-18T11:14:14.950Z)
+# SWARM BOT early warnings — current (2026-12-18T11:19:40.697Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-18T10:53:11.000Z |
-| warning | cto | idle | 1h 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T09:46:21.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-18T10:53:28.000Z |
-| warning | noe | idle | 49m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T10:24:21.000Z |
-| warning | pluto | idle | 1h 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T10:53:32.000Z |
-| warning | security-reviewer | idle | 1h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-18T10:58:53.000Z |
+| warning | cto | idle | 1h 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T09:46:21.000Z |
+| warning | noe | idle | 55m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T10:24:21.000Z |
+| warning | pluto | idle | 1h 53m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| warning | security-reviewer | idle | 1h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state
