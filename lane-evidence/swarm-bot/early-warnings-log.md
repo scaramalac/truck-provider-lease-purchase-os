@@ -1041,3 +1041,10 @@
 
 ## 2026-12-18T10:00:37.478Z
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-18T09:39:43.000Z; assignment: CO baseline/provisional report corrections
+
+## 2026-12-18T10:05:49.012Z
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-18T09:44:24.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-18T09:45:23.000Z; assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-18T09:45:00.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-18T09:44:39.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path

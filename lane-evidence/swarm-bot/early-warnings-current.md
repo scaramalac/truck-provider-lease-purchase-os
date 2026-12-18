@@ -1,13 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-18T10:00:37.478Z)
+# SWARM BOT early warnings — current (2026-12-18T10:05:49.012Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-18T09:39:43.000Z |
-| warning | noe | idle | 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T09:27:43.000Z |
-| warning | pluto | idle | 34m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
-| warning | security-reviewer | idle | 44m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T09:16:04.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-18T09:44:24.000Z |
+| warning | noe | idle | 38m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T09:27:43.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-18T09:45:23.000Z |
+| warning | pluto | idle | 39m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-18T09:45:00.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T09:44:39.000Z |
+| warning | security-reviewer | idle | 49m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T09:16:04.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state
