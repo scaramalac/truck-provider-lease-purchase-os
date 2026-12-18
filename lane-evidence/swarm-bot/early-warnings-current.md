@@ -1,16 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-18T13:11:45.215Z)
+# SWARM BOT early warnings — current (2026-12-18T13:16:59.804Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-18T12:50:57.000Z |
-| warning | cto | idle | 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T12:46:19.000Z |
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-18T12:51:19.000Z |
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-18T12:49:37.000Z |
-| warning | noe | idle | 1h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T11:39:05.000Z |
-| critical | pluto | dead | 3h 45m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
-| critical | security-reviewer | dead | 3h 4m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
+| warning | cto | idle | 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T12:46:19.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-18T12:55:32.000Z |
+| warning | noe | idle | 1h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T11:39:05.000Z |
+| critical | pluto | dead | 3h 50m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T09:26:34.000Z |
+| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-18T12:55:51.000Z |
+| critical | security-reviewer | dead | 3h 9m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T10:07:14.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state
