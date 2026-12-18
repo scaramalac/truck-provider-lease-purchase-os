@@ -1647,3 +1647,8 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-18T18:25:27.504Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-18T18:04:37.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-18T18:02:54.000Z; assignment: Index-gap and CI runtime analysis, design first

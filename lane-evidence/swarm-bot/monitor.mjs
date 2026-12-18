@@ -341,8 +341,16 @@ function parseFreezeWindow(commits24h) {
   let lifted = null;
   let hardFreeze = null;
   const batchAdjudications = readBatchAdjudications();
-  const evidenceAdjacentDocsAtMs = latestCommitMsForPath('lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md');
-  const evidenceAdjacentAnyPathAtMs = latestCommitMsForPath('lane-evidence/cto/freeze-classifier-semantic-gap-ruling-2026-12-17.md');
+  // Fail closed toward attention: if the ruling file exists in canon but the timestamp
+  // lookup fails (git contention timeouts on the shared clone), apply the evidence-adjacency
+  // scan rather than silently suppressing it — a null anchor must never clear violations.
+  const anchorOrConservative = (path) => {
+    const ms = latestCommitMsForPath(path);
+    if (ms != null) return ms;
+    return ctoFiles.includes(path) ? 0 : null;
+  };
+  const evidenceAdjacentDocsAtMs = anchorOrConservative('lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md');
+  const evidenceAdjacentAnyPathAtMs = anchorOrConservative('lane-evidence/cto/freeze-classifier-semantic-gap-ruling-2026-12-17.md');
   for (const path of ctoFiles) {
     const content = gitShow(path);
     if (!content) continue;
