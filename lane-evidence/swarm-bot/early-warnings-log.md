@@ -1714,3 +1714,7 @@
 ## 2026-12-18T19:51:33.664Z
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-18T19:58:49.294Z
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-18T19:38:16.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-18T19:37:10.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
