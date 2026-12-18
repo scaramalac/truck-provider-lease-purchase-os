@@ -40,3 +40,11 @@ create policy generated_document_presentation_approvals_management_all on genera
   with check (app_actor_type() = 'system' or (app_actor_type() = 'management' and organization_id = app_current_organization_id()));
 
 create index generated_document_presentation_approvals_workflow_idx on generated_document_presentation_approvals(organization_id,workflow_instance_id,required_document_instance_id);
+
+
+insert into runtime_table_privilege_policy(table_name,actor_class,privilege_mode,rationale,migration_version) values
+  ('generated_document_presentation_approvals','management','append_only','generated-document presentation approval evidence is immutable','0250'),
+  ('generated_document_presentation_approvals','system','append_only','generated-document presentation approval evidence is immutable for controlled system lanes','0250'),
+  ('generated_document_presentation_approvals','contractor','read_only','generated-document presentation approval evidence is internal workflow evidence for contractor request actors','0250'),
+  ('generated_document_presentation_approvals','anonymous','read_only','generated-document presentation approval evidence is internal workflow evidence for anonymous request actors','0250')
+on conflict(table_name,actor_class) do nothing;
