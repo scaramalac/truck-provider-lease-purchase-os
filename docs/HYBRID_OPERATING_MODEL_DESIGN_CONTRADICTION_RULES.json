@@ -18,6 +18,23 @@
     "ownership": "ruleset_local_controlled_vocabulary",
     "packagingBoundary": "This exact ruleset owns contradiction class identifiers for HS-DESIGN-EXTRACT-1 evidence. It does not amend the central controlled-vocabulary registry or silently extend unrelated domain vocabularies. Any broader registry migration requires a separately reviewed successor."
   },
+  "controlledTokenVocabularies": {
+    "contradictionOutcomeTokens": {
+      "ownership": "ruleset_local_controlled_vocabulary",
+      "tokens": [
+        "continue_other_rules",
+        "fail",
+        "inconclusive"
+      ]
+    },
+    "contradictionSeverityTokens": {
+      "ownership": "ruleset_local_controlled_vocabulary",
+      "tokens": [
+        "blocking",
+        "inconclusive_blocking"
+      ]
+    }
+  },
   "digestAlgorithm": "sha256",
   "evaluationModel": {
     "inputObjects": [
@@ -400,8 +417,8 @@
       "severity": "blocking"
     }
   ],
-  "rulesVersion": "HS-DESIGN-CONTRADICTION-RULES-2026-12-18.v2",
-  "schemaVersion": "HS-DESIGN-CONTRADICTION-RULES-SCHEMA-1",
+  "rulesVersion": "HS-DESIGN-CONTRADICTION-RULES-2026-12-18.v3",
+  "schemaVersion": "HS-DESIGN-CONTRADICTION-RULES-SCHEMA-2",
   "status": "candidate_design_off_integration",
-  "supersedesRulesVersion": "HS-DESIGN-CONTRADICTION-RULES-2026-12-18.v1"
+  "supersedesRulesVersion": "HS-DESIGN-CONTRADICTION-RULES-2026-12-18.v2"
 }
