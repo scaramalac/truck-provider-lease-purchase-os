@@ -1,0 +1,51 @@
+ARMAN binding-run witness impact transcript
+observed_at_utc=2026-12-18T09:40:02Z
+repo=/c/Users/scara/lane-work/rc-binding-repo
+head=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+core_autocrlf=input
+hardened_helper_presence:
+absent lane-evidence/atlas/uat-execution/harness/witness-server-app-env-ui.mjs
+absent lane-evidence/atlas/uat-execution/harness/git-evidence.mjs
+harness_hashes_sha256:
+3cd524dcd1a86dc83189bfef871343e360490b19f649805e080c04aaa624727c *lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs
+13a81910048d8ff0d349dc79be341ea7223d9bcf1a88bdac0fabd0a01e01eda6 *lane-evidence/atlas/uat-execution/harness/harness2.mjs
+01a553a4d617985a66a086d223d6f8c93e602135880342450fadd3acbb5e795d *lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md
+git_status_porcelain_begin
+git_status_porcelain_end
+git_config_relevant_begin
+core.autocrlf=input
+git_config_relevant_end
+info_exclude_exact:
+48a5d69ced95acba3b51635040c664e84e79d6ec7f91d7c02927065fc3dc9e2a *.git/info/exclude
+ 73 63 72 61 74 63 68 2f 0a
+scratch_inventory_names_sizes:
+scratch/build-transcript.log 2729 bytes 2026-12-18 01:12:30.970707700 -0800
+scratch/contractor-pw 24 bytes 2026-12-18 01:01:57.434565000 -0800
+scratch/drivers-transcript.log 3119 bytes 2026-12-18 01:39:22.880607600 -0800
+scratch/freeze-journal.json 5613 bytes 2026-12-18 01:20:20.498413900 -0800
+scratch/migration-transcript.log 13218 bytes 2026-12-18 01:04:33.245870800 -0800
+scratch/owner-pw 22 bytes 2026-12-18 01:01:57.432810700 -0800
+scratch/request-server-environment.json 2686 bytes 2026-12-18 01:15:29.354380100 -0800
+scratch/run-all-drivers-freeze.sh 723 bytes 2026-12-18 01:20:20.546570200 -0800
+scratch/seed-transcript.log 267 bytes 2026-12-18 01:10:54.586166900 -0800
+scratch/server-rc.log 8412 bytes 2026-12-18 01:38:51.615549700 -0800
+scratch/uat-rc-env.sh 1026 bytes 2026-12-18 00:59:49.724621800 -0800
+checkout_and_serverapp_journal_entries:
+{"seq":1,"key":"checkoutCleanAtStart","value":true,"recordedAt":"2026-12-18T08:59:52.009Z","prevEntryHash":"2e992933130662c38e083b198f0c13235c00451d53a3320b7372256cd6b71cf7","witness":{"type":"machine","kind":"checkout-clean","command":"git status --porcelain","observed":{"dirtyFileCount":0,"headSha":"4d5fb191232258b5ee9a7cea54bb2a2f4ef45810","dirtyFiles":[]}},"entryHash":"549987860c7d0e32825dae697d5fa1a7a6fa7c5344efd9a185a04b4345e0fa84"}
+{"seq":10,"key":"serverAppEnv","value":"test","recordedAt":"2026-12-18T09:15:12.435Z","prevEntryHash":"fd1f229430da7b55531b5dc5210b31bb2b55d15e4ccca12ecbb85bcf418e1bd8","witness":{"type":"machine","kind":"server-app-env","command":"process.env.APP_ENV capture at witness time","observed":{"APP_ENV":"test"}},"entryHash":"2a422f5c20886f9b373c58157906dbda7ca56638c72820c1cf0c3a51d9a202d5"}
+dotenv_app_env_evidence_masked:
+APP_ENV=test
+.env 760 bytes 2026-12-18 01:01:57.452438600 -0800
+server_processes:
+
+
+ProcessId   : 20764
+CommandLine : "node"   "C:\Users\scara\lane-work\rc-binding-repo\node_modules\.bin\\..\next\dist\bin\next" start -p 
+              3110 -H 127.0.0.1
+
+
+
+canonical_patch_apply_check_at_pin:
+canonical_lf_apply_check_rc=0
+crlf_variant_control:
+direct_lane_worktree_crlf_apply_check_rc=1
