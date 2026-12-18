@@ -1,12 +1,11 @@
-# SWARM BOT early warnings — current (2026-12-18T07:17:32.716Z)
+# SWARM BOT early warnings — current (2026-12-18T07:25:27.366Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **17**.
+Fleet alerts: **0**; lane alerts: **2**; freeze alerts: **17**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-18T06:54:59.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T06:56:15.000Z |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-18T06:56:44.000Z |
+| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-18T07:04:14.000Z |
+| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-18T07:05:02.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
