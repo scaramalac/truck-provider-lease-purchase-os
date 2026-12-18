@@ -336,6 +336,8 @@ function parseFreezeWindow(commits24h) {
   const ratified = new Set();
   const conditionalRatified = new Set();
   const repairForward = new Set();
+  const enforcementRestorations = new Set();
+  const enforcementViolationRanges = [];
   let lifted = null;
   let hardFreeze = null;
   const batchAdjudications = readBatchAdjudications();
@@ -363,6 +365,18 @@ function parseFreezeWindow(commits24h) {
       const at = headMs;
       if (at && (!hardFreeze || at > hardFreeze.atMs)) hardFreeze = { path, atMs: at, at: iso(at) };
     }
+    if (/freeze[- ]violation enforcement|enforcement restorations? of this class are freeze-enforcement actions/i.test(content)) {
+      for (const m of content.matchAll(/enforcement commit `?([0-9a-f]{7,40})`?/gi)) enforcementRestorations.add(m[1]);
+      for (const m of content.matchAll(/\b([0-9a-f]{7,40})\.\.([0-9a-f]{7,40})\b/gi)) enforcementViolationRanges.push([m[1], m[2]]);
+    }
+  }
+  const enforcementViolationShas = new Set();
+  for (const [older, newer] of enforcementViolationRanges) {
+    const idxNewer = commits24h.findIndex((c) => hashMatches(c.sha, [newer]));
+    const idxOlder = commits24h.findIndex((c) => hashMatches(c.sha, [older]));
+    if (idxNewer !== -1 && idxOlder !== -1 && idxNewer <= idxOlder) {
+      for (let i = idxNewer; i <= idxOlder; i += 1) enforcementViolationShas.add(commits24h[i].sha);
+    }
   }
   rulings.sort((a, b) => (b.openedAtMs ?? 0) - (a.openedAtMs ?? 0));
   const ruling = rulings[0];
@@ -377,7 +391,11 @@ function parseFreezeWindow(commits24h) {
       ...(evidenceAdjacentAnyPathAtMs && Date.parse(c.committedAt) >= evidenceAdjacentAnyPathAtMs ? evidenceAdjacentAnyPathFiles(c) : [])
     ])];
     let freezeStatus = 'compliant';
-    if (active && hardFreeze && Date.parse(c.committedAt) >= hardFreeze.atMs && hardSurfaceFiles.length) {
+    if (hardSurfaceFiles.length && hashMatches(c.sha, [...enforcementRestorations])) {
+      freezeStatus = 'freeze-enforcement-restoration';
+    } else if (hardSurfaceFiles.length && enforcementViolationShas.has(c.sha)) {
+      freezeStatus = 'adjudicated-mis-targeted-restored';
+    } else if (active && hardFreeze && Date.parse(c.committedAt) >= hardFreeze.atMs && hardSurfaceFiles.length) {
       freezeStatus = 'hard-freeze-violation';
     } else if (classification === 'product-runtime-touch' || classification === 'validation-surface-touch') {
       const sideProductCommits = mergeSideProductCommits(c);
@@ -403,7 +421,7 @@ function parseFreezeWindow(commits24h) {
   const counts = {};
   for (const row of rows) counts[row.freezeStatus] = (counts[row.freezeStatus] ?? 0) + 1;
   const unratified = rows.filter((r) => r.freezeStatus.startsWith('unratified') || r.freezeStatus === 'hard-freeze-violation');
-  const procedural = rows.filter((r) => r.freezeStatus === 'procedural-violation-repair-forward' || r.freezeStatus === 'conditional-ratified-procedure-violation');
+  const procedural = rows.filter((r) => r.freezeStatus === 'procedural-violation-repair-forward' || r.freezeStatus === 'conditional-ratified-procedure-violation' || r.freezeStatus === 'adjudicated-mis-targeted-restored');
   const batchPending = rows.filter((r) => r.freezeStatus.startsWith('batch-adjudicated'));
   return {
     active,
