@@ -1,0 +1,35 @@
+CR-DC-014 validation in detached exact-pin worktree
+base=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+target=lib/contracts/generation.ts
+patch_sha256=e45dc24ae8377f46b54de536d9be6682df10b58fa7b2f6ce99276420c908a8fa
+host=Windows Git Bash; exact input tree materialized canonical-LF with git -c core.autocrlf=false archive
+node_version=v24.15.0
+typescript_version=5.9.3
+eslint_version=9.39.5
+tsx_module_smoke=yes
+original_file_sha256=66b1d9a340e6f432c2f64c727b20f2810364d8a8254aa073ab00c7c0f7e74c0c
+patched_exact_sha256=75cc04d185c7c815a1801c6d9ad616c13568006d2c04046b59cc8897989d135a
+forward_apply_check=OK
+forward_apply=OK
+patched_file_sha256_observed=75cc04d185c7c815a1801c6d9ad616c13568006d2c04046b59cc8897989d135a
+loadPayloadForValidation_count_after=0
+diff_check=OK
+tsc_normal_command=node node_modules/typescript/bin/tsc --noEmit --pretty false
+tsc_normal_exit=0
+tsc_normal_output_lines=0
+eslint_command=node node_modules/eslint/bin/eslint.js lib/contracts/generation.ts
+eslint_exit=0
+eslint_output_lines=0
+module_import_smoke_command=node node_modules/tsx/dist/cli.mjs -e contracts-generation-import-smoke
+module_import_smoke_exit=0
+module_import_smoke_keys=canonicalJson,captureTemplateSnapshots,default,generatePopulatedContractPackage,module.exports,payloadHash,saveTransactionInput
+reverse_apply_check=OK
+reverse_apply=OK
+reverse_restored_sha256=66b1d9a340e6f432c2f64c727b20f2810364d8a8254aa073ab00c7c0f7e74c0c
+reverse_restored_exact=yes
+repo_wide_word_refs_at_origin_loadPayloadForValidation=1 declaration only
+target_blob_pin_equals_origin=yes
+direct_module_consumers_import_only_captureTemplateSnapshots_generatePopulatedContractPackage_saveTransactionInput=yes
+db_backed_contract_tests_executed=no
+full_unit_e2e_build_scanner_migration_uat_executed=no
+certification_evidence=no
