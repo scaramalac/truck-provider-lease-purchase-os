@@ -1596,3 +1596,9 @@
 ## 2026-12-18T17:23:51.473Z
 - WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-18T17:02:05.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `pluto` entered idle (was active), age 23m, last activity 2026-12-18T17:00:27.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+
+## 2026-12-18T17:30:01.000Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-18T17:06:36.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-18T17:09:14.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-18T17:06:14.000Z; assignment: Security review/verdict relay
