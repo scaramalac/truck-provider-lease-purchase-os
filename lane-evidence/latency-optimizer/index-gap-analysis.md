@@ -237,9 +237,9 @@ The existing observation btree was selected for the lower-bound shape, so the fi
 
 ### P1 — clear hot-path missing indexes
 
-7. `freight_transactions` statement detail: add/design `(organization_id,settlement_statement_id,freight_date)` for `app/(authenticated)/settlements/[id]/page.tsx:15` and `app/portal/settlements/[id]/page.tsx:15`.
-8. `freight_transactions` draft-selection write path: evaluate `(organization_id,contractor_id,contract_instance_id,status,freight_date)` or a partial unassigned-only variant for `lib/actions/settlements.ts:106-114`; choose partial vs non-partial only after measuring update/write amplification.
-9. `journal_entries.reversal_of_id`: evaluate partial `(organization_id,reversal_of_id,status,created_at desc)` where non-null for `lib/actions/settlements.ts:910-912`.
+7. `freight_transactions` statement detail: **evidence-supported 2026-12-18** — exact-query measurement shows a full seq scan of the whole freight table per detail view (13 rows returned); `(organization_id,settlement_statement_id,freight_date)` is the one clearly justified new index in the settlements read domain. See `settlement-detail-writepath-measurement-2026-12-18.md`.
+8. `freight_transactions` draft-selection write path: **measured-COVERED 2026-12-18, closed negative** — exact production shape uses `freight_transactions_settlement_window` at 0.2ms/7 hits; no index work needed (`settlement-detail-writepath-measurement-2026-12-18.md`).
+9. `journal_entries.reversal_of_id`: plan-shape hazard confirmed 2026-12-18 (scan without reversal-leading access; linear in journal volume) but lower exposure — infrequent write-path event, not per-page-view. Partial index remains justified-but-secondary; see `settlement-detail-writepath-measurement-2026-12-18.md`.
 10. `freight_transactions` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:24`.
 11. `settlement_statements` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:25-29`.
 12. `settlement_lines` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:30`; optionally extend/replace statement-line index with `(organization_id,settlement_statement_id,created_at)` for detail ordering if measurement justifies it.

@@ -1,0 +1,88 @@
+{
+  "artifact": "settlement-detail-writepath-measurement-2026-12-18",
+  "generatedAt": "2026-12-18T17:45:00Z",
+  "lane": "latency-optimizer",
+  "environment": {
+    "database": "lpos_latency_settlement_scratch",
+    "actor": "lpos_runtime_management",
+    "worstStatementFreightRows": 13
+  },
+  "detailSerialWallMs": [
+    7.2377,
+    7.2463,
+    7.7987
+  ],
+  "detail": {
+    "statement": {
+      "medianMs": 0.41,
+      "medianHits": 9,
+      "plan": [
+        "Nested Loop",
+        "Index Scan settlement_statements/settlement_statements_id_organization_id_key"
+      ]
+    },
+    "lines": {
+      "medianMs": 0.84,
+      "medianHits": 74,
+      "plan": [
+        "Sort",
+        "Index Scan settlement_lines/settlement_lines_statement_idx"
+      ]
+    },
+    "freight": {
+      "medianMs": 0.63,
+      "medianHits": 254,
+      "plan": [
+        "Sort",
+        "Seq Scan freight_transactions"
+      ]
+    },
+    "reconciliation": {
+      "medianMs": 0.01,
+      "medianHits": 2,
+      "plan": [
+        "Index Scan reconciliation_records/reconciliation_records_settlement_idx"
+      ]
+    },
+    "floorDeferrals": {
+      "medianMs": 0.09,
+      "medianHits": 2,
+      "plan": [
+        "Sort",
+        "Seq Scan runtime_actor_role_policy"
+      ]
+    },
+    "floorRecoupments": {
+      "medianMs": 0.02,
+      "medianHits": 2,
+      "plan": [
+        "Sort",
+        "Nested Loop"
+      ]
+    }
+  },
+  "writePath": {
+    "draftSelection": {
+      "medianMs": 0.2,
+      "medianHits": 7,
+      "plan": [
+        "Incremental Sort",
+        "Index Scan freight_transactions/freight_transactions_settlement_window"
+      ]
+    },
+    "reversalCheck": {
+      "medianMs": 0.04,
+      "medianHits": 20,
+      "plan": [
+        "Limit",
+        "Sort"
+      ]
+    }
+  },
+  "verdicts": {
+    "p1_item7_freightDetail": "EVIDENCE-SUPPORTED: production query is a full seq scan of freight_transactions (13 rows from whole table); (organization_id, settlement_statement_id[, freight_date]) is the one clearly justified new index in the settlements read domain",
+    "p1_item9_reversal": "scale-dependent hazard confirmed at plan level; partial (organization_id, reversal_of_id) where non-null justified but lower exposure (write-path, infrequent)",
+    "p1_item8_draftSelection": "measured-COVERED, closed negative: uses freight_transactions_settlement_window at 0.2ms/7 hits",
+    "rlsInteraction": "complementary not substitutable: scalar cuts per-row cost, these indexes cut rows scanned"
+  }
+}
