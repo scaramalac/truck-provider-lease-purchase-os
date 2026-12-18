@@ -1010,3 +1010,12 @@
 - WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-18T09:14:19.000Z; assignment: unknown
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-18T09:14:08.000Z; assignment: unknown
+
+## 2026-12-18T09:39:44.781Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-18T09:19:27.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-18T09:18:30.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-18T09:16:04.000Z; assignment: Security review/verdict relay
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-18T09:18:40.000Z; assignment: Independent wave verification; note stale heavy-green caveat

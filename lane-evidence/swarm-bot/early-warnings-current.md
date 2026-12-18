@@ -1,12 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-18T09:34:19.367Z)
+# SWARM BOT early warnings — current (2026-12-18T09:39:44.781Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-18T09:11:40.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-18T09:14:19.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-18T09:14:08.000Z |
+| warning | cto | idle | 20m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T09:19:27.000Z |
+| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-18T09:18:30.000Z |
+| warning | security-reviewer | idle | 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T09:16:04.000Z |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T09:18:40.000Z |
 
 ## Freeze-window warnings
 - **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state
