@@ -1,21 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-18T17:35:39.503Z)
+# SWARM BOT early warnings — current (2026-12-18T17:47:38.538Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-18T17:15:09.000Z |
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-18T17:15:15.000Z |
-| warning | cto | idle | 55m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T16:39:52.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-18T17:14:58.000Z |
-| warning | noe | idle | 38m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-18T17:14:41.000Z |
-| warning | pluto | idle | 35m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| warning | security-reviewer | idle | 29m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T17:06:14.000Z |
+| warning | anomaly-watcher | idle | 26m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-18T17:20:52.000Z |
+| warning | avatar | idle | 23m | young-peace | Merge-train regression watch | 2026-12-18T17:24:37.000Z |
+| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-18T17:25:01.000Z |
+| warning | compliance | idle | 28m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-18T17:19:04.000Z |
+| warning | cto | idle | 1h 7m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T16:39:52.000Z |
+| warning | noe | idle | 50m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
+| warning | pluto | idle | 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| warning | rob | idle | 23m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T17:24:21.000Z |
+| warning | security-reviewer | idle | 41m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T17:06:14.000Z |
 
 ## Freeze-window warnings
-- **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
-- **critical** de48dc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct post-batch architecture state
 - **warning** 4325b7e is CTO-adjudicated as adjudicated-mis-targeted-restored: harden generation test fixtures against shared-contractor lifecycle pollution
 - **warning** 05e8d5d is CTO-adjudicated as adjudicated-mis-targeted-restored: wire operational lifecycle events to canonical trigger document generation
 - **warning** f2fd1aa is CTO-adjudicated as adjudicated-mis-targeted-restored: repair 0250 presentation-approval privilege-policy registration
