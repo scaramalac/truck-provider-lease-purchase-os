@@ -76,3 +76,4 @@
 - 16:23Z posix final bytes declared, run-2 IMMINENT — final verification cycle executing. No metric routing. Lane idle-correct.
 - 16:46Z run-2 operator assignment ACCEPTED by security-reviewer — feasibility reproduction starting; WIT-F1..F3 repair scope expansion in flight. No metric routing. Lane idle-correct.
 - 17:09Z feasibility reproduction COMPLETE — all legs green incl. emitter on repaired bytes; posix cmdline gap found+repaired pre-execution, WIT closed. One gate remains before run-2 execution. No metric routing. Lane idle-correct.
+- 17:33Z WIT iteration continues — serverAppEnv unbound witness surfaced (arman critical input), one gate remains pre-run-2. No metric routing. Lane idle-correct.
