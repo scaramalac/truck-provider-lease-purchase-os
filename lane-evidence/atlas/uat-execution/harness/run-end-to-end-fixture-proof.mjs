@@ -223,9 +223,22 @@ if (asm.status !== 0) fail(`rollup assembly exit=${asm.status}: ${(asm.stderr ||
 step('rollup-assembly', true, 'rollup.json assembled');
 
 // ---------- phase 6: validation ----------
+// G14 applicability is derived FRESH — the validator requires byte-exactness with a
+// fresh derivation from the canonical eg-meta/canon bytes; a static fixture file is
+// stale-substitution-class input (RT-G24V-01).
+const derivedApplicability = path.join(SCRATCH, 'g14-applicability-derived.json');
+const derive = sh('npx', ['tsx', path.join(REPO, 'scripts/derive-g14-applicability.ts'),
+  '--eg-meta', path.join(REPO, 'tests/fixtures/certification/eg-meta.json'),
+  '--canon', path.join(REPO, 'tests/fixtures/certification/g14-effect-class-canon.json'),
+  '--out', derivedApplicability], { cwd: REPO, shell: process.platform === 'win32' });
+if (derive.status !== 0 || !fs.existsSync(derivedApplicability)) fail(`g14 applicability derivation failed: ${(derive.stderr || derive.stdout).slice(0, 300)}`);
+
 const validationOut = path.join(SCRATCH, 'rollup-validation.json');
 const val = sh('npx', ['tsx', path.join(REPO, 'scripts/validate-rc-g24-uat-rollup.ts'),
-  '--package', PKG, '--expected-branch', 'devin/phase11-ancillary-election-consent', '--out', validationOut],
+  '--package', PKG, '--expected-branch', 'devin/phase11-ancillary-election-consent',
+  '--eg-meta', path.join(REPO, 'tests/fixtures/certification/eg-meta.json'),
+  '--g14-canon', path.join(REPO, 'tests/fixtures/certification/g14-effect-class-canon.json'),
+  '--g14-applicability', derivedApplicability, '--out', validationOut],
   { cwd: REPO, shell: process.platform === 'win32' });
 if (!fs.existsSync(validationOut)) fail(`validator did not write output (exit=${val.status}): ${(val.stderr || val.stdout).slice(0, 300)}`);
 const validation = JSON.parse(fs.readFileSync(validationOut, 'utf8'));
@@ -262,7 +275,10 @@ for (const driver of fs.readdirSync(path.join(tamperPkg, 'runs'))) {
 if (!tampered) fail('negative control setup: no artifact found to tamper');
 const tamperOut = path.join(SCRATCH, 'tampered-validation.json');
 sh('npx', ['tsx', path.join(REPO, 'scripts/validate-rc-g24-uat-rollup.ts'),
-  '--package', tamperPkg, '--expected-branch', 'devin/phase11-ancillary-election-consent', '--out', tamperOut],
+  '--package', tamperPkg, '--expected-branch', 'devin/phase11-ancillary-election-consent',
+  '--eg-meta', path.join(REPO, 'tests/fixtures/certification/eg-meta.json'),
+  '--g14-canon', path.join(REPO, 'tests/fixtures/certification/g14-effect-class-canon.json'),
+  '--g14-applicability', derivedApplicability, '--out', tamperOut],
   { cwd: REPO, shell: process.platform === 'win32' });
 if (!fs.existsSync(tamperOut)) {
   control('E2E-N1-tamper-fails-closed', true, 'validator hard-failed on tampered package without writing a pass artifact');

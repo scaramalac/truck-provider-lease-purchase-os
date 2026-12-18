@@ -207,8 +207,18 @@ node lane-evidence/atlas/uat-execution/harness/scan-package-boundary.mjs \
 node scripts/assemble-rc-g24-uat-rollup.mjs --package scratch/freeze-package \
   --freeze-sha $PIN --branch devin/phase11-ancillary-election-consent \
   --executor-lane atlas --operator-roles owner,controller
+# G14 applicability is derived FRESH — the validator requires byte-exactness with
+# a fresh derivation (RT-G24V-01); a static fixture input is stale-substitution class.
+npx tsx scripts/derive-g14-applicability.ts \
+  --eg-meta tests/fixtures/certification/eg-meta.json \
+  --canon tests/fixtures/certification/g14-effect-class-canon.json \
+  --out scratch/g14-applicability-derived.json
 npx tsx scripts/validate-rc-g24-uat-rollup.ts --package scratch/freeze-package \
-  --expected-branch devin/phase11-ancillary-election-consent --out scratch/rollup-validation.json
+  --expected-branch devin/phase11-ancillary-election-consent \
+  --eg-meta tests/fixtures/certification/eg-meta.json \
+  --g14-canon tests/fixtures/certification/g14-effect-class-canon.json \
+  --g14-applicability scratch/g14-applicability-derived.json \
+  --out scratch/rollup-validation.json
 ```
 
 ## 8. Disposition + quarantine
