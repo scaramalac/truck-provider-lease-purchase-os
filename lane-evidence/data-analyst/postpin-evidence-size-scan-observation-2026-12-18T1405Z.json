@@ -1,0 +1,31 @@
+{
+  "schema": "data-analyst/postpin-evidence-size-scan-observation/v1",
+  "generatedAtUtc": "2026-12-18T14:05Z",
+  "canonPin": "942e10c37f6c340b2ac9ff7f3c91ecb03ddbaebe",
+  "scanner": {
+    "path": "scripts/evidence-artifact-size-scan.ts",
+    "sha256AtPin": "468e58ad1d842d1766a4ef672be3a734dc9a5fe801d43efa97234cbe9be74d2e",
+    "gitBlobSha1AtPin": "ea5e445aa258214e83fce5e5c0b2b383041f7923",
+    "lastScannerChangeCommit": "08f02b96",
+    "policyLimitBytes": 500000
+  },
+  "method": "exact-tree reproduction of scanner-relevant oversize evidence enumeration at the analysis pin; target scanner/object blob identities rechecked at narrative pin 6d8384be: git ls-tree -r -l HEAD filtered to lane-evidence/ and docs/evidence/, then scanner content-class/grandfathering semantics applied. Binary PNG captures are outside raw scan-output scope; exact grandfathered objects are exceptions.",
+  "currentState": "fail",
+  "findings": [
+    {
+      "file": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+      "sizeBytes": 570849,
+      "sha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+      "gitBlobSha1": "5405097a9f196936fdc5ef1429ee633db0c8e585",
+      "reason": "oversize-raw-evidence",
+      "contentClass": "text",
+      "grandfathered": false
+    }
+  ],
+  "excludedExamples": {
+    "grandfatheredDocsEvidence": "docs/evidence/gate-c-final-zero-count-scan.json exact sha256 dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5 is a pre-policy exception",
+    "binaryVisualEvidence": "PNG screenshots over 500000 bytes are inspected but outside raw scan-output policy when genuinely binary"
+  },
+  "interpretation": "the finding does not invalidate the exact certification pin by itself; it means current post-pin canon is scanner-red pending compaction/disposition. The object is hash-bound run-1 evidence, so mutation or deletion is an evidence-policy/CTO decision, not a Data Analyst action.",
+  "remediationEvidence": "ci-doctor compact schema v3 implementation patch sha256 dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20 now has code-health independent prelanding PASS artifact sha256 7521f154a4431df22f9fddba46d04e2e265ba52e2c5ae8c27066104d78c257e8 (100/100 reproduced; non-blocking parser type-strictness nit closed end-to-end). The patch is still not landed, and the immutable run-1 object remains scanner-red pending governed landing plus object-level disposition."
+}
