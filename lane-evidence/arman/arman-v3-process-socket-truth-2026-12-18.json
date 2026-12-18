@@ -1,0 +1,29 @@
+{
+ "artifactType": "arman-emitter-v3-process-socket-truth",
+ "syntheticDevelopmentEvidenceOnly": true,
+ "capturedAt": "2026-12-18T11:55:44.889Z",
+ "port": 3110,
+ "powershellExitCode": 0,
+ "stdoutJson": {
+  "processes": [
+   {
+    "ProcessId": 25872,
+    "ParentProcessId": 30336,
+    "CommandLine": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c next start -p 3110 -H 127.0.0.1"
+   },
+   {
+    "ProcessId": 20764,
+    "ParentProcessId": 25872,
+    "CommandLine": "\"node\"   \"C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\.bin\\\\..\\next\\dist\\bin\\next\" start -p 3110 -H 127.0.0.1"
+   }
+  ],
+  "socketRows": {
+   "LocalAddress": "127.0.0.1",
+   "LocalPort": 3110,
+   "State": 2,
+   "OwningProcess": 20764
+  }
+ },
+ "stderr": "",
+ "interpretation": "pid 20764 is the socket-owning Next process; pid 25872 is its cmd.exe parent. This is the live process ancestry used by the ancestor-pid probe."
+}
