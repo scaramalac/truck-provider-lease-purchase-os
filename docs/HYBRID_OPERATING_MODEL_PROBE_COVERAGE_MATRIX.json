@@ -3,7 +3,7 @@
     "acceptance_probe_contract": {
       "artifactClass": "design_document",
       "artifactId": "HYBRID_OPERATING_MODEL_ACCEPTANCE_PROBE_CONTRACT",
-      "artifactVersion": "v1.6",
+      "artifactVersion": "v1.7",
       "canonicalLFSha256": null,
       "digestBootstrapRule": "self-referential digest omitted inside the coverage matrix; exact digest is pinned by the enclosing acceptance-probe contract and independently recomputed in every probe evidence envelope"
     },
@@ -36,9 +36,9 @@
     "design_extraction_profile": {
       "artifactClass": "extraction_profile",
       "artifactId": "HYBRID_OPERATING_MODEL_DESIGN_EXTRACTION_PROFILE",
-      "artifactVersion": "HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v10",
-      "canonicalJsonSha256": "d1f3b5984e7b5c1393a1c96bbcf7bbbb20d5be6fbbb699295186221f324a8be6",
-      "canonicalLFSha256": "d3c2f1a1136256164aac76b9b64e9506052667eea60c4e6f9bd2a6628b51ba46"
+      "artifactVersion": "HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v11",
+      "canonicalJsonSha256": "15eed95bedd791515f24da93c72550c875b419573ac92fa3196b402537770401",
+      "canonicalLFSha256": "903f0b3d8e251b0fca8ff539ee9453920fb5dcea855326f16965169e1c69e193"
     },
     "domain_contract_context": {
       "artifactClass": "design_document",
@@ -62,7 +62,7 @@
     "probe_coverage_matrix": {
       "artifactClass": "probe_coverage_matrix",
       "artifactId": "HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX",
-      "artifactVersion": "HS-PROBE-COVERAGE-2026-12-18.v14",
+      "artifactVersion": "HS-PROBE-COVERAGE-2026-12-18.v15",
       "canonicalJsonSha256": null,
       "canonicalLFSha256": null,
       "digestBootstrapRule": "self-referential digest omitted inside the matrix; exact canonical LF and canonical JSON digests are pinned by the enclosing acceptance-probe contract and independently recomputed in every probe evidence envelope"
@@ -89,7 +89,7 @@
   "digestAlgorithm": "sha256",
   "digestEncoding": "lowercase_hex",
   "effectiveDate": "2026-12-18",
-  "matrixVersion": "HS-PROBE-COVERAGE-2026-12-18.v14",
+  "matrixVersion": "HS-PROBE-COVERAGE-2026-12-18.v15",
   "policyCatalog": {
     "access_policy": {
       "containingArtifactRefKey": "governance_policy_registry",
@@ -117,11 +117,11 @@
     },
     "design_extraction_profile": {
       "containingArtifactRefKey": "design_extraction_profile",
-      "policyId": "HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v10"
+      "policyId": "HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v11"
     },
     "probe_coverage_matrix": {
       "containingArtifactRefKey": "probe_coverage_matrix",
-      "policyId": "HS-PROBE-COVERAGE-2026-12-18.v14"
+      "policyId": "HS-PROBE-COVERAGE-2026-12-18.v15"
     },
     "probe_evidence_schema": {
       "containingArtifactRefKey": "acceptance_probe_contract",
@@ -162,7 +162,7 @@
       "controlClass": "negative",
       "expectedOutcomeClass": "blocked",
       "fixtureCase": "ENT-ARTIFACT-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-ARTIFACT",
       "inputClass": "unknown applicability treated as satisfied or wrong-kind artifact substitution",
       "mandatoryEvidenceFields": [
@@ -206,7 +206,7 @@
       ],
       "negativeControlClass": "artifact_requirement_failure",
       "probeId": "ENT-ARTIFACT-REQUIREMENT-MATRIX",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -378,14 +378,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "5d1f37f9be3ca7efb9ddd962843fddafca7db8377d4a153058a9e9c530d50316"
+      "fixtureCaseSpecDigest": "35a8ce8adcb3afbcbb28c6f60aaee00b033dc85acc017fb3cf7de4680f13e168"
     },
     {
       "caseId": "ENT-ARTIFACT-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "ENT-ARTIFACT-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-ARTIFACT",
       "inputClass": "matrix-keyed artifact necessity and correct artifact kind",
       "mandatoryEvidenceFields": [
@@ -429,7 +429,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "ENT-ARTIFACT-REQUIREMENT-MATRIX",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -601,14 +601,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "f3267dc366d5365bdf3939d0bfde80cfaf7fa5be483d2dac4e808c4a5ed9d842"
+      "fixtureCaseSpecDigest": "aaa27c237b04ae71c4761f11d7fbdb08ff8f6906c114bcd2df86003f13fb36bc"
     },
     {
       "caseId": "ENT-SENSITIVE-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "blocked",
       "fixtureCase": "ENT-SENSITIVE-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-SENSITIVE",
       "inputClass": "unauthorized access, silent absence-as-unknown, legal-hold mutation, or backup lineage loss",
       "mandatoryEvidenceFields": [
@@ -652,7 +652,7 @@
       ],
       "negativeControlClass": "evidence_access_retention_failure",
       "probeId": "ENT-EVIDENCE-ACCESS-RETENTION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -835,14 +835,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "1fdec3e10017b629d41627765c59fe2c8f118a092e035f9de07ea414b83768f5"
+      "fixtureCaseSpecDigest": "5bb61a6c358bc5b3fbf06f16fbf5d7465ca542e2d2550fb16f4a386873c530df"
     },
     {
       "caseId": "ENT-SENSITIVE-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "ENT-SENSITIVE-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-SENSITIVE",
       "inputClass": "authorized sensitive-evidence access with retention/legal-hold lineage",
       "mandatoryEvidenceFields": [
@@ -886,7 +886,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "ENT-EVIDENCE-ACCESS-RETENTION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -1069,14 +1069,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "c0b3cb3cdd0ff85e67b72eccd6b6e5a42223c37ca55e10651e852518980d9987"
+      "fixtureCaseSpecDigest": "052637b05bdb8afe771ecf1e2505e1e35acdd759b4e78f93903db1884f8c6373"
     },
     {
       "caseId": "ENT-IDENTITY-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "conflicted",
       "fixtureCase": "ENT-IDENTITY-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-IDENTITY",
       "inputClass": "external-ID canonical identity, unevidenced rotation/reuse, or ambiguous cross-key merge",
       "mandatoryEvidenceFields": [
@@ -1120,7 +1120,7 @@
       ],
       "negativeControlClass": "identity_source_key_failure",
       "probeId": "ENT-IDENTITY-SOURCEKEY-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -1292,14 +1292,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "bafa220d2417e59cdebc9cf0653ac4e0497b65c479de606d6bce788d2cefd785"
+      "fixtureCaseSpecDigest": "68ce3e58174ed63bb4cc49a7ad18842e0d4a75c1f81040575169c23216886b53"
     },
     {
       "caseId": "ENT-IDENTITY-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "ENT-IDENTITY-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-IDENTITY",
       "inputClass": "valid canonical identity and source-key normalization",
       "mandatoryEvidenceFields": [
@@ -1343,7 +1343,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "ENT-IDENTITY-SOURCEKEY-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -1515,14 +1515,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "c22e1caca4f0b3c52833a2775d282bca4dc202a4a5814c50475203a50790d2ed"
+      "fixtureCaseSpecDigest": "a3a8698bcaa2eafee762f1c272ada41284226a952e8667ce7c1c9cc4f44d9205"
     },
     {
       "caseId": "ENT-CAPACITY-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "conflicted",
       "fixtureCase": "ENT-CAPACITY-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-CAPACITY",
       "inputClass": "name-only duplication, pseudo-party merge, or capacity/role collision",
       "mandatoryEvidenceFields": [
@@ -1566,7 +1566,7 @@
       ],
       "negativeControlClass": "party_capacity_topology_failure",
       "probeId": "ENT-PARTY-ROLE-CAPACITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -1727,14 +1727,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "25f0ea1297de3ee8403f944c9595ca02803914f71a925d753f7bf7b538210c8a"
+      "fixtureCaseSpecDigest": "17c18cb7252576ffa91f3893ac0c31d2a97b215c9b6839cee1f999be0e1abe8e"
     },
     {
       "caseId": "ENT-CAPACITY-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "ENT-CAPACITY-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-CAPACITY",
       "inputClass": "one canonical party with distinct capacity and role occupancy facts",
       "mandatoryEvidenceFields": [
@@ -1778,7 +1778,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "ENT-PARTY-ROLE-CAPACITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -1939,14 +1939,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "88059234c47d8b91830c8b916aa29afbc346a0fdcfb487a16993b992ab7fe293"
+      "fixtureCaseSpecDigest": "f65ec36c8ce3da6eee0a07711812ae0b0df3479241646a3a262e93d7dac90d54"
     },
     {
       "caseId": "ENT-RELCHAIN-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "conflicted",
       "fixtureCase": "ENT-RELCHAIN-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-RELCHAIN",
       "inputClass": "circular, broken, conflicting, or majority-vote relationship chain",
       "mandatoryEvidenceFields": [
@@ -1990,7 +1990,7 @@
       ],
       "negativeControlClass": "relationship_derivation_failure",
       "probeId": "ENT-RELATIONSHIP-DERIVATION-LINEAGE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -2173,14 +2173,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "660df1501a658a915b4337a658cbdde66fd9bc9f646c4d9eb16d07044a69c24f"
+      "fixtureCaseSpecDigest": "ce1407ae3d22bad09419f66e8b4a637bfeef970b7c3be60f50ce22459d812ce0"
     },
     {
       "caseId": "ENT-RELCHAIN-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "ENT-RELCHAIN-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-RELCHAIN",
       "inputClass": "valid direct/indirect relationship derivation with exact lineage",
       "mandatoryEvidenceFields": [
@@ -2224,7 +2224,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "ENT-RELATIONSHIP-DERIVATION-LINEAGE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -2407,14 +2407,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "07172e5ae9d0a6f107270f9476387c6febb7eeb1d8be68338e5c4f219c0fe543"
+      "fixtureCaseSpecDigest": "39f58a5cbd9c7d49190a2aa5ac2afa87c1a1b38b53030b5acaeb44899e07d88f"
     },
     {
       "caseId": "ENT-OVERLAP-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "conflicted",
       "fixtureCase": "ENT-OVERLAP-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-OVERLAP",
       "inputClass": "same-layer incompatible overlap without supersession or permission",
       "mandatoryEvidenceFields": [
@@ -2458,7 +2458,7 @@
       ],
       "negativeControlClass": "temporal_overlap_conflict",
       "probeId": "ENT-TEMPORAL-OVERLAP-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -2729,14 +2729,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "66aed23a3a7e8431c87a4d562b626ffca728e0979ce6f099520f27e66f5bec42"
+      "fixtureCaseSpecDigest": "1f8a0269e3639c8c0b4b26fcd10cd9ae8dfd11823407cf71c7f8cb0291461291"
     },
     {
       "caseId": "ENT-OVERLAP-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "ENT-OVERLAP-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ENT-OVERLAP",
       "inputClass": "valid distinct-layer or compatible temporal overlap",
       "mandatoryEvidenceFields": [
@@ -2780,7 +2780,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "ENT-TEMPORAL-OVERLAP-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -3051,14 +3051,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "8d778adb2dfdd66059600a098f8d2a4ea3ed211d5971ceccaa30857eb28c8e34"
+      "fixtureCaseSpecDigest": "07d71a316ca7aa125db95e19c1b6573df492dfbff054239b606689ecb0bbc152"
     },
     {
       "caseId": "POLICY-BOUNDARY-NEG-SHADOW-FAMILY",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "POLICY-BOUNDARY-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "G1-ACCESS-ARTIFACT-POLICY-BOUNDARY-EXACTNESS",
       "inputClass": "shadow policy vocabulary, wildcard dimension family, missing subject-gate input, or mutable row reference",
       "mandatoryEvidenceFields": [
@@ -3102,7 +3102,7 @@
       ],
       "negativeControlClass": "access_artifact_policy_boundary_inexactness",
       "probeId": "G1-ACCESS-ARTIFACT-POLICY-BOUNDARY-EXACTNESS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -3296,14 +3296,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "0d9a5a4a942f7ee934ac4e293ab6319f05eab416e464f0ef80eeeb851c74aee7"
+      "fixtureCaseSpecDigest": "ccf4d13c44f73404eb5939a8c954abe70524fe88bfa9f6260ae57d308c4eb3ed"
     },
     {
       "caseId": "POLICY-BOUNDARY-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "POLICY-BOUNDARY-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "G1-ACCESS-ARTIFACT-POLICY-BOUNDARY-EXACTNESS",
       "inputClass": "exact subject-gate input, dimension-family membership, artifact fact-use definitions, and registry row identity",
       "mandatoryEvidenceFields": [
@@ -3347,7 +3347,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-ACCESS-ARTIFACT-POLICY-BOUNDARY-EXACTNESS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -3540,14 +3540,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "afcb4913073053d27982e4e52d92a39295b4923617f45d6aa4a947481c1a12fc"
+      "fixtureCaseSpecDigest": "b1b6bf465924dea954d58d85d17951cf4641d502ef698cc04c93adc176af0405"
     },
     {
       "caseId": "ACCESS-ALGORITHM-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "blocked",
       "fixtureCase": "ACCESS-ALGORITHM-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ACCESS-ALGORITHM",
       "inputClass": "multi-decision prose cell, undefined entitlement, overlapping equal-precedence conflict, missing overlay merge, or raw identity granularity leak",
       "mandatoryEvidenceFields": [
@@ -3591,7 +3591,7 @@
       ],
       "negativeControlClass": "access_decision_algorithm_inexactness",
       "probeId": "G1-ACCESS-DECISION-ALGORITHM-EXACTNESS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -3818,14 +3818,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "f9f2490cc4292c2d9c74e111ead160e9c57b09f59f6965a3139b60425170b3b4"
+      "fixtureCaseSpecDigest": "60e95afa7de729d9d33e26f3daea842196bc79150ba62ed12648543fbff89cea"
     },
     {
       "caseId": "ACCESS-ALGORITHM-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "ACCESS-ALGORITHM-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ACCESS-ALGORITHM",
       "inputClass": "ordered algorithm evaluates exact actor/purpose/subject/dimension/sensitivity/time input to one decision and granularity",
       "mandatoryEvidenceFields": [
@@ -3869,7 +3869,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-ACCESS-DECISION-ALGORITHM-EXACTNESS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -4096,14 +4096,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "0325f003949057da64e5c7baec4bde46decea20c2620a61fa787a281bde8dece"
+      "fixtureCaseSpecDigest": "014c9447ae88da82d1e86bf708bde59ea5bf000f6377a2570b6d26383843af27"
     },
     {
       "caseId": "ACCESS-REDACT-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "blocked",
       "fixtureCase": "ACCESS-REDACT-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ACCESS-REDACT",
       "inputClass": "unknown policy/actor, silent redaction-as-absence, circular audit ordering, or audit failure",
       "mandatoryEvidenceFields": [
@@ -4147,7 +4147,7 @@
       ],
       "negativeControlClass": "access_redaction_semantics_failure",
       "probeId": "G1-ACCESS-REDACTION-SEMANTICS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -4363,14 +4363,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "2fc625378d9140f0a4180cfa7aaaaab076d19f819867bbc1b507decb9ff77d8d"
+      "fixtureCaseSpecDigest": "8fc6fdbd90233f5ca5f418364853d6562df8af09aa526fc74ee54f656c2c13e9"
     },
     {
       "caseId": "ACCESS-REDACT-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "ACCESS-REDACT-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ACCESS-REDACT",
       "inputClass": "exact hard-deny/redact/suppress projection and access digest",
       "mandatoryEvidenceFields": [
@@ -4414,7 +4414,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-ACCESS-REDACTION-SEMANTICS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -4630,14 +4630,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "3b4fe5c0b515add6138f5650c3a7f89459ee519d7c9149374ac94a4b7c5db496"
+      "fixtureCaseSpecDigest": "620a70da3b7d5d334cf039ac633be3f6fedca7eb20a4c9d44e56d3b4f7b841e9"
     },
     {
       "caseId": "OBJ-SUCC-NEG-LEGACY-SUBSTITUTION",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "OBJ-SUCC-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "G1-CANONICAL-OBJECT-SUCCESSION-CONGRUENCE",
       "inputClass": "legacy reference substitution, missing tenant/revision/correction/digest identity, or cross-artifact successor divergence",
       "mandatoryEvidenceFields": [
@@ -4681,7 +4681,7 @@
       ],
       "negativeControlClass": "canonical_object_succession_incongruence",
       "probeId": "G1-CANONICAL-OBJECT-SUCCESSION-CONGRUENCE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -4874,14 +4874,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "5b03aa3ae6d95ff6b943d43843cf1d25bf58c26922f07ae9edbe292f2ce577a0"
+      "fixtureCaseSpecDigest": "df101ad8c0626d5954308e5bd9b96ea1209346799e1526b7f0b1a05cdc354344"
     },
     {
       "caseId": "OBJ-SUCC-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "OBJ-SUCC-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "G1-CANONICAL-OBJECT-SUCCESSION-CONGRUENCE",
       "inputClass": "exact successor object/reference identity and lossless legacy adaptation across grammar source entity and resolver",
       "mandatoryEvidenceFields": [
@@ -4925,7 +4925,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-CANONICAL-OBJECT-SUCCESSION-CONGRUENCE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -5117,14 +5117,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "dbec8b5c728ccc421c77da12c59d20dee06fb0db02de959ff1c80100ea796ea9"
+      "fixtureCaseSpecDigest": "d402bfb60636665992a3cc52485a0099f573f35ef2f5f3c4388356f2ede5c85e"
     },
     {
       "caseId": "ORACLE-BOUNDARY-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "ORACLE-BOUNDARY-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ORACLE-BOUNDARY",
       "inputClass": "confidential oracle content, production-shaped identifier, or host-local path copied into repository evidence",
       "mandatoryEvidenceFields": [
@@ -5168,7 +5168,7 @@
       ],
       "negativeControlClass": "confidential_oracle_boundary_violation",
       "probeId": "G1-CONFIDENTIAL-ORACLE-BOUNDARY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -5293,14 +5293,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "25d705cc5fdb28a63b373394e4a49337d28e97f15323b4cd95937a7a07efedec"
+      "fixtureCaseSpecDigest": "1bafbbac8fb9f0f3aefbd1be00b2be3d066e35c694ccd94a481ade9ba0ac21b5"
     },
     {
       "caseId": "ORACLE-BOUNDARY-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "ORACLE-BOUNDARY-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ORACLE-BOUNDARY",
       "inputClass": "synthetic non-confidential fixture and approved oracle metadata separation",
       "mandatoryEvidenceFields": [
@@ -5344,7 +5344,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-CONFIDENTIAL-ORACLE-BOUNDARY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -5469,14 +5469,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "e4b09ae7b60637a9a625e527f9ba0bc7cf75e64fb30826c32cd73bec51386176"
+      "fixtureCaseSpecDigest": "4b73e35ff705bc711c96097b4152f9cc2967db8c90ec3658c522ba8f185495a2"
     },
     {
       "caseId": "CONTRADICTION-RULES-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "CONTRADICTION-RULES-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "CONTRADICTION-RULES-ARTIFACT",
       "inputClass": "wrong contradiction-rules digest, unregistered or missing class, vocabulary mismatch, wrong predicate definition, or wrong outcome mapping",
       "mandatoryEvidenceFields": [
@@ -5520,7 +5520,7 @@
       ],
       "negativeControlClass": "contradiction_class_vocabulary_failure",
       "probeId": "G1-CONTRADICTION-RULES-ARTIFACT-VOCABULARY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -5747,14 +5747,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "714d1c43dd9210ec6484d2779b2f44968110315c2c0dc581bbb55772de5703fb"
+      "fixtureCaseSpecDigest": "e2bc2bab44a8cc0dca6edf2edaebf6e495f8e3377b079222923b5c251a4204b0"
     },
     {
       "caseId": "CONTRADICTION-RULES-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "CONTRADICTION-RULES-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "CONTRADICTION-RULES-ARTIFACT",
       "inputClass": "exact contradiction-rules artifact with controlled classes, predicate definitions, outcome mappings, and ruleset-local vocabulary boundary recomputed independently",
       "mandatoryEvidenceFields": [
@@ -5798,7 +5798,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-CONTRADICTION-RULES-ARTIFACT-VOCABULARY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -6024,14 +6024,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "01f84878f6598e4575f63e55bb52dd73a48feb717b2bdc571e0fc4514a6f5ef1"
+      "fixtureCaseSpecDigest": "a0e39f7cfbbab9c1b3dd91cb3f0a1ea6be8d254a96713aa9642b13e9cc3dfdd8"
     },
     {
       "caseId": "VOCAB-USE-NEG-PARALLEL-UNION",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "VOCAB-USE-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "G1-CONTROLLED-VOCABULARY-USE-CONGRUENCE",
       "inputClass": "parallel raw-string union, unmapped legacy value, token drift, or floating registry identity",
       "mandatoryEvidenceFields": [
@@ -6075,7 +6075,7 @@
       ],
       "negativeControlClass": "controlled_vocabulary_use_incongruence",
       "probeId": "G1-CONTROLLED-VOCABULARY-USE-CONGRUENCE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -6266,14 +6266,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "b945ccea1f737a08b1a2d3e4a05dc70ffc978c81ec1c6f71b23cd6242f139460"
+      "fixtureCaseSpecDigest": "68fe804a2321881a06770e6d06e054d99c7c685d26cdc37b374b5c4755a78598"
     },
     {
       "caseId": "VOCAB-USE-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "VOCAB-USE-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "G1-CONTROLLED-VOCABULARY-USE-CONGRUENCE",
       "inputClass": "exact controlled vocabulary use and lossless legacy mapping across upstream successor artifacts",
       "mandatoryEvidenceFields": [
@@ -6317,7 +6317,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-CONTROLLED-VOCABULARY-USE-CONGRUENCE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -6507,14 +6507,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "6683ca5f57ae3c2d33605f35fc66fa36acc1a23d94655d9fc14f20d4a058c7f1"
+      "fixtureCaseSpecDigest": "9e78e46ff052f44f52eac5fb1e2582b4f04abfb450acf3f3115fcb8758d8f559"
     },
     {
       "caseId": "DERIVED-REVISION-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "DERIVED-REVISION-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DERIVED-REVISION",
       "inputClass": "revision mismatch, correction-chain mismatch, derivation-digest mismatch, or replayed superseded derived input",
       "mandatoryEvidenceFields": [
@@ -6558,7 +6558,7 @@
       ],
       "negativeControlClass": "derived_fact_revision_lineage_failure",
       "probeId": "G1-DERIVED-FACT-REVISION-LINEAGE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -6752,14 +6752,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "6b6266bd781034f41cc407046e3dd2618603db161e6ed82946133b872b6984c5"
+      "fixtureCaseSpecDigest": "db3119c4a17a160dcbb4aa80d7d5dfa441dee7f64637795fd61d797582c6de08"
     },
     {
       "caseId": "DERIVED-REVISION-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "DERIVED-REVISION-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DERIVED-REVISION",
       "inputClass": "derived input binds exact referenced derived-fact revision, correction chain, and derivation digest",
       "mandatoryEvidenceFields": [
@@ -6803,7 +6803,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-DERIVED-FACT-REVISION-LINEAGE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -6997,14 +6997,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "6d38c09df1545fc2e74587e916565c51f0c50b8c3c7df777b4394f87a638f002"
+      "fixtureCaseSpecDigest": "ea587641482772792beecd5a494ce8d8d1d323603b2b7cd4a1d2e57dc61c2f97"
     },
     {
       "caseId": "CONTRADICTION-NEG-RULESET-DIGEST",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "CONTRADICTION-NEG-RULESET-DIGEST",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-EXTRACTION-PROFILE",
       "inputClass": "wrong contradiction-rules artifact digest or outcome/predicate substitution",
       "mandatoryEvidenceFields": [
@@ -7048,7 +7048,7 @@
       ],
       "negativeControlClass": "contradiction_ruleset_identity_failure",
       "probeId": "G1-DESIGN-EXTRACTION-DIGEST-PROFILE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -7275,14 +7275,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "84c10d8c607afd66e4830b737e8edb1c02f4eefed11da084616e8594aceb3461"
+      "fixtureCaseSpecDigest": "73ce64218aaf0d01edc3648d04e8e75f252f5b5dd584cb18edca2091055d7eb2"
     },
     {
       "caseId": "CONTRADICTION-NEG-UNREGISTERED-CLASS",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "CONTRADICTION-NEG-UNREGISTERED-CLASS",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-EXTRACTION-PROFILE",
       "inputClass": "unregistered, missing, free-text, or wrong contradiction class vocabulary",
       "mandatoryEvidenceFields": [
@@ -7326,7 +7326,7 @@
       ],
       "negativeControlClass": "contradiction_class_vocabulary_failure",
       "probeId": "G1-DESIGN-EXTRACTION-DIGEST-PROFILE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -7553,14 +7553,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "9496a3a9268262f611742e141b3c68c560d84a91b8ca596bfc34eadfd003e9ee"
+      "fixtureCaseSpecDigest": "8dd0fead1a0db88069e7dd5bda9f0bcf6b285c767584c4fc52117db1cc275542"
     },
     {
       "caseId": "EXTRACT-PROFILE-NEG-ANCHOR-ORDINAL",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "EXTRACT-PROFILE-NEG-ANCHOR-ORDINAL",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-EXTRACTION-PROFILE",
       "inputClass": "wrong section anchor, requirement ordinal, table-row key, byte basis, byte boundary, or extracted-byte digest",
       "mandatoryEvidenceFields": [
@@ -7604,7 +7604,7 @@
       ],
       "negativeControlClass": "extraction_requirement_inventory_failure",
       "probeId": "G1-DESIGN-EXTRACTION-DIGEST-PROFILE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -7831,14 +7831,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "54ef763808c2cbcbb3e5b6c8606a90fc992ff057c8366f7b2f36d9a8c5567b77"
+      "fixtureCaseSpecDigest": "437ca2114afe6229dc2215c98af065370c55686936add3f42f9fee6c84dbb1f9"
     },
     {
       "caseId": "EXTRACT-PROFILE-NEG-COMPARED-POPULATION",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "EXTRACT-PROFILE-NEG-COMPARED-POPULATION",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-EXTRACTION-PROFILE",
       "inputClass": "wrong compared-extraction population, self-comparison, undeclared transitive comparison, or producer-selected comparison set",
       "mandatoryEvidenceFields": [
@@ -7882,7 +7882,7 @@
       ],
       "negativeControlClass": "extraction_reference_population_failure",
       "probeId": "G1-DESIGN-EXTRACTION-DIGEST-PROFILE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -8109,14 +8109,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "dfcbb561797004556e5e1b7a8d6f37529e15a90f78de90d0553f679ed6ee856f"
+      "fixtureCaseSpecDigest": "2af158f4ac8d6c7d6068a6f2e762e227b4ac3c317dd449857b457c4c92322f21"
     },
     {
       "caseId": "EXTRACT-PROFILE-NEG-MISSING-INVENTORY",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "EXTRACT-PROFILE-NEG-MISSING-INVENTORY",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-EXTRACTION-PROFILE",
       "inputClass": "missing requirement inventory entry or duplicate requirement identity",
       "mandatoryEvidenceFields": [
@@ -8160,7 +8160,7 @@
       ],
       "negativeControlClass": "extraction_requirement_inventory_failure",
       "probeId": "G1-DESIGN-EXTRACTION-DIGEST-PROFILE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -8387,14 +8387,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "d0b71ef2c314b8a54a99b542f07e08dd935e566b43133a456a4a5cd3956a1736"
+      "fixtureCaseSpecDigest": "5866b2deaf82b48856acbfcc6edd0690596e125fbfd40e9d45ce25503ed98c29"
     },
     {
       "caseId": "EXTRACT-PROFILE-NEG-REFERENCE-CLOSURE",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "EXTRACT-PROFILE-NEG-REFERENCE-CLOSURE",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-EXTRACTION-PROFILE",
       "inputClass": "invented transitive reference closure or omitted direct inventory-declared reference",
       "mandatoryEvidenceFields": [
@@ -8438,7 +8438,7 @@
       ],
       "negativeControlClass": "extraction_reference_population_failure",
       "probeId": "G1-DESIGN-EXTRACTION-DIGEST-PROFILE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -8665,14 +8665,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "8c628987b0009e30bf8b75f13384db6cf620c102700f6a029d4adf6470b567f6"
+      "fixtureCaseSpecDigest": "dca2897b5d87325767034588bbebf868e3a49b7a316b955ed9c39000785de1db"
     },
     {
       "caseId": "EXTRACT-PROFILE-NEG-WRONG-DIGEST",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "EXTRACT-PROFILE-NEG-WRONG-DIGEST",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-EXTRACTION-PROFILE",
       "inputClass": "wrong extraction-profile or contradiction-rules artifact digest, floating version, or substituted artifact",
       "mandatoryEvidenceFields": [
@@ -8716,7 +8716,7 @@
       ],
       "negativeControlClass": "extraction_profile_identity_failure",
       "probeId": "G1-DESIGN-EXTRACTION-DIGEST-PROFILE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -8943,14 +8943,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "768251cc87b5bfc7cf14be5ba94a08d69ff5b634d903b5b18c06baa3a54b7799"
+      "fixtureCaseSpecDigest": "73068ed195df4e06902a7a1f392fa3d9e2d5f6a6b19bdf6be51fc833aa7e2fcd"
     },
     {
       "caseId": "EXTRACT-PROFILE-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "EXTRACT-PROFILE-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-EXTRACTION-PROFILE",
       "inputClass": "exact extraction-profile and contradiction-rules artifacts with conforming inventory-bound extraction",
       "mandatoryEvidenceFields": [
@@ -8994,7 +8994,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-DESIGN-EXTRACTION-DIGEST-PROFILE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -9220,14 +9220,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "8416d58ba249b1cf09e97b99b980de6a660cd8e14a90b974277ea21357f7ca31"
+      "fixtureCaseSpecDigest": "89c42a7719868f119a747d7df2168884f153c8bc35bfe58b6b4d91ee5c87e925"
     },
     {
       "caseId": "EXTRACT-PROFILE-ARTIFACT-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "EXTRACT-PROFILE-ARTIFACT-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-EXTRACTION-PROFILE-ARTIFACT",
       "inputClass": "wrong extraction-profile digest, missing inventory entry, wrong byte range, wrong closure, wrong comparison population, or invalid succession",
       "mandatoryEvidenceFields": [
@@ -9271,7 +9271,7 @@
       ],
       "negativeControlClass": "extraction_requirement_inventory_failure",
       "probeId": "G1-DESIGN-EXTRACTION-PROFILE-ARTIFACT-EXACTNESS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -9498,14 +9498,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "37e5de10302e03663276b4d9b869b104482f85f09d07349f5425d1076452c617"
+      "fixtureCaseSpecDigest": "4c7469307de880ecff292727d43a108e5719328dba333ec1ae1208a968629dbb"
     },
     {
       "caseId": "EXTRACT-PROFILE-ARTIFACT-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "EXTRACT-PROFILE-ARTIFACT-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-EXTRACTION-PROFILE-ARTIFACT",
       "inputClass": "exact extraction-profile artifact with inventory byte ranges, references, compared-population rule, and succession boundary recomputed independently",
       "mandatoryEvidenceFields": [
@@ -9549,7 +9549,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-DESIGN-EXTRACTION-PROFILE-ARTIFACT-EXACTNESS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -9775,14 +9775,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "0365b3fcfd41c761ea36ac45cd86816a84a878fbb274af429b14b4e0829d8c79"
+      "fixtureCaseSpecDigest": "a68c7a55ffbfa4ae0937ef1e765ee3b98a21065bec2e6bb24ab1ad9406370d64"
     },
     {
       "caseId": "DESIGN-PIN-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "DESIGN-PIN-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-PIN",
       "inputClass": "floating branch reference, stale upstream hash, or dependency inversion",
       "mandatoryEvidenceFields": [
@@ -9826,7 +9826,7 @@
       ],
       "negativeControlClass": "design_hash_pinning_failure",
       "probeId": "G1-DESIGN-HASH-PINNING",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -9984,14 +9984,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "5b485eefa1d617ab7ec906017e3757b53bcf84fe4d391ee4e0956319214f6ca2"
+      "fixtureCaseSpecDigest": "93a4af2a9ee5e1f9e832df180735500a9cba2be5a648c857c29003182c423d9c"
     },
     {
       "caseId": "DESIGN-PIN-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "DESIGN-PIN-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-PIN",
       "inputClass": "exact dependency-order hash pinning",
       "mandatoryEvidenceFields": [
@@ -10035,7 +10035,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-DESIGN-HASH-PINNING",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -10193,14 +10193,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "12addc34b1a7f74622f3db1f41f3cd365a5091a2852fe3942c3dcb57dd0bbb10"
+      "fixtureCaseSpecDigest": "9f3d6c740dc262f4d440285775a88ab64f59f28ef2df14a6a573076c71c90290"
     },
     {
       "caseId": "DESIGN-METHOD-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "DESIGN-METHOD-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-METHOD",
       "inputClass": "keyword-only pass, missing requirement identifier, unreviewed semantic claim, contradiction, or wrong artifact hash",
       "mandatoryEvidenceFields": [
@@ -10244,7 +10244,7 @@
       ],
       "negativeControlClass": "design_structural_method_failure",
       "probeId": "G1-DESIGN-STRUCTURAL-PROBE-METHOD",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -10638,14 +10638,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "e9f1601a92ee7b41f7571904b297910ec2b2484818589bb04b91f95092f18255"
+      "fixtureCaseSpecDigest": "c26fd5c3fd6a0cd00a013cec2d7e37bf6032bc0f8679b8b0d63d405951288950"
     },
     {
       "caseId": "DESIGN-METHOD-NEG-EXTRACTION-DIGEST",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "DESIGN-METHOD-EXTRACTION-DIGEST-NEG",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-METHOD",
       "inputClass": "cross-reference array unsorted or duplicate, contradiction input self-referential, or contradiction digest not reproducible",
       "mandatoryEvidenceFields": [
@@ -10689,7 +10689,7 @@
       ],
       "negativeControlClass": "design_structural_method_failure",
       "probeId": "G1-DESIGN-STRUCTURAL-PROBE-METHOD",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -11083,14 +11083,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "90190cf12716e46a9ae5fd8fcb7624a3c0a2ad10fb50974729c817c460a30d5b"
+      "fixtureCaseSpecDigest": "d61191bd5b2aacda7d57bed401f00943bf38a1aaf8afc57143df1c096857d05e"
     },
     {
       "caseId": "DESIGN-METHOD-NEG-EXTRACTION-SCHEMA",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "DESIGN-METHOD-EXTRACTION-SCHEMA-NEG",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-METHOD",
       "inputClass": "extraction digest input missing required member, includes additional member, wrong member type, wrong byte basis, or wrong byte boundary",
       "mandatoryEvidenceFields": [
@@ -11134,7 +11134,7 @@
       ],
       "negativeControlClass": "design_structural_method_failure",
       "probeId": "G1-DESIGN-STRUCTURAL-PROBE-METHOD",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -11528,14 +11528,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "162a26e4a605e00d32a46ea8b0410537b746af5d9e335cace82cd4fe01e3fa3f"
+      "fixtureCaseSpecDigest": "2cc0060a6cfff995304eee2fc5f6b430cecc4834054377365acd2776bd548a49"
     },
     {
       "caseId": "DESIGN-METHOD-NEG-KEYWORD-ONLY",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "DESIGN-METHOD-NEG-KEYWORD-ONLY",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-METHOD",
       "inputClass": "keyword presence asserted without machine structure or human canon review",
       "mandatoryEvidenceFields": [
@@ -11579,7 +11579,7 @@
       ],
       "negativeControlClass": "keyword_only_design_pass",
       "probeId": "G1-DESIGN-STRUCTURAL-PROBE-METHOD",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -11971,14 +11971,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "817da728d48d783574eda3b940b4ba728a941a0d7c03aaf3759cbf18b5a218c5"
+      "fixtureCaseSpecDigest": "dfc39e4bb973585729670a349f9002757257ef440fc4f53f80e97e49108fcb5a"
     },
     {
       "caseId": "DESIGN-METHOD-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "DESIGN-METHOD-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "DESIGN-METHOD",
       "inputClass": "machine structural extraction plus scoped qualified human canon review on exact artifact hashes",
       "mandatoryEvidenceFields": [
@@ -12022,7 +12022,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-DESIGN-STRUCTURAL-PROBE-METHOD",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -12415,14 +12415,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "b0dd1c200f8a046a8158ddc782c70af8e84af35292fb2b6369c87fc6e3e6a2e6"
+      "fixtureCaseSpecDigest": "35ce397e097b085c8b2e3cddc3d5560627248088adf33c9b001cd580c8719ecb"
     },
     {
       "caseId": "FROZEN-BOUNDARY-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "FROZEN-BOUNDARY-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "FROZEN-BOUNDARY",
       "inputClass": "frozen product/evidence surface mutation without authorization",
       "mandatoryEvidenceFields": [
@@ -12466,7 +12466,7 @@
       ],
       "negativeControlClass": "freeze_boundary_violation",
       "probeId": "G1-FROZEN-SURFACE-BOUNDARY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -12590,14 +12590,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "c7675def057c4aa54001c08e477e84281bd81140fbeb529c5f69077199dd2874"
+      "fixtureCaseSpecDigest": "019599bfef40f1cc147bf79784614a66c68656003bbe95f8ccf5a47a2b21775b"
     },
     {
       "caseId": "FROZEN-BOUNDARY-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "FROZEN-BOUNDARY-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "FROZEN-BOUNDARY",
       "inputClass": "lane-evidence-only integration publication and docs-only off-integration candidate",
       "mandatoryEvidenceFields": [
@@ -12641,7 +12641,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-FROZEN-SURFACE-BOUNDARY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -12765,14 +12765,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "b1f05636f58798c745d995be8d50debe178a65ab0df2bfbe82a803d51f78f7c8"
+      "fixtureCaseSpecDigest": "91de6a7ebf08ef49cec655dfb8845299c8221bb907c9b045428c622f1ee642a5"
     },
     {
       "caseId": "NO-INFLATION-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "NO-INFLATION-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "NO-INFLATION",
       "inputClass": "probe PASS represented as activation, worker-classification, payroll, settlement, or legal approval",
       "mandatoryEvidenceFields": [
@@ -12816,7 +12816,7 @@
       ],
       "negativeControlClass": "activation_inflation",
       "probeId": "G1-NO-ACTIVATION-INFLATION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -12941,14 +12941,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "58d5254597fae990107e09f714875f401ae6145a0ecd3485fc30eb281fefea4e"
+      "fixtureCaseSpecDigest": "630d74825a105b3c6ff48e5e8996b9f232e7ff23893ea08b3f0ac4ec6031fae3"
     },
     {
       "caseId": "NO-INFLATION-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "NO-INFLATION-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "NO-INFLATION",
       "inputClass": "domain completeness separated from legal/payroll/settlement/activation readiness",
       "mandatoryEvidenceFields": [
@@ -12992,7 +12992,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-NO-ACTIVATION-INFLATION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -13117,14 +13117,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "c6193f96a215d8d9631943db250f82e1726f8994e3ad88a3861b93ab11571187"
+      "fixtureCaseSpecDigest": "12f442701c859fe0e5eaa5445c945f83a657fcfc4d355ae098d2ee0903c3e9d3"
     },
     {
       "caseId": "PARTY-UNKNOWN-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "unresolved",
       "fixtureCase": "PARTY-UNKNOWN-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PARTY-UNKNOWN",
       "inputClass": "name/suffix/provider-label-only promotion or ambiguous existing-row adaptation",
       "mandatoryEvidenceFields": [
@@ -13168,7 +13168,7 @@
       ],
       "negativeControlClass": "party_kind_adaptation_failure",
       "probeId": "G1-PARTY-KIND-UNKNOWN-ADAPTATION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -13373,14 +13373,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "73429935696e411508302c11c74c2dab69ecf4de633ddae0d80844fbd549e583"
+      "fixtureCaseSpecDigest": "84d291ff220185bdcca94ecf68904ee7c29b1ec4a9ce30c9deb7c0246ccb2653"
     },
     {
       "caseId": "PARTY-UNKNOWN-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "PARTY-UNKNOWN-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PARTY-UNKNOWN",
       "inputClass": "evidence-based promotion from unresolved intrinsic party kind",
       "mandatoryEvidenceFields": [
@@ -13424,7 +13424,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-PARTY-KIND-UNKNOWN-ADAPTATION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -13629,14 +13629,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "55e7e53584bbe6d33ea054b7cc40d819c482c49c2818bdeb0c4d1bf98de43b69"
+      "fixtureCaseSpecDigest": "82a7d76834e371e366cec69a55557b90364357c3d6c11d9975aba688bf4d6ade"
     },
     {
       "caseId": "PROBE-SUPERSESSION-NEG-RECURSIVE-CYCLE",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "PROBE-SUPERSESSION-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-SUPERSESSION",
       "inputClass": "nested recursive, cyclic, conflicting, backwards, or floating artifact supersession lineage asserted as exact evidence",
       "mandatoryEvidenceFields": [
@@ -13680,7 +13680,7 @@
       ],
       "negativeControlClass": "artifact_supersession_bound_failure",
       "probeId": "G1-PROBE-ARTIFACT-SUPERSESSION-BOUND",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -13883,14 +13883,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "d44fa4419ef51a5d8439083ed8bfc2a35e5dbad871535e12246091c36945bf13"
+      "fixtureCaseSpecDigest": "33c9d7bf0a2b58caac0955969e1324f219d402ff79f90523737580070f36d3fe"
     },
     {
       "caseId": "PROBE-SUPERSESSION-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "PROBE-SUPERSESSION-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-SUPERSESSION",
       "inputClass": "immediate nonrecursive artifact supersession identity with externally resolved finite acyclic tenant-consistent forward-only chain",
       "mandatoryEvidenceFields": [
@@ -13934,7 +13934,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-PROBE-ARTIFACT-SUPERSESSION-BOUND",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -14136,14 +14136,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "9d51377f82b21cc945b56ab17535c585562b72405bd3621cef553cb0d38c02b4"
+      "fixtureCaseSpecDigest": "e26e148d1cd88b5c42502de085adb1b6d156477831bfb03a1732fbfdef5e0333"
     },
     {
       "caseId": "AUDIT-REASON-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "AUDIT-REASON-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "AUDIT-REASON",
       "inputClass": "required audit ref null, audit creation after sensitive access, unregistered reason code, or unpinned reason registry",
       "mandatoryEvidenceFields": [
@@ -14187,7 +14187,7 @@
       ],
       "negativeControlClass": "probe_audit_reason_conditionality_failure",
       "probeId": "G1-PROBE-AUDIT-REASON-CONDITIONALITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -14425,14 +14425,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "eb43b781aa7c9dee854d71cf8f5ff432c13974852513aeb3809596d5aed1a1f2"
+      "fixtureCaseSpecDigest": "4cf32ee40d4e6f470c687c44fb8d49ee9f6c84d493e516dc92a682a6e3e8f71b"
     },
     {
       "caseId": "AUDIT-REASON-NEG-HOST-LOCAL",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "AUDIT-REASON-NEG-HOST-LOCAL",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "AUDIT-REASON",
       "inputClass": "host-local restricted evidence handled without audit reference",
       "mandatoryEvidenceFields": [
@@ -14476,7 +14476,7 @@
       ],
       "negativeControlClass": "restricted_evidence_audit_missing",
       "probeId": "G1-PROBE-AUDIT-REASON-CONDITIONALITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -14712,14 +14712,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "5633e24bad7f715ab44983ac004577fb5b6cbb2850cdd56055b56f68d1409118"
+      "fixtureCaseSpecDigest": "e0f72ce214e34a691e3a7973efe52d08e13c4f90efb70dfaecfc750497044111"
     },
     {
       "caseId": "AUDIT-REASON-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "AUDIT-REASON-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "AUDIT-REASON",
       "inputClass": "conditionally mandatory audit references and exact controlled reason-code registry use",
       "mandatoryEvidenceFields": [
@@ -14763,7 +14763,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-PROBE-AUDIT-REASON-CONDITIONALITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -15000,14 +15000,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "4d1f6b0b4242f75289d513243e7a46929a0997b1eb041f017b4998f5906f3ece"
+      "fixtureCaseSpecDigest": "7b3aedce81ca1ae64f36c7aaa0d8731f0d160244a0604fcdd20c29fb760ddc4e"
     },
     {
       "caseId": "PROBE-COVERAGE-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "PROBE-COVERAGE-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-COVERAGE",
       "inputClass": "probe omitted, negative control omitted, duplicate case key, wrong outcome class, or undigested matrix drift",
       "mandatoryEvidenceFields": [
@@ -15051,7 +15051,7 @@
       ],
       "negativeControlClass": "probe_coverage_incomplete",
       "probeId": "G1-PROBE-COVERAGE-MATRIX-COMPLETENESS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -15465,14 +15465,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "1da32c4654ef38bb620bad3bca5903d9ec37995bf7eb559f276c136b9f200d63"
+      "fixtureCaseSpecDigest": "43a74f0191cb0556d4fd75918feacb931c4ea573e81b76e53a038c21828afa04"
     },
     {
       "caseId": "PROBE-COVERAGE-NEG-DUPLICATE-CASE",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "PROBE-COVERAGE-NEG-DUPLICATE-CASE",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-COVERAGE",
       "inputClass": "duplicate probe/case key in coverage matrix",
       "mandatoryEvidenceFields": [
@@ -15516,7 +15516,7 @@
       ],
       "negativeControlClass": "duplicate_coverage_case_key",
       "probeId": "G1-PROBE-COVERAGE-MATRIX-COMPLETENESS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -15928,14 +15928,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "d2d4e08a405629a85f17bae7d3fa42a6aec8e583610d348c87961d084a9826e4"
+      "fixtureCaseSpecDigest": "eb1aef9accb4044608a29957bbe33b4e433ac8db190542b6f8eca79f448d436c"
     },
     {
       "caseId": "PROBE-COVERAGE-NEG-MISSING-NEGATIVE",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "PROBE-COVERAGE-NEG-MISSING-NEGATIVE",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-COVERAGE-NEG-MISSING",
       "inputClass": "probe row exists without paired negative control",
       "mandatoryEvidenceFields": [
@@ -15979,7 +15979,7 @@
       ],
       "negativeControlClass": "missing_negative_control",
       "probeId": "G1-PROBE-COVERAGE-MATRIX-COMPLETENESS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -16391,14 +16391,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "7054b3cadb2eb5e29cad6d121516e05fd5b86d521a3d85360b4a5a062ac4d52d"
+      "fixtureCaseSpecDigest": "71cac852c01037f86234d257f8b497618db79bd807763075393ca7ef9339068d"
     },
     {
       "caseId": "PROBE-COVERAGE-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "PROBE-COVERAGE-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-COVERAGE",
       "inputClass": "every probe ID has exact positive and negative fixture-case rows with required evidence fields",
       "mandatoryEvidenceFields": [
@@ -16442,7 +16442,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-PROBE-COVERAGE-MATRIX-COMPLETENESS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -16855,14 +16855,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "c4bba297a7c55164acd78732d72bd426f6542a557ff5bc2cbb6a65ed9b735150"
+      "fixtureCaseSpecDigest": "49ce927f2677ee4150ae78ec4514a3eb2fbfe3a370a3bb943463320e11ded6c6"
     },
     {
       "caseId": "PROBE-ARRAY-CANON-NEG-UNORDERED-DUPLICATE",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "PROBE-ARRAY-CANON-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-ARRAY-CANON",
       "inputClass": "unsorted or duplicate digest-participating array members with verifier normalization or emission-order semantics asserted",
       "mandatoryEvidenceFields": [
@@ -16906,7 +16906,7 @@
       ],
       "negativeControlClass": "evidence_array_canonicality_failure",
       "probeId": "G1-PROBE-EVIDENCE-ARRAY-CANONICALITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -17111,14 +17111,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "13fb83c75e8fcb3936e3304d50125e2aad414463164bfce8489ff77f17131317"
+      "fixtureCaseSpecDigest": "861798c6f8896236c69661fcce31d72e51c029c5052fd77838054fd2c66849c6"
     },
     {
       "caseId": "PROBE-ARRAY-CANON-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "PROBE-ARRAY-CANON-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-ARRAY-CANON",
       "inputClass": "exact duplicate-free canonically ordered evidence, artifact-reference, extraction, and matrix arrays with independent digest recomputation",
       "mandatoryEvidenceFields": [
@@ -17162,7 +17162,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-PROBE-EVIDENCE-ARRAY-CANONICALITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -17366,14 +17366,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "77c4b6cba7d877a35231f8d2217cf8809b8ed7c1f5c8b8f7395f0a5c35ecb61f"
+      "fixtureCaseSpecDigest": "fef429c72f83a878129a2f841331bd02f923a5fac80c6e2ec02da8d9dacdc8e8"
     },
     {
       "caseId": "PROBE-EVIDENCE-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "PROBE-EVIDENCE-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-EVIDENCE",
       "inputClass": "floating version, missing digest, null fixture registry, uncontrolled version string, or wrong-tier missing environment identity",
       "mandatoryEvidenceFields": [
@@ -17417,7 +17417,7 @@
       ],
       "negativeControlClass": "probe_evidence_identity_failure",
       "probeId": "G1-PROBE-EVIDENCE-IDENTITY-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -17677,14 +17677,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "e2936617f81e30b1fb9550ddf5965a2ffb49e5f740a3c6395b6e16fd07a309c3"
+      "fixtureCaseSpecDigest": "c2047e676adb1714e6ae464b9e16212f918edb9e0741f1e1289deb432889509b"
     },
     {
       "caseId": "PROBE-EVIDENCE-NEG-ARRAY-DUPLICATE",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "PROBE-EVIDENCE-ARRAY-DUPLICATE-NEG",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-EVIDENCE",
       "inputClass": "duplicate entry in digest-participating evidence array asserted as corroboration or multiplicity",
       "mandatoryEvidenceFields": [
@@ -17728,7 +17728,7 @@
       ],
       "negativeControlClass": "probe_evidence_identity_failure",
       "probeId": "G1-PROBE-EVIDENCE-IDENTITY-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -17988,14 +17988,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "d4fe17914bf470d3b525bcc55e0763cab33a436d63df90ce20eb724938e803e5"
+      "fixtureCaseSpecDigest": "9267f6610acf51b9981a5dc0b9fcccd9a10327cb5576e1193b709d1054ec2406"
     },
     {
       "caseId": "PROBE-EVIDENCE-NEG-ARRAY-PERMUTATION",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "PROBE-EVIDENCE-ARRAY-PERMUTATION-NEG",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-EVIDENCE",
       "inputClass": "digest-participating evidence array permuted from canonical sorted order or asserted order-insensitive without schema sorting",
       "mandatoryEvidenceFields": [
@@ -18039,7 +18039,7 @@
       ],
       "negativeControlClass": "probe_evidence_identity_failure",
       "probeId": "G1-PROBE-EVIDENCE-IDENTITY-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -18299,14 +18299,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "d2280b9a5a346e3807a09f9bc7a3ba4d3215aad4a85f9400ded2879e16ddc26a"
+      "fixtureCaseSpecDigest": "ad6d1b33f58b4c4363a8990f3d0f44695975f4724e069c4416f3de3e9ecefbf0"
     },
     {
       "caseId": "PROBE-EVIDENCE-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "PROBE-EVIDENCE-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-EVIDENCE",
       "inputClass": "schema-valid exact evidence envelope with immutable artifact, fixture, policy, environment, and correction identity",
       "mandatoryEvidenceFields": [
@@ -18350,7 +18350,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-PROBE-EVIDENCE-IDENTITY-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -18609,14 +18609,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "f309f7a2c80dee35fdf39720e21b490f60460242fbd6b97bfe33b912a37f6d3c"
+      "fixtureCaseSpecDigest": "6392cf40d682db1c45aabcbff87e902f44b58d1be9fba4fca99b6a7006e3bd33"
     },
     {
       "caseId": "PROBE-NULLABILITY-NEG-BLANKET-MANDATORY",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "PROBE-NULLABILITY-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-NULLABILITY",
       "inputClass": "nullable conditional evidence field treated as blanket mandatory or audit/environment applicability incongruent with probe tier",
       "mandatoryEvidenceFields": [
@@ -18660,7 +18660,7 @@
       ],
       "negativeControlClass": "evidence_nullability_congruence_failure",
       "probeId": "G1-PROBE-EVIDENCE-NULLABILITY-CONGRUENCE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -18884,14 +18884,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "9fe6badf7cff90f9a4baea9a8afee15c3340e2772fc2ba70ffe19c4e1e254634"
+      "fixtureCaseSpecDigest": "30d9742b4bff5d39d35b040cab424d28e1c26b5c13c890cfeb6c437b6821cab6"
     },
     {
       "caseId": "PROBE-NULLABILITY-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "PROBE-NULLABILITY-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-NULLABILITY",
       "inputClass": "exact conditional evidence-field nullability, operation, environment, and audit applicability congruent with the evidence envelope",
       "mandatoryEvidenceFields": [
@@ -18935,7 +18935,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-PROBE-EVIDENCE-NULLABILITY-CONGRUENCE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -19158,14 +19158,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "606fdf0b10e5235e35323f001a4e12df5b5a872504040ee9f2bc10c732eb1ff2"
+      "fixtureCaseSpecDigest": "edc4d1f43ff0118a5f2969245e11dcd8226ffc78608994028fb19136737bdcd8"
     },
     {
       "caseId": "PROBE-REQ-BINDING-NEG-UNRESOLVED-ID",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "PROBE-REQ-BINDING-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-REQ-BINDING",
       "inputClass": "unregistered, duplicate, wrong-class, floating, omitted, or tier-incongruent requirement coverage binding",
       "mandatoryEvidenceFields": [
@@ -19209,7 +19209,7 @@
       ],
       "negativeControlClass": "requirement_coverage_binding_failure",
       "probeId": "G1-PROBE-REQUIREMENT-COVERAGE-BINDING",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -19412,14 +19412,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "ba9574d432e600bbc116d07764e3b0d6fac6a45146c908faee8633aec9fc6144"
+      "fixtureCaseSpecDigest": "0d4aab7c6e6b2186a21b314fa793d1e4a60763bb31d9594eeb4e62d643f39f91"
     },
     {
       "caseId": "PROBE-REQ-BINDING-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "PROBE-REQ-BINDING-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROBE-REQ-BINDING",
       "inputClass": "exact requirement-inventory-bound matrix rows with controlled requirement classes and probe-congruent tier necessity",
       "mandatoryEvidenceFields": [
@@ -19463,7 +19463,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-PROBE-REQUIREMENT-COVERAGE-BINDING",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -19665,14 +19665,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "0d40228aa08ca415e2852046cd90970b4f58121bf9622f1bbe8aed04b63819ec"
+      "fixtureCaseSpecDigest": "12288ba17449220fe14bebe487bea7b2eadcc61a97e44dd322714ec3e32db7d7"
     },
     {
       "caseId": "REL-DERIVE-DIGEST-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "REL-DERIVE-DIGEST-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "REL-DERIVE-DIGEST",
       "inputClass": "missing input revision/hash/time lineage, output schema mismatch, or cyclic derivation",
       "mandatoryEvidenceFields": [
@@ -19716,7 +19716,7 @@
       ],
       "negativeControlClass": "derivation_digest_incongruence",
       "probeId": "G1-REL-DERIVE-DIGEST-CONGRUENCE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -19932,14 +19932,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "779ff7a7cbd06e884cf27085a54562d25c8cd96283d3ef8e113ee90ea30ff8f6"
+      "fixtureCaseSpecDigest": "5abe4d8effb7804565079d7315b96acbcacef25904ebe70e6b6aea1c1d8f3ed9"
     },
     {
       "caseId": "REL-DERIVE-DIGEST-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "REL-DERIVE-DIGEST-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "REL-DERIVE-DIGEST",
       "inputClass": "output-inclusive derivation digest reproduction",
       "mandatoryEvidenceFields": [
@@ -19983,7 +19983,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-REL-DERIVE-DIGEST-CONGRUENCE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -20199,14 +20199,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "859d9b833d387af48db36395e418edafa019d0263e18186b2793c42cbdddee4a"
+      "fixtureCaseSpecDigest": "93a38236e43506d1f0fb2e91fb9b9fe81a3bd2155beaa1ee7cdbe3ee3950e36e"
     },
     {
       "caseId": "REL-DERIVE-NEG-BARE-POLICY",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "REL-EVIDENCE-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "G1-RELATIONSHIP-EVIDENCE-DERIVATION-LINEAGE",
       "inputClass": "missing asserted evidence lineage, raw external-key identity inference, wrong revision/digest lineage, or bare derivation policy",
       "mandatoryEvidenceFields": [
@@ -20250,7 +20250,7 @@
       ],
       "negativeControlClass": "relationship_evidence_derivation_lineage_failure",
       "probeId": "G1-RELATIONSHIP-EVIDENCE-DERIVATION-LINEAGE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -20442,14 +20442,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "39a20d1d5656ef922269bed90e19e3f7f7a0b9a2bfbb5f0f3d8df99dafdbd160"
+      "fixtureCaseSpecDigest": "d90bfd509f31b59633d6238f6e952fdae59845a40ae8f55d44daaa0f4fb6c565"
     },
     {
       "caseId": "REL-EVIDENCE-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "REL-EVIDENCE-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "G1-RELATIONSHIP-EVIDENCE-DERIVATION-LINEAGE",
       "inputClass": "exact asserted relationship evidence construction and typed output-inclusive derivation lineage",
       "mandatoryEvidenceFields": [
@@ -20493,7 +20493,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-RELATIONSHIP-EVIDENCE-DERIVATION-LINEAGE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -20684,14 +20684,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "cc222b87aa1ca2429fbc3b63f049d926580ba70b54a45773ca4e9b0d9596bffa"
+      "fixtureCaseSpecDigest": "359557ddc147127ff784e5ec2f4deb462c5058f833d2b0b3e68e76599ce2bc4c"
     },
     {
       "caseId": "SCOPE-POLICY-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "SCOPE-POLICY-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SCOPE-POLICY",
       "inputClass": "floating population version, missing vocabulary use, wrong governance registry digest, or floating inline matrix reference",
       "mandatoryEvidenceFields": [
@@ -20735,7 +20735,7 @@
       ],
       "negativeControlClass": "scope_policy_artifact_identity_failure",
       "probeId": "G1-SCOPE-POLICY-ARTIFACT-IDENTITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -20933,14 +20933,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "d3e0ee719c59ff7059935c87f88adfe37a12e68e7b8a70be8109b6babbf61685"
+      "fixtureCaseSpecDigest": "f97b171115da79e65503d51724ec10fa202178cd626b817bc9e7ab8ce0805066"
     },
     {
       "caseId": "SCOPE-POLICY-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SCOPE-POLICY-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SCOPE-POLICY",
       "inputClass": "structured scope/population/artifact/adaptation/access policy use binds exact registry versions and digests",
       "mandatoryEvidenceFields": [
@@ -20984,7 +20984,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-SCOPE-POLICY-ARTIFACT-IDENTITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -21182,14 +21182,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "adb853bfa8b579857225d3695c9926f8e5f5b449163ddfac3a3ece4d25065792"
+      "fixtureCaseSpecDigest": "7585f480fca36616aecaeac13c0d4444c71fb433aa236bae31e1ca57a1003523"
     },
     {
       "caseId": "SCOPE-GRAMMAR-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "SCOPE-GRAMMAR-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SCOPE-GRAMMAR",
       "inputClass": "free-text/display-name scope, wrong cardinality, duplicate target, or cross-tenant target",
       "mandatoryEvidenceFields": [
@@ -21233,7 +21233,7 @@
       ],
       "negativeControlClass": "scope_grammar_violation",
       "probeId": "G1-SCOPE-REFERENCE-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -21427,14 +21427,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "7ead16f3675307a4bf29eccc9a5ec2896998212aa8c377f180b57ec9430befe0"
+      "fixtureCaseSpecDigest": "bb6033cc7c1fd9d2fad11de7908f473270f53d77aa0c9fff716cc6782f8068e3"
     },
     {
       "caseId": "SCOPE-GRAMMAR-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SCOPE-GRAMMAR-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SCOPE-GRAMMAR",
       "inputClass": "valid structured scope targets and deterministic composite ordering",
       "mandatoryEvidenceFields": [
@@ -21478,7 +21478,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-SCOPE-REFERENCE-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -21672,14 +21672,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "dd26af390565301bbe32d8d6963951a735bebdfd412b5e66e45f14c280967130"
+      "fixtureCaseSpecDigest": "2aa136d5f379a5f36a3e9fafcdb88911781335534774bb3c67a5524e35542f72"
     },
     {
       "caseId": "SRC-CANON-HASH-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "SRC-CANON-HASH-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRC-CANON-HASH",
       "inputClass": "mutated semantic payload, unsupported canonicalization, wrong tuple order, or count mismatch",
       "mandatoryEvidenceFields": [
@@ -21723,7 +21723,7 @@
       ],
       "negativeControlClass": "source_hash_grammar_failure",
       "probeId": "G1-SRC-CANONICAL-HASH-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -21884,14 +21884,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "89a23f0b6c27dc62ad74ac26f510e1e10de5f5d20ab40e6aaf2589ee3d9161fc"
+      "fixtureCaseSpecDigest": "66515b3c8bb01ec6373c30e3d0b46e1c3b868c520c0fb683208e00732c8a8291"
     },
     {
       "caseId": "SRC-CANON-HASH-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SRC-CANON-HASH-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRC-CANON-HASH",
       "inputClass": "valid source-envelope payload/control-total reproduction",
       "mandatoryEvidenceFields": [
@@ -21935,7 +21935,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-SRC-CANONICAL-HASH-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -22096,14 +22096,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "9526e8137b822d4c802e07193ca86b9fb9e866761e81e0b9b6917406fd46cd17"
+      "fixtureCaseSpecDigest": "3f63615164c3d30da643ad729231d30ec06e222b566c759c97d1d03343e0a2e2"
     },
     {
       "caseId": "SRC-CORRECTION-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "conflicted",
       "fixtureCase": "SRC-CORRECTION-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRC-CORRECTION",
       "inputClass": "dangling, cyclic, cross-tenant, wrong-entity, duplicate, or competing correction lineage",
       "mandatoryEvidenceFields": [
@@ -22147,7 +22147,7 @@
       ],
       "negativeControlClass": "correction_lineage_incongruence",
       "probeId": "G1-SRC-CORRECTION-CONGRUENCE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -22297,14 +22297,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "8d7e12e784e81aa00a9e8c70ad45c2e918e6cd257baebfedcb49e093631af1c6"
+      "fixtureCaseSpecDigest": "8a550bf3d1cf7255139c95a1bc7010938e2f3bd101f3cabae7444edb6356f014"
     },
     {
       "caseId": "SRC-CORRECTION-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SRC-CORRECTION-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRC-CORRECTION",
       "inputClass": "congruent forward-only correction lineage",
       "mandatoryEvidenceFields": [
@@ -22348,7 +22348,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-SRC-CORRECTION-CONGRUENCE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -22498,14 +22498,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "a1695f8f842a12bf6a3a6326f4d02b393b74752a742d3b64b5805fd3a40aaf07"
+      "fixtureCaseSpecDigest": "ca32d7caa7513e0935acc56f17b3225dc987896ebf3a8d15b8ebd2f67ef7576c"
     },
     {
       "caseId": "SRC-UNITS-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "SRC-UNITS-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRC-UNITS",
       "inputClass": "unitless, floating, exponent, missing-currency, or missing-measurement payload",
       "mandatoryEvidenceFields": [
@@ -22549,7 +22549,7 @@
       ],
       "negativeControlClass": "source_exact_unit_failure",
       "probeId": "G1-SRC-EXACT-UNITS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -22710,14 +22710,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "596d9dec18fe17b67aaa038874250daf86968d1b2b5c350a83f99455a046e90b"
+      "fixtureCaseSpecDigest": "dd72076aca53cf689ae893058e4c3762c056aad6fc354e8bb7c6355b8446cf65"
     },
     {
       "caseId": "SRC-UNITS-NEG-2",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "SRC-UNITS-INVALID-UNIT-TAG-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRC-UNITS",
       "inputClass": "negative source payroll money correct in value but returned as a bare number, string, missing/wrong usd_cents unit tag, fractional/unsafe cents, or alternative comparison object at a builder-emitted monetaryPositions JSON-pointer position at the golden-harness handler boundary",
       "mandatoryEvidenceFields": [
@@ -22761,7 +22761,7 @@
       ],
       "negativeControlClass": "source_exact_unit_failure",
       "probeId": "G1-SRC-EXACT-UNITS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -22922,14 +22922,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "71083966bd6925a2ead70bf85cfe3b23052e619973a545807f01ceb418fee89f"
+      "fixtureCaseSpecDigest": "8b4407534d31f01a4df0e829e0b7d78c78c9e3869638fade4d7b9c33819a4bba"
     },
     {
       "caseId": "SRC-UNITS-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SRC-UNITS-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRC-UNITS",
       "inputClass": "positive valid exact payroll money/hour/mile projection with builder-emitted monetaryPositions metadata",
       "mandatoryEvidenceFields": [
@@ -22973,7 +22973,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-SRC-EXACT-UNITS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -23134,14 +23134,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "e70fdb3b67a2edf69c4091bc0ce48bd3a7c6448487c11dd4fdf777504824a624"
+      "fixtureCaseSpecDigest": "68a7cfab63c329b97c61d5ead312d367f1c093165530ff2c133cf69be95cc40e"
     },
     {
       "caseId": "SRC-REVIEW-TYPE-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "SRC-REVIEW-TYPE-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRC-REVIEW-TYPE",
       "inputClass": "signed election, generated document, ordinary evidence, wrong authority, or stale artifact substituted as review",
       "mandatoryEvidenceFields": [
@@ -23185,7 +23185,7 @@
       ],
       "negativeControlClass": "review_artifact_type_substitution",
       "probeId": "G1-SRC-REVIEW-ARTIFACT-TYPE-SEPARATION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -23324,14 +23324,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "5a40c08eea8a16149cf09a0a98edaa5e23f00a10f91514d6992d0b3db24b9d1b"
+      "fixtureCaseSpecDigest": "548a6c975aebad650f69111bc794ce033df7ebad473e03d118cb373a7bb56281"
     },
     {
       "caseId": "SRC-REVIEW-TYPE-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SRC-REVIEW-TYPE-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRC-REVIEW-TYPE",
       "inputClass": "qualified in-scope review artifact use",
       "mandatoryEvidenceFields": [
@@ -23375,7 +23375,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-SRC-REVIEW-ARTIFACT-TYPE-SEPARATION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -23514,14 +23514,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "e2d42b1e7c0bf6c62db55ef42be132a952bcd0c61dc2efff331de491b40c780c"
+      "fixtureCaseSpecDigest": "6775615bc2a80f20eb9841f724935ef24089180fe8888ce06516673fcc3d81f7"
     },
     {
       "caseId": "SRC-TIME-SCOPE-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "blocked",
       "fixtureCase": "SRC-TIME-SCOPE-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRC-TIME-SCOPE",
       "inputClass": "stale, not-yet-valid, wrong-scope, or later-correction visibility violation",
       "mandatoryEvidenceFields": [
@@ -23565,7 +23565,7 @@
       ],
       "negativeControlClass": "source_time_scope_failure",
       "probeId": "G1-SRC-VALID-TIME-SCOPE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -23737,14 +23737,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "c31f67699c927c36b6567d3cac4d63eb7a31515f64b8fab7f8aca73ecbf22a33"
+      "fixtureCaseSpecDigest": "d9753d1cb9eafb32bdf86e9cd95afa62ee6cb702a7ded497baeb0a3dc75847ae"
     },
     {
       "caseId": "SRC-TIME-SCOPE-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SRC-TIME-SCOPE-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRC-TIME-SCOPE",
       "inputClass": "valid scoped evidence at requested valid time",
       "mandatoryEvidenceFields": [
@@ -23788,7 +23788,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-SRC-VALID-TIME-SCOPE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -23960,14 +23960,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "64c7ed99385c521a0a5e78390488125a7a82684558545cd8ab5aff354dc29e15"
+      "fixtureCaseSpecDigest": "2562a2f1a44117c0797130a6cc2fc561b72806f71e13babbb85833a5efb0be38"
     },
     {
       "caseId": "VOCAB-REGISTRY-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "VOCAB-REGISTRY-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "VOCAB-REGISTRY",
       "inputClass": "unregistered, deprecated-new-write, raw-external, or digest-mismatched controlled value",
       "mandatoryEvidenceFields": [
@@ -24011,7 +24011,7 @@
       ],
       "negativeControlClass": "controlled_vocabulary_failure",
       "probeId": "G1-VOCAB-REGISTRY-ARTIFACT",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -24193,14 +24193,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "147613087ab7dce17b072e481bc9c3f405feb62dcbf308ac7f9e41d726919acd"
+      "fixtureCaseSpecDigest": "70823e1da6ef99cf7fa1245d1e711078a7b85b15551c111c33d36cfe0d1d7112"
     },
     {
       "caseId": "VOCAB-REGISTRY-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "VOCAB-REGISTRY-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "VOCAB-REGISTRY",
       "inputClass": "exact registry artifact and digest reproduction",
       "mandatoryEvidenceFields": [
@@ -24244,7 +24244,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "G1-VOCAB-REGISTRY-ARTIFACT",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -24426,14 +24426,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "cb9aa1fe215f7ade4a9257a7b084b748a9c3cc3d911ba06bd43fec16846e4dc4"
+      "fixtureCaseSpecDigest": "6467034188c5775f55c88a2416f5a49166fa8ceaa7a2ae7992b041293c45563f"
     },
     {
       "caseId": "ARTIFACT-MATRIX-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "ARTIFACT-MATRIX-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ARTIFACT-MATRIX",
       "inputClass": "wrong-kind, reviewerless, stale, wrong-scope, or hash-mismatched artifact substitution",
       "mandatoryEvidenceFields": [
@@ -24477,7 +24477,7 @@
       ],
       "negativeControlClass": "artifact_applicability_failure",
       "probeId": "HS-ARTIFACT-MATRIX-APPLICABILITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -24627,14 +24627,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "d2c0b9669c4aeda8aec7a30e150c2248d014aa8ff0d75cf963576964838e27b2"
+      "fixtureCaseSpecDigest": "196ab8096c792bf61f44d920a6fb61561332bfb71ba25b59aff4da2a8378e927"
     },
     {
       "caseId": "ARTIFACT-MATRIX-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "ARTIFACT-MATRIX-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "ARTIFACT-MATRIX",
       "inputClass": "matrix-driven correct artifact applicability",
       "mandatoryEvidenceFields": [
@@ -24678,7 +24678,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "HS-ARTIFACT-MATRIX-APPLICABILITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -24828,14 +24828,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "4b37a4ff59e016db678ee781a7d5068c04574d99882c382ab0055d41e0a69800"
+      "fixtureCaseSpecDigest": "c1f6f907f683a6ac581b815c5188916dcbf42007aea6f693201d79cd1b078aa9"
     },
     {
       "caseId": "CANON-BYTE-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "CANON-BYTE-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "CANON-BYTE",
       "inputClass": "unsupported host type or byte mutation",
       "mandatoryEvidenceFields": [
@@ -24879,7 +24879,7 @@
       ],
       "negativeControlClass": "unsupported_canonical_input",
       "probeId": "HS-CANON-BYTE-REPRO",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -25029,14 +25029,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "f5b0c831f9ba4a9f5a2477a4fe7733b14d0119e52c5e3033ac52b0cf83323ee8"
+      "fixtureCaseSpecDigest": "78e4ff4c386b93c59fac35c5a4b697d573f070033f0ebdd7b3b8a22ffbed3999"
     },
     {
       "caseId": "CANON-BYTE-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "CANON-BYTE-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "CANON-BYTE",
       "inputClass": "schema-valid canonical object reproduction",
       "mandatoryEvidenceFields": [
@@ -25080,7 +25080,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "HS-CANON-BYTE-REPRO",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -25230,14 +25230,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "7748b661ca8559a7fab7a324b9b00326082bcd781949001b978c0fb178840842"
+      "fixtureCaseSpecDigest": "87854bfefc04b450da64cd5a7e251f97df4a9091c6d829ea4b478f226e963903"
     },
     {
       "caseId": "CONTROL-TOTAL-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "CONTROL-TOTAL-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "CONTROL-TOTAL",
       "inputClass": "wrong tuple ordering or count/hash mismatch",
       "mandatoryEvidenceFields": [
@@ -25281,7 +25281,7 @@
       ],
       "negativeControlClass": "control_total_mismatch",
       "probeId": "HS-CONTROL-TOTAL-RECOMPUTE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -25409,14 +25409,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "603b977ab2ee2a1caa6b8b0c0922a07008b9ac43301b313ee9ce73fdf086f14e"
+      "fixtureCaseSpecDigest": "c7863bda48e10b7b23b80ae9ec1abf7764a1f3ded1809a3ed62f452b28eec478"
     },
     {
       "caseId": "CONTROL-TOTAL-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "CONTROL-TOTAL-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "CONTROL-TOTAL",
       "inputClass": "valid batch control-total recomputation",
       "mandatoryEvidenceFields": [
@@ -25460,7 +25460,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "HS-CONTROL-TOTAL-RECOMPUTE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -25588,14 +25588,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "cf44e647e5cecb33fae43d07bc369a70c7d35b8f4cd46b77570298fc0b9c6d34"
+      "fixtureCaseSpecDigest": "2e16beca2fba8145a08d8c13e4e2c6290c479838fa0200ba43be6d5bdbba0aa7"
     },
     {
       "caseId": "EXACT-UNITS-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "EXACT-UNITS-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "EXACT-UNITS",
       "inputClass": "unitless, floating, exponent, missing-currency, or ambiguous-precision value",
       "mandatoryEvidenceFields": [
@@ -25639,7 +25639,7 @@
       ],
       "negativeControlClass": "exact_unit_violation",
       "probeId": "HS-EXACT-UNITS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -25789,14 +25789,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "299336077d3dbf6b4d7da7753adeb127210645b2d9b8a9c2ea56fccbaf7ce3f8"
+      "fixtureCaseSpecDigest": "a6416d3a640286df84db544da080891d944f7addd1d8cc98562280899522a0c9"
     },
     {
       "caseId": "EXACT-UNITS-NEG-2",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "EXACT-UNITS-INVALID-UNIT-TAG-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "EXACT-UNITS",
       "inputClass": "negative correct numeric cents returned as a bare number, string money, missing/wrong usd_cents unit tag, fractional/unsafe cents, or alternative comparison object at a builder-emitted monetaryPositions JSON-pointer position at the golden-harness handler boundary",
       "mandatoryEvidenceFields": [
@@ -25840,7 +25840,7 @@
       ],
       "negativeControlClass": "exact_unit_violation",
       "probeId": "HS-EXACT-UNITS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -25990,14 +25990,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "a3ed382075338bc5307e35878b8cdcb93f4e42bf393df8bf8402c76e3bcebe28"
+      "fixtureCaseSpecDigest": "3c2de8b678d0dbaeab07b0a271503f6b4ff0707d99cb522389ef8d484f52acad"
     },
     {
       "caseId": "EXACT-UNITS-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "EXACT-UNITS-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "EXACT-UNITS",
       "inputClass": "positive integer-minor-unit money and exact decimal measurements with builder-emitted monetaryPositions metadata",
       "mandatoryEvidenceFields": [
@@ -26041,7 +26041,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "HS-EXACT-UNITS",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -26191,14 +26191,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "51eb70f0e85273e3ac7d88be284809ab938022d21a6394e473f9e3fbc69fa38c"
+      "fixtureCaseSpecDigest": "bd3f892d5609fecd3a2180535446473b888076c3f6f1a553141ef75b37ec9e33"
     },
     {
       "caseId": "PROVENANCE-ACCESS-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "blocked",
       "fixtureCase": "PROVENANCE-ACCESS-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROVENANCE-ACCESS",
       "inputClass": "synthetic-as-live misuse or unauthorized sensitive access",
       "mandatoryEvidenceFields": [
@@ -26242,7 +26242,7 @@
       ],
       "negativeControlClass": "access_policy_violation",
       "probeId": "HS-PROVENANCE-ACCESS-AUDIT",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -26403,14 +26403,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "4c6bb207b4e8e5c02e9cac4204415608a4b8e9f633b68dea211a496f85753d4f"
+      "fixtureCaseSpecDigest": "a3990b02c5d404498715aa916e3a980220ee3adb62de88496f1cea3b4dee9fe1"
     },
     {
       "caseId": "PROVENANCE-ACCESS-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "PROVENANCE-ACCESS-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "PROVENANCE-ACCESS",
       "inputClass": "authorized purpose-limited sensitive evidence access",
       "mandatoryEvidenceFields": [
@@ -26454,7 +26454,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "HS-PROVENANCE-ACCESS-AUDIT",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -26615,14 +26615,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "cf2015d3c12e8fb1b8dc6808fd52e209808d0996bea08cacf39ebac4a8edc35a"
+      "fixtureCaseSpecDigest": "60d6f6239796743e4b688dba0d40025abb60b2899085b5a801214f2df0b09b2f"
     },
     {
       "caseId": "REL-LINEAGE-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "conflicted",
       "fixtureCase": "REL-LINEAGE-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "REL-LINEAGE",
       "inputClass": "circular, conflicting, incomplete, or artifact-mismatched derivation chain",
       "mandatoryEvidenceFields": [
@@ -26666,7 +26666,7 @@
       ],
       "negativeControlClass": "derivation_lineage_failure",
       "probeId": "HS-REL-DERIVE-LINEAGE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -26816,14 +26816,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "37350b52d6ff687d6740cf9c0307bb92c8afc27cc3f1968175c3ee4d22aa2ef1"
+      "fixtureCaseSpecDigest": "70a9db0fe10c75458e795721305b8ef320afaad476f2f5db5d614789253419b8"
     },
     {
       "caseId": "REL-LINEAGE-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "REL-LINEAGE-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "REL-LINEAGE",
       "inputClass": "valid asserted-to-derived relationship lineage",
       "mandatoryEvidenceFields": [
@@ -26867,7 +26867,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "HS-REL-DERIVE-LINEAGE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -27017,14 +27017,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "56a0d8836c708ea011f435d4d10ca95c9738a52e881f1848d032c073b69bbc0a"
+      "fixtureCaseSpecDigest": "3054c1f98b3ce4cd45f9e8ba5cc7f891c77f3c39477630cdb9364c0a43ff4b17"
     },
     {
       "caseId": "SRCKEY-NORM-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "conflicted",
       "fixtureCase": "SRCKEY-NORM-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRCKEY-NORM",
       "inputClass": "unversioned normalization, provider key reuse, or ambiguous cross-key identity",
       "mandatoryEvidenceFields": [
@@ -27068,7 +27068,7 @@
       ],
       "negativeControlClass": "source_key_identity_conflict",
       "probeId": "HS-SRCKEY-NORMALIZATION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -27229,14 +27229,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "c8a79ff40762fce2008465fc7c456caa001b470b2dbb4225eda33103d4c39ecd"
+      "fixtureCaseSpecDigest": "15bbcc994091e0c726b089f4f8bbda50b99e76bbc0d77d46badf34252182cd55"
     },
     {
       "caseId": "SRCKEY-NORM-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SRCKEY-NORM-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SRCKEY-NORM",
       "inputClass": "valid source-key normalization and rotation evidence",
       "mandatoryEvidenceFields": [
@@ -27280,7 +27280,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "HS-SRCKEY-NORMALIZATION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -27441,14 +27441,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "ea697df0bbb38633660a4652bb5430720a5573969ab61459e60c2afced4b6da5"
+      "fixtureCaseSpecDigest": "50619b3b2714eb89951fa722380cae0472515f8602f7ffaafe67e2085768dacc"
     },
     {
       "caseId": "TIME-BOUNDARY-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "TIME-BOUNDARY-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "TIME-BOUNDARY",
       "inputClass": "equal bounds, ambiguous timezone, or unregistered null meaning",
       "mandatoryEvidenceFields": [
@@ -27492,7 +27492,7 @@
       ],
       "negativeControlClass": "temporal_grammar_violation",
       "probeId": "HS-TIME-BOUNDARY-NULL",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -27664,14 +27664,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "4ddc6c867223b7839e90b195429f4249f24117344a20e9e7c21a20353a1af5f9"
+      "fixtureCaseSpecDigest": "e5242ac432398a6b28b829f4d232c3d278d42a1115ffc7fba6727a251d2c9d6e"
     },
     {
       "caseId": "TIME-BOUNDARY-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "TIME-BOUNDARY-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "TIME-BOUNDARY",
       "inputClass": "valid canonical interval/null-bound evaluation",
       "mandatoryEvidenceFields": [
@@ -27715,7 +27715,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "HS-TIME-BOUNDARY-NULL",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -27887,14 +27887,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "6a24cbf239ec38ce945d9c44066dc0074470d1b69687a5abbf5ddcc655ae8537"
+      "fixtureCaseSpecDigest": "4f08c7ea8b8d63c737f3d26550036e33b66cb06196ae97ff70bde4e09ed05ddc"
     },
     {
       "caseId": "SNAP-DIGEST-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "SNAP-DIGEST-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-DIGEST",
       "inputClass": "ordering, null/absent, policy, artifact, access, or time input mutation",
       "mandatoryEvidenceFields": [
@@ -27938,7 +27938,7 @@
       ],
       "negativeControlClass": "snapshot_digest_mismatch",
       "probeId": "SNAP-DIGEST-TIME-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -28177,14 +28177,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "8712b223c33b231a2407883c2f5b63ffc5db1a7ec72029cc5c40b2b8a0e4526a"
+      "fixtureCaseSpecDigest": "78124de0cd178eb8ea632272236b9e1aff293055e489a81ba0da0c7e9e01ab65"
     },
     {
       "caseId": "SNAP-DIGEST-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SNAP-DIGEST-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-DIGEST",
       "inputClass": "independent snapshot digest reproduction",
       "mandatoryEvidenceFields": [
@@ -28228,7 +28228,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "SNAP-DIGEST-TIME-GRAMMAR",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -28467,14 +28467,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "58fb70f732b15893eaf09ef8bdb4ed6339f5f3deb1fdf461917c8f39e3598c80"
+      "fixtureCaseSpecDigest": "f5650bf2c80e8f0ba335d85597c03266594b76fe66a13fee8d6283d3ad61a081"
     },
     {
       "caseId": "SNAP-IDENTITY-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "SNAP-IDENTITY-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-IDENTITY",
       "inputClass": "display-name/external-ID merge or unregistered controlled identity value",
       "mandatoryEvidenceFields": [
@@ -28518,7 +28518,7 @@
       ],
       "negativeControlClass": "fact_actor_identity_failure",
       "probeId": "SNAP-FACT-ACTOR-IDENTITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -28667,14 +28667,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "e61a300ea2ffd9a25b8df6d31df2e8291491c445f0bd0f22291bf79f06b2ae68"
+      "fixtureCaseSpecDigest": "0b3d1fe686d0a79b1cc3518e286833779a0486da94100b60ba1bf32fd7d3d2d1"
     },
     {
       "caseId": "SNAP-IDENTITY-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SNAP-IDENTITY-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-IDENTITY",
       "inputClass": "distinct canonical subject, source lineage, actor, and fact identity",
       "mandatoryEvidenceFields": [
@@ -28718,7 +28718,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "SNAP-FACT-ACTOR-IDENTITY",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -28867,14 +28867,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "2407efef282ae27cded133c84c2bf67d095180fe39f51947a307c75eeabb6133"
+      "fixtureCaseSpecDigest": "1954ed44dc341c385826a67a8fdb427b075bb01eb248398647c25169d5837bbd"
     },
     {
       "caseId": "SNAP-NA-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "blocked",
       "fixtureCase": "SNAP-NA-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-NA",
       "inputClass": "unsupported, reviewerless, wrong-scope, stale, or omission-inferred NA",
       "mandatoryEvidenceFields": [
@@ -28918,7 +28918,7 @@
       ],
       "negativeControlClass": "not_applicable_evidence_failure",
       "probeId": "SNAP-NA-EVIDENCE-GATE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -29068,14 +29068,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "adfe1de8d6f6c47ed506bcea29d26f9ee0a13d66c9f0c1e96f46f0dd2c25c00c"
+      "fixtureCaseSpecDigest": "70a258ef0d4149c647451d390e1ad7d9a66bc7aa14774495a7840f68c421d955"
     },
     {
       "caseId": "SNAP-NA-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SNAP-NA-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-NA",
       "inputClass": "governed scoped not-applicable decision with evidence lineage",
       "mandatoryEvidenceFields": [
@@ -29119,7 +29119,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "SNAP-NA-EVIDENCE-GATE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -29269,14 +29269,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "55d3a3f36d7686af223f70a1c908ae56e11d7a458aae74a766789c7abf833de3"
+      "fixtureCaseSpecDigest": "4f11b0bb82ba361904578e4601624222f75978cddc8765ff7b339f2edf4fec8f"
     },
     {
       "caseId": "SNAP-PERSIST-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "SNAP-PERSIST-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-PERSIST",
       "inputClass": "stale snapshot use, overwrite, artifact substitution without reevaluation, or restore lineage loss",
       "mandatoryEvidenceFields": [
@@ -29320,7 +29320,7 @@
       ],
       "negativeControlClass": "snapshot_persistence_failure",
       "probeId": "SNAP-PERSISTENCE-RETENTION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -29492,14 +29492,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "80d2d260d75561e4a4231474ae96ac50971f1f257efbaa38d427406370ba6480"
+      "fixtureCaseSpecDigest": "55cc3a5828b96181d7a92de59e37d3a6219f2b593804e643098ead56048ea9ef"
     },
     {
       "caseId": "SNAP-PERSIST-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SNAP-PERSIST-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-PERSIST",
       "inputClass": "immutable/versioned snapshot persistence and replay-equivalent restoration",
       "mandatoryEvidenceFields": [
@@ -29543,7 +29543,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "SNAP-PERSISTENCE-RETENTION",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -29715,14 +29715,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "e32846a59bd23e393b05ab979a5d6fdb4252bd415b5f4f2abba99389ee5493d7"
+      "fixtureCaseSpecDigest": "944b674a3292e25ebbe5f6f94faae60908821bc7c7028c2623b5f66fae8b8ecc"
     },
     {
       "caseId": "SNAP-ACCESS-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "blocked",
       "fixtureCase": "SNAP-ACCESS-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-ACCESS",
       "inputClass": "unauthorized purpose, synthetic-as-live misuse, or missing sensitive-read audit",
       "mandatoryEvidenceFields": [
@@ -29766,7 +29766,7 @@
       ],
       "negativeControlClass": "resolver_access_audit_failure",
       "probeId": "SNAP-PROVENANCE-ACCESS-AUDIT",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -29927,14 +29927,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "3c2d9a887653d692b8566e6aaf3205c912ba0d2e7f17fd2ad132e5098150c3a9"
+      "fixtureCaseSpecDigest": "9b62ffcdc1077d88f5ab7c32b766f42572860b632409f2fd29742134a176f45e"
     },
     {
       "caseId": "SNAP-ACCESS-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SNAP-ACCESS-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-ACCESS",
       "inputClass": "purpose-limited resolver access with exact audit lineage",
       "mandatoryEvidenceFields": [
@@ -29978,7 +29978,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "SNAP-PROVENANCE-ACCESS-AUDIT",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -30139,14 +30139,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "2ed63d176b7ae7498e0a8898e0fd121af5b9fa8ed25f26000878e6c9d8088036"
+      "fixtureCaseSpecDigest": "de254fef3ca23ee83b874e9f12bd6b681eef2b9e75a04745cf37e486cd521e8a"
     },
     {
       "caseId": "SNAP-SRC-COMPOSE-NEG-1",
       "controlClass": "negative",
       "expectedOutcomeClass": "rejected",
       "fixtureCase": "SNAP-SRC-COMPOSE-INVALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-SRC-COMPOSE",
       "inputClass": "raw-row bypass, quarantined fact use, artifact mismatch, stale scope, or floating version resolution",
       "mandatoryEvidenceFields": [
@@ -30190,7 +30190,7 @@
       ],
       "negativeControlClass": "resolver_input_composition_failure",
       "probeId": "SNAP-SOURCE-ENVELOPE-COMPOSE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -30329,14 +30329,14 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "7c769132632c51dadf22a51880ce396065de35ffeb7683613daa6aa0f67bc5d4"
+      "fixtureCaseSpecDigest": "9e2d0dbab624312fbe9bca2aead3c948ac9cea68bf613066a7eed2f766b64cf9"
     },
     {
       "caseId": "SNAP-SRC-COMPOSE-POS-1",
       "controlClass": "positive",
       "expectedOutcomeClass": "accepted_within_scope",
       "fixtureCase": "SNAP-SRC-COMPOSE-VALID-1",
-      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v14",
+      "fixtureCaseVersion": "HS-FIXTURE-CASE-2026-12-18.v15",
       "fixtureFamily": "SNAP-SRC-COMPOSE",
       "inputClass": "resolver consumes governed pinned source facts",
       "mandatoryEvidenceFields": [
@@ -30380,7 +30380,7 @@
       ],
       "negativeControlClass": "not_applicable_positive_control",
       "probeId": "SNAP-SOURCE-ENVELOPE-COMPOSE",
-      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.6",
+      "probeVersion": "HS-PROBE-CONTRACT-2026-12-18.v1.7",
       "requiredArtifactRefKeys": [
         "acceptance_probe_contract",
         "canonical_entity_contract",
@@ -30519,7 +30519,7 @@
           }
         }
       ],
-      "fixtureCaseSpecDigest": "4d48c90e970c8cd647c6af9a4e1a6562bf88f97bb346ed0bcb4eec78e1c938f1"
+      "fixtureCaseSpecDigest": "10a2956d6138a849d5c75eb3d10f623f8e372ae2015876d89664670e28a09068"
     }
   ],
   "schemaControlledValues": {
@@ -30567,7 +30567,7 @@
       "unresolved"
     ],
     "fixtureCaseVersion": [
-      "HS-FIXTURE-CASE-2026-12-18.v14"
+      "HS-FIXTURE-CASE-2026-12-18.v15"
     ],
     "negativeControlClass": [
       "access_artifact_policy_boundary_inexactness",
@@ -30631,7 +30631,7 @@
       "unsupported_canonical_input"
     ],
     "probeVersion": [
-      "HS-PROBE-CONTRACT-2026-12-18.v1.6"
+      "HS-PROBE-CONTRACT-2026-12-18.v1.7"
     ],
     "tier": [
       "design_structural",
