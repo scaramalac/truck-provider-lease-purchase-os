@@ -19,6 +19,8 @@ Authoritative Co-CTO working snapshot. Detailed citations live in the critical-p
 | pin restrictions draft | **GREEN pre-pin basis** | Noe draft v3 sha256 `de0028bf...80aa0` closes Pluto P-1..P-5; Pluto focused verification PASS `b7a56ccc`; Security anti-dilution check `d9999beb` confirms v3 is strictly stronger than v1. This is restriction-language conformance only; final exact pin verification remains pin-time only. |
 | exact pack/heavy validation/pin/binding run | **PENDING** | after landed exact batch commit and required evidence. |
 
+Security synthetic correction `70331e51` accepted as byte-preserving erratum; complementary PASS usable only narrowly while OBS-1 legal-template doctrine remains open. Security scratch preview is owner-usable visual stopgap only, partial composition/non-certification per Pluto `13b6b985`. Validator-v3 complementary review directive routed to Security `35c144b9`.
+
 CTO decision-package index v3 `9ec78a74` is non-author reviewed PASS as a coordination index; it authorizes nothing. Pluto synthetic-estate trio reviewer runbook `1d38f2ef` is non-author reviewed PASS as procedure only. CTO decision-record template set `9a900aab` is non-author reviewed PASS as blank forms only. Pluto legal-template carrier-identity addendum `2516be6d` is non-author reviewed PASS as decision framing only.
 
 Security synthetic complementary PASS advanced evidence, but OBS-1 legal-template residual requires CTO doctrine/repair/defer disposition before certification reliance.
