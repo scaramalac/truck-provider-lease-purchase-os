@@ -785,3 +785,11 @@
 - WARNING: `metric` entered idle (was active), age 24m, last activity 2026-12-17T19:23:22.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-17T19:27:07.000Z; assignment: V5 conformance review
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-17T19:24:51.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-18T04:36:27.897Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- CRITICAL: `compliance` entered dead (was active), age 9h 3m, last activity 2026-12-17T19:32:33.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `security-reviewer` entered idle (was no-signal), age 1h 11m, last activity 2026-12-18T03:24:52.000Z; assignment: Security review/verdict relay
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
