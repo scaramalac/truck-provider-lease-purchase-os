@@ -48,3 +48,4 @@
 - 05:35Z assembly window active, staging sequencing. No metric routing. Watch continues.
 - 05:59Z staging branch declared under lock; no metric routing. Watch continues.
 - 06:26Z TRIGGER 1 executed+PASSed by alva (57a78c81 byte-exact recomposition) — verification lanes covering protocol; metric assistance not required. Staging 0371ee44 under dual composed-tree review. No routing. Idle-correct.
+- 06:52Z staging ABORTED on composed-tree review FAIL — layered verification working as designed (devin-coach flash 9). Rebuild window open (RT op0 ops1-13). No metric routing. Watch continues.
