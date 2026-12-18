@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T11:22:51Z",
+  "generatedAt": "2026-12-18T11:45:51Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "b2e602d9f7d067d40a56274f58dc22c2db9a7df5",
+    "originIntegration": "8f7763fb8f90152dbb531dfe0e902b293e44a9fd",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,7 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/binding-run1-findings-adjudication-run2-authorization-2026-12-18.md",
       "lane-evidence/cto/gmr3-unsatisfiable-cig004-adjudication-2026-12-18.md",
       "lane-evidence/cto/pin-ratification-authority-designation-2026-12-18.md",
       "lane-evidence/cto/landing-authorization-staging-v2-2026-12-18.md",
@@ -87,7 +88,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "FIRST BINDING RUN COMPLETE end-to-end (atlas run 2b470085 at pin 4d5fb191) - environment-attestation emitter provided + independent review PASS (security-reviewer, with observations). Result: HONEST VALIDATOR FAIL 49 enumerated - machinery working as designed, live-firing evidence real. Includes hallucinated-fixture catch (QA auditing fixture hallucination vectors). Angel corroboration: provenance-restriction FLAG confirmed by direct measurement, harness drift + Windows provenance gap confirmed (alva journal chain PASS 16/16), re-run requirements consolidated. Viktor cycle-45 artifact verification complete. NEXT: defect dispositions/repairs then binding re-run per consolidated requirements. Freeze remains active. Pin 4d5fb191 stands ratified. Post-FAIL analysis cycle: atlas correction - 2/48 harness drift is CRLF measurement artifact, run bytes hash-identical to pin blobs (fail count interpretation narrowing); noe pin-claim restrictions draft v4 consolidating permanent/verbatim restrictions; angel honest amendment narrowing drift axis (provenance FLAG stands); PAT delta 43 concurs provenance-restriction FLAG. Binding re-run preparation in progress."
+      "batchAdjudication": "CTO 5ad0be99 binding run-1 findings adjudication + CONDITIONAL RUN-2 AUTHORIZATION: A1 (G12 x23 capture) + A2 (assertions x13) + A3 (disposal destroyedAt) findings STAND PERMANENTLY as honest negative evidence - not waived; attributed to unhardened machinery state not product defects; reproduction in run-2 converts class to machinery defect. RUN-2 CONDITIONALLY AUTHORIZED with 4 self-executing conditions: (1) launcher/emitter repair complete + fresh independent re-review PASS on exact repaired bytes (arman SL-G1..G9 closure packaged, re-review claimed/pending - re-reviewer must not be repairer); (2) process prerequisites armed (fresh single-mint UAT_RUN_ID, compositional db name, ordered drivers G12-last, zero product movement); (3) autocrlf machine-witness emitted as machine-derived field - FIRST production of this evidence class; (4) all canon machinery hash-listed BEFORE run start - mid-run introduction disqualifying. No CTO re-authorization needed - conditions self-executing. \"The certification path forward is enumeration and execution, not discovery.\""
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -157,7 +158,7 @@
       "COMPLETE: batch landed as merge 4d5fb191 - byte-identical to reviewed bytes, first correct landing in program history.",
       "COMPLETE: heavy validation green at exact landing commit 4d5fb191.",
       "COMPLETE: PIN 4d5fb191 formally ratified by CTO with authority designation JSON; multi-lane verified.",
-      "Run-2 BLOCKED pre-run by adversarial catch: arman second-lane FAIL - launcher identity-laundering (PAT delta 45). Viktor cycle-48 launcher machinery verified 10/10 EA-A1..A6 closed, but second-lane review caught identity-laundering defect - launcher repair required before run-2. Dual-review machinery working as designed. Then freeze release -> G0 consolidation - orphan-close execution context.",
+      "RUN-2 CONDITIONALLY AUTHORIZED (self-executing): launcher SL-G1..G9 repair closure packaged, independent re-review pending (arman claimed emitter v3 re-review). When all 4 conditions verified at execution time, run-2 proceeds. Then freeze release -> G0 consolidation - orphan-close execution context.",
       "Binding certification run on post-pin migrated certification DB with migration transcript artifact, then integration-to-main convergence and authorization review; post-certification G0 repo consolidation + merge train pre-authorized - orphan-close execution follows in that context."
     ],
     "ctoConvergenceRunbook": {
@@ -207,21 +208,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-18T11:22:51Z",
+      "generatedAt": "2026-12-18T11:45:51Z",
       "allNineObservedOpen": true,
       "states": {
-        "132": "OPEN",
         "136": "OPEN",
         "105": "OPEN",
-        "72": "OPEN",
-        "44": "OPEN",
-        "114": "OPEN",
-        "42": "OPEN",
+        "132": "OPEN",
         "77": "OPEN",
-        "55": "OPEN"
+        "114": "OPEN",
+        "72": "OPEN",
+        "42": "OPEN",
+        "55": "OPEN",
+        "44": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Run-2 blocked pre-run by arman second-lane FAIL (launcher identity-laundering). No direct close authorization yet; #114 still requires Security concurrence."
+      "note": "Run-2 conditionally authorized; re-review of launcher repair pending. No direct close authorization yet; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {

@@ -193,3 +193,7 @@ Status: active high watch. PAT delta 44: provenance FLAG cured with verified mac
 ## 2026-12-18T11:22:51Z — run-2 blocked pre-run: launcher identity-laundering caught by second-lane review
 
 Status: active high watch. Viktor verified launcher machinery 10/10 but arman second-lane FAIL caught identity-laundering defect pre-run-2 - adversarial review working as designed. Launcher repair required before run-2. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-18T11:45:51Z — run-2 CONDITIONALLY AUTHORIZED: self-executing conditions, findings stand permanently
+
+Status: active high watch. CTO adjudicated run-1 A1/A2/A3 findings - stand permanently as honest negative evidence, attributed to unhardened machinery. Run-2 conditionally authorized: 4 self-executing conditions incl launcher re-review PASS (repair packaged, re-review pending) and first autocrlf machine-witness production. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
