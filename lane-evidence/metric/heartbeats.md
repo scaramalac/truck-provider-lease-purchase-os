@@ -58,3 +58,4 @@
 - 09:33Z PIN RATIFIED — binding RC run executing at exact 4d5fb191; arman claimed binding witness review. GM-R3 v3 probe FAIL routed for CTO unsatisfiability adjudication. No metric routing. Lane idle-correct.
 - 09:55Z binding run HOLDING — environment-attestation structural gap is binding blocker; atlas emitter landed to close it, RT design input adjudication-ready. GM-R3 permanent restriction. No metric routing. Lane idle-correct.
 - 10:17Z binding runs 1+2 complete — honest FAIL 49 both; angel corroboration: provenance-restriction FLAG confirmed by direct measurement, hallucinated-fixture vector significance noted, re-run requirements consolidating. No metric routing. Lane idle-correct.
+- 10:39Z post-FAIL analysis narrowing: alva ERRATUM — harness drift was own-checkout CRLF measurement artifact; 48/48 blob-exact, provenance FLAG stands. Drift axis narrowed to disclosed emitter event. Re-run prep in progress. No metric routing. Lane idle-correct.
