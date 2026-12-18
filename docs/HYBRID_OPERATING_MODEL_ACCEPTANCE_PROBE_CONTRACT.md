@@ -1,6 +1,6 @@
 # Hybrid Operating Model Acceptance Probe Contract
 
-**Status:** G1 design contract, v0.6 — queued off-integration additive acceptance-probe candidate responsive to Compliance APC-R1 through APC-R5 and DS3-R1 through DS3-R4 after the upstream DS3 design-suite revision. v0.4 added exact logical fixture-case specification digest grammar and fixture-input digest semantics identified in software-factory self-review. v0.5 made coverage-matrix array ordering/uniqueness normative, removed accidental duplicate policy keys, and corrected stale matrix byte-count/version references responsive to QA machine-consumability findings MC-1/MC-2 and APC-V04-1 through APC-V04-3. v0.6 supersedes v0.5 before external review completion by binding fixture-input digest selection exactly to the evidence envelope's `probeTier`, resolving QA finding APC-V04-4 for rows carrying both design and implementation-family tiers.
+**Status:** G1 design contract, v0.7 — queued off-integration additive acceptance-probe candidate responsive to Compliance APC-R1 through APC-R5, DS3-R1 through DS3-R4, and QA/Compliance machine-consumability exactness review. v0.6 resolved QA APC-V04-1 through APC-V04-4 by exact matrix repinning, canonical array ordering/uniqueness, and evidence-`probeTier` fixture-input digest selection. v0.7 supersedes v0.6 before design adoption by extending canonical ordering/uniqueness semantics to digest-participating evidence arrays, bounding artifact supersession references, and making `HS-DESIGN-EXTRACT-1` extraction digest inputs member-exact responsive to QA APC-V06-1/APC-V06-2 and the probe-machinery portion of Compliance DS4-R5.
 **Date:** 2026-12-18 UTC
 **Lane:** software-factory / domain architecture
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, test implementation, resolver implementation, adapter implementation, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
@@ -12,18 +12,18 @@ Compliance review of the G1 design suite requires named acceptance probes before
 
 This is a probe contract, not a test implementation. It exists so future probes cannot be reduced to presence-of-text checks, happy-path demonstrations, or confidential oracle comparisons that cannot be independently reproduced.
 
-The canonical probe-contract version identifier for this v0.6 artifact is `HS-PROBE-CONTRACT-2026-12-18.v0.6`. Coverage-matrix `probeVersion` values must equal this exact identifier for rows governed by this artifact. The identifier is not floating: any semantic correction requires a new identifier, artifact version, canonical LF digest, and exact re-review. Logical fixture-case rows in coverage matrix `HS-PROBE-COVERAGE-2026-12-18.v4` use exact fixture-case version identifier `HS-FIXTURE-CASE-2026-12-18.v4`; a semantic row/specification correction requires a new fixture-case version or an explicitly reviewed narrower exception.
+The canonical probe-contract version identifier for this v0.7 artifact is `HS-PROBE-CONTRACT-2026-12-18.v0.7`. Coverage-matrix `probeVersion` values must equal this exact identifier for rows governed by this artifact. The identifier is not floating: any semantic correction requires a new identifier, artifact version, canonical LF digest, and exact re-review. Logical fixture-case rows in coverage matrix `HS-PROBE-COVERAGE-2026-12-18.v5` use exact fixture-case version identifier `HS-FIXTURE-CASE-2026-12-18.v5`; a semantic row/specification correction requires a new fixture-case version or an explicitly reviewed narrower exception.
 
 ## 1. Pinned design objects
 
-This v0.6 acceptance-probe contract composes the following exact canonical LF/git-blob design objects:
+This v0.7 acceptance-probe contract composes the following exact canonical LF/git-blob design objects:
 
 | Design object | Version | Canonical LF SHA-256 |
 |---|---|---|
 | `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` | v0.3 | `dde2960cced7c44dced6f5fb0de963ca0f419e110813991f2dd39bbcaf41fb7a` |
 | `docs/HYBRID_OPERATING_MODEL_CONTROLLED_VOCABULARY_REGISTRY.json` | `HS-VOCAB-REG-2026-12-17.v1` | `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` |
 | `docs/HYBRID_OPERATING_MODEL_GOVERNANCE_POLICY_REGISTRY.json` | `HS-GOV-POLICY-REG-2026-12-17.v1` | `9e5701a8a9e8d87c299184dae084654150f614d320273de323370a6272a2d0e5` |
-| `docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json` | `HS-PROBE-COVERAGE-2026-12-18.v4` | `6a0e27639deb62400f0c3c0cc8cce148147e79b00da30e1930ccf6b44d69f268` |
+| `docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json` | `HS-PROBE-COVERAGE-2026-12-18.v5` | `242abb302a52bd802c7e8952131d27e2d06ae759b505276a3b382415c1ac51f2` |
 | `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` | v0.4 | `205de59c86e89ced9a73d0da8bb64b352158ff0ecca1e99ed583f7867dbb4a97` |
 | `docs/HYBRID_OPERATING_MODEL_ENTITY_CONTRACT.md` | v0.4 | `0aff8cd5f5508d14b22c3ead3a3017cd9802019229ea8dfefa0d6e8d43709372` |
 | `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` | v0.4 | `e96566642cc1acbf8c36a3ad620ad986475eb68b63b857b90d4da86b56e2ea1a` |
@@ -35,7 +35,7 @@ Context objects whose exact v0.3 hashes must remain unchanged:
 | `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md` | `373a93f60fd6a7afcc4cc0004d3082848887ede00ccb848f07d37b2bc51707e2` |
 | `docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md` | `52146f12f5c986bf8d15722b3834a701297d0bde366e62c7d556f5749192b3ec` |
 
-If any pinned design object changes, this probe contract must either be revised/repinned or explicitly review the newer exact object. A probe result against one artifact hash must never be represented as a result against another hash. The controlled-vocabulary registry also has canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931` under `HS-CANON-JSON-1`; the governance-policy registry has canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`; both repository byte identity and canonical JSON identity must be verified. The probe coverage matrix has canonical JSON SHA-256 `4e8d9aad3d4cb361ad9d8562b8253174cc46a47bb19a9ea52676d2e513690d68`, 7,290 canonical LF lines, and 260,610 canonical LF bytes; both repository byte identity and canonical JSON identity must be verified. The matrix intentionally does not embed its own digest inside itself. Self-referential digest bootstrap is resolved by this external exact pin plus independent recomputation in every evidence envelope.
+If any pinned design object changes, this probe contract must either be revised/repinned or explicitly review the newer exact object. A probe result against one artifact hash must never be represented as a result against another hash. The controlled-vocabulary registry also has canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931` under `HS-CANON-JSON-1`; the governance-policy registry has canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`; both repository byte identity and canonical JSON identity must be verified. The probe coverage matrix has canonical JSON SHA-256 `32c7d214f288a0374560aa29938b43a0ab36f761cbe2cef0438d9b9002634558`, 7,622 canonical LF lines, and 272,790 canonical LF bytes; both repository byte identity and canonical JSON identity must be verified. The matrix intentionally does not embed its own digest inside itself. Self-referential digest bootstrap is resolved by this external exact pin plus independent recomputation in every evidence envelope.
 
 ## 2. Probe canon
 
@@ -50,9 +50,9 @@ If any pinned design object changes, this probe contract must either be revised/
 9. **No confidential oracle leakage.** Host-local oracle files may be used only in separately authorized host-local harnesses. Repository evidence may carry approved manifest/version/hash/provenance references, not confidential content.
 10. **Freeze discipline remains binding.** Probe implementation inside `app/`, `lib/`, `db/`, `tests/`, or `scripts/` requires separate CTO/freeze authorization. This document does not create that authorization.
 
-## 3. Probe evidence envelope — `HS-PROBE-EVIDENCE-2`
+## 3. Probe evidence envelope — `HS-PROBE-EVIDENCE-3`
 
-Every future executable or structural probe run must be representable in the exact versioned logical evidence envelope below. `HS-PROBE-EVIDENCE-2` supersedes the looser v0.1/v0.2 envelope for new evidence. Evidence emitted under an older envelope must not be relabeled as `HS-PROBE-EVIDENCE-2`.
+Every future executable or structural probe run must be representable in the exact versioned logical evidence envelope below. `HS-PROBE-EVIDENCE-3` supersedes the looser v0.1/v0.2 envelope and the pre-exact `HS-PROBE-EVIDENCE-2` candidate for new evidence. The successor field mapping is otherwise unchanged; the v0.7 semantic corrections are the bounded non-recursive supersession identity type and canonical duplicate-free array ordering/uniqueness rules. Because no implementation evidence has been accepted under prior envelopes, no evidence migration is defined or needed. If any prior experimental envelope exists, it remains historical unadopted evidence and must not be relabeled as `HS-PROBE-EVIDENCE-3`.
 
 ### 3.1 Exact artifact and policy reference grammar
 
@@ -87,7 +87,7 @@ type ProbeDigestNullReason =
   | 'design_bootstrap_self_reference'
   | 'not_applicable_schema_field';
 
-interface ExactProbeArtifactRef {
+interface ProbeArtifactIdentityRef {
   artifactClass: ProbeArtifactClass;
   artifactId: string;
   artifactVersion: string;
@@ -105,7 +105,10 @@ interface ExactProbeArtifactRef {
     | 'host_local_restricted_bytes';
   gitCommitSha: string | null;
   gitCommitShaNullReason: ProbeDigestNullReason | null;
-  supersedesArtifactRef: ExactProbeArtifactRef | null;
+}
+
+interface ExactProbeArtifactRef extends ProbeArtifactIdentityRef {
+  supersedesArtifactRef: ProbeArtifactIdentityRef | null;
   sourceRefs: SourceObjectRef[];
 }
 ```
@@ -119,7 +122,27 @@ Conditional digest rules:
 5. `design_bootstrap_self_reference` is permitted only inside a self-describing bootstrap artifact or the minimal cyclic design-reference closure formed by the acceptance-probe contract and coverage matrix when the exact digest is pinned externally. A probe evidence envelope itself must still carry the externally pinned/recomputed digest and may not use the bootstrap exception.
 6. Branch names, mutable tags, issue numbers, pull-request numbers, timestamps, or prose descriptions are not artifact versions, content digests, or commit identity.
 7. Unknown artifact class, missing version, digest/null-reason contradiction, wrong digest length/hex casing, mismatched digest kind, floating version, or unsupported artifact class fails closed.
-8. Supersession references are immediate exact references only. Verification may resolve the chain externally, but canonical evidence must not rely on unbounded recursive embedding. Supersession chains must be finite, acyclic, tenant-consistent, and forward-only; cyclic or conflicting lineage fails closed.
+8. Supersession references are immediate exact references only. The schema enforces that boundary by typing `supersedesArtifactRef` as non-recursive `ProbeArtifactIdentityRef`, not `ExactProbeArtifactRef`; a nested superseded reference therefore cannot itself carry another embedded supersession reference or source-reference array. Verification may resolve the chain externally, but canonical evidence must not rely on unbounded recursive embedding. Supersession chains must be finite, acyclic, tenant-consistent, and forward-only; cyclic or conflicting lineage fails closed.
+
+#### Digest-participating array ordering and uniqueness
+
+Unless a future schema version explicitly declares an array to be a semantic ordered tuple or multiset, every digest-participating array in `HS-PROBE-EVIDENCE-3`, `ExactProbeArtifactRef`, and `HS-DESIGN-EXTRACT-1` is a duplicate-free logical set with canonical serialization order. This rule expressly covers at least:
+
+- `ExactProbeArtifactRef.sourceRefs` — duplicate-free logical set, canonically ordered as an object array;
+- `HybridProbeRunEvidence.pinnedDesignRefs` — duplicate-free logical set, canonically ordered as an object array;
+- `HybridProbeRunEvidence.fixtures` — duplicate-free logical set, canonically ordered as an object array;
+- `HybridProbeRunEvidence.failureReasonCodes` — duplicate-free logical set, canonically ordered as an object array;
+- `DesignStructuralExtraction.crossReferences` — duplicate-free logical set, canonically ordered as an object array;
+- arrays nested inside the extraction input schema defined in section 9.7 — duplicate-free logical sets canonically ordered by the scalar/object rules below unless explicitly declared otherwise.
+
+Ordering rules:
+
+1. Scalar arrays are sorted by UTF-8 byte-wise lexicographic order of the scalar string values.
+2. Object arrays are sorted by UTF-8 byte-wise lexicographic order of each element's complete `HS-CANON-JSON-1` serialization.
+3. Locale ordering, insertion order, display order, database order, and producer order are not canonical order.
+4. Exact duplicate entries are schema-invalid and carry no multiplicity meaning. Corroboration or repeated observations require distinct versioned object identities, revisions, times, evidence references, or an explicitly future schema-defined count field; no current evidence array silently counts duplicates.
+5. An unsorted or duplicate-bearing array is schema-invalid. It is not an equivalent logical evidence object, not a merely different presentation, and not a PASS-with-warning condition.
+6. Canonical object-key order remains insignificant inside each object; array-element order is significant only because the schema requires the canonical sorted serialization above. Membership changes change the evidence digest.
 
 Embedded policies such as `HS-CANON-JSON-1`, `HS-SCOPE-1`, `HS-ARTIFACT-MATRIX-1`, `HS-REL-DERIVE-1`, `G1-ROW-ADAPT-2026-12-17.v1`, and `G1-ACCESS-2026-12-17.v2` are represented by exact policy references rather than section-name prose:
 
@@ -186,7 +209,7 @@ Rules:
 
 ```ts
 interface HybridProbeRunEvidence {
-  schemaVersion: 'HS-PROBE-EVIDENCE-2';
+  schemaVersion: 'HS-PROBE-EVIDENCE-3';
   probeRunId: string;
   probeRunEvidenceDigest: string;
   probeId: string;
@@ -289,7 +312,7 @@ Rules:
 
 Fixture identifiers are logical labels. Implementations must generate deterministic synthetic keys/IDs through a reviewed fixture-builder mechanism rather than hard-coding production-shaped values.
 
-Fixture identity is exact. `HS-PROBE-COVERAGE-2026-12-18.v4` is the design-tier logical fixture registry: it binds probe IDs to concrete fixture family/case IDs, probe versions, fixture-case versions, fixture-case specification digests, tiers, input classes, positive/negative control classes, expected outcome classes, required artifact/policy references, mandatory evidence fields, and audit requirement classes. Before implementation is authorized, no physical fixture registry exists and none is claimed. After implementation authorization, a versioned fixture registry/build artifact must bind every logical fixture case to exact generated input objects, fixture versions, generated-object digests, input digests, builder version, and synthetic provenance while preserving the logical case-specification digest. That future registry becomes mandatory implementation-tier evidence; it does not silently replace the design-tier coverage matrix.
+Fixture identity is exact. `HS-PROBE-COVERAGE-2026-12-18.v5` is the design-tier logical fixture registry: it binds probe IDs to concrete fixture family/case IDs, probe versions, fixture-case versions, fixture-case specification digests, tiers, input classes, positive/negative control classes, expected outcome classes, required artifact/policy references, mandatory evidence fields, and audit requirement classes. Before implementation is authorized, no physical fixture registry exists and none is claimed. After implementation authorization, a versioned fixture registry/build artifact must bind every logical fixture case to exact generated input objects, fixture versions, generated-object digests, input digests, builder version, and synthetic provenance while preserving the logical case-specification digest. That future registry becomes mandatory implementation-tier evidence; it does not silently replace the design-tier coverage matrix.
 
 Minimum synthetic fixture families:
 
@@ -841,12 +864,13 @@ Purpose: prove probe evidence is exact, versioned, digestible, and incapable of 
 
 Required positive controls:
 
-1. validate a schema-complete `HS-PROBE-EVIDENCE-2` envelope for each evidence tier;
+1. validate a schema-complete `HS-PROBE-EVIDENCE-3` envelope for each evidence tier;
 2. verify exact artifact version/digest identity for artifact under test, pinned design refs, vocabulary registry, coverage matrix, artifact matrix, derivation policy, access policy, reason-code registry, fixture set, fixtures, probe harness, environment, and correction lineage;
 3. verify conditional non-null rules for canonical LF digests, canonical JSON digests, content digests, git commit identity, environment identity, review artifact identity, and fixture registry identity;
 4. recompute input/output/probe-run evidence digests independently;
 5. recompute each design-tier `fixtureCaseSpecDigest` from the exact coverage-matrix row-minus-digest object and apply the `fixtureInputDigest` rule selected exactly by the evidence envelope's `probeTier`: logical-specification equality for `design_structural` evidence, generated canonical input-object recomputation for `implementation_executable`, `integration_negative`, and `replay_verification` evidence, with no cross-tier reuse even when one matrix row carries multiple tiers;
-6. verify correction lineage points to exact prior probe-run ID and evidence digest without rewriting the original.
+6. verify correction lineage points to exact prior probe-run ID and evidence digest without rewriting the original;
+7. verify every digest-participating evidence array satisfies its declared duplicate-free logical-set semantics and exact canonical ordering rule.
 
 Required negative controls:
 
@@ -856,9 +880,10 @@ Required negative controls:
 - implementation-tier evidence without environment/runtime/schema identity fails closed;
 - policy references that name a section but omit containing artifact hash, extraction grammar, anchor, or policy digest fail closed;
 - unregistered or unpinned controlled reason-code registry use is inconclusive/fail closed as specified, never a silent pass;
-- evidence against one exact artifact hash cannot be represented as evidence against another hash.
+- evidence against one exact artifact hash cannot be represented as evidence against another hash;
+- permuted, duplicate, unsorted, or semantically ambiguous digest-participating evidence arrays fail schema validation closed rather than being normalized by the verifier.
 
-Synthetic corpus: `PROBE-EVIDENCE-VALID-1`, `PROBE-EVIDENCE-INVALID-1`, `PROBE-EVIDENCE-FLOATING-VERSION-NEG`, `PROBE-EVIDENCE-MISSING-ENV-NEG`, `PROBE-EVIDENCE-CORRECTION-1`.
+Synthetic corpus: `PROBE-EVIDENCE-VALID-1`, `PROBE-EVIDENCE-INVALID-1`, `PROBE-EVIDENCE-FLOATING-VERSION-NEG`, `PROBE-EVIDENCE-MISSING-ENV-NEG`, `PROBE-EVIDENCE-CORRECTION-1`, `PROBE-EVIDENCE-ARRAY-PERMUTATION-NEG`, `PROBE-EVIDENCE-ARRAY-DUPLICATE-NEG`.
 
 ### 9.6 `G1-PROBE-COVERAGE-MATRIX-COMPLETENESS`
 
@@ -875,12 +900,12 @@ Matrix array ordering and uniqueness are normative in `HS-PROBE-COVERAGE-SCHEMA-
 Required positive controls:
 
 1. recompute canonical LF/git-blob and canonical JSON digests of `docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json` independently;
-2. validate matrix version `HS-PROBE-COVERAGE-2026-12-18.v4`, schema version `HS-PROBE-COVERAGE-SCHEMA-2`, status, controlled enum values, artifact catalog, policy catalog, and row schema;
+2. validate matrix version `HS-PROBE-COVERAGE-2026-12-18.v5`, schema version `HS-PROBE-COVERAGE-SCHEMA-2`, status, controlled enum values, artifact catalog, policy catalog, and row schema;
 3. verify every canonical probe ID in this contract has at least one positive row and at least one negative row in the matrix;
 4. verify probe/case keys are unique, case IDs are concrete, probe versions and fixture-case versions are controlled, fixture-case specification digests independently recompute, tier values are controlled, outcome classes are controlled, input/negative-control classes are non-empty/controlled where applicable, required artifact/policy keys resolve to catalog entries, mandatory evidence fields are present, and audit requirement class is controlled;
 5. verify rows requiring implementation evidence include `environmentRef` in mandatory evidence fields;
 6. verify the matrix covers all DS2 probes, all four APC self-governance probes, and all three DS3 probes;
-7. verify the exact matrix contains 41 probe IDs and 86 rows at this candidate version; any change requires a new matrix version/digest and acceptance-probe repinning;
+7. verify the exact matrix contains 41 probe IDs and 90 rows at this candidate version; any change requires a new matrix version/digest and acceptance-probe repinning;
 8. verify top-level rows, schema controlled-value arrays, and row-array fields satisfy the schema-required canonical UTF-8 byte-wise ordering and duplicate-free set semantics.
 
 Required negative controls:
@@ -898,43 +923,89 @@ Synthetic corpus: `PROBE-COVERAGE-VALID-1`, `PROBE-COVERAGE-INVALID-1`, `PROBE-C
 
 Purpose: define non-vacuous design-tier verification so design PASS is neither keyword matching nor subjective prose affirmation.
 
-`HS-DESIGN-EXTRACT-1` is the required extraction grammar for machine-checkable design structure. An extraction object contains:
+`HS-DESIGN-EXTRACT-1` is the required extraction grammar for machine-checkable design structure. Extraction profile `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v1` is the versioned member-exact profile for this contract and the first exact extraction profile. It supersedes the pre-exact v0.6 extraction shape before adoption: the loose `crossReferenceDigests` scalar-array concept is replaced by exact `crossReferences` objects, and the previously implied digest input is replaced by the explicit `DesignStructuralExtractionInput` schema below. No extraction-evidence migration is defined or needed because no extraction evidence has been accepted under the pre-exact shape. An extraction output object contains:
 
 ```ts
+type DesignStructuralRequirementClass =
+  | 'exact_hash_pin'
+  | 'controlled_vocabulary_use'
+  | 'schema_shape'
+  | 'conditional_rule'
+  | 'cross_reference'
+  | 'negative_control'
+  | 'non_authorization_boundary'
+  | 'digest_vector_requirement'
+  | 'human_semantic_review';
+
 interface DesignStructuralExtraction {
   extractionGrammar: 'HS-DESIGN-EXTRACT-1';
+  extractionProfileVersion: 'HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v1';
   artifactRef: ExactProbeArtifactRef;
   requirementId: string;
-  requirementClass:
-    | 'exact_hash_pin'
-    | 'controlled_vocabulary_use'
-    | 'schema_shape'
-    | 'conditional_rule'
-    | 'cross_reference'
-    | 'negative_control'
-    | 'non_authorization_boundary'
-    | 'digest_vector_requirement'
-    | 'human_semantic_review';
+  requirementClass: DesignStructuralRequirementClass;
   normativeLocator: {
     sectionAnchor: string;
     requirementOrdinal: string;
     tableRowKey: string | null;
   };
-  extractedObjectDigest: string;
-  crossReferenceDigests: string[];
+  byteBasis: 'canonical_lf_bytes' | 'canonical_json_bytes';
+  byteStartInclusive: number;
+  byteEndExclusive: number;
+  extractedBytesSha256: string;
+  crossReferences: DesignStructuralCrossReference[];
   contradictionCheckDigest: string;
+  extractedObjectDigest: string;
   machineCheckResult: 'pass' | 'fail' | 'inconclusive';
   extractorRef: ExactProbeArtifactRef;
 }
+
+interface DesignStructuralExtractionInput {
+  extractionGrammar: 'HS-DESIGN-EXTRACT-1';
+  extractionProfileVersion: 'HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v1';
+  artifactIdentity: ProbeArtifactIdentityRef;
+  requirementId: string;
+  requirementClass: DesignStructuralRequirementClass;
+  normativeLocator: {
+    sectionAnchor: string;
+    requirementOrdinal: string;
+    tableRowKey: string | null;
+  };
+  byteBasis: 'canonical_lf_bytes' | 'canonical_json_bytes';
+  byteStartInclusive: number;
+  byteEndExclusive: number;
+  extractedBytesSha256: string;
+  crossReferences: DesignStructuralCrossReference[];
+  contradictionCheckDigest: string;
+}
+
+interface DesignStructuralCrossReference {
+  referencedRequirementId: string;
+  referencedArtifactIdentity: ProbeArtifactIdentityRef;
+  requirementAnchor: string;
+  extractedBytesSha256: string;
+  crossReferenceDigest: string;
+}
+
+interface DesignStructuralContradictionCheckInput {
+  contradictionRulesVersion: 'HS-DESIGN-CONTRADICTION-RULES-2026-12-18.v1';
+  requirementId: string;
+  artifactIdentity: ProbeArtifactIdentityRef;
+  comparedRequirementExtractionDigests: string[];
+  detectedContradictionClasses: string[];
+}
 ```
 
-Extraction byte-boundary and digest rule:
+Extraction byte-boundary and digest rules:
 
-1. The extractor first verifies the exact canonical LF/git-blob digest of the artifact bytes. Offsets are UTF-8 byte offsets into those canonical LF bytes, never character offsets into a presentation rendering.
-2. A normative extraction input object is the `HS-CANON-JSON-1` object containing `extractionGrammar`, exact artifact identity, `requirementId`, `requirementClass`, `sectionAnchor`, `requirementOrdinal`, nullable `tableRowKey`, inclusive byte start, exclusive byte end, lowercase SHA-256 of the exact extracted byte slice, canonically ordered resolved cross-reference IDs/digests, and contradiction-check input digest. The byte range must be exact and minimal for the located requirement or explicitly versioned extraction profile; producer-selected prose paraphrase is not evidence.
-3. `extractedObjectDigest` is lowercase SHA-256 over that canonical extraction input object excluding the digest field itself. Changing artifact bytes, anchors, byte boundaries, cross-reference resolution, or extraction grammar changes the digest.
-4. `EmbeddedPolicyRef.policyDigest` uses the same byte-boundary extraction rule for the exact policy section/table/JSON member being referenced. For machine-readable JSON policy artifacts, the extraction target is the exact canonical JSON member/value rather than Markdown bytes; the profile must identify the member path exactly.
-5. Extraction is not a sanitizer. Malformed anchors, overlapping ambiguous duplicate requirements, missing byte proof, wrong hash, or unversioned extractor behavior produces FAIL or INCONCLUSIVE as specified.
+1. The extractor first verifies the exact canonical LF/git-blob digest of the artifact bytes. For Markdown/text artifacts, `byteBasis` is `canonical_lf_bytes` and offsets are UTF-8 byte offsets into those canonical LF bytes. For machine-readable JSON policy artifacts, `byteBasis` is `canonical_json_bytes` and offsets are UTF-8 byte offsets into the artifact's `HS-CANON-JSON-1` serialization. Offsets are never character offsets into a presentation rendering.
+2. `byteStartInclusive` and `byteEndExclusive` are required nonnegative JSON integer numbers in the safe-integer range, serialized in decimal without fractional or exponent notation. They are the exact inclusive byte-start and exclusive byte-end fields; no other offset spelling or representation is schema-valid. `byteEndExclusive` must be greater than `byteStartInclusive` and no greater than the byte length of the selected byte basis. The byte range must be exact and minimal for the located requirement or explicitly versioned extraction profile; producer-selected prose paraphrase is not evidence.
+3. `extractedBytesSha256` is lowercase SHA-256 over exactly `bytes[byteStartInclusive:byteEndExclusive]` from the selected byte basis. Wrong byte basis, wrong boundary, overlapping ambiguous requirement slices, or unregistered extraction-profile behavior fails closed.
+4. `DesignStructuralExtractionInput` is the complete digest input object. It has exactly the members shown above; no member is optional except the explicitly nullable `tableRowKey`, and no additional member is permitted. The output `DesignStructuralExtraction` object likewise has exactly the members shown above; all are required, none other than `tableRowKey` is nullable, and no additional member is permitted. The input intentionally contains no `extractedObjectDigest` member. `artifactIdentity` must equal exactly the identity members of the output object's `artifactRef`; `sourceRefs` and `supersedesArtifactRef` are evidence lineage outside the extraction input and are intentionally excluded. Any mismatch fails closed. `extractedObjectDigest` in the output object is lowercase SHA-256 over the complete `HS-CANON-JSON-1` serialization of `DesignStructuralExtractionInput`.
+5. Each `DesignStructuralCrossReference.crossReferenceDigest` is lowercase SHA-256 over the canonical object containing exactly `referencedRequirementId`, `referencedArtifactIdentity`, `requirementAnchor`, and `extractedBytesSha256`; the digest field itself is omitted from that input object. Cross references are duplicate-free logical set members canonically sorted as object-array elements under section 3.1. Duplicate references have no multiplicity meaning.
+6. `contradictionCheckDigest` is lowercase SHA-256 over the complete canonical `DesignStructuralContradictionCheckInput` object. `comparedRequirementExtractionDigests` and `detectedContradictionClasses` are duplicate-free scalar logical sets sorted by UTF-8 byte-wise lexicographic order. The current extraction object's own digest is prohibited from `comparedRequirementExtractionDigests`; contradiction comparison must use other exact extraction outputs or explicitly versioned negative controls. An empty `detectedContradictionClasses` array means no contradiction class fired; it never means the check was omitted.
+7. `requirementOrdinal` is a non-empty stable ordinal assigned by the exact extraction profile, not a floating display number inferred from presentation order. `tableRowKey` is null for non-table requirements and the exact canonical row key for table rows. Unknown, malformed, duplicated, or drifting ordinals/anchors fail closed or make extraction inconclusive as specified by the profile.
+8. `EmbeddedPolicyRef.policyDigest` uses the same member-exact byte-boundary extraction rule for the exact policy section/table/JSON member being referenced. For machine-readable JSON policy artifacts, the extraction target is the exact canonical JSON member/value and the profile must identify the member path exactly.
+9. Extraction is not a sanitizer. Malformed anchors, overlapping ambiguous duplicate requirements, missing byte proof, wrong hash, wrong member name/shape, unversioned extractor behavior, or contradiction-input recomputation mismatch produces FAIL or INCONCLUSIVE as specified.
 
 Required protocol:
 
@@ -950,10 +1021,11 @@ Required negative controls:
 
 - keyword-only PASS, missing requirement ID, wrong artifact hash, dangling cross-reference, contradictory rules, missing human review, wrong reviewer authority, expired review, or review of a different artifact hash fails closed or remains inconclusive as specified;
 - extractor version drift without exact extractor reference invalidates evidence;
+- wrong byte basis, wrong byte boundary, missing member, additional member, wrong member type, wrong cross-reference ordering, duplicate cross-reference, self-referential contradiction input, or wrong contradiction-input digest fails closed;
 - human review cannot repair machine extraction failure by prose assertion;
 - machine extraction cannot repair absent semantic review.
 
-Synthetic corpus: `DESIGN-METHOD-VALID-1`, `DESIGN-METHOD-INVALID-1`, `DESIGN-METHOD-NEG-KEYWORD-ONLY`, `DESIGN-METHOD-HASH-MISMATCH-NEG`, `DESIGN-METHOD-REVIEW-SCOPE-NEG`.
+Synthetic corpus: `DESIGN-METHOD-VALID-1`, `DESIGN-METHOD-INVALID-1`, `DESIGN-METHOD-NEG-KEYWORD-ONLY`, `DESIGN-METHOD-HASH-MISMATCH-NEG`, `DESIGN-METHOD-REVIEW-SCOPE-NEG`, `DESIGN-METHOD-EXTRACTION-SCHEMA-NEG`, `DESIGN-METHOD-EXTRACTION-DIGEST-NEG`.
 
 ### 9.8 `G1-PROBE-AUDIT-REASON-CONDITIONALITY`
 
@@ -1017,10 +1089,10 @@ This acceptance-probe contract is not acceptable unless all of the following are
 8. Unknown, unsupported NA, conflicted, blocked, quarantined, and rejected outcomes remain distinct.
 9. Exact pinned design hashes are present and mutation requires repinning/re-review.
 10. No activation, payroll, settlement, contract generation, worker classification, legal readiness, production connector, migration, or freeze exemption is claimed.
-11. `HS-PROBE-EVIDENCE-2` exact envelope identity, conditional digest/environment/fixture/review/correction requirements, and controlled reason-code references are represented.
-12. `HS-PROBE-COVERAGE-2026-12-18.v4` is pinned by exact canonical LF and canonical JSON digests, declares canonical array ordering/uniqueness under `HS-PROBE-COVERAGE-SCHEMA-2`, and contains complete positive/negative probe-to-fixture coverage for 41 probes/86 rows.
+11. `HS-PROBE-EVIDENCE-3` exact envelope identity, conditional digest/environment/fixture/review/correction requirements, and controlled reason-code references are represented.
+12. `HS-PROBE-COVERAGE-2026-12-18.v5` is pinned by exact canonical LF and canonical JSON digests, declares canonical array ordering/uniqueness under `HS-PROBE-COVERAGE-SCHEMA-2`, and contains complete positive/negative probe-to-fixture coverage for 41 probes/90 rows.
 13. `G1-ACCESS-DECISION-ALGORITHM-EXACTNESS` binds access behavior to the exact machine-readable governance policy registry, controlled entitlement predicates, deterministic precedence/merge rules, and exact identity-field granularity.
-14. `HS-DESIGN-EXTRACT-1` distinguishes machine structural extraction, human canon review, and executable implementation verification; keyword-only PASS is invalid.
+14. `HS-DESIGN-EXTRACT-1` distinguishes machine structural extraction, human canon review, and executable implementation verification; keyword-only PASS is invalid, and extraction digest inputs are member-exact, byte-exact, canonically ordered, duplicate-free where applicable, and independently reproducible.
 15. Conditional audit-reference requirements are machine-visible and mandatory operations cannot pass with null audit evidence.
 
 ## 13. Open decisions requiring disposition
