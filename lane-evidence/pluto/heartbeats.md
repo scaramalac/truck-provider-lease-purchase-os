@@ -142,3 +142,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T05:55Z batch-operation-manifest-draft status=complete verdict=machine-readable-draft-published evidence=batch-operation-manifest-draft-v1-2026-12-18.json+md; all artifact hashes mechanically verified, no assembly authorization.
 
 - 2026-12-18T06:05Z gmr3-exact-corpus-cost-risk status=complete verdict=conditionally-justified-under-explicit-restrictions evidence=gmr3-exact-corpus-implementation-cost-risk-assessment-2026-12-18.md; no v3 implementation or batch action.
+
+- 2026-12-18T06:15Z cto-decision-package-v4 status=complete verdict=current-state-index-published evidence=cto-decision-package-index-v4-2026-12-18.md; v3/addendum preserved, no implementation/batch authorization.
