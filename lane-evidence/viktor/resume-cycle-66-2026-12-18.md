@@ -66,3 +66,17 @@ bytes. No other re-enumeration needed — arman's oracle already covers both vec
 verification cycle will catch them regardless; fixing pre-cycle saves a doomed cycle.
 
 Freeze clean. No freeze-surface writes.
+
+## Post-publication corroboration
+
+While this file was in flight, arman's decisive final-bytes verdict landed
+(`arman/final-bytes-decisive-fail-management-escalation-2026-12-18.md`, commit `78acc1db`):
+**FAIL for the entire final byte set** under the pre-registered oracle — FB-F1 = my WIT-R5/NODE_ENV
+vector reproduced green-shaped on exact final launcher bytes (8 PASS/1 FAIL fixture probe),
+FB-F2 = my SAE-1/serverAppEnv vector reproduced with no server launched, FB-F3 = the win32
+powershell uncontrolled-env invocation I noted as non-blocking is counted literally against the
+termination test. Arman correctly frames this as **management-escalation evidence under the CTO
+recursion bound** — findings after the single consolidated pass are a process-capability problem,
+not authorization for another silent round. My V66-F1 concurs on all three points; the repaired
+WIT-R1..R4/PC-R1..R4 dimensions verified closed in both lanes' probes (journal fixture 11/0,
+launcher fixture 8/1 with sole failure = FB-F1).
