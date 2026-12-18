@@ -43,6 +43,14 @@ probe('multiple exact rows with distinct pids must refuse as ambiguous rather th
   () => makeSocketFn(hdr
     + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1234,fd=20))\n'
     + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1235,fd=20))\n')(3110, '127.0.0.1'));
+probe('exact row with visible pid plus exact row with invisible pid must refuse as ambiguous', (a) => a === null,
+  () => makeSocketFn(hdr
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1234,fd=20))\n'
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:*\n')(3110, '127.0.0.1'));
+probe('exact row with invisible pid plus exact row with visible pid must refuse as ambiguous', (a) => a === null,
+  () => makeSocketFn(hdr
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:*\n'
+    + 'LISTEN 0 511 127.0.0.1:3110 0.0.0.0:* users:(("node",pid=1234,fd=20))\n')(3110, '127.0.0.1'));
 probe('unbracketed ipv6 loopback row parses exact host', (a) => a === 4321,
   () => makeSocketFn(hdr + 'LISTEN 0 511 ::1:3110 :::* users:(("node",pid=4321,fd=20))\n')(3110, '[::1]'));
 const anchorStart = srcText.indexOf('const repoVariants');
@@ -56,11 +64,13 @@ const statFields = Array(18).fill('0'); statFields.push('100');
 const procPidStat = `1234 (node server) S ${statFields.join(' ')}\n`;
 const procStat = 'cpu 1 2 3\nbtime 1700000000\nprocs 1\n';
 probe('/proc derivation baseline USER_HZ=100 math', (a) => a === 1700000000 * 1000 + 1000,
-  () => makeTimeFn({ '/proc/1234/stat': procPidStat, '/proc/stat': procStat })(1234));
+  () => makeTimeFn({ '/proc/1234/stat': procPidStat, '/proc/stat': procStat })(1234, 100));
 probe('/proc derivation survives spaces and parens in comm', (a) => a === 1700000000 * 1000 + 1000,
-  () => makeTimeFn({ '/proc/1234/stat': `1234 (weird ) name) S ${statFields.join(' ')}\n`, '/proc/stat': procStat })(1234));
+  () => makeTimeFn({ '/proc/1234/stat': `1234 (weird ) name) S ${statFields.join(' ')}\n`, '/proc/stat': procStat })(1234, 100));
+probe('/proc derivation honors measured divisor rather than hardcoded units', (a) => a === 1700000000 * 1000 + 2000,
+  () => makeTimeFn({ '/proc/1234/stat': procPidStat, '/proc/stat': procStat })(1234, 50));
 probe('/proc derivation refuses missing pid', (a) => a === null,
-  () => makeTimeFn({ '/proc/stat': procStat })(9999));
+  () => makeTimeFn({ '/proc/stat': procStat })(9999, 100));
 
 const result = {
   artifactType: 'arman-posix-hardening-fixture-probe-result',

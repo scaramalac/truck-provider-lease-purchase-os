@@ -18,7 +18,7 @@ function parseArgs(argv) {
   return args;
 }
 const args = parseArgs(process.argv.slice(2));
-for (const key of ['repo', 'pin', 'git', 'ss', 'out-dir']) {
+for (const key of ['repo', 'pin', 'git', 'ss', 'getconf', 'out-dir']) {
   if (!args[key]) die(`--${key} is required`);
 }
 if (process.platform !== 'linux') die('this verification pack is Linux-only');
@@ -27,7 +27,8 @@ const REPO = path.resolve(args.repo);
 const OUT = path.resolve(args['out-dir']);
 const GIT = args.git;
 const SS = args.ss;
-for (const [label, p] of [['git', GIT], ['ss', SS]]) {
+const GETCONF = args.getconf;
+for (const [label, p] of [['git', GIT], ['ss', SS], ['getconf', GETCONF]]) {
   if (!path.isAbsolute(p)) die(`--${label} must be absolute`);
   if (!fs.existsSync(p)) die(`--${label} does not exist: ${p}`);
 }
@@ -102,7 +103,8 @@ const preflight = {
   launcherSha256: shaFile(LAUNCHER),
   git: { path: GIT, sha256: shaFile(GIT), version: runCapture(GIT, ['--version']).stdout.trim() },
   ss: { path: SS, sha256: shaFile(SS), version: runCapture(SS, ['-V']).stdout.trim() },
-  clkTck: fs.existsSync('/usr/bin/getconf') ? runCapture('/usr/bin/getconf', ['CLK_TCK']).stdout.trim() : null,
+  getconf: { path: GETCONF, sha256: shaFile(GETCONF) },
+  clkTck: runCapture(GETCONF, ['CLK_TCK']).stdout.trim(),
   uname: { sysname: os.type(), release: os.release(), machine: os.machine() }
 };
 writeJson(path.join(OUT, 'preflight.json'), preflight);
@@ -339,7 +341,8 @@ try {
       '--launcher-attestation', forgedPath,
       '--out', out,
       '--git', GIT,
-      '--ss', SS
+      '--ss', SS,
+      '--getconf', GETCONF
     ], { timeout: 60000, cwd: REPO });
 
     const outputExists = fs.existsSync(out);
