@@ -29,7 +29,7 @@ Current evidence: Noe first full PASS includes DB estate+canary; Security indepe
 1. Settlement matrix line re-pin companion: Pluto first PASS `9d94b173`; second independent PASS pending.
 2. Synthetic-estate exact unit: Pluto first full PASS `82d79d9d`; Security static second verification `32663c2f` is zero-violation/non-vacuous but static-axis only; full/complementary disposition pending.
 3. Validator v3: evidence strong, CTO scope/complementary-axis ruling pending.
-4. GM-R3 compensating auditor: **CTO design decision required**. v1/v2 FAILed independent probes. Pluto+Noe concur no v3 shape-patch: either authorize exact-corpus restricted redesign with finite legacy pins (426 numeric reads + 1 write mutation + 1 object-literal definition in current corpus) or reject that restriction and reopen/restrict GM-R3 compensating-control design. See `lane-evidence/pluto/gmr3-compensating-auditor-design-adjudication-2026-12-18.md` and `lane-evidence/noe/gmr3-auditor-design-concurrence-2026-12-18.md`.
+4. GM-R3 compensating auditor: **CTO design decision required**. v1/v2 FAILed independent probes. Pluto+Noe concur no v3 shape-patch: either authorize exact-corpus restricted redesign with finite legacy pins (independently corroborated compression: 8 nonliteral numeric use-site pins + 2 computed write/definition pins) or reject that restriction and reopen/restrict GM-R3 compensating-control design. See `lane-evidence/pluto/gmr3-compensating-auditor-design-adjudication-2026-12-18.md` and `lane-evidence/noe/gmr3-auditor-design-concurrence-2026-12-18.md`.
 
 ## 5. Assembly boundary
 

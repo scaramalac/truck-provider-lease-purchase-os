@@ -16,4 +16,4 @@ No silent middle path is acceptable: auditor v2 remains non-certifying telemetry
 
 ## Cost evidence for CTO
 
-Pluto's dry-run corpus counters show why Option A is nontrivial: 426 numeric element reads, 1 write-only computed mutation, and 1 object-literal computed data definition across 17 registered files / 19 matrix entries. Exact-pin registration is possible but large and brittle; any byte/order/expression drift must invalidate the audit. CTO should choose that cost knowingly rather than let a pretend-general numeric exception through.
+Pluto's inventory initially looked large (426 numeric element reads), but Noe independently corroborates the compression: 418 are numeric literals requiring no pins, leaving exactly 8 `winnerIndex`/`loserIndex` use-site pins plus 2 computed write/definition pins. Exact-pin registration is therefore feasible, but still exact-corpus-only and brittle by design; any byte/order/expression drift must invalidate the audit. See `lane-evidence/noe/gmr3-option-a-inventory-corroboration-2026-12-17.md`.
