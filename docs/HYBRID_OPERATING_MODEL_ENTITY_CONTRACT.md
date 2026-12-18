@@ -1,11 +1,11 @@
 # Hybrid Operating Model Canonical Entity Contract
 
-**Status:** G1 design contract, v0.4 — queued off-integration hardening candidate responsive to Compliance DS3-R2 exact policy identity requirements.
-**Date:** 2026-12-17 UTC
+**Status:** G1 design contract, v0.5 — queued off-integration hardening candidate responsive to Compliance DS4-R1 through DS4-R4.
+**Date:** 2026-12-18 UTC
 **Lane:** software-factory / domain architecture
 **Controlling domain contract:** `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md` v0.3 candidate
-**Related companion contracts:** `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` v0.4 hardening candidate; `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` v0.4 hardening candidate
-**Shared grammar:** this v0.4 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.3 for canonical serialization/hash, time/overlap, canonical identity/source-key normalization, exact controlled vocabulary registry, structured scope references, provenance/access/audit/retention, exact units, artifact necessity, and asserted-vs-derived relationship grammar.
+**Related companion contracts:** `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` v0.5 hardening candidate; `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` v0.5 hardening candidate
+**Shared grammar:** this v0.5 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.4 for canonical serialization/hash, time/overlap, canonical identity/source-key normalization, exact controlled vocabulary registry, structured scope references, provenance/access/audit/retention, exact units, artifact necessity, and asserted-vs-derived relationship grammar.
 **Binding posture:** design-only. This document authorizes no schema migration, database DDL, product-code implementation, resolver implementation, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
 **Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts; adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
 
@@ -25,7 +25,8 @@ The purpose is not to choose final table names or migration ordering. It is to p
 6. **Forward-only correction.** Corrections add new revisions/facts linked to exact predecessors. They never mutate signed artifacts, posted financial records, historical observations, or prior snapshot lineage.
 7. **Unknown is first-class.** Missing relationship, classification, payer, jurisdiction, compensation, ownership/control, authority, or artifact facts remain unknown/materially incomplete. They are not false, zero, independent, approved, or ready.
 8. **No activation boolean.** Source observation, synthetic analysis, contract generation, signing, payroll, settlement posting, external operations, termination, suspension, and correction transitions are separate gate decisions owned by separate control planes.
-9. **Artifact identity and necessity are exact.** Artifact references require kind, ID, version, lowercase SHA-256 hash, canonical serialization, structured scope, valid time, and supersession lineage. Whether an artifact is required, optional, or forbidden is determined by the exact machine-readable `artifactRequirementMatrix` in governance policy registry `HS-GOV-POLICY-REG-2026-12-17.v1` (canonical LF SHA-256 `9e5701a8a9e8d87c299184dae084654150f614d320273de323370a6272a2d0e5`, canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`) for the exact fact/edge/use — never by vague “where applicable” wording or a floating document table. Mutable labels and untyped IDs are insufficient.
+8A. **Canonical object succession is exact.** Operating arrangements, worker engagements, asset arrangements, program enrollments, party capacity/role occupancy records, asserted relationship evidence, gate decisions, and canonical party objects all carry `CanonicalObjectIdentityV2` or exact successor identity. They are never keyed by display names, mutable foreign convenience IDs, unversioned external IDs, or legacy object references alone.
+9. **Artifact identity and necessity are exact.** Artifact references require kind, ID, version, lowercase SHA-256 hash, canonical serialization, structured scope, valid time, and supersession lineage. Whether an artifact is required, optional, or forbidden is determined by the exact machine-readable `artifactRequirementMatrix` in governance policy registry `HS-GOV-POLICY-REG-2026-12-18.v2` (canonical LF SHA-256 `365d476334a88c3166d2e8c1d7484e682bd1b458c3a5589ab40fd0338669eff1`, canonical JSON SHA-256 `b166993503bac558b68b4018a676e0ae436ad99a573b9d3ab7ceae6188b60497`) for the exact fact/edge/use — never by vague “where applicable” wording or a floating document table. Mutable labels and untyped IDs are insufficient.
 10. **No blanket backfill.** Existing rows must not be backfilled into observed-1099, independent-contractor, W-2, related-party independence, or classification-review states without row-level scoped evidence.
 
 ## 2. Logical topology
@@ -44,7 +45,7 @@ DomainParty ── subject of ── OperatingArrangement ── enrolled under 
     │
     ├─ subject/related/through parties ── PartyRelationshipEvidence
     │
-    └─ reviewer/authority parties ── ImmutableArtifactRef / ReviewArtifactRef
+    └─ reviewer/authority parties ── ImmutableArtifactRefV2 / ReviewArtifactRefV2
 
 OperatingArrangement / WorkerEngagement / AssetArrangement
         ├─ consume ── Classification/evidence/approval artifacts
@@ -59,7 +60,7 @@ This is logical topology, not physical join-table design. `DimensionSnapshot` is
 
 This v0.4 contract is implementable only as part of the mutually dependent hardened candidate set: source envelope v0.4, snapshot resolver v0.4, and shared canonical grammar v0.3. Exact reviewed candidate SHAs must be pinned in adoption lane evidence; implementation must not use floating branch state or mix prior companion semantics.
 
-Pinned upstream companion candidates for this v0.4 entity contract: shared grammar canonical LF SHA-256 `dde2960cced7c44dced6f5fb0de963ca0f419e110813991f2dd39bbcaf41fb7a`; source-envelope v0.4 canonical LF SHA-256 `205de59c86e89ced9a73d0da8bb64b352158ff0ecca1e99ed583f7867dbb4a97`; controlled-vocabulary registry canonical LF SHA-256 `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` and canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931`; governance-policy registry canonical LF SHA-256 `9e5701a8a9e8d87c299184dae084654150f614d320273de323370a6272a2d0e5` and canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`. The snapshot resolver is downstream of this entity contract and must pin this entity revision rather than the reverse.
+Pinned upstream companion candidates for this v0.5 entity contract: shared grammar canonical LF SHA-256 `9e776fc15d52177c4834810315d944af5d1c7ec84801ef301bc5351b9f81289f`; source-envelope v0.5 canonical LF SHA-256 `acbf6cea08bdec53b42f0ef4298db731127e8e6b34a001a95796906d320686d3`; controlled-vocabulary registry canonical LF SHA-256 `087151a5e80e91ebed72fcc44aa0392599d7745c3a719720d4b3ff8af2f44f2e` and canonical JSON SHA-256 `f234f9c77eccc1d39a3d2be456eda37f14837a5a417852c3e9e5e7a10412f929`; governance-policy registry canonical LF SHA-256 `365d476334a88c3166d2e8c1d7484e682bd1b458c3a5589ab40fd0338669eff1` and canonical JSON SHA-256 `b166993503bac558b68b4018a676e0ae436ad99a573b9d3ab7ceae6188b60497`. The snapshot resolver is downstream of this entity contract and must pin this entity revision rather than the reverse.
 
 Temporal/overlap evaluation uses `HS-TIME-1`: canonical UTC timestamps, inclusive start/exclusive end, exact null-bound registry entries, no implicit session-local ordering, and deterministic layer/scope keys. Every `scopeRef` in overlap comparison, capacity assignment, role occupancy, artifact necessity, and relationship evidence uses structured `HS-SCOPE-1` targets; free-text/display/external-ID scope values are invalid canonical identity. The controlled layer vocabulary includes at least `business_arrangement`, `worker_engagement`, `asset_title`, `asset_possession_control`, `asset_lease`, `asset_lien`, `operating_authority`, `program_enrollment`, `party_relationship`, `capacity_assignment`, `gate_decision`, and `derived_relationship_projection`. Overlap comparison uses the exact tuple `(organizationId, layer, scopeRef, validInterval)` plus any fact-specific discriminating keys declared by the matrix. Different layers may overlap truthfully; same layer/scope overlaps conflict unless exact supersession resolves them. Layer/scope values are controlled, not free text.
 
@@ -77,6 +78,25 @@ A canonical party represents one intrinsic real-world person, business organizat
 - optional typed links to existing system-of-record rows;
 - source identity lineage for externally sourced parties.
 
+Every canonical object is a versioned object under `HS-ID-SUCC-1`. Its `CanonicalObjectIdentityV2` carries object kind, canonical ID, exact object revision, correction-chain identity, non-recursive correction predecessor or null, and object digest. Display/reference metadata, mutable convenience labels, and compatibility projections never participate in identity.
+
+```ts
+interface CanonicalParty {
+  objectIdentity: CanonicalObjectIdentityV2;
+  organizationId: string;
+  partyKind: ControlledPartyIntrinsicKind;
+  displayName: string | null;
+  identityEvidenceRefs: ImmutableArtifactRefV2[];
+  sourceLineage: SourceObjectRefV2[];
+  adaptationPolicyUse: GovernancePolicyUse;
+  vocabularyUse: ControlledVocabularyUse;
+  validFrom: string | null;
+  validThrough: string | null;
+}
+```
+
+`CanonicalParty.objectIdentity.objectKind` must be `party`; `organizationId` must equal the object identity tenant. Corrections, merges, and splits create successor revisions/objects with exact before/after lineage and never mutate historical bytes. Lossless legacy v0.3 adaptation preserves raw source evidence while assigning controlled intrinsic kind/capacity only under exact evidence and the machine-readable row-adaptation matrix; unresolved cases remain `unresolved_intrinsic` and fail dependent use closed.
+
 ```ts
 interface PartyCapacityAssignment {
   organizationId: string;
@@ -88,8 +108,8 @@ interface PartyCapacityAssignment {
   provenanceClass: EvidenceProvenanceClass;
   sensitivityClass: EvidenceSensitivityClass;
   vocabularyUse: ControlledVocabularyUse;
-  evidenceDocumentRef: ImmutableArtifactRef | null;
-  sourceLineage: SourceObjectRef[];
+  evidenceDocumentRef: ImmutableArtifactRefV2 | null;
+  sourceLineage: SourceObjectRefV2[];
   correctionChainId: string;
 }
 
@@ -103,9 +123,9 @@ interface PartyRoleOccupancy {
   validFrom: string | null;
   validThrough: string | null;
   vocabularyUse: ControlledVocabularyUse;
-  evidenceDocumentRef: ImmutableArtifactRef | null;
+  evidenceDocumentRef: ImmutableArtifactRefV2 | null;
   sensitivityClass: EvidenceSensitivityClass;
-  sourceLineage: SourceObjectRef[];
+  sourceLineage: SourceObjectRefV2[];
 }
 ```
 
@@ -130,7 +150,7 @@ Intrinsic-kind rules:
 
 ### 3.2 Existing-row adaptation
 
-Typed links may reference existing rows only under the exact machine-readable `rowAdaptationMatrix` member of governance policy registry `HS-GOV-POLICY-REG-2026-12-17.v1` (matrix version `G1-ROW-ADAPT-2026-12-17.v1`, canonical LF SHA-256 `9e5701a8a9e8d87c299184dae084654150f614d320273de323370a6272a2d0e5`, canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`). “Semantically correct” is not discretionary implementation wording: each row type has explicit evidence, authority, conflict behavior, and prohibited inference. The Markdown table below is a nonauthoritative explanatory excerpt, not a complete rendering; direct contradiction with the machine-readable matrix is a design defect and fails closed.
+Typed links may reference existing rows only under the exact machine-readable `rowAdaptationMatrix` member of governance policy registry `HS-GOV-POLICY-REG-2026-12-18.v2` (matrix version `G1-ROW-ADAPT-2026-12-18.v2`, canonical LF SHA-256 `365d476334a88c3166d2e8c1d7484e682bd1b458c3a5589ab40fd0338669eff1`, canonical JSON SHA-256 `b166993503bac558b68b4018a676e0ae436ad99a573b9d3ab7ceae6188b60497`). “Semantically correct” is not discretionary implementation wording: each row type has explicit evidence, authority, conflict behavior, and prohibited inference. The Markdown table below is a nonauthoritative explanatory excerpt, not a complete rendering; direct contradiction with the machine-readable matrix is a design defect and fails closed.
 
 | Existing/source row type | Allowed canonical use | Required evidence before adaptation | Deciding authority | Conflict behavior | Prohibited inference |
 |---|---|---|---|---|---|
@@ -268,7 +288,7 @@ Rules:
 
 ## 8. Party relationship evidence topology
 
-`PartyRelationshipEvidence` is a directional scoped asserted-evidence edge between exactly one distinct subject party and exactly one distinct related party, with optional intermediary/through party and chain parent. It records only what the underlying evidence asserts. Derived control/independence conclusions are separate `DerivedRelationshipFact` projections under `HS-REL-DERIVE-1` and must never be written back as asserted evidence.
+`AssertedPartyRelationshipEvidence` is a directional scoped asserted-evidence object between exactly one distinct subject party and exactly one distinct related party, with optional intermediary/through party and chain parent. It records only what the underlying evidence asserts. Derived control/independence conclusions are separate `DerivedRelationshipFact` projections under `HS-REL-DERIVE-1` and must never be written back as asserted evidence. The canonical asserted object is exactly `AssertedPartyRelationshipEvidence` under `HS-REL-EVIDENCE-1`; legacy v0.3 `PartyRelationshipEvidence` is immutable historical context and may be adapted only through lossless controlled-vocabulary/object-reference mapping evidence.
 
 ### 8.1 Required relationships
 
@@ -279,8 +299,8 @@ Rules:
 | related party | exactly one | Must be explicit; unknown party is unresolved evidence state, not a wildcard |
 | through party | zero or one | Required when the evidence represents an indirect/intermediary chain segment that names one |
 | chain parent evidence | zero or one | Must be same tenant and exact prior chain segment |
-| evidence document | zero or one logically, required for explicit negative facts | Exact immutable artifact reference |
-| review artifact | zero or one current scoped artifact | Required exactly when representing review-dependent `verified_within_scope`/approved use; otherwise not required and never substitutable |
+| evidence document | zero or one logically, required for explicit negative facts | Exact `ImmutableArtifactRefV2` reference |
+| review artifact | zero or one current scoped artifact | Exact `ReviewArtifactRefV2`; required exactly when representing review-dependent `verified_within_scope`/approved use; otherwise not required and never substitutable |
 
 ### 8.2 Relationship invariants
 
@@ -288,11 +308,11 @@ Rules:
 2. Compatible reciprocal or independent evidence may corroborate; incompatible rows conflict.
 3. Ownership basis points (`ownershipBasisPoints`) use exact integer basis points. Null is unknown, not zero. Zero is evidenced absence only when source/date/document lineage exists.
 4. Empty overlap-role arrays are evidenced absence only when supported by evidence lineage; omission/unknown remains unknown.
-5. Decision-independence facts remain separate for leasing, pricing, credit, and disposition.
+5. Decision-independence facts remain separate for every registered `ControlledDecisionIndependenceScope`; the contract does not hard-code a parallel subset. Legacy four-scope evidence adapts only through exact registry mapping evidence.
 6. Indirect chains must terminate, become unknown, or be marked conflicted. Circular/unresolvable chains fail closed rather than recurse indefinitely.
 7. Missing required matrix party classes fail closed for dependent readiness.
 8. `verified_within_scope` requires exact artifact/scope/valid-time/reviewer authority under the versioned artifact-requirement matrix; there is no discretionary applicability escape.
-9. Asserted edges and derived relationship facts must remain physically/logically distinguishable. A derived fact carries derivation rule/version/input edge hashes/provenance and cannot satisfy artifact requirements for asserted evidence.
+9. Asserted evidence objects and derived relationship facts must remain physically/logically distinguishable. Asserted inputs carry exact evidence ID/revision/correction-chain/payload SHA-256/source-object/artifact/review lineage. A derived fact carries exact derivation profile/version, governance-policy use, typed input hashes/digests, provenance, and output-inclusive derivation digest; neither can satisfy artifact requirements for the other.
 10. Sensitive relationship facts carry provenance/sensitivity classes and purpose-limited access treatment.
 
 ## 8.3 Entity artifact requirement matrix
@@ -313,7 +333,7 @@ For implementation review, the entity layer must carry a versioned artifact nece
 | governed not-applicable state | controlled reason/authority/scope/time plus evidence artifact where the matrix requires it |
 | classification review | exact review artifact; signed elections/generated/financing/matrix/template/gate/payroll/intake artifacts are forbidden substitutes |
 
-Any use not listed must be added explicitly to the matrix before implementation. “Where applicable” is not an implementation-valid necessity rule.
+Any use not listed must be added explicitly to the exact machine-readable artifact matrix before implementation. “Where applicable” is not an implementation-valid necessity rule. Matrix `factUse` keys are controlled `ControlledArtifactFactUseKey` values, and every key must resolve to exact controlled member dimensions/fact kinds/assertion keys through `factUseDefinitions`; unregistered or partially mapped fact/use membership fails closed.
 
 ## 9. Artifact and evidence reference topology
 
@@ -321,11 +341,11 @@ Artifact references are logical references, not artifact storage. Artifact bytes
 
 Rules:
 
-1. Every reference carries artifact kind, artifact ID, artifact version, lowercase SHA-256 hash, hash algorithm, canonical serialization, supersession lineage, and source references.
-2. `ReviewArtifactRef` may be used only for controlled review/approval artifact kinds and must carry reviewer/authority/scope/validity fields. It is never a generic artifact reference type.
+1. Every successor reference uses `ImmutableArtifactRefV2` and carries tenant organization ID, controlled artifact kind, artifact ID, artifact version, lowercase SHA-256 hash, canonical serialization, registration digest, structured scope, valid time, supersession lineage, vocabulary use, policy use where applicable, and source references.
+2. `ReviewArtifactRefV2` may be used only for controlled review/approval artifact kinds and must carry reviewer actor/authority plus structured factual/arrangement/jurisdiction scope and validity fields. It is never a generic artifact reference type.
 3. Signed elections, generated documents, financing elections, related-party matrices, templates, gate evidence, payroll records, and management intake documents are not interchangeable with classification review artifacts.
 4. Artifact substitution or canonical serialization change creates a new artifact version/hash and visible lineage. Mutating bytes under an existing reference is tamper evidence and fails closed.
-5. Artifact references are tenant-scoped. Cross-tenant artifact references are invalid even if artifact IDs match.
+5. Artifact references are tenant-scoped. Cross-tenant artifact references are invalid even if artifact IDs match. Legacy v0.3 artifact/reference objects are not successor types; lossless adaptation must construct exact `*RefV2` objects or fail closed.
 
 ## 10. Activation-gate and readiness topology
 
@@ -430,7 +450,10 @@ Canonical entity implementation is not acceptable unless all of the following ar
 22. `ENT-EVIDENCE-ACCESS-RETENTION`: sensitive evidence access/audit/retention/legal-hold/privacy lifecycle is explicit, purpose-limited, and does not rewrite immutable lineage.
 23. `G1-PARTY-KIND-UNKNOWN-ADAPTATION`: unknown intrinsic party kind cannot be falsified; promotion evidence, exact machine-readable adaptation matrix behavior, conflict handling, and dependent-use blocking are exact.
 24. `G1-SCOPE-POLICY-ARTIFACT-IDENTITY`: row-adaptation and artifact-necessity decisions bind exact governance-policy registry artifact version and digests rather than floating inline tables.
-24. `G1-SCOPE-REFERENCE-GRAMMAR`: capacity, role occupancy, overlap, artifact, gate, and relationship scopes use structured tenant-safe `HS-SCOPE-1` targets rather than display/free-text identity.
+25. `G1-SCOPE-REFERENCE-GRAMMAR`: capacity, role occupancy, overlap, artifact, gate, and relationship scopes use structured tenant-safe `HS-SCOPE-1` targets rather than display/free-text identity.
+26. `G1-CANONICAL-OBJECT-SUCCESSION-CONGRUENCE`: canonical party, arrangement, engagement, asset, enrollment, capacity/occupancy, relationship-evidence, artifact, and gate objects carry exact successor identity/revision/correction/digest lineage; legacy references adapt losslessly or fail closed.
+27. `G1-CONTROLLED-VOCABULARY-USE-CONGRUENCE`: entity controlled values use the exact v2 registry, legacy mappings are lossless/fail-closed, and no parallel hard-coded scope/relationship/artifact/review vocabularies survive.
+28. `G1-RELATIONSHIP-EVIDENCE-DERIVATION-LINEAGE`: canonical asserted relationship evidence carries exact revision/correction/payload/source lineage and is the sole relationship-evidence input class for derivation.
 
 ## 15. Open decisions requiring disposition
 

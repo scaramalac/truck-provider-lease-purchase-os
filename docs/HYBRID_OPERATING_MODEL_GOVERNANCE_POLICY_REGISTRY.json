@@ -74,38 +74,167 @@
     },
     "dimensionOverlays": [
       {
-        "additionalSensitivityClasses": [
-          "relationship_sensitive"
+        "additionalSensitivityClasses": [],
+        "boundaryRule": "the family is policy-packaging metadata only; overlay participation never creates, alters, or substitutes controlled dimensions, fact kinds, assertion keys, sensitivity classes, or resolver state",
+        "controlledMemberAssertionKeys": [
+          "artifact_hash",
+          "valid_interval"
         ],
-        "dimensionFamily": "party_relationship_control",
-        "rule": "asserted and derived relationship facts, overlap roles, and derivable explanations are evaluated at least as relationship_sensitive"
+        "controlledMemberDimensions": [],
+        "controlledMemberFactKinds": [
+          "artifact_registration_fact"
+        ],
+        "dimensionFamily": "artifact_lineage_metadata",
+        "dimensionlessFamilyRule": "empty memberDimensions means the family binds artifact/lineage metadata rather than independent snapshot dimensions",
+        "familyMappingVersion": "HS-DIMENSION-FAMILY-MAP-1",
+        "rule": "hash/ID/version lineage may remain visible when content is redacted only when metadata itself is operational_internal and does not disclose sensitive content",
+        "unknownFamilyMemberBehavior": "unregistered dimensions/fact kinds/assertion keys never join the family silently; mismatch fails closed"
       },
       {
         "additionalSensitivityClasses": [
           "legal_compliance_sensitive"
         ],
+        "boundaryRule": "the family is policy-packaging metadata only; overlay participation never creates, alters, or substitutes controlled dimensions, fact kinds, assertion keys, sensitivity classes, or resolver state",
+        "controlledMemberAssertionKeys": [
+          "review_status",
+          "artifact_hash",
+          "gate_status",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "classification_review"
+        ],
+        "controlledMemberFactKinds": [
+          "classification_review_fact",
+          "artifact_registration_fact",
+          "gate_decision_fact"
+        ],
         "dimensionFamily": "classification_review_and_contract_readiness",
-        "rule": "review artifacts, classification review facts, and contract-canon readiness are evaluated at least as legal_compliance_sensitive; status projections may expose existence/state only where matrix granularity permits"
+        "dimensionlessFamilyRule": "not_applicable",
+        "familyMappingVersion": "HS-DIMENSION-FAMILY-MAP-1",
+        "rule": "review artifacts, classification review facts, and contract-canon readiness are evaluated at least as legal_compliance_sensitive; status projections may expose existence/state only where matrix granularity permits",
+        "unknownFamilyMemberBehavior": "unregistered dimensions/fact kinds/assertion keys never join the family silently; mismatch fails closed"
+      },
+      {
+        "additionalSensitivityClasses": [
+          "relationship_sensitive"
+        ],
+        "boundaryRule": "the family is policy-packaging metadata only; overlay participation never creates, alters, or substitutes controlled dimensions, fact kinds, assertion keys, sensitivity classes, or resolver state",
+        "controlledMemberAssertionKeys": [
+          "ownership_basis_points",
+          "control_fact",
+          "independence_fact",
+          "role_occupancy",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "party_relationship_control"
+        ],
+        "controlledMemberFactKinds": [
+          "party_relationship_evidence",
+          "derived_relationship_fact",
+          "party_role_occupancy_fact"
+        ],
+        "dimensionFamily": "party_relationship_control",
+        "dimensionlessFamilyRule": "not_applicable",
+        "familyMappingVersion": "HS-DIMENSION-FAMILY-MAP-1",
+        "rule": "asserted and derived relationship facts, overlap roles, and derivable explanations are evaluated at least as relationship_sensitive",
+        "unknownFamilyMemberBehavior": "unregistered dimensions/fact kinds/assertion keys never join the family silently; mismatch fails closed"
       },
       {
         "additionalSensitivityClasses": [
           "employment_sensitive",
           "financial_confidential"
         ],
+        "boundaryRule": "the family is policy-packaging metadata only; overlay participation never creates, alters, or substitutes controlled dimensions, fact kinds, assertion keys, sensitivity classes, or resolver state",
+        "controlledMemberAssertionKeys": [
+          "amount_minor_units",
+          "observed_state",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "payer",
+          "compensation_method",
+          "compensation_version",
+          "pay_channel",
+          "financial_cost_coverage"
+        ],
+        "controlledMemberFactKinds": [
+          "payroll_record_fact",
+          "pay_terms_fact",
+          "financial_cost_coverage_fact",
+          "worker_engagement_fact"
+        ],
         "dimensionFamily": "payer_compensation_payroll",
-        "rule": "payer, compensation method/version, payroll facts, and exact money evaluate all applicable sensitive classes and merge decisions"
-      },
-      {
-        "additionalSensitivityClasses": [],
-        "dimensionFamily": "artifact_lineage_metadata",
-        "rule": "hash/ID/version lineage may remain visible when content is redacted only when metadata itself is operational_internal and does not disclose sensitive content"
+        "dimensionlessFamilyRule": "not_applicable",
+        "familyMappingVersion": "HS-DIMENSION-FAMILY-MAP-1",
+        "rule": "payer, compensation method/version, payroll facts, and exact money evaluate all applicable sensitive classes and merge decisions",
+        "unknownFamilyMemberBehavior": "unregistered dimensions/fact kinds/assertion keys never join the family silently; mismatch fails closed"
       },
       {
         "additionalSensitivityClasses": [
           "synthetic_nonconfidential"
         ],
+        "boundaryRule": "the family is policy-packaging metadata only; overlay participation never creates, alters, or substitutes controlled dimensions, fact kinds, assertion keys, sensitivity classes, or resolver state",
+        "controlledMemberAssertionKeys": [
+          "amount_minor_units",
+          "artifact_hash",
+          "capacity_assignment",
+          "control_fact",
+          "gate_status",
+          "independence_fact",
+          "intrinsic_identity",
+          "mapping_state",
+          "measurement_value",
+          "not_applicable",
+          "observed_state",
+          "ownership_basis_points",
+          "review_status",
+          "role_occupancy",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "asset_lease",
+          "asset_lien",
+          "asset_possession_control",
+          "asset_title",
+          "classification_review",
+          "compensation_method",
+          "compensation_version",
+          "financial_cost_coverage",
+          "jurisdiction",
+          "observed_worker_relationship",
+          "operating_authority",
+          "operating_model",
+          "party_relationship_control",
+          "pay_channel",
+          "payer",
+          "program_enrollment"
+        ],
+        "controlledMemberFactKinds": [
+          "artifact_registration_fact",
+          "asset_arrangement_fact",
+          "classification_review_fact",
+          "derived_relationship_fact",
+          "financial_cost_coverage_fact",
+          "gate_decision_fact",
+          "mapping_decision_fact",
+          "operating_arrangement_fact",
+          "operating_authority_fact",
+          "party_capacity_fact",
+          "party_identity_fact",
+          "party_relationship_evidence",
+          "party_role_occupancy_fact",
+          "pay_terms_fact",
+          "payroll_record_fact",
+          "snapshot_projection_fact",
+          "worker_engagement_fact"
+        ],
         "dimensionFamily": "synthetic_dimensions",
-        "rule": "synthetic provenance label must remain visible in every allowed projection"
+        "dimensionlessFamilyRule": "not_applicable",
+        "familyMappingVersion": "HS-DIMENSION-FAMILY-MAP-1",
+        "rule": "synthetic provenance label must remain visible in every allowed projection",
+        "unknownFamilyMemberBehavior": "unregistered dimensions/fact kinds/assertion keys never join the family silently; mismatch fails closed"
       }
     ],
     "entitlementPredicates": {
@@ -1182,7 +1311,7 @@
         "step": 12
       }
     ],
-    "policyVersion": "G1-ACCESS-2026-12-17.v2",
+    "policyVersion": "G1-ACCESS-2026-12-18.v3",
     "precedenceSemantics": {
       "equalRankConflictBehavior": "same decisions merge to higher granularityRestrictivenessRank; incompatible granularity or differing decisions merge to the higher decisionRestrictivenessRank, with unresolved incompatibility suppress",
       "genericSuppressRank": 0,
@@ -1193,54 +1322,485 @@
       "authority_or_artifact": "true iff actor authority class is in authorityClasses, or a valid artifact satisfying artifactRequirement exactly matches actor/tenant/purpose/subject/fact-or-identity scope and evaluation time; system_service may use authority/artifact only where systemServiceRule.mayQualify is true and purpose is in allowedPurposes",
       "constant": "returns the boolean value exactly",
       "projection_flag_required": "true iff the output-projection context contains the named boolean flag with requiredValue; absent/mismatched flag is false"
+    },
+    "subjectAccessGatePolicy": {
+      "auditRule": "the exact subject-gate inputs excluding raw sensitive identifiers, rule IDs considered, decision, reason code, policy identity, and evaluation time must be captured in the access-decision audit before fact access",
+      "decisionSources": [
+        {
+          "meaning": "cross-tenant or missing tenant identity is hard deny before fact use",
+          "source": "tenant_boundary"
+        },
+        {
+          "meaning": "unknown actor, malformed authority, or live use by synthetic actor is hard deny",
+          "source": "actor_identity_boundary"
+        },
+        {
+          "meaning": "exact scoped gate_decision_fact rows may prohibit subject access; absence never implies permission",
+          "source": "subject_access_gate_facts"
+        },
+        {
+          "meaning": "the exact rules in subjectProhibitionRules prohibit actor/subject/purpose combinations",
+          "source": "policy_prohibition_rules"
+        }
+      ],
+      "evaluationBoundary": "evaluated at orderedDecisionAlgorithm step 3 after context validation and synthetic-misuse prohibition and before identity raw gating or dimension evaluation",
+      "inputSchema": {
+        "actorFields": [
+          "actorId",
+          "actorKind",
+          "actorAuthorityClass",
+          "tenantOrganizationId",
+          "syntheticTestOnly"
+        ],
+        "decisionFactRequiredFields": [
+          "factKind",
+          "subjectRef",
+          "gateKind",
+          "gateStatus",
+          "validFrom",
+          "validThrough",
+          "payloadHash",
+          "policyUse"
+        ],
+        "requiredFields": [
+          "organizationId",
+          "requester.actorId",
+          "requester.actorKind",
+          "requester.actorAuthorityClass",
+          "requester.tenantOrganizationId",
+          "requester.syntheticTestOnly",
+          "subject.subjectKind",
+          "subject.subjectId",
+          "subject.tenantOrganizationId",
+          "purpose",
+          "resolutionPurpose",
+          "scopeRefs",
+          "evaluationTime",
+          "accessPolicyUse",
+          "subjectAccessDecisionFacts"
+        ],
+        "subjectFields": [
+          "subjectKind",
+          "subjectId",
+          "tenantOrganizationId"
+        ]
+      },
+      "policyVersion": "HS-SUBJECT-GATE-1",
+      "precedenceRule": "all subject-gate hard_denies outrank every matrixEntry allow/redact/suppress decision; if no subject-gate hard deny applies, normal matrix evaluation proceeds. Subject-gate permission evidence may restrict but never broaden matrix authority.",
+      "subjectProhibitionRules": [
+        {
+          "condition": "subject.tenantOrganizationId differs from requester.tenantOrganizationId or organizationId",
+          "decision": "hard_deny",
+          "precedenceRank": 1000,
+          "reasonCode": "access_subject_cross_tenant",
+          "ruleId": "SG-001-cross-tenant-subject"
+        },
+        {
+          "condition": "requester.actorKind is unknown_actor or subject.subjectKind is unresolved_subject for canonical fact access",
+          "decision": "hard_deny",
+          "precedenceRank": 990,
+          "reasonCode": "access_subject_unresolved",
+          "ruleId": "SG-002-unknown-actor-or-subject-kind"
+        },
+        {
+          "condition": "synthetic_test_actor or synthetic evidence is presented for live/reviewed authority or production subject access",
+          "decision": "hard_deny",
+          "precedenceRank": 980,
+          "reasonCode": "access_synthetic_misuse",
+          "ruleId": "SG-003-synthetic-live-misuse"
+        },
+        {
+          "condition": "an exact scoped gate_decision_fact with gateKind access_gate and gateStatus denied covers actor/subject/purpose/time",
+          "decision": "hard_deny",
+          "precedenceRank": 970,
+          "reasonCode": "access_subject_gate_denied",
+          "ruleId": "SG-004-scoped-subject-denial-fact"
+        },
+        {
+          "condition": "same-scope subject access decision facts conflict or carry mismatched digests/policy identities",
+          "decision": "hard_deny",
+          "precedenceRank": 960,
+          "reasonCode": "access_subject_decision_conflict",
+          "ruleId": "SG-005-conflicting-subject-decisions"
+        }
+      ],
+      "unknownOrMalformedBehavior": "hard_deny; no inference from role, seniority, purpose, adjacent subject access, or absence of denial evidence"
     }
   },
   "artifactRequirementMatrix": {
-    "matrixVersion": "HS-ARTIFACT-MATRIX-1",
+    "factUseDefinitions": [
+      {
+        "controlledMemberAssertionKeys": [
+          "artifact_hash",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [],
+        "controlledMemberFactKinds": [
+          "artifact_registration_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "empty controlledMemberDimensions means the use is not an independent snapshot-dimension use; it remains exact through controlled fact/assertion membership",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "artifact_integrity",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "ownership_basis_points",
+          "control_fact",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "asset_title",
+          "asset_lease",
+          "asset_possession_control",
+          "asset_lien"
+        ],
+        "controlledMemberFactKinds": [
+          "asset_arrangement_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "asset_title_lease_control_lien_fact",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "review_status",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "classification_review"
+        ],
+        "controlledMemberFactKinds": [
+          "classification_review_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "classification_unreviewed_pending_expired_rejected",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "valid_interval",
+          "amount_minor_units"
+        ],
+        "controlledMemberDimensions": [
+          "compensation_method",
+          "compensation_version",
+          "payer",
+          "pay_channel"
+        ],
+        "controlledMemberFactKinds": [
+          "pay_terms_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "compensation_method_version",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "review_status",
+          "independence_fact",
+          "gate_status",
+          "artifact_hash",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "classification_review",
+          "party_relationship_control",
+          "operating_model",
+          "program_enrollment"
+        ],
+        "controlledMemberFactKinds": [
+          "classification_review_fact",
+          "derived_relationship_fact",
+          "gate_decision_fact",
+          "artifact_registration_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "contract_canon_readiness",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "amount_minor_units",
+          "observed_state",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "payer",
+          "pay_channel",
+          "compensation_method",
+          "compensation_version",
+          "financial_cost_coverage"
+        ],
+        "controlledMemberFactKinds": [
+          "pay_terms_fact",
+          "payroll_record_fact",
+          "financial_cost_coverage_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "contractor_settlement_evidence",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "observed_state",
+          "review_status",
+          "gate_status",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "observed_worker_relationship",
+          "classification_review",
+          "operating_model",
+          "payer",
+          "pay_channel"
+        ],
+        "controlledMemberFactKinds": [
+          "worker_engagement_fact",
+          "classification_review_fact",
+          "gate_decision_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "high_risk_company_truck_observed_1099_activation",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "independence_fact",
+          "review_status",
+          "gate_status",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "party_relationship_control",
+          "classification_review"
+        ],
+        "controlledMemberFactKinds": [
+          "derived_relationship_fact",
+          "classification_review_fact",
+          "gate_decision_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "independence_conclusion_related_party_permission",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "review_status",
+          "artifact_hash",
+          "gate_status",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "classification_review",
+          "jurisdiction"
+        ],
+        "controlledMemberFactKinds": [
+          "classification_review_fact",
+          "artifact_registration_fact",
+          "gate_decision_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "legal_classification_conclusion_approved_within_scope",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "intrinsic_identity",
+          "mapping_state",
+          "artifact_hash"
+        ],
+        "controlledMemberDimensions": [],
+        "controlledMemberFactKinds": [
+          "party_identity_fact",
+          "mapping_decision_fact",
+          "artifact_registration_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "empty controlledMemberDimensions means the use is not an independent snapshot-dimension use; it remains exact through controlled fact/assertion membership",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "legally_material_party_merge_split",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "valid_interval",
+          "gate_status"
+        ],
+        "controlledMemberDimensions": [
+          "operating_model",
+          "program_enrollment",
+          "asset_lease",
+          "compensation_method",
+          "payer"
+        ],
+        "controlledMemberFactKinds": [
+          "operating_arrangement_fact",
+          "asset_arrangement_fact",
+          "worker_engagement_fact",
+          "pay_terms_fact",
+          "gate_decision_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "lifecycle_termination_suspension_correction_transition",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "observed_state",
+          "review_status",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "observed_worker_relationship",
+          "payer",
+          "pay_channel",
+          "classification_review"
+        ],
+        "controlledMemberFactKinds": [
+          "payroll_record_fact",
+          "worker_engagement_fact",
+          "classification_review_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "observed_w2_1099_evidence_state",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "observed_state",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "operating_authority",
+          "operating_model",
+          "jurisdiction"
+        ],
+        "controlledMemberFactKinds": [
+          "operating_authority_fact",
+          "operating_arrangement_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "operating_authority_fact",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "intrinsic_identity",
+          "mapping_state"
+        ],
+        "controlledMemberDimensions": [],
+        "controlledMemberFactKinds": [
+          "party_identity_fact",
+          "mapping_decision_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "empty controlledMemberDimensions means the use is not an independent snapshot-dimension use; it remains exact through controlled fact/assertion membership",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "party_identity_mapping",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "amount_minor_units",
+          "observed_state",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "payer",
+          "pay_channel",
+          "compensation_method",
+          "financial_cost_coverage"
+        ],
+        "controlledMemberFactKinds": [
+          "payroll_record_fact",
+          "financial_cost_coverage_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "payroll_wage_evidence",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "ownership_basis_points",
+          "control_fact",
+          "independence_fact",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "party_relationship_control"
+        ],
+        "controlledMemberFactKinds": [
+          "party_relationship_evidence",
+          "derived_relationship_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "related_party_affirmative_fact",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      },
+      {
+        "controlledMemberAssertionKeys": [
+          "ownership_basis_points",
+          "control_fact",
+          "independence_fact",
+          "review_status",
+          "valid_interval"
+        ],
+        "controlledMemberDimensions": [
+          "party_relationship_control",
+          "classification_review"
+        ],
+        "controlledMemberFactKinds": [
+          "party_relationship_evidence",
+          "derived_relationship_fact",
+          "classification_review_fact"
+        ],
+        "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+        "dimensionlessUseRule": "not_applicable",
+        "factKindJoinRule": "a fact joins the use only when its controlled factKind is listed and every relevant dimension/assertion member is registered; partial/unregistered membership fails closed",
+        "factUseKey": "related_party_explicit_negative_zero_empty_fact",
+        "wrongKindBehavior": "wrong-kind artifact or evidence substitution fails closed"
+      }
+    ],
+    "matrixVersion": "HS-ARTIFACT-MATRIX-2",
     "rows": [
       {
-        "approvalGateReadinessRequirement": "never legal classification or activation by itself",
-        "factUse": "observed_w2_1099_evidence_state",
-        "qualifiedReviewArtifactRequired": false,
-        "rawEvidenceRequired": true,
-        "unknownApplicabilityBehavior": "fail_closed",
-        "wrongKindSubstitutionBehavior": "fail_closed"
-      },
-      {
-        "approvalGateReadinessRequirement": "downstream gates independently owned",
-        "factUse": "legal_classification_conclusion_approved_within_scope",
-        "qualifiedReviewArtifactRequired": true,
-        "rawEvidenceRequired": true,
-        "unknownApplicabilityBehavior": "fail_closed",
-        "wrongKindSubstitutionBehavior": "fail_closed"
-      },
-      {
-        "approvalGateReadinessRequirement": "dependent uses fail closed where review required",
-        "factUse": "classification_unreviewed_pending_expired_rejected",
-        "qualifiedReviewArtifactRequired": false,
-        "rawEvidenceRequired": true,
-        "unknownApplicabilityBehavior": "fail_closed",
-        "wrongKindSubstitutionBehavior": "fail_closed"
-      },
-      {
-        "approvalGateReadinessRequirement": "approved versioned terms required for managed owner-operator modeled economics",
-        "factUse": "compensation_method_version",
-        "qualifiedReviewArtifactRequired": false,
-        "rawEvidenceRequired": true,
-        "unknownApplicabilityBehavior": "fail_closed",
-        "wrongKindSubstitutionBehavior": "fail_closed"
-      },
-      {
-        "approvalGateReadinessRequirement": "never contractor settlement or classification approval",
-        "factUse": "payroll_wage_evidence",
-        "qualifiedReviewArtifactRequired": false,
-        "rawEvidenceRequired": true,
-        "unknownApplicabilityBehavior": "fail_closed",
-        "wrongKindSubstitutionBehavior": "fail_closed"
-      },
-      {
-        "approvalGateReadinessRequirement": "never payroll wages or classification approval",
-        "factUse": "contractor_settlement_evidence",
+        "approvalGateReadinessRequirement": "mismatch/tamper fails closed",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "artifact_integrity",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "artifact_integrity"
+        },
+        "matrixRowId": "ARM-017",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
         "qualifiedReviewArtifactRequired": false,
         "rawEvidenceRequired": true,
         "unknownApplicabilityBehavior": "fail_closed",
@@ -1248,71 +1808,44 @@
       },
       {
         "approvalGateReadinessRequirement": "no worker-classification inference",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
         "factUse": "asset_title_lease_control_lien_fact",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "asset_title_lease_control_lien_fact"
+        },
+        "matrixRowId": "ARM-007",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
         "qualifiedReviewArtifactRequired": false,
         "rawEvidenceRequired": true,
         "unknownApplicabilityBehavior": "fail_closed",
         "wrongKindSubstitutionBehavior": "fail_closed"
       },
       {
-        "approvalGateReadinessRequirement": "no activation by itself",
-        "factUse": "operating_authority_fact",
+        "approvalGateReadinessRequirement": "dependent uses fail closed where review required",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "classification_unreviewed_pending_expired_rejected",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "classification_unreviewed_pending_expired_rejected"
+        },
+        "matrixRowId": "ARM-003",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
         "qualifiedReviewArtifactRequired": false,
         "rawEvidenceRequired": true,
         "unknownApplicabilityBehavior": "fail_closed",
         "wrongKindSubstitutionBehavior": "fail_closed"
       },
       {
-        "approvalGateReadinessRequirement": "matrix/readiness projection remains compliance-controlled",
-        "factUse": "related_party_affirmative_fact",
-        "qualifiedReviewArtifactRequired": false,
-        "rawEvidenceRequired": true,
-        "unknownApplicabilityBehavior": "fail_closed",
-        "wrongKindSubstitutionBehavior": "fail_closed"
-      },
-      {
-        "approvalGateReadinessRequirement": "unsupported negative remains unknown",
-        "factUse": "related_party_explicit_negative_zero_empty_fact",
-        "qualifiedReviewArtifactRequired": true,
-        "rawEvidenceRequired": true,
-        "unknownApplicabilityBehavior": "fail_closed",
-        "wrongKindSubstitutionBehavior": "fail_closed"
-      },
-      {
-        "approvalGateReadinessRequirement": "compliance-controlled TP-LP-048 matrix/readiness/gate required",
-        "factUse": "independence_conclusion_related_party_permission",
-        "qualifiedReviewArtifactRequired": true,
-        "rawEvidenceRequired": true,
-        "unknownApplicabilityBehavior": "fail_closed",
-        "wrongKindSubstitutionBehavior": "fail_closed"
-      },
-      {
-        "approvalGateReadinessRequirement": "mapping approval/audit required; not consent/classification/legal review",
-        "factUse": "party_identity_mapping",
-        "qualifiedReviewArtifactRequired": false,
-        "rawEvidenceRequired": true,
-        "unknownApplicabilityBehavior": "fail_closed",
-        "wrongKindSubstitutionBehavior": "fail_closed"
-      },
-      {
-        "approvalGateReadinessRequirement": "governed approval/audit; ambiguous links unresolved",
-        "factUse": "legally_material_party_merge_split",
-        "qualifiedReviewArtifactRequired": true,
-        "rawEvidenceRequired": true,
-        "unknownApplicabilityBehavior": "fail_closed",
-        "wrongKindSubstitutionBehavior": "fail_closed"
-      },
-      {
-        "approvalGateReadinessRequirement": "owning activation gate must independently allow; otherwise blocked",
-        "factUse": "high_risk_company_truck_observed_1099_activation",
-        "qualifiedReviewArtifactRequired": true,
-        "rawEvidenceRequired": true,
-        "unknownApplicabilityBehavior": "fail_closed",
-        "wrongKindSubstitutionBehavior": "fail_closed"
-      },
-      {
-        "approvalGateReadinessRequirement": "owning transition gate required",
-        "factUse": "lifecycle_termination_suspension_correction_transition",
+        "approvalGateReadinessRequirement": "approved versioned terms required for managed owner-operator modeled economics",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "compensation_method_version",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "compensation_method_version"
+        },
+        "matrixRowId": "ARM-004",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
         "qualifiedReviewArtifactRequired": false,
         "rawEvidenceRequired": true,
         "unknownApplicabilityBehavior": "fail_closed",
@@ -1320,33 +1853,213 @@
       },
       {
         "approvalGateReadinessRequirement": "compliance-controlled projection only; hybrid resolver never derives it",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
         "factUse": "contract_canon_readiness",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "contract_canon_readiness"
+        },
+        "matrixRowId": "ARM-016",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
         "qualifiedReviewArtifactRequired": true,
         "rawEvidenceRequired": true,
         "unknownApplicabilityBehavior": "fail_closed",
         "wrongKindSubstitutionBehavior": "fail_closed"
       },
       {
-        "approvalGateReadinessRequirement": "mismatch/tamper fails closed",
-        "factUse": "artifact_integrity",
+        "approvalGateReadinessRequirement": "never payroll wages or classification approval",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "contractor_settlement_evidence",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "contractor_settlement_evidence"
+        },
+        "matrixRowId": "ARM-006",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
         "qualifiedReviewArtifactRequired": false,
         "rawEvidenceRequired": true,
         "unknownApplicabilityBehavior": "fail_closed",
         "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "owning activation gate must independently allow; otherwise blocked",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "high_risk_company_truck_observed_1099_activation",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "high_risk_company_truck_observed_1099_activation"
+        },
+        "matrixRowId": "ARM-014",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
+        "qualifiedReviewArtifactRequired": true,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "compliance-controlled TP-LP-048 matrix/readiness/gate required",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "independence_conclusion_related_party_permission",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "independence_conclusion_related_party_permission"
+        },
+        "matrixRowId": "ARM-011",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
+        "qualifiedReviewArtifactRequired": true,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "downstream gates independently owned",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "legal_classification_conclusion_approved_within_scope",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "legal_classification_conclusion_approved_within_scope"
+        },
+        "matrixRowId": "ARM-002",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
+        "qualifiedReviewArtifactRequired": true,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "governed approval/audit; ambiguous links unresolved",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "legally_material_party_merge_split",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "legally_material_party_merge_split"
+        },
+        "matrixRowId": "ARM-013",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
+        "qualifiedReviewArtifactRequired": true,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "owning transition gate required",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "lifecycle_termination_suspension_correction_transition",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "lifecycle_termination_suspension_correction_transition"
+        },
+        "matrixRowId": "ARM-015",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "never legal classification or activation by itself",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "observed_w2_1099_evidence_state",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "observed_w2_1099_evidence_state"
+        },
+        "matrixRowId": "ARM-001",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "no activation by itself",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "operating_authority_fact",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "operating_authority_fact"
+        },
+        "matrixRowId": "ARM-008",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "mapping approval/audit required; not consent/classification/legal review",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "party_identity_mapping",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "party_identity_mapping"
+        },
+        "matrixRowId": "ARM-012",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "never contractor settlement or classification approval",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "payroll_wage_evidence",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "payroll_wage_evidence"
+        },
+        "matrixRowId": "ARM-005",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "matrix/readiness projection remains compliance-controlled",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "related_party_affirmative_fact",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "related_party_affirmative_fact"
+        },
+        "matrixRowId": "ARM-009",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "unsupported negative remains unknown",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests, exact matrixRowId/matrixRowVersion, and factUse definition version",
+        "factUse": "related_party_explicit_negative_zero_empty_fact",
+        "factUseDefinitionRef": {
+          "definitionVersion": "HS-ARTIFACT-FACT-USE-2026-12-18.v2",
+          "factUseKey": "related_party_explicit_negative_zero_empty_fact"
+        },
+        "matrixRowId": "ARM-010",
+        "matrixRowVersion": "HS-ARTIFACT-MATRIX-ROW-2026-12-18.v2",
+        "qualifiedReviewArtifactRequired": true,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
       }
-    ]
+    ],
+    "schemaVersion": "HS-ARTIFACT-MATRIX-SCHEMA-2"
   },
   "canonicalSerialization": "HS-CANON-JSON-1",
   "controlledVocabularyRegistry": {
-    "artifactVersion": "HS-VOCAB-REG-2026-12-17.v1",
-    "canonicalJsonSha256": "085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931",
-    "canonicalLFSha256": "302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba"
+    "artifactVersion": "HS-VOCAB-REG-2026-12-18.v2",
+    "canonicalJsonSha256": "f234f9c77eccc1d39a3d2be456eda37f14837a5a417852c3e9e5e7a10412f929",
+    "canonicalLFSha256": "087151a5e80e91ebed72fcc44aa0392599d7745c3a719720d4b3ff8af2f44f2e"
   },
   "digestAlgorithm": "sha256",
   "digestEncoding": "lowercase_hex",
   "effectiveDate": "2026-12-17",
   "populationRegistry": {
-    "populationRegistryVersion": "HS-POPULATION-REG-2026-12-17.v1",
+    "populationRegistryVersion": "HS-POPULATION-REG-2026-12-18.v2",
     "populations": [
       {
         "meaning": "All canonical hybrid operating arrangements regardless of model.",
@@ -1366,41 +2079,14 @@
         },
         "owner": "cto_architecture",
         "populationKey": "all_hybrid_arrangements",
-        "populationVersion": "HS-POPULATION-2026-12-17.v1",
-        "state": "active",
-        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
-      },
-      {
-        "meaning": "Legacy lease-purchase arrangements preserved without blanket backfill.",
-        "membershipPredicate": {
-          "conjunction": [
-            {
-              "dimensionKey": "operating_model",
-              "operator": "eq",
-              "value": "lease_purchase"
-            }
-          ]
+        "populationRowId": "POP-ALL-HYBRID-ARRANGEMENTS",
+        "populationVersion": {
+          "policyArtifactReferenceRule": "the enclosing governance registry artifact version plus canonical LF and canonical JSON digests are required wherever this population is referenced",
+          "populationKey": "all_hybrid_arrangements",
+          "populationRegistryVersion": "HS-POPULATION-REG-2026-12-18.v2",
+          "populationVersion": "HS-POPULATION-2026-12-18.v2"
         },
-        "owner": "cto_architecture",
-        "populationKey": "lp_legacy_population",
-        "populationVersion": "HS-POPULATION-2026-12-17.v1",
-        "state": "active",
-        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
-      },
-      {
-        "meaning": "Managed owner-operator arrangements.",
-        "membershipPredicate": {
-          "conjunction": [
-            {
-              "dimensionKey": "operating_model",
-              "operator": "eq",
-              "value": "managed_owner_operator"
-            }
-          ]
-        },
-        "owner": "cto_architecture",
-        "populationKey": "managed_owner_operator_population",
-        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "rowVersion": "HS-POPULATION-ROW-2026-12-18.v2",
         "state": "active",
         "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
       },
@@ -1417,24 +2103,14 @@
         },
         "owner": "cto_architecture",
         "populationKey": "company_fleet_population",
-        "populationVersion": "HS-POPULATION-2026-12-17.v1",
-        "state": "active",
-        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
-      },
-      {
-        "meaning": "Worker engagements whose observed/pay channel facts are payroll wage facts.",
-        "membershipPredicate": {
-          "conjunction": [
-            {
-              "dimensionKey": "pay_channel",
-              "operator": "eq",
-              "value": "payroll_wage"
-            }
-          ]
+        "populationRowId": "POP-COMPANY-FLEET-POPULATION",
+        "populationVersion": {
+          "policyArtifactReferenceRule": "the enclosing governance registry artifact version plus canonical LF and canonical JSON digests are required wherever this population is referenced",
+          "populationKey": "company_fleet_population",
+          "populationRegistryVersion": "HS-POPULATION-REG-2026-12-18.v2",
+          "populationVersion": "HS-POPULATION-2026-12-18.v2"
         },
-        "owner": "cto_architecture",
-        "populationKey": "w2_payroll_population",
-        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "rowVersion": "HS-POPULATION-ROW-2026-12-18.v2",
         "state": "active",
         "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
       },
@@ -1451,7 +2127,14 @@
         },
         "owner": "cto_architecture",
         "populationKey": "contractor_settlement_population",
-        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "populationRowId": "POP-CONTRACTOR-SETTLEMENT-POPULATION",
+        "populationVersion": {
+          "policyArtifactReferenceRule": "the enclosing governance registry artifact version plus canonical LF and canonical JSON digests are required wherever this population is referenced",
+          "populationKey": "contractor_settlement_population",
+          "populationRegistryVersion": "HS-POPULATION-REG-2026-12-18.v2",
+          "populationVersion": "HS-POPULATION-2026-12-18.v2"
+        },
+        "rowVersion": "HS-POPULATION-ROW-2026-12-18.v2",
         "state": "active",
         "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
       },
@@ -1473,7 +2156,62 @@
         },
         "owner": "cto_architecture",
         "populationKey": "high_risk_observed_1099_population",
-        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "populationRowId": "POP-HIGH-RISK-OBSERVED-1099-POPULATION",
+        "populationVersion": {
+          "policyArtifactReferenceRule": "the enclosing governance registry artifact version plus canonical LF and canonical JSON digests are required wherever this population is referenced",
+          "populationKey": "high_risk_observed_1099_population",
+          "populationRegistryVersion": "HS-POPULATION-REG-2026-12-18.v2",
+          "populationVersion": "HS-POPULATION-2026-12-18.v2"
+        },
+        "rowVersion": "HS-POPULATION-ROW-2026-12-18.v2",
+        "state": "active",
+        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
+      },
+      {
+        "meaning": "Legacy lease-purchase arrangements preserved without blanket backfill.",
+        "membershipPredicate": {
+          "conjunction": [
+            {
+              "dimensionKey": "operating_model",
+              "operator": "eq",
+              "value": "lease_purchase"
+            }
+          ]
+        },
+        "owner": "cto_architecture",
+        "populationKey": "lp_legacy_population",
+        "populationRowId": "POP-LP-LEGACY-POPULATION",
+        "populationVersion": {
+          "policyArtifactReferenceRule": "the enclosing governance registry artifact version plus canonical LF and canonical JSON digests are required wherever this population is referenced",
+          "populationKey": "lp_legacy_population",
+          "populationRegistryVersion": "HS-POPULATION-REG-2026-12-18.v2",
+          "populationVersion": "HS-POPULATION-2026-12-18.v2"
+        },
+        "rowVersion": "HS-POPULATION-ROW-2026-12-18.v2",
+        "state": "active",
+        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
+      },
+      {
+        "meaning": "Managed owner-operator arrangements.",
+        "membershipPredicate": {
+          "conjunction": [
+            {
+              "dimensionKey": "operating_model",
+              "operator": "eq",
+              "value": "managed_owner_operator"
+            }
+          ]
+        },
+        "owner": "cto_architecture",
+        "populationKey": "managed_owner_operator_population",
+        "populationRowId": "POP-MANAGED-OWNER-OPERATOR-POPULATION",
+        "populationVersion": {
+          "policyArtifactReferenceRule": "the enclosing governance registry artifact version plus canonical LF and canonical JSON digests are required wherever this population is referenced",
+          "populationKey": "managed_owner_operator_population",
+          "populationRegistryVersion": "HS-POPULATION-REG-2026-12-18.v2",
+          "populationVersion": "HS-POPULATION-2026-12-18.v2"
+        },
+        "rowVersion": "HS-POPULATION-ROW-2026-12-18.v2",
         "state": "active",
         "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
       },
@@ -1496,20 +2234,162 @@
         },
         "owner": "cto_architecture",
         "populationKey": "review_required_population",
-        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "populationRowId": "POP-REVIEW-REQUIRED-POPULATION",
+        "populationVersion": {
+          "policyArtifactReferenceRule": "the enclosing governance registry artifact version plus canonical LF and canonical JSON digests are required wherever this population is referenced",
+          "populationKey": "review_required_population",
+          "populationRegistryVersion": "HS-POPULATION-REG-2026-12-18.v2",
+          "populationVersion": "HS-POPULATION-2026-12-18.v2"
+        },
+        "rowVersion": "HS-POPULATION-ROW-2026-12-18.v2",
+        "state": "active",
+        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
+      },
+      {
+        "meaning": "Worker engagements whose observed/pay channel facts are payroll wage facts.",
+        "membershipPredicate": {
+          "conjunction": [
+            {
+              "dimensionKey": "pay_channel",
+              "operator": "eq",
+              "value": "payroll_wage"
+            }
+          ]
+        },
+        "owner": "cto_architecture",
+        "populationKey": "w2_payroll_population",
+        "populationRowId": "POP-W2-PAYROLL-POPULATION",
+        "populationVersion": {
+          "policyArtifactReferenceRule": "the enclosing governance registry artifact version plus canonical LF and canonical JSON digests are required wherever this population is referenced",
+          "populationKey": "w2_payroll_population",
+          "populationRegistryVersion": "HS-POPULATION-REG-2026-12-18.v2",
+          "populationVersion": "HS-POPULATION-2026-12-18.v2"
+        },
+        "rowVersion": "HS-POPULATION-ROW-2026-12-18.v2",
         "state": "active",
         "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
       }
     ]
   },
-  "registryVersion": "HS-GOV-POLICY-REG-2026-12-17.v1",
+  "registryVersion": "HS-GOV-POLICY-REG-2026-12-18.v2",
   "rowAdaptationMatrix": {
-    "matrixVersion": "G1-ROW-ADAPT-2026-12-17.v1",
+    "matrixVersion": "G1-ROW-ADAPT-2026-12-18.v2",
     "rows": [
       {
+        "allowedCanonicalUse": "artifact/evidence reference, never intrinsic party-kind evidence unless controlled content establishes identity",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests and this exact matrixRowId/matrixRowVersion",
+        "conflictBehavior": "hash/kind/scope/tenant mismatch fails closed",
+        "decidingAuthority": "compliance_legal control plane for legally significant evidence",
+        "keysSorted": [
+          "allowedCanonicalUse",
+          "artifactReferenceRule",
+          "conflictBehavior",
+          "decidingAuthority",
+          "matrixRowId",
+          "matrixRowVersion",
+          "prohibitedInference",
+          "requiredEvidenceBeforeAdaptation",
+          "rowType",
+          "unknownHandling"
+        ],
+        "matrixRowId": "RADAPT-008",
+        "matrixRowVersion": "HS-ROW-ADAPT-ROW-2026-12-18.v2",
+        "prohibitedInference": "artifact existence never implies approval, consent, classification, activation, or party kind",
+        "requiredEvidenceBeforeAdaptation": "exact artifact kind/version/hash/scope/valid time/source lineage",
+        "rowType": "contract_document_evidence",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
+        "allowedCanonicalUse": "business_organization or legal_entity intrinsic party plus contractor-business capacity linkage only as evidenced",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests and this exact matrixRowId/matrixRowVersion",
+        "conflictBehavior": "person-shaped contractor evidence does not convert row to person; conflict quarantines",
+        "decidingAuthority": "domain_control_plane",
+        "keysSorted": [
+          "allowedCanonicalUse",
+          "artifactReferenceRule",
+          "conflictBehavior",
+          "decidingAuthority",
+          "matrixRowId",
+          "matrixRowVersion",
+          "prohibitedInference",
+          "requiredEvidenceBeforeAdaptation",
+          "rowType",
+          "unknownHandling"
+        ],
+        "matrixRowId": "RADAPT-003",
+        "matrixRowVersion": "HS-ROW-ADAPT-ROW-2026-12-18.v2",
+        "prohibitedInference": "contractor row is never the human worker by itself",
+        "requiredEvidenceBeforeAdaptation": "contractor row tenant/status/source lineage plus evidence that the row represents an organization",
+        "rowType": "contractors",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
+        "allowedCanonicalUse": "equipment subject reference, never a party",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests and this exact matrixRowId/matrixRowVersion",
+        "conflictBehavior": "VIN/equipment conflicts quarantine subject mapping",
+        "decidingAuthority": "domain_control_plane",
+        "keysSorted": [
+          "allowedCanonicalUse",
+          "artifactReferenceRule",
+          "conflictBehavior",
+          "decidingAuthority",
+          "matrixRowId",
+          "matrixRowVersion",
+          "prohibitedInference",
+          "requiredEvidenceBeforeAdaptation",
+          "rowType",
+          "unknownHandling"
+        ],
+        "matrixRowId": "RADAPT-006",
+        "matrixRowVersion": "HS-ROW-ADAPT-ROW-2026-12-18.v2",
+        "prohibitedInference": "equipment identity never implies party identity, ownership, classification, or operating model",
+        "requiredEvidenceBeforeAdaptation": "exact tenant equipment identity/source lineage",
+        "rowType": "equipment_units",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
+        "allowedCanonicalUse": "external_organization or unresolved_intrinsic party plus external_provider capacity",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests and this exact matrixRowId/matrixRowVersion",
+        "conflictBehavior": "duplicate/reused keys remain mapping conflict; no merge by similarity",
+        "decidingAuthority": "source_integration_control_plane",
+        "keysSorted": [
+          "allowedCanonicalUse",
+          "artifactReferenceRule",
+          "conflictBehavior",
+          "decidingAuthority",
+          "matrixRowId",
+          "matrixRowVersion",
+          "prohibitedInference",
+          "requiredEvidenceBeforeAdaptation",
+          "rowType",
+          "unknownHandling"
+        ],
+        "matrixRowId": "RADAPT-005",
+        "matrixRowVersion": "HS-ROW-ADAPT-ROW-2026-12-18.v2",
+        "prohibitedInference": "provider identity never implies reviewer authority or approval competence",
+        "requiredEvidenceBeforeAdaptation": "provider source object type/key, source-system evidence, mapping approval",
+        "rowType": "external_provider_integration_mapping",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
         "allowedCanonicalUse": "legal_entity intrinsic party plus carrier_legal_entity capacity where row scope matches",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests and this exact matrixRowId/matrixRowVersion",
         "conflictBehavior": "conflicting legal-entity status/type leaves capacity unresolved; no overwrite",
         "decidingAuthority": "domain_control_plane with compliance review where legally material",
+        "keysSorted": [
+          "allowedCanonicalUse",
+          "artifactReferenceRule",
+          "conflictBehavior",
+          "decidingAuthority",
+          "matrixRowId",
+          "matrixRowVersion",
+          "prohibitedInference",
+          "requiredEvidenceBeforeAdaptation",
+          "rowType",
+          "unknownHandling"
+        ],
+        "matrixRowId": "RADAPT-001",
+        "matrixRowVersion": "HS-ROW-ADAPT-ROW-2026-12-18.v2",
         "prohibitedInference": "carrier status never implies employer/payer/classification",
         "requiredEvidenceBeforeAdaptation": "tenant row identity, legal-entity type/status evidence, exact source lineage",
         "rowType": "legal_entities_carrier",
@@ -1517,78 +2397,104 @@
       },
       {
         "allowedCanonicalUse": "legal_entity intrinsic party plus equipment_owner_legal_entity capacity",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests and this exact matrixRowId/matrixRowVersion",
         "conflictBehavior": "competing owner rows remain conflicted until governed correction",
         "decidingAuthority": "domain_control_plane",
+        "keysSorted": [
+          "allowedCanonicalUse",
+          "artifactReferenceRule",
+          "conflictBehavior",
+          "decidingAuthority",
+          "matrixRowId",
+          "matrixRowVersion",
+          "prohibitedInference",
+          "requiredEvidenceBeforeAdaptation",
+          "rowType",
+          "unknownHandling"
+        ],
+        "matrixRowId": "RADAPT-002",
+        "matrixRowVersion": "HS-ROW-ADAPT-ROW-2026-12-18.v2",
         "prohibitedInference": "ownership never implies worker status or operating authority",
         "requiredEvidenceBeforeAdaptation": "equipment/title/ownership evidence linked to exact legal entity",
         "rowType": "legal_entities_equipment_owner",
         "unknownHandling": "remain unresolved; no guessing or blanket backfill"
       },
       {
-        "allowedCanonicalUse": "business_organization or legal_entity intrinsic party plus contractor-business capacity linkage only as evidenced",
-        "conflictBehavior": "person-shaped contractor evidence does not convert row to person; conflict quarantines",
-        "decidingAuthority": "domain_control_plane",
-        "prohibitedInference": "contractor row is never the human worker by itself",
-        "requiredEvidenceBeforeAdaptation": "contractor row tenant/status/source lineage plus evidence that the row represents an organization",
-        "rowType": "contractors",
+        "allowedCanonicalUse": "person/organization only when promotion evidence exists; otherwise unresolved_intrinsic",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests and this exact matrixRowId/matrixRowVersion",
+        "conflictBehavior": "insufficient evidence preserves unresolved intrinsic state",
+        "decidingAuthority": "domain_control_plane with compliance review for sensitive/legally material cases",
+        "keysSorted": [
+          "allowedCanonicalUse",
+          "artifactReferenceRule",
+          "conflictBehavior",
+          "decidingAuthority",
+          "matrixRowId",
+          "matrixRowVersion",
+          "prohibitedInference",
+          "requiredEvidenceBeforeAdaptation",
+          "rowType",
+          "unknownHandling"
+        ],
+        "matrixRowId": "RADAPT-009",
+        "matrixRowVersion": "HS-ROW-ADAPT-ROW-2026-12-18.v2",
+        "prohibitedInference": "names, email domains, phone/address, tax-ID fragments, or provider labels never establish intrinsic kind by themselves",
+        "requiredEvidenceBeforeAdaptation": "controlled promotion evidence plus source lineage",
+        "rowType": "manual_source_party_evidence",
         "unknownHandling": "remain unresolved; no guessing or blanket backfill"
       },
       {
         "allowedCanonicalUse": "person intrinsic party plus worker_person capacity only where evidence establishes a natural-person worker",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests and this exact matrixRowId/matrixRowVersion",
         "conflictBehavior": "ambiguous organization/person evidence leaves intrinsic kind unresolved and blocks dependent use",
         "decidingAuthority": "domain_control_plane; payroll/compliance authority for payroll evidence",
+        "keysSorted": [
+          "allowedCanonicalUse",
+          "artifactReferenceRule",
+          "conflictBehavior",
+          "decidingAuthority",
+          "matrixRowId",
+          "matrixRowVersion",
+          "prohibitedInference",
+          "requiredEvidenceBeforeAdaptation",
+          "rowType",
+          "unknownHandling"
+        ],
+        "matrixRowId": "RADAPT-004",
+        "matrixRowVersion": "HS-ROW-ADAPT-ROW-2026-12-18.v2",
         "prohibitedInference": "driver label never implies W-2/1099 classification, payer, or employment status",
         "requiredEvidenceBeforeAdaptation": "worker/payroll/operational evidence establishing natural-person subject; exact tenant row/source lineage",
         "rowType": "performance_drivers",
         "unknownHandling": "remain unresolved; no guessing or blanket backfill"
       },
       {
-        "allowedCanonicalUse": "external_organization or unresolved_intrinsic party plus external_provider capacity",
-        "conflictBehavior": "duplicate/reused keys remain mapping conflict; no merge by similarity",
-        "decidingAuthority": "source_integration_control_plane",
-        "prohibitedInference": "provider identity never implies reviewer authority or approval competence",
-        "requiredEvidenceBeforeAdaptation": "provider source object type/key, source-system evidence, mapping approval",
-        "rowType": "external_provider_integration_mapping",
-        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
-      },
-      {
-        "allowedCanonicalUse": "equipment subject reference, never a party",
-        "conflictBehavior": "VIN/equipment conflicts quarantine subject mapping",
-        "decidingAuthority": "domain_control_plane",
-        "prohibitedInference": "equipment identity never implies party identity, ownership, classification, or operating model",
-        "requiredEvidenceBeforeAdaptation": "exact tenant equipment identity/source lineage",
-        "rowType": "equipment_units",
-        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
-      },
-      {
         "allowedCanonicalUse": "program/terms subject reference, never a party",
+        "artifactReferenceRule": "references must carry governance registry artifact version plus canonical LF/canonical JSON digests and this exact matrixRowId/matrixRowVersion",
         "conflictBehavior": "version conflict fails closed",
         "decidingAuthority": "domain_control_plane",
+        "keysSorted": [
+          "allowedCanonicalUse",
+          "artifactReferenceRule",
+          "conflictBehavior",
+          "decidingAuthority",
+          "matrixRowId",
+          "matrixRowVersion",
+          "prohibitedInference",
+          "requiredEvidenceBeforeAdaptation",
+          "rowType",
+          "unknownHandling"
+        ],
+        "matrixRowId": "RADAPT-007",
+        "matrixRowVersion": "HS-ROW-ADAPT-ROW-2026-12-18.v2",
         "prohibitedInference": "current defaults never rewrite historical signed/approved terms",
         "requiredEvidenceBeforeAdaptation": "exact immutable/versioned program key/reference",
         "rowType": "program_options_configuration",
         "unknownHandling": "remain unresolved; no guessing or blanket backfill"
-      },
-      {
-        "allowedCanonicalUse": "artifact/evidence reference, never intrinsic party-kind evidence unless controlled content establishes identity",
-        "conflictBehavior": "hash/kind/scope/tenant mismatch fails closed",
-        "decidingAuthority": "compliance_legal control plane for legally significant evidence",
-        "prohibitedInference": "artifact existence never implies approval, consent, classification, activation, or party kind",
-        "requiredEvidenceBeforeAdaptation": "exact artifact kind/version/hash/scope/valid time/source lineage",
-        "rowType": "contract_document_evidence",
-        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
-      },
-      {
-        "allowedCanonicalUse": "person/organization only when promotion evidence exists; otherwise unresolved_intrinsic",
-        "conflictBehavior": "insufficient evidence preserves unresolved intrinsic state",
-        "decidingAuthority": "domain_control_plane with compliance review for sensitive/legally material cases",
-        "prohibitedInference": "names, email domains, phone/address, tax-ID fragments, or provider labels never establish intrinsic kind by themselves",
-        "requiredEvidenceBeforeAdaptation": "controlled promotion evidence plus source lineage",
-        "rowType": "manual_source_party_evidence",
-        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
       }
-    ]
+    ],
+    "schemaVersion": "HS-ROW-ADAPT-MATRIX-SCHEMA-2"
   },
-  "schemaVersion": "HS-GOV-POLICY-REGISTRY-SCHEMA-1",
-  "status": "candidate_design_off_integration"
+  "schemaVersion": "HS-GOV-POLICY-REGISTRY-SCHEMA-2",
+  "status": "candidate_design_off_integration",
+  "supersedesRegistryVersion": "HS-GOV-POLICY-REG-2026-12-17.v1"
 }

@@ -1,11 +1,11 @@
 # Hybrid Operating Model Dimension Snapshot Resolver Contract
 
-**Status:** G1 design contract, v0.4 — queued off-integration hardening candidate responsive to Compliance DS3-R3 deterministic access-decision requirements.
-**Date:** 2026-12-17 UTC
+**Status:** G1 design contract, v0.5 — queued off-integration hardening candidate responsive to Compliance DS4-R1 through DS4-R4.
+**Date:** 2026-12-18 UTC
 **Lane:** software-factory / domain architecture
 **Controlling domain contract:** `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md` v0.3 candidate
-**Related source contract:** `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` v0.4 hardening candidate
-**Shared grammar:** this v0.4 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.3 for canonical serialization/hash, time, identity, source-key normalization, exact controlled vocabulary registry, structured scope references, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
+**Related source contract:** `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` v0.5 hardening candidate
+**Shared grammar:** this v0.5 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.4 for canonical serialization/hash, time, identity, source-key normalization, exact controlled vocabulary registry, structured scope references, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, resolver implementation, database access path, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
 **Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts; adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
 
@@ -21,7 +21,7 @@ The controlling v0.3 domain contract defines the snapshot shape and service cata
 
 This resolver is composable only with the hardened source-envelope v0.4 candidate, canonical entity v0.4 candidate, and shared canonical grammar v0.3 contract. It must not consume superseded companion grammar, raw source rows, convenience projections, free-text scopes, or unversioned correction/hash/time semantics. Because the companions are being revised as one mutually dependent design set, exact reviewed candidate SHAs must be pinned in lane evidence at CTO/architecture/Compliance adoption time; implementation must use those exact reviewed versions, not floating branch state.
 
-Pinned upstream companion candidates for this v0.4 resolver contract: shared grammar canonical LF SHA-256 `dde2960cced7c44dced6f5fb0de963ca0f419e110813991f2dd39bbcaf41fb7a`; source-envelope v0.4 canonical LF SHA-256 `205de59c86e89ced9a73d0da8bb64b352158ff0ecca1e99ed583f7867dbb4a97`; canonical-entity v0.4 canonical LF SHA-256 `0aff8cd5f5508d14b22c3ead3a3017cd9802019229ea8dfefa0d6e8d43709372`; controlled-vocabulary registry canonical LF SHA-256 `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` and canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931`; governance-policy registry canonical LF SHA-256 `9e5701a8a9e8d87c299184dae084654150f614d320273de323370a6272a2d0e5` and canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`. Resolver subject, party, actor, arrangement, relationship, source-key, scope, and artifact identity must use the pinned entity topology and grammar, not a parallel identity model.
+Pinned upstream companion candidates for this v0.5 resolver contract: shared grammar canonical LF SHA-256 `9e776fc15d52177c4834810315d944af5d1c7ec84801ef301bc5351b9f81289f`; source-envelope v0.5 canonical LF SHA-256 `acbf6cea08bdec53b42f0ef4298db731127e8e6b34a001a95796906d320686d3`; canonical-entity v0.5 canonical LF SHA-256 `bff3c4aa73bdbc25262322bd0a311516d3de6015933bbdd00adc8acb9a1bffc9`; controlled-vocabulary registry canonical LF SHA-256 `087151a5e80e91ebed72fcc44aa0392599d7745c3a719720d4b3ff8af2f44f2e` and canonical JSON SHA-256 `f234f9c77eccc1d39a3d2be456eda37f14837a5a417852c3e9e5e7a10412f929`; governance-policy registry canonical LF SHA-256 `365d476334a88c3166d2e8c1d7484e682bd1b458c3a5589ab40fd0338669eff1` and canonical JSON SHA-256 `b166993503bac558b68b4018a676e0ae436ad99a573b9d3ab7ceae6188b60497`. Resolver subject, party, actor, arrangement, relationship, source-key, scope, and artifact identity must use the pinned entity topology and grammar, not a parallel identity model.
 
 Source-object acceptance, quarantine, conflict, stale/out-of-scope valid time, artifact mismatch, exact-unit failure, and correction-congruence failure become resolver facts, unknown/blocked states, or absent evidence according to the hardened source-envelope rules. They never become silent defaults.
 
@@ -55,7 +55,7 @@ type SnapshotSubjectSelector =
   | { kind: 'worker_engagement'; workerEngagementId: string }
   | { kind: 'asset_arrangement'; assetArrangementId: string }
   | { kind: 'program_enrollment'; programEnrollmentId: string }
-  | { kind: 'source_object'; sourceObjectRef: SourceObjectRef }
+  | { kind: 'source_object'; sourceObjectRef: SourceObjectRefV2 }
   | { kind: 'snapshot_replay'; dimensionSnapshotId: string; expectedSnapshotDigest: string };
 
 interface ResolverGrammarVersions {
@@ -67,7 +67,7 @@ interface ResolverGrammarVersions {
   scope: 'HS-SCOPE-1';
   provenance: 'HS-PROVENANCE-1';
   units: 'HS-UNITS-1';
-  artifactMatrix: 'HS-ARTIFACT-MATRIX-1';
+  artifactMatrix: 'HS-ARTIFACT-MATRIX-2';
   relationshipDerivation: 'HS-REL-DERIVE-1';
 }
 
@@ -82,10 +82,11 @@ interface ResolveDimensionSnapshotRequest {
   includeGateDecisions: boolean;
   includeContractCanonReadiness: boolean;
   resolutionPolicyVersion: string;
+  resolutionPolicyUse: GovernancePolicyUse;
   digestInputSchemaVersion: 'HS-SNAPSHOT-DIGEST-1';
   grammarVersions: ResolverGrammarVersions;
   sourceEnvelopeContractVersion: string;
-  accessPolicyVersion: string;
+  accessPolicyUse: GovernancePolicyUse;
   vocabularyUse: ControlledVocabularyUse;
   clientRequestRef: string | null;
 }
@@ -98,7 +99,7 @@ Rules:
 - `validAt` and `observedAt` are mandatory canonical `HS-TIME-1` UTC timestamps. `validAt` is the operational time being analyzed; `observedAt` is the knowledge cutoff. They must not be silently collapsed to “now.”
 - `actor` is the authenticated user/service/system actor making the request. It is distinct from source lineage. Unknown actors cannot access sensitive dimensions, and synthetic actors cannot represent live/reviewed authority.
 - `purpose` is a controlled resolution purpose under `HS-VOCAB-1`; access, minimum-necessary projection, and read-audit behavior are purpose-dependent.
-- `resolutionPolicyVersion`, `digestInputSchemaVersion`, every grammar version, source-envelope contract version, access policy version, controlled vocabulary version, and exact `vocabularyUse` registry version/canonical JSON digest are mandatory. Unsupported/missing/mismatched versions or digests fail closed.
+- `resolutionPolicyVersion`, exact `resolutionPolicyUse` governance artifact identity where policy rows are consumed, `digestInputSchemaVersion`, every grammar version, source-envelope contract version, exact `accessPolicyUse` governance artifact identity, controlled vocabulary version, and exact `vocabularyUse` registry version/canonical JSON digest are mandatory. Unsupported/missing/mismatched versions or digests fail closed.
 - `requiredDimensions` uses the versioned controlled dimension vocabulary, not arbitrary strings. A caller may request more dimensions than the default but may not weaken canonical minimums for its purpose.
 - `includeGateDecisions` and `includeContractCanonReadiness` control projection inclusion only. Omission never means eligible or ready.
 - `snapshot_replay` is verification-only and must match the exact immutable snapshot digest. Replay cannot be used to expand authority.
@@ -111,6 +112,7 @@ The resolver consumes versioned facts, not mutable convenience fields.
 ```ts
 interface VersionedFact<T> {
   factId: string;
+  factRevision: string;
   factKind: ControlledFactKind;
   organizationId: string;
   subjectRef: CanonicalSubjectRef;
@@ -126,12 +128,17 @@ interface VersionedFact<T> {
   sourceRevision: string;
   correctionChainId: string;
   payloadHash: string;
-  provenanceClass: EvidenceProvenanceClass;
-  sensitivityClass: EvidenceSensitivityClass;
+  provenanceClass: ControlledProvenanceClass;
+  sensitivityClass: ControlledSensitivityClass;
   vocabularyUse: ControlledVocabularyUse;
-  evidenceDocumentRef: ImmutableArtifactRef | null;
-  supersedesFactId: string | null;
-  sourceLineage: SourceObjectRef[];
+  evidenceDocumentRef: ImmutableArtifactRefV2 | null;
+  supersedesFactRef: {
+    factId: string;
+    factRevision: string;
+    correctionChainId: string;
+    payloadHash: string;
+  } | null;
+  sourceLineage: SourceObjectRefV2[];
 }
 ```
 
@@ -141,7 +148,7 @@ A fact is eligible for a snapshot only when all of the following hold:
 2. valid interval contains `validAt` under `HS-TIME-1`, with null bounds interpreted only through the central fact-kind null-bound registry;
 3. `observedAt` of the fact is less than or equal to the request observation cutoff;
 4. the fact has not been superseded by an eligible correction for the same fact identity at the requested observation cutoff;
-5. required evidence/artifact references are exact and valid for the requested scope under `HS-ARTIFACT-MATRIX-1`;
+5. required evidence/artifact references are exact and valid for the requested scope under `HS-ARTIFACT-MATRIX-2`, including controlled fact-use dimension/fact-kind/assertion membership;
 6. the fact kind is authoritative for the dimension under the source-authority matrix;
 7. provenance, sensitivity, controlled vocabulary, exact-unit, source-key normalization, and correction-congruence requirements are satisfied;
 8. the requesting actor/purpose is entitled to the fact's sensitivity class under the exact access-decision matrix in section 8.1, or the fact is represented as redacted/suppressed according to that matrix rather than silently treated as absent.
@@ -158,10 +165,10 @@ Rules:
 
 1. `canonicalSubjectRef` identifies the canonical arrangement/engagement/asset/party/relationship/artifact/gate/financial subject or explicit unresolved subject. It is never merely a source object.
 2. `sourceLineage` preserves the source objects that evidenced/projected the fact. It is separate from subject identity.
-3. `ActorRef` identifies the requester/reviewer/mapping approver/service. It is never a `SourceObjectRef`.
+3. `ActorRef` identifies the requester/reviewer/mapping approver/service. It is never a `SourceObjectRefV2`.
 4. Dimension, fact kind, assertion key, scope kind, subject kind, purpose, reason code, artifact kind, provenance, sensitivity, currency/unit, and layer/scope values use `HS-VOCAB-1` controlled vocabularies.
 5. Display names, external IDs, provider labels, or convenience strings must not participate in canonical fact identity or digest identity.
-6. Corrections share `correctionChainId` and link exact predecessors through `supersedesFactId`; competing chains conflict rather than selecting last-write-wins.
+6. Corrections share `correctionChainId` and link exact predecessor identity/revision/payload hash through `supersedesFactRef`; bare predecessor IDs are insufficient, and competing chains conflict rather than selecting last-write-wins.
 
 ## 4. Deterministic resolution pipeline
 
@@ -257,21 +264,28 @@ type DimensionResolutionState =
   | 'redacted'
   | 'suppressed';
 
+interface VersionedFactRef {
+  factId: string;
+  factRevision: string;
+  correctionChainId: string;
+  payloadHash: string;
+}
+
 interface DimensionResolution<T> {
   dimension: ControlledDimensionKey;
   state: DimensionResolutionState;
   value: T | null;
-  valueFactRefs: string[];
+  valueFactRefs: VersionedFactRef[];
   unresolvedReasonCodes: ControlledReasonCode[];
   conflictReasonCodes: ControlledReasonCode[];
   blockingReasonCodes: ControlledReasonCode[];
   validFrom: string | null;
   validThrough: string | null;
-  sourceLineage: SourceObjectRef[];
-  provenanceClass: EvidenceProvenanceClass | null;
-  sensitivityClass: EvidenceSensitivityClass | null;
+  sourceLineage: SourceObjectRefV2[];
+  provenanceClass: ControlledProvenanceClass | null;
+  sensitivityClass: ControlledSensitivityClass | null;
   notApplicableDecisionRef: string | null;
-  accessDecision: 'not_evaluated' | 'allow' | 'redact' | 'suppress' | 'hard_deny';
+  accessDecision: 'not_evaluated' | ControlledAccessDecision;
   accessReasonCodes: ControlledReasonCode[];
 }
 
@@ -281,6 +295,7 @@ interface ResolveDimensionSnapshotResult {
   dimensionResolutions: DimensionResolution<unknown>[];
   snapshotDigest: string | null;
   resolutionPolicyVersion: string;
+  resolutionPolicyUse: GovernancePolicyUse;
   digestInputSchemaVersion: 'HS-SNAPSHOT-DIGEST-1';
   grammarVersions: ResolverGrammarVersions;
   vocabularyUse: ControlledVocabularyUse;
@@ -288,7 +303,7 @@ interface ResolveDimensionSnapshotResult {
   accessDecisionAuditRef: string | null;
   resolutionReadAuditEventRef: string | null;
   requestErrors: Array<{ code: ControlledReasonCode; message: string }>;
-  explanationLineage: SourceObjectRef[];
+  explanationLineage: SourceObjectRefV2[];
 }
 ```
 
@@ -338,7 +353,7 @@ Resolve title owner, possession/control party, lessee, lessor, lienholder, and a
 
 ### 7.6 Party relationship/control/independence
 
-Use tri-state-plus-NA facts. Evidenced absence requires evidence source/date/document lineage. Omission is unknown. Direct/indirect ownership, common control, family/proxy/nominee, support/guarantee/dependence, overlap roles, and leasing/pricing/credit/disposition independence remain independently visible. Conflicting or missing matrix party classes fail closed for dependent readiness.
+Use tri-state-plus-NA facts. Evidenced absence requires evidence source/date/document lineage. Omission is unknown. Relationship/control/independence resolution consumes only canonical `AssertedPartyRelationshipEvidence` objects under `HS-REL-EVIDENCE-1` and typed derived facts under `HS-REL-DERIVE-1`; raw external keys, legacy relationship labels, or unversioned evidence rows are not resolver inputs. Direct/indirect ownership, common control, family/proxy/nominee, support/guarantee/dependence, overlap roles, and every registered controlled decision-independence scope remain independently visible. Derivation inputs carry exact evidence revision/correction-chain/payload hashes and output-inclusive derivation lineage. Conflicting or missing matrix party classes fail closed for dependent readiness.
 
 ### 7.7 Payer and jurisdiction
 
@@ -364,16 +379,16 @@ Every governed fact, evidence reference, dimension resolution, snapshot, and dig
 
 ### 8.1.1 Exact access-decision matrix
 
-Access behavior is determined by the exact machine-readable `accessPolicy` member of governance policy registry artifact `HS-GOV-POLICY-REG-2026-12-17.v1` (canonical LF SHA-256 `9e5701a8a9e8d87c299184dae084654150f614d320273de323370a6272a2d0e5`, canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`), access policy version `G1-ACCESS-2026-12-17.v2`, algorithm version `HS-ACCESS-ALGO-1`, or an exact reviewed successor. Unknown policy, unknown actor authority, unknown purpose, cross-tenant scope, missing entitlement, or registry digest mismatch fails closed.
+Access behavior is determined by the exact machine-readable `accessPolicy` member of governance policy registry artifact `HS-GOV-POLICY-REG-2026-12-18.v2` (canonical LF SHA-256 `365d476334a88c3166d2e8c1d7484e682bd1b458c3a5589ab40fd0338669eff1`, canonical JSON SHA-256 `b166993503bac558b68b4018a676e0ae436ad99a573b9d3ab7ceae6188b60497`), access policy version `G1-ACCESS-2026-12-18.v3`, algorithm version `HS-ACCESS-ALGO-1`, or an exact reviewed successor. Unknown policy, unknown actor authority, unknown purpose, cross-tenant scope, missing entitlement, or registry digest mismatch fails closed.
 
 Actor-authority groups, entitlement predicates, matrix entries, dimension overlays, identity-field granularity, precedence ranks, decision/granularity restrictiveness ranks, and the ordered decision algorithm are exact only in the machine-readable governance policy registry artifact. This contract intentionally does not restate matrix cells as prose: prose multi-decision cells are not implementation authority. Implementations and probes must evaluate the registry object directly.
 
 Authoritative evaluation summary:
 
-1. Exact matrix input is actor identity/kind/authority class, tenant, purpose, canonical subject, dimension/fact family, fact sensitivity, applicable overlay sensitivity classes, requested identity-field granularity, scope, valid time, evaluation time, governance-policy registry identity, and controlled-vocabulary identity.
+1. Exact matrix input is actor identity/kind/authority class, tenant, purpose, canonical subject, dimension/fact family, fact sensitivity, applicable overlay sensitivity classes, requested identity-field granularity, scope, valid time, evaluation time, governance-policy registry identity, and controlled-vocabulary identity. The subject-level gate has exact machine-readable input in `subjectAccessGatePolicy`: actor kind/authority/tenant/synthetic flag, canonical subject kind/ID/tenant, purpose/resolution purpose, structured scope refs, evaluation time, access-policy use, and exact scoped subject-access decision facts. Cross-tenant, unknown actor/subject, synthetic misuse, scoped denial, or conflicting subject decisions hard-deny before dimension evaluation.
 2. Context validation, synthetic-misuse denial, subject-level denial, and identity raw-content denial run before matrix-entry evaluation as ordered in `HS-ACCESS-ALGO-1`.
 3. Matrix entries match only when sensitivity class, purpose, actor group membership, and controlled entitlement predicate all match exactly. Unknown or malformed entitlement evidence makes the predicate false.
-4. If no entry matches, the evaluation suppresses fail-closed. If entries overlap, specificity precedence is applied first; equal-precedence decisions/granularities merge restrictively; unresolved incompatibility suppresses. Overlay sensitivity evaluations merge deterministically across all applicable sensitivity classes.
+4. If no entry matches, the evaluation suppresses fail-closed. If entries overlap, specificity precedence is applied first; equal-precedence decisions/granularities merge restrictively; unresolved incompatibility suppresses. Overlay sensitivity evaluations merge deterministically across all applicable sensitivity classes. Dimension-overlay families are policy-packaging metadata resolved only through exact controlled member dimensions/fact kinds/assertion keys in the governance registry. Empty member-dimension sets are exact for artifact/lineage uses, not wildcards. Families never create parallel vocabularies, expand resolver dimensions, or broaden access authority.
 5. The final output for each exact input is exactly one machine decision (`allow`, `redact`, `suppress`, or `hard_deny`) plus exact output granularity and machine reason code where applicable. Decision/AI output is always non-authoritative and cannot unlock sensitive detail.
 
 Matrix rules:
@@ -499,6 +514,10 @@ CTO/architecture remains the owner for final reason-code enumeration/reuse acros
 21A. `G1-ACCESS-REDACTION-SEMANTICS`: hard denial, redaction, suppression, partial resolution, machine states/reason codes, access-projection digest, subject-vs-dimension access, and non-circular audit lifecycle are exact and reproducible.
 21B. `G1-ACCESS-DECISION-ALGORITHM-EXACTNESS`: matrix entries, entitlement predicates, precedence, overlay merge, identity raw/reference granularity, one-decision-per-input behavior, and fail-closed conflict handling are exact and reproducible.
 22. `SNAP-PERSISTENCE-RETENTION`: persisted or replayed snapshots have immutable identity, retention/legal-hold/privacy treatment, restatement lineage, backup/restore consistency, and stale-use prohibitions.
+23. `G1-CANONICAL-OBJECT-SUCCESSION-CONGRUENCE`: resolver subjects, facts, source lineage, artifact references, correction and supersession links use exact successor identity/revision/digest objects; legacy v0.3 references adapt losslessly or fail closed.
+24. `G1-CONTROLLED-VOCABULARY-USE-CONGRUENCE`: resolver controlled values use exact registry identity and schema-native enumerations do not become parallel business vocabularies.
+25. `G1-RELATIONSHIP-EVIDENCE-DERIVATION-LINEAGE`: relationship resolution consumes exact asserted evidence and typed derivation lineage only.
+26. `G1-ACCESS-ARTIFACT-POLICY-BOUNDARY-EXACTNESS`: subject-gate input, dimension-family membership, artifact fact-use definitions, policy packaging boundaries, and exact registry artifact references are machine-verifiable and fail closed.
 
 ## 12. Open decisions requiring disposition
 
