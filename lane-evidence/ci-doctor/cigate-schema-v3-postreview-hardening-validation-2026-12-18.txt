@@ -1,0 +1,48 @@
+CI Doctor — cigate schema v3 post-review hardening validation transcript digest
+Generated: 2026-12-18T14:50Z host: Windows lane host (development-admissible, non-certifying under CTO Linux pivot)
+Canon validation base: origin/devin/phase11-ancillary-election-consent 713eec112928d1c62ea57fb445f5b28a0d11a088
+Validation tree: exact 713eec112928d1c62ea57fb445f5b28a0d11a088 validation-base worktree plus cigate-evidence-schema-v3-implementation-v1.patch dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20, then cigate-schema-v3-postreview-hardening-v1.patch 6b20eafa2b70e7b4b52c5632386d9b1366b68d948c32a497d1367feb85c9823d
+
+1. Focused unit suites at the validation-base tree
+Command: npx vitest run tests/unit/phase12-ci-gate-evidence.test.ts tests/unit/rc-g24-uat-rollup.test.ts
+Result: Test Files 2 passed (2); Tests 100 passed (100); duration 3.83s.
+
+2. Harness positive controls at the validation-base tree
+Command: node lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+Result: 45/45 controls pass; exit 0.
+New control: FM-C45 PASS — producer refuses type-confused v3 chain scalar provenance before publication.
+Existing byte-copy control: FM-C41 PASS — full producer success byte-copies exact CI-gate input into the six-member output.
+
+3. Static checks at the validation-base tree
+Command: npm run typecheck -- --pretty false
+Result: tsc --noEmit --pretty false exit 0.
+Command: npx eslint lib/phase12-ci-gate-evidence.ts tests/unit/phase12-ci-gate-evidence.test.ts
+Result: exit 0, no diagnostics.
+Command: node --check lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+Result: exit 0.
+
+4. Patch mechanics
+Patch file bytes: 8,392; LF count 113; CR count 0; NUL count 0; ends with LF.
+Sequential canon-index application:
+  APPLY OK cigate-evidence-schema-v3-implementation-v1.patch
+  APPLY OK cigate-schema-v3-postreview-hardening-v1.patch
+Postimage blob identities in the sequential index exactly match the validation-worktree file hashes:
+  e4ed68c0fd0f95acacb3e8d2bd45f8308e0da818 lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+  b82d45774f3e48c2c3dd5a2c453e21a8b2d3e850 lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs
+  e266b22dcea08c1c520391b134fe0a94ff322023 lib/phase12-ci-gate-evidence.ts
+  d6da16fb025a014feadfeca7d582cd5904b457c6 tests/unit/phase12-ci-gate-evidence.test.ts
+
+4a. Post-publication-tip relevance check
+Canon advanced from the validation base to 0d4d0de7b2541bf053d962573f7ec3e43da5c3c8 while evidence was assembled. Machine diff shows zero drift in all v3-implementation/hardening target files across that advance, and the seven-patch sequential composability probe was rerun at 0d4d0de7b2541bf053d962573f7ec3e43da5c3c8 with every patch APPLY OK. The behavioral validation remains exact to the stated validation tree; the current-canon relevance check is mechanical.
+
+5. Posix fake-psql control shim partial validation
+The generated /bin/sh branch was syntax-checked with `sh -n` in the available MSYS shell: exit 0.
+Behavioral probes through `sh fake-psql` returned:
+  schema_migrations query -> exact rows file content
+  organizations query -> 1
+  synthetic-email query -> 1
+  unmatched query -> 0
+Boundary: this validates shell syntax/logic only. It is not Linux execution evidence and does not test direct execvp/shebang behavior on Linux. Live execution on the mandated Linux host remains required.
+
+6. Windows success-path non-regression
+FM-C41 still uses the original Windows csc-compiled fake psql on win32 and passed unchanged after the posix branch was added. The posix branch is unreachable on this host; it is additive platform-conditioning, not a claimed Linux verification result.
