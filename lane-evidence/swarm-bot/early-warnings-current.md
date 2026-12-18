@@ -1,16 +1,11 @@
-# SWARM BOT early warnings — current (2026-12-18T17:12:12.755Z)
+# SWARM BOT early warnings — current (2026-12-18T17:17:56.414Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **2**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-18T16:50:36.000Z |
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-18T16:51:25.000Z |
-| warning | cto | idle | 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T16:39:52.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-18T16:51:08.000Z |
-| warning | latency-optimizer | idle | 23m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-18T16:48:21.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-18T16:50:34.000Z |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T16:51:29.000Z |
+| warning | cto | idle | 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T16:39:52.000Z |
+| warning | noe | idle | 21m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
