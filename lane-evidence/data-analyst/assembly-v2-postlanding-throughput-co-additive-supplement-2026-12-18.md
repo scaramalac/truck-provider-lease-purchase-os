@@ -1,9 +1,9 @@
 # Data Analyst additive supplement — batch v2 landing, throughput, evidence quality, and CO matrix
 
-Lane: data-analyst  
-Date: 2026-12-18  
-Canon correction pin: `8c16056072a58a5b0e982262e14a9b3f81fec19c`  
-Throughput/evidence-quality measurement pin: `67abcae4c4f72b897862307408710a189fa10e05`  
+Lane: data-analyst
+Date: 2026-12-18
+Canon correction pin: `8c16056072a58a5b0e982262e14a9b3f81fec19c`
+Throughput/evidence-quality measurement pin: `67abcae4c4f72b897862307408710a189fa10e05`
 Authority: analytical evidence only; not landing authorization, certification, pin authorization, or a CTO satisfaction register.
 
 ## Executive summary
