@@ -4,22 +4,30 @@
 // platform/buildId/serverStartedAt/readinessStatus/controlledCredentialsPresent/
 // negativeStartupProbesPassed).
 //
-// v2 — launcher-architecture redesign closing arman EA-A1..A6:
-//   EA-A1  negativeStartupProbesPassed is transcribed from same-run probe EXECUTION
-//          evidence recorded in the server-launcher attestation (the pin-tree product
-//          probe scripts/check-request-server-env.ts, executed live at server launch)
-//   EA-A2  controlledCredentialsPresent derives from the binding server's OWN spawn-env
-//          construction evidence — the launcher is the server's parent and built its
-//          environment key-by-key; nothing is transplanted from any other process
-//   EA-A3  the source artifact is strictly validated — artifactType, schemaVersion,
-//          exact-pin commit equality, required blocks — before any transcription
-//   EA-A4  emission is atomic and never overwrites: staging write + rename, refusal
-//          when the output path already exists
-//   EA-A5  server identity is corroborated live: the launcher-recorded pid must still
-//          exist AND its command line must bind the same port; readiness is probed
-//          against the launcher-recorded baseUrl — never an operator-supplied URL
-//   EA-A6  git is explicit: --git <absolute executable> with sha256 provenance,
-//          never ambient PATH
+// v3 — arman second-lane SL-G1..G9 closure on top of the v2 launcher architecture:
+//   SL-G1  server identity is bound by SOCKET OWNERSHIP: the launcher-recorded pid
+//          (or one of its descendants) must own the loopback listener socket on the
+//          exact recorded host/port — command-line token matching alone is identity
+//          laundering surface (arman decoy reproduction)
+//   SL-G2  negative-probe evidence is validated non-vacuously: exit 0 plus exactly
+//          the required 2x2 key/value-kind matrix, guard evidence true, readiness
+//          false, leak false per probe, no duplicates, consistency with allPassed
+//   SL-G3  .next/BUILD_ID is re-read live and must exactly equal the launcher-recorded
+//          buildId; timestamp ordering is machine-validated (probes before spawn,
+//          spawn before emission) with a bounded freshness window
+//   SL-G4  controlled absence is recomputed from the per-key map and must be
+//          consistent with the artifact's assertion
+//   SL-G5  launcher artifacts produced through ambient-PATH git are refused
+//          unconditionally — explicit-executable doctrine is end-to-end
+//   SL-G6  process/socket inspection executables are explicit (--powershell / posix
+//          ss|lsof explicit paths), sha256-pinned, recorded in toolProvenance
+//   SL-G7  publication is true atomic never-overwrite: staging write + hard-link
+//          publication (atomic no-replace on both NTFS and posix), never precheck+rename
+//   SL-G9  freshness: emission within --max-age-minutes of probe execution and spawn
+//          (default 240); stale launcher artifacts are structurally reusable otherwise
+//
+// v2 lineage (arman EA-A1..A6 closure) retained: strict source validation, exact-pin
+// enforcement, launcher-bound baseUrl, negative probes from same-run execution.
 //
 // Synthetic development evidence tooling only — authorizes nothing.
 import fs from 'node:fs';
@@ -41,10 +49,22 @@ for (const key of ['pin', 'launcher-attestation', 'out', 'git']) {
   if (!args[key]) die(`--${key} is required`);
 }
 if (!/^[0-9a-f]{40}$/.test(args.pin)) die('--pin must be full 40-hex');
-if (!path.isAbsolute(args.git) && !/^[A-Za-z]:[\\/]/.test(args.git)) die('--git must be an absolute executable path — ambient PATH git is prohibited in binding machinery (EA-A6)');
-if (!fs.existsSync(args.git)) die(`--git '${args.git}' does not exist`);
-const gitProvenance = { path: args.git, sha256: crypto.createHash('sha256').update(fs.readFileSync(args.git)).digest('hex') };
-if (fs.existsSync(args.out)) die(`output '${args.out}' already exists — attestation emission never overwrites evidence (EA-A4)`);
+function explicitExe(value, label) {
+  if (!path.isAbsolute(value) && !/^[A-Za-z]:[\\/]/.test(value)) die(`--${label} must be an absolute executable path — ambient PATH executables are prohibited in binding machinery (SL-G6/EA-A6)`);
+  if (!fs.existsSync(value)) die(`--${label} '${value}' does not exist`);
+  return { path: value, sha256: crypto.createHash('sha256').update(fs.readFileSync(value)).digest('hex') };
+}
+const gitProvenance = explicitExe(args.git, 'git');
+// process/socket inspection executable: explicit on every platform. windows uses
+// powershell for both process and socket queries; posix uses ss (or lsof).
+const psProvenance = process.platform === 'win32'
+  ? explicitExe(args.powershell || '', 'powershell')
+  : explicitExe(args.ss || '', 'ss');
+if (!args.powershell && process.platform === 'win32') die('--powershell is required on this platform — explicit inspection executable');
+if (!args.ss && process.platform !== 'win32') die('--ss is required on this platform — explicit inspection executable');
+const maxAgeMinutes = Number(args['max-age-minutes'] || 240);
+if (!Number.isFinite(maxAgeMinutes) || maxAgeMinutes <= 0 || maxAgeMinutes > 1440) die('--max-age-minutes must be in (0, 1440]');
+if (fs.existsSync(args.out)) die(`output '${args.out}' already exists — attestation emission never overwrites evidence`);
 
 const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
 
@@ -54,15 +74,22 @@ if (gitr.status !== 0) die(`git rev-parse HEAD failed: ${(gitr.stderr || '').sli
 const commit = gitr.stdout.trim();
 if (commit !== args.pin) die(`checkout commit ${commit} != pin ${args.pin} — attestation is exact-pin evidence only`);
 
-// ---------- source artifact validation (EA-A3) ----------
+// ---------- live build identity (SL-G3 — measured, never transcribed) ----------
+let liveBuildId = null;
+try { liveBuildId = fs.readFileSync(path.join(REPO, '.next', 'BUILD_ID'), 'utf8').trim(); } catch { die('.next/BUILD_ID unreadable in emitting checkout — build identity unmeasurable'); }
+
+// ---------- source artifact validation ----------
 if (!fs.existsSync(args['launcher-attestation'])) die('launcher attestation artifact missing — the binding server must be spawned through freeze-server-launcher.mjs');
 const launcherRaw = fs.readFileSync(args['launcher-attestation'], 'utf8');
 const launcherSha256 = crypto.createHash('sha256').update(launcherRaw).digest('hex');
 let launcher;
 try { launcher = JSON.parse(launcherRaw); } catch { die('launcher attestation does not parse — unverifiable source never certifies'); }
-if (launcher.artifactType !== 'server-launcher-attestation') die(`source artifactType '${launcher.artifactType}' is not server-launcher-attestation — forged or wrong-class source refused (EA-A3)`);
+if (launcher.artifactType !== 'server-launcher-attestation') die(`source artifactType '${launcher.artifactType}' is not server-launcher-attestation — forged or wrong-class source refused`);
 if (launcher.schemaVersion !== 1) die(`launcher attestation schemaVersion ${launcher.schemaVersion} unsupported`);
 if (launcher.commitSha !== args.pin) die(`launcher attestation commitSha ${launcher.commitSha || 'missing'} != pin — the server it describes was not launched at the exact pin`);
+if (launcher.toolProvenance && launcher.toolProvenance.git && launcher.toolProvenance.git.ambientPathFallback === true) {
+  die('launcher artifact was produced through ambient-PATH git — explicit-executable doctrine is end-to-end; degraded provenance refused unconditionally (SL-G5)');
+}
 if (!launcher.server || typeof launcher.server !== 'object') die('launcher attestation carries no server block');
 const srv = launcher.server;
 for (const key of ['pid', 'port', 'host', 'baseUrl', 'spawnedAt', 'buildId']) {
@@ -70,53 +97,147 @@ for (const key of ['pid', 'port', 'host', 'baseUrl', 'spawnedAt', 'buildId']) {
 }
 if (!Number.isInteger(srv.pid) || srv.pid <= 0) die('launcher server.pid malformed');
 if (!Number.isInteger(srv.port)) die('launcher server.port malformed');
+if (srv.host !== '127.0.0.1' && srv.host !== 'localhost' && srv.host !== '[::1]') die(`launcher host '${srv.host}' is not loopback — binding evidence never certifies external listener surfaces`);
 if (!/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(srv.baseUrl)) die(`launcher baseUrl '${srv.baseUrl}' is not loopback-only`);
 if (!/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\]):(\d+)$/.test(srv.baseUrl) || Number(srv.baseUrl.match(/:(\d+)$/)[1]) !== srv.port) {
   die(`launcher baseUrl '${srv.baseUrl}' does not bind the recorded port ${srv.port} — mixed-identity source refused`);
 }
+if (srv.buildId !== liveBuildId) {
+  die(`launcher buildId '${srv.buildId}' != live checkout .next/BUILD_ID '${liveBuildId}' — build identity is measured live, never transcribed (SL-G3)`);
+}
+
+// ---------- spawn-environment evidence: recompute, never trust assertion (SL-G4) ----------
 if (!launcher.spawnEnvironmentEvidence || typeof launcher.spawnEnvironmentEvidence !== 'object') die('launcher attestation carries no spawnEnvironmentEvidence block');
 const see = launcher.spawnEnvironmentEvidence;
-if (see.controlledAbsenceByConstruction !== true) die('launcher spawn-env evidence does not assert controlled absence by construction — the controlled boundary is unproven for this server');
-if (!launcher.negativeStartupProbes || typeof launcher.negativeStartupProbes !== 'object') die('launcher attestation carries no negativeStartupProbes block — probes that never ran are not evidence (EA-A1)');
-const nsp = launcher.negativeStartupProbes;
-if (!Array.isArray(nsp.probes) || nsp.probes.length === 0) die('launcher negative-probe block carries no per-probe execution results — execution evidence absent, not merely failing (EA-A1)');
-
-// ---------- controlled-credential transcription: the binding server's own evidence (EA-A2) ----------
 const spawnPresence = see.controlledKeysPresentInSpawnEnv || {};
 const controlledCredentialsPresent = {};
 for (const key of ['DATABASE_URL_SYSTEM', 'MIGRATION_DATABASE_URL']) {
   if (typeof spawnPresence[key] !== 'boolean') die(`launcher spawn-env evidence lacks per-key presence for ${key} — transcription impossible, never defaulted`);
   controlledCredentialsPresent[key] = spawnPresence[key];
 }
-
-// ---------- negative-probe transcription: same-run execution results (EA-A1) ----------
-const negativeStartupProbesPassed = nsp.allPassed === true;
-
-
-// ---------- live server-identity corroboration (EA-A5) ----------
-// the launcher-recorded pid must still exist and its command line must bind the
-// same port — start time and readiness can never come from different processes.
-function windowsCommandLineForPid(pid) {
-  const ps = `$p = Get-CimInstance Win32_Process -Filter "ProcessId=${pid}"; if ($p) { Write-Output $p.CommandLine }`;
-  const r = spawnSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf8', timeout: 30000 });
-  if (r.status !== 0) return null;
-  return (r.stdout || '').trim() || null;
+const recomputedAbsence = Object.values(controlledCredentialsPresent).every((v) => v === false);
+if (see.controlledAbsenceByConstruction !== recomputedAbsence) {
+  die(`controlled-absence assertion ${see.controlledAbsenceByConstruction} inconsistent with per-key evidence (recomputed ${recomputedAbsence}) — internally inconsistent artifact refused (SL-G4)`);
 }
-function posixCommandLineForPid(pid) {
-  const r = spawnSync('ps', ['-p', String(pid), '-o', 'args='], { encoding: 'utf8', timeout: 15000 });
-  if (r.status !== 0) return null;
-  return (r.stdout || '').trim() || null;
+if (recomputedAbsence !== true) die('controlled credential present in the binding server spawn environment — boundary violated; honest negative evidence only');
+
+// ---------- negative-probe evidence: full 2x2 matrix validation (SL-G2) ----------
+if (!launcher.negativeStartupProbes || typeof launcher.negativeStartupProbes !== 'object') die('launcher attestation carries no negativeStartupProbes block — probes that never ran are not evidence');
+const nsp = launcher.negativeStartupProbes;
+if (nsp.exitCode !== 0) die(`negative-probe execution exit code ${nsp.exitCode} != 0 — failed probe execution can never pass`);
+if (!Array.isArray(nsp.probes)) die('launcher negative-probe block carries no per-probe execution results — execution evidence absent');
+const REQUIRED_MATRIX = [];
+for (const key of ['DATABASE_URL_SYSTEM', 'MIGRATION_DATABASE_URL']) {
+  for (const valueKind of ['nonempty', 'empty']) REQUIRED_MATRIX.push(`${key}:${valueKind}`);
 }
-const liveCmdline = process.platform === 'win32' ? windowsCommandLineForPid(srv.pid) : posixCommandLineForPid(srv.pid);
-if (liveCmdline === null) die(`launcher-recorded server pid ${srv.pid} is not running — the binding server is dead; attestation of a dead server never certifies`);
+const seenCells = new Set();
+const matrixProblems = [];
+for (const probe of nsp.probes) {
+  const cell = `${probe.key}:${probe.valueKind}`;
+  if (!REQUIRED_MATRIX.includes(cell)) { matrixProblems.push(`unexpected probe cell '${cell}'`); continue; }
+  if (seenCells.has(cell)) matrixProblems.push(`duplicate probe cell '${cell}' — substitution surface`);
+  seenCells.add(cell);
+  if (probe.sawGuardEvidence !== true) matrixProblems.push(`${cell}: guard evidence absent`);
+  if (probe.sawReadiness !== false) matrixProblems.push(`${cell}: probe became READY under controlled credentials — fail-closed startup violated`);
+  if (probe.leakedSecret !== false) matrixProblems.push(`${cell}: controlled material leaked into output`);
+}
+for (const cell of REQUIRED_MATRIX) {
+  if (!seenCells.has(cell)) matrixProblems.push(`missing required probe cell '${cell}' — incomplete matrix never certifies`);
+}
+if (matrixProblems.length) die(`negative-probe matrix validation failed: ${matrixProblems[0]}${matrixProblems.length > 1 ? ` (+${matrixProblems.length - 1} more)` : ''} (SL-G2)`);
+const recomputedAllPassed = true; // matrix fully validated above
+if (nsp.allPassed !== recomputedAllPassed) die('launcher allPassed inconsistent with validated probe matrix — internal inconsistency refused (SL-G2)');
+const negativeStartupProbesPassed = true;
+
+// ---------- timestamp ordering + freshness (SL-G3/SL-G9) ----------
+const nowMs = Date.now();
+const spawnedMs = Date.parse(srv.spawnedAt);
+const probesMs = Date.parse(nsp.executedAt || '');
+if (!Number.isFinite(spawnedMs)) die('launcher server.spawnedAt unparseable — timestamp evidence malformed');
+if (!Number.isFinite(probesMs)) die('launcher negative-probe executedAt unparseable — probe timing evidence malformed');
+if (spawnedMs > nowMs + 60000) die('spawnedAt is in the future — clock-skew or forged timestamp refused');
+if (probesMs > spawnedMs + 60000) die('probe execution postdates server spawn — the probes must establish fail-closed startup BEFORE the binding server launches; ordering violation refused');
+const ageMinutes = (nowMs - spawnedMs) / 60000;
+if (ageMinutes > maxAgeMinutes) die(`launcher artifact is ${ageMinutes.toFixed(1)} minutes old (limit ${maxAgeMinutes}) — stale launcher evidence is structurally reusable and never certifies a current server (SL-G9)`);
+
+// ---------- live server-identity corroboration: SOCKET OWNERSHIP (SL-G1) ----------
+// identity laundering resistance: the listener socket on the exact recorded
+// host/port must be owned by the launcher-recorded pid or one of its descendants.
+// command-line tokens merely corroborate — they are never the binding evidence.
+function psQuery(script) {
+  const r = spawnSync(args.powershell, ['-NoProfile', '-Command', script], { encoding: 'utf8', timeout: 30000 });
+  if (r.status !== 0) return null;
+  return (r.stdout || '').trim();
+}
+function windowsSocketOwnerPid(port) {
+  const out = psQuery(`Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalAddress -eq '127.0.0.1' -or $_.LocalAddress -eq '::1' } | Select-Object -First 1 -ExpandProperty OwningProcess`);
+  if (!out) return null;
+  const pid = Number(out.split(/\r?\n/)[0].trim());
+  return Number.isInteger(pid) && pid > 0 ? pid : null;
+}
+function windowsProcessTree() {
+  const out = psQuery("Get-CimInstance Win32_Process | ForEach-Object { $_.ProcessId.ToString() + '|' + $_.ParentProcessId.ToString() + '|' + $_.CommandLine }");
+  if (!out) return null;
+  const tree = new Map();
+  for (const line of out.split(/\r?\n/)) {
+    const [pid, ppid, ...rest] = line.split('|');
+    if (/^\d+$/.test(pid)) tree.set(Number(pid), { ppid: Number(ppid), cmdline: rest.join('|') });
+  }
+  return tree;
+}
+function posixSocketOwnerPid(port) {
+  const r = spawnSync(args.ss, ['-ltnp', `sport = :${port}`], { encoding: 'utf8', timeout: 15000 });
+  if (r.status !== 0) return null;
+  const m = (r.stdout || '').match(/pid=(\d+)/);
+  return m ? Number(m[1]) : null;
+}
+function posixProcessTree() {
+  const r = spawnSync('ps', ['-eo', 'pid,ppid,args'], { encoding: 'utf8', timeout: 15000 });
+  if (r.status !== 0) return null;
+  const tree = new Map();
+  for (const line of (r.stdout || '').split(/\r?\n/).slice(1)) {
+    const m = line.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/);
+    if (m) tree.set(Number(m[1]), { ppid: Number(m[2]), cmdline: m[3] });
+  }
+  return tree;
+}
+function descendantsOf(rootPid, tree) {
+  const result = new Set([rootPid]);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const [pid, node] of tree) {
+      if (!result.has(pid) && result.has(node.ppid)) { result.add(pid); grew = true; }
+    }
+  }
+  return result;
+}
+const socketOwnerPid = process.platform === 'win32' ? windowsSocketOwnerPid(srv.port) : posixSocketOwnerPid(srv.port);
+if (socketOwnerPid === null) die(`no loopback listener socket exists on port ${srv.port} — the recorded server does not own its claimed surface; attestation of a non-serving process never certifies`);
+const tree = process.platform === 'win32' ? windowsProcessTree() : posixProcessTree();
+if (!tree) die('process tree unmeasurable — identity corroboration impossible, fail closed');
+const serverFamily = descendantsOf(srv.pid, tree);
+if (!serverFamily.has(socketOwnerPid)) {
+  die(`listener socket on port ${srv.port} is owned by pid ${socketOwnerPid}, which is not the launcher-recorded pid ${srv.pid} or its descendant — identity-laundering class refused: readiness would come from a different process than the one whose environment is attested (SL-G1)`);
+}
+const ownerEntry = tree.get(socketOwnerPid);
+const liveCmdline = ownerEntry ? ownerEntry.cmdline : '';
+if (!liveCmdline) die(`socket-owning pid ${socketOwnerPid} command line unreadable — corroboration incomplete, fail closed`);
 const cmdTokens = liveCmdline.split(/\s+/);
 const portFlagIndex = cmdTokens.findIndex((t) => t === '--port' || t === '-p');
 const portTokenBinds = portFlagIndex >= 0 && cmdTokens[portFlagIndex + 1] === String(srv.port);
+const hostnameBinds = cmdTokens.some((t, i) => (t === '--hostname' || t === '-H') && /^127\.0\.0\.1$|^localhost$|^\[::1\]$/.test(cmdTokens[i + 1] || ''));
 if (!liveCmdline.includes('next') || !portTokenBinds) {
-  die(`live pid ${srv.pid} command line does not bind port ${srv.port} as an exact --port token — process identity mismatch; mixed-identity attestation refused (EA-A5)`);
+  die(`socket-owning pid ${socketOwnerPid} command line is not the next start server binding --port ${srv.port} — process identity mismatch refused`);
+}
+if (!hostnameBinds) {
+  die(`socket-owning pid ${socketOwnerPid} command line carries no explicit loopback --hostname token — wildcard/external listener surfaces never certify (SL-G repair 2)`);
+}
+if (!liveCmdline.includes(REPO.replace(/\//g, '\\')) && !liveCmdline.includes(REPO)) {
+  die(`socket-owning pid ${socketOwnerPid} command line is not anchored to this checkout — cross-checkout server surfaces never certify`);
 }
 
-// ---------- readiness: live probe of the launcher-bound URL ----------
+// ---------- readiness: live probe of the identity-bound URL ----------
 async function probe() {
   try {
     const res = await fetch(`${srv.baseUrl}/login`, { redirect: 'manual' });
@@ -125,7 +246,7 @@ async function probe() {
 }
 const readinessStatus = await probe();
 
-// ---------- emission: atomic, never-overwrite (EA-A4) ----------
+// ---------- emission: atomic true never-overwrite publication (SL-G7) ----------
 const artifact = {
   artifactType: 'environment-attestation',
   schemaVersion: 1,
@@ -136,40 +257,54 @@ const artifact = {
   baseUrl: srv.baseUrl,
   nodeVersion: process.version,
   platform: `${process.platform}/${process.arch}`,
-  buildId: srv.buildId,
-  serverStartedAt: new Date(srv.spawnedAt).toISOString(),
+  buildId: liveBuildId,
+  serverStartedAt: new Date(spawnedMs).toISOString(),
   readinessStatus,
   controlledCredentialsPresent,
   negativeStartupProbesPassed,
   fieldProvenance: {
-    commitSha: 'git rev-parse HEAD in emitting checkout via explicit --git executable, equality with --pin enforced',
-    buildId: 'transcribed from launcher attestation (recorded at server spawn from .next/BUILD_ID)',
-    serverStartedAt: 'transcribed from launcher attestation server.spawnedAt — machine-recorded at spawn by the server parent',
-    readinessStatus: `live GET ${srv.baseUrl}/login at emission time`,
-    controlledCredentialsPresent: 'transcribed from launcher spawn-env construction evidence — the binding server\'s own environment, built key-by-key by its parent process',
-    negativeStartupProbesPassed: 'transcribed from launcher same-run execution of pin-tree probe scripts/check-request-server-env.ts',
-    baseUrl: 'transcribed from launcher attestation — never operator-supplied; corroborated by live pid/port/process-identity verification'
+    commitSha: 'git rev-parse HEAD in emitting checkout via explicit sha256-pinned --git executable, equality with --pin enforced',
+    buildId: '.next/BUILD_ID re-read live in emitting checkout; exact equality with launcher artifact enforced — never transcription',
+    serverStartedAt: 'transcribed from launcher server.spawnedAt after ordering/freshness validation — machine-recorded at spawn by the server parent',
+    readinessStatus: `live GET ${srv.baseUrl}/login at emission time, against the socket-ownership-bound server identity`,
+    controlledCredentialsPresent: 'recomputed from launcher spawn-env per-key construction evidence with internal consistency enforced',
+    negativeStartupProbesPassed: 'full 2x2 matrix machine-validated from launcher same-run execution of the pin-tree probe — never the self-asserted summary',
+    baseUrl: 'transcribed from launcher attestation after socket-ownership binding — the pid family recorded at spawn owns the listener socket on the exact host/port'
   },
   serverIdentityCorroboration: {
     pid: srv.pid,
-    port: srv.port,
+    socketOwnerPid,
+    socketOwnershipBinding: 'listener socket owned by launcher-recorded pid family — measured via explicit inspection executables',
     liveCommandLineBindsPort: true,
+    loopbackHostnameTokenPresent: true,
+    checkoutAnchored: true,
     verifiedAt: new Date().toISOString()
+  },
+  freshnessEvidence: {
+    spawnedAt: new Date(spawnedMs).toISOString(),
+    probesExecutedAt: new Date(probesMs).toISOString(),
+    emittedAt: new Date().toISOString(),
+    spawnAgeMinutesAtEmission: Number(ageMinutes.toFixed(2)),
+    maxAgeMinutes
   },
   sourceEvidence: {
     launcherAttestationPath: path.basename(args['launcher-attestation']),
     launcherAttestationSha256: launcherSha256,
     launcherAttestationByteLength: Buffer.byteLength(launcherRaw)
   },
-  toolProvenance: { git: gitProvenance }
+  toolProvenance: { git: gitProvenance, processInspection: psProvenance }
 };
 fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });
 const tmp = `${args.out}.tmp-${crypto.randomUUID()}`;
 fs.writeFileSync(tmp, JSON.stringify(artifact, null, 1));
+// atomic no-replace publication: hard-link creation fails atomically when the
+// destination exists (EEXIST) on both NTFS and posix — no precheck race window.
 try {
-  fs.renameSync(tmp, args.out);
+  fs.linkSync(tmp, args.out);
 } catch (e) {
   fs.rmSync(tmp, { force: true });
-  die(`atomic publish failed: ${e.message}`);
+  if (e.code === 'EEXIST' || e.code === 'EPERM') die(`output '${args.out}' exists at publication — atomic no-overwrite refused (never a race window)`);
+  die(`atomic publication failed: ${e.message}`);
 }
-console.log(`environment attestation emitted: ${args.out} — readiness ${readinessStatus}, negative-probes ${negativeStartupProbesPassed}, server pid ${srv.pid} started ${artifact.serverStartedAt}`);
+fs.rmSync(tmp, { force: true });
+console.log(`environment attestation emitted: ${args.out} — readiness ${readinessStatus}, negative-probes ${negativeStartupProbesPassed}, server pid ${srv.pid} socket-owner ${socketOwnerPid} started ${artifact.serverStartedAt}`);

@@ -50,7 +50,8 @@ for f in $(git -C "$CANON_REPO" ls-tree -r --name-only HEAD lane-evidence/atlas/
   git -C "$CANON_REPO" show "HEAD:$f" > "$f"
 done
 # verify zero CR bytes in supplemented harness files before proceeding:
-grep -lP '' lane-evidence/atlas/uat-execution/harness/*.mjs lane-evidence/atlas/uat-execution/harness/*.sh 2>/dev/null && { echo "FATAL: CR bytes in supplemented harness — extraction defect; STOP"; exit 2; }
+grep -lP '
+' lane-evidence/atlas/uat-execution/harness/*.mjs lane-evidence/atlas/uat-execution/harness/*.sh 2>/dev/null && { echo "FATAL: CR bytes in supplemented harness — extraction defect; STOP"; exit 2; }
 # pin the harness contract machine-side — pre-execution, never mid-run:
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
   --file scratch/freeze-journal.json --kind harness-contract
@@ -133,7 +134,15 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
 node lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs \
   --pin $PIN --launcher-attestation scratch/server-launcher-attestation.json \
   --out scratch/environment-attestation.json \
-  --git "C:\Program Files\Git\cmd\git.exe"
+  --git "C:\Program Files\Git\cmd\git.exe" \
+  --powershell "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+# v3 (arman SL-G closure): emission verifies the launcher-recorded pid family OWNS
+# the loopback listener socket — command-line tokens are corroboration, never binding.
+# emit within minutes of server launch (freshness window default 240 min refuses
+# stale/reused artifacts); emission belongs immediately after launch, BEFORE the
+# driver sequence, so the attested environment is the one drivers exercise. buildId
+# is re-measured live from the checkout .next/BUILD_ID — forged launcher build
+# identity refuses. ambient-PATH git/powershell are refused unconditionally.
 # machine-witness the emitter use (hash-listing chain for member production):
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
   --file scratch/freeze-journal.json --kind emitter-used --emitter emit-environment-attestation.mjs

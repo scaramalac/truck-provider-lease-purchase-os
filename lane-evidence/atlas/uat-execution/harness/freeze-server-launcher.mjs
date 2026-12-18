@@ -30,6 +30,7 @@ import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 
 function die(msg) { console.error(`freeze-server-launcher fails closed: ${msg}`); process.exit(2); }
+const CONTROLLED_KEYS = ['DATABASE_URL_SYSTEM', 'MIGRATION_DATABASE_URL'];
 function parseArgs(argv) {
   const args = { _: [], setEnv: [] };
   for (let i = 0; i < argv.length; i += 1) {
@@ -48,18 +49,26 @@ const port = Number(args.port);
 if (!Number.isInteger(port) || port < 1024 || port > 65535) die('--port must be an integer in 1024..65535');
 if (fs.existsSync(args.out)) die(`output '${args.out}' already exists — launcher attestations are single-run artifacts, never overwritten`);
 
-const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
-const CONTROLLED_KEYS = ['DATABASE_URL_SYSTEM', 'MIGRATION_DATABASE_URL'];
-
-// ---------- explicit git executable (EA-A6 — never ambient PATH) ----------
-const gitExe = args.git || 'git';
-const gitProvenance = { path: gitExe };
-if (args.git) {
-  if (!fs.existsSync(args.git)) die(`--git '${args.git}' does not exist — explicit executable required when supplied`);
-  gitProvenance.sha256 = crypto.createHash('sha256').update(fs.readFileSync(args.git)).digest('hex');
-} else {
-  gitProvenance.ambientPathFallback = true;
+// argument validation is fail-fast BEFORE any expensive work: malformed or
+// controlled --set-env keys must refuse in milliseconds, not after probe execution.
+const validatedSetEnv = [];
+for (const pair of args.setEnv) {
+  const eq = pair.indexOf('=');
+  if (eq < 1) die(`--set-env '${pair}' malformed — expected KEY=VALUE`);
+  const key = pair.slice(0, eq);
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) die(`--set-env key '${key}' malformed`);
+  if (CONTROLLED_KEYS.includes(key)) die(`--set-env '${key}' is a controlled credential key — controlled keys can never enter the request-server environment, construction refused`);
+  validatedSetEnv.push({ key, value: pair.slice(eq + 1) });
 }
+
+const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
+
+// ---------- explicit git executable (EA-A6/SL-G5 — ambient PATH refused unconditionally) ----------
+if (!args.git) die('--git <absolute executable> is required — ambient-PATH git is prohibited in binding machinery, no fallback exists');
+if (!path.isAbsolute(args.git) && !/^[A-Za-z]:[\/]/.test(args.git)) die('--git must be an absolute executable path');
+if (!fs.existsSync(args.git)) die(`--git '${args.git}' does not exist`);
+const gitExe = args.git;
+const gitProvenance = { path: gitExe, sha256: crypto.createHash('sha256').update(fs.readFileSync(args.git)).digest('hex') };
 const gitr = spawnSync(gitExe, ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 15000 });
 if (gitr.status !== 0) die(`git rev-parse HEAD failed: ${(gitr.stderr || '').slice(0, 150)}`);
 const commit = gitr.stdout.trim();
@@ -94,8 +103,18 @@ const negativeProbes = {
   exitCode: probeRun.status,
   probes: probeResults,
   outputTail: probeOutput.slice(-4000),
-  allPassed: probeRun.status === 0 && Array.isArray(probeResults) && probeResults.length === 4
-    && probeResults.every((p) => p.sawGuardEvidence === true && p.sawReadiness === false && p.leakedSecret === false)
+  allPassed: probeRun.status === 0 && Array.isArray(probeResults) && (() => {
+    const required = [];
+    for (const key of ['DATABASE_URL_SYSTEM', 'MIGRATION_DATABASE_URL']) for (const vk of ['nonempty', 'empty']) required.push(`${key}:${vk}`);
+    const seen = new Set();
+    for (const p of probeResults) {
+      const cell = `${p.key}:${p.valueKind}`;
+      if (!required.includes(cell) || seen.has(cell)) return false;
+      seen.add(cell);
+      if (p.sawGuardEvidence !== true || p.sawReadiness !== false || p.leakedSecret !== false) return false;
+    }
+    return required.every((cell) => seen.has(cell));
+  })()
 };
 if (!negativeProbes.allPassed) {
   console.error('WARNING: negative startup probes did not all pass — recorded honestly; validator fails closed downstream');
@@ -113,14 +132,9 @@ spawnEnv.NEXT_TELEMETRY_DISABLED = '1';
 const parentPresence = {};
 for (const key of CONTROLLED_KEYS) parentPresence[key] = Object.prototype.hasOwnProperty.call(process.env, key);
 const setEnvRecord = {};
-for (const pair of args.setEnv) {
-  const eq = pair.indexOf('=');
-  if (eq < 1) die(`--set-env '${pair}' malformed — expected KEY=VALUE`);
-  const key = pair.slice(0, eq);
-  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) die(`--set-env key '${key}' malformed`);
-  if (CONTROLLED_KEYS.includes(key)) die(`--set-env '${key}' is a controlled credential key — controlled keys can never enter the request-server environment, construction refused`);
-  setEnvRecord[key] = pair.slice(eq + 1);
-  spawnEnv[key] = pair.slice(eq + 1);
+for (const pair of validatedSetEnv) {
+  setEnvRecord[pair.key] = pair.value;
+  spawnEnv[pair.key] = pair.value;
 }
 const spawnPresence = {};
 for (const key of CONTROLLED_KEYS) spawnPresence[key] = Object.prototype.hasOwnProperty.call(spawnEnv, key);
@@ -189,11 +203,15 @@ const artifact = {
 fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });
 const tmp = `${args.out}.tmp-${crypto.randomUUID()}`;
 fs.writeFileSync(tmp, JSON.stringify(artifact, null, 1));
+// atomic no-replace publication: hard-link creation fails atomically when the
+// destination exists (EEXIST) on both NTFS and posix — no precheck race window (SL-G7).
 try {
-  fs.renameSync(tmp, args.out);
+  fs.linkSync(tmp, args.out);
 } catch (e) {
   fs.rmSync(tmp, { force: true });
-  die(`atomic publish failed: ${e.message}`);
+  if (e.code === 'EEXIST' || e.code === 'EPERM') die(`output '${args.out}' exists at publication — atomic no-overwrite refused`);
+  die(`atomic publication failed: ${e.message}`);
 }
+fs.rmSync(tmp, { force: true });
 console.log(`binding server live: pid ${pid} port ${port} readiness ${readinessStatus}; launcher attestation at ${args.out}`);
 console.log(`controlled absence by construction: ${controlledAbsenceProof}; negative probes all passed: ${negativeProbes.allPassed}`);

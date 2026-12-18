@@ -1,0 +1,94 @@
+// positive-controls-server-launcher.mjs — direct positive controls for the server
+// launcher (arman SL-G8 closure evidence: the launcher previously had no direct
+// control suite; its behavior was only observable through the emitter).
+//
+// every control asserts fail-closed behavior. controls exercise the launcher's
+// argument/construction validations, which run BEFORE any probe execution or
+// server spawn — cheap, deterministic, no network.
+//
+// usage: node positive-controls-server-launcher.mjs
+// exit 0 = all controls pass; exit 1 = at least one control failed.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+
+const HARNESS = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const LAUNCHER = path.join(HARNESS, 'freeze-server-launcher.mjs');
+const results = [];
+function control(id, description, fn) {
+  try {
+    fn();
+    results.push({ id, pass: true });
+    console.log(`PASS ${id}: ${description}`);
+  } catch (e) {
+    results.push({ id, pass: false, detail: e.message });
+    console.error(`FAIL ${id}: ${description} — ${e.message}`);
+  }
+}
+function assert(cond, msg) { if (!cond) throw new Error(msg); }
+
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'launcher-ctrl-'));
+const REPO = path.resolve(HARNESS, '../../../..');
+const head = spawnSync('git', ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim();
+const GITEXE = process.platform === 'win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : '/usr/bin/git';
+
+function run(args) {
+  const r = spawnSync(process.execPath, [LAUNCHER, ...args], { encoding: 'utf8', timeout: 30000, cwd: REPO });
+  return { status: r.status, stdout: r.stdout || '', stderr: r.stderr || '' };
+}
+function baseArgs(outName) {
+  return ['--pin', head, '--port', '4299', '--out', path.join(scratch, outName), '--server-log', path.join(scratch, `${outName}.log`), '--git', GITEXE];
+}
+
+control('LA-C1', 'SL-G5: launcher refuses to run without explicit --git — no ambient fallback exists', () => {
+  const args = baseArgs('c1.json').filter((a, i, arr) => arr[i - 1] !== '--git' && a !== '--git');
+  const r = run(args);
+  assert(r.status !== 0, 'launcher ran without explicit git — ambient fallback alive');
+  assert(/ambient-PATH git is prohibited/.test(r.stderr), `refusal does not name the prohibition: ${r.stderr.slice(0, 160)}`);
+});
+
+control('LA-C2', 'SL-G5: launcher refuses relative --git path — ambient-resolution shape refused', () => {
+  const r = run([...baseArgs('c2.json').slice(0, -1), 'git']);
+  assert(r.status !== 0, 'relative git path accepted');
+  assert(/absolute executable path/.test(r.stderr), `refusal does not name absolute-path doctrine: ${r.stderr.slice(0, 160)}`);
+});
+
+control('LA-C3', 'launcher refuses nonexistent --git executable', () => {
+  const r = run([...baseArgs('c3.json').slice(0, -1), 'C:\\nonexistent\\git.exe']);
+  assert(r.status !== 0, 'nonexistent git executable accepted');
+  assert(/does not exist/.test(r.stderr), `unexpected refusal basis: ${r.stderr.slice(0, 160)}`);
+});
+
+control('LA-C4', 'launcher refuses when output artifact already exists — fail-fast before any work (SL-G7)', () => {
+  const out = path.join(scratch, 'c4.json');
+  fs.writeFileSync(out, '{}');
+  const r = run(baseArgs('c4.json'));
+  assert(r.status !== 0, 'launcher proceeded with existing output');
+  assert(/never overwrites|never overwritten/.test(r.stderr), `refusal does not name no-overwrite doctrine: ${r.stderr.slice(0, 160)}`);
+});
+
+control('LA-C5', 'launcher refuses controlled credential keys in --set-env — construction-level exclusion', () => {
+  const r = run([...baseArgs('c5.json'), '--set-env', 'DATABASE_URL_SYSTEM=postgres://x']);
+  assert(r.status !== 0, 'controlled key accepted into spawn env construction');
+  assert(/controlled credential key/.test(r.stderr), `refusal does not name the construction rule: ${r.stderr.slice(0, 160)}`);
+});
+
+control('LA-C6', 'launcher refuses malformed --pin — exact-pin evidence requires exact shape', () => {
+  const args = baseArgs('c6.json');
+  args[1] = 'notasha';
+  const r = run(args);
+  assert(r.status !== 0, 'malformed pin accepted');
+  assert(/pin/.test(r.stderr), `unexpected refusal basis: ${r.stderr.slice(0, 160)}`);
+});
+
+control('LA-C7', 'launcher refuses malformed --set-env pairs — key shape validated', () => {
+  const r = run([...baseArgs('c7.json'), '--set-env', '1BAD=1']);
+  assert(r.status !== 0, 'malformed env key accepted');
+  assert(/malformed/.test(r.stderr), `unexpected refusal basis: ${r.stderr.slice(0, 160)}`);
+});
+
+const passed = results.filter((r) => r.pass).length;
+console.log(`\n${passed}/${results.length} controls pass`);
+process.exit(passed === results.length ? 0 : 1);
