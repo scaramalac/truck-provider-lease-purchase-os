@@ -1,0 +1,2814 @@
+{
+  "artifact": "performance-command-center-q9-rewrite-measurement-2026-12-18",
+  "database": "lpos_latency_settlement_scratch",
+  "posture": "scratch read-only EXPLAIN ANALYZE BUFFERS probe; no source rows mutated; lane-host lightweight comparative evidence, not cloud certification",
+  "organizationId": "80b51c08-1993-4d7c-87ff-dd8698b8eea4",
+  "periodEnd": "2026-11-30",
+  "periodType": "rolling_90",
+  "rowEquivalence": {
+    "current": {
+      "rowCount": 30,
+      "hash": "db2bbb062d0ede1309383208787a8feeae65175c7417460b3bf9c11f99a49af8"
+    },
+    "lateral": {
+      "rowCount": 30,
+      "hash": "db2bbb062d0ede1309383208787a8feeae65175c7417460b3bf9c11f99a49af8"
+    },
+    "preagg": {
+      "rowCount": 30,
+      "hash": "db2bbb062d0ede1309383208787a8feeae65175c7417460b3bf9c11f99a49af8"
+    }
+  },
+  "summary": {
+    "current": {
+      "runs": 5,
+      "firstExecutionTimeMs": 36.898,
+      "medianExecutionTimeMs": 41.861,
+      "medianPlanningTimeMs": 7.219,
+      "medianRootRows": 30,
+      "medianRootSharedHitBlocks": 325,
+      "medianRootSharedReadBlocks": 0,
+      "executionTimesMs": [
+        36.898,
+        49.597,
+        29.421,
+        41.861,
+        26.614
+      ]
+    },
+    "lateral": {
+      "runs": 5,
+      "firstExecutionTimeMs": 42.633,
+      "medianExecutionTimeMs": 31.053,
+      "medianPlanningTimeMs": 7.278,
+      "medianRootRows": 30,
+      "medianRootSharedHitBlocks": 265,
+      "medianRootSharedReadBlocks": 0,
+      "executionTimesMs": [
+        42.633,
+        40.652,
+        31.053,
+        24.433,
+        13.719
+      ]
+    },
+    "preagg": {
+      "runs": 5,
+      "firstExecutionTimeMs": 30.477,
+      "medianExecutionTimeMs": 8.889,
+      "medianPlanningTimeMs": 9.794,
+      "medianRootRows": 30,
+      "medianRootSharedHitBlocks": 62,
+      "medianRootSharedReadBlocks": 0,
+      "executionTimesMs": [
+        30.477,
+        8.889,
+        7.72,
+        12.37,
+        6.247
+      ]
+    }
+  },
+  "queries": {
+    "current": "select ss.id snapshot_id,ss.contractor_id,c.legal_name,ss.period_end::text,ss.final_score::text,ss.raw_score::text,ss.grade,ss.classification,ss.rating_status,ss.coverage_percent::text,ss.safety_ceiling::text,\n (select count(*)::text from performance_drivers d where d.organization_id=ss.organization_id and d.contractor_id=ss.contractor_id and d.status='active') driver_count,\n (select string_agg(distinct d.driver_type, ',' order by d.driver_type) from performance_drivers d where d.organization_id=ss.organization_id and d.contractor_id=ss.contractor_id and d.status='active') driver_types,\n (select string_agg(distinct eu.unit_type, ',' order by eu.unit_type) from equipment_assignments ea join equipment_units eu on eu.id=ea.equipment_unit_id and eu.organization_id=ea.organization_id where ea.organization_id=ss.organization_id and ea.contractor_id=ss.contractor_id and ea.status='active') equipment_types,\n greatest(0, current_date - coalesce(c.activated_at::date, c.created_at::date))::text tenure_days\n from performance_score_snapshots ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id\n where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_type=$3 and ss.period_end=$2::date order by ss.final_score asc nulls last,c.legal_name",
+    "lateral": "select ss.id snapshot_id,ss.contractor_id,c.legal_name,ss.period_end::text,ss.final_score::text,ss.raw_score::text,ss.grade,ss.classification,ss.rating_status,ss.coverage_percent::text,ss.safety_ceiling::text,\n drv.driver_count,drv.driver_types,eqp.equipment_types,\n greatest(0, current_date - coalesce(c.activated_at::date, c.created_at::date))::text tenure_days\n from performance_score_snapshots ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id\n cross join lateral (\n   select count(*)::text driver_count,\n          string_agg(distinct d.driver_type, ',' order by d.driver_type) driver_types\n   from performance_drivers d\n   where d.organization_id=ss.organization_id and d.contractor_id=ss.contractor_id and d.status='active'\n ) drv\n cross join lateral (\n   select string_agg(distinct eu.unit_type, ',' order by eu.unit_type) equipment_types\n   from equipment_assignments ea join equipment_units eu on eu.id=ea.equipment_unit_id and eu.organization_id=ea.organization_id\n   where ea.organization_id=ss.organization_id and ea.contractor_id=ss.contractor_id and ea.status='active'\n ) eqp\n where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_type=$3 and ss.period_end=$2::date order by ss.final_score asc nulls last,c.legal_name",
+    "preagg": "select ss.id snapshot_id,ss.contractor_id,c.legal_name,ss.period_end::text,ss.final_score::text,ss.raw_score::text,ss.grade,ss.classification,ss.rating_status,ss.coverage_percent::text,ss.safety_ceiling::text,\n coalesce(drv.driver_count,'0') driver_count,\n drv.driver_types,\n eqp.equipment_types,\n greatest(0, current_date - coalesce(c.activated_at::date, c.created_at::date))::text tenure_days\n from performance_score_snapshots ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id\n left join (\n   select d.contractor_id,\n          count(*)::text driver_count,\n          string_agg(distinct d.driver_type, ',' order by d.driver_type) driver_types\n   from performance_drivers d\n   where d.organization_id=$1 and d.status='active' and d.contractor_id is not null\n   group by d.contractor_id\n ) drv on drv.contractor_id=ss.contractor_id\n left join (\n   select ea.contractor_id,\n          string_agg(distinct eu.unit_type, ',' order by eu.unit_type) equipment_types\n   from equipment_assignments ea\n   join equipment_units eu on eu.id=ea.equipment_unit_id and eu.organization_id=ea.organization_id\n   where ea.organization_id=$1 and ea.status='active' and ea.contractor_id is not null\n   group by ea.contractor_id\n ) eqp on eqp.contractor_id=ss.contractor_id\n where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_type=$3 and ss.period_end=$2::date order by ss.final_score asc nulls last,c.legal_name"
+  },
+  "runs": [
+    {
+      "variant": "current",
+      "seq": 1,
+      "executionTimeMs": 36.898,
+      "planningTimeMs": 9.902,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 325,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 36.231,
+          "hit": 325,
+          "read": 0
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 36.009,
+          "hit": 325,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 9.081,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.15,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.091,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.026,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Index Only Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.017,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.132,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.025,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d_1",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.01,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.703,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.69,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.666,
+          "hit": 150,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 30,
+          "rows": 70,
+          "time": 0.045,
+          "hit": 90,
+          "read": 0,
+          "filter": "(organization_id = ss.organization_id)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.36,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.04,
+          "hit": 60,
+          "read": 0,
+          "filter": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 68
+        }
+      ]
+    },
+    {
+      "variant": "lateral",
+      "seq": 2,
+      "executionTimeMs": 42.633,
+      "planningTimeMs": 11.54,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 265,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 42,
+          "hit": 265,
+          "read": 0
+        },
+        {
+          "node": "Nested Loop",
+          "loops": 1,
+          "rows": 30,
+          "time": 41.135,
+          "hit": 265,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Nested Loop",
+          "loops": 1,
+          "rows": 30,
+          "time": 25.939,
+          "hit": 115,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 23.742,
+          "hit": 55,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 23.372,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.151,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.092,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Memoize",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.068,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.061,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.032,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.016,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Memoize",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.486,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.482,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.469,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.448,
+          "hit": 150,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 30,
+          "rows": 70,
+          "time": 0.048,
+          "hit": 90,
+          "read": 0,
+          "filter": "(organization_id = ss.organization_id)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.089,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.042,
+          "hit": 60,
+          "read": 0,
+          "filter": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 68
+        }
+      ]
+    },
+    {
+      "variant": "preagg",
+      "seq": 3,
+      "executionTimeMs": 30.477,
+      "planningTimeMs": 3.236,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 62,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 25.472,
+          "hit": 62,
+          "read": 0
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 25.341,
+          "hit": 62,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Merge Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 20.024,
+          "hit": 61,
+          "read": 0,
+          "joinType": "Left",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Merge Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 18.882,
+          "hit": 56,
+          "read": 0,
+          "joinType": "Left",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 17.673,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 1,
+          "rows": 30,
+          "time": 0.99,
+          "hit": 2,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Incremental Sort",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.783,
+          "hit": 2,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.188,
+          "hit": 2,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (contractor_id IS NOT NULL) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 1,
+          "rows": 34,
+          "time": 1.068,
+          "hit": 5,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 69,
+          "time": 0.903,
+          "hit": 5,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.391,
+          "hit": 5,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.133,
+          "hit": 2,
+          "read": 0,
+          "filter": "((contractor_id IS NOT NULL) AND (organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.146,
+          "hit": 3,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.084,
+          "hit": 3,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 5.032,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.122,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        }
+      ]
+    },
+    {
+      "variant": "current",
+      "seq": 4,
+      "executionTimeMs": 49.597,
+      "planningTimeMs": 10.849,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 325,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 48.203,
+          "hit": 325,
+          "read": 0
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 47.99,
+          "hit": 325,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 10.758,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.134,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.084,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.237,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Index Only Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.019,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.053,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.035,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d_1",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.011,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.894,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.878,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.854,
+          "hit": 150,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 30,
+          "rows": 70,
+          "time": 0.057,
+          "hit": 90,
+          "read": 0,
+          "filter": "(organization_id = ss.organization_id)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.366,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.311,
+          "hit": 60,
+          "read": 0,
+          "filter": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 68
+        }
+      ]
+    },
+    {
+      "variant": "preagg",
+      "seq": 5,
+      "executionTimeMs": 8.889,
+      "planningTimeMs": 9.794,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 62,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 8.127,
+          "hit": 62,
+          "read": 0
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 8.013,
+          "hit": 62,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Merge Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 7.626,
+          "hit": 61,
+          "read": 0,
+          "joinType": "Left",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Merge Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 6.92,
+          "hit": 56,
+          "read": 0,
+          "joinType": "Left",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 6.49,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 1,
+          "rows": 30,
+          "time": 0.332,
+          "hit": 2,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Incremental Sort",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.163,
+          "hit": 2,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.064,
+          "hit": 2,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (contractor_id IS NOT NULL) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.651,
+          "hit": 5,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 69,
+          "time": 0.505,
+          "hit": 5,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.354,
+          "hit": 5,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.121,
+          "hit": 2,
+          "read": 0,
+          "filter": "((contractor_id IS NOT NULL) AND (organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.14,
+          "hit": 3,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.074,
+          "hit": 3,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.146,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.103,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        }
+      ]
+    },
+    {
+      "variant": "lateral",
+      "seq": 6,
+      "executionTimeMs": 40.652,
+      "planningTimeMs": 10.065,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 265,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 40.09,
+          "hit": 265,
+          "read": 0
+        },
+        {
+          "node": "Nested Loop",
+          "loops": 1,
+          "rows": 30,
+          "time": 39.875,
+          "hit": 265,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Nested Loop",
+          "loops": 1,
+          "rows": 30,
+          "time": 24.946,
+          "hit": 115,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 12.245,
+          "hit": 55,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 11.875,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.15,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.098,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Memoize",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.27,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.131,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.11,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.052,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Memoize",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.482,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.476,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.459,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.189,
+          "hit": 150,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 30,
+          "rows": 70,
+          "time": 0.049,
+          "hit": 90,
+          "read": 0,
+          "filter": "(organization_id = ss.organization_id)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.083,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.045,
+          "hit": 60,
+          "read": 0,
+          "filter": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 68
+        }
+      ]
+    },
+    {
+      "variant": "current",
+      "seq": 7,
+      "executionTimeMs": 29.421,
+      "planningTimeMs": 6.484,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 325,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 28.859,
+          "hit": 325,
+          "read": 0
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 28.653,
+          "hit": 325,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 4.493,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.156,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.094,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.025,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Index Only Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.016,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.091,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.079,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d_1",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.057,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.655,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.64,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.617,
+          "hit": 150,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 30,
+          "rows": 70,
+          "time": 0.422,
+          "hit": 90,
+          "read": 0,
+          "filter": "(organization_id = ss.organization_id)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.138,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.107,
+          "hit": 60,
+          "read": 0,
+          "filter": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 68
+        }
+      ]
+    },
+    {
+      "variant": "lateral",
+      "seq": 8,
+      "executionTimeMs": 31.053,
+      "planningTimeMs": 7.278,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 265,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 30.369,
+          "hit": 265,
+          "read": 0
+        },
+        {
+          "node": "Nested Loop",
+          "loops": 1,
+          "rows": 30,
+          "time": 26.371,
+          "hit": 265,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Nested Loop",
+          "loops": 1,
+          "rows": 30,
+          "time": 8.524,
+          "hit": 115,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 1.947,
+          "hit": 55,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 1.562,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.169,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.097,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Memoize",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.215,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.208,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.194,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.179,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Memoize",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.581,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.576,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.563,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.539,
+          "hit": 150,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 30,
+          "rows": 70,
+          "time": 0.184,
+          "hit": 90,
+          "read": 0,
+          "filter": "(organization_id = ss.organization_id)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.301,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.267,
+          "hit": 60,
+          "read": 0,
+          "filter": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 68
+        }
+      ]
+    },
+    {
+      "variant": "preagg",
+      "seq": 9,
+      "executionTimeMs": 7.72,
+      "planningTimeMs": 5.692,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 62,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 6.804,
+          "hit": 62,
+          "read": 0
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 6.691,
+          "hit": 62,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Merge Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 6.287,
+          "hit": 61,
+          "read": 0,
+          "joinType": "Left",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Merge Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 5.607,
+          "hit": 56,
+          "read": 0,
+          "joinType": "Left",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 5.128,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 1,
+          "rows": 30,
+          "time": 0.38,
+          "hit": 2,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Incremental Sort",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.162,
+          "hit": 2,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.067,
+          "hit": 2,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (contractor_id IS NOT NULL) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.622,
+          "hit": 5,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 69,
+          "time": 0.477,
+          "hit": 5,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.333,
+          "hit": 5,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.106,
+          "hit": 2,
+          "read": 0,
+          "filter": "((contractor_id IS NOT NULL) AND (organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.143,
+          "hit": 3,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.077,
+          "hit": 3,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.166,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.106,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        }
+      ]
+    },
+    {
+      "variant": "preagg",
+      "seq": 10,
+      "executionTimeMs": 12.37,
+      "planningTimeMs": 12.488,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 62,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 7.034,
+          "hit": 62,
+          "read": 0
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 6.917,
+          "hit": 62,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Merge Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 6.493,
+          "hit": 61,
+          "read": 0,
+          "joinType": "Left",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Merge Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 5.783,
+          "hit": 56,
+          "read": 0,
+          "joinType": "Left",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 1.38,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 1,
+          "rows": 30,
+          "time": 4.296,
+          "hit": 2,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Incremental Sort",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.248,
+          "hit": 2,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.079,
+          "hit": 2,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (contractor_id IS NOT NULL) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.641,
+          "hit": 5,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 69,
+          "time": 0.46,
+          "hit": 5,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.325,
+          "hit": 5,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.1,
+          "hit": 2,
+          "read": 0,
+          "filter": "((contractor_id IS NOT NULL) AND (organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.134,
+          "hit": 3,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.076,
+          "hit": 3,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.172,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.109,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        }
+      ]
+    },
+    {
+      "variant": "current",
+      "seq": 11,
+      "executionTimeMs": 41.861,
+      "planningTimeMs": 7.219,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 325,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 37.567,
+          "hit": 325,
+          "read": 0
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 32.498,
+          "hit": 325,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 9.133,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.163,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.093,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.029,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Index Only Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.017,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.173,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.16,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d_1",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.146,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.402,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.39,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.366,
+          "hit": 150,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 30,
+          "rows": 70,
+          "time": 0.052,
+          "hit": 90,
+          "read": 0,
+          "filter": "(organization_id = ss.organization_id)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.258,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.225,
+          "hit": 60,
+          "read": 0,
+          "filter": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 68
+        }
+      ]
+    },
+    {
+      "variant": "lateral",
+      "seq": 12,
+      "executionTimeMs": 24.433,
+      "planningTimeMs": 6.554,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 265,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 23.746,
+          "hit": 265,
+          "read": 0
+        },
+        {
+          "node": "Nested Loop",
+          "loops": 1,
+          "rows": 30,
+          "time": 23.513,
+          "hit": 265,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Nested Loop",
+          "loops": 1,
+          "rows": 30,
+          "time": 6.68,
+          "hit": 115,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 5.023,
+          "hit": 55,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 1.568,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.164,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.099,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Memoize",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.05,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.044,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.03,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.015,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Memoize",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.544,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.538,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.525,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.503,
+          "hit": 150,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 30,
+          "rows": 70,
+          "time": 0.045,
+          "hit": 90,
+          "read": 0,
+          "filter": "(organization_id = ss.organization_id)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.404,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.201,
+          "hit": 60,
+          "read": 0,
+          "filter": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 68
+        }
+      ]
+    },
+    {
+      "variant": "preagg",
+      "seq": 13,
+      "executionTimeMs": 6.247,
+      "planningTimeMs": 5.639,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 62,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 5.667,
+          "hit": 62,
+          "read": 0
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 5.5,
+          "hit": 62,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Merge Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 5.136,
+          "hit": 61,
+          "read": 0,
+          "joinType": "Left",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Merge Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 4.47,
+          "hit": 56,
+          "read": 0,
+          "joinType": "Left",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 4.024,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 1,
+          "rows": 30,
+          "time": 0.344,
+          "hit": 2,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Incremental Sort",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.171,
+          "hit": 2,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.06,
+          "hit": 2,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (contractor_id IS NOT NULL) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 1,
+          "rows": 34,
+          "time": 0.61,
+          "hit": 5,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 69,
+          "time": 0.46,
+          "hit": 5,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.321,
+          "hit": 5,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.095,
+          "hit": 2,
+          "read": 0,
+          "filter": "((contractor_id IS NOT NULL) AND (organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.141,
+          "hit": 3,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 1,
+          "rows": 70,
+          "time": 0.076,
+          "hit": 3,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.139,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.09,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        }
+      ]
+    },
+    {
+      "variant": "lateral",
+      "seq": 14,
+      "executionTimeMs": 13.719,
+      "planningTimeMs": 6.674,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 265,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 13.114,
+          "hit": 265,
+          "read": 0
+        },
+        {
+          "node": "Nested Loop",
+          "loops": 1,
+          "rows": 30,
+          "time": 12.942,
+          "hit": 265,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Nested Loop",
+          "loops": 1,
+          "rows": 30,
+          "time": 3.289,
+          "hit": 115,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 1.881,
+          "hit": 55,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 1.551,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.158,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.093,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Memoize",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.041,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.035,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.025,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.014,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Memoize",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.312,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.308,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.26,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.244,
+          "hit": 150,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 30,
+          "rows": 70,
+          "time": 0.134,
+          "hit": 90,
+          "read": 0,
+          "filter": "(organization_id = ss.organization_id)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.061,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.036,
+          "hit": 60,
+          "read": 0,
+          "filter": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 68
+        }
+      ]
+    },
+    {
+      "variant": "current",
+      "seq": 15,
+      "executionTimeMs": 26.614,
+      "planningTimeMs": 7.08,
+      "rootRows": 30,
+      "rootSharedHitBlocks": 325,
+      "rootSharedReadBlocks": 0,
+      "planNodes": [
+        {
+          "node": "Sort",
+          "loops": 1,
+          "rows": 30,
+          "time": 26.051,
+          "hit": 325,
+          "read": 0
+        },
+        {
+          "node": "Hash Join",
+          "loops": 1,
+          "rows": 30,
+          "time": 25.854,
+          "hit": 325,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_score_snapshots",
+          "alias": "ss",
+          "loops": 1,
+          "rows": 30,
+          "time": 1.468,
+          "hit": 54,
+          "read": 0,
+          "indexCond": "((organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.152,
+          "hit": 1,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "contractors",
+          "alias": "c",
+          "loops": 1,
+          "rows": 38,
+          "time": 0.095,
+          "hit": 1,
+          "read": 0,
+          "filter": "(organization_id = '80b51c08-1993-4d7c-87ff-dd8698b8eea4'::uuid)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.03,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Index Only Scan",
+          "relation": "performance_drivers",
+          "alias": "d",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.021,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.042,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.031,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Index Scan",
+          "relation": "performance_drivers",
+          "alias": "d_1",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.009,
+          "hit": 60,
+          "read": 0,
+          "indexCond": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Aggregate",
+          "loops": 30,
+          "rows": 1,
+          "time": 0.709,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "SubPlan"
+        },
+        {
+          "node": "Sort",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.696,
+          "hit": 150,
+          "read": 0,
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Hash Join",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.676,
+          "hit": 150,
+          "read": 0,
+          "joinType": "Inner",
+          "parentRelationship": "Outer"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_units",
+          "alias": "eu",
+          "loops": 30,
+          "rows": 70,
+          "time": 0.221,
+          "hit": 90,
+          "read": 0,
+          "filter": "(organization_id = ss.organization_id)",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 0
+        },
+        {
+          "node": "Hash",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.201,
+          "hit": 60,
+          "read": 0,
+          "parentRelationship": "Inner"
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "equipment_assignments",
+          "alias": "ea",
+          "loops": 30,
+          "rows": 2,
+          "time": 0.171,
+          "hit": 60,
+          "read": 0,
+          "filter": "((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))",
+          "parentRelationship": "Outer",
+          "rowsRemoved": 68
+        }
+      ]
+    }
+  ]
+}

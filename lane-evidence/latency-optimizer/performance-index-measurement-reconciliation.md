@@ -57,7 +57,7 @@ The Q9 command-center snapshot-list plan is especially important because it cont
 Therefore:
 
 - Do not treat the exact-period command-center list as proof that the snapshot btree shape is failing.
-- The first command-center optimization should consolidate the three correlated subqueries at `app/(authenticated)/performance/page.tsx:86-90` into grouped joins/aggregates or a small per-contractor dimension projection.
+- The first command-center optimization should consolidate the three correlated subqueries at `app/(authenticated)/performance/page.tsx:86-90` into grouped joins/aggregates or a small per-contractor dimension projection. This hypothesis now has scratch comparative evidence in `performance-command-center-q9-rewrite-measurement-2026-12-18.md`: exact row-multiset hashes matched, while the preaggregated rewrite reduced median execution from 41.861ms to 8.889ms and root shared hits from 325 to 62 on the 30-row scratch slice.
 - Snapshot-index reshaping remains a valid hypothesis for latest-period, trend, movement, and rolling-window reads, but it is unproven until exact current plans show rows scanned/buffers materially above rows returned.
 
 ### 3.4 Command-center operational cost is not primarily an indexing proof either
