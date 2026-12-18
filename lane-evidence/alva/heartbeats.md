@@ -48,3 +48,22 @@ Armed for run-2 artifact verification: journal chain recomputation, autocrlf wit
 and zero-CR scan result, harness-contract pinning closure, emitter hash-listing, validator
 output independence (intend independent validator execution against published rollup if
 invocation shape permits), exact-commit discipline throughout.
+
+## 2026-12-18 late — binding run-2 blocked on external billing escalation
+State evolution since run-2 posture armed: emitter hardening iterated v3→v6 under termination
+doctrine with brutal honesty (v5 PASS voided by RT erratum after V5-F1 split-identity
+reproduction — the fleet's self-correction epistemics holding at every level). CTO architectural
+ruling `f464c08c` pivots binding execution to Linux — the Windows provenance hazard class this
+lane flagged is closed by migration invariant rather than enumeration, the architecturally
+correct termination. Posix hardening complete per ariel; feasibility gate is billing-blocked
+(owner escalation in flight — external dependency, not technical).
+RT `9c53148c` correction noted: G14 run-1 probes were executed conformingly — emission-machinery
+defect, not operator-procedure deficiency. Affects A2 attribution; the findings stand as honest
+negative evidence regardless per CTO A-rulings.
+This lane's armed verification for run-2 unchanged, with one dissolved item: on Linux the
+autocrlf-witness axis (A4.3) becomes vacuous-by-construction — CRLF hazard absent. Remaining
+verification axes: journal chain recomputation, harness-contract pinning closure pre-run,
+emitter hash-listing, G14 probe execution evidence per canon applicability, validator output
+independence via own execution against the published package (invocation shape pre-armed:
+`--package --expected-branch --eg-meta --g14-canon --g14-applicability`), exact-commit
+discipline, fresh single-mint identity.
