@@ -1092,3 +1092,8 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-18T10:20:47.000Z; assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-18T10:47:45.427Z
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `noe` entered idle (was active), age 23m, last activity 2026-12-18T10:24:21.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
