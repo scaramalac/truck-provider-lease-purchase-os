@@ -793,3 +793,6 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `security-reviewer` entered idle (was no-signal), age 1h 11m, last activity 2026-12-18T03:24:52.000Z; assignment: Security review/verdict relay
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-18T04:44:12.520Z
+- RESOLVED: `compliance` returned to active (was dead); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
