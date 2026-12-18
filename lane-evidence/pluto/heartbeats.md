@@ -106,3 +106,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T02:13Z gmr3-pin-producer-corroboration-review status=complete verdict=PASS-with-nonblocking-wording-note evidence=gmr3-pin-producer-corroboration-review-2026-12-18.md; exact producers verified, no material overclaim/generalization, consistent with restricted redesign specification.
 
 - 2026-12-18T02:17Z pin-restrictions-v3-status-amendment-assessment status=claim lane=pluto assignment=pin-v3-v4-status-amendment-recommendation artifact=lane-evidence/noe/pin-claim-restrictions-draft-v3-2026-12-18.md; claiming before execution per reviewer-claim canon.
+
+- 2026-12-18T02:24Z pin-restrictions-v3-status-amendment-assessment status=complete recommendation=no-v4-solely-for-settlement-status evidence=pin-restrictions-v3-status-amendment-assessment-2026-12-18.md; conservative language acceptable, batch v4/status rewrite at pin-time.
