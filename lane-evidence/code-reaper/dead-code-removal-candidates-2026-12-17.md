@@ -194,3 +194,56 @@ Machine artifacts:
 | `raw/cr-dc-006-validation.txt` | `0b4eca6ef569dcc875cf31dde1dc135b02d0b91211be0d6d5da7aef09e022dfa` |
 
 Boundary: package files are outside the hard-freeze's literal enumerated source directories, but this candidate is still staged only as a patch under the lane's stricter no-product-surface posture. No `npm install`, `npm ci`, typecheck, unit test, build, or runtime test was executed for this dependency-only candidate. Because the packages are unreferenced, source typechecking is not a meaningful validation of install-graph correctness; exact composed-tree review should decide whether lockfile-only evidence is sufficient or whether an authorized clean install replay is required.
+
+## Tranche 3 addendum — CR-DC-007 compiler-proven dead test bindings (2026-12-18T05:05Z)
+
+Primary-batch posture: Noe's `batch-assembly-runbook-v2-2026-12-18.md` expressly excludes dead-code removal from the primary batch. CR-DC-007 is therefore a **next-batch** staged candidate only. It is not landing authorization and must not be inserted into the current controlled composition.
+
+### Rank 7 — CR-DC-007: remove unused test import specifiers and one dead module-local UAT helper
+
+Patch: `cr-dc-007-remove-unused-test-imports-and-uat-helper.patch`  
+SHA-256: `417e058141e8146e22169d3e5b5b3b880ec86282ab39f6c9f89baae4bfc0262b`  
+Shape: 4 test files, 4 removals, no production-surface file touched
+
+Removes exactly the TS6133-proven dead bindings:
+
+- type-only `Browser` import specifier — `tests/e2e/settlement-escrow.spec.ts`
+- module-local unused `signInOwner` helper — `tests/e2e/uat.spec.ts`
+- unused `systemDb` import specifier — `tests/unit/recipient-resolution-cutover.test.ts`
+- unused `systemDb` import specifier — `tests/unit/rob-permission-resolvers-rls.test.ts`
+
+Safety boundary beyond compiler non-use:
+
+1. `type Browser` is type-only and erased at compile time; the same `@playwright/test` import statement retains runtime specifiers `expect` and `test`.
+2. Both `@/lib/db` import statements retain runtime-imported and used `withDbContext`, so removing the unused `systemDb` specifier does not remove either module edge.
+3. `signInOwner` is module-local, has zero lexical references in `tests/e2e/uat.spec.ts`, and its body never executes. Same-named helpers in other test modules are independent bindings.
+
+Validation actually executed in detached worktree at `ca62e137308f77c625a00182858d94fcb5d0054c`:
+
+| check | exact result |
+|---|---|
+| forward `git apply --check` over clean `git show HEAD` file bytes in isolated temp tree | OK |
+| reverse `git apply -R --check` in patched detached worktree | OK |
+| `git diff --check` | OK |
+| `node node_modules/typescript/bin/tsc --noEmit --pretty false` | exit 0, empty output |
+| focused ESLint over exactly the 4 patched files | exit 0, empty output |
+| diagnostic `tsc --noEmit --noUnusedLocals --pretty false` | exit 2; 28 residual diagnostics |
+| diagnostic set comparison against original 32-line baseline | exactly the 4 targeted diagnostics removed; 0 added |
+
+Machine artifacts:
+
+| artifact | sha256 |
+|---|---|
+| `raw/cr-dc-007-validation.txt` | `f6c52632ee97e908404a05d0f39bc17ced64f8883a57e3ce2c0107737b5691a7` |
+| `raw/cr-dc-007-tsc-normal.txt` (empty) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `raw/cr-dc-007-eslint.txt` (empty) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `raw/cr-dc-007-tsc-no-unused.txt` | `621277e9eca399c2d57cfc22726043a496d79e46e3ec501f0edb466d4f98e41a` |
+| `raw/cr-dc-007-no-unused-set-comparison.txt` | `6c90f7db7e40c7377cc5b4fb86d6e4487d4bf875f0c55f5d6b2670aa133533d7` |
+| `raw/cr-dc-007-postpatch-symbol-counts.txt` | `1437ed430370cd7ea43c5c4a8cd1312e6cbb76bf67562bf4b31c0e1875a5172a` |
+| `raw/cr-dc-007-runtime-graph-rationale.txt` | `a406fbae02cd77e4ef3bb4e95212e9bc7b92eb11cce0979ad0895b9a6d495216` |
+
+No unit, e2e, database-backed, build, or UAT test was executed for CR-DC-007. The validation claim is exactly the apply/reverse/diff-check/typecheck/focused-eslint/diagnostic-set evidence above. The detached verification worktree was reverse-cleaned after validation; `git diff --name-only | wc -l` was observed as 0.
+
+### Deferred despite zero references — explicit non-candidates
+
+`createContractorAction` and `eldGpsProjectionSurfaceFor` remain zero-reference exported surface, but Code Health's inventory adjudicates the former as governed runway requiring CTO/product wiring decision and the latter as active-runway dead-export pruning deferred until the fleet consumption graph stabilizes. Code Reaper therefore does **not** stage them. This avoids duplicating or overriding another lane's canonical disposition.

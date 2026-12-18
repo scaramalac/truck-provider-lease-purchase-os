@@ -1,0 +1,6 @@
+CR-DC-007 runtime-graph rationale, mechanically inspected on patched tree
+
+1. tests/e2e/settlement-escrow.spec.ts retains `import { expect, test, type Page } from '@playwright/test';`; removed `type Browser` was type-only and erased at compile time.
+2. tests/unit/recipient-resolution-cutover.test.ts retains runtime import `withDbContext` from `@/lib/db`; removing unused `systemDb` does not remove the module edge.
+3. tests/unit/rob-permission-resolvers-rls.test.ts retains runtime import `withDbContext` from `@/lib/db`; removing unused `systemDb` does not remove the module edge.
+4. `signInOwner` in tests/e2e/uat.spec.ts was a module-local function declaration with zero lexical references in that module (TS6133). Function body never executed; removal cannot alter control flow. Other same-named functions in unrelated test modules are independent module-local bindings.
