@@ -208,6 +208,20 @@ The equipment measurement changes the static gap interpretation: org/time indexe
 
 The review does not ratify the freeze violation, reopen product surfaces, or update corpus RLS counts for restored-away content.
 
+### 3.9 Performance calculation phase and observation-scan measurement
+
+`lane-evidence/latency-optimizer/performance-calculation-phase-instrumentation-2026-12-18.md` provides the first exact bounded calculation decomposition on the canonical-244 scratch substrate. For a rolling_90 target period under `lpos_runtime_system`, the insert run created 64 snapshots / 1,408 metric results; measured query time split into observation fetch 1,733.257ms (47.2%), metric-result inserts 1,568.507ms (42.7%), and snapshot inserts 306.427ms (8.3%). The no-op rerun was dominated by observation fetch (85.7% of measured query time).
+
+The scan factorial changes the performance-domain gap ordering:
+
+- direct-policy exact upper-only scan: 1,473.848ms / 17,916 root shared hits for 16,896 rows;
+- rolling_90 lower-bound with current join: 369.411ms / 4,575 hits for 4,224 rows;
+- lower-bound plus no-SQL-driver-join shape: 221.942ms / 4,539 hits;
+- scalar observation SELECT policy probe, lower-bound/no-join shape: 56.894ms / 316 hits;
+- scalar policy alone on the exact upper-only shape: 394.195ms / 1,030 hits.
+
+The existing observation btree was selected for the lower-bound shape, so the first gap is not proof of a missing replacement index. It is a combination of scan semantics (missing lower bound), join fan-out, and direct actor-policy evaluation. A range-first observation-index replacement remains a later consolidation experiment after the query rewrite and scalar-policy pilot are independently measured.
+
 ## 4. Highest-confidence gaps, ranked
 
 ### P0 — directly tied to the CTO-acknowledged `/settlements` hotspot

@@ -115,3 +115,17 @@ The companion documents are updated as follows:
 - Structural work: promoted to the first performance-domain experiment track because the only controlled scale evidence proves a 4.3× structural win.
 
 These corrections do not invalidate the static predicate/index matrix. They narrow how it should be used: as a map of candidate shapes to test, not as evidence that the planner is currently failing on every mismatched path.
+
+## 8. First exact calculation-phase decomposition
+
+`lane-evidence/latency-optimizer/performance-calculation-phase-instrumentation-2026-12-18.md` now satisfies the first part of items 1-2 for a bounded `rolling_90` point-in-time calculation, though not yet the full multi-period rolling_365 decomposition. On a canonical-244 scratch clone under `lpos_runtime_system`, the insert run for one target period produced 64 snapshots / 1,408 metric results in 3,970.983ms wall time. Measured query time split into observation fetch 1,733.257ms (47.2%), metric-result inserts 1,568.507ms (42.7%), and snapshot inserts 306.427ms (8.3%). The no-op rerun was dominated by observation fetch: 1,500.536ms of 1,750.570ms measured query time.
+
+The same artifact captures exact scan-shape evidence:
+
+- current direct-policy upper-only scan: 1,473.848ms / 17,916 root shared hits for 16,896 rows;
+- rolling_90 lower-bound with current join: 369.411ms / 4,575 hits for 4,224 rows;
+- lower-bound plus no-SQL-driver-join shape: 221.942ms / 4,539 hits;
+- scalar observation SELECT policy probe, same lower-bound/no-join shape: 56.894ms / 316 hits;
+- scalar policy alone on the exact current upper-only shape: 394.195ms / 1,030 hits versus 1,473.848ms / 17,916 direct.
+
+This narrows the ordering further: lower-bound scan semantics, driver-dimension join removal, and scalar actor-policy evaluation are now measured first-order variables. Cross-snapshot write batching remains necessary but should not be the sole first experiment for point-in-time calculation. A full-recompute instrumentation run and scalar write-policy probe remain open before final implementation ordering.
