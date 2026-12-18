@@ -140,3 +140,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T05:33Z security-rls-v2-actor-addendum-check status=complete verdict=actor-diagnostics-closed evidence=security-rls-v2-actor-identity-addendum-consistency-2026-12-18.md; narrow RLS evidence maximal short of independent/raw-transcript proof.
 
 - 2026-12-18T05:55Z batch-operation-manifest-draft status=complete verdict=machine-readable-draft-published evidence=batch-operation-manifest-draft-v1-2026-12-18.json+md; all artifact hashes mechanically verified, no assembly authorization.
+
+- 2026-12-18T06:05Z gmr3-exact-corpus-cost-risk status=complete verdict=conditionally-justified-under-explicit-restrictions evidence=gmr3-exact-corpus-implementation-cost-risk-assessment-2026-12-18.md; no v3 implementation or batch action.
