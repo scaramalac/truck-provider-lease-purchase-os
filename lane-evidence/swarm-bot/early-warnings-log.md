@@ -1456,3 +1456,12 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-18T15:13:58.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-18T15:39:57.858Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-18T15:17:55.000Z; assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-18T15:17:56.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-18T15:17:42.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-18T15:18:21.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-18T15:17:49.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-18T15:18:42.000Z; assignment: Independent wave verification; note stale heavy-green caveat
