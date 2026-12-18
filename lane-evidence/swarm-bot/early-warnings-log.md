@@ -1238,3 +1238,10 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-18T12:23:53.000Z; assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-18T12:50:06.324Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-18T12:28:01.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-18T12:29:01.000Z; assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-18T12:28:21.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
