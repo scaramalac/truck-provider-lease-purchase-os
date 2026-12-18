@@ -1,0 +1,9 @@
+beginUatRun preflight FAILED - refusing to proceed:
+ - UAT_RC_SHA 0123456789abcdef0123456789abcdef01234567 != HEAD d10abec5792826a5003070551bd8b48d52cc5f70
+ - working tree is not clean - RC evidence requires exact committed state
+ - .next/BUILD_ID missing - no build provenance
+ - compositional db name runtag 'cccc2222dddd' does not derive from UAT_RUN_ID (expected 'aaaa1111bbbb') — database identity and execution identity are not the same run
+ - synthetic canary query failed: spawnSync psql ENOENT
+ - organization canary failed: spawnSync psql ENOENT
+ - migration manifest verification failed: spawnSync psql ENOENT
+ - request-server attestation unreadable/invalid: ENOENT: no such file or directory, open 'C:\Users\scara\lane-work\arman\.deployment-attestation\request-server-environment.json'
