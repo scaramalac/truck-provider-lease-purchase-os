@@ -26,34 +26,83 @@ import {
   validateRcG24Rollup,
   type ArtifactProbe
 } from '../lib/rc-g24-uat-rollup';
+import { deriveG14Applicability } from '../lib/rc-g24-g14-applicability';
 
 interface Args {
   packageDir: string;
   outPath: string | null;
   expectedBranch: string;
+  egMetaPath: string;
+  g14CanonPath: string;
+  g14ApplicabilityPath: string;
 }
 
 function parseArgs(argv: string[]): Args {
-  const args: { packageDir?: string; outPath?: string; expectedBranch?: string } = {};
+  const args: { packageDir?: string; outPath?: string; expectedBranch?: string; egMetaPath?: string; g14CanonPath?: string; g14ApplicabilityPath?: string } = {};
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     const value = argv[index + 1];
     if (arg === '--package' && value) { args.packageDir = value; index += 1; }
     else if (arg === '--out' && value) { args.outPath = value; index += 1; }
     else if (arg === '--expected-branch' && value) { args.expectedBranch = value; index += 1; }
+    else if (arg === '--eg-meta' && value) { args.egMetaPath = value; index += 1; }
+    else if (arg === '--g14-canon' && value) { args.g14CanonPath = value; index += 1; }
+    else if (arg === '--g14-applicability' && value) { args.g14ApplicabilityPath = value; index += 1; }
   }
-  if (!args.packageDir || !args.expectedBranch) {
-    // BRANCH-AUTH-2: the authoritative release ref is a required external
-    // input — the operator-supplied branch inside the package can never
-    // prove itself, and validating without the external reference is circular.
-    console.error('usage: --package <freeze-package-dir> --expected-branch <authoritative-release-ref> [--out <validation-output-path>]');
+  // RT-G24V-01 repair: the G14 applicability input is NON-OPTIONAL. The
+  // pre-repair defect was a dead control — applicability was only ever
+  // injected in tests. Validation without the applicability input is
+  // non-evidence for the g14_cross_reference control and fails closed.
+  if (!args.packageDir || !args.expectedBranch || !args.egMetaPath || !args.g14CanonPath || !args.g14ApplicabilityPath) {
+    console.error('usage: --package <freeze-package-dir> --expected-branch <authoritative-release-ref> --eg-meta <canonical-eg-meta.json> --g14-canon <g14-effect-class-canon.json> --g14-applicability <g14-applicability.json> [--out <validation-output-path>]');
     process.exit(2);
   }
   return {
     packageDir: args.packageDir,
     outPath: args.outPath ?? null,
-    expectedBranch: args.expectedBranch
+    expectedBranch: args.expectedBranch,
+    egMetaPath: args.egMetaPath,
+    g14CanonPath: args.g14CanonPath,
+    g14ApplicabilityPath: args.g14ApplicabilityPath
   };
+}
+
+// RT-G24V-01 repair: load and validate the applicability input fail-closed.
+// The artifact is never trusted as-authored — the validator RE-DERIVES it
+// from the canonical eg-meta bytes and the effect-class canon, and requires
+// byte-exact equality with the committed artifact. Absent, malformed, stale,
+// hash-mismatched, or inconsistent input refuses validation entirely.
+function loadG14Applicability(args: Args): Set<string> {
+  const fail = (reason: string): never => {
+    console.error(`g14 applicability input refuses validation: ${reason}`);
+    process.exit(2);
+  };
+  if (!existsSync(args.egMetaPath)) fail(`eg-meta canon absent at ${args.egMetaPath}`);
+  if (!existsSync(args.g14CanonPath)) fail(`effect-class canon absent at ${args.g14CanonPath}`);
+  if (!existsSync(args.g14ApplicabilityPath)) fail(`applicability artifact absent at ${args.g14ApplicabilityPath}`);
+  const egMetaBytes = readFileSync(args.egMetaPath);
+  const canonBytes = readFileSync(args.g14CanonPath);
+  const artifactBytes = readFileSync(args.g14ApplicabilityPath);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(artifactBytes.toString('utf8'));
+  } catch {
+    fail('applicability artifact is not parseable JSON — malformed input');
+  }
+  if ((parsed as { schema?: unknown }).schema !== 'g14-applicability/v1') {
+    fail('applicability artifact schema is not g14-applicability/v1');
+  }
+  const { artifact: rederived, errors } = deriveG14Applicability({ egMetaBytes, canonBytes });
+  if (errors.length > 0) {
+    fail(`canon/eg-meta inconsistency — derivation fails closed: ${errors.join('; ')}`);
+  }
+  const canonicalBytes = `${JSON.stringify(rederived, null, 2)}
+`;
+  if (artifactBytes.toString('utf8') !== canonicalBytes) {
+    fail('applicability artifact is not byte-exact with a fresh derivation from the canonical eg-meta/canon bytes — stale, drifted, or substituted input');
+  }
+  const ids = (rederived.g14ApplicableScriptIds as string[] | undefined) ?? [];
+  return new Set(ids);
 }
 
 function sha256File(filePath: string): string {
@@ -95,8 +144,9 @@ function main(): void {
     process.exit(2);
   }
 
+  const g14ApplicableScriptIds = loadG14Applicability(args);
   const probe = filesystemProbe(args.packageDir);
-  const result = validateRcG24Rollup(rollup, probe, { expectedBranch: args.expectedBranch });
+  const result = validateRcG24Rollup(rollup, probe, { expectedBranch: args.expectedBranch, g14ApplicableScriptIds });
 
   // Validator self-provenance: implementation file hashes pinned in the
   // validation artifact so the validating code itself is hash-bound.
@@ -120,6 +170,16 @@ function main(): void {
     findings: result.findings,
     artifactsRecomputed: result.artifactsRecomputed,
     validatorSelfProvenance: selfProvenance,
+    g14ApplicabilityProvenance: {
+      egMetaPath: args.egMetaPath,
+      egMetaSha256: sha256File(args.egMetaPath),
+      canonPath: args.g14CanonPath,
+      canonSha256: sha256File(args.g14CanonPath),
+      applicabilityPath: args.g14ApplicabilityPath,
+      applicabilitySha256: sha256File(args.g14ApplicabilityPath),
+      applicableScriptCount: g14ApplicableScriptIds.size,
+      rederivationByteExactVerified: true
+    },
     rollupSha256: createHash('sha256').update(readFileSync(rollupPath)).digest('hex')
   };
 

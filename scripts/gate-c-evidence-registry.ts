@@ -1198,7 +1198,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     id: "scan-032",
     file: "tests/e2e/settlement-escrow.spec.ts",
     line: 97,
-    sqlSha256: "f2d4187831965cbd2920e452a4a52d2e937e0a46350fa99b8938ae86898ac1e7",
+    sqlSha256: "112f1ec5f79feee386b932553e8b084c64ab09dc80e2a34d4f431d8ce1b51714",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
     operation: "select",
@@ -1215,7 +1215,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     id: "scan-033",
     file: "tests/e2e/settlement-escrow.spec.ts",
     line: 117,
-    sqlSha256: "53a57bf8d12def77a9e0b810f9cb67e173ad4109ae2d08059af6598d1e1eccb7",
+    sqlSha256: "0118bb291370f9a543a4a8a35ab438f28e31318f91d3002c54b5f0d88c209923",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
     operation: "select",
@@ -1470,7 +1470,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     id: "scan-051",
     file: "tests/unit/auth-security.test.ts",
     line: 84,
-    sqlSha256: "af5cc30afba79049bf909d90b27512516c155754cf320a474fcc2f1526139cba",
+    sqlSha256: "0b5a105727f7ccf94ccd50eb89adae11d6b04c8a5f2a71e8b1a05f99fa18ecd6",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
     operation: "select",
@@ -1487,7 +1487,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     id: "scan-052",
     file: "tests/unit/auth-security.test.ts",
     line: 113,
-    sqlSha256: "af5cc30afba79049bf909d90b27512516c155754cf320a474fcc2f1526139cba",
+    sqlSha256: "0b5a105727f7ccf94ccd50eb89adae11d6b04c8a5f2a71e8b1a05f99fa18ecd6",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
     operation: "select",
@@ -1759,7 +1759,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     id: "scan-068",
     file: "tests/unit/helpers.ts",
     line: 20,
-    sqlSha256: "53a57bf8d12def77a9e0b810f9cb67e173ad4109ae2d08059af6598d1e1eccb7",
+    sqlSha256: "0118bb291370f9a543a4a8a35ab438f28e31318f91d3002c54b5f0d88c209923",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
     operation: "select",
@@ -2578,7 +2578,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     id: "scan-116",
     file: "scripts/seed.ts",
     line: 105,
-    sqlSha256: "2892529a0a640734cfbd3c77f041ccbad38b5c384d54de2029d38ea11bd1b325",
+    sqlSha256: "bf6a4a5603c244219adb241b86624b7170fc826a1010f18f83f5c817ac031aba",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
     operation: "insert",
@@ -3766,7 +3766,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     id: "scan-182",
     file: "tests/e2e/uat.spec.ts",
     line: 79,
-    sqlSha256: "19578f0b3108675aa13deff4a93ed024ae4e0794f67c9a99084b02d6effa6731",
+    sqlSha256: "f3dd9abcf8e1b2778fba28f6065f69584e93cca55841bcbc57f84cf5e3c08b75",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
     operation: "insert",
@@ -5224,7 +5224,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     id: "scan-263",
     file: "scripts/runtime-conformance-harness.ts",
     line: 128,
-    sqlSha256: "1e27d0ea4c8b0e78ac3926cff61c2cfc778ad82f29c85b7219a64f132575475a",
+    sqlSha256: "5aa00c23df2770172e4898023adb711c96cc49b99eb8021948a0b68e3e81db4c",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
     operation: "select",
@@ -5841,7 +5841,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     id: "scan-298",
     file: "tests/e2e/contractor-portal.spec.ts",
     line: 43,
-    sqlSha256: "53a57bf8d12def77a9e0b810f9cb67e173ad4109ae2d08059af6598d1e1eccb7",
+    sqlSha256: "0118bb291370f9a543a4a8a35ab438f28e31318f91d3002c54b5f0d88c209923",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
     operation: "select",
@@ -7040,7 +7040,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     classification: "scan-control",
     disposition: "registered-fixture-arrangement-access",
     owner: "Arsen 0248 catch-binding probe lane",
-    justification: "Exact arrangement-plane insert on users is statically pinned (resolution=static, interpolated=false), physically inside the non-production migrationFixtureDb evidence lane, targets fixture-scoped auth-arrangement objects only, and touches no governance control-plane table; the row arranges the synthetic session users whose cross-account same-key escrow interest payments are raced against the posting_batches_source_unique backstop. Mirrors scan-327 verbatim (identical SQL hash) under the SECURITY-REVIEWER mass-registration binding rule pending spot-adjudication.",
+    justification: "Exact arrangement-plane insert on users — an identity control-plane table — is statically pinned (resolution=static, interpolated=false) and physically inside the non-production migration-owner fixture evidence lane. Control-plane arrangement access is admissible here because: the rows are synthetic fixture auth-arrangement state (email domain example.invalid, no real identity), the access is arrangement-plane only and arranges no behavior evidence — the test's verdicts derive from governed concurrent escrow posting behavior over the arranged state, never from the arrangement writes themselves; and the migration-owner fixture lane is physically isolated from production data. The rows arrange the synthetic session users whose cross-account same-key escrow interest payments are raced against the posting_batches_source_unique backstop. Registered pending security-reviewer spot-adjudication.",
     dataClassification: "fixture/bootstrap arrangement",
     removalCondition: "Remove if this exact tests/unit/escrow-posting-batch-source-unique-binding.test.ts arrangement access is remediated behind a governed interface or security revokes the arrangement registration.",
     approvalSource: "SECURITY-REVIEWER mass-registration doctrine binding adjudication 2026-12-14; COORDINATOR arrangement-registration production directive 2026-12-14; pending security-reviewer spot-adjudication",
@@ -7058,7 +7058,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     classification: "scan-control",
     disposition: "registered-fixture-arrangement-access",
     owner: "Arsen 0248 catch-binding probe lane",
-    justification: "Exact arrangement-plane insert on auth_sessions is statically pinned (resolution=static, interpolated=false), physically inside the non-production migrationFixtureDb evidence lane, targets fixture-scoped auth-arrangement objects only, and touches no governance control-plane table; the row arranges the synthetic session tokens under which concurrent action submissions authenticate. Mirrors scan-328 verbatim (identical SQL hash) under the SECURITY-REVIEWER mass-registration binding rule pending spot-adjudication.",
+    justification: "Exact arrangement-plane insert on auth_sessions — an authentication control-plane table — is statically pinned (resolution=static, interpolated=false) and physically inside the non-production migration-owner fixture evidence lane. Control-plane arrangement access is admissible here because: the rows are synthetic fixture session state (random local token hashes for example.invalid users, no real credential or production session), the access is arrangement-plane only and arranges no behavior evidence — the test's verdicts derive from governed concurrent action behavior over the arranged state, never from the arrangement writes themselves; and the migration-owner fixture lane is physically isolated from production data. The rows arrange the synthetic session tokens under which concurrent action submissions authenticate. Registered pending security-reviewer spot-adjudication.",
     dataClassification: "fixture/bootstrap arrangement",
     removalCondition: "Remove if this exact tests/unit/escrow-posting-batch-source-unique-binding.test.ts arrangement access is remediated behind a governed interface or security revokes the arrangement registration.",
     approvalSource: "SECURITY-REVIEWER mass-registration doctrine binding adjudication 2026-12-14; COORDINATOR arrangement-registration production directive 2026-12-14; pending security-reviewer spot-adjudication",
@@ -7148,7 +7148,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     classification: "scan-control",
     disposition: "registered-fixture-arrangement-access",
     owner: "Arsen Gate-C hygiene (METRIC-EDGE-1 pinning test 177121a2 landed unregistered)",
-    justification: "Exact arrangement-plane insert on users is statically pinned (resolution=static, interpolated=false), physically inside the non-production migration-owner fixture evidence lane, targets fixture-scoped bootstrap objects only, and touches no governance control-plane table; the row arranges the synthetic owner user within the fixture organization whose trailing-window synthesis contract is pinned by the METRIC-EDGE-1 adjudication test. Mirrors scan-365 registration shape under the SECURITY-REVIEWER mass-registration binding rule pending spot-adjudication.",
+    justification: "Exact arrangement-plane insert on users — an identity control-plane table — is statically pinned (resolution=static, interpolated=false) and physically inside the non-production migration-owner fixture evidence lane. Control-plane arrangement access is admissible here because: the row is synthetic fixture bootstrap state (email domain example.invalid, password_hash literal 'x', no real identity), the access is arrangement-plane only and arranges no behavior evidence — the test's verdicts derive from governed computation over the arranged state, never from the arrangement write itself; and the migration-owner fixture lane is physically isolated from production data. The row arranges the synthetic owner user within the fixture organization whose trailing-window synthesis contract is pinned by the METRIC-EDGE-1 adjudication test. Registered pending security-reviewer spot-adjudication.",
     dataClassification: "fixture/bootstrap arrangement",
     removalCondition: "Remove if this exact tests/unit/performance-trailing-window-contract.test.ts arrangement access is remediated behind a governed interface or security revokes the arrangement registration.",
     approvalSource: "SECURITY-REVIEWER mass-registration doctrine binding adjudication 2026-12-14; COORDINATOR arrangement-registration production directive 2026-12-14; pending security-reviewer spot-adjudication",
@@ -7199,4 +7199,32 @@ export function validateGateCRegistry(registry: GateCRegistryEntry[] = gateCScan
   if (ineligible.length) {
     throw new Error(`Gate-C registry validation failed: migrationDb conformance-oracle registrations are select-only and non-select oracle-lane access is ineligible for registration: ${ineligible.map((entry) => entry.id).join(', ')}`);
   }
+
+  const failures: string[] = [];
+  const seenIds = new Set<string>();
+  const duplicateIds = new Set<string>();
+  for (const entry of registry) {
+    if (seenIds.has(entry.id)) duplicateIds.add(entry.id);
+    seenIds.add(entry.id);
+  }
+  if (duplicateIds.size) failures.push(`registry ids must be unique: ${[...duplicateIds].sort().join(', ')}`);
+
+  const malformedHashes = registry.filter((entry) => !/^[0-9a-f]{64}$/.test(entry.sqlSha256)).map((entry) => entry.id);
+  if (malformedHashes.length) failures.push(`registry SQL/callback hashes must be lowercase sha256 hex: ${malformedHashes.join(', ')}`);
+
+  const malformedCallbacks = registry.filter((entry) => entry.operation === 'fixture-callback' && (entry.wrapper !== 'migrationFixtureDb' || entry.targetTables.length > 0)).map((entry) => entry.id);
+  if (malformedCallbacks.length) failures.push(`fixture-callback registrations must use migrationFixtureDb with no target tables: ${malformedCallbacks.join(', ')}`);
+
+  const identityGroups = new Map<string, GateCRegistryEntry[]>();
+  for (const entry of registry) {
+    const key = JSON.stringify([entry.file, entry.sqlSha256, entry.wrapper, entry.operation, [...entry.targetTables].sort()]);
+    identityGroups.set(key, [...(identityGroups.get(key) ?? []), entry]);
+  }
+  const semanticallyAmbiguous = [...identityGroups.values()]
+    .filter((entries) => entries.length > 1)
+    .filter((entries) => new Set(entries.map((entry) => JSON.stringify([entry.presence, entry.classification, entry.disposition]))).size > 1)
+    .map((entries) => entries.map((entry) => entry.id).join('|'));
+  if (semanticallyAmbiguous.length) failures.push(`hash-only duplicate registrations must not carry conflicting presence/classification/disposition semantics: ${semanticallyAmbiguous.join(', ')}`);
+
+  if (failures.length) throw new Error(`Gate-C registry validation failed:\n- ${failures.join('\n- ')}`);
 }

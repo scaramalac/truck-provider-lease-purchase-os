@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { analyzeMigrationFilenames } from '@/lib/migration-hazards';
-import { buildMigrationManifest, compareMigrationManifestEntries } from '@/lib/migration-manifest';
+import { buildMigrationManifest, canonicalizeMigrationSql, compareMigrationManifestEntries } from '@/lib/migration-manifest';
 import { parseCsv, validatePhase12Traceability } from '@/lib/phase12-traceability';
 import { assessApplicationRouteCoverage, inventoryApplicationRoutes, routePathFromAppFile } from '@/lib/route-inventory';
 import { scanPublicArtifactText } from '@/lib/public-artifact-scan';
@@ -77,6 +77,8 @@ describe('Phase 12 consolidated requirements traceability', () => {
     expect(ci).toContain('npm run test:runtime-conformance-scratch');
     expect(ci).toContain('npm run scan:gate-c -- --implementation-commit "$GATE_C_IMPLEMENTATION_COMMIT" --out .gate-c-evidence/gate-c-report.json');
     expect(ci).toContain('npm run validate:gate-c-scan');
+    expect(ci).toContain('npm run validate:migration-list');
+    expect(ci.indexOf('node scripts/sync-migration-list.mjs --manifest .release-evidence/migration-list-sync-manifest.json')).toBeGreaterThan(ci.indexOf('npm run validate:migration-list'));
     expect(ci).toContain('node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100');
     expect(ci).toContain('npm run test:frontend-performance');
     const plan = readFileSync('docs/phase12-rc-validation-plan.md', 'utf8');
@@ -93,6 +95,7 @@ describe('Phase 12 consolidated requirements traceability', () => {
       'runtime-conformance-negative-control.json',
       'gate-c-report.json',
       'gate-c-summary.json',
+      'migration-list-sync-manifest.json',
       'frontend-performance.json'
     ]) {
       expect(source).toContain(`'${artifactName}'`);
@@ -173,6 +176,30 @@ describe('Phase 12 consolidated requirements traceability', () => {
     expect(first).toEqual(second);
     expect(first.canonicalSha256).toMatch(/^[a-f0-9]{64}$/);
     expect(buildMigrationManifest(files, 'def456').canonicalSha256).not.toBe(first.canonicalSha256);
+  });
+
+  it('canonicalizes CRLF migration SQL before manifest hashing', () => {
+    const lines = ['select 1;', 'select 2;'];
+    const lfFiles = [
+      { filename: '0002_second.sql', contents: 'select 2;' },
+      { filename: '0001_foundation.sql', contents: lines.join('\n') }
+    ];
+    const crlfFiles = [
+      { filename: '0002_second.sql', contents: 'select 2;' },
+      { filename: '0001_foundation.sql', contents: lines.join('\r\n') }
+    ];
+    expect(buildMigrationManifest(crlfFiles, 'abc123')).toEqual(buildMigrationManifest(lfFiles, 'abc123'));
+  });
+
+  it('refuses lone-CR and mixed-ending migration SQL in manifest hashing', () => {
+    const refused = [
+      'select 1;\rselect 2;',
+      'select 1;\nselect 2;\r\nselect 3;'
+    ];
+    for (const sql of refused) {
+      expect(() => canonicalizeMigrationSql(sql)).toThrow(/lone-CR or mixed LF\/CRLF content is refused/);
+      expect(() => buildMigrationManifest([{ filename: '0001_foundation.sql', contents: sql }], 'abc123')).toThrow(/lone-CR or mixed LF\/CRLF content is refused/);
+    }
   });
 
   it('detects missing, unexpected and hash-mismatched applied migrations', () => {

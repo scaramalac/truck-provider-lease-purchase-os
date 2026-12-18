@@ -125,7 +125,7 @@ type FixtureState = {
 
 async function arrangeFixtures(db: ClientBase, proof: string): Promise<FixtureState> {
   const organizationId = (await db.query<{ value: string }>(`select id::text value from public.organizations where legal_name='Truck Provider LLC' and organization_type='carrier' and status='active' order by created_at asc limit 1`)).rows[0]?.value;
-  const managementUserId = (await db.query<{ value: string }>(`select id::text value from public.users where email='info@truckprovider.com' limit 1`)).rows[0]?.value;
+  const managementUserId = (await db.query<{ value: string }>(`select id::text value from public.users where email='synthetic.owner@example.invalid' limit 1`)).rows[0]?.value;
   const contractorUserId = (await db.query<{ value: string }>(`select id::text value from public.users where email='synthetic.contractor1@example.invalid' and status='active' limit 1`)).rows[0]?.value;
   if (!organizationId || !managementUserId || !contractorUserId) {
     throw new Error('scratch database lacks required seeded organization/management/contractor user fixtures');

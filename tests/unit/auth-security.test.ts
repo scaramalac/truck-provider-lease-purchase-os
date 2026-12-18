@@ -81,7 +81,7 @@ describe('authentication and authorization controls', () => {
 
   it('uses only an explicitly selected active organization membership for session context', async () => {
     const userId = await migrationFixtureDb(async (db) => {
-      const user = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com'`);
+      const user = await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid'`);
       const secondOrg = await db.query<{ id: string }>(`insert into organizations(legal_name,organization_type) values('Synthetic Second Organization','equipment_lessor') on conflict do nothing returning id`);
       let secondOrgId = secondOrg.rows[0]?.id;
       if (!secondOrgId) {
@@ -110,7 +110,7 @@ describe('authentication and authorization controls', () => {
 
   it('scopes contractor portal identity to the selected organization', async () => {
     const result = await migrationFixtureDb(async (db) => {
-      const user = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com'`);
+      const user = await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid'`);
       const secondOrgId = (await db.query<{ id: string }>(`select id from organizations where legal_name='Synthetic Second Organization'`)).rows[0]!.id;
       const primaryOrgId = (await db.query<{ organization_id: string }>(
         `select organization_id from organization_memberships where user_id=$1 and membership_status='active' order by created_at asc, organization_id asc limit 1`, [user.rows[0]!.id]

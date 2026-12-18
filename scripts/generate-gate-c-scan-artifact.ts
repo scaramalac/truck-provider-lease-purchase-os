@@ -160,7 +160,8 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
     zero_count_scan_properties: {
       all_eight_target_tables_configured: gateCTargetTables.length === 8,
       oracle_exemption_narrowed_to_physical_migrationDb_conformance_suite: true,
-      exemption_drift_invalidation_exact_file_line_sql_wrapper_table_operation: true,
+      exemption_identity_hash_file_sql_wrapper_table_operation_cardinality: true,
+      exemption_line_drift_tolerance_hash_only: true,
       sql_shape_coverage_fail_closed: sqlShapeCoverageControls.length >= 4 && sqlShapeCoverageControls.every((control) => control.detected),
       sql_shape_coverage_positive_controls: sqlShapeCoverageControls.map((control) => ({ id: control.id, detected: control.detected })),
       positive_controls_required_in_same_artifact: true

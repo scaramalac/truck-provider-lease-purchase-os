@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Pool, type PoolClient } from 'pg';
+import { canonicalizeMigrationSql } from '@/lib/migration-manifest';
 import { requireMigrationDatabaseUrl } from './migration-database-url';
 
 export { requireMigrationDatabaseUrl } from './migration-database-url';
@@ -147,7 +148,7 @@ async function validateAppliedMigrations(client: PoolClient, migrationDir: strin
       continue;
     }
 
-    const sql = fs.readFileSync(path.join(migrationDir, migration.filename), 'utf8');
+    const sql = canonicalizeMigrationSql(fs.readFileSync(path.join(migrationDir, migration.filename), 'utf8'));
     if (sha256(sql) !== migration.sha256) {
       errors.push(`${migration.filename} is recorded as applied with a different SHA-256 hash; applied migrations are immutable`);
     }
@@ -184,7 +185,7 @@ async function executeMigrationPlan(client: PoolClient, migrationDir: string, pl
   const applied: string[] = [];
 
   for (const migration of pending) {
-    const sql = fs.readFileSync(path.join(migrationDir, migration.filename), 'utf8');
+    const sql = canonicalizeMigrationSql(fs.readFileSync(path.join(migrationDir, migration.filename), 'utf8'));
     console.log(`applying ${migration.filename}`);
     await client.query(sql);
     await client.query('insert into schema_migrations(filename,sha256) values($1,$2)', [migration.filename, sha256(sql)]);

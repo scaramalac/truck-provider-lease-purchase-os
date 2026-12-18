@@ -6,7 +6,7 @@ import { migrationFixtureDb } from './fixture-db';
 import { encryptSecret } from '../lib/crypto';
 import { generateTotpCode } from '../lib/mfa';
 
-const ownerEmail = 'info@truckprovider.com';
+const ownerEmail = 'synthetic.owner@example.invalid';
 const password = process.env.E2E_OWNER_PASSWORD ?? process.env.SEED_OWNER_PASSWORD;
 if (!password) throw new Error('E2E_OWNER_PASSWORD or SEED_OWNER_PASSWORD is required');
 

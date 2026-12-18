@@ -24,7 +24,7 @@ function basePayload(overrides: Partial<ContractTransactionPayload> = {}): Contr
     contractorStatus: 'active',
     carrierLegalName: 'Truck Provider LLC',
     carrierAddress: '601 N East St, Gardner, IL 60424',
-    carrierEmail: 'info@truckprovider.com',
+    carrierEmail: 'synthetic.owner@example.invalid',
     carrierUsdot: 'SYNTHETIC-USDOT-000',
     carrierMc: 'SYNTHETIC-MC-000',
     lessorLegalName: 'Synthetic Independent Equipment Lessor LLC',

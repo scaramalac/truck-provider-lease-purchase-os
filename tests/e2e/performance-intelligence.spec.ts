@@ -56,7 +56,7 @@ async function expectNoHorizontalOverflow(page: Page) {
 }
 
 test('management performance command center, immutable scorecard, policy workspace and design reference render', async ({ page }) => {
-  await signIn(page, 'info@truckprovider.com', /dashboard/);
+  await signIn(page, 'synthetic.owner@example.invalid', /dashboard/);
   await page.goto('/performance');
   await expect(page.getByRole('heading', { name: 'Performance Intelligence' })).toBeVisible();
   await expect(page.getByText(/not an FMCSA, CSA, SMS, insurance or government rating/i)).toBeVisible();

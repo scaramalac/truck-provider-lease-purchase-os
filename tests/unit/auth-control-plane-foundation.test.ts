@@ -537,6 +537,7 @@ describe("migration 0225 auth control-plane foundation", () => {
 
           await client.query(
             `insert into users(email,full_name,status) values($1,'Production Operations Owner','active')`,
+            // synthetic-email-negative-control: production-shaped domain intentionally verifies auth isolation passes only outside example.invalid.
             [`production-owner-${unique}@example.com`],
           );
           positivePassed = (await probeIsolation()) === null;
@@ -553,6 +554,7 @@ describe("migration 0225 auth control-plane foundation", () => {
 
           await client.query(
             `insert into users(email,full_name,status) values($1,'synthetic operations owner','active')`,
+            // synthetic-email-negative-control: synthetic full_name on a production-shaped domain intentionally verifies the independent name rejection channel.
             [`synthetic-name-${unique}@example.com`],
           );
           syntheticNameFailure = await probeIsolation();

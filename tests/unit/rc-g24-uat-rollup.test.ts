@@ -244,9 +244,28 @@ function buildValidFixture(): FixturePackage {
     }
   }
 
+  // RT-G24V-01 repair consistency: the production CLI now non-optionally
+  // injects canon-derived applicability, so the valid fixture must carry the
+  // g14_cross_reference assertion on every canon-applicable execution gate —
+  // loaded from the committed deterministic artifact, never hand-maintained.
+  const applicabilityArtifact = JSON.parse(
+    readFileSync(path.join(__dirname, '..', 'fixtures', 'certification', 'g14-applicability.json'), 'utf8')
+  ) as { g14ApplicableScriptIds: string[] };
+  const g14Applicable = new Set(applicabilityArtifact.g14ApplicableScriptIds);
   const scriptRecords = EXPECTED_SCRIPT_IDS.map((scriptId) => {
     const family = scriptId.startsWith('UAT-') ? 'global' as const : 'execution_gate' as const;
-    return scriptRecordFixture(scriptId, family, scriptEvidenceRef);
+    const record = scriptRecordFixture(scriptId, family, scriptEvidenceRef);
+    if (family === 'execution_gate' && g14Applicable.has(scriptId)) {
+      (record.assertions as Array<Record<string, unknown>>).push({
+        key: 'g14_cross_reference',
+        comparator: 'contains',
+        expected: 'UAT-G14',
+        observed: `cross-references UAT-G14 consequential mutation probe for ${scriptId}`,
+        pass: true,
+        evidenceRef: null
+      });
+    }
+    return record;
   });
 
   const rollup: Record<string, unknown> = {
@@ -269,7 +288,7 @@ function buildValidFixture(): FixturePackage {
     },
     database: {
       hostClass: 'loopback',
-      dbName: `lease_purchase_os_rc_${FREEZE_SHA.slice(0, 8)}`,
+      dbName: `lease_purchase_os_rc_${FREEZE_SHA.slice(0, 8)}_${RUN_ID.replace(/-/g, '').slice(0, 12)}`,
       freshDisposable: true,
       priorLifecycle: 'created_for_this_run',
       provisioning: {
@@ -526,6 +545,32 @@ describe('rc-g24 rollup validation — non-vacuity controls', () => {
     const result = validate(mutated);
     expect(result.verdict).toBe('fail');
     expect(result.findings.some((finding) => finding.family === 'R24-DB' && finding.detail.includes('lease_purchase_os_atlas'))).toBe(true);
+  });
+
+  it('control 5b: compositional database names are accepted only when pin and runtag match the exact rollup identity', () => {
+    const fixture = buildValidFixture();
+    expect(validate(fixture).findings.filter((finding) => finding.family === 'R24-DB')).toEqual([]);
+
+    const wrongRuntag = mutate(fixture, (rollup) => {
+      (rollup.database as Record<string, unknown>).dbName = `lease_purchase_os_rc_${FREEZE_SHA.slice(0, 8)}_ccccccccdddd`;
+    });
+    const wrongRuntagResult = validate(wrongRuntag);
+    expect(wrongRuntagResult.verdict).toBe('fail');
+    expect(wrongRuntagResult.findings.some((finding) => finding.family === 'R24-DB' && finding.detail.includes('runtag'))).toBe(true);
+
+    const wrongPin = mutate(fixture, (rollup) => {
+      (rollup.database as Record<string, unknown>).dbName = `lease_purchase_os_rc_bbbbbbbb_${RUN_ID.replace(/-/g, '').slice(0, 12)}`;
+    });
+    const wrongPinResult = validate(wrongPin);
+    expect(wrongPinResult.verdict).toBe('fail');
+    expect(wrongPinResult.findings.some((finding) => finding.family === 'R24-DB' && finding.detail.includes('pin component'))).toBe(true);
+
+    const legacy = mutate(fixture, (rollup) => {
+      (rollup.database as Record<string, unknown>).dbName = `lease_purchase_os_rc_${FREEZE_SHA.slice(0, 8)}`;
+    });
+    const legacyResult = validate(legacy);
+    expect(legacyResult.verdict).toBe('fail');
+    expect(legacyResult.findings.some((finding) => finding.family === 'R24-DB' && finding.detail.includes('exactly lease_purchase_os_rc_<pin8>_<runtag12>'))).toBe(true);
   });
 
   it('control 6: migration evidence without full manifest equality fails', () => {
@@ -1057,26 +1102,24 @@ describe('rc-g24 rollup validation — artifact integrity', () => {
   });
 
   it('the g14 cross-reference is required on canon-applicable gates when applicability is injected', () => {
+    // Post-RT-G24V-01-repair the valid fixture already carries the
+    // cross-reference on canon-applicable gates — so the negative control
+    // strips it and must fail; the unmodified fixture passes (non-vacuity).
     const fixture = buildValidFixture();
     const applicable = new Set(['EG-01']);
-    const result = validate(fixture, { g14ApplicableScriptIds: applicable });
+    const stripped = mutate(fixture, (rollup) => {
+      const records = rollup.scriptRecords as Array<Record<string, unknown>>;
+      const target = records.find((record) => record.scriptId === 'EG-01')!;
+      target.assertions = (target.assertions as Array<Record<string, unknown>>).filter(
+        (assertion) => assertion.key !== 'g14_cross_reference'
+      );
+    });
+    const result = validate(stripped, { g14ApplicableScriptIds: applicable });
     expect(result.verdict).toBe('fail');
     expect(result.findings.some((finding) => finding.detail.includes('g14_cross_reference'))).toBe(true);
 
-    // adding the cross-reference assertion cures exactly that finding
-    const cured = mutate(fixture, (rollup) => {
-      const records = rollup.scriptRecords as Array<Record<string, unknown>>;
-      const target = records.find((record) => record.scriptId === 'EG-01')!;
-      (target.assertions as Array<Record<string, unknown>>).push({
-        key: 'g14_cross_reference',
-        comparator: 'contains',
-        expected: 'UAT-G14',
-        observed: 'cross-references UAT-G14 probe contract_execution_activation',
-        pass: true,
-        evidenceRef: null
-      });
-    });
-    expect(validate(cured, { g14ApplicableScriptIds: applicable }).verdict).toBe('pass');
+    // the unmodified fixture carries the cross-reference and passes
+    expect(validate(fixture, { g14ApplicableScriptIds: applicable }).verdict).toBe('pass');
   });
 });
 
@@ -1100,7 +1143,7 @@ describe('rc-g24 validator CLI end-to-end', () => {
     let exitCode = 0;
     let stdout = '';
     try {
-      stdout = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/validate-rc-g24-uat-rollup.ts', '--package', packageDir, '--expected-branch', BRANCH, '--out', outPath], {
+      stdout = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/validate-rc-g24-uat-rollup.ts', '--package', packageDir, '--expected-branch', BRANCH, ...g14CliArgs(), '--out', outPath], {
         cwd: repoRootForCli(),
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],
@@ -1193,5 +1236,123 @@ describe('rc-g24 inventory-drift guard', () => {
 
   it('createHash sanity: fixture hash helper matches node crypto', () => {
     expect(sha256Hex(Buffer.from('x'))).toBe(createHash('sha256').update(Buffer.from('x')).digest('hex'));
+  });
+});
+
+// ---------- RT-G24V-01 repair: production-path positive controls ----------
+// These execute the REAL CLI/package path — the exact surface where the
+// pre-repair control was dead. Non-vacuity: each control would fail against
+// the pre-repair CLI (which never injected applicability at all).
+
+function g14CliArgs(): string[] {
+  const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
+  return [
+    '--eg-meta', path.join(fixtures, 'eg-meta.json'),
+    '--g14-canon', path.join(fixtures, 'g14-effect-class-canon.json'),
+    '--g14-applicability', path.join(fixtures, 'g14-applicability.json')
+  ];
+}
+
+function writeFixturePackage(fixture: FixturePackage): string {
+  const packageDir = mkdtempSync(path.join(tmpdir(), 'rcg24-cli-g14-'));
+  for (const [packagePath, bytes] of fixture.files) {
+    const absolute = path.join(packageDir, ...packagePath.split('/'));
+    mkdirSync(path.dirname(absolute), { recursive: true });
+    writeFileSync(absolute, bytes);
+  }
+  writeFileSync(path.join(packageDir, 'rollup.json'), JSON.stringify(fixture.rollup, null, 2));
+  return packageDir;
+}
+
+function runCli(args: string[]): { exitCode: number; output: string } {
+  try {
+    const stdout = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/validate-rc-g24-uat-rollup.ts', ...args], {
+      cwd: repoRootForCli(),
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      timeout: 120000
+    });
+    return { exitCode: 0, output: stdout };
+  } catch (error) {
+    const err = error as { status?: number; stdout?: string; stderr?: string };
+    return { exitCode: err.status ?? -1, output: String(err.stdout ?? '') + String(err.stderr ?? '') };
+  }
+}
+
+describe('RT-G24V-01 production-path positive controls (real CLI)', () => {
+  it('missing g14_cross_reference on a canon-applicable gate FAILS through the real CLI path', () => {
+    // EG-01 is canon-applicable (contract_execution). Stripping its
+    // cross-reference must fail validation — pre-repair this passed silently.
+    const fixture = buildValidFixture();
+    const mutated = mutate(fixture, (rollup) => {
+      const records = rollup.scriptRecords as Array<Record<string, unknown>>;
+      const target = records.find((record) => record.scriptId === 'EG-01')!;
+      target.assertions = (target.assertions as Array<Record<string, unknown>>).filter(
+        (assertion) => assertion.key !== 'g14_cross_reference'
+      );
+    });
+    const packageDir = writeFixturePackage(mutated);
+    const outPath = path.join(packageDir, 'rollup-validation.json');
+    const { exitCode, output } = runCli(['--package', packageDir, '--expected-branch', BRANCH, ...g14CliArgs(), '--out', outPath]);
+    expect(exitCode).toBe(1);
+    expect(output).toContain('g14_cross_reference');
+  }, 150000);
+
+  it('correct cross-reference on all applicable gates passes through the real CLI path (non-vacuity)', () => {
+    const packageDir = writeFixturePackage(buildValidFixture());
+    const outPath = path.join(packageDir, 'rollup-validation.json');
+    const { exitCode } = runCli(['--package', packageDir, '--expected-branch', BRANCH, ...g14CliArgs(), '--out', outPath]);
+    expect(exitCode).toBe(0);
+    const artifact = JSON.parse(readFileSync(outPath, 'utf8')) as Record<string, unknown>;
+    const provenance = artifact.g14ApplicabilityProvenance as Record<string, unknown>;
+    expect(provenance.rederivationByteExactVerified).toBe(true);
+    expect(provenance.applicableScriptCount as number).toBeGreaterThanOrEqual(6);
+  }, 150000);
+
+  it('absent applicability input fails closed — invocation refuses validation', () => {
+    const packageDir = writeFixturePackage(buildValidFixture());
+    const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
+    const { exitCode, output } = runCli([
+      '--package', packageDir, '--expected-branch', BRANCH,
+      '--eg-meta', path.join(fixtures, 'eg-meta.json'),
+      '--g14-canon', path.join(fixtures, 'g14-effect-class-canon.json')
+    ]);
+    expect(exitCode).toBe(2);
+    expect(output).toContain('usage');
+  }, 150000);
+
+  it('stale/mismatched applicability artifact fails closed — byte-exact re-derivation enforced', () => {
+    const packageDir = writeFixturePackage(buildValidFixture());
+    const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
+    const artifactBytes = readFileSync(path.join(fixtures, 'g14-applicability.json'), 'utf8');
+    // Flip one key inside the artifact payload — still parseable JSON, but no
+    // longer byte-exact with a fresh derivation from the canon bytes.
+    const corrupted = artifactBytes.replace('"g14ApplicableScriptIds":', '"g14ApplicableScriptIdsX":');
+    expect(corrupted).not.toBe(artifactBytes);
+    const corruptedPath = path.join(packageDir, 'corrupted-applicability.json');
+    writeFileSync(corruptedPath, corrupted);
+    const { exitCode, output } = runCli([
+      '--package', packageDir, '--expected-branch', BRANCH,
+      '--eg-meta', path.join(fixtures, 'eg-meta.json'),
+      '--g14-canon', path.join(fixtures, 'g14-effect-class-canon.json'),
+      '--g14-applicability', corruptedPath
+    ]);
+    expect(exitCode).toBe(2);
+    expect(output).toContain('g14 applicability input refuses validation');
+  }, 150000);
+
+  it('derivation itself fails closed on canon/eg-meta drift', async () => {
+    const { deriveG14Applicability } = await import('../../lib/rc-g24-g14-applicability');
+    const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
+    const egMetaBytes = readFileSync(path.join(fixtures, 'eg-meta.json'));
+    const canonBytes = readFileSync(path.join(fixtures, 'g14-effect-class-canon.json'));
+    // positive: canonical inputs derive cleanly with the expected inventory
+    const clean = deriveG14Applicability({ egMetaBytes, canonBytes });
+    expect(clean.errors).toEqual([]);
+    expect((clean.artifact.g14ApplicableScriptIds as string[]).length).toBeGreaterThanOrEqual(6);
+    // negative: drifted canon effect string refuses derivation
+    const driftedCanon = Buffer.from(canonBytes.toString('utf8').replace('title_transfer', 'title_transfer_mutated'));
+    const drifted = deriveG14Applicability({ egMetaBytes, canonBytes: driftedCanon });
+    expect(drifted.errors.length).toBeGreaterThan(0);
   });
 });

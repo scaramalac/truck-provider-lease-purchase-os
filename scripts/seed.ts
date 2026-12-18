@@ -104,7 +104,7 @@ async function main() {
     const passwordHash = await bcrypt.hash(ownerPassword, 12);
     const owner = await db.query<{ id: string }>(
       `insert into users(email,full_name,password_hash,status,mfa_required)
-       values('info@truckprovider.com','Vlad Ursu',$1,'active',true)
+       values('synthetic.owner@example.invalid','Vlad Ursu',$1,'active',true)
        on conflict(email) do update set password_hash=excluded.password_hash, status='active', mfa_required=true
        returning id`, [passwordHash]
     );

@@ -100,6 +100,12 @@ jobs:
       - id: migration_repeatability
         name: Verify migration repeatability
         run: npm run db:migrate
+      - id: migration_list_governance
+        name: Verify migration list governance
+        run: |
+          set -e
+          npm run validate:migration-list
+          node scripts/sync-migration-list.mjs --manifest .release-evidence/migration-list-sync-manifest.json
       - id: database_seed
         run: npm run db:seed
         env:

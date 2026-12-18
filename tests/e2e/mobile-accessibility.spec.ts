@@ -11,7 +11,7 @@ test.setTimeout(240000);
 const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 async function signInOwnerForMobile(page: import('@playwright/test').Page) {
-  const ownerEmail = 'info@truckprovider.com';
+  const ownerEmail = 'synthetic.owner@example.invalid';
   const password = process.env.E2E_OWNER_PASSWORD;
   if (!password) throw new Error('E2E_OWNER_PASSWORD is required');
   await migrationFixtureDb(async (db) => {
