@@ -136,3 +136,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-18T05:05Z security-rls-livefire-v2-review status=complete verdict=stronger-supplementary-scratch-evidence evidence=security-rls-livefire-v2-consistency-review-2026-12-18.md; narrow RLS findings mostly closed, ledger only narrowed.
 
 - 2026-12-18T05:25Z legal-template-repair-architecture status=complete verdict=design-tradeoff-matrix-published evidence=legal-template-carrier-identity-repair-architecture-2026-12-18.md; option4 clean endstate, option2 partial mitigation, no authorization.
+
+- 2026-12-18T05:33Z security-rls-v2-actor-addendum-check status=complete verdict=actor-diagnostics-closed evidence=security-rls-v2-actor-identity-addendum-consistency-2026-12-18.md; narrow RLS evidence maximal short of independent/raw-transcript proof.
