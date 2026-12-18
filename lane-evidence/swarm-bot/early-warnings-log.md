@@ -846,3 +846,11 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-18T06:07:49.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-18T06:07:02.000Z; assignment: unknown
+
+## 2026-12-18T06:44:51.446Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-18T06:23:56.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-18T06:19:57.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-18T06:24:30.000Z; assignment: Independent wave verification; note stale heavy-green caveat

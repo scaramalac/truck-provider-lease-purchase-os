@@ -1,12 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-18T06:28:03.876Z)
+# SWARM BOT early warnings — current (2026-12-18T06:44:51.446Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T05:54:38.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-18T06:07:49.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-18T06:07:02.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-18T06:23:56.000Z |
+| info | qa-engineer | idle | 24m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-18T06:19:57.000Z |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-18T06:24:30.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
@@ -17,5 +17,3 @@ Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **10**.
 - **warning** 71f7469 is batch-adjudicated as batch-adjudicated-repair-forward; action/review must flow through the single pre-reviewed batch: release-tester: repair pluto IVC-R5..R8 — write-time containment, TOCTOU-free input copies, mkdtemp staging, debris quarantine
 - **warning** 177121a is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: test(performance): pin trailing-window synthesis contract — METRIC-EDGE-1 adjudication 1c148df
 - **warning** 04f06c3 is CTO-adjudicated as procedural-violation-repair-forward: fix(gate-c): reanchor scan-304/305 (+10 line drift) + register scan-371 performance-trailing-window users fixture insert — rescan 0 violations
-- **warning** 2d3f950 is CTO-adjudicated as procedural-violation-repair-forward: lane-evidence(metric): validation-witness machinery — interference-exclusion attestations per pluto doctrine
-- **warning** f6ac479 is CTO-adjudicated as conditional-ratified-procedure-violation: merge remote integration before pr-shepherd publish
