@@ -1,0 +1,164 @@
+{
+  "artifact": "portal-dashboard-measurement-2026-12-18",
+  "generatedAt": "2026-12-18T18:10:00Z",
+  "lane": "latency-optimizer",
+  "surface": "app/portal/page.tsx:26-63",
+  "environment": {
+    "database": "lpos_latency_settlement_scratch",
+    "actor": "lpos_runtime_contractor",
+    "contractorId": "efbe2e83-8abb-4d0c-8f53-d21e676b0974",
+    "assignmentsThisContractor": 230,
+    "assignmentsTotal": 8070
+  },
+  "serialWallMs": [
+    265.9501,
+    290.9473,
+    308.6884
+  ],
+  "queries": [
+    {
+      "index": 0,
+      "table": "contractors",
+      "medianMs": 0.638,
+      "medianHits": 4
+    },
+    {
+      "index": 1,
+      "table": "equipment_assignments",
+      "medianMs": 177.52,
+      "medianHits": 680
+    },
+    {
+      "index": 2,
+      "table": "contract_instances",
+      "medianMs": 1.261,
+      "medianHits": 10
+    },
+    {
+      "index": 3,
+      "table": "settlement_statements",
+      "medianMs": 0.071,
+      "medianHits": 2
+    },
+    {
+      "index": 4,
+      "table": "contractor_weekly_operating_records",
+      "medianMs": 0.071,
+      "medianHits": 2
+    },
+    {
+      "index": 5,
+      "table": "escrow_accounts",
+      "medianMs": 0.784,
+      "medianHits": 4
+    },
+    {
+      "index": 6,
+      "table": "escrow_transactions",
+      "medianMs": 12.893,
+      "medianHits": 116
+    },
+    {
+      "index": 7,
+      "table": "purchase_schedules",
+      "medianMs": 4.086,
+      "medianHits": 21
+    },
+    {
+      "index": 8,
+      "table": "purchase_payment_events",
+      "medianMs": 8.878,
+      "medianHits": 28
+    },
+    {
+      "index": 9,
+      "table": "purchase_schedule_installments",
+      "medianMs": 20.85,
+      "medianHits": 181
+    },
+    {
+      "index": 10,
+      "table": "contractor_compliance_records",
+      "medianMs": 1.046,
+      "medianHits": 10
+    },
+    {
+      "index": 11,
+      "table": "document_objects",
+      "medianMs": 0.07,
+      "medianHits": 1
+    },
+    {
+      "index": 12,
+      "table": "contractor_disputes",
+      "medianMs": 0.049,
+      "medianHits": 1
+    },
+    {
+      "index": 13,
+      "table": "contractor_lifecycle_events",
+      "medianMs": 0.694,
+      "medianHits": 4
+    },
+    {
+      "index": 14,
+      "table": "ifta_service_enrollments",
+      "medianMs": 0.65,
+      "medianHits": 4
+    },
+    {
+      "index": 15,
+      "table": "supplemental_insurance_enrollments",
+      "medianMs": 0.84,
+      "medianHits": 6
+    },
+    {
+      "index": 16,
+      "table": "ifta_compliance_events",
+      "medianMs": 1.084,
+      "medianHits": 8
+    },
+    {
+      "index": 17,
+      "table": "ancillary_service_catalog",
+      "medianMs": 0.134,
+      "medianHits": 5
+    },
+    {
+      "index": 18,
+      "table": "contractor_service_elections",
+      "medianMs": 0.097,
+      "medianHits": 1
+    },
+    {
+      "index": 19,
+      "table": "contractor_ancillary_charge_disclosures",
+      "medianMs": 0.092,
+      "medianHits": 1
+    },
+    {
+      "index": 20,
+      "table": "contractor_rental_equipment_disclosures",
+      "medianMs": 0.088,
+      "medianHits": 2
+    },
+    {
+      "index": 21,
+      "table": "contractor_maintenance_service_disclosures",
+      "medianMs": 0.082,
+      "medianHits": 2
+    }
+  ],
+  "hotspot": {
+    "query": "q1 equipment_assignments join equipment_units",
+    "medianMs": 177.5,
+    "medianHits": 680,
+    "planShape": "Seq Scan equipment_assignments (8,070 rows) for 230 contractor rows; no contractor-leading index \u2014 only equipment_assignments_equipment_dates (equipment_unit_id-leading) exists",
+    "actorAmplification": "60.3ms as management vs 177.5ms as contractor \u2014 1:2:3 gradient realized on production surface"
+  },
+  "verdicts": {
+    "assignmentsIndex": "EVIDENCE-SUPPORTED: (organization_id, contractor_id, assigned_at desc) \u2014 second clearly justified new index in the entire measurement program",
+    "scalarInteraction": "multiplicative compounding: index cuts rows scanned, scalar cuts per-row cost; neither substitutes",
+    "inventoryClosure": "application page inventory complete \u2014 exactly two evidence-supported indexes total, everything else honest negatives or structural/RLS levers"
+  }
+}
