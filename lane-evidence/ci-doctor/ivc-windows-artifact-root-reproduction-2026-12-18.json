@@ -1,0 +1,103 @@
+{
+  "schema_version": "ci-doctor-ivc-artifact-root-reproduction/v1",
+  "lane": "ci-doctor",
+  "published_at_utc": "2026-12-18T09:08:00Z",
+  "status": "machinery-diagnosis-non-certifying-rehearsal",
+  "subject": "Windows integrated-validation validator artifact-root semantics A/B reproduction",
+  "candidate": {
+    "sha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "tree": "44b340e59e16953c88a8c7ae01603b7ad1d71e33",
+    "checkout_clean": true,
+    "checkout_shallow": false,
+    "core_autocrlf": "false",
+    "platform": "win32"
+  },
+  "inputs": {
+    "authority": {
+      "class": "self-designated rehearsal input; not CTO authority; not certification evidence",
+      "sha256": "910c9c7b68296e4aab556b6b76f60ed85455e3cc62fa28c7d27194433884fc6d",
+      "bytes": 340,
+      "cr_bytes": 0
+    },
+    "matrix": {
+      "path_in_candidate": "lane-evidence/noe/integrated-validation-probe-matrix-2026-12-17.json",
+      "sha256": "973430f7c69ab5de63e1cc8198f349d58cb8155052977ae4bb12e295cc23aeef",
+      "bytes": 31713,
+      "cr_bytes": 0
+    }
+  },
+  "collector": {
+    "exit_code": 0,
+    "collector_version": "integrated-validation-collector/0.2.0",
+    "pack_sha256": "9ebc92ceed86df8ea9f3cc58c20d9cf5f6c0d29ba682b281922b25f1efc99fb6",
+    "pack_bytes": 40354,
+    "pack_cr_bytes": 0,
+    "probe_count": 32,
+    "pass_count": 2,
+    "inconclusive_count": 29,
+    "fail_count": 1,
+    "post_emission_worktree_clean": true,
+    "stdout_artifact": {
+      "file": "lane-evidence/ci-doctor/ivc-windows-artifact-root-collector-stdout-2026-12-18.json",
+      "sha256": "0c1b3e3cc344b2bb9b44cc89e9400c7ee2a8ed4228b794b77e18a189c655afb8",
+      "bytes": 475
+    }
+  },
+  "validator_ab": {
+    "correct_bundle_root": {
+      "artifact_root_argument": "../pack-output",
+      "exit_code": 2,
+      "verdict": "fail",
+      "finding_count": 88,
+      "check_id_counts": {
+        "IV-KNOWNDEFECTS": 1,
+        "IV-COMPLETENESS": 29,
+        "IV-CONTROLS": 29,
+        "IV-SCHEMA": 27,
+        "IV-NONVACUITY": 2
+      },
+      "unreadable_artifact_findings": 0,
+      "artifact_hash_mismatch_findings": 0,
+      "iv_provenance_findings": 0,
+      "iv_artifacts_findings": 0,
+      "output_artifact": {
+        "file": "lane-evidence/ci-doctor/ivc-windows-artifact-root-correct-validator-output-2026-12-18.json",
+        "sha256": "80f4b14f3b9825e2fce1bfd2529d52c4c6ca29f0ec397c99e30327d0c6637ec4",
+        "bytes": 27397
+      }
+    },
+    "wrong_inner_artifacts_directory": {
+      "artifact_root_argument": "../pack-output/artifacts",
+      "exit_code": 2,
+      "verdict": "fail",
+      "finding_count": 155,
+      "check_id_counts": {
+        "IV-PROVENANCE": 2,
+        "IV-KNOWNDEFECTS": 1,
+        "IV-CONTROLS": 61,
+        "IV-ARTIFACTS": 33,
+        "IV-COMPLETENESS": 29,
+        "IV-SCHEMA": 27,
+        "IV-NONVACUITY": 2
+      },
+      "unreadable_artifact_findings": 65,
+      "artifact_hash_mismatch_findings": 0,
+      "output_artifact": {
+        "file": "lane-evidence/ci-doctor/ivc-windows-artifact-root-wrong-validator-output-2026-12-18.json",
+        "sha256": "2272e8d7b1223b09878a40f3544a9d6a63b143fd19b035134c105c0c30f6ead0",
+        "bytes": 53147
+      }
+    }
+  },
+  "conclusion": {
+    "crlf_mutation_observed": false,
+    "windows_hash_recomputation_correct_with_bundle_root": true,
+    "root_cause": "operator-facing artifact-root path semantics ambiguity; --artifact-root must be the bundle root containing artifacts/, not the inner artifacts directory",
+    "release_tester_invocation_known": false,
+    "immediate_operator_guidance": "use --artifact-root <pack-output bundle root>, not <pack-output>/artifacts"
+  },
+  "hardening_recommendation": [
+    "rename or alias validator input semantically as bundle root while preserving compatibility if needed",
+    "fail fast with an explicit shape error when the supplied root itself is the inner artifacts directory"
+  ]
+}
