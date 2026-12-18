@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-18T17:30:01.000Z)
+# SWARM BOT early warnings — current (2026-12-18T17:35:39.503Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 50m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T16:39:52.000Z |
-| warning | noe | idle | 33m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
-| warning | pluto | idle | 29m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-18T17:06:36.000Z |
-| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-18T17:09:14.000Z |
-| warning | security-reviewer | idle | 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T17:06:14.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-18T17:15:09.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-18T17:15:15.000Z |
+| warning | cto | idle | 55m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T16:39:52.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-18T17:14:58.000Z |
+| warning | noe | idle | 38m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-18T17:14:41.000Z |
+| warning | pluto | idle | 35m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| warning | security-reviewer | idle | 29m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T17:06:14.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch

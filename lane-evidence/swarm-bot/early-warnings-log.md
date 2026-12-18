@@ -1602,3 +1602,11 @@
 - INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-18T17:06:36.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-18T17:09:14.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-18T17:06:14.000Z; assignment: Security review/verdict relay
+
+## 2026-12-18T17:35:39.503Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-18T17:15:09.000Z; assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-18T17:15:15.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-18T17:14:58.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-18T17:14:41.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
