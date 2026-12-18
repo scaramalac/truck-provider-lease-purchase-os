@@ -1,17 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-18T22:37:26.412Z)
+# SWARM BOT early warnings — current (2026-12-18T22:42:40.419Z)
 
 Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-18T22:16:20.000Z |
-| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-18T22:15:35.000Z |
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-18T22:16:15.000Z |
-| critical | cto | dead | 2h 13m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
-| warning | noe | idle | 1h 11m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T21:25:40.000Z |
-| critical | pluto | dead | 5h 36m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| critical | security-reviewer | dead | 3h 21m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
-| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-18T22:16:23.000Z |
+| warning | avatar | idle | 23m | young-peace | Merge-train regression watch | 2026-12-18T22:19:03.000Z |
+| critical | cto | dead | 2h 18m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
+| warning | latency-optimizer | idle | 23m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-18T22:19:12.000Z |
+| warning | metric | idle | 23m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-18T22:19:01.000Z |
+| warning | noe | idle | 1h 17m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T21:25:40.000Z |
+| critical | pluto | dead | 5h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| warning | pr-shepherd | idle | 23m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-18T22:19:03.000Z |
+| critical | security-reviewer | dead | 3h 26m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
