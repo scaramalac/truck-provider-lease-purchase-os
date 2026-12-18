@@ -1,13 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-18T09:02:31.893Z)
+# SWARM BOT early warnings — current (2026-12-18T09:08:03.981Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 39m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T08:22:53.000Z |
-| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-18T08:42:07.000Z |
-| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-18T08:41:44.000Z |
-| warning | security-reviewer | idle | 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T08:33:58.000Z |
+| warning | cto | idle | 45m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T08:22:53.000Z |
+| warning | pluto | idle | 24m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T08:43:24.000Z |
+| warning | security-reviewer | idle | 34m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T08:33:58.000Z |
 
 ## Freeze-window warnings
 - **warning** 4325b7e is CTO-adjudicated as adjudicated-mis-targeted-restored: harden generation test fixtures against shared-contractor lifecycle pollution
