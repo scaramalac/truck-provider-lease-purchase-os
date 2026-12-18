@@ -12,7 +12,7 @@ The system has substantial working surfaces for management, contractor portal us
 
 The most important current-state qualifiers are:
 
-1. **Synthetic boundary is active.** Real contracts, signatures, contractor/company data, purchases, bank payments, production filings, title transfers, and provider write-back are not authorized.
+1. **Synthetic boundary is active.** Real contracts, signatures, contractor/company data, purchases, bank payments, production filings, title transfers, and provider write-back are not authorized. This is an authorization/activation boundary, not a comprehensive technical guarantee that real-world data cannot be entered into nonproduction records.
 2. **Legal documents are inventory/templates, not executable agreements.** The current inventory contains 49 documents, all still requiring counsel/business approval before production execution.
 3. **Electronic signing is provider-neutral but synthetic-only.** No real sandbox or production e-signature adapter has been validated.
 4. **Authentication is application-owned and in transition.** Separated database actor roles exist, but the runtime privilege model still contains documented transitional broad access pending CUT/AUTH-B and later hardening lanes.
