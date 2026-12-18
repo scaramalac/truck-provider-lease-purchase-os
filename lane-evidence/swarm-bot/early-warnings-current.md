@@ -1,12 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-18T19:15:50.236Z)
+# SWARM BOT early warnings — current (2026-12-18T19:24:31.448Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-18T18:55:08.000Z |
-| critical | noe | dead | 2h 18m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
-| critical | pluto | dead | 2h 15m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| critical | noe | dead | 2h 27m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T16:56:51.000Z |
+| critical | pluto | dead | 2h 24m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-18T19:04:07.000Z |
+| warning | security-reviewer | idle | 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:03:43.000Z |
 
 ## Freeze-window warnings
 - **warning** 4325b7e is CTO-adjudicated as adjudicated-mis-targeted-restored: harden generation test fixtures against shared-contractor lifecycle pollution

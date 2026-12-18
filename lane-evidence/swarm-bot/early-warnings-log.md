@@ -1691,3 +1691,8 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-18T18:55:08.000Z; assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-18T19:24:31.448Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-18T19:04:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-18T19:03:43.000Z; assignment: Security review/verdict relay
