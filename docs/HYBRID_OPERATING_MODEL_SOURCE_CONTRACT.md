@@ -1,12 +1,12 @@
 # Hybrid Operating Model Source-Envelope and Import Contract
 
-**Status:** G1 design contract, v0.3 — queued off-integration hardening candidate responsive to Compliance GSE-R1 through GSE-R5 and DS2-R1/DS2-R2 cross-cutting grammar residuals.
+**Status:** G1 design contract, v0.4 — queued off-integration hardening candidate responsive to Compliance DS3-R2 exact scope/policy identity requirements.
 **Date:** 2026-12-17 UTC
 **Lane:** software-factory / domain architecture
 **Controlling domain contract:** `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md`
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, production connector, activation, payroll execution, settlement posting, contract generation, worker classification, money movement, or live external write-back.
 **Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts; adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
-**Shared grammar:** this v0.3 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.2 for canonical serialization/hash, time, source-key normalization, versioned controlled vocabularies, structured scope references, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
+**Shared grammar:** this v0.4 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.3 for canonical serialization/hash, time, source-key normalization, versioned controlled vocabularies, structured scope references, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
 
 ## 0. Purpose
 
@@ -48,7 +48,7 @@ Implementation-grade interpretation of this contract uses the shared grammar con
 - `HS-UNITS-1` for exact money and measurements;
 - `HS-ARTIFACT-MATRIX-1` for artifact/review applicability.
 
-The pinned shared-grammar candidate for this v0.3 source contract is canonical LF SHA-256 `ea29458b5118ffd14f5d08db9ab77755972d51aac79bd045ca4d3eb9c9d91275`. The pinned controlled-vocabulary registry artifact is canonical LF SHA-256 `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` and canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931`.
+The pinned shared-grammar candidate for this v0.4 source contract is canonical LF SHA-256 `dde2960cced7c44dced6f5fb0de963ca0f419e110813991f2dd39bbcaf41fb7a`. The pinned controlled-vocabulary registry artifact is canonical LF SHA-256 `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` and canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931`. The pinned governance-policy registry artifact is canonical LF SHA-256 `9e5701a8a9e8d87c299184dae084654150f614d320273de323370a6272a2d0e5` and canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`.
 
 Unsupported or mismatched grammar versions fail closed. Producer-supplied hashes, normalized keys, controlled-vocabulary labels, or grammar-version claims are verified inputs, never proof by themselves.
 

@@ -1,0 +1,1594 @@
+{
+  "accessPolicy": {
+    "actorAuthorityGroups": {
+      "ANALYSIS": [
+        "owner",
+        "operations_manager",
+        "finance_controller",
+        "system_service"
+      ],
+      "ANY_ACTOR": [
+        "owner",
+        "compliance_officer",
+        "legal_counsel",
+        "finance_controller",
+        "operations_manager",
+        "payroll_administrator",
+        "settlement_poster",
+        "system_service",
+        "external_qualified_reviewer",
+        "synthetic_test_actor"
+      ],
+      "AUDIT": [
+        "owner",
+        "compliance_officer",
+        "legal_counsel",
+        "finance_controller",
+        "external_qualified_reviewer"
+      ],
+      "COMPLIANCE": [
+        "owner",
+        "compliance_officer",
+        "legal_counsel"
+      ],
+      "COMPLIANCE_AUDIT": [
+        "owner",
+        "compliance_officer",
+        "legal_counsel",
+        "finance_controller",
+        "external_qualified_reviewer"
+      ],
+      "CONTROL": [
+        "owner",
+        "operations_manager",
+        "finance_controller",
+        "compliance_officer",
+        "legal_counsel"
+      ],
+      "OPS_FIN": [
+        "owner",
+        "operations_manager",
+        "finance_controller",
+        "system_service"
+      ],
+      "PAYROLL": [
+        "owner",
+        "payroll_administrator",
+        "finance_controller",
+        "compliance_officer"
+      ],
+      "PAYROLL_COMPLIANCE": [
+        "owner",
+        "payroll_administrator",
+        "finance_controller",
+        "compliance_officer",
+        "legal_counsel"
+      ]
+    },
+    "algorithmVersion": "HS-ACCESS-ALGO-1",
+    "decisionRestrictivenessRank": {
+      "allow": 100,
+      "hard_deny": 400,
+      "redact": 200,
+      "suppress": 300
+    },
+    "dimensionOverlays": [
+      {
+        "additionalSensitivityClasses": [
+          "relationship_sensitive"
+        ],
+        "dimensionFamily": "party_relationship_control",
+        "rule": "asserted and derived relationship facts, overlap roles, and derivable explanations are evaluated at least as relationship_sensitive"
+      },
+      {
+        "additionalSensitivityClasses": [
+          "legal_compliance_sensitive"
+        ],
+        "dimensionFamily": "classification_review_and_contract_readiness",
+        "rule": "review artifacts, classification review facts, and contract-canon readiness are evaluated at least as legal_compliance_sensitive; status projections may expose existence/state only where matrix granularity permits"
+      },
+      {
+        "additionalSensitivityClasses": [
+          "employment_sensitive",
+          "financial_confidential"
+        ],
+        "dimensionFamily": "payer_compensation_payroll",
+        "rule": "payer, compensation method/version, payroll facts, and exact money evaluate all applicable sensitive classes and merge decisions"
+      },
+      {
+        "additionalSensitivityClasses": [],
+        "dimensionFamily": "artifact_lineage_metadata",
+        "rule": "hash/ID/version lineage may remain visible when content is redacted only when metadata itself is operational_internal and does not disclose sensitive content"
+      },
+      {
+        "additionalSensitivityClasses": [
+          "synthetic_nonconfidential"
+        ],
+        "dimensionFamily": "synthetic_dimensions",
+        "rule": "synthetic provenance label must remain visible in every allowed projection"
+      }
+    ],
+    "entitlementPredicates": {
+      "analysis_detail_entitlement": {
+        "artifactRequirement": {
+          "artifactKind": "gate_evidence_artifact",
+          "artifactSha256Required": true,
+          "artifactVersionRequired": true,
+          "canonicalSerializationRequired": true,
+          "requiredScopeFields": [
+            "organizationId",
+            "actorId",
+            "actorAuthorityClass",
+            "purpose",
+            "subjectRef",
+            "factClass",
+            "validFrom",
+            "validThrough"
+          ],
+          "requirementKey": "analysis_detail_entitlement",
+          "reviewerAuthorityClasses": [
+            "owner",
+            "operations_manager",
+            "finance_controller",
+            "compliance_officer",
+            "legal_counsel"
+          ],
+          "unknownOrMalformedBehavior": "predicate false; no inference",
+          "validTimeEvaluation": "validFrom <= evaluationTime < validThrough under HS-TIME-1"
+        },
+        "authorityClasses": [
+          "owner",
+          "operations_manager",
+          "finance_controller"
+        ],
+        "meaning": "Analysis detail is available to analysis-authoritative actors or exact scoped entitlement evidence.",
+        "ruleType": "authority_or_artifact",
+        "systemServiceRule": {
+          "allowedPurposes": [
+            "opportunity_portfolio",
+            "outcome_value",
+            "internal_analysis"
+          ],
+          "humanReviewSatisfaction": false,
+          "mayQualify": true
+        }
+      },
+      "audit_need_artifact": {
+        "artifactRequirement": {
+          "artifactKind": "gate_evidence_artifact",
+          "artifactSha256Required": true,
+          "artifactVersionRequired": true,
+          "canonicalSerializationRequired": true,
+          "requiredScopeFields": [
+            "organizationId",
+            "actorId",
+            "actorAuthorityClass",
+            "purpose",
+            "subjectRef",
+            "factClass",
+            "validFrom",
+            "validThrough"
+          ],
+          "requirementKey": "audit_need_artifact",
+          "reviewerAuthorityClasses": [
+            "owner",
+            "compliance_officer",
+            "legal_counsel"
+          ],
+          "unknownOrMalformedBehavior": "predicate false; no inference",
+          "validTimeEvaluation": "validFrom <= evaluationTime < validThrough under HS-TIME-1"
+        },
+        "authorityClasses": [],
+        "meaning": "Audit access requires exact scoped audit-need evidence.",
+        "ruleType": "artifact_required",
+        "systemServiceRule": {
+          "allowedPurposes": [],
+          "humanReviewSatisfaction": false,
+          "mayQualify": false
+        }
+      },
+      "compliance_detail_entitlement": {
+        "artifactRequirement": {
+          "artifactKind": "gate_evidence_artifact",
+          "artifactSha256Required": true,
+          "artifactVersionRequired": true,
+          "canonicalSerializationRequired": true,
+          "requiredScopeFields": [
+            "organizationId",
+            "actorId",
+            "actorAuthorityClass",
+            "purpose",
+            "subjectRef",
+            "factClass",
+            "validFrom",
+            "validThrough"
+          ],
+          "requirementKey": "compliance_detail_entitlement",
+          "reviewerAuthorityClasses": [
+            "owner",
+            "compliance_officer",
+            "legal_counsel"
+          ],
+          "unknownOrMalformedBehavior": "predicate false; no inference",
+          "validTimeEvaluation": "validFrom <= evaluationTime < validThrough under HS-TIME-1"
+        },
+        "authorityClasses": [
+          "owner",
+          "compliance_officer",
+          "legal_counsel"
+        ],
+        "meaning": "Compliance detail requires compliance/legal authority or exact scoped entitlement evidence.",
+        "ruleType": "authority_or_artifact",
+        "systemServiceRule": {
+          "allowedPurposes": [],
+          "humanReviewSatisfaction": false,
+          "mayQualify": false
+        }
+      },
+      "control_detail_entitlement": {
+        "artifactRequirement": {
+          "artifactKind": "gate_evidence_artifact",
+          "artifactSha256Required": true,
+          "artifactVersionRequired": true,
+          "canonicalSerializationRequired": true,
+          "requiredScopeFields": [
+            "organizationId",
+            "actorId",
+            "actorAuthorityClass",
+            "purpose",
+            "subjectRef",
+            "factClass",
+            "validFrom",
+            "validThrough"
+          ],
+          "requirementKey": "control_detail_entitlement",
+          "reviewerAuthorityClasses": [
+            "owner",
+            "compliance_officer",
+            "legal_counsel"
+          ],
+          "unknownOrMalformedBehavior": "predicate false; no inference",
+          "validTimeEvaluation": "validFrom <= evaluationTime < validThrough under HS-TIME-1"
+        },
+        "authorityClasses": [
+          "owner",
+          "operations_manager",
+          "finance_controller",
+          "compliance_officer",
+          "legal_counsel"
+        ],
+        "meaning": "Control/risk detail requires control-authoritative actor or exact scoped entitlement evidence.",
+        "ruleType": "authority_or_artifact",
+        "systemServiceRule": {
+          "allowedPurposes": [],
+          "humanReviewSatisfaction": false,
+          "mayQualify": false
+        }
+      },
+      "exact_identity_need": {
+        "artifactRequirement": {
+          "artifactKind": "gate_evidence_artifact",
+          "artifactSha256Required": true,
+          "artifactVersionRequired": true,
+          "canonicalSerializationRequired": true,
+          "requiredScopeFields": [
+            "organizationId",
+            "actorId",
+            "actorAuthorityClass",
+            "purpose",
+            "subjectRef",
+            "identityFieldClass",
+            "validFrom",
+            "validThrough"
+          ],
+          "requirementKey": "exact_identity_need",
+          "reviewerAuthorityClasses": [
+            "owner",
+            "compliance_officer",
+            "legal_counsel"
+          ],
+          "unknownOrMalformedBehavior": "predicate false; no inference",
+          "validTimeEvaluation": "validFrom <= evaluationTime < validThrough under HS-TIME-1"
+        },
+        "authorityClasses": [],
+        "meaning": "Raw or reference-level identity access requires exact scoped identity-need evidence.",
+        "ruleType": "artifact_required",
+        "systemServiceRule": {
+          "allowedPurposes": [],
+          "humanReviewSatisfaction": false,
+          "mayQualify": false
+        }
+      },
+      "finance_detail_entitlement": {
+        "artifactRequirement": {
+          "artifactKind": "gate_evidence_artifact",
+          "artifactSha256Required": true,
+          "artifactVersionRequired": true,
+          "canonicalSerializationRequired": true,
+          "requiredScopeFields": [
+            "organizationId",
+            "actorId",
+            "actorAuthorityClass",
+            "purpose",
+            "subjectRef",
+            "factClass",
+            "validFrom",
+            "validThrough"
+          ],
+          "requirementKey": "finance_detail_entitlement",
+          "reviewerAuthorityClasses": [
+            "owner",
+            "finance_controller",
+            "compliance_officer",
+            "legal_counsel"
+          ],
+          "unknownOrMalformedBehavior": "predicate false; no inference",
+          "validTimeEvaluation": "validFrom <= evaluationTime < validThrough under HS-TIME-1"
+        },
+        "authorityClasses": [
+          "owner",
+          "finance_controller"
+        ],
+        "meaning": "Finance detail is available to finance-authoritative actors or exact scoped entitlement evidence.",
+        "ruleType": "authority_or_artifact",
+        "systemServiceRule": {
+          "allowedPurposes": [
+            "financial_truth"
+          ],
+          "humanReviewSatisfaction": false,
+          "mayQualify": true
+        }
+      },
+      "none": {
+        "meaning": "No additional entitlement beyond actor group, tenant, purpose, scope, and time.",
+        "ruleType": "constant",
+        "value": true
+      },
+      "payroll_detail_entitlement": {
+        "artifactRequirement": {
+          "artifactKind": "gate_evidence_artifact",
+          "artifactSha256Required": true,
+          "artifactVersionRequired": true,
+          "canonicalSerializationRequired": true,
+          "requiredScopeFields": [
+            "organizationId",
+            "actorId",
+            "actorAuthorityClass",
+            "purpose",
+            "subjectRef",
+            "factClass",
+            "validFrom",
+            "validThrough"
+          ],
+          "requirementKey": "payroll_detail_entitlement",
+          "reviewerAuthorityClasses": [
+            "owner",
+            "payroll_administrator",
+            "compliance_officer",
+            "legal_counsel"
+          ],
+          "unknownOrMalformedBehavior": "predicate false; no inference",
+          "validTimeEvaluation": "validFrom <= evaluationTime < validThrough under HS-TIME-1"
+        },
+        "authorityClasses": [
+          "owner",
+          "payroll_administrator",
+          "finance_controller",
+          "compliance_officer"
+        ],
+        "meaning": "Payroll detail requires payroll-authoritative actor or exact scoped entitlement evidence.",
+        "ruleType": "authority_or_artifact",
+        "systemServiceRule": {
+          "allowedPurposes": [],
+          "humanReviewSatisfaction": false,
+          "mayQualify": false
+        }
+      },
+      "synthetic_label_visible": {
+        "flag": "syntheticProvenanceVisible",
+        "meaning": "Synthetic facts may be accessed only when synthetic provenance cannot be hidden or misrepresented as live/reviewed evidence.",
+        "requiredValue": true,
+        "ruleType": "projection_flag_required"
+      }
+    },
+    "granularityRestrictivenessRank": {
+      "dimension_state_only": 250,
+      "existence_only": 300,
+      "full_value": 100,
+      "full_value_non_authoritative": 110,
+      "no_content": 400,
+      "redacted_reference_metadata": 200,
+      "synthetic_labeled_full_value": 120
+    },
+    "identitySensitiveFieldClasses": [
+      {
+        "fieldClass": "legal_name",
+        "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
+        "redactedReferenceRule": "role/party reference without full legal name"
+      },
+      {
+        "fieldClass": "government_tax_identifier",
+        "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
+        "redactedReferenceRule": "salted tenant-scoped hash or existence flag only"
+      },
+      {
+        "fieldClass": "national_identity_number",
+        "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
+        "redactedReferenceRule": "salted tenant-scoped hash or existence flag only"
+      },
+      {
+        "fieldClass": "driver_license_number",
+        "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
+        "redactedReferenceRule": "salted tenant-scoped hash or existence flag only"
+      },
+      {
+        "fieldClass": "bank_account_number",
+        "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
+        "redactedReferenceRule": "masked existence/reference metadata only"
+      },
+      {
+        "fieldClass": "date_of_birth",
+        "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
+        "redactedReferenceRule": "age-band or existence flag only where separately authorized"
+      },
+      {
+        "fieldClass": "personal_address",
+        "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
+        "redactedReferenceRule": "jurisdiction/region granularity only where separately authorized"
+      },
+      {
+        "fieldClass": "personal_phone",
+        "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
+        "redactedReferenceRule": "salted tenant-scoped hash or existence flag only"
+      },
+      {
+        "fieldClass": "personal_email",
+        "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
+        "redactedReferenceRule": "salted tenant-scoped hash or domainless existence flag only"
+      }
+    ],
+    "matrixEntries": [
+      {
+        "actorGroup": "AUDIT",
+        "decision": "redact",
+        "entitlementPredicate": "audit_need_artifact",
+        "entryId": "employment_sensitive:audit_explanation:AUDIT:redact:r100",
+        "outputGranularity": "redacted_reference_metadata",
+        "precedenceRank": 100,
+        "purpose": "audit_explanation",
+        "reasonCode": "access_fact_redacted",
+        "sensitivityClass": "employment_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "employment_sensitive:control_risk:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "control_risk",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "employment_sensitive"
+      },
+      {
+        "actorGroup": "COMPLIANCE",
+        "decision": "allow",
+        "entitlementPredicate": "payroll_detail_entitlement",
+        "entryId": "employment_sensitive:control_risk:COMPLIANCE:allow:r100",
+        "outputGranularity": "full_value",
+        "precedenceRank": 100,
+        "purpose": "control_risk",
+        "reasonCode": null,
+        "sensitivityClass": "employment_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "employment_sensitive:decision_ai:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "decision_ai",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "employment_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "employment_sensitive:financial_truth:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "financial_truth",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "employment_sensitive"
+      },
+      {
+        "actorGroup": "PAYROLL",
+        "decision": "redact",
+        "entitlementPredicate": "payroll_detail_entitlement",
+        "entryId": "employment_sensitive:financial_truth:PAYROLL:redact:r100",
+        "outputGranularity": "redacted_reference_metadata",
+        "precedenceRank": 100,
+        "purpose": "financial_truth",
+        "reasonCode": "access_fact_redacted",
+        "sensitivityClass": "employment_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "employment_sensitive:internal_analysis:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "internal_analysis",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "employment_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "employment_sensitive:opportunity_portfolio:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "opportunity_portfolio",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "employment_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "employment_sensitive:outcome_value:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "outcome_value",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "employment_sensitive"
+      },
+      {
+        "actorGroup": "AUDIT",
+        "decision": "allow",
+        "entitlementPredicate": "audit_need_artifact",
+        "entryId": "financial_confidential:audit_explanation:AUDIT:allow:r100",
+        "outputGranularity": "full_value",
+        "precedenceRank": 100,
+        "purpose": "audit_explanation",
+        "reasonCode": null,
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "financial_confidential:control_risk:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "control_risk",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "CONTROL",
+        "decision": "allow",
+        "entitlementPredicate": "control_detail_entitlement",
+        "entryId": "financial_confidential:control_risk:CONTROL:allow:r100",
+        "outputGranularity": "full_value",
+        "precedenceRank": 100,
+        "purpose": "control_risk",
+        "reasonCode": null,
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "financial_confidential:decision_ai:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "decision_ai",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "ANALYSIS",
+        "decision": "redact",
+        "entitlementPredicate": "none",
+        "entryId": "financial_confidential:financial_truth:ANALYSIS:redact:r10",
+        "outputGranularity": "redacted_reference_metadata",
+        "precedenceRank": 10,
+        "purpose": "financial_truth",
+        "reasonCode": "access_fact_redacted",
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "financial_confidential:financial_truth:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "financial_truth",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "OPS_FIN",
+        "decision": "allow",
+        "entitlementPredicate": "finance_detail_entitlement",
+        "entryId": "financial_confidential:financial_truth:OPS_FIN:allow:r100",
+        "outputGranularity": "full_value",
+        "precedenceRank": 100,
+        "purpose": "financial_truth",
+        "reasonCode": null,
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "ANALYSIS",
+        "decision": "redact",
+        "entitlementPredicate": "analysis_detail_entitlement",
+        "entryId": "financial_confidential:internal_analysis:ANALYSIS:redact:r20",
+        "outputGranularity": "redacted_reference_metadata",
+        "precedenceRank": 20,
+        "purpose": "internal_analysis",
+        "reasonCode": "access_fact_redacted",
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "financial_confidential:internal_analysis:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "internal_analysis",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "ANALYSIS",
+        "decision": "redact",
+        "entitlementPredicate": "analysis_detail_entitlement",
+        "entryId": "financial_confidential:opportunity_portfolio:ANALYSIS:redact:r20",
+        "outputGranularity": "redacted_reference_metadata",
+        "precedenceRank": 20,
+        "purpose": "opportunity_portfolio",
+        "reasonCode": "access_fact_redacted",
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "financial_confidential:opportunity_portfolio:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "opportunity_portfolio",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "ANALYSIS",
+        "decision": "redact",
+        "entitlementPredicate": "analysis_detail_entitlement",
+        "entryId": "financial_confidential:outcome_value:ANALYSIS:redact:r20",
+        "outputGranularity": "redacted_reference_metadata",
+        "precedenceRank": 20,
+        "purpose": "outcome_value",
+        "reasonCode": "access_fact_redacted",
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "financial_confidential:outcome_value:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "outcome_value",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "financial_confidential"
+      },
+      {
+        "actorGroup": "AUDIT",
+        "decision": "redact",
+        "entitlementPredicate": "audit_need_artifact",
+        "entryId": "identity_sensitive:audit_explanation:AUDIT:redact:r100",
+        "outputGranularity": "redacted_reference_metadata",
+        "precedenceRank": 100,
+        "purpose": "audit_explanation",
+        "reasonCode": "access_fact_redacted",
+        "sensitivityClass": "identity_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "identity_sensitive:control_risk:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "control_risk",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "identity_sensitive"
+      },
+      {
+        "actorGroup": "COMPLIANCE",
+        "decision": "redact",
+        "entitlementPredicate": "exact_identity_need",
+        "entryId": "identity_sensitive:control_risk:COMPLIANCE:redact:r100",
+        "outputGranularity": "redacted_reference_metadata",
+        "precedenceRank": 100,
+        "purpose": "control_risk",
+        "reasonCode": "access_fact_redacted",
+        "sensitivityClass": "identity_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "identity_sensitive:decision_ai:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "decision_ai",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "identity_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "identity_sensitive:financial_truth:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "financial_truth",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "identity_sensitive"
+      },
+      {
+        "actorGroup": "PAYROLL",
+        "decision": "redact",
+        "entitlementPredicate": "exact_identity_need",
+        "entryId": "identity_sensitive:financial_truth:PAYROLL:redact:r100",
+        "outputGranularity": "redacted_reference_metadata",
+        "precedenceRank": 100,
+        "purpose": "financial_truth",
+        "reasonCode": "access_fact_redacted",
+        "sensitivityClass": "identity_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "identity_sensitive:internal_analysis:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "internal_analysis",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "identity_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "identity_sensitive:opportunity_portfolio:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "opportunity_portfolio",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "identity_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "identity_sensitive:outcome_value:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "outcome_value",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "identity_sensitive"
+      },
+      {
+        "actorGroup": "AUDIT",
+        "decision": "redact",
+        "entitlementPredicate": "audit_need_artifact",
+        "entryId": "legal_compliance_sensitive:audit_explanation:AUDIT:redact:r100",
+        "outputGranularity": "redacted_reference_metadata",
+        "precedenceRank": 100,
+        "purpose": "audit_explanation",
+        "reasonCode": "access_fact_redacted",
+        "sensitivityClass": "legal_compliance_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "legal_compliance_sensitive:control_risk:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "control_risk",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "legal_compliance_sensitive"
+      },
+      {
+        "actorGroup": "COMPLIANCE",
+        "decision": "allow",
+        "entitlementPredicate": "compliance_detail_entitlement",
+        "entryId": "legal_compliance_sensitive:control_risk:COMPLIANCE:allow:r100",
+        "outputGranularity": "full_value",
+        "precedenceRank": 100,
+        "purpose": "control_risk",
+        "reasonCode": null,
+        "sensitivityClass": "legal_compliance_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "legal_compliance_sensitive:decision_ai:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "decision_ai",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "legal_compliance_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "legal_compliance_sensitive:financial_truth:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "financial_truth",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "legal_compliance_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "legal_compliance_sensitive:internal_analysis:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "internal_analysis",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "legal_compliance_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "legal_compliance_sensitive:opportunity_portfolio:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "opportunity_portfolio",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "legal_compliance_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "legal_compliance_sensitive:outcome_value:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "outcome_value",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "legal_compliance_sensitive"
+      },
+      {
+        "actorGroup": "AUDIT",
+        "decision": "allow",
+        "entitlementPredicate": "none",
+        "entryId": "operational_internal:audit_explanation:AUDIT:allow:r10",
+        "outputGranularity": "full_value",
+        "precedenceRank": 10,
+        "purpose": "audit_explanation",
+        "reasonCode": null,
+        "sensitivityClass": "operational_internal"
+      },
+      {
+        "actorGroup": "CONTROL",
+        "decision": "allow",
+        "entitlementPredicate": "none",
+        "entryId": "operational_internal:control_risk:CONTROL:allow:r10",
+        "outputGranularity": "full_value",
+        "precedenceRank": 10,
+        "purpose": "control_risk",
+        "reasonCode": null,
+        "sensitivityClass": "operational_internal"
+      },
+      {
+        "actorGroup": "ANALYSIS",
+        "decision": "allow",
+        "entitlementPredicate": "none",
+        "entryId": "operational_internal:decision_ai:ANALYSIS:allow:r10",
+        "outputGranularity": "full_value_non_authoritative",
+        "precedenceRank": 10,
+        "purpose": "decision_ai",
+        "reasonCode": null,
+        "sensitivityClass": "operational_internal"
+      },
+      {
+        "actorGroup": "OPS_FIN",
+        "decision": "allow",
+        "entitlementPredicate": "none",
+        "entryId": "operational_internal:financial_truth:OPS_FIN:allow:r10",
+        "outputGranularity": "full_value",
+        "precedenceRank": 10,
+        "purpose": "financial_truth",
+        "reasonCode": null,
+        "sensitivityClass": "operational_internal"
+      },
+      {
+        "actorGroup": "ANALYSIS",
+        "decision": "allow",
+        "entitlementPredicate": "none",
+        "entryId": "operational_internal:internal_analysis:ANALYSIS:allow:r10",
+        "outputGranularity": "full_value",
+        "precedenceRank": 10,
+        "purpose": "internal_analysis",
+        "reasonCode": null,
+        "sensitivityClass": "operational_internal"
+      },
+      {
+        "actorGroup": "ANALYSIS",
+        "decision": "allow",
+        "entitlementPredicate": "none",
+        "entryId": "operational_internal:opportunity_portfolio:ANALYSIS:allow:r10",
+        "outputGranularity": "full_value",
+        "precedenceRank": 10,
+        "purpose": "opportunity_portfolio",
+        "reasonCode": null,
+        "sensitivityClass": "operational_internal"
+      },
+      {
+        "actorGroup": "ANALYSIS",
+        "decision": "allow",
+        "entitlementPredicate": "none",
+        "entryId": "operational_internal:outcome_value:ANALYSIS:allow:r10",
+        "outputGranularity": "full_value",
+        "precedenceRank": 10,
+        "purpose": "outcome_value",
+        "reasonCode": null,
+        "sensitivityClass": "operational_internal"
+      },
+      {
+        "actorGroup": "AUDIT",
+        "decision": "redact",
+        "entitlementPredicate": "audit_need_artifact",
+        "entryId": "relationship_sensitive:audit_explanation:AUDIT:redact:r100",
+        "outputGranularity": "redacted_reference_metadata",
+        "precedenceRank": 100,
+        "purpose": "audit_explanation",
+        "reasonCode": "access_fact_redacted",
+        "sensitivityClass": "relationship_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "relationship_sensitive:control_risk:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "control_risk",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "relationship_sensitive"
+      },
+      {
+        "actorGroup": "COMPLIANCE",
+        "decision": "allow",
+        "entitlementPredicate": "compliance_detail_entitlement",
+        "entryId": "relationship_sensitive:control_risk:COMPLIANCE:allow:r100",
+        "outputGranularity": "full_value",
+        "precedenceRank": 100,
+        "purpose": "control_risk",
+        "reasonCode": null,
+        "sensitivityClass": "relationship_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "relationship_sensitive:decision_ai:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "decision_ai",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "relationship_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "relationship_sensitive:financial_truth:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "financial_truth",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "relationship_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "relationship_sensitive:internal_analysis:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "internal_analysis",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "relationship_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "relationship_sensitive:opportunity_portfolio:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "opportunity_portfolio",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "relationship_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "suppress",
+        "entitlementPredicate": "none",
+        "entryId": "relationship_sensitive:outcome_value:ANY_ACTOR:suppress:r0",
+        "outputGranularity": "no_content",
+        "precedenceRank": 0,
+        "purpose": "outcome_value",
+        "reasonCode": "access_dimension_suppressed",
+        "sensitivityClass": "relationship_sensitive"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "allow",
+        "entitlementPredicate": "synthetic_label_visible",
+        "entryId": "synthetic_nonconfidential:audit_explanation:ANY_ACTOR:allow:r10",
+        "outputGranularity": "synthetic_labeled_full_value",
+        "precedenceRank": 10,
+        "purpose": "audit_explanation",
+        "reasonCode": null,
+        "sensitivityClass": "synthetic_nonconfidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "allow",
+        "entitlementPredicate": "synthetic_label_visible",
+        "entryId": "synthetic_nonconfidential:control_risk:ANY_ACTOR:allow:r10",
+        "outputGranularity": "synthetic_labeled_full_value",
+        "precedenceRank": 10,
+        "purpose": "control_risk",
+        "reasonCode": null,
+        "sensitivityClass": "synthetic_nonconfidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "allow",
+        "entitlementPredicate": "synthetic_label_visible",
+        "entryId": "synthetic_nonconfidential:decision_ai:ANY_ACTOR:allow:r10",
+        "outputGranularity": "synthetic_labeled_full_value",
+        "precedenceRank": 10,
+        "purpose": "decision_ai",
+        "reasonCode": null,
+        "sensitivityClass": "synthetic_nonconfidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "allow",
+        "entitlementPredicate": "synthetic_label_visible",
+        "entryId": "synthetic_nonconfidential:financial_truth:ANY_ACTOR:allow:r10",
+        "outputGranularity": "synthetic_labeled_full_value",
+        "precedenceRank": 10,
+        "purpose": "financial_truth",
+        "reasonCode": null,
+        "sensitivityClass": "synthetic_nonconfidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "allow",
+        "entitlementPredicate": "synthetic_label_visible",
+        "entryId": "synthetic_nonconfidential:internal_analysis:ANY_ACTOR:allow:r10",
+        "outputGranularity": "synthetic_labeled_full_value",
+        "precedenceRank": 10,
+        "purpose": "internal_analysis",
+        "reasonCode": null,
+        "sensitivityClass": "synthetic_nonconfidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "allow",
+        "entitlementPredicate": "synthetic_label_visible",
+        "entryId": "synthetic_nonconfidential:opportunity_portfolio:ANY_ACTOR:allow:r10",
+        "outputGranularity": "synthetic_labeled_full_value",
+        "precedenceRank": 10,
+        "purpose": "opportunity_portfolio",
+        "reasonCode": null,
+        "sensitivityClass": "synthetic_nonconfidential"
+      },
+      {
+        "actorGroup": "ANY_ACTOR",
+        "decision": "allow",
+        "entitlementPredicate": "synthetic_label_visible",
+        "entryId": "synthetic_nonconfidential:outcome_value:ANY_ACTOR:allow:r10",
+        "outputGranularity": "synthetic_labeled_full_value",
+        "precedenceRank": 10,
+        "purpose": "outcome_value",
+        "reasonCode": null,
+        "sensitivityClass": "synthetic_nonconfidential"
+      }
+    ],
+    "orderedDecisionAlgorithm": [
+      {
+        "name": "validate_context",
+        "rule": "unknown/mismatched policy, unknown actor authority, unknown purpose, malformed scope/time, or cross-tenant subject produces hard_deny before fact access",
+        "step": 1
+      },
+      {
+        "name": "prohibit_synthetic_misuse",
+        "rule": "synthetic/manual/shadow evidence represented as live or reviewed evidence produces hard_deny",
+        "step": 2
+      },
+      {
+        "name": "subject_level_gate",
+        "rule": "if actor is prohibited from the subject at all, produce hard_deny and perform no dimension evaluation",
+        "step": 3
+      },
+      {
+        "name": "identity_raw_gate",
+        "rule": "identity_sensitive raw identifier content is hard_deny unless exact_identity_need or audit_need_artifact predicate is satisfied for the exact identity-field class; reference metadata follows matrix rows",
+        "step": 4
+      },
+      {
+        "name": "collect_applicable_sensitivities",
+        "rule": "evaluate the fact's own sensitivity class plus every dimension-overlay sensitivity class applicable to the requested dimension/fact family",
+        "step": 5
+      },
+      {
+        "name": "match_matrix_entries",
+        "rule": "for each sensitivity/purpose pair, select entries whose actorGroup contains the actor authority class and whose entitlement predicate evaluates true for exact actor/tenant/purpose/subject/scope/time/evidence",
+        "step": 6
+      },
+      {
+        "name": "no_match_fail_closed",
+        "rule": "if no entry matches a required sensitivity/purpose evaluation, that evaluation is suppress with access_dimension_suppressed",
+        "step": 7
+      },
+      {
+        "name": "precedence_then_restrictiveness",
+        "rule": "within one sensitivity/purpose evaluation, discard entries below the highest matching precedenceRank; merge same-rank decisions by higher decisionRestrictivenessRank; equal decisions merge to the higher granularityRestrictivenessRank; incompatible equal-rank granularity is suppress",
+        "step": 8
+      },
+      {
+        "name": "merge_across_sensitivities",
+        "rule": "merge all applicable sensitivity evaluations by higher decisionRestrictivenessRank; equal decisions merge granularity by higher granularityRestrictivenessRank; incompatibility is suppress",
+        "step": 9
+      },
+      {
+        "name": "decision_ai_nonauthoritative",
+        "rule": "decision_ai output is always non-authoritative and never unlocks employment/legal/relationship/identity-sensitive detail",
+        "step": 10
+      },
+      {
+        "name": "state_mapping",
+        "rule": "allow permits fact use at output granularity; redact produces redacted dimension/fact state unless the dimension value is computable without withheld detail; suppress produces suppressed state and never absent-evidence unknown; hard_deny produces request_error/access_hard_denied",
+        "step": 11
+      },
+      {
+        "name": "audit_fail_closed",
+        "rule": "required access-decision audit is created before sensitive fact access and resolution/read audit after digest computation; audit failure produces audit_event_unavailable fail-closed outcome",
+        "step": 12
+      }
+    ],
+    "policyVersion": "G1-ACCESS-2026-12-17.v2",
+    "precedenceSemantics": {
+      "equalRankConflictBehavior": "same decisions merge to higher granularityRestrictivenessRank; incompatible granularity or differing decisions merge to the higher decisionRestrictivenessRank, with unresolved incompatibility suppress",
+      "genericSuppressRank": 0,
+      "rule": "higher precedenceRank is a more specific matching rule; discard lower-rank matches for the same sensitivity/purpose evaluation, then merge same-rank matches restrictively"
+    },
+    "predicateEvaluationRules": {
+      "artifact_required": "true iff a valid artifact satisfying artifactRequirement exactly matches actor/tenant/purpose/subject/fact-or-identity scope and evaluation time; authority class alone is insufficient",
+      "authority_or_artifact": "true iff actor authority class is in authorityClasses, or a valid artifact satisfying artifactRequirement exactly matches actor/tenant/purpose/subject/fact-or-identity scope and evaluation time; system_service may use authority/artifact only where systemServiceRule.mayQualify is true and purpose is in allowedPurposes",
+      "constant": "returns the boolean value exactly",
+      "projection_flag_required": "true iff the output-projection context contains the named boolean flag with requiredValue; absent/mismatched flag is false"
+    }
+  },
+  "artifactRequirementMatrix": {
+    "matrixVersion": "HS-ARTIFACT-MATRIX-1",
+    "rows": [
+      {
+        "approvalGateReadinessRequirement": "never legal classification or activation by itself",
+        "factUse": "observed_w2_1099_evidence_state",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "downstream gates independently owned",
+        "factUse": "legal_classification_conclusion_approved_within_scope",
+        "qualifiedReviewArtifactRequired": true,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "dependent uses fail closed where review required",
+        "factUse": "classification_unreviewed_pending_expired_rejected",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "approved versioned terms required for managed owner-operator modeled economics",
+        "factUse": "compensation_method_version",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "never contractor settlement or classification approval",
+        "factUse": "payroll_wage_evidence",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "never payroll wages or classification approval",
+        "factUse": "contractor_settlement_evidence",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "no worker-classification inference",
+        "factUse": "asset_title_lease_control_lien_fact",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "no activation by itself",
+        "factUse": "operating_authority_fact",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "matrix/readiness projection remains compliance-controlled",
+        "factUse": "related_party_affirmative_fact",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "unsupported negative remains unknown",
+        "factUse": "related_party_explicit_negative_zero_empty_fact",
+        "qualifiedReviewArtifactRequired": true,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "compliance-controlled TP-LP-048 matrix/readiness/gate required",
+        "factUse": "independence_conclusion_related_party_permission",
+        "qualifiedReviewArtifactRequired": true,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "mapping approval/audit required; not consent/classification/legal review",
+        "factUse": "party_identity_mapping",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "governed approval/audit; ambiguous links unresolved",
+        "factUse": "legally_material_party_merge_split",
+        "qualifiedReviewArtifactRequired": true,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "owning activation gate must independently allow; otherwise blocked",
+        "factUse": "high_risk_company_truck_observed_1099_activation",
+        "qualifiedReviewArtifactRequired": true,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "owning transition gate required",
+        "factUse": "lifecycle_termination_suspension_correction_transition",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "compliance-controlled projection only; hybrid resolver never derives it",
+        "factUse": "contract_canon_readiness",
+        "qualifiedReviewArtifactRequired": true,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      },
+      {
+        "approvalGateReadinessRequirement": "mismatch/tamper fails closed",
+        "factUse": "artifact_integrity",
+        "qualifiedReviewArtifactRequired": false,
+        "rawEvidenceRequired": true,
+        "unknownApplicabilityBehavior": "fail_closed",
+        "wrongKindSubstitutionBehavior": "fail_closed"
+      }
+    ]
+  },
+  "canonicalSerialization": "HS-CANON-JSON-1",
+  "controlledVocabularyRegistry": {
+    "artifactVersion": "HS-VOCAB-REG-2026-12-17.v1",
+    "canonicalJsonSha256": "085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931",
+    "canonicalLFSha256": "302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba"
+  },
+  "digestAlgorithm": "sha256",
+  "digestEncoding": "lowercase_hex",
+  "effectiveDate": "2026-12-17",
+  "populationRegistry": {
+    "populationRegistryVersion": "HS-POPULATION-REG-2026-12-17.v1",
+    "populations": [
+      {
+        "meaning": "All canonical hybrid operating arrangements regardless of model.",
+        "membershipPredicate": {
+          "conjunction": [
+            {
+              "dimensionKey": "operating_model",
+              "operator": "in",
+              "values": [
+                "lease_purchase",
+                "managed_owner_operator",
+                "company_fleet",
+                "hybrid_transition"
+              ]
+            }
+          ]
+        },
+        "owner": "cto_architecture",
+        "populationKey": "all_hybrid_arrangements",
+        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "state": "active",
+        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
+      },
+      {
+        "meaning": "Legacy lease-purchase arrangements preserved without blanket backfill.",
+        "membershipPredicate": {
+          "conjunction": [
+            {
+              "dimensionKey": "operating_model",
+              "operator": "eq",
+              "value": "lease_purchase"
+            }
+          ]
+        },
+        "owner": "cto_architecture",
+        "populationKey": "lp_legacy_population",
+        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "state": "active",
+        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
+      },
+      {
+        "meaning": "Managed owner-operator arrangements.",
+        "membershipPredicate": {
+          "conjunction": [
+            {
+              "dimensionKey": "operating_model",
+              "operator": "eq",
+              "value": "managed_owner_operator"
+            }
+          ]
+        },
+        "owner": "cto_architecture",
+        "populationKey": "managed_owner_operator_population",
+        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "state": "active",
+        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
+      },
+      {
+        "meaning": "Company-fleet arrangements.",
+        "membershipPredicate": {
+          "conjunction": [
+            {
+              "dimensionKey": "operating_model",
+              "operator": "eq",
+              "value": "company_fleet"
+            }
+          ]
+        },
+        "owner": "cto_architecture",
+        "populationKey": "company_fleet_population",
+        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "state": "active",
+        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
+      },
+      {
+        "meaning": "Worker engagements whose observed/pay channel facts are payroll wage facts.",
+        "membershipPredicate": {
+          "conjunction": [
+            {
+              "dimensionKey": "pay_channel",
+              "operator": "eq",
+              "value": "payroll_wage"
+            }
+          ]
+        },
+        "owner": "cto_architecture",
+        "populationKey": "w2_payroll_population",
+        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "state": "active",
+        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
+      },
+      {
+        "meaning": "Worker engagements whose observed/pay channel facts are contractor settlement facts.",
+        "membershipPredicate": {
+          "conjunction": [
+            {
+              "dimensionKey": "pay_channel",
+              "operator": "eq",
+              "value": "contractor_settlement"
+            }
+          ]
+        },
+        "owner": "cto_architecture",
+        "populationKey": "contractor_settlement_population",
+        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "state": "active",
+        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
+      },
+      {
+        "meaning": "Company-truck observed-1099 arrangements requiring qualified review before activation evaluation.",
+        "membershipPredicate": {
+          "conjunction": [
+            {
+              "dimensionKey": "operating_model",
+              "operator": "eq",
+              "value": "company_fleet"
+            },
+            {
+              "dimensionKey": "observed_worker_relationship",
+              "operator": "eq",
+              "value": "observed_1099"
+            }
+          ]
+        },
+        "owner": "cto_architecture",
+        "populationKey": "high_risk_observed_1099_population",
+        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "state": "active",
+        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
+      },
+      {
+        "meaning": "Subjects whose dependent use requires exact scoped classification/legal review because review is absent, pending, expired, rejected, or superseded.",
+        "membershipPredicate": {
+          "conjunction": [
+            {
+              "dimensionKey": "classification_review",
+              "operator": "in",
+              "values": [
+                "unreviewed",
+                "pending",
+                "expired",
+                "rejected",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "owner": "cto_architecture",
+        "populationKey": "review_required_population",
+        "populationVersion": "HS-POPULATION-2026-12-17.v1",
+        "state": "active",
+        "unknownHandling": "unknown dimension values never satisfy membership; conflicted values produce conflicted population evaluation"
+      }
+    ]
+  },
+  "registryVersion": "HS-GOV-POLICY-REG-2026-12-17.v1",
+  "rowAdaptationMatrix": {
+    "matrixVersion": "G1-ROW-ADAPT-2026-12-17.v1",
+    "rows": [
+      {
+        "allowedCanonicalUse": "legal_entity intrinsic party plus carrier_legal_entity capacity where row scope matches",
+        "conflictBehavior": "conflicting legal-entity status/type leaves capacity unresolved; no overwrite",
+        "decidingAuthority": "domain_control_plane with compliance review where legally material",
+        "prohibitedInference": "carrier status never implies employer/payer/classification",
+        "requiredEvidenceBeforeAdaptation": "tenant row identity, legal-entity type/status evidence, exact source lineage",
+        "rowType": "legal_entities_carrier",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
+        "allowedCanonicalUse": "legal_entity intrinsic party plus equipment_owner_legal_entity capacity",
+        "conflictBehavior": "competing owner rows remain conflicted until governed correction",
+        "decidingAuthority": "domain_control_plane",
+        "prohibitedInference": "ownership never implies worker status or operating authority",
+        "requiredEvidenceBeforeAdaptation": "equipment/title/ownership evidence linked to exact legal entity",
+        "rowType": "legal_entities_equipment_owner",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
+        "allowedCanonicalUse": "business_organization or legal_entity intrinsic party plus contractor-business capacity linkage only as evidenced",
+        "conflictBehavior": "person-shaped contractor evidence does not convert row to person; conflict quarantines",
+        "decidingAuthority": "domain_control_plane",
+        "prohibitedInference": "contractor row is never the human worker by itself",
+        "requiredEvidenceBeforeAdaptation": "contractor row tenant/status/source lineage plus evidence that the row represents an organization",
+        "rowType": "contractors",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
+        "allowedCanonicalUse": "person intrinsic party plus worker_person capacity only where evidence establishes a natural-person worker",
+        "conflictBehavior": "ambiguous organization/person evidence leaves intrinsic kind unresolved and blocks dependent use",
+        "decidingAuthority": "domain_control_plane; payroll/compliance authority for payroll evidence",
+        "prohibitedInference": "driver label never implies W-2/1099 classification, payer, or employment status",
+        "requiredEvidenceBeforeAdaptation": "worker/payroll/operational evidence establishing natural-person subject; exact tenant row/source lineage",
+        "rowType": "performance_drivers",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
+        "allowedCanonicalUse": "external_organization or unresolved_intrinsic party plus external_provider capacity",
+        "conflictBehavior": "duplicate/reused keys remain mapping conflict; no merge by similarity",
+        "decidingAuthority": "source_integration_control_plane",
+        "prohibitedInference": "provider identity never implies reviewer authority or approval competence",
+        "requiredEvidenceBeforeAdaptation": "provider source object type/key, source-system evidence, mapping approval",
+        "rowType": "external_provider_integration_mapping",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
+        "allowedCanonicalUse": "equipment subject reference, never a party",
+        "conflictBehavior": "VIN/equipment conflicts quarantine subject mapping",
+        "decidingAuthority": "domain_control_plane",
+        "prohibitedInference": "equipment identity never implies party identity, ownership, classification, or operating model",
+        "requiredEvidenceBeforeAdaptation": "exact tenant equipment identity/source lineage",
+        "rowType": "equipment_units",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
+        "allowedCanonicalUse": "program/terms subject reference, never a party",
+        "conflictBehavior": "version conflict fails closed",
+        "decidingAuthority": "domain_control_plane",
+        "prohibitedInference": "current defaults never rewrite historical signed/approved terms",
+        "requiredEvidenceBeforeAdaptation": "exact immutable/versioned program key/reference",
+        "rowType": "program_options_configuration",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
+        "allowedCanonicalUse": "artifact/evidence reference, never intrinsic party-kind evidence unless controlled content establishes identity",
+        "conflictBehavior": "hash/kind/scope/tenant mismatch fails closed",
+        "decidingAuthority": "compliance_legal control plane for legally significant evidence",
+        "prohibitedInference": "artifact existence never implies approval, consent, classification, activation, or party kind",
+        "requiredEvidenceBeforeAdaptation": "exact artifact kind/version/hash/scope/valid time/source lineage",
+        "rowType": "contract_document_evidence",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      },
+      {
+        "allowedCanonicalUse": "person/organization only when promotion evidence exists; otherwise unresolved_intrinsic",
+        "conflictBehavior": "insufficient evidence preserves unresolved intrinsic state",
+        "decidingAuthority": "domain_control_plane with compliance review for sensitive/legally material cases",
+        "prohibitedInference": "names, email domains, phone/address, tax-ID fragments, or provider labels never establish intrinsic kind by themselves",
+        "requiredEvidenceBeforeAdaptation": "controlled promotion evidence plus source lineage",
+        "rowType": "manual_source_party_evidence",
+        "unknownHandling": "remain unresolved; no guessing or blanket backfill"
+      }
+    ]
+  },
+  "schemaVersion": "HS-GOV-POLICY-REGISTRY-SCHEMA-1",
+  "status": "candidate_design_off_integration"
+}

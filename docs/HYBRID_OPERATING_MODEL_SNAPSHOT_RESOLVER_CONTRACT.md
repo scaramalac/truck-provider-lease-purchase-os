@@ -1,11 +1,11 @@
 # Hybrid Operating Model Dimension Snapshot Resolver Contract
 
-**Status:** G1 design contract, v0.3 — queued off-integration hardening candidate responsive to Compliance SSR-R1 through SSR-R6 and DS2-R2/DS2-R5.
+**Status:** G1 design contract, v0.4 — queued off-integration hardening candidate responsive to Compliance DS3-R3 deterministic access-decision requirements.
 **Date:** 2026-12-17 UTC
 **Lane:** software-factory / domain architecture
 **Controlling domain contract:** `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md` v0.3 candidate
-**Related source contract:** `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` v0.2 hardening candidate
-**Shared grammar:** this v0.3 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.2 for canonical serialization/hash, time, identity, source-key normalization, exact controlled vocabulary registry, structured scope references, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
+**Related source contract:** `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` v0.4 hardening candidate
+**Shared grammar:** this v0.4 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.3 for canonical serialization/hash, time, identity, source-key normalization, exact controlled vocabulary registry, structured scope references, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, resolver implementation, database access path, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
 **Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts; adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
 
@@ -19,9 +19,9 @@ The controlling v0.3 domain contract defines the snapshot shape and service cata
 
 ## 0.1 Hardened dependency posture
 
-This resolver is composable only with the hardened source-envelope v0.3 candidate, canonical entity v0.3 candidate, and shared canonical grammar v0.2 contract. It must not consume superseded companion grammar, raw source rows, convenience projections, free-text scopes, or unversioned correction/hash/time semantics. Because the companions are being revised as one mutually dependent design set, exact reviewed candidate SHAs must be pinned in lane evidence at CTO/architecture/Compliance adoption time; implementation must use those exact reviewed versions, not floating branch state.
+This resolver is composable only with the hardened source-envelope v0.4 candidate, canonical entity v0.4 candidate, and shared canonical grammar v0.3 contract. It must not consume superseded companion grammar, raw source rows, convenience projections, free-text scopes, or unversioned correction/hash/time semantics. Because the companions are being revised as one mutually dependent design set, exact reviewed candidate SHAs must be pinned in lane evidence at CTO/architecture/Compliance adoption time; implementation must use those exact reviewed versions, not floating branch state.
 
-Pinned upstream companion candidates for this v0.3 resolver contract: shared grammar canonical LF SHA-256 `ea29458b5118ffd14f5d08db9ab77755972d51aac79bd045ca4d3eb9c9d91275`; source-envelope v0.3 canonical LF SHA-256 `ad3fc92dd777e7a666f7aa83f9e52de3bfff55eb05acc153ce2279a10558a269`; canonical-entity v0.3 canonical LF SHA-256 `a2ef610042e44a5543bff803c4c211e32d94b401629b78f688cd6b8b290892da`; controlled-vocabulary registry canonical LF SHA-256 `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` and canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931`. Resolver subject, party, actor, arrangement, relationship, source-key, scope, and artifact identity must use the pinned entity topology and grammar, not a parallel identity model.
+Pinned upstream companion candidates for this v0.4 resolver contract: shared grammar canonical LF SHA-256 `dde2960cced7c44dced6f5fb0de963ca0f419e110813991f2dd39bbcaf41fb7a`; source-envelope v0.4 canonical LF SHA-256 `205de59c86e89ced9a73d0da8bb64b352158ff0ecca1e99ed583f7867dbb4a97`; canonical-entity v0.4 canonical LF SHA-256 `0aff8cd5f5508d14b22c3ead3a3017cd9802019229ea8dfefa0d6e8d43709372`; controlled-vocabulary registry canonical LF SHA-256 `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` and canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931`; governance-policy registry canonical LF SHA-256 `9e5701a8a9e8d87c299184dae084654150f614d320273de323370a6272a2d0e5` and canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`. Resolver subject, party, actor, arrangement, relationship, source-key, scope, and artifact identity must use the pinned entity topology and grammar, not a parallel identity model.
 
 Source-object acceptance, quarantine, conflict, stale/out-of-scope valid time, artifact mismatch, exact-unit failure, and correction-congruence failure become resolver facts, unknown/blocked states, or absent evidence according to the hardened source-envelope rules. They never become silent defaults.
 
@@ -364,44 +364,17 @@ Every governed fact, evidence reference, dimension resolution, snapshot, and dig
 
 ### 8.1.1 Exact access-decision matrix
 
-Access behavior is determined by access policy version `G1-ACCESS-2026-12-17.v1` or an exact reviewed successor. Unknown policy, unknown actor authority, unknown purpose, cross-tenant scope, or missing entitlement fails closed.
+Access behavior is determined by the exact machine-readable `accessPolicy` member of governance policy registry artifact `HS-GOV-POLICY-REG-2026-12-17.v1` (canonical LF SHA-256 `9e5701a8a9e8d87c299184dae084654150f614d320273de323370a6272a2d0e5`, canonical JSON SHA-256 `ad6de23c012f94171723125927ee2672aae94f6701ba45dbe27a7b913e7afb11`), access policy version `G1-ACCESS-2026-12-17.v2`, algorithm version `HS-ACCESS-ALGO-1`, or an exact reviewed successor. Unknown policy, unknown actor authority, unknown purpose, cross-tenant scope, missing entitlement, or registry digest mismatch fails closed.
 
-Actor-authority groups used in the matrix are exact logical groups over `ControlledActorAuthorityClass` values:
+Actor-authority groups, entitlement predicates, matrix entries, dimension overlays, identity-field granularity, precedence ranks, decision/granularity restrictiveness ranks, and the ordered decision algorithm are exact only in the machine-readable governance policy registry artifact. This contract intentionally does not restate matrix cells as prose: prose multi-decision cells are not implementation authority. Implementations and probes must evaluate the registry object directly.
 
-| Group | Permitted actor authority classes |
-|---|---|
-| `OPS-FIN` | `owner`, `operations_manager`, `finance_controller`, `system_service` |
-| `ANALYSIS` | `owner`, `operations_manager`, `finance_controller`, `system_service` |
-| `CONTROL` | `owner`, `operations_manager`, `finance_controller`, `compliance_officer`, `legal_counsel` |
-| `COMPLIANCE` | `owner`, `compliance_officer`, `legal_counsel` |
-| `PAYROLL` | `owner`, `payroll_administrator`, `finance_controller`, `compliance_officer` |
-| `AUDIT` | `owner`, `compliance_officer`, `legal_counsel`, `finance_controller`, `external_qualified_reviewer` |
-| `PAYROLL-COMPLIANCE` | `owner`, `payroll_administrator`, `finance_controller`, `compliance_officer`, `legal_counsel` |
-| `COMPLIANCE-AUDIT` | `owner`, `compliance_officer`, `legal_counsel`, `finance_controller`, `external_qualified_reviewer` |
+Authoritative evaluation summary:
 
-Cell notation is `decision:GROUP`. A decision applies only when the authenticated actor has one listed authority class, the tenant/scope is correct, and the purpose is the column purpose. `system_service` may use a group only for a declared service purpose and cannot satisfy qualified human review. `synthetic_test_actor` has no live-evidence authority. The initial logical matrix is:
-
-| Sensitivity class | `financial_truth` | `opportunity_portfolio` | `control_risk` | `outcome_value` | `decision_ai` | `internal_analysis` | `audit_explanation` |
-|---|---|---|---|---|---|---|---|
-| `operational_internal` | allow:OPS-FIN | allow:ANALYSIS | allow:CONTROL | allow:ANALYSIS | allow:ANALYSIS, non-authoritative | allow:ANALYSIS | allow:AUDIT |
-| `financial_confidential` | allow:OPS-FIN; redact:CONTROL actors without finance entitlement | redact:ANALYSIS | allow:CONTROL; otherwise suppress | redact:ANALYSIS | suppress | redact:ANALYSIS only with explicit finance/analysis entitlement | allow:AUDIT |
-| `employment_sensitive` | redact:PAYROLL only; otherwise suppress | suppress | allow:PAYROLL-COMPLIANCE; otherwise suppress | suppress | suppress | suppress | allow:COMPLIANCE-AUDIT with exact audit need |
-| `legal_compliance_sensitive` | suppress | suppress | allow:COMPLIANCE; otherwise suppress | suppress | suppress | suppress | allow:COMPLIANCE-AUDIT with exact audit need |
-| `relationship_sensitive` | suppress | suppress | allow:COMPLIANCE with exact control/risk purpose; otherwise suppress | suppress | suppress | suppress | allow:COMPLIANCE-AUDIT with exact audit need |
-| `identity_sensitive` | hard-deny raw identifiers; redacted references only for PAYROLL-COMPLIANCE exact need | suppress | redacted references only for COMPLIANCE exact need | suppress | suppress | suppress | redacted references only for AUDIT exact need |
-| `synthetic_nonconfidential` | allow only when synthetic provenance remains visible | allow only synthetic-labeled analysis | allow only synthetic-labeled control validation | allow only synthetic-labeled analysis | allow only non-authoritative synthetic-labeled analysis | allow | allow as synthetic evidence |
-
-Dimension-specific overlay:
-
-| Dimension/fact family | Additional rule |
-|---|---|
-| `party_relationship_control`, asserted/derived relationship facts, overlap roles | Never less restrictive than `relationship_sensitive`; derived summaries inherit the most restrictive sensitive input class needed to explain them. |
-| `classification_review`, review artifacts, contract-canon readiness | Never less restrictive than `legal_compliance_sensitive`; readiness existence may be visible only as a scoped status projection where the matrix allows, never as underlying sensitive evidence. |
-| `payer`, compensation method/version, payroll facts | Never less restrictive than `employment_sensitive`; exact money may also be `financial_confidential`. |
-| artifact hashes/lineage metadata | Hash/ID/version lineage may be visible when the underlying artifact content is redacted, provided the metadata itself does not disclose sensitive content. |
-| synthetic dimensions | Synthetic provenance label must remain visible in every allowed projection. |
-
-If sensitivity class and dimension overlay disagree, the more restrictive decision applies. No dimension may be less restrictive than the sensitivity class of the facts needed to resolve it.
+1. Exact matrix input is actor identity/kind/authority class, tenant, purpose, canonical subject, dimension/fact family, fact sensitivity, applicable overlay sensitivity classes, requested identity-field granularity, scope, valid time, evaluation time, governance-policy registry identity, and controlled-vocabulary identity.
+2. Context validation, synthetic-misuse denial, subject-level denial, and identity raw-content denial run before matrix-entry evaluation as ordered in `HS-ACCESS-ALGO-1`.
+3. Matrix entries match only when sensitivity class, purpose, actor group membership, and controlled entitlement predicate all match exactly. Unknown or malformed entitlement evidence makes the predicate false.
+4. If no entry matches, the evaluation suppresses fail-closed. If entries overlap, specificity precedence is applied first; equal-precedence decisions/granularities merge restrictively; unresolved incompatibility suppresses. Overlay sensitivity evaluations merge deterministically across all applicable sensitivity classes.
+5. The final output for each exact input is exactly one machine decision (`allow`, `redact`, `suppress`, or `hard_deny`) plus exact output granularity and machine reason code where applicable. Decision/AI output is always non-authoritative and cannot unlock sensitive detail.
 
 Matrix rules:
 
@@ -418,7 +391,7 @@ Matrix rules:
 
 `accessProjectionDigest` is SHA-256 over the `HS-CANON-JSON-1` bytes of a versioned object containing:
 
-1. access policy version, controlled vocabulary registry version/digest, grammar versions, tenant, canonical subject selector, purpose, actor authority class, and actor kind;
+1. access policy version, exact governance-policy registry version/canonical-LF/canonical-JSON digests, controlled vocabulary registry version/digest, grammar versions, tenant, canonical subject selector, purpose, actor authority class, and actor kind;
 2. per-dimension access decisions (`allow`, `redact`, `suppress`, `hard_deny`) and machine-readable access reason codes;
 3. sensitivity classes evaluated, redaction/suppression policy version, and valid/observation timestamps;
 4. whether subject-level access was allowed before dimension-level evaluation.
@@ -524,6 +497,7 @@ CTO/architecture remains the owner for final reason-code enumeration/reuse acros
 20. `SNAP-DIGEST-TIME-GRAMMAR`: interval boundaries, null semantics, timestamp normalization, canonical serialization, digest input schema, and non-confidential synthetic test vectors are exact and reproducible.
 21. `SNAP-PROVENANCE-ACCESS-AUDIT`: synthetic/live provenance is machine-visible; actor/purpose/tenant/scope authorization, minimum-necessary projection, sensitive-data handling, and read/replay audit are enforced.
 21A. `G1-ACCESS-REDACTION-SEMANTICS`: hard denial, redaction, suppression, partial resolution, machine states/reason codes, access-projection digest, subject-vs-dimension access, and non-circular audit lifecycle are exact and reproducible.
+21B. `G1-ACCESS-DECISION-ALGORITHM-EXACTNESS`: matrix entries, entitlement predicates, precedence, overlay merge, identity raw/reference granularity, one-decision-per-input behavior, and fail-closed conflict handling are exact and reproducible.
 22. `SNAP-PERSISTENCE-RETENTION`: persisted or replayed snapshots have immutable identity, retention/legal-hold/privacy treatment, restatement lineage, backup/restore consistency, and stale-use prohibitions.
 
 ## 12. Open decisions requiring disposition
