@@ -1,0 +1,91 @@
+{
+  "counts": {
+    "unresolved_sql_count": 0,
+    "unresolved_interpolated_sql_count": 0,
+    "runtime_exact_target_dml_count": 0,
+    "unclassified_exact_target_access_count": 4,
+    "runtime_lane_exact_target_access_count": 12,
+    "approved_runtime_lane_exact_target_access_count": 12,
+    "post_behavior_evidence_in_migration_fixture_count": 2,
+    "sign_in_arrangement_secret_ciphertext_readback_count": 0,
+    "sensitive_evidence_output_count": 0,
+    "conformance_oracle_dml_count": 0,
+    "stale_or_unmatched_exemption_count": 0,
+    "physical_wrapper_unproven_count": 0,
+    "unjustified_target_free_migration_fixture_callback_count": 0
+  },
+  "violations": [
+    {
+      "kind": "unregistered_migration_fixture_access",
+      "file": "scripts/validate-synthetic-email-estate.ts",
+      "line": 33,
+      "sqlSha256": "67328eb9f8889a3cad2ddee1787a826c8da6d5e030f50eee01bfe699dc9d10b4",
+      "lane": "migrationOwnerDbClient",
+      "targetTables": [
+        "users"
+      ],
+      "operation": "insert",
+      "reason": "exact-target migration-owner fixture access is not individually registered as arrangement/test-control"
+    },
+    {
+      "kind": "unregistered_migration_fixture_access",
+      "file": "scripts/validate-synthetic-email-estate.ts",
+      "line": 52,
+      "sqlSha256": "9dfc2d9b3ff7dbf8faedfe8321db3ca45cf8a856de93d771144d1d29b9e751ca",
+      "lane": "migrationOwnerDbClient",
+      "targetTables": [
+        "users"
+      ],
+      "operation": "delete",
+      "reason": "exact-target migration-owner fixture access is not individually registered as arrangement/test-control"
+    },
+    {
+      "kind": "oracle_outside_conformance_suite",
+      "file": "tests/helpers/synthetic-email-estate.ts",
+      "line": 193,
+      "sqlSha256": "4e08cf57b1ebd23478bbfdd782aef06963182b0ded86e43165611c276a90e211",
+      "lane": "migrationDb",
+      "targetTables": [
+        "users"
+      ],
+      "operation": "select",
+      "reason": "migration-owner oracle lane used outside the conformance-suite pattern"
+    },
+    {
+      "kind": "unregistered_conformance_oracle_access",
+      "file": "tests/helpers/synthetic-email-estate.ts",
+      "line": 193,
+      "sqlSha256": "4e08cf57b1ebd23478bbfdd782aef06963182b0ded86e43165611c276a90e211",
+      "lane": "migrationDb",
+      "targetTables": [
+        "users"
+      ],
+      "operation": "select",
+      "reason": "migration-owner conformance oracle read is not individually registered"
+    },
+    {
+      "kind": "oracle_outside_conformance_suite",
+      "file": "tests/helpers/synthetic-email-estate.ts",
+      "line": 195,
+      "sqlSha256": "caf7577d6ef8c81c033b6201255567a58f09ece0e1f37fe47e888ea8d819fdff",
+      "lane": "migrationDb",
+      "targetTables": [
+        "users"
+      ],
+      "operation": "select",
+      "reason": "migration-owner oracle lane used outside the conformance-suite pattern"
+    },
+    {
+      "kind": "unregistered_conformance_oracle_access",
+      "file": "tests/helpers/synthetic-email-estate.ts",
+      "line": 195,
+      "sqlSha256": "caf7577d6ef8c81c033b6201255567a58f09ece0e1f37fe47e888ea8d819fdff",
+      "lane": "migrationDb",
+      "targetTables": [
+        "users"
+      ],
+      "operation": "select",
+      "reason": "migration-owner conformance oracle read is not individually registered"
+    }
+  ]
+}

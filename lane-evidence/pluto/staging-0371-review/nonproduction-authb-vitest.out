@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 /tmp/pluto-staging-clean-verify
+
+ ❯ tests/unit/nonproduction-fixture-db.test.ts (17 tests | 1 failed | 16 skipped) 3272ms
+   ❯ non-production migration-owner fixture access (17)
+     × machine-ratchets AUTH-B target-table access and makes sign-in ciphertext read-backs absolute 3270ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 skipped (17)
+   Start at  06:30:12
+   Duration  4.09s (tests 85%, transform 8%, import 7%)
+
