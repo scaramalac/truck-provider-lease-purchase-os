@@ -4,6 +4,26 @@
 // platform/buildId/serverStartedAt/readinessStatus/controlledCredentialsPresent/
 // negativeStartupProbesPassed).
 //
+// THREAT MODEL (angel terminal analysis 2026-12-18, adopted as machinery contract):
+// the emitter, server, process table, socket inspection, and probes all execute on
+// the same operator-controlled host. a sufficiently motivated operator can fabricate
+// ANY local attestation — no process-shape enumeration closes this, because the
+// adversary would control the measurement layer itself. this emitter therefore
+// certifies exactly two things and no more:
+//   1. ACCIDENT-PROOFING: benign environment confusion (stale artifacts, wrong-pin
+//      checkouts, mixed identity, wrapper-shell process shapes, pid reuse,
+//      provenance substitution) cannot silently corrupt binding evidence;
+//   2. DILIGENCE EVIDENCE: the operator demonstrably executed the correct procedure.
+// malice-proofing is supplied by a different layer entirely — the fleet's
+// independent-corroboration layer, where lanes re-execute verification against the
+// produced artifacts. the identity invariant is a whitelist construction: the socket-
+// OWNING process is the single machine-truth anchor the OS provides; everything
+// attested is measured off that anchor or fails closed.
+//
+// v5 — arman round-3 closure: symmetric creation/spawn consistency (V4-F1),
+//   single-pinned-toolchain provenance doctrine (V4-F2), real green positive control
+//   + honest wording (V4-F3). v4 — exact pid equality, family relaxation deleted
+//   (V3-F1), mandatory measured git provenance (V3-F2), strict probe ordering (V3-F3).
 // v3 — arman second-lane SL-G1..G9 closure on top of the v2 launcher architecture:
 //   SL-G1  server identity is bound by SOCKET OWNERSHIP: the launcher-recorded pid
 //          must exactly own the loopback listener socket on the
