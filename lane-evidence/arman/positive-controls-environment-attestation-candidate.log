@@ -1,0 +1,21 @@
+PASS parseArgs captures required values
+PASS parseArgs rejects positional input
+PASS loopback base URL accepts 127.0.0.1 with port
+PASS loopback base URL refuses external host
+PASS windows next-start command shape accepted
+PASS wrong port rejected
+PASS missing explicit loopback host rejected
+PASS non-next command rejected
+PASS pinned repository path accepted when matching
+PASS wrong pinned repository path rejected
+PASS lowercase -h is not accepted as hostname evidence
+PASS valid negative probe output accepted non-vacuously
+PASS negative probe output missing empty variant refused
+PASS negative probe readiness refused
+PASS negative probe leaked secret refused
+PASS valid request-server attestation accepted
+PASS request attestation wrong readiness refused
+PASS request attestation controlled presence true refused
+PASS request attestation dotenv controlled presence refused
+PASS request attestation source hash mismatch refused
+environment-attestation candidate positive controls: 20 passed, 0 failed
