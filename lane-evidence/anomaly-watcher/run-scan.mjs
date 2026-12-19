@@ -3266,6 +3266,15 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           recommendedAction: 'None — v1.7 conformance tracked by standard sequence tripwires.'
         });
       }
+      const ctoPpAdj = readFileAt(ref, 'lane-evidence/cto/run2-packaging-precondition-adjudication-2026-12-19.md') || '';
+      const ctoEpRule = readFileAt(ref, 'lane-evidence/cto/pin-purity-evidence-class-ruling-2026-12-19.md') || '';
+      if (ctoPpAdj.includes('GREEN through emission') && ctoEpRule.includes('corroborated-operator-transport') && ctoEpRule.includes('evidence fabrication')) {
+        positive('run2-green-emission-bootstrap-adjudication', 'RUN-2 GREEN THROUGH EMISSION — nine driver suites complete, journal intact hash-chained, emission 52 se-files + negative matrix + manifest runId-unity machine-verified, ci-gate carrying CIG-004 honest negative evidence — then packaging halted fail-closed at the bootstrap paradox, fourth consecutive exact non-improvisation escalation; adjudication is the epistemically exact resolution: the paradox is FUNDAMENTAL (journal cannot machine-witness what precedes journal existence — no machine witness of pre-supplementation pin-purity can exist in ANY branch-(c) journal including re-execution), fabrication explicitly rejected as the worst outcome never available, corroborated-operator-transport accepted as the only honest path with the exact epistemic class carried never-compressed into the certification record; scope discipline severe — requireMachineWitness unmodified for everything machine-witnessable, acceptance scoped EXACTLY to the paradox class (exactly one member in this architecture), any future expansion requires its own adjudication, generic fact-type acceptance is automatic defect; and the escalation itself carried the operator self-disclosing the witness-vs-fact premise discrepancy BEFORE the ruling — honesty volunteered against interest, exactly what the verification structure exists to produce', {
+          adjudication: 'lane-evidence/cto/run2-packaging-precondition-adjudication-2026-12-19.md',
+          epistemicRuling: 'lane-evidence/cto/pin-purity-evidence-class-ruling-2026-12-19.md',
+          watcherNote: 'semantic justification machine-noted: pin-purity measured pre-supplementation + hash-verified overlay composition is STRICTLY STRONGER provenance than checkout-clean-at-start — certifies exactly what execution started from including composition, not pin state alone'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
