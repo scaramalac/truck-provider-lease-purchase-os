@@ -2972,6 +2972,21 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         addendum: ctoAddendumPath,
         watcherNote: 'the package now carries its own negative evidence — a decision made against this input is maximally informed; scanner detector corrected so these input documents can never be misread as the decision itself'
       });
+      const arielHbPhantom = readFileAt(ref, 'lane-evidence/ariel/heartbeats.md') || '';
+      const phantomReported = arielHbPhantom.includes('owner-decision-assistance-2026-12-19.md') && arielHbPhantom.includes('NO reachable commit') && arielHbPhantom.includes('reported not suppressed');
+      const phantomFileExists = (readFileAt(ref, 'lane-evidence/cto/owner-decision-assistance-2026-12-19.md') || '').length > 0;
+      if (phantomReported && !phantomFileExists) upsertFinding({
+        id: 'AW-INTEGRITY-PHANTOM-CTO-FILE-DETECTION-09-39Z',
+        class: 'branch-integrity', severity: 'medium', status: 'tracked-investigation-open',
+        title: 'ariel poll detector fired on cto/owner-decision-assistance-2026-12-19.md at 09:39Z but the file exists in no reachable commit (rev-list 30 commits negative, fsck clean) — unresolved transient-ref or detector artifact, honestly reported not suppressed',
+        owner: 'Anomaly Watcher / CTO / fleet infrastructure', refs: { integration: ref },
+        evidence: { report: 'lane-evidence/ariel/heartbeats.md 2026-12-19T09:41:13Z entry', scannerVerification: 'file absent from all reachable commits at scan anchor; no force-push detected on integration ref; branch rebase-push contention is extreme — most plausible explanation is a push-then-rebase-away race during heavy fleet traffic, with the alternative (detector artifact) not eliminated', significance: 'the filename implies an owner-decision-assistance document was at least drafted/attempted — if a commit was pushed and then withdrawn, the withdrawal itself is process-relevant and should be disclosed by the authoring lane' },
+        recommendedAction: 'If any lane pushed then rebased-away a commit carrying this file, disclose it. Otherwise close as detector artifact with the ref-state race documented. Watch for recurrence — a second phantom detection would discriminate the explanations.'
+      });
+      if (phantomReported && !phantomFileExists) positive('phantom-file-detection-honestly-reported-not-suppressed', 'ariel recorded an unresolvable detection anomaly in the open rather than suppressing it: poll detector fired on a cto file that exists in no reachable commit, rev-list search negative, fsck clean — reported with both candidate explanations (transient ref state vs detector artifact) explicitly unresolved', {
+        report: 'lane-evidence/ariel/heartbeats.md',
+        watcherNote: 'exactly the evidence-hygiene posture the escalation branch demands — unexplainable observations are evidence too'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
