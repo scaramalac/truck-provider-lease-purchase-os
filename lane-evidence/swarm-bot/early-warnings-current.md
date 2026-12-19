@@ -1,16 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-19T05:08:45.499Z)
+# SWARM BOT early warnings — current (2026-12-19T05:14:04.063Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-reaper | idle | 22m | adjoining-fanatic | — | 2026-12-19T04:46:00.000Z |
-| warning | cto | idle | 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T04:29:58.000Z |
-| warning | gino | idle | 22m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-19T04:46:07.000Z |
-| warning | noe | idle | 35m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T04:33:14.000Z |
-| warning | pluto | idle | 22m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
-| warning | security-reviewer | idle | 24m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
-| warning | space | idle | 22m | vanilla-router | — | 2026-12-19T04:46:04.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-19T04:52:44.000Z |
+| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-19T04:52:55.000Z |
+| warning | cto | idle | 44m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T04:29:58.000Z |
+| warning | pluto | idle | 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
+| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-19T04:53:03.000Z |
+| warning | security-reviewer | idle | 29m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
