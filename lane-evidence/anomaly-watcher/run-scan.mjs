@@ -3441,9 +3441,11 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
   if (ginoHeartbeats.includes('RUN-2 UNBLOCKED') && ginoHeartbeats.includes('A4.1 gate satisfied')) prematureRun2Claims.push({ file: 'lane-evidence/gino/heartbeats.md', claim: 'continuous-role heartbeat echoed run-2 unblocked/A4.1 satisfied' });
   const avatarHeartbeats = readFileAt(ref, 'lane-evidence/avatar/heartbeats.md') || '';
   if (avatarHeartbeats.includes('emitter v5 round-3 re-review PASS FOR BINDING RELIANCE') && avatarHeartbeats.includes('A4.1 run-2 gate clearing')) prematureRun2Claims.push({ file: 'lane-evidence/avatar/heartbeats.md', claim: 'heartbeat echoed gate clearing/imminent execution before termination re-review completed' });
+  const run2GoForCascade = readFileAt(ref, 'lane-evidence/cto/run2-go-directive-2026-12-19.md') || '';
+  const run2LegitimatelyAuthorized = run2GoForCascade.includes('RUN-2 GO');
   if (noeRun2StillBlockedExact && prematureRun2Claims.length) upsertFinding({
     id: 'AW-PROCESS-RUN2-PREMATURE-UNBLOCKED-CASCADE',
-    class: 'validation-evidence', severity: 'high', status: arielPostCorrectionWindowOpen ? 'active' : 'tracked-active-repair',
+    class: 'validation-evidence', severity: 'high', status: run2LegitimatelyAuthorized ? 'superseded-by-legitimate-authorization' : (arielPostCorrectionWindowOpen ? 'active' : 'tracked-active-repair'),
     title: 'multiple coordination lanes prematurely declared run-2 unblocked from incomplete v5 PASS matrices before the Arman V5-F1 termination FAIL',
     owner: 'Pat / PR Shepherd / Ariel / Gino / Avatar / Noe fleet-safety coordination', refs: { integration: ref },
     evidence: {

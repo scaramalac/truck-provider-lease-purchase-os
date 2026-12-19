@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-19T16:29:32.910Z
-Integration: `0362725eee0982df826fb027cde595fc6d7e3f7d`
+Generated: 2026-12-19T16:57:32.955Z
+Integration: `9af8ba258bf798ef9976c1988c49419394a15a34`
 Main: `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -75,7 +75,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **MEDIUM** `AW-RC-CTO-FABRICATED-PRECEDENT-ERRATUM-CAUGHT-PRE-RELIANCE` — CTO predisposition ruling cited a precedent that did not exist — fabricated-by-assumption class, caught pre-reliance, erratum unminimized — status `tracked-adjudicated`; owner: CTO
 - **HIGH** `AW-RC-WITNESS-MACHINERY-WIT-F1-F3-REPAIR-PENDING` — WIT-F1/F2/F3 witness-executable pinning repair has landed — acceptance now depends on the final-bytes verification cycle covering emitter+journal+launcher — status `tracked-validation-pending`; owner: arman / viktor / CTO certification-machinery governance
 - **MEDIUM** `AW-RC-EVIDENCE-SEMANTICS-SERVERAPPENV-NODEENV-DISPOSITION-OPEN` — consolidated repair closure does not visibly disposition serverAppEnv honest-binding-or-rename or the NODE_ENV bypass — two ruling-enumerated items unaccounted in the closure record — status `tracked-adjudication-required`; owner: Atlas / arman / CTO certification-machinery governance
-- **HIGH** `AW-PROCESS-RUN2-PREMATURE-UNBLOCKED-CASCADE` — multiple coordination lanes prematurely declared run-2 unblocked from incomplete v5 PASS matrices before the Arman V5-F1 termination FAIL — status `active`; owner: Pat / PR Shepherd / Ariel / Gino / Avatar / Noe fleet-safety coordination
+- **HIGH** `AW-PROCESS-RUN2-PREMATURE-UNBLOCKED-CASCADE` — multiple coordination lanes prematurely declared run-2 unblocked from incomplete v5 PASS matrices before the Arman V5-F1 termination FAIL — status `superseded-by-legitimate-authorization`; owner: Pat / PR Shepherd / Ariel / Gino / Avatar / Noe fleet-safety coordination
 - **HIGH** `AW-RC-G14-EMITTER-CANON-REPAIR-DIRECT-LANDING-UNREVIEWED` — G14 script-evidence emitter was mutated directly in canon without independent exact-byte PASS or explicit CTO adjudication, while run-2 is still blocked — status `active`; owner: Atlas / Release Tester / Arman / CTO certification-machinery governance
 - **HIGH** `AW-RC-RERUN-MACHINERY-V4-DIRECT-LANDING-UNADJUDICATED` — emitter v4 repair landed directly in executable lane-evidence harness without pre-landing independent PASS or CTO procedural disposition — status `active`; owner: Atlas / Arman / security-reviewer / CTO certification-machinery governance
 - **HIGH** `AW-RC-RERUN-MACHINERY-V3-DIRECT-LANDING-UNADJUDICATED` — emitter/launcher v3 SL-G1..G9 repair landed directly in executable lane-evidence harness without pre-landing independent PASS or CTO procedural disposition — status `active`; owner: Atlas / Arman / security-reviewer / CTO certification-machinery governance
