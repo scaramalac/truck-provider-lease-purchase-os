@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-19T15:40:56.267Z)
+# SWARM BOT early warnings — current (2026-12-19T15:46:16.887Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **4**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **4**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 8h 21m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T07:19:51.000Z |
-| critical | pluto | dead | 10h 54m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
-| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-19T15:18:10.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-19T15:17:59.000Z |
-| warning | security-reviewer | idle | 35m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T15:05:48.000Z |
-| critical | transport-primary | dead | 7h 1m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-19T15:24:57.000Z |
+| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-19T15:24:38.000Z |
+| critical | noe | dead | 8h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T07:19:51.000Z |
+| critical | pluto | dead | 11h | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-19T15:24:50.000Z |
+| warning | security-reviewer | idle | 40m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T15:05:48.000Z |
+| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-19T15:24:59.000Z |
+| critical | transport-primary | dead | 7h 6m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 9e6149d landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair real sandbox adapter row dedup
