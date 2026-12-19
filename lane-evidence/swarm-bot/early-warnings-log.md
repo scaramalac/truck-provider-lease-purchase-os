@@ -3082,3 +3082,10 @@
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T07:45:30.000Z; assignment: V5 conformance review
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-19T07:45:11.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-19T07:43:31.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T08:11:07.793Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
