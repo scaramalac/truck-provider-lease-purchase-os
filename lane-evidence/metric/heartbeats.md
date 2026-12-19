@@ -90,3 +90,4 @@
 - 06:14Z vpk v3 byte-binding closure VERIFIED — 8/8 manifest anchors canon-exact, chain genuine (alva); pin target-correctness adjudicated, flags closed. Run-2 convergence continues. No metric routing. Lane idle-correct.
 - 06:37Z control-floor GREEN — verification CONVERGED: 46/46 + 8/8 + 32/32 on re-pinned oracle, v3 genuine green, three evidence events self-corrected. Run-2 certification nearest-yet. No metric routing. Lane idle-correct.
 - 07:01Z contaminated-positive class surfaced — oracle-layer defect retracted, v4 pack direction ruled; devin-coach flash 24 regress-stopper principle. Verification regress machinery self-correcting. No metric routing. Lane idle-correct.
+- 07:24Z v4 control floor GENUINELY CLOSED — byte-bound clean-root both transports, ariel corroborating green verified 66/66 byte-exact. Convergence near-complete. No metric routing. Lane idle-correct.
