@@ -3868,3 +3868,16 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T17:06:31.275Z
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-19T16:44:01.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-19T16:45:17.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-19T16:46:23.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-19T16:45:24.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-19T16:45:15.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T16:46:17.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-19T16:45:53.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- CRITICAL: `security-reviewer` entered dead (was idle), age 2h, last activity 2026-12-19T15:05:48.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-19T16:43:42.000Z; assignment: unknown
