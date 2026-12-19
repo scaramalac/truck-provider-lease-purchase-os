@@ -1,0 +1,22 @@
+dedup-queue-batch1-review-probe
+PASS P11-021 commit identity
+PASS P11-002 commit identity
+PASS commit e1ff9e80 touched no controlled surface
+PASS commit 9fef5403 touched no controlled surface
+PASS P11-021 deduped
+PASS P11-021 col7 matrix-verbatim sync
+PASS P11-021 status verbatim sync
+PASS P11-021 col6 names exactly five test files
+PASS P11-021 csv col4 has compressed migration-range shorthand
+PASS 0121 inside that range is unrelated manual-execution migration
+PASS 0248 numbering collision exists (unrelated posting-batches rename)
+PASS P11-002 deduped
+PASS P11-002 impl verbatim sync
+PASS P11-002 evidence verbatim sync
+PASS P11-002 status cells DIVERGE (artifact sync claim false)
+PASS matrix status carries freshness trailing clause csv omits
+PASS P11-002 artifact claims matrix/CSV cell equality
+PASS P11-002 col6 includes uncommitted manual procedure entry
+PASS exactly 23 rows remain in dup queue at head
+PASS P11-021 and P11-002 absent from residual queue
+summary: 20/20 PASS
