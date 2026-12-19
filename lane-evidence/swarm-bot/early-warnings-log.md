@@ -3284,3 +3284,12 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-19T10:06:57.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T10:07:42.000Z; assignment: V5 conformance review
+
+## 2026-12-19T10:35:49.378Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-19T10:14:32.000Z; assignment: unknown
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-19T10:13:14.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-19T10:15:46.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-19T10:13:05.000Z; assignment: unknown
