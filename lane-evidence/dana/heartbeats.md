@@ -231,3 +231,14 @@ Defects artifact-level only: (1) artifact mislabels classification as Implemente
 col10 is Partially implemented (unchanged verified); (2) col6 negative declaration continues unresolved column-semantics pattern.
 Probe PASS 32/32; vitest 31/31; migration(244)/phase12(175)/legal(49/185)/typecheck PASS.
 Compliance P11-003 review fully concordant with Dana (MD-DOC-R1). MM-DOC-R1 P11-002 corrective still open. Committing and pushing.
+
+## 2026-12-19T10:20:30Z - dana verification heartbeat
+
+P11-005 applicability-rules-engine dedup verification complete (`applicability-engine-delta-verification-2026-12-19.md`).
+Verdict: SUBSTANTIALLY CORROBORATED row-level with one material enumeration omission - first narrow divergence from
+Compliance in 8 reviews. Sync/dedup/semantics/provenance/persistence/test-counts/honest-negatives all corroborated.
+DEFECT: implementation enumeration of fact-population-restricted types omits the reserve/escrow election family
+(maintenance_reserve_required TP-LP-008/043/044, tire_reserve_required TP-LP-009, security_escrow_required TP-LP-010)
+- implemented switch cases live in 5 manifest documents, outside every enumerated family. Systematic classification
+mislabel again present (CL-DOC-R1 concordant). Probe PASS 29/29 incl. positive defect detection; vitest 38 passed/4 env-INCONCLUSIVE
+(fact-derivation tests are DB-backed); migration(244)/phase12(175)/legal(49/185)/typecheck PASS. Committing and pushing.

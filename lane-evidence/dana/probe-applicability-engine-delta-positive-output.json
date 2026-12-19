@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-19T10:18:56.484Z",
+  "probe": "applicability-engine-delta-positive",
+  "groups": [
+    {
+      "name": "matrixCsvSynchronization",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "rulesEngineSemantics",
+      "pass": true,
+      "controls": 7
+    },
+    {
+      "name": "factDerivationProvenance",
+      "pass": true,
+      "controls": 2
+    },
+    {
+      "name": "persistenceMachinery",
+      "pass": true,
+      "controls": 3
+    },
+    {
+      "name": "testInventoryExact",
+      "pass": true,
+      "controls": 4
+    },
+    {
+      "name": "positiveDefectDetection",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "honestScopeBoundaries",
+      "pass": true,
+      "controls": 3
+    }
+  ],
+  "controlCounts": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0
+  },
+  "failedControls": [],
+  "details": {
+    "reserveTypesUsedInManifest": [
+      "maintenance_reserve_required",
+      "tire_reserve_required",
+      "security_escrow_required"
+    ],
+    "rulesTests": 10,
+    "derivTests": 5
+  },
+  "overallPass": true
+}
