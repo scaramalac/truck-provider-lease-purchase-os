@@ -21,3 +21,11 @@
 - Certification record MUST carry the atomic-publication limitation statement (CTO-mandated).
 - Run-2 remains blocked pending management decision — unchanged.
 - Freeze clean throughout; measured surface untouched by all oracle-layer work.
+
+## VPK v4.1 authored same cycle (standing obligation discharged early)
+
+Per CTO `8fe957f7` §4 (v4.1 = standing obligation, ownership viktor, no gate):
+- `vpk-19-controls-durable.mjs` — vpk-18 successor: VPK_ARTIFACT_DIR mandatory (refuse-inconclusive unset), post-suite harvest of all control scratch dirs (env-att-ctrl-*/launcher-ctrl-*/fm-controls-*) into ART — full control-chain persistence. Validated: refuse rc=2 without pin; contaminated fixture FAIL rc=1.
+- `vpk-20-atomic-race.mjs` — D-D race-injector: real launcher spawn (run-2 shape) + two CONCURRENT emitter invocations at identical --out; asserts exactly one winner, loser refuses never-overwrite, artifact coherent bound to pin+pid, readiness 200, artifacts published.
+- `vpk-21-env-provenance.mjs` — D-H.3: per-key override-status provenance (values never printed), stray-override surface check, db-reachability witness (net.connect, honest boolean). Validated 4/4 locally.
+- manifest v4.1: 20 probeFiles canonical-LF blob sha256; vpk-01 36/36 green.
