@@ -1,13 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-19T05:40:39.078Z)
+# SWARM BOT early warnings — current (2026-12-19T05:46:11.480Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | data-analyst | idle | 24m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-19T05:16:17.000Z |
-| warning | pluto | idle | 54m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
-| info | qa-engineer | idle | 23m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-19T05:17:33.000Z |
-| warning | security-reviewer | idle | 56m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T05:24:52.000Z |
+| warning | noe | idle | 20m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T05:26:01.000Z |
+| warning | pluto | idle | 1h | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
+| warning | security-reviewer | idle | 1h 1m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
+| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-19T05:24:23.000Z |
 
 ## Freeze-window warnings
 - **critical** 1492b73 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct legal reports/exports semantics
