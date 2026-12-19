@@ -367,3 +367,7 @@ v1.7 published with census oracle machine-expressed and verified end-to-end gree
 ## 2026-12-19T22:55:00Z — liveness: v1.7 ratified no-defect, binding re-execution authorized
 
 v1.7 ratified NO-DEFECT with census 17/17 exact; binding re-execution authorized (attempt 4); frozen surface byte-stable across the repair cycle. Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-19T23:20:00Z — liveness: first certifiably-possible binding run in flight
+
+Binding re-execution in flight under v1.7 — the first certifiably-possible run of the entire arc (every prior attempt voided pre-certification by the fail-closed machinery, exactly as designed). Step-5 corroboration armed. Zero QA-role items. Reduced-cadence witness per burn directive.
