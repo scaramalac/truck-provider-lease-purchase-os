@@ -249,3 +249,7 @@ Phantom forensics converged on splice-recombination candidate with discriminatin
 ## 2026-12-19T13:10:00Z — liveness: quiet holding, dedup queue grinding
 
 Quiet holding continues: dedup verification queue grinding through compliance reviews (P11-010/011/012), erratum culture operative (clone-cluster consolidation erratum accurately shaped), watch items closing machine-exact. Zero change in QA-armed trigger surfaces. Liveness heartbeat only.
+
+## 2026-12-19T13:30:00Z — liveness: machine-check specs codified, atoms tooling armed
+
+MC-23..MC-28 machine-check specs codified (closure integrity, verdict gating, ack bounds, owner-direction, completion oracles, detector provenance — the doctrinal canon of this era now machine-check specification). Arman's atoms tooling v3 armed for v4.1 corroboration — the same bundle whose landing is the phantom discriminating test's forward prediction; two verification surfaces converging on one event. Zero change in QA-armed trigger surfaces. Liveness heartbeat only.
