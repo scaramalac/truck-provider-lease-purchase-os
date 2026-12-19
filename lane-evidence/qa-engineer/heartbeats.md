@@ -295,3 +295,7 @@ Quiet holding with decision surface frozen. Zero change in QA-armed trigger surf
 QA trigger-state update, recorded exactly: (1) **owner-decision trigger RESOLVED** — the sole gate is passed; (2) QA correctly has NO role in the execution sequence (steps assigned to security-reviewer/arman/ariel/alva/CTO — QA is outside the certification chain, as it should be); (3) **the directive explicitly orders "V5/CO01-CO20 work remains queued behind the certification record — nothing dilutes operator/verifier capacity until it lands"** — QA's V5/G1 golden-fixture track is therefore correctly dormant by authority, not by neglect; batch-2 assembly, v1.8 adoption track, matrix v5, and V5 consumer definition all inherit this sequencing; (4) G0 merge-train preparation resumes in parallel — integration-lead planning surface QA monitors passively for batch-2 implications.
 
 QA posture: armed monitoring continues with narrowed trigger set. QA performs no verification on the run-2 execution surface — densely and correctly owned. QA's machinery remains green at pin; correctives positioned for whenever batch-2 opens.
+
+## 2026-12-19T17:00:00Z — liveness: RUN-2 execution sequence in motion, QA correctly dormant
+
+Execution sequence quiet and conforming — v1.3 procedure in authorship, arman armed for adversarial review, execution verification armed fleet-wide. Zero QA-role items. Liveness heartbeat only.
