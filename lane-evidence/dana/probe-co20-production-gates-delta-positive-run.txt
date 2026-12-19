@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-19T05:31:42.405Z",
+  "probe": "co20-production-approval-gates-delta-positive",
+  "overallPass": true,
+  "groups": [
+    {
+      "name": "traceabilityConsistency",
+      "pass": true,
+      "controls": 8
+    },
+    {
+      "name": "legalWorkflowHardBlocks",
+      "pass": true,
+      "controls": 6
+    },
+    {
+      "name": "launchGateSchemaAndDomains",
+      "pass": true,
+      "controls": 12
+    },
+    {
+      "name": "consequentialGateCoverage",
+      "pass": true,
+      "controls": 17
+    },
+    {
+      "name": "complianceApprovalSurface",
+      "pass": true,
+      "controls": 12
+    },
+    {
+      "name": "mockProvidersAndNoProductionActivation",
+      "pass": true,
+      "controls": 8
+    },
+    {
+      "name": "testCoverageAndAbsenceBoundary",
+      "pass": true,
+      "controls": 12
+    }
+  ],
+  "controlCounts": {
+    "total": 75,
+    "passed": 75,
+    "failed": 0
+  },
+  "failedControls": [],
+  "inventories": {
+    "directApprovalInsertFiles": [
+      "tests/unit/database-foundation.test.ts",
+      "tests/unit/lifecycle-state-idempotency.test.ts"
+    ],
+    "filesWithAllFourApprovalRoles": [],
+    "providerSecurityApprovalFiles": [],
+    "artifactCompletePositiveUnlockFiles": [],
+    "productionActivationTrueHits": [],
+    "implementationFilesScanned": 684
+  },
+  "rowHashes": {
+    "mdSha256": "b7ca90ac44e4dec3a730781a910df28ba168d2447c4082a1291f9d5f7e26d5de",
+    "csvSha256": "2fd3a6ad2f056843f235b9f3c775254706ebd5b6beb3b3ecf7bfd37250628a92",
+    "mdLength": 2751,
+    "csvLength": 4051
+  }
+}
