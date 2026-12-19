@@ -1,0 +1,34 @@
+# Compliance dedup-queue batch-2 canon-review currentness evidence
+generated_utc: 2026-12-19
+reviewed_integration_head: 0d7a57544222daa5da73446fc8914d35adfed160
+## P11-004 reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 12443e1b
+12443e1bfe80d791ef7e9af947ff80f3792c928c
+25735ba2fb359027a9100e955436faac58d72a3a
+docs(technical-writer): repair legal research register row dedup
+# exit_code=0
+
+## P11-005 reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s e2d6f76a
+e2d6f76af04a9da74a7b500f82ddf2f9f451d2b3
+9e10e9a9ddfb5693c5a1888bdd14f22c7ee72b81
+docs(technical-writer): repair applicability rules engine row dedup
+# exit_code=0
+
+## controlled-surface drift check since earliest commit
+  $ git diff --name-only 12443e1b..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output
+# exit_code=0
+
+## compact canon probe
+  $ python lane-evidence/compliance/probe-dedup-queue-batch2-review.py
+21/21 PASS
+# exit_code=0
+
+## static documentation validation at reviewed-head working tree
+   Start at  02:05:30
+   Duration  542ms (import 57%, tests 21%, transform 16%, worker 5%)
+
+legal package validation passed with execution blockers: 49 documents, 185 decision rows
+sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)

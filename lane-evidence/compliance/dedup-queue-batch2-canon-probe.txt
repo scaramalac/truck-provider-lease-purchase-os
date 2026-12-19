@@ -1,0 +1,23 @@
+dedup-queue-batch2-review-probe
+PASS commit identity 12443e1b
+PASS commit 12443e1b no controlled surface
+PASS commit identity e2d6f76a
+PASS commit e2d6f76a no controlled surface
+PASS P11-004 all three cells verbatim sync
+PASS P11-004 deduped
+PASS P11-004 classification is Partially implemented
+PASS P11-004 artifact mislabels classification
+PASS P11-004 col6 negative declaration
+PASS assessments exactly 32 rows sequential TP-LP
+PASS P11-005 all three cells verbatim sync
+PASS P11-005 deduped
+PASS P11-005 classification is Partially implemented
+PASS P11-005 artifact mislabels classification
+PASS P11-005 col6 exactly two test files
+PASS rules test exactly 10 tests
+PASS fact-derivation test exactly 5 tests
+PASS rules-engine fail-safe semantics exact
+PASS company-driver unimplemented acknowledgment exact
+PASS legalResolutionHash and checklist_resolved machinery exists
+PASS exactly 20 rows remain in dup queue
+summary: 21/21 PASS
