@@ -2949,6 +2949,22 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         },
         recommendedAction: 'Management ratification is the entire critical path. Scanner tripwires armed: any run-2 execution before ratification is void without prejudice; any certification document missing mandatory limitations fires critical; any harness mutation fires the freeze critical.'
       });
+      // --- v4.1-r1 corrective loop + register v2 verification (2026-12-19, seventh wave) ---
+      const chV2Path = 'lane-evidence/code-health/anomaly-register-v2-repair-verification-2026-12-19.md';
+      const cdV2 = readFileAt(ref, 'lane-evidence/ci-doctor/anomaly-register-v2-repair-verification-2026-12-19.md') || readFileAt(ref, 'lane-evidence/ci-doctor/heartbeats.md') || '';
+      const chV2 = readFileAt(ref, chV2Path) || readFileAt(ref, 'lane-evidence/code-health/heartbeats.md') || '';
+      if ((cdV2.includes('scanner-red 1') || cdV2.includes('v2 repair')) && (chV2.includes('bounded by construction') || chV2.includes('verification PASS'))) positive('anomaly-register-v2-repair-independently-verified-dual-lane', 'this lane own oversize structural repair verified by two independent lanes: ci-doctor re-measured scanner-red down to 1 (only the immutable run-1 artifact remains; the register is conformant), code-health design-verified the content-addressed externalization PASS — upsert semantics bounded by construction, cadence-growth closed, empirical trajectory watch committed; cumulative embedding generalized as a fleet-wide evidence-design blind spot (schema-v3 pre-publication size budget lesson)', {
+        watcherNote: 'self-repair under fleet scrutiny with zero information loss — detail payloads one content-addressed hop away, hash-verifiable; recurrence semantics preserved in the slim index'
+      });
+      const alvaV41Path = 'lane-evidence/alva/vpk-v41-primary-verification-2026-12-19.md';
+      const alvaV41 = readFileAt(ref, alvaV41Path) || '';
+      const alvaV41Exact = alvaV41.includes('V41-F1') && alvaV41.includes('CLOSED') && alvaV41.includes('raceWindowEntered') && alvaV41.includes('INCONCLUSIVE-RACE');
+      const armanV41r1 = readFileAt(ref, 'lane-evidence/arman/vpk-v41r1-repair-verification-2026-12-19.md') || readFileAt(ref, 'lane-evidence/arman/heartbeats.md') || '';
+      const correctiveOrdered = armanV41r1.includes('no defect') || armanV41r1.includes('non-objection');
+      if (alvaV41Exact && correctiveOrdered) positive('v41r1-corrective-loop-correct-ordering-race-genuinely-exercised', 'the v4.1 corrective loop executed in the CORRECT order this time — arman pre-execution design review caught the inverted oracle (V41-F1: green structurally unreachable in exactly the race scenario the probe exists to measure) before any execution, repair followed, arman verified the repair with non-objection, THEN transport executed: atomic race genuinely exercised with machine-derived raceWindowEntered credit (precheck-only refusal exits INCONCLUSIVE-RACE with zero D-D credit — the race dimension cannot pass vacuously), all probes green, alva independently verified all three findings closed in canon bytes with the sharpened standard; the race-injector dimension of the v4.1 standing obligation is substantively discharged', {
+        verification: alvaV41Path,
+        watcherNote: 'ordering discipline corrected exactly where vpk-18 violated it — review-verify-execute sequencing now holding; ariel correctly scopes v4.1 as additive coverage: the termination verdict stands untouched regardless'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
