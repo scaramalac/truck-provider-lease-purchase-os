@@ -3921,3 +3921,7 @@
 - WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-19T17:18:05.000Z; assignment: unknown
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-19T17:44:06.308Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-19T17:23:25.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
