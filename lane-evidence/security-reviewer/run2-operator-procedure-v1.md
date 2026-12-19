@@ -1,6 +1,10 @@
-# RUN-2 OPERATOR PROCEDURE v1.3 — binding RC execution at pin 4d5fb191 (Linux)
+# RUN-2 OPERATOR PROCEDURE v1.4 — binding RC execution at pin 4d5fb191 (Linux)
 
-**Status:** v1.3 — absorbs RUN-2 GO directive (run2-go-directive-2026-12-19) Step 1 exactly, as versioned delta, never silent edit. Owner decisions ratified 16:24Z (frozen-decision-input-index-2026-12-19, commit 9319af5b): strongest certification path within mandatory limitations + supplementation branch (c). **v1.3 deltas over v1.2, enumerated:**
+**Status:** v1.4 — repairs arman V13-F1 (must-fix) + V13-O1 (discretion, adopted) from run2-procedure-v13-adversarial-review-2026-12-19, as versioned delta never silent edit:
+- v1.4-D1 (V13-F1): post-execution overlay hashes now machine-COMPARED against the declared pins fail-closed (exit 2, acceptance void on any mismatch), and the measured per-file path+sha256 results recorded INTO the hash-chained journal as postExecutionOverlayManifest — closing the journal-producer-mutation window with chain-protected evidence. The decorative constant-pass shape is removed.
+- v1.4-D2 (V13-O1 adopted): preSupplementationPinPurity fact now interpolates measured values (HEAD sha, porcelain line count, dotenv residue count) captured at measurement time — measured-over-asserted applied uniformly per PP-2 doctrine.
+- v1.3 history carried verbatim below.
+**v1.3 status (carried):** v1.3 — absorbs RUN-2 GO directive (run2-go-directive-2026-12-19) Step 1 exactly, as versioned delta, never silent edit. Owner decisions ratified 16:24Z (frozen-decision-input-index-2026-12-19, commit 9319af5b): strongest certification path within mandatory limitations + supplementation branch (c). **v1.3 deltas over v1.2, enumerated:**
 - D1 (GO step 1a / branch c): certified unit = pin tree + hash-bound declared overlay. New Phase 1b declares the overlay file list EXPLICITLY with per-file sha256 pins, records every member's hash INTO the run journal at measurement time (BC-R2), and machine-verifies post-supplementation that the dirty file list equals EXACTLY the declared overlay — no more, no less (BC-R1 full form: modified + untracked entries, plus nonWhitelistedResidue == empty). Acceptance-oracle requirements, not hygiene.
 - D2 (GO step 1b / PP-1 repair): Phase 2b fixture fact value now interpolates the database name — ratification-letter conformity, one-token class fix.
 - D3 (GO step 1c / PP-2 adopted): measured rowCount interpolated into the fixture fact value instead of literal constant — measured-over-asserted even when vacuously correct.
@@ -98,12 +102,18 @@ NOT witnessed in-journal — superseded, not skipped silently: this note is the 
   done
   echo "dotenv-inventory-complete"
 } | tee ../pin-purity-pre-supplementation-transcript.txt   # OUTSIDE the checkout (BC-R4)
-# machine assertions — fail-closed before any further step:
-[ "$("$UAT_GIT_BIN" rev-parse HEAD)" = "$PIN" ] || { echo "HEAD != PIN"; exit 2; }
-[ -z "$("$UAT_GIT_BIN" status --porcelain --untracked-files=all)" ] || { echo "pin checkout dirty pre-supplementation — run stops"; exit 2; }
+# machine assertions — fail-closed before any further step; measured values captured for the
+# journal fact (v1.4-D2 — measured-over-asserted):
+MEASURED_HEAD=$("$UAT_GIT_BIN" rev-parse HEAD)
+MEASURED_DIRTY_LINES=$("$UAT_GIT_BIN" status --porcelain --untracked-files=all | wc -l)
+MEASURED_DOTENV_COUNT=0
 for f in .env .env.local .env.production .env.production.local .env.development .env.development.local .env.test .env.test.local; do
-  [ ! -e "$f" ] || { echo "dotenv residue $f — run stops"; exit 2; }
+  [ -e "$f" ] && MEASURED_DOTENV_COUNT=$((MEASURED_DOTENV_COUNT+1)) || true
 done
+[ "$MEASURED_HEAD" = "$PIN" ] || { echo "HEAD != PIN"; exit 2; }
+[ "$MEASURED_DIRTY_LINES" = "0" ] || { echo "pin checkout dirty pre-supplementation — run stops"; exit 2; }
+[ "$MEASURED_DOTENV_COUNT" = "0" ] || { echo "dotenv residue present — run stops"; exit 2; }
+PIN_PURITY_MEASURED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 ```
 
 
@@ -157,7 +167,7 @@ node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
 # pin-purity fact — measured pre-supplementation (transcript), recorded now with measurement provenance:
 node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
   --key preSupplementationPinPurity \
-  --value '{"statusEmpty":true,"headEqualsPin":true,"dotenvResidueAbsent":true,"measurement":"pre-supplementation transcript evidence outside checkout, machine-timestamped","note":"supersedes in-journal checkout-clean under branch (c) — literal-clean unsatisfiable for supplemented certified unit"}'
+  --value "{\"measuredHead\":\"$MEASURED_HEAD\",\"headEqualsPin\":$([ "$MEASURED_HEAD" = "$PIN" ] && echo true || echo false),\"measuredPorcelainDirtyLines\":$MEASURED_DIRTY_LINES,\"measuredDotenvResidueCount\":$MEASURED_DOTENV_COUNT,\"measuredAt\":\"$PIN_PURITY_MEASURED_AT\",\"measurementClass\":\"machine-measured pre-supplementation, transcript evidence outside checkout\",\"note\":\"supersedes in-journal checkout-clean under branch (c) — literal-clean unsatisfiable for supplemented certified unit\"}"
 # harness witnesses — post-init, exactly as v1.2:
 node $H/freeze-journal.mjs witness \
   --file scratch/freeze-journal.json --kind harness-contract --git "$UAT_GIT_BIN"
@@ -336,9 +346,23 @@ DECLARED=$(printf '%s\n' $H/freeze-journal.mjs $H/freeze-server-launcher.mjs $H/
 [ "$DIRTY_FINAL" = "$DECLARED" ] || { echo "BC-R1 POST-EXECUTION MISMATCH — run acceptance void"; exit 2; }
 RESIDUE_FINAL=$("$UAT_GIT_BIN" ls-files --others --ignored --exclude-standard | grep -v -E '^(node_modules/|\.next/|scratch/)' || true)
 [ -z "$RESIDUE_FINAL" ] || { echo "BC-R1 POST-EXECUTION residue — acceptance void"; exit 2; }
-for f in $DECLARED; do sha256sum "$f"; done | tee ../post-execution-overlay-hashes.txt
+# v1.4-D1 (V13-F1 repair): measured post-execution hashes COMPARED fail-closed against the declared
+# pins — content drift in any overlay member (incl. the journal producer itself, re-executed fresh
+# at every entry) voids acceptance. Nothing constant-asserted; comparison precedes any fact-write.
+POSTEXEC_MISMATCH=0
+POSTEXEC_ROWS=""
+for f in $DECLARED; do
+  HNOW=$(sha256sum "$f" | awk '{print $1}')
+  EXP=${OVERLAY[$f]:-UNDECLARED}   # OVERLAY associative array from Phase 1b — same operator shell, single declaration source
+  [ "$HNOW" = "$EXP" ] || { echo "POST-EXECUTION OVERLAY CONTENT DRIFT: $f — acceptance void"; POSTEXEC_MISMATCH=1; }
+  POSTEXEC_ROWS="$POSTEXEC_ROWS$f $HNOW\n"
+done
+[ "$POSTEXEC_MISMATCH" = "0" ] || exit 2
+printf "$POSTEXEC_ROWS" | tee ../post-execution-overlay-hashes.txt
+# measured per-file results recorded INTO the hash-chained journal — chain-protected closing evidence:
+POSTEXEC_MANIFEST=$(printf "$POSTEXEC_ROWS" | jq -R . | jq -s -c 'map(select(length>0)) | map(split(" ") | {path: .[0], sha256: .[1]})')
 node $H/freeze-journal.mjs fact \
-  --file scratch/freeze-journal.json --key postExecutionOverlayVerification --value pass
+  --file scratch/freeze-journal.json --key postExecutionOverlayManifest --value "$POSTEXEC_MANIFEST"
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs verify --file scratch/freeze-journal.json
 # packaging per assemble-freeze-package.mjs canon; quarantined disposals omit destroyedAt entirely
 # (or explicit null per schema — A3 emission shape)
