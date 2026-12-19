@@ -4276,3 +4276,11 @@
 ## 2026-12-19T22:00:05.304Z
 - INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-19T21:37:55.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T21:39:57.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-19T22:05:42.198Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-19T21:44:38.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-19T21:43:59.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T21:43:48.000Z; assignment: V5 conformance review
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-19T21:44:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
