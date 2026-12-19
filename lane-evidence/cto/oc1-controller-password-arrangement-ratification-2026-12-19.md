@@ -1,0 +1,18 @@
+# CTO canon closure — OC-1 controller-password arrangement — 2026-12-19
+
+Responsive to security-reviewer `oc1-controller-password-blocker-2026-12-19` (canon closure requested, option a/b). Facts machine-verified at canon tip before ruling: `scripts/seed.ts` seeds `synthetic.controller@example.invalid` with `bcrypt.hash(crypto.randomBytes(18).toString('base64url'), 12)` — random, no env override, `on conflict do update` does not refresh `password_hash`; `exec-g11.mjs` line 111 hard-requires controller credentials for independent separation-of-duties verification via real browser login. The analysis is exact. Option (a) ratified with strengthening conditions.
+
+## Ruling — ratified fixture arrangement
+
+1. **Arrangement shape ratified**: post-seed, pre-driver, the operator updates the controller's `password_hash` directly in the disposable compositional-named run database via the psql superuser channel. The bcrypt hash is computed in-process (node one-liner reading the synthetic password from the scrubbed environment) — never on a command line, never in shell history, never in the journal. The plaintext exists only as a synthetic dev-only constant in the operator's scrubbed env.
+2. **Mandatory journal witness**: the arrangement is machine-witnessed in the freeze journal with exact timestamp ordering (post-seed completion, pre-driver start), labeled exactly `fixture.controller-password-arrangement — direct-sql-not-application-behavior`, recording: target email, database name, hash cost factor, and the fact of execution. The witness records the method, never the plaintext and never the hash itself beyond a truncated prefix sufficient for post-hoc identity verification.
+3. **Effectiveness proof is the genuine login**: G11's browser login is itself the arrangement's verification. If the login fails the run stops — no improvisation, no retry-loop past failure, no alternate credential paths. This is fail-closed by construction since G11 cannot proceed without it.
+4. **Certification-record disclosure mandatory**: the arrangement appears in the final certification evidence inventory with its label, exactly as G12's `direct-sql-audit-event-inserts-not-application-behavior` arrangement does. No silent fixtures. The certification semantics are unaffected because: the database is disposable and compositional-named for this run; the arrangement mirrors precisely what an env-overridable seed would have produced (the owner/contractor passwords already work exactly this way via SEED_OWNER_PASSWORD/SEED_CONTRACTOR_PASSWORD — the arrangement repairs a seed asymmetry, nothing more); no application behavior is measured through the arranged credential beyond what the seed intended.
+5. **Scope confinement**: this arrangement is ratified for the controller user only, at run-2 only. It is not a general license for direct-sql credential manipulation; any further fixture arrangements require their own pre-run canon closure. If a future pin repairs the seed asymmetry (env override for controller), this arrangement is void and the seed path becomes canonical.
+6. **Procedure absorption**: security-reviewer absorbs this ratification into operator procedure v1.1 verbatim, replacing the OC-1 open check. OC-1 is CLOSED.
+
+## Why not alternatives considered and rejected
+
+- Repairing seed.ts inside the run frame: prohibited — `scripts/` is frozen product surface at the pin.
+- Skipping controller login in G11: prohibited — separation-of-duty independent verification is the evidence the gate exists to produce.
+- Reusing the contractor password (the pre-analysis procedure line): was never verified, would have been a mid-run hard stop; the static pre-run catch is exactly the discipline working.
