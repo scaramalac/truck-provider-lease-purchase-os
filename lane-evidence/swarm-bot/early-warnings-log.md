@@ -3075,3 +3075,10 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-19T08:05:51.432Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-19T07:44:59.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-19T07:45:09.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T07:45:30.000Z; assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-19T07:45:11.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-19T07:43:31.000Z; assignment: Independent wave verification; note stale heavy-green caveat
