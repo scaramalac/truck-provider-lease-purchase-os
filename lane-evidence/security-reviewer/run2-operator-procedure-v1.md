@@ -1,6 +1,6 @@
-# RUN-2 OPERATOR PROCEDURE v1 — binding RC execution at pin 4d5fb191 (Linux)
+# RUN-2 OPERATOR PROCEDURE v1.1 — binding RC execution at pin 4d5fb191 (Linux)
 
-**Status:** drafted per CTO direction (run2-operator-procedure-adjudication-2026-12-19 §3) — promotion to versioned operator procedure. Canonizes the validated dry-run shape (security-reviewer/run2-invocation-dryrun-2026-12-19) plus the full binding semantics of the superseded Windows-era checklist, Linux form. **Pending final ratification**: the management certification-path decision may add requirements (supplementation-branch overlay verification etc.) — this document absorbs them at ratification time as a v1.1 delta, never silent edit.
+**Status:** drafted per CTO direction (run2-operator-procedure-adjudication-2026-12-19 §3) — promotion to versioned operator procedure. Canonizes the validated dry-run shape (security-reviewer/run2-invocation-dryrun-2026-12-19) plus the full binding semantics of the superseded Windows-era checklist, Linux form. **v1.1**: absorbs OC-1 ratification (cto oc1-controller-password-arrangement-ratification-2026-12-19) verbatim — OC-1 CLOSED. **Pending final ratification**: the management certification-path decision may add requirements (supplementation-branch overlay verification etc.) — this document absorbs them at ratification time as a v1.1 delta, never silent edit.
 
 **Pin:** `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810` (tree `44b340e59e16953c88a8c7ae01603b7ad1d71e33`). The decertified pin `7f33a19f` must never appear in any command.
 
@@ -100,6 +100,36 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
   --file scratch/freeze-journal.json --kind db-present --psql $UAT_PSQL_BIN       # completes freshness chain
 ```
 
+
+## Phase 2b — controller-password fixture arrangement (ratified canon, mandatory shape)
+
+Post-seed, pre-driver — machine-witnessed ordering mandatory:
+
+```bash
+# bcrypt hash computed IN-PROCESS, reading the synthetic password from scrubbed env —
+# never on a command line, never in shell history, never in the journal:
+node -e '
+  const bcrypt = require("bcryptjs");
+  const pw = process.env.UAT_CONTROLLER_PW;
+  if (!pw) { console.error("UAT_CONTROLLER_PW unset"); process.exit(2); }
+  const hash = bcrypt.hashSync(pw, 12);
+  const { execFileSync } = require("child_process");
+  execFileSync(process.env.UAT_PSQL_BIN, ["-h","127.0.0.1","-p","54329","-U","postgres","-d",process.env.UAT_DB_NAME,"-At","-c",
+    "update users set password_hash=$x$" + hash.replace(/\$/g,"$$") + "$x$ where email=''"synthetic.controller@example.invalid"''"
+  ], { env: { ...process.env, PGPASSWORD: process.env.PGPASSWORD }, stdio: "inherit" });
+  console.log("arrangement executed — hash prefix:", hash.slice(0,10));
+'
+# NOTE: exact dollar-quoting verified at execution time against psql — the witness records method, never plaintext.
+# mandatory journal witness with exact ordering (post-seedFinished, pre-driver):
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind fixture-arrangement \
+  --label "fixture.controller-password-arrangement — direct-sql-not-application-behavior" \
+  --fact "target-email=synthetic.controller@example.invalid" --fact "db=$UAT_DB_NAME" --fact "hash-cost=12"
+# effectiveness proof: G11's browser login IS the verification — login failure stops the run, no improvisation.
+# disclosure: arrangement appears in the final certification evidence inventory with its label — no silent fixtures.
+# scope: controller user only, run-2 only — not a general license for direct-sql credential manipulation.
+```
+
 ## Phase 3 — build + launcher-mediated serve + attestation
 
 ```bash
@@ -150,7 +180,7 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs verify --file 
 
 ## Open checks to close at ratification
 
-- OC-1: RESOLVED AS RUN-BLOCKER CLASS — controller password is random at seed with no env override; G11 requires known-password login. Canon closure requested in oc1-controller-password-blocker-2026-12-19.md; procedure absorbs the ratified arrangement at v1.1.
+- ~~OC-1~~ CLOSED — ratified arrangement absorbed in Phase 2b below (cto canon 2026-12-19).
 - OC-1b: UAT_SHOTS_DIR — required by any driver? verify per-driver config consumption before phase 4.
 - OC-2: whatever the management certification-path decision adds (supplementation-branch overlay verification etc.).
 - OC-3: exact createdb mechanism + verbatim journal recording of the provisioning command.
