@@ -1,0 +1,7 @@
+VPK-21-1 set-env provenance: {"APP_ENV":"embedded-dev-default","DATABASE_URL":"embedded-dev-default","DATABASE_URL_ANONYMOUS":"embedded-dev-default","DATABASE_URL_CONTRACTOR":"embedded-dev-default","DATABASE_URL_MANAGEMENT":"embedded-dev-default","AUTH_SECRET":"embedded-dev-default"}
+PASS VPK-21-2 run-2 override surface contains no keys outside the authorized six — exactly-six-surface
+PASS VPK-21-3 no controlled/refused keys in run-2 shape
+PASS VPK-21-4 APP_ENV default class is test (non-production operational mode) — effective=test
+VPK-21-5 db-reachability witness: parseable host=127.0.0.1 port=1 reachable=false
+PASS VPK-21-5 db-reachability witness recorded (boolean, either value honest) — reachable=false
+VPK-21: 4 pass, 0 fail
