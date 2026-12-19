@@ -1,25 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-19T01:20:43.496Z)
+# SWARM BOT early warnings — current (2026-12-19T01:25:55.184Z)
 
-Fleet alerts: **1**; lane alerts: **14**; freeze alerts: **12**.
-
-- **WARNING** elevated fleet idleness: 10/30 local sessions idle >20m; watch for rate-limit/process degradation
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-19T01:00:10.000Z |
-| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-19T00:58:03.000Z |
-| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-19T00:59:37.000Z |
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-19T00:59:32.000Z |
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-19T00:59:57.000Z |
-| critical | cto | dead | 4h 56m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
-| warning | dana | idle | 22m | silk-field | — | 2026-12-19T00:58:08.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-19T00:59:42.000Z |
-| critical | noe | dead | 3h 55m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T21:25:40.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-19T00:59:56.000Z |
-| critical | pluto | dead | 8h 20m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-19T00:59:07.000Z |
-| critical | security-reviewer | dead | 6h 4m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-19T00:59:43.000Z |
+| warning | alva | idle | 23m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-19T01:02:28.000Z |
+| info | arsen | idle | 23m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T01:02:27.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-19T01:05:26.000Z |
+| critical | cto | dead | 5h 1m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-19T01:05:43.000Z |
+| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-19T01:05:23.000Z |
+| critical | noe | dead | 4h | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T21:25:40.000Z |
+| critical | pluto | dead | 8h 25m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-19T01:05:26.000Z |
+| critical | security-reviewer | dead | 6h 9m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | software-factory | idle | 23m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-19T01:02:22.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
