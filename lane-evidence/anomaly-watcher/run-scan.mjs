@@ -3016,6 +3016,26 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         erratum: ciErrPath,
         watcherNote: 'self-caught pre-decision, honest-erratum shape preserving the original as canon, machine-verified against canon bytes — the correction itself is deeper than the original analysis; arman byte-binding machine-confirmed with watch items pre-registered'
       });
+      const ctoPre2Path = 'lane-evidence/cto/run2-cigate-artifact-predisposition-2026-12-19.md';
+      const ctoPre2 = readFileAt(ref, ctoPre2Path) || '';
+      const ctoRun1Path = 'lane-evidence/cto/run1-cigate-artifact-exception-adjudication-2026-12-19.md';
+      const ctoRun1 = readFileAt(ref, ctoRun1Path) || '';
+      if (ctoPre2.includes('pre-adjudicated') && ctoPre2.includes('standing rule') && ctoPre2.includes('de-raced') && ctoRun1.includes('fabricated-by-assumption')) {
+        positive('cigate-predisposition-precedence-and-freeze-divergence-standing-rule', 'CTO adopted ci-doctor corrected dispositions in full: run-2 v2.1 artifact scanner governance PRE-ADJUDICATED whatever its measured size (exact-object exception named in advance — the discover-after-immutability pattern eliminated by construction for run-2, while generation-integrity verification hash-recording/freshness-binding/rollup-validation apply in full — only size governance exempted); schema-v3 de-raced from the decision window; freeze-divergence class NAMED as a standing rule — canon-vs-frozen byte-bound harness divergence currently has zero instances and any proposal creating one requires explicit CTO disposition BEFORE landing not after; pre-run-2 surface reduced to exactly three items (owner decisions sole gate, noe v4.1 leg non-blocking, phantom window non-blocking)', {
+          predisposition: ctoPre2Path,
+          watcherNote: 'scanner tripwire armed: any canon commit mutating byte-bound frozen-harness files (produce-freeze-members.mjs family) without a prior CTO freeze-disposition document violates the standing rule'
+        });
+        upsertFinding({
+          id: 'AW-RC-CTO-FABRICATED-PRECEDENT-ERRATUM-CAUGHT-PRE-RELIANCE',
+          severity: 'medium',
+          status: 'tracked-adjudicated',
+          title: 'CTO predisposition ruling cited a precedent that did not exist — fabricated-by-assumption class, caught pre-reliance, erratum unminimized',
+          class: 'evidence-integrity', owner: 'CTO',
+          refs: { integration: ref },
+          evidence: { detail: 'The run-2 predisposition asserted run-2 would receive the same exact-object scanner exception treatment as run-1s — but run-1 had NO exception in any adjudication or scanner bytes. ci-doctor implementation-gap micro-input caught it pre-reliance (adversarially caught, not self-caught — unlike the fabricated-hash event). CTO erratum exact: class named fabricated-by-assumption — asserting a governance state exists because it plausibly should — recorded unminimized as the THIRD CTO evidence-surface precision defect of this cycle, and the corrective precision is exemplary: this adjudication creates the run-1 exception the reference gestured at (hash machine-verified byte-exact before ruling, immutability enforcement part of the exception not contrary to it). Dual valence: individual consequence small and correction exemplary; but the recurrence count of CTO evidence-surface precision defects is exactly the pattern management was told to weigh when assessing how much weight CTO-lane self-verification may carry.' },
+          recommendedAction: 'No action beyond the completed erratum — recurrence count tracked for the management-weighing surface; any fourth precision defect escalates severity.'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
