@@ -23,7 +23,7 @@ Every surface class in the application is measurement-closed: all `page.tsx`, al
 - Evidence lines: (a) 21.8×/835× command-center (`performance-command-center-fanout-measurement-2026-12-18.md`); (b) 32.4× journal aggregation (`journal-reporting-rls-measurement-2026-12-18.md`); (c) exact mechanism + benefit scaling law = rows scanned × disjunct position × per-probe cost (`rls-actor-class-gradient-2026-12-18.md`); (d) worst absolute case — escrow accounts aggregation **8.7s/56,551 hits per page view** at merely 27k rows, append-only monotonic growth (`escrow-scale-measurement-2026-12-18.md`); (e) equipment feeds 8.0s+6.6s per page view where no other lever can even apply (`inventory-triage-measurement-2026-12-18.md`).
 - Write-side safety: no write benefit claimed and none needed (`performance-scalar-write-policy-probe-2026-12-18.md`).
 - Scope per pilot design: generated-template whole-corpus conversion — every join input pays, cherry-picking fails.
-- **Open pilot-observation item:** whether scalar-initplan org predicates become planner-visible constants enabling index access without explicit predicate repair — shrinks P3b scope if yes.
+- **CLOSED (measured negative):** scalar-initplan conversion alone does NOT enable index access — the OR-armed policy qual is not a scan key even as initplan (scalar-index-access-closure-2026-12-18.md: seq scan persisted at 841 hits vs index-adopted 228 with explicit repair; full-stack composition 179x buffer reduction). P3b remains necessary and is not pilot-contingent; plan P1+P3b+indexes as co-designed per-surface bundles. Bonus measured: scalar alone still collapses scan cost ~48x even with zero index involvement.
 
 ### Tier 2 — validated byte-exact/row-exact rewrites
 

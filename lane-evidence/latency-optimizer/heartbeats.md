@@ -45,3 +45,7 @@
 ## 2026-12-18 — audit_events write-amplification audit (final registered candidate)
 
 No new CTO latency canon; batch merge still pending (migration count 244). Executed the last registered pre-freeze measurement candidate: audit_events write-amplification audit. Result: org_time validated drop (~7-8% write savings on hottest write path, all read shapes verified unaffected); org_chain marginal-registered. Artifact audit-events-write-amplification-2026-12-18.md published. All registered measurement candidates now executed; lane returns to pure monitoring posture (batch-landing byte-verification, CTO redirection, cloud-validation support).
+
+## 2026-12-18 — scalar index-access closure (measured negative)
+
+No new CTO latency canon (vpk-v4 witness-scope only); batch merge still pending (migration count 244). Closed the last open pilot-observation question by measurement rather than assertion: scalar-initplan RLS conversion ALONE does not enable org-index access (leg C: seq scan persisted, 841 hits) — explicit predicate repair P3b remains necessary, non-contingent. Bonus quantifications: scalar alone collapses scan cost ~48x without any index; full-stack composition 179x buffer reduction (40,839->228 hits) on the worst management query. Artifact scalar-index-access-closure-2026-12-18.md published; capstone open item closed. Documentation-error canon registered: pilot-gated framing reserved for genuinely environment-dependent questions, not clone-answerable planner behavior.
