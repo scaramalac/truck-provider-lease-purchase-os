@@ -1,17 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-19T07:44:23.319Z)
+# SWARM BOT early warnings — current (2026-12-19T07:50:07.216Z)
 
 Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **4**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T07:21:51.000Z |
-| warning | cto | idle | 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T07:18:58.000Z |
-| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-19T07:24:19.000Z |
-| warning | noe | idle | 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T07:19:51.000Z |
-| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-19T07:21:45.000Z |
-| critical | pluto | dead | 2h 58m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
-| critical | security-reviewer | dead | 2h 59m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
-| warning | transport-primary | idle | 24m | cloud/evidence-only | — | 2026-12-19T07:20:02.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-19T07:29:16.000Z |
+| warning | gino | idle | 22m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-19T07:27:47.000Z |
+| warning | noe | idle | 30m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T07:19:51.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-19T07:27:19.000Z |
+| critical | pluto | dead | 3h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
+| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-19T07:28:21.000Z |
+| critical | security-reviewer | dead | 3h 5m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
+| warning | transport-primary | idle | 30m | cloud/evidence-only | — | 2026-12-19T07:20:02.000Z |
 
 ## Freeze-window warnings
 - **critical** f901574 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into ci-doctor/work
