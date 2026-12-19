@@ -4352,3 +4352,10 @@
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-19T22:43:49.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-19T22:41:51.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T23:10:44.088Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-19T22:49:42.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
