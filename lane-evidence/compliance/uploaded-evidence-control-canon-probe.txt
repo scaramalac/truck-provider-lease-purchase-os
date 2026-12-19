@@ -1,0 +1,25 @@
+uploaded-evidence-control-review-probe
+commit=a8c331943f0d91f500f2e39e0abbda20523f8c16
+PASS reviewed commit identity exact
+PASS commit changed exact path set (matrix md + artifact only, no CSV)
+PASS commit touched no controlled product/legal implementation surface
+PASS reviewed commit is ancestor of integration head
+PASS exact canonical identity PHASE11_REQUIREMENTS_TRACEABILITY.md
+PASS exact canonical identity uploaded-legal-evidence-control-repair-2026-12-18.md
+PASS committed matrix md blob LF-only
+PASS committed artifact blob LF-only
+PASS exactly one uploaded-evidence supporting row
+PASS row implementation/evidence/status needles exact
+PASS row unchanged at integration head
+PASS migration 0141 exact shape
+PASS migration 0142 exact shape
+PASS migration 0143 exists with scope immutability
+PASS documents action ordering/integrity facts exact
+PASS scan precedes storage and integrity check precedes creation
+PASS upload module retry/quarantine facts exact
+PASS sameUpload compares exactly thirteen identity/payload fields
+PASS upload-idempotency test file exists with retry/conflict/immutability coverage
+PASS backup-restore orphan detection without remediation
+PASS no production orphan reconciliation control exists
+PASS artifact self-description needles exact
+summary: 22/22 PASS
