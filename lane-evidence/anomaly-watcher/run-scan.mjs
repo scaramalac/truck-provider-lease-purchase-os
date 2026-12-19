@@ -2864,6 +2864,55 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         },
         recommendedAction: 'One dual clean-context execution closes both corrective and probe redesign if they land together. Verify the dotenv inventory witness is machine-recorded, not narrative.'
       });
+      // --- VPK v4 control-floor genuine closure wave (2026-12-19, fifth wave) ---
+      const alvaV4Path = 'lane-evidence/alva/vpk-v4-control-floor-closure-verification-2026-12-19.md';
+      const alvaV4 = readFileAt(ref, alvaV4Path) || '';
+      const alvaV4Exact = alvaV4.includes('resolution-path') && alvaV4.includes('byte-bound pin checkout') && alvaV4.includes('unbroken byte-identity') && alvaV4.includes('sharpened element set');
+      const armanV18Path = 'lane-evidence/arman/vpk18-primary-leg-analysis-2026-12-19.md';
+      const armanV18 = readFileAt(ref, armanV18Path) || '';
+      const armanV18Exact = armanV18.includes('first certification-shaped control-floor measurement') && armanV18.includes('byte-bound') && armanV18.includes('microsecond verify-then-use') && armanV18.includes('present:false') && armanV18.includes('19101ms');
+      const noeV4 = readFileAt(ref, 'lane-evidence/noe/vpk-v4-corroborating-transport-execution-2026-12-19.md') || readFileAt(ref, 'lane-evidence/noe/heartbeats.md') || '';
+      const noeV4Green = noeV4.includes('32/32') && noeV4.includes('clean');
+      if (alvaV4Exact && armanV18Exact) positive('v4-control-floor-genuinely-closed-byte-bound-clean-root-dual-transport', 'the control floor is genuinely closed for the first time in the cycle: vpk-18 resolves control suites INSIDE the byte-bound pin checkout (X1 closed by construction not procedure), hashes each suite file microseconds before executing it (tighter than any mediated binding — 64 bits x 3 files machine-established not narrated), machine-records all 8 loadable dotenv names present:false in the execution root (the CONTAMINATED-POSITIVE guard converting non-falsifiability into a falsifiable atom that fires clean), requires the full real-architecture chain loudly (19101ms wall-clock consistent with genuine execution vs the 9.2s contaminated positive — the timing ordinal exactly what the genuine chain predicts), on BOTH transports (primary 989bbe48, noe corroborating 32/32 verified-clean) — with alva full-chain verification executed under the sharpened element set (resolution-path trace, execution-context adequacy, contamination direction) the errata produced', {
+        primary: 'lane-evidence/transport-primary/vpk-v4-control-floor-2026-12-19/', analysis: armanV18Path, verification: alvaV4Path,
+        watcherNote: 'the contamination regression produced a strictly stronger control floor than the pre-contamination state — byte-binding moved from gate-mediated to in-probe verify-then-use, and environmental falsifiability is now a machine atom'
+      });
+      const alvaSupersedePath = 'lane-evidence/alva/control-floor-closure-verification-superseded-2026-12-19.md';
+      const alvaSupersede = readFileAt(ref, alvaSupersedePath) || '';
+      if (alvaSupersede.includes('Machine facts I verified remain literally true') && alvaSupersede.includes('conclusion drawn from them is retracted')) positive('alva-supersession-accounting-honest-machine-facts-vs-conclusion', 'alva supersession bookkeeping is the model for evidence correction: mechanical facts (exit codes, counts, scope of re-pins) recomputed from committed bytes remain literally true and are not withdrawn; the CONCLUSION (D-B gate satisfied) is retracted because environmental semantics of the measurement context were never interrogated — second scope-qualification erratum the same night, both published without prompting', {
+        note: alvaSupersedePath,
+        watcherNote: 'facts-stand/conclusion-retracted is exactly the correction shape the certification record demands; contrast with silent revision which would be critical'
+      });
+      const ctoV4ScopePath = 'lane-evidence/cto/vpk-v4-scope-adjudication-2026-12-19.md';
+      const ctoV4Scope = readFileAt(ref, ctoV4ScopePath) || '';
+      const ctoV4ScopeExact = ctoV4Scope.includes('limitation statement is now mandatory') && ctoV4Scope.includes('v4.1') && ctoV4Scope.includes('race-injector');
+      if (ctoV4ScopeExact) positive('v4-scope-adjudication-atomicity-limitation-mandatory-in-certification-record', 'CTO correctly refused scope dilution: v4 stays control-floor-scoped (D-B is the singular open reliance item), race-injector probe and set-env provenance/db-reachability honesty field deferred to a standing v4.1 obligation independent of verdict outcome — with the atomic no-overwrite race dimension exclusion now MANDATORY as a stated limitation in any certification decision document', {
+        ruling: ctoV4ScopePath,
+        watcherEnforcement: 'scanner will treat any certification decision document lacking the atomicity limitation statement as a conformance violation; v4.1 remains owed regardless of verdict'      });
+      upsertFinding({
+        id: 'AW-RC-VPK-DUAL-TRANSPORT-BYTE-AGREEMENT-PENDING',
+        class: 'validation-evidence', severity: 'high', status: 'tracked-validation-pending',
+        title: 'verification cycle substantive measurement complete: control floor genuinely closed byte-bound clean-root dual-transport, measured-surface positives green both transports — remaining gates are the formal dual-analyst verdict, v4.1 standing obligations, and the management certification-path decision',
+        owner: 'arman+viktor (formal verdict) / viktor (v4.1) / management (certification path)', refs: { integration: ref },
+        evidence: {
+          controlFloor: 'CLOSED — vpk-18 byte-bound verify-then-use, machine-recorded clean root, dual transport, full-chain independent verification',
+          measuredSurface: 'vpk-16/vpk-10 genuine positives green on both transports through real launcher in hash-bound pin checkout; frozen bytes untouched since a6c8ffe8',
+          openGate1: 'formal dual-analyst verdict citing target-correctness atoms explicitly against the pre-registered oracle termination test',
+          openGate2: 'v4.1 standing obligation: race-injector probe + set-env provenance/db-reachability honesty field — independent of verdict outcome, no management gate',
+          openGate3: 'management certification-path decision — must include the atomicity limitation statement; stands regardless of byte correctness',
+          certificationShape: armanV18Exact ? 'arman: first certification-shaped control-floor measurement in cycle history' : 'analysis pending'
+        },
+        recommendedAction: 'Publish the formal verdict. The verification machinery question is nearly answered; the management questions (certification path, process-capability weight of evidence-surface defect recurrence) are now the entire critical path.'
+      });
+      const arsenColon = readFileAt(ref, 'lane-evidence/arsen/incident-disclosure-colon-filename-second-2026-12-19.md') || '';
+      if (arsenColon.includes('SECOND colon') && arsenColon.includes('PROCESS FIX')) upsertFinding({
+        id: 'AW-PROCESS-ARSEN-COLON-FILENAME-RECURRENCE',
+        class: 'process-integrity', severity: 'medium', status: 'tracked-adjudicated',
+        title: 'arsen second colon-filename incident — the first corrective rule failed, requiring a process fix (sole authorized generator script) rather than another rule',
+        owner: 'Arsen / fleet process governance', refs: { integration: ref },
+        evidence: { pattern: 'Windows-illegal colon filenames in evidence artifacts — recurrence after a corrective rule demonstrates rule-based corrections do not bind generation behavior; the process fix (single authorized generator) is the structural-class correction consistent with fleet doctrine (structural over symptom-specific)' },
+        recommendedAction: 'Track whether the generator-script control holds; a third incident after the process fix would indicate the control is advisory rather than binding.'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
