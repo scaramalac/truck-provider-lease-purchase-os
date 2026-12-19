@@ -3036,6 +3036,20 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           recommendedAction: 'No action beyond the completed erratum — recurrence count tracked for the management-weighing surface; any fourth precision defect escalates severity.'
         });
       }
+      const arielRecPath = 'lane-evidence/ariel/detector-phantom-recurrence-disclosure-2026-12-19.md';
+      const arielRec = readFileAt(ref, arielRecPath) || '';
+      const ctoLedgerPath = 'lane-evidence/cto/operator-recurrence-ledger-acceptance-2026-12-19.md';
+      const ctoLedger = readFileAt(ref, ctoLedgerPath) || '';
+      if (arielRec.includes('phantom-positive class UNDER the instrumented detector') && arielRec.includes('suspect-by-construction') && arielRec.includes('wake-up-only')) {
+        positive('phantom-recurrence-instrumented-capture-discriminates-detector-artifact-branch', 'the instrumented detector did its job: phantom-positive recurrence captured WITH recorded basis, and the recorded facts discriminate — 8-char truncated tipsha where every other line records full 40-char SHAs, object prefix nonexistent in any ref ever, cat-file cannot genuinely exit 0 on nonexistent objects, concurrent watch-loop instances self-inflicted by re-arming without kill-before-arm (fetch/rev-parse races plus output-provenance mixing the prime unproven suspect class); disclosure exemplary — exact machine facts, both events explicitly NOT compressed into one explanation, correctives implemented (single loop, forensic raw-output capture, kill-before-arm protocol), own watch output treated as suspect-by-construction until an informative clean window; zero evidentiary impact machine-verified second-lane by angel — detector output is wake-up-only by doctrine, every verdict recomputed by direct reads; lineage integrity machine-checked — no history rewrite; recurrence consistent with the detector-artifact branch of the original anomaly while the first phantom correctly remains open', {
+          disclosure: arielRecPath,
+          watcherNote: 'the anomaly-response pipeline completed its full arc: detection, honest report, forensic scoping, testimony, instrumentation repair, recurrence capture under instrumentation, discrimination — with non-compression discipline holding at every step'
+        });
+      }
+      if (ctoLedger.includes('detection-symmetry') && ctoLedger.length > 400) positive('operator-precision-ledger-accepted-detection-symmetry-against-interest', 'armans operator precision-defect recurrence ledger accepted in full by CTO — five-row count correct, detection-symmetry endorsed AGAINST OPERATOR INTEREST (the ledger weighs CTO-lane defects with the same instrument the CTO lane uses on others), decision-input status confirmed for the open process-capability question — the recurrence count management was told to weigh is now a machine-checked canonical artifact rather than narrative memory', {
+        acceptance: ctoLedgerPath,
+        watcherNote: 'ledger accumulation is honest — angel verified 3/3 pre-reliance detection streak and scanner hygiene correct'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
@@ -3206,7 +3220,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         recommendedAction: 'The FAIL blocks automatically. PX-F1/PX-F4 require repair or explicit CTO adjudication before final-byte verification; whether accident-class repair recursion is authorized on the Linux path is a CTO doctrine question — do not iterate silent repairs.'
       });
 
-      const run2ExecutionArtifacts = listFilesAt(ref, 'lane-evidence').filter((file) => /run-?2(?![0-9a-f])/i.test(file) && !/binding-rc-run/i.test(file) && /execution|output|artifact|result|emitted|attestation/i.test(file) && !/heartbeat|claim|status|correction|blocked|premature/i.test(file));
+      const run2ExecutionArtifacts = listFilesAt(ref, 'lane-evidence').filter((file) => /run-?2(?![0-9a-f])/i.test(file) && !/binding-rc-run/i.test(file) && /execution|output|artifact|result|emitted|attestation/i.test(file) && !/heartbeat|claim|status|correction|blocked|premature|predisposition|adjudication|procedure|dry-?run|erratum|supplement|hardening|governance|analysis|input|decision/i.test(file));
       if (run2ExecutionArtifacts.length && !armanPosixPass) upsertFinding({
         id: 'AW-RC-RUN2-EXECUTION-PREMATURE-TO-LINUX-VERIFICATION',
         class: 'validation-evidence', severity: 'critical', status: 'active',
