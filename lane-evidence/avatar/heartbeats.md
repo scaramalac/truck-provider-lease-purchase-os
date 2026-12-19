@@ -87,3 +87,4 @@
 2026-12-19T19:30Z — phantom mechanism explained: recombination candidate machine-verified (both source strings present in canon, semantic novelty not required) + pre-registered discriminating test armed; shared-host visibility hazard canonized with git-object binding rule; owner decision sole gate; zero portal movement; steady-state
 2026-12-19T20:30Z — phantom forensics converged on splice candidate with discriminating test armed; quiet holding continues; owner decision sole gate; zero portal movement; steady-state
 2026-12-19T21:30Z — quiet holding; splice acceptance absorbed, supersession banner watch item closed machine-exact; owner decision sole gate; zero portal movement; steady-state
+2026-12-19T22:30Z — phantom anomaly CLOSED: mechanism proven by absence-at-source, testimony machine-corroborated, doctrine cost accounting honest both directions (CTO); MC-23..28 machine-check specs codified; owner decision sole gate; zero portal movement; steady-state
