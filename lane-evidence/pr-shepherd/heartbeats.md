@@ -345,3 +345,7 @@ Status: active high watch. CTO 977a2d46: run-2 operator procedure adjudication -
 ## 2026-12-19T11:19:53Z — ci-gate governance pre-adjudicated for run-2
 
 Status: active high watch. CTO 7dd1dad7: run-2 ci-gate artifact scanner governance pre-adjudicated - exact-object exception named in advance, schema-v3 de-raced, freeze-divergence standing rule. Governance questions resolved before execution rather than discovered mid-run. Ci-doctor schema erratum corrected before reliance (pin immutability/transition-aware/freeze-binding byte-exact per code-health). PAT delta 85 conformant. Owner decisions sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-19T11:43:14Z — CTO self-erratum unminimized; pre-run-2 surface at three items
+
+Status: active high watch. CTO 3a0edd57: run-1 ci-gate exact-object scanner exception ratified hash machine-verified - and a CTO self-erratum on a fabricated-precedent reference recorded UNMINIMIZED. The hallucination doctrine binds even the coordinating authority. Viktor cycle 87: pre-run-2 surface reduced to three items. Code-health exact-object exception patch independent PASS, scanner green end-to-end. PAT delta 86 conformant. Owner decisions sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
