@@ -1,12 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-19T05:51:36.972Z)
+# SWARM BOT early warnings — current (2026-12-19T05:56:49.477Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-19T05:30:43.000Z |
-| warning | pluto | idle | 1h 5m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
-| warning | security-reviewer | idle | 1h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-19T05:34:11.000Z |
+| warning | gino | idle | 22m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-19T05:34:34.000Z |
+| warning | pluto | idle | 1h 10m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
+| warning | security-reviewer | idle | 1h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
+| warning | software-factory | idle | 23m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-19T05:33:19.000Z |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-19T05:36:35.000Z |
 
 ## Freeze-window warnings
 - **critical** 1492b73 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct legal reports/exports semantics

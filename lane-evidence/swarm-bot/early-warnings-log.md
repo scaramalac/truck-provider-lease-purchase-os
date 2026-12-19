@@ -2870,3 +2870,10 @@
 - RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-19T05:30:43.000Z; assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-19T05:56:49.477Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-19T05:34:11.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-19T05:34:34.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-19T05:33:19.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-19T05:36:35.000Z; assignment: Independent wave verification; note stale heavy-green caveat
