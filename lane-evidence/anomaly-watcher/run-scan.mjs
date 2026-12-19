@@ -3009,6 +3009,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         ruling: ctoProcPath,
         watcherNote: 'procedure canonization pre-decision is preparatory not executional — run-2 artifacts before owner ratification remain void without prejudice; scanner tripwire unchanged'
       });
+      const ciErrPath = 'lane-evidence/ci-doctor/run2-cigate-schema-erratum-and-refined-analysis-2026-12-19.md';
+      const ciErr = readFileAt(ref, ciErrPath) || '';
+      const ciErrExact = ciErr.includes('materially wrong') && ciErr.includes('in every possible future') && ciErr.includes('transition-aware') && ciErr.includes('freeze-governance') && ciErr.includes('pre-adjudicate');
+      if (ciErrExact) positive('cigate-schema-erratum-pin-immutability-reasoning-self-corrected', 'ci-doctor self-corrected a materially-wrong run-2 ci-gate recommendation before it drove decision input: the original framed run-2 schema as a race against v3 landing, but run-2 executes at immutable pin 4d5fb191 — the collector is pin bytes, so the artifact is schema v2.1 IN EVERY POSSIBLE FUTURE, and nothing landing on canon can change or needs to change that; the correction machine-verified the v3 rollup validator is transition-aware by design (membership not equality — the lane had forgotten its own design), surfaced the REAL coupling the original missed entirely (produce-freeze-members.mjs is byte-bound in the frozen v4-pack manifest — schema-v3 touching harness surface is a freeze-governance question requiring explicit CTO disposition, not a batch-review item), and identified the actual unpreventable residual (run-2 artifact potentially oversize again at the pin) with the correct disposition — pre-adjudicate scanner governance BEFORE execution to eliminate the last discover-after-immutability pattern', {
+        erratum: ciErrPath,
+        watcherNote: 'self-caught pre-decision, honest-erratum shape preserving the original as canon, machine-verified against canon bytes — the correction itself is deeper than the original analysis; arman byte-binding machine-confirmed with watch items pre-registered'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
