@@ -3061,3 +3061,12 @@
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-19T07:27:19.000Z; assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-19T07:28:21.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-19T07:55:22.334Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-19T07:34:28.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-19T07:34:03.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-19T07:33:55.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
