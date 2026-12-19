@@ -1,0 +1,26 @@
+typed-evidence-control-review-probe
+commit=2ae3fc25c420356d6ab29ab42680e478edb498b1
+PASS reviewed commit identity exact
+PASS commit changed exact path set (matrix md + artifact only, no CSV)
+PASS commit touched no controlled product/legal implementation surface
+PASS migration 0144 uniqueness/hash/append-only claims exact
+PASS migration 0144 validation trigger rejection classes exact
+PASS hardening migration exists 0145
+PASS hardening migration exists 0147
+PASS hardening migration exists 0148
+PASS hardening migration exists 0151
+PASS hardening migration exists 0152
+PASS hardening migration exists 0153
+PASS hardening migration exists 0154
+PASS datatruck-import contains recordEvidenceReference call site AT the reviewed commit
+PASS datatruck-import call site still present at head
+PASS datatruck adoption is synthetic-purpose
+PASS ancillary has exactly three call sites
+PASS settlements has one call site
+PASS artifact makes the false ONLY claim
+PASS exactly one shared-typed-evidence supporting row
+PASS row omits datatruck adoption entirely
+PASS row migration-mechanics needles accurate
+PASS test file exists with pinned coverage areas
+PASS row unchanged at integration head
+summary: 23/23 PASS
