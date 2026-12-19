@@ -345,3 +345,7 @@ Second void absorbed: canon harness2 `startedAt` ReferenceError — a one-line d
 ## 2026-12-19T20:55:00Z — liveness: depth-smoke executing, grandfather ruling doctrinally concordant
 
 MC-30 depth-smoke cycle executing. Notable for QA's domain: the grandfather ruling on closed-run ci-gate-evidence.json — byte-immutability of hash-referenced binding evidence dominates scanner hygiene, closed-run evidence exact-object grandfathered. This is precisely the doctrine QA's validator line operated under (never mutate ratified bytes retroactively; corrective forward-only) now ratified at CTO level for binding-evidence artifacts. Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-19T21:15:00Z — liveness: MC-30 vindicated in first operation — 9/9 suites depth-green, v1.6 ratified
+
+MC-30 depth-smoke complete in its first operation: ALL 9 driver suites green at full depth, zero remaining defects, enumeration cost paid upfront at smoke cost rather than at execution cost — the exact economics the machine-check was adopted for, vindicated immediately. v1.6 ratified with arman no-defect pass; execution authorized. Zero QA-role items. Reduced-cadence witness per burn directive.

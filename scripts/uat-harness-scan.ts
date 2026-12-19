@@ -151,7 +151,16 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
     // executable scratch usage only - prohibition prose in comments/error messages is the
     // control documenting itself, not a violation
     const noComments = text.replace(/\/\/[^\n]*/g, '');
-    if (/scratch\/uat|path\.join\([^)]*['"]scratch['"]/.test(noComments)) fail('UH-008', 'harness2.mjs', 'scratch fallback path in runtime core');
+    // Canonical freeze-journal input binding is not a fallback: the frozen journal producer
+    // (witness machinery, byte-immutable) writes exactly scratch/freeze-journal.json, so the
+    // certified-unit overlay measurement must read that one canonical artifact from that one
+    // canonical location. The UH-008 prohibition targets scratch usage in output/artifact path
+    // construction; a read-only binding to the frozen journal output contract is categorically
+    // outside it. Any OTHER scratch path usage remains prohibited fail-closed.
+    // (CTO adjudication lane-evidence/cto/uh008-scanner-precision-adjudication-2026-12-19.md)
+    const canonicalJournalBinding = /path\.join\(\s*REPO_ROOT\s*,\s*['"]scratch['"]\s*,\s*['"]freeze-journal\.json['"]\s*\)/g;
+    const noCanonicalJournal = noComments.replace(canonicalJournalBinding, 'CANONICAL_FREEZE_JOURNAL_INPUT');
+    if (/scratch\/uat|path\.join\([^)]*['"]scratch['"]/.test(noCanonicalJournal)) fail('UH-008', 'harness2.mjs', 'scratch fallback path in runtime core');
     if (!/UAT_OUTPUT_DIR/.test(text)) fail('UH-008', 'harness2.mjs', 'does not reference UAT_OUTPUT_DIR');
     if (!/runDir/.test(text)) fail('UH-008', 'harness2.mjs', 'no run-scoped directory construction');
     // the env var must be REQUIRED, not optional-with-fallback: no `||` fallback on the output dir resolution
