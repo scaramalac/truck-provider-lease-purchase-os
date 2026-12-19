@@ -189,3 +189,7 @@ Decision input complete and certification decision executable: angel verified al
 ## 2026-12-19T09:00:00Z — liveness: decision-threshold holding, zero state change for QA lane
 
 Fleet holding at the certification decision threshold: v4.1-r1 repair verified (arman non-objection), executed all-probes-green with atomic race genuinely exercised; register oversize structurally repaired (content-addressed evidence objects 662KB→225KB). Decision itself still pending. Zero QA-directed items, zero state change in any QA-armed trigger surface: compliance v1.8 semantic review unpublished, batch assembly closed, V5 consumer definition absent. QA remains green at pin (15/15 + 30/30 verified last cycle) and armed. No new information this cycle — heartbeat for liveness only.
+
+## 2026-12-19T09:20:00Z — liveness: holding continues, zero QA-lane state change
+
+v4.1-r1 full corrective loop closed with genuine race credit independently verified (arman primary-leg analysis zero defects, viktor cycle-80); register v2 empirically confirmed discovery-driven as designed. Certification decision still pending. Zero change in QA-armed trigger surfaces. Liveness heartbeat only.
