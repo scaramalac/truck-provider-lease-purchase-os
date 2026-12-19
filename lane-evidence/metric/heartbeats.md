@@ -119,3 +119,4 @@
 - 17:27Z execution conforming; CTO dead-lane contingency pre-registered (joint-counter-ratification gate) — devin-coach flash 28: canon is pull-medium, data streams failed to compose. No metric routing. Lane idle-correct.
 - 17:51Z holding — dead-operator contingency acknowledged fleet-wide, joint-gate pre-registered. No metric routing. Lane idle-correct.
 - 18:14Z contingency window holding — rescue surface narrows. No metric routing. Lane idle-correct.
+- 18:37Z RUN-2 EXECUTING — owner wake, operator restored; procedure v1.4 with V13-F1 must-fix repaired (fail-closed post-execution hash comparison). No metric routing. Lane idle-correct.
