@@ -4240,3 +4240,39 @@
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-19T21:13:58.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T21:40:35.834Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-19T21:19:05.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-19T21:20:04.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-19T21:20:21.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-19T21:17:44.000Z; assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-19T21:19:51.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T21:18:58.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T21:48:35.500Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-19T21:27:25.000Z; assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-19T21:27:11.000Z; assignment: Merge-train regression watch
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-19T21:28:32.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-19T21:27:49.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-19T21:26:36.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-19T21:28:03.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T21:54:21.440Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-19T22:00:05.304Z
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-19T21:37:55.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T21:39:57.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration

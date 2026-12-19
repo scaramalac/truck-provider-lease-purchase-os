@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-19T21:35:16.817Z)
+# SWARM BOT early warnings — current (2026-12-19T22:00:05.304Z)
 
 Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **7**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T21:14:34.000Z |
-| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-19T21:14:14.000Z |
-| critical | noe | dead | 3h 13m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pluto | idle | 38m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-19T21:13:58.000Z |
-| critical | transport-primary | dead | 12h 55m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T21:37:55.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-19T21:39:57.000Z |
+| warning | cto | idle | 41m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T21:19:05.000Z |
+| critical | noe | dead | 3h 38m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pluto | idle | 1h 3m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| critical | transport-primary | dead | 13h 20m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** cf8f85c landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(cto)+scan: UH-008 precision repair — canonical freeze-journal input binding ruled outside scratch-fallback prohibition, class-wide, self-test non-vacuous
