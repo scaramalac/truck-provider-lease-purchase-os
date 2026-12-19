@@ -1,14 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-19T05:24:37.277Z)
+# SWARM BOT early warnings — current (2026-12-19T05:30:03.417Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-19T05:03:42.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-19T05:03:35.000Z |
-| warning | pluto | idle | 38m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
-| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-19T05:04:04.000Z |
-| warning | security-reviewer | idle | 40m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
+| warning | pablo | idle | 23m | repeated-petalite | — | 2026-12-19T05:06:58.000Z |
+| warning | pluto | idle | 43m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
+| warning | security-reviewer | idle | 45m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
 
 ## Freeze-window warnings
 - **critical** 1492b73 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct legal reports/exports semantics

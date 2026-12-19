@@ -1,0 +1,115 @@
+{
+  "artifactType": "arman-supplementation-checkout-clean-probe",
+  "syntheticDevelopmentEvidenceOnly": true,
+  "generatedAt": "2026-12-19T05:29:16.387Z",
+  "platform": "win32",
+  "sourceSha256": {
+    "journal": "cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c",
+    "emitter": "bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75",
+    "launcher": "496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161"
+  },
+  "baseline": {
+    "label": "baseline-final-journal-tracked-at-pin",
+    "root": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-supplement-probe-WHYbE0\\baseline",
+    "pin": "67406432825a72faf22073a3be17fd81f204aab0",
+    "initRc": 0,
+    "witnessRc": 0,
+    "witnessStderr": "",
+    "value": true,
+    "observed": {
+      "dirtyFileCount": 0,
+      "headSha": "67406432825a72faf22073a3be17fd81f204aab0",
+      "dirtyFiles": [],
+      "headBindsToPin": true,
+      "journalPin": "67406432825a72faf22073a3be17fd81f204aab0",
+      "dotenvLoadableResidue": [],
+      "ignoredResidueInventoryCount": 0,
+      "nonWhitelistedResidueCount": 0,
+      "nonWhitelistedResidue": [],
+      "residueWhitelist": [
+        "node_modules/",
+        ".next/",
+        "scratch/"
+      ],
+      "repoIdentity": {
+        "gitDirResolved": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-supplement-probe-WHYbE0\\baseline\\.git"
+      },
+      "measurementEnvironment": {
+        "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+        "SystemRoot": "C:\\WINDOWS",
+        "SYSTEMROOT": "C:\\WINDOWS",
+        "WINDIR": "C:\\WINDOWS",
+        "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+        "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "LC_ALL": "C"
+      },
+      "gitExecutable": {
+        "path": "C:/Program Files/Git/cmd/git.exe",
+        "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+      }
+    },
+    "gitStatus": []
+  },
+  "supplemented": {
+    "label": "supplemented-post-pin-final-harness",
+    "root": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-supplement-probe-WHYbE0\\supplemented",
+    "pin": "2aa8545e59f3b017f143aca41bfc22f7330fbf52",
+    "initRc": 0,
+    "witnessRc": 0,
+    "witnessStderr": "",
+    "value": false,
+    "observed": {
+      "dirtyFileCount": 3,
+      "headSha": "2aa8545e59f3b017f143aca41bfc22f7330fbf52",
+      "dirtyFiles": [
+        " M lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs",
+        "?? lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs",
+        "?? lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs"
+      ],
+      "headBindsToPin": true,
+      "journalPin": "2aa8545e59f3b017f143aca41bfc22f7330fbf52",
+      "dotenvLoadableResidue": [],
+      "ignoredResidueInventoryCount": 0,
+      "nonWhitelistedResidueCount": 0,
+      "nonWhitelistedResidue": [],
+      "residueWhitelist": [
+        "node_modules/",
+        ".next/",
+        "scratch/"
+      ],
+      "repoIdentity": {
+        "gitDirResolved": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-supplement-probe-WHYbE0\\supplemented\\.git"
+      },
+      "measurementEnvironment": {
+        "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+        "SystemRoot": "C:\\WINDOWS",
+        "SYSTEMROOT": "C:\\WINDOWS",
+        "WINDIR": "C:\\WINDOWS",
+        "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+        "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "LC_ALL": "C"
+      },
+      "gitExecutable": {
+        "path": "C:/Program Files/Git/cmd/git.exe",
+        "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+      }
+    },
+    "gitStatus": [
+      " M lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs",
+      "?? lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs",
+      "?? lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs"
+    ]
+  },
+  "decisiveObservation": {
+    "baselineExpectedTrue": true,
+    "supplementedExpectedFalse": true,
+    "modifiedJournalVisibleInStatus": true,
+    "untrackedLauncherVisibleInStatus": true
+  }
+}
