@@ -40,7 +40,7 @@
   "probeFiles": [
     {
       "file": "RUNBOOK.md",
-      "sha256": "6d1ae2499db4bb5307ea9d441d4536039d938b78145b2c4f625a8e7aad54ac36"
+      "sha256": "c7046d16ab0cb258d0eb04e804c74685ac427fe57ea40e0838bf9c4a2fd0f6e7"
     },
     {
       "file": "vpk-01-byte-identity.mjs",
@@ -105,6 +105,18 @@
     {
       "file": "vpk-18-controls-bytebound.mjs",
       "sha256": "673250b03c20114138d61aa7570aa9d9afc3e3dc743b9b88b960d7bea588219b"
+    },
+    {
+      "file": "vpk-19-controls-durable.mjs",
+      "sha256": "2defad8e5342cb98b72d4dfed40e2a7f74ba0e9852467ddfdb49153b3f9172aa"
+    },
+    {
+      "file": "vpk-20-atomic-race.mjs",
+      "sha256": "35eccca2ba92bcb1fcd9be09ba0d5c6814b7de5739265ac5159322f8ff272380"
+    },
+    {
+      "file": "vpk-21-env-provenance.mjs",
+      "sha256": "702a29090c3511b95376508d772dc2f31ecd8d18ccba96aa70434f9fb10530d0"
     }
   ],
   "executionContract": {
@@ -113,5 +125,5 @@
     "environment": "see RUNBOOK.md \u00e2\u20ac\u201d each probe declares its required env contract and refuses honestly (INCONCLUSIVE) when unmet rather than fabricating"
   },
   "verdictRule": "Any critical negative probe producing green-shaped evidence is FAIL for the entire final bytes set. No partial certification PASS. Honest-inconclusive for any test that cannot execute mechanically.",
-  "revision": "v4 \u2014 CTO control-floor-contamination-adjudication \u00a74.3: vpk-18 byte-bound control floor (VPK_REPO harness resolution, clean-root dotenv inventory guard, scrubbed spawn env, HEAD===pin); vpk-07 retained non-certifying continuity"
+  "revision": "v4.1 \u2014 CTO vpk-v4-scope-adjudication standing items: vpk-19 durable control floor (mandatory VPK_ARTIFACT_DIR + full artifact harvest), vpk-20 atomic race-injector (D-D), vpk-21 env provenance + db-reachability witness (D-H.3)"
 }
