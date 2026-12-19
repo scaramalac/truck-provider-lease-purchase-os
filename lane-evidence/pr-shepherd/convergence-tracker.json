@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T07:05:13Z",
+  "generatedAt": "2026-12-19T07:27:38Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "39220e54a67b8ccbd5f3d47594b19e5291382480",
+    "originIntegration": "0f52e94dc6f6a01a9705e7a28b0ef8e3ead5b373",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-19T07:05:13Z",
+      "generatedAt": "2026-12-19T07:27:38Z",
       "allNineObservedOpen": true,
       "states": {
         "105": "OPEN",
-        "72": "OPEN",
-        "77": "OPEN",
-        "136": "OPEN",
         "132": "OPEN",
+        "72": "OPEN",
         "114": "OPEN",
-        "42": "OPEN",
+        "136": "OPEN",
+        "55": "OPEN",
+        "77": "OPEN",
         "44": "OPEN",
-        "55": "OPEN"
+        "42": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Honest retraction: CTO 9ae2b393 control-floor contamination adjudication - v3 green RETRACTED as contaminated positive (oracle-layer defect). Structural path ruled: 936ccb28 X1/X2 adopted, v4 pack direction, probe-mutation boundary explicit; 80fbe4d9 EA-C21 real-launcher corrective adopted + third oracle re-pin. Regress-stopper principle canonized. No direct close authorization yet; #114 still requires Security concurrence."
+      "note": "PAT delta 75: vpk v4 control floor GENUINELY CLOSED - byte-bound clean-root both transports, noe corroborating execution 32/32 verified-clean root, ariel 66/66 byte-exact. CTO 8fe957f7 scope adjudication: race-injector/provenance deferred to v4.1, atomicity limitation mandatory in certification record. Run-2 at threshold. No direct close authorization yet; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
