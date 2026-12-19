@@ -1,7 +1,7 @@
 {
   "packId": "vpk-final-witness-machinery-2026-12-19",
   "author": "viktor",
-  "authoredUnder": "CTO probe-pack-successor-direct-assignment-2026-12-19.md (edee5c26), transport doctrine d0a19086, oracle arman/final-witness-machinery-verification-oracle-2026-12-18.md; v3 under CTO vpk-v3-delta-specification-2026-12-19.md (f10d5fc4), vpk-pin-target-correctness-adjudication-2026-12-19.md (48a3caa4), vpk-v1-analysis-adjudication-2026-12-19.md (e94e3754), vpk-probefile-lf-identity-adjudication-2026-12-19.md",
+  "authoredUnder": "CTO probe-pack-successor-direct-assignment-2026-12-19.md (edee5c26), transport doctrine d0a19086, oracle arman/final-witness-machinery-verification-oracle-2026-12-18.md; v3 under CTO vpk-v3-delta-specification-2026-12-19.md (f10d5fc4), vpk-pin-target-correctness-adjudication-2026-12-19.md (48a3caa4), vpk-v1-analysis-adjudication-2026-12-19.md (e94e3754), vpk-probefile-lf-identity-adjudication-2026-12-19.md; v4 under CTO control-floor-contamination-adjudication-2026-12-19.md + control-oracle-repin-third-addendum-2026-12-19.md",
   "preRegistration": "This manifest and every probe file are hash-listed BEFORE any transport execution. Any mutation after publication voids the cycle for the changed surface. Probes measure; they do not certify. Verdicts are drawn exclusively from byte-for-byte transport-executed outputs analyzed independently by arman-successor analyst lanes.",
   "bytesUnderTest": {
     "note": "canonical LF blob sha256, verified at authorship tip \u00e2\u20ac\u201d matches CTO-recorded frozen inventory at adjudication tip 175865f7 exactly",
@@ -11,7 +11,7 @@
     "lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md": "366b62fbec158bf3c8903e879c9855f77c6bb07aa310f142c7519bb22c3a0c90",
     "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs": "ca3364a610cd586d6978e3d738cc408ed80744cedb0318a0e2c7f4dea8785c4c",
     "lane-evidence/atlas/uat-execution/harness/positive-controls-server-launcher.mjs": "11f3d378e70127a7e8d117cecaaee73d0c6c45daeb05093c83016e912b240772",
-    "lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs": "17da20137e70e79c1778a01eb8e352f04d8372f351985fdfbd994935d2479bde",
+    "lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs": "c4da123de97a20f2128f05def5a1a0f1047891e489592ad86c38247988683962",
     "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs": "a7febe128353cc4dac3f101f436f61f63a464323e246475e3a8c5f9b3694e3ac"
   },
   "defectInventory": [
@@ -32,12 +32,15 @@
     "VPK-V2-CRLF-MANIFEST",
     "VPK-V2-L164-SCHEMA",
     "VPK-V2-READINESS-SEMANTICS",
-    "VPK-V2-WORKTREE-DRIFT"
+    "VPK-V2-WORKTREE-DRIFT",
+    "CONTAMINATED-POSITIVE",
+    "VPK-07-CANON-TREE-RESOLUTION",
+    "VPK-07-UNBOUND-CONTROL-BYTES"
   ],
   "probeFiles": [
     {
       "file": "RUNBOOK.md",
-      "sha256": "25fd4b55b5669c71ddd5d4000f75efd5c92a7c6de91c3fd148cebbfc50c8004d"
+      "sha256": "6d1ae2499db4bb5307ea9d441d4536039d938b78145b2c4f625a8e7aad54ac36"
     },
     {
       "file": "vpk-01-byte-identity.mjs",
@@ -98,6 +101,10 @@
     {
       "file": "vpk-17-harness-byte-binding.mjs",
       "sha256": "0acb454a181b4701d2ddde910175906eea323cb4a7e08fca746960889e125512"
+    },
+    {
+      "file": "vpk-18-controls-bytebound.mjs",
+      "sha256": "673250b03c20114138d61aa7570aa9d9afc3e3dc743b9b88b960d7bea588219b"
     }
   ],
   "executionContract": {
@@ -106,5 +113,5 @@
     "environment": "see RUNBOOK.md \u00e2\u20ac\u201d each probe declares its required env contract and refuses honestly (INCONCLUSIVE) when unmet rather than fabricating"
   },
   "verdictRule": "Any critical negative probe producing green-shaped evidence is FAIL for the entire final bytes set. No partial certification PASS. Honest-inconclusive for any test that cannot execute mechanically.",
-  "revision": "v3 \u2014 CTO f10d5fc4 delta spec + 48a3caa4 pin target-correctness: refuse-by-default pins, run-2 six-key env shape, readiness-200 positives, real negativeStartupProbes schema, independent live negative, LF-blob manifest binding, durable artifact publication on all live positives; bytesUnderTest updated for atlas oracle-portability repair (CTO R1, closure 2026-12-19)"
+  "revision": "v4 \u2014 CTO control-floor-contamination-adjudication \u00a74.3: vpk-18 byte-bound control floor (VPK_REPO harness resolution, clean-root dotenv inventory guard, scrubbed spawn env, HEAD===pin); vpk-07 retained non-certifying continuity"
 }

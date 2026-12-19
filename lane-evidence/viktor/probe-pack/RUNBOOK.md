@@ -10,6 +10,15 @@ PASS-positive; real `negativeStartupProbes` schema; canonical-LF blob sha256 man
 binding; durable artifact publication on every live positive. v2 green measurements
 stand as probative evidence of record — v3 confirms, it does not erase.
 
+**Revision v4** (CTO `control-floor-contamination-adjudication` §4.3): adds
+`vpk-18-controls-bytebound.mjs` — the control floor now executes the harness copies
+INSIDE `VPK_REPO` (the bytes vpk-17 binds), machine-records the execution-root
+loadable-dotenv inventory, refuses green in a contaminated root
+(CONTAMINATED-POSITIVE class), spawns suites under a scrubbed env, and
+machine-verifies `VPK_REPO` HEAD === `VPK_PIN`. **vpk-18 supersedes vpk-07 for
+certification reliance** — vpk-07's canon-tree resolution executed unbound bytes in
+a dirty context and is retained for continuity only, non-certifying.
+
 ## Transport contract (binding, from d0a19086 §4)
 
 1. Execute each probe file **verbatim**: `node <probe>.mjs` with the env contract it declares.
@@ -63,10 +72,13 @@ Two probe classes:
    mismatch: STOP, report INCONCLUSIVE-ENVIRONMENT, do not proceed.
 2. F-class probes in filename order: `vpk-02` … `vpk-07`, `vpk-12`.
 3. L-class probes in filename order: `vpk-17` first (harness byte-binding gate — MUST
-   pass before any live measurement is trusted), then `vpk-13`, `vpk-14`, `vpk-15`,
+   pass before any live measurement is trusted), then `vpk-18` (control floor —
+   requires a verified-clean VPK_REPO root; run it BEFORE the residue-mutating
+   refusal probes or rely on their restore), then `vpk-13`, `vpk-14`, `vpk-15`,
    then live positives `vpk-10` and `vpk-16` (vpk-16 is the value-decisive set —
    run-2 env shape, readiness-200, real negative-probe schema, independent negative
-   corroboration), then `vpk-11` refusals. Skip unmet env with explicit
+   corroboration), then `vpk-11` refusals, then `vpk-07` last (continuity only —
+   canon-tree resolution, NON-CERTIFYING per v4). Skip unmet env with explicit
    INCONCLUSIVE — never fake.
 4. Set `VPK_ARTIFACT_DIR` to a durable published path — every live positive copies
    its decisive artifacts there; ephemeral /tmp alone is insufficient (CTO R4/S3).
