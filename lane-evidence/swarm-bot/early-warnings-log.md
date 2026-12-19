@@ -3006,3 +3006,12 @@
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-19T06:55:28.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-19T06:55:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T06:55:34.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T07:22:54.898Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-19T07:01:23.000Z; assignment: Merge-train regression watch
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-19T07:01:17.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
