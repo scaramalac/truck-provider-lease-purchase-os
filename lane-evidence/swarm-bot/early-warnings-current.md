@@ -1,12 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-19T06:50:42.089Z)
+# SWARM BOT early warnings — current (2026-12-19T06:56:04.398Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | pluto | dead | 2h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
-| critical | security-reviewer | dead | 2h 6m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
-| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-19T06:28:18.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T06:34:30.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-19T06:34:31.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-19T06:35:14.000Z |
+| critical | pluto | dead | 2h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
+| critical | security-reviewer | dead | 2h 11m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
+| warning | transport-primary | idle | 21m | cloud/evidence-only | — | 2026-12-19T06:34:05.000Z |
 
 ## Freeze-window warnings
 - **critical** 1492b73 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct legal reports/exports semantics
