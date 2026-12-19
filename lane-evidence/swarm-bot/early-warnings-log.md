@@ -4075,3 +4075,9 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-19T19:03:06.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T19:29:32.788Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-19T19:09:10.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T19:09:24.000Z; assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
