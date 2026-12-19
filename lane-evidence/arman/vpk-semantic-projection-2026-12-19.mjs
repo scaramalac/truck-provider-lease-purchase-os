@@ -57,32 +57,41 @@ function parseTranscript(text) {
     if (idx <= 0) continue;
     out[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
   }
+  // v2 schema: tolerate both transcript dialects (hyphenated primary / underscored
+  // corroborating machine-generated). Parenthetical transport notes after the env
+  // tokens are stripped. VPK_ARTIFACT_DIR is transport plumbing, not a measurement
+  // input — excluded from the shape atom and disclosed in analyst reports instead.
+  const envLine = (out['env-contract'] || '').replace(/\(.*\)/g, ' ');
   const env = {};
-  for (const token of (out['env-contract'] || '').split(/\s+/).filter(Boolean)) {
+  for (const token of envLine.split(/\s+/).filter(Boolean)) {
     const eq = token.indexOf('=');
     if (eq > 0) env[token.slice(0, eq)] = token.slice(eq + 1);
   }
+  delete env.VPK_ARTIFACT_DIR;
   const envShape = {};
   for (const key of Object.keys(env).sort()) {
     if (key === 'VPK_PIN' || key === 'VPK_PORT') envShape[key] = env[key];
     else if (key === 'VPK_REPO') envShape[key] = '<ABSOLUTE_REPO_PATH>';
     else if (key.startsWith('VPK_')) envShape[key] = path.isAbsolute(env[key]) ? '<ABSOLUTE_EXECUTABLE_PATH>' : '<NONABSOLUTE_EXECUTABLE_PATH>';
   }
-  const uname = out['transport-host-uname'] || '';
+  const uname = out['transport-host-uname'] || out['uname'] || '';
+  const exitRaw = out['exit-code'] != null ? out['exit-code'] : out['exit_code'];
   return {
-    probeFileSha256: out['probe-sha256'] || null,
-    vpkRepoHead: out['vpk-repo-head'] || null,
-    exitCode: out['exit-code'] == null ? null : Number(out['exit-code']),
-    stderrEmpty: out['stderr-sha256'] === EMPTY_SHA256,
+    probeFileSha256: out['probe-sha256'] || out['probe_sha256'] || null,
+    vpkRepoHead: out['vpk-repo-head'] || out['vpk-repo-head-measured'] || null,
+    exitCode: exitRaw == null ? null : Number(exitRaw),
+    // stderr emptiness is measured from the raw stderr FILE, not transcript claims —
+    // direct evidence, dialect-independent. Injected by the caller.
+    stderrEmpty: null,
     platformClass: `${uname.includes('Linux') ? 'Linux' : 'non-Linux'}/${uname.includes('x86_64') ? 'x86_64' : 'non-x86_64'}`,
-    nodeMajor: (out['node-version'] || '').replace(/^v(\d+).*$/, '$1'),
+    nodeMajor: (out['node-version'] || out['node'] || '').replace(/^v(\d+).*$/, '$1'),
     envShape
   };
 }
 
 const transcripts = fs.readdirSync(bundle).filter((f) => f.endsWith('.transcript.txt')).sort();
 const projection = {
-  schema: 'arman-vpk-semantic-projection/v1',
+  schema: 'arman-vpk-semantic-projection/v2',
   sourceBundle: path.basename(bundle),
   generatedAt: new Date().toISOString(),
   comparisonPolicy: {
@@ -98,8 +107,11 @@ for (const transcriptFile of transcripts) {
   const stdoutFile = `${probe}.stdout.txt`;
   const transcript = fs.readFileSync(path.join(bundle, transcriptFile), 'utf8');
   const stdout = fs.existsSync(path.join(bundle, stdoutFile)) ? fs.readFileSync(path.join(bundle, stdoutFile), 'utf8') : '';
+  const stderrFile = `${probe}.stderr.txt`;
+  const stderr = fs.existsSync(path.join(bundle, stderrFile)) ? fs.readFileSync(path.join(bundle, stderrFile), 'utf8') : '';
   projection.probes[probe] = {
     ...parseTranscript(transcript),
+    stderrEmpty: stderr.trim() === '',
     stdoutProjection: canonicalStdout(stdout)
   };
 }
