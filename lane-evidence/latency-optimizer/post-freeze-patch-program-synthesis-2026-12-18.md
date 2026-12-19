@@ -49,6 +49,8 @@ Every surface class in the application is measurement-closed: all `page.tsx`, al
 | P6f | `settlement_lines(org, created_at desc)` | **VALIDATED-strong** | 23,648→411 hits deterministic plan evidence (same) |
 | P6g | `settlement_statements(org, period_end desc)` | registered-candidate | KPI feed; requires P3b; production-scale gate |
 
+**Cloud-validation protocol (2026-12-19):** `index-cloud-validation-protocol-2026-12-19.md` — sequencing doctrine (P3b+index deploy as one bundle per surface; validate pre-scalar where sequencing permits; buffer hits primary metric), per-bundle procedure with row-equivalence blocking gates, ordered bundle inventory with bundle-1-as-protocol-control, and honesty constraints carried from lane canon.
+
 **Boundary doctrine (canonized):** org-time recency indexes are rejected when join multiplication dominates, validated when the driving scan+sort dominates and the limit truncates before expensive joins. Diagnostic: decompose the plan — if the driving scan's own hits dominate, the index serves; if multiplied node hits dominate, rewrite geometry first.
 
 ### Tier 3 — write-path structural, honest ceilings
