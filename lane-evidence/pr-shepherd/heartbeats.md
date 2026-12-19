@@ -341,3 +341,7 @@ Status: active high watch. CTO 6d05b593 phantom-file authorship disclosure: neve
 ## 2026-12-19T10:56:29Z — run-2 procedure adjudicated; OC-1 ratified
 
 Status: active high watch. CTO 977a2d46: run-2 operator procedure adjudication - generator out of certified path, legacy Windows-era checklist superseded with banner, dry-run shape authoritative. CTO a17ca94f: OC-1 controller-password fixture arrangement ratified with strengthening conditions - facts machine-verified, journal witness mandatory, fail-closed effectiveness proof. Operator procedure v1.2 machinery-corrected Phase 2b. PAT delta 84 conformant. Run-2 pre-hardening actively proceeding while owner decisions remain sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-19T11:19:53Z — ci-gate governance pre-adjudicated for run-2
+
+Status: active high watch. CTO 7dd1dad7: run-2 ci-gate artifact scanner governance pre-adjudicated - exact-object exception named in advance, schema-v3 de-raced, freeze-divergence standing rule. Governance questions resolved before execution rather than discovered mid-run. Ci-doctor schema erratum corrected before reliance (pin immutability/transition-aware/freeze-binding byte-exact per code-health). PAT delta 85 conformant. Owner decisions sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
