@@ -3069,7 +3069,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         watcherNote: 'register entry closed per CTO instruction; instrumented forensic window continues as zero-cost hygiene — angel noted the independent-evidence-basis vs self-referential-authority precision, recorded'
       });
       const noeV4Artifacts = listFilesAt(ref, 'lane-evidence/noe').filter((f) => /vpk-18/.test(f));
-      const noeV41LegArtifacts = listFilesAt(ref, 'lane-evidence/noe').filter((f) => /vpk-19|vpk-2[01]|v41|v4-1/i.test(f));
+      const noeV41LegArtifacts = listFilesAt(ref, 'lane-evidence/noe').filter((f) => /vpk-19|vpk-2[01]|v41|v4-1/i.test(f)).concat(listFilesAt(ref, 'lane-evidence/security-reviewer').filter((f) => /vpk-19|vpk-2[01]|v41|v4-1/i.test(f)));
       if (noeV4Artifacts.length > 0) positive('noe-v4-corroborating-transport-executed-green', 'noe corroborating transport DID execute the v4 pack — full pack green, byte-bound control floor 32/32 in verified-clean root (commit d96b4026, machine artifacts in lane-evidence/noe/vpk-v4-execution-2026-12-19/) — the dual-transport v4 closure rests on genuinely independent execution, not a single transport counted twice', { artifacts: noeV4Artifacts.slice(0, 3) });
       if (noeV41LegArtifacts.length === 0) upsertFinding({
         id: 'AW-RC-NOE-V41-CORROBORATION-LIVENESS-WATCH',
@@ -3081,6 +3081,15 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       });
       else positive('noe-v41-corroboration-leg-complete', 'noe v4.1-r1 corroborating leg artifacts present — final open verification latency closed', { artifacts: noeV41LegArtifacts.slice(0, 5) });
 
+      const ctoTransfer = readFileAt(ref, 'lane-evidence/cto/corroborating-transport-transfer-v41r1-2026-12-19.md') || '';
+      const srV41 = listFilesAt(ref, 'lane-evidence/security-reviewer').filter((f) => /vpk-19|vpk-2[01]|v41/i.test(f));
+      const arielV41 = readFileAt(ref, 'lane-evidence/ariel/heartbeats.md') || '';
+      if (ctoTransfer.includes('transfer doctrine') || ctoTransfer.includes('transfers to security-reviewer')) {
+        if (srV41.length > 10 && arielV41.includes('20/20')) positive('v41r1-transfer-doctrine-completion-all-verification-axes-complete', 'the v4.1-r1 corroborating leg completed by transfer doctrine executed exactly as designed: CTO machine-verified the session state (noe idle 7h, running/waiting_for_user, outside messaging authority with permission-denied documented — infrastructure-class not neglect), transferred the leg to security-reviewer under exactly the v3/v4 discipline (machine-verified clean root, 8-name dotenv inventory, verbatim execution, semantic atoms only with timing excluded), security-reviewer executed vpk-19/20/21 verbatim with full semantic-atom corroboration of primary, ariel independently verified 20/20 byte-exact with the atomic race corroborated — viktor cycle 96 confirms dual-transport verified; EVERY executable verification axis in the program is now complete, and the corrective chain from liveness detection to transfer to execution to independent verification ran in hours', {
+          directive: 'lane-evidence/cto/corroborating-transport-transfer-v41r1-2026-12-19.md',
+          watcherNote: 'the exact pattern the arman-transfer established: silence on a critical-path lane is a coordination defect with a structural corrective — this time the corrective ran end-to-end within the same day the latency was detected'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');

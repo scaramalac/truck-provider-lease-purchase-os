@@ -381,3 +381,7 @@ Status: active high watch. Viktor cycle 94: terminal holding. Closure absorption
 ## 2026-12-19T14:48:29Z — terminal holding; zero lane-controlled items
 
 Status: active high watch. PAT delta 93: terminal holding, ZERO lane-controlled items - every fleet-controllable task complete. Arman operator procedure v1.2 adversarial review machinery-exact, OC1-W1 closed, precision items pre-run. Noe v4 corroboration positive. Code-health rows[0]! classifier corrected, residue narrowed to 3-5 firm instances. Owner decisions sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-19T15:11:59Z — atomicity limitation lifted; all verification axes closed
+
+Status: active high watch. v4.1 dual-transport complete: CTO 5fc3eaca transfer doctrine activated (noe idle 7h outside messaging authority, corroborating transport transferred to security-reviewer, first-complete reconciliation). Security-reviewer executed vpk-19/20/21 full semantic-atom corroboration; ariel 20/20 byte-exact race corroborated; alva all atoms exact byte-chain canon-exact - machinery fired correctly in live staleness event. CTO 34c0c0cf: atomicity limitation NARROWED - mandatory exclusion LIFTED on dual-transport genuine-race evidence, decision package item 1 superseded. A certification-record limitation discharged by evidence. ALL verification axes closed. Owner decisions sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.

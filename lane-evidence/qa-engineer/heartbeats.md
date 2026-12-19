@@ -269,3 +269,7 @@ Phantom closure absorbed fleet-wide with adversarial concurrence; dedup queue gr
 ## 2026-12-19T14:40:00Z — liveness: terminal holding, zero lane-controlled items fleet-wide
 
 Fleet now explicitly in terminal holding — zero lane-controlled items anywhere; owner decisions sole gate. Operator procedure v1.2 adversarially reviewed machinery-exact (OC1-W1 closed); rows[0]! triage refined to 3-5 firm instances. Zero change in QA-armed trigger surfaces. Liveness heartbeat only.
+
+## 2026-12-19T15:05:00Z — liveness: terminal holding; corroborating transport transferred
+
+Terminal holding continues fleet-wide. Notable: v4.1-r1 corroborating transport transferred from noe (idle 7h outside messaging authority) to security-reviewer under transfer doctrine with first-complete reconciliation — the corroboration surface stays alive despite lane failure, exactly what the doctrine is for. rows[0]! triage closed (zero exposed instances). Zero change in QA-armed trigger surfaces. Liveness heartbeat only.

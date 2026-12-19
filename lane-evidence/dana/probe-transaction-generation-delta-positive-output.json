@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-12-19T15:02:47.214Z",
+  "probe": "transaction-generation-delta-positive",
+  "groups": [
+    {
+      "name": "matrixCsvSynchronization",
+      "pass": true,
+      "controls": 3
+    },
+    {
+      "name": "generationFacts",
+      "pass": true,
+      "controls": 6
+    },
+    {
+      "name": "testInventoryFacts",
+      "pass": true,
+      "controls": 9
+    },
+    {
+      "name": "defectDetection",
+      "pass": true,
+      "controls": 3
+    },
+    {
+      "name": "honestNegativeSpace",
+      "pass": true,
+      "controls": 3
+    }
+  ],
+  "controlCounts": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0
+  },
+  "failedControls": [],
+  "overallPass": true
+}
