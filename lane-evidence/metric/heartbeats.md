@@ -124,3 +124,4 @@
 - 19:22Z run-2 VOID at first driver — pin-tree driver preconditions structurally incompatible with branch-(c) certified unit; CTO adjudicated RC-E1/E2, harness2 certified-unit-aware patch commissioned, v1.5 consolidated repair, fresh re-execution planned. Fail-closed doctrine performing. No metric routing. Lane idle-correct.
 - 19:46Z v1.5 repair cycle conforming — harness2 patch diff-isolation machine-verified fail-closed exact (alva). No metric routing. Lane idle-correct.
 - 20:10Z run-2 void-2 — canon harness2 startedAt ReferenceError, one-line repair smoke-verified production-verified; void-2 adjudicated, canon-source repair authorized, single-pass consolidated sequence. No metric routing. Lane idle-correct.
+- 20:33Z void-2 canon repair cycle — MC-30 depth-smoke binding; void-to-re-execution arc 34min triple-verified. No metric routing. Lane idle-correct.
