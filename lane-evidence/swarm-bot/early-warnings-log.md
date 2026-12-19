@@ -3348,3 +3348,11 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-19T11:18:21.760Z
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-19T10:56:33.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-19T10:56:32.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-19T10:56:14.000Z; assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-19T10:57:10.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
