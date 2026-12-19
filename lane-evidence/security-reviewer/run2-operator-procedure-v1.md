@@ -1,6 +1,14 @@
-# RUN-2 OPERATOR PROCEDURE v1.7 — binding RC execution at pin 4d5fb191 (Linux)
+# RUN-2 OPERATOR PROCEDURE v1.8 — binding RC execution at pin 4d5fb191 (Linux)
 
-**Status:** v1.7 — absorbs CTO autocrlf-keycollision consolidated adjudication (2026-12-19T22:10Z) + erratum (22:15Z) as versioned delta, never silent edit.
+**Status:** v1.8 — absorbs CTO packaging precondition adjudication (920c325e) + supplement as versioned delta. v1.8 is a PACKAGING-PHASE delta only — execution phases unchanged.
+- v1.8-D1 (Finding 1, machinery): produce-freeze-members.mjs canon-repaired certified-unit-aware — branch-(c) preSupplementationPinPurity acceptance additive alongside legacy witness. New overlay pin sha256 44883fa75d93567153ee5f3b79cf1db52d92a9842ba1ccef01f6b792c46f6a5b (super sedes a7febe12 in the overlay table/array — the file is re-pinned, nothing else changes). Positive/negative controls: positive journal progresses past cleanliness to scan checkpoint; dirty-lines/wrong-pin/head-not-equal mutations each refuse with exact doctrinal message.
+- v1.8-D2 (Finding 2, harness-scan witness): post-execution pre-packaging step — `node $H/freeze-journal.mjs witness --file scratch/freeze-journal.json --kind harness-scan --out ../harness-scan-evidence.json` (or in-scratch path per operator arrangement). Doctrine (adopted binding): scan target is the CERTIFIED UNIT — post-supplementation timing semantically required by construction; content-binding machine-proven via post-execution overlay hash verification. Certification record discloses timing + necessity, never compressed.
+- v1.8-D3 (Finding 3, emitter-used witnesses): post-execution pre-packaging, one per emitter actually used: `node $H/freeze-journal.mjs witness --file scratch/freeze-journal.json --kind emitter-used --emitter emit-freeze-script-evidence.mjs` and `--emitter emit-script-evidence.mjs`. Content measurement timing-insensitive; drift re-verified at member production regardless.
+- v1.8-D4 (ordering): member production MAY precede quarantine (confirmed non-gap); quarantine follows packaging completion. Packaging sequence: emission → harness-scan witness → emitter-used witnesses → member production → assembly (--scan-evidence) → rollup/validation → quarantine.
+- v1.7 and prior history carried verbatim below.
+**v1.7 status (carried):** v1.7
+
+**Status (carried):** v1.7 — absorbs CTO autocrlf-keycollision consolidated adjudication (2026-12-19T22:10Z) + erratum (22:15Z) as versioned delta, never silent edit.
 - v1.7-D1 (Part 1, oracle-layer): autocrlf dimension accepted at the ORACLE layer, witness bytes frozen and honestly reporting literal false. New Phase 1c census step machine-enumerates CR contamination at measurement time fail-closed: (i) ZERO CR in shell/SQL/config/harness execution-critical surfaces — empty-set machine-verified; (ii) per-file census exact-equality against the ratified reference (cr-census-reference-2026-12-19.txt — per-file sha256 + byte-pattern class, cross-verified against arman's independent scan; NEVER the adjudication narrative's falsified universal per the erratum); (iii) leg-1 config transformation-absence already machine-witnessed. Journal facts recorded: crCensusExecutionCriticalCount (measured 0), crCensusMeasuredEnumeration (per-file evidence), crCensusReferenceEquality (pass). The certification semantic: transformation-absence + execution-critical-surface integrity + hash-enumerated inert census — never compressed to "autocrlf verified" (arman leg-inversion correction binding).
 - v1.7-D2 (Part 2, wrapper path): declared overlay extends 6→9 files — three mode-named wrapper shims (exec-chain-complete/decline/suspend-then-consent.mjs, thin auditable mode-injection executing the exact pin driver) give naturally-distinct journal keys with zero frozen-byte mutation. Driver sequence updated: chain modes execute the WRAPPERS, never exec-chain-fresh directly. Emission patterns unaffected (driver output names are mode-internal). Member-production coherence: driver entries derive from witness-observed path+sha256+role; wrappers are hash-bound overlay members under the same drift fail-closed control.
 - v1.7-D3: diagnostic harvest carried — emission partial-artifact handling verified safe by design; .storage restoration hardened in operator prep.
@@ -154,7 +162,7 @@ nothing else. Declared explicitly, hash-pinned (sha256 machine-copied from canon
 | lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs | 496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161 |
 | lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs | bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75 |
 | lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs | 95f379c45db3c5a1c212b15e9e64a739eec80f1363ce47772d0ac61ec0bc7431 |
-| lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs | a7febe128353cc4dac3f101f436f61f63a464323e246475e3a8c5f9b3694e3ac |
+| lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs | 44883fa75d93567153ee5f3b79cf1db52d92a9842ba1ccef01f6b792c46f6a5b |
 
 Supplementation construction — canon BLOB bytes, never working-tree files; every member
 hash-verified against the pin above fail-closed BEFORE the harness contract witness:
@@ -171,7 +179,7 @@ declare -A OVERLAY=(
   [$H/freeze-server-launcher.mjs]=496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161
   [$H/emit-environment-attestation.mjs]=bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75
   [$H/assemble-freeze-package.mjs]=95f379c45db3c5a1c212b15e9e64a739eec80f1363ce47772d0ac61ec0bc7431
-  [$H/produce-freeze-members.mjs]=a7febe128353cc4dac3f101f436f61f63a464323e246475e3a8c5f9b3694e3ac
+  [$H/produce-freeze-members.mjs]=44883fa75d93567153ee5f3b79cf1db52d92a9842ba1ccef01f6b792c46f6a5b
 )
 # BC-R3: overlay paths machine-checked disjoint from whitelisted residue trees before acceptance —
 # whitelist is node_modules/ .next/ scratch/; every overlay path lives under lane-evidence/ — assert:

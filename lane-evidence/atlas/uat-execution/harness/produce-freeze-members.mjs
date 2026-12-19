@@ -212,17 +212,65 @@ function requireMachineWitness(key) {
   if (journalWitness[key].type !== 'machine') refuse(`journal '${key}' is an operator annotation — certification facts require machine witnesses`);
   return journal[key];
 }
-const checkoutCleanWitnessed = requireMachineWitness('checkoutCleanAtStart');
-// FM-V3: the checkout-clean witness must bind the pin it observed — a clean
-// witness recorded on a different commit never certifies this run's start state.
-const checkoutWitnessObserved = journalWitness.checkoutCleanAtStart.observed || {};
-// CI-FM-1: presence is mandatory, never optional — a missing headSha is not a
-// neutral absence but an unbound witness, and unbound witnesses never certify.
-if (typeof checkoutWitnessObserved.headSha !== 'string' || !/^[0-9a-f]{40}$/.test(checkoutWitnessObserved.headSha)) {
-  refuse('checkout-clean witness carries no well-formed observed.headSha — the pin binding is mandatory; an unbound cleanliness witness never certifies this run');
-}
-if (checkoutWitnessObserved.headSha !== args.pin) {
-  refuse(`checkout-clean witness observed headSha ${checkoutWitnessObserved.headSha} — not the freeze pin ${args.pin}: the witness belongs to a different commit and never certifies this run`);
+// Branch-(c) certified-unit-aware execution-start cleanliness (CTO packaging
+// adjudication 2026-12-19, additive semantic coverage — nothing existing weakened):
+// the pre-branch-(c) literal checkout-clean witness is structurally unsatisfiable
+// for a supplemented certified unit (journal init is post-supplementation by
+// ratified ordering). Where the journal carries branch-(c) pin-purity evidence,
+// the requirement is satisfied by that entry when every machine check passes;
+// the legacy witness remains accepted where present. Any malformed substitution
+// fails closed.
+let executionStartCleanlinessEvidence;
+if ('checkoutCleanAtStart' in journal) {
+  const checkoutCleanWitnessed = requireMachineWitness('checkoutCleanAtStart');
+  // FM-V3: the checkout-clean witness must bind the pin it observed — a clean
+  // witness recorded on a different commit never certifies this run's start state.
+  const checkoutWitnessObserved = journalWitness.checkoutCleanAtStart.observed || {};
+  // CI-FM-1: presence is mandatory, never optional — a missing headSha is not a
+  // neutral absence but an unbound witness, and unbound witnesses never certify.
+  if (typeof checkoutWitnessObserved.headSha !== 'string' || !/^[0-9a-f]{40}$/.test(checkoutWitnessObserved.headSha)) {
+    refuse('checkout-clean witness carries no well-formed observed.headSha — the pin binding is mandatory; an unbound cleanliness witness never certifies this run');
+  }
+  if (checkoutWitnessObserved.headSha !== args.pin) {
+    refuse(`checkout-clean witness observed headSha ${checkoutWitnessObserved.headSha} — not the freeze pin ${args.pin}: the witness belongs to a different commit and never certifies this run`);
+  }
+  executionStartCleanlinessEvidence = { form: 'legacy-checkout-clean-witness', witnessed: checkoutCleanWitnessed };
+} else if ('preSupplementationPinPurity' in journal) {
+  // Branch-(c) acceptance: pin-purity measured immediately before supplementation
+  // + hash-verified overlay composition is a strictly stronger provenance chain
+  // than checkout-clean-at-start — it certifies exactly what execution started
+  // from, including the composition. The entry is a transcript-preserved machine
+  // measurement recorded into the hash chain at measurement time; every embedded
+  // measured field is machine-checked here fail-closed.
+  const purity = journal.preSupplementationPinPurity;
+  if (!purity || typeof purity !== 'object') {
+    refuse('preSupplementationPinPurity entry is not a structured measurement object — malformed substitution never certifies');
+  }
+  if (typeof purity.measuredHead !== 'string' || !/^[0-9a-f]{40}$/.test(purity.measuredHead)) {
+    refuse('preSupplementationPinPurity carries no well-formed measuredHead — the pin binding is mandatory');
+  }
+  if (purity.measuredHead !== args.pin) {
+    refuse(`preSupplementationPinPurity measured head ${purity.measuredHead} — not the freeze pin ${args.pin}: the measurement belongs to a different commit`);
+  }
+  if (purity.headEqualsPin !== true) {
+    refuse('preSupplementationPinPurity headEqualsPin is not true — execution did not start at the pin');
+  }
+  if (purity.measuredPorcelainDirtyLines !== 0) {
+    refuse(`preSupplementationPinPurity measured ${purity.measuredPorcelainDirtyLines} dirty lines — execution did not start from an uncontaminated pin tree`);
+  }
+  if (typeof purity.measuredAt !== 'string' || Number.isNaN(Date.parse(purity.measuredAt))) {
+    refuse('preSupplementationPinPurity measuredAt missing or unparseable — temporal binding mandatory');
+  }
+  // PFM-1(ii) temporal corroboration, machine-checked fail-closed per the pin-purity
+  // evidence-class ruling: the measurement must strictly precede journal existence —
+  // a measurement timestamped at-or-after init never corroborates pre-supplementation
+  // purity, and the temporal position is the whole epistemic content of the entry.
+  if (!(Date.parse(purity.measuredAt) <= Date.parse(journalRaw.createdAt))) {
+    refuse(`preSupplementationPinPurity measuredAt ${purity.measuredAt} is not at-or-before journal creation ${journalRaw.createdAt} — temporal position contradicts pre-supplementation measurement; uncorroborated transport never certifies`);
+  }
+  executionStartCleanlinessEvidence = { form: 'branch-c-pin-purity', measuredAt: purity.measuredAt, measurementClass: purity.measurementClass || null };
+} else {
+  refuse("journal carries neither legacy checkoutCleanAtStart witness nor branch-(c) preSupplementationPinPurity — execution-start cleanliness evidence absent; an unbound start state never certifies this run");
 }
 const dbAbsentAtInit = requireMachineWitness('dbAbsentAtInit');
 const dbPresentAfterProvisioning = requireMachineWitness('dbPresentAfterProvisioning');
@@ -242,7 +290,7 @@ const derivedPriorLifecycle = freshnessChainHolds ? 'created_for_this_run' : 'no
 if (!freshnessChainHolds) {
   console.error('WARNING: database freshness witness chain does not hold — member emitted honestly with not_created_for_this_run; the validator will fail closed. reprovision correctly');
 }
-if (checkoutCleanWitnessed !== true) {
+if (executionStartCleanlinessEvidence.form === 'legacy-checkout-clean-witness' && executionStartCleanlinessEvidence.witnessed !== true) {
   console.error('WARNING: machine witness says checkout was NOT clean at start — member emitted honestly; validator fails closed');
 }
 

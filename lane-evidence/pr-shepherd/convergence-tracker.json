@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T23:21:21Z",
+  "generatedAt": "2026-12-19T23:44:18Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "23788840baef8fdf26ece7663d82b4bcdf64b3ae",
+    "originIntegration": "5f40e7dfa0963b2052c974bc753d71b4107ff68e",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-19T23:21:21Z",
+      "generatedAt": "2026-12-19T23:44:18Z",
       "allNineObservedOpen": true,
       "states": {
-        "132": "OPEN",
-        "72": "OPEN",
-        "77": "OPEN",
         "105": "OPEN",
-        "114": "OPEN",
         "136": "OPEN",
+        "132": "OPEN",
+        "77": "OPEN",
+        "72": "OPEN",
+        "114": "OPEN",
         "55": "OPEN",
         "42": "OPEN",
         "44": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Binding re-execution IN FLIGHT under v1.7 — first certifiably-possible run executing, fleet holding. No new CTO canon this cycle. PAT delta 115 conformant. Close gate remains PREPARED_NOT_AUTHORIZED."
+      "note": "RUN-2 GREEN THROUGH EMISSION — execution green, fully preserved. Packaging preconditions escalated correctly (two branch-(c) composition interactions, environment held frozen, no improvisation), adjudicated consolidated: path A + path B v1.8, supplement item 3 ruled, scope complete. Arman pre-registered review with bootstrap-paradox structural analysis. v1.8 then packaging completes the run. Close gate remains PREPARED_NOT_AUTHORIZED."
     }
   },
   "humanApprovalMergeCheck": {
