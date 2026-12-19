@@ -1,0 +1,23 @@
+# Compliance supporting-controls concordance assessment currentness evidence
+generated_utc: 2026-12-19
+reviewed_integration_head: f4fdd300366dd1704f91132e35ac302372de3937
+## dana typed-evidence verification commit
+  $ git log --oneline -1 -- lane-evidence/dana/shared-typed-evidence-delta-verification-2026-12-19.md
+2773511b lane-evidence(dana): verify shared evidence control delta
+# exit_code=0
+
+## dana approval-event verification commit
+  $ git log --oneline -1 -- lane-evidence/dana/shared-approval-event-delta-verification-2026-12-19.md
+d26a63b4 lane-evidence(dana): verify approval event control delta
+# exit_code=0
+
+## controlled-surface drift check since typed-evidence docs commit
+  $ git diff --name-only 2ae3fc25c420356d6ab29ab42680e478edb498b1..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output
+# exit_code=0
+
+## compact concordance probe
+  $ python lane-evidence/compliance/probe-supporting-controls-concordance.py
+16/16 PASS
+# exit_code=0
+
