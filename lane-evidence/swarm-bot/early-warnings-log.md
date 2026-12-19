@@ -4201,3 +4201,14 @@
 - RESOLVED: `pluto` returned to active (was dead); assignment: Independent review/probing; relay path to CTO while direct writes 403
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-19T21:08:59.780Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 24m, last activity 2026-12-19T20:44:44.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-19T20:46:32.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-19T20:45:36.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-19T20:47:56.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay

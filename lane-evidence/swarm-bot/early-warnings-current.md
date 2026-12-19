@@ -1,18 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-19T20:59:51.011Z)
+# SWARM BOT early warnings — current (2026-12-19T21:08:59.780Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **5**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **6**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 27m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-19T20:32:27.000Z |
-| warning | avatar | idle | 23m | young-peace | Merge-train regression watch | 2026-12-19T20:36:04.000Z |
-| warning | devin-coach | idle | 23m | uttermost-sail | — | 2026-12-19T20:35:58.000Z |
-| critical | noe | dead | 2h 38m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-19T20:37:48.000Z |
-| warning | security-reviewer | idle | 53m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T20:06:38.000Z |
-| critical | transport-primary | dead | 12h 20m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| info | arsen | idle | 24m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T20:44:44.000Z |
+| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-19T20:46:32.000Z |
+| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T20:45:36.000Z |
+| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-19T20:47:56.000Z |
+| critical | noe | dead | 2h 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | transport-primary | dead | 12h 29m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
+- **critical** da10a2c landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-002 integration audit evidence
 - **critical** 74ab502 landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(cto): grandfather closed-run ci-gate-evidence.json exact object — byte-immutability of hash-referenced binding evidence dominates; scan unblocked
 - **critical** 7b7b6fd landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair P12-001 consolidated RTM stale status
 - **critical** 9e6149d landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair real sandbox adapter row dedup
