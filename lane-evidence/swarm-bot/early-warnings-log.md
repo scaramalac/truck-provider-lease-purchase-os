@@ -3815,3 +3815,14 @@
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-19T16:06:43.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-19T16:07:44.000Z; assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-19T16:33:49.326Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-19T16:12:42.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T16:13:08.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-19T16:11:26.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-19T16:11:27.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-19T16:11:32.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
