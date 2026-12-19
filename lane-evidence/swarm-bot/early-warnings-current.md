@@ -1,17 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-19T20:08:28.316Z)
+# SWARM BOT early warnings — current (2026-12-19T20:17:38.224Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **3**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **3**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-19T19:47:02.000Z |
-| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-19T19:46:46.000Z |
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-19T19:47:03.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-19T19:46:38.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-19T19:47:17.000Z |
-| warning | noe | idle | 1h 46m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pluto | idle | 1h 48m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T18:20:18.000Z |
-| critical | transport-primary | dead | 11h 28m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | anomaly-watcher | idle | 22m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-19T19:55:03.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T19:56:06.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-19T19:55:50.000Z |
+| warning | compliance | idle | 24m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-19T19:53:18.000Z |
+| warning | noe | idle | 1h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-19T19:57:21.000Z |
+| warning | pluto | idle | 1h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T18:20:18.000Z |
+| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-19T19:55:11.000Z |
+| critical | transport-primary | dead | 11h 38m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 9e6149d landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair real sandbox adapter row dedup
