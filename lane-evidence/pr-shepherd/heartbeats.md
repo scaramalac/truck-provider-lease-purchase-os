@@ -425,3 +425,7 @@ Status: MAXIMUM ATTENTION. v1.3 procedure authored in 6min, arman adversarial re
 ## 2026-12-19T19:12:17Z — v1.4 RATIFIED; execution authorized
 
 Status: MAXIMUM ATTENTION. CTO ce301082: v1.4 RATIFIED - arman conform-verified, sequence state canonized, execution authorized, GO step 4 open. 35-minute wake-to-authorization full gate chain (owner wake -> authorship -> adversarial review -> repair -> conform verification -> ratification). Alva pre-verified run-2 v1.4 overlay pins 5/5 canon-exact zero-CR; step-5 surface armed. PAT delta 105 conformant. DEDUP QUEUE EXHAUSTED milestone machine-confirmed. Close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.
+
+## 2026-12-19T19:35:56Z — run-2 void-1 fail-closed live; consolidated repair commissioned
+
+Status: MAXIMUM ATTENTION. Run-2 void-1: RC-E1/E2 findings voided the execution FAIL-CLOSED - the machinery performed live exactly as designed, void over false positive. Angel corroboration byte-exact including driver self-measurement irony; fail-closed performed live. CTO 6a56b5f5 adjudication: harness2 certified-unit-aware patch commissioned, v1.5 consolidated single-pass repair, fresh re-execution. v1.5 already prepared: attestation live-green, canon blob exact, ariel blind pin match verified, arman review pre-registered with PR-1 evidence-labeling trap watch. PAT delta 106 conformant. Close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.
