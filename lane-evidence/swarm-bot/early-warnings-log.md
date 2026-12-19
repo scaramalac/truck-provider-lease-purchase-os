@@ -3410,3 +3410,11 @@
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-19T11:40:28.000Z; assignment: Merge-train regression watch
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-19T11:40:16.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-19T11:40:58.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T12:06:29.152Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-19T11:46:26.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-19T11:45:33.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
