@@ -1,0 +1,25 @@
+{
+  "packId": "vpk-final-witness-machinery-2026-12-19",
+  "author": "viktor",
+  "authoredUnder": "CTO probe-pack-successor-direct-assignment-2026-12-19.md (edee5c26), transport doctrine d0a19086, oracle arman/final-witness-machinery-verification-oracle-2026-12-18.md",
+  "preRegistration": "This manifest and every probe file are hash-listed BEFORE any transport execution. Any mutation after publication voids the cycle for the changed surface. Probes measure; they do not certify. Verdicts are drawn exclusively from byte-for-byte transport-executed outputs analyzed independently by arman-successor analyst lanes.",
+  "bytesUnderTest": {
+    "note": "canonical LF blob sha256, verified at authorship tip — matches CTO-recorded frozen inventory at adjudication tip 175865f7 exactly",
+    "lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs": "bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75",
+    "lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs": "496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161",
+    "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs": "cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c",
+    "lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md": "bf2214f9fad07eb6782e4d01459c0f759a3fbd5c657d132b7cfdae0e259e8dff",
+    "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs": "ca3364a610cd586d6978e3d738cc408ed80744cedb0318a0e2c7f4dea8785c4c",
+    "lane-evidence/atlas/uat-execution/harness/positive-controls-server-launcher.mjs": "e8b0e05d27f09b72820fff9d2344187b1d6de06961aead5374798ce1077c09bf",
+    "lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs": "2376bd5747610f9c658bbe2123b54557064f68c299c791e1f02660a8ca26bcb1",
+    "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs": "a7febe128353cc4dac3f101f436f61f63a464323e246475e3a8c5f9b3694e3ac"
+  },
+  "defectInventory": ["FB-F1", "FB-F2", "FB-F3", "SAE-1", "WIT-R5", "PC-R1", "PC-R2", "PC-R3", "PC-R4", "WIT-R1", "WIT-R2", "WIT-R3", "WIT-R4"],
+  "probeFiles": [],
+  "executionContract": {
+    "transports": "inert — execute verbatim, return raw stdout/stderr/exit codes/timing/uname unmodified; zero interpretation",
+    "analysis": "independent analyst lanes only; byte-level agreement across transports required for reliance",
+    "environment": "see RUNBOOK.md — each probe declares its required env contract and refuses honestly (INCONCLUSIVE) when unmet rather than fabricating"
+  },
+  "verdictRule": "Any critical negative probe producing green-shaped evidence is FAIL for the entire final bytes set. No partial certification PASS. Honest-inconclusive for any test that cannot execute mechanically."
+}
