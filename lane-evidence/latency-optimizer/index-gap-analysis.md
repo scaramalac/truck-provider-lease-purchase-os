@@ -40,6 +40,11 @@ Raw `git grep` statement counts are higher (`107` main / `138` integration) beca
 
 **Method caveat:** the replay covers explicit index DDL only. PostgreSQL also creates implicit btree indexes for `unique` constraints. The hot-table foundation constraints were manually inspected where relevant, especially `settlement_statements` (`db/migrations/0001_foundation.sql:836-862`), `settlement_lines` (`db/migrations/0001_foundation.sql:864-881`), `escrow_transactions` (`db/migrations/0001_foundation.sql:921-947`), `escrow_interest_postings` (`db/migrations/0001_foundation.sql:1025-1037`), and `audit_events` (`db/migrations/0001_foundation.sql:1083-1113`).
 
+
+### 1.9 audit_events org_time drop validated (2026-12-18, artifact audit-events-write-amplification-2026-12-18)
+
+Vacuum-controlled factorial measurement on the hottest write table: dropping the fully-redundant `audit_events_org_time` index saves ~7-8% write time (median 179ms -> 153ms per 4k-row batch); every production read shape verified unaffected (backward scan of org_created_idx serves ascending order; entity/chain paths use distinct indexes). `org_chain` registered as marginal second candidate. Contrast registered against the metric-results negative: same ~7% magnitude, opposite verdict, because write-path heat and redundancy evidence differ. Validated drop candidate joins the post-freeze ladder.
+
 ## 2. Existing relevant index baseline
 
 Key existing indexes/constraints:
