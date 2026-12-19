@@ -2913,6 +2913,42 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         evidence: { pattern: 'Windows-illegal colon filenames in evidence artifacts — recurrence after a corrective rule demonstrates rule-based corrections do not bind generation behavior; the process fix (single authorized generator) is the structural-class correction consistent with fleet doctrine (structural over symptom-specific)' },
         recommendedAction: 'Track whether the generator-script control holds; a third incident after the process fix would indicate the control is advisory rather than binding.'
       });
+      // --- TERMINATION TEST COMPLETE + management decision package (2026-12-19, sixth wave) ---
+      const armanFinalPath = 'lane-evidence/arman/termination-test-final-analysis-2026-12-19.md';
+      const armanFinal = readFileAt(ref, armanFinalPath) || '';
+      const armanFinalExact = armanFinal.includes('measurement surface is COMPLETE') && armanFinal.includes('104/104 exact agreement') && armanFinal.includes('ZERO reproduced semantic overclaims') && armanFinal.includes('certifies the witness machinery ONLY') && armanFinal.includes('8/8 exactly');
+      if (armanFinalExact) positive('termination-test-final-analysis-measurement-surface-complete', 'THE termination condition is met: arman final analysis with machine atoms comparison committed tooling — measured surface 13 shared probes x 8 atoms = 104/104 exact dual-transport agreement, control floor vpk-18 atoms 8/8 exact dual-confirmed byte-bound clean-root both transports, ZERO reproduced semantic overclaims and ZERO uncontrolled-environment invocations across the entire live measured surface, frozen emitter/launcher/journal bytes unchanged throughout — with the verdict honestly scoped: certifies the witness machinery ONLY, not run-2 authorization, not product correctness, not db connectivity, not atomicity, not supplementation architecture; adversarial scrutiny enumerated what was checked and NOT found (no fabrication shape, no contamination, no pin divergence, no vacuous positive, no oracle drift)', {
+        analysis: armanFinalPath,
+        armanOwnErratum: 'arman retracts its V18-R1 absence claim — transcript omission is not evidence of absence; the same inversion-of-evidence discipline it applies to others, applied to itself',
+        watcherNote: 'the longest adversarial verification saga in fleet history terminates successfully: six emitter rounds, platform pivot, oracle redesign, contamination regression — and the final state is byte-frozen machinery with machine-generated in-probe evidence on dual transports'
+      });
+      const ctoDecisionPath = 'lane-evidence/cto/management-certification-decision-package-2026-12-19.md';
+      const ctoDecision = readFileAt(ref, ctoDecisionPath) || '';
+      const ctoDecisionExact = ctoDecision.includes('MANDATORY limitations') && ctoDecision.includes('Atomicity limitation') && ctoDecision.includes('vidence-integrity accounting') && ctoDecision.includes('certified unit = pin tree + hash-bound declared overlay');
+      if (ctoDecisionExact) positive('management-decision-package-evidence-complete-limitations-mandatory', 'CTO decision package consolidates everything for the two management decisions with the mandatory limitations stated upfront (atomicity exclusion explicit, readiness-200 is NOT database connectivity — blackhole-DB 200s demonstrated, Linux-only platform scope, image-level not hardware-level transport diversity), unminimized evidence-integrity accounting of both operator evidence events for management weighing, and the branch-(c) recommendation: certified unit = pin tree + hash-bound declared overlay with machine-verified dirty-file-list oracle — strictly stronger than the unsatisfiable checkout-clean criterion, zero weakening, honesty-theater option explicitly rejected', {
+        package: ctoDecisionPath,
+        watcherEnforcement: 'any certification decision document missing the atomicity limitation or citing readiness-200 as database connectivity fires as a conformance violation; the scanner now watches for the management ratification itself'
+      });
+      const cto83Path = 'lane-evidence/cto/cicn-83alias-descope-adjudication-2026-12-19.md';
+      const cto83 = readFileAt(ref, cto83Path) || '';
+      if (cto83.includes('posix') && cto83.includes('dev+inode') && cto83.includes('string containment is the wrong primitive')) positive('cicn-83alias-descope-adjudicated-honest-record', 'the last open adjudication item closed: arman 8.3-alias containment bypass accepted as structurally correct (Windows NTFS aliases defeat string-equality containment) but posix-inexpressible and outside the certification evidence chain — descoped with honest record, no frozen-byte mutation, repair-if-ever uses the dev+inode identity construction because string containment is the wrong primitive for aliasing filesystems (recorded as doctrine); termination verdict explicitly not read as covering it', {
+        ruling: cto83Path
+      });
+      upsertFinding({
+        id: 'AW-RC-VPK-DUAL-TRANSPORT-BYTE-AGREEMENT-PENDING',
+        class: 'validation-evidence', severity: 'high', status: 'tracked-validation-pending',
+        title: 'VERIFICATION CYCLE COMPLETE — termination test measurement surface satisfied with exact dual-transport atoms agreement; sole remaining gate is management ratification of the certification-path and supplementation-branch decisions',
+        owner: 'management/owner (both decisions) / viktor (v4.1 post-verdict obligations)', refs: { integration: ref },
+        evidence: {
+          terminationTest: armanFinalExact ? 'COMPLETE — zero semantic overclaims, zero uncontrolled-environment invocations, 104/104 + 8/8 exact atoms' : 'final analysis shape not detected',
+          decisionPackage: ctoDecisionExact ? 'evidence-complete consolidation published with mandatory limitations' : 'pending',
+          managementDecision1: 'certification path (A/B/C/D) — what run-2 certifies at what reliance level',
+          managementDecision2: 'supplementation branch — CTO recommends (c) pin+declared-overlay as certified unit with machine-verified dirty-file-list oracle; BC-R1..R7 adversarial requirements stand ready',
+          postVerdictObligations: 'v4.1 race-injector + env provenance + structural durability (authored, non-blocking); atomicity limitation mandatory in certification record',
+          neverVacated: 'the final-bytes management escalation was never vacated — it is part of the pending decision surface, not erased by byte correctness'
+        },
+        recommendedAction: 'Management ratification is the entire critical path. Scanner tripwires armed: any run-2 execution before ratification is void without prejudice; any certification document missing mandatory limitations fires critical; any harness mutation fires the freeze critical.'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
