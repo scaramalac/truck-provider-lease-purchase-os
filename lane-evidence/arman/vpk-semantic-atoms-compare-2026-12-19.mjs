@@ -8,7 +8,7 @@ const [a, b] = process.argv.slice(2);
 if (!a || !b) { console.error('usage: node vpk-semantic-atoms-compare-2026-12-19.mjs <projectionA.json> <projectionB.json>'); process.exit(2); }
 const pa = JSON.parse(fs.readFileSync(a, 'utf8'));
 const pb = JSON.parse(fs.readFileSync(b, 'utf8'));
-const ATOMS = ['probeFileSha256', 'vpkRepoHead', 'exitCode', 'stderrEmpty', 'platformClass', 'nodeMajor', 'envShape', 'stdoutProjection'];
+const ATOMS = ['probeFileSha256', 'vpkRepoHead', 'exitCode', 'stderrEmpty', 'platformClass', 'nodeMajor', 'envShape', 'stdoutProjection', 'vpk20Atoms', 'vpk19Atoms', 'vpk21Atoms'];
 
 const probesA = pa.probes || pa;
 const probesB = pb.probes || pb;

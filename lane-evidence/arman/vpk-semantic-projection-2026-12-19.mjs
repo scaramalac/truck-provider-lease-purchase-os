@@ -41,9 +41,12 @@ function canonicalStdout(stdout) {
     } else {
       // Host-dependent absolute paths inside unstructured lines are normalized to
       // stable atoms; semantic content (rc values, refusal basis, booleans) is retained.
+      // v4.1-r1: the race-results rc array is spawn-order indexed — winner/loser spawn
+      // assignment is arbitrary across transports, so the multiset is the semantic atom.
       const norm = line
         .replace(/\/home\/[^\s/]+\/[\w./-]*vpk[\w./-]*/g, '<HOST_VPK_PATH>')
-        .replace(/\/tmp\/vpk[\w-]+[\w./-]*/g, '<EPHEMERAL_PATH>');
+        .replace(/\/tmp\/vpk[\w-]+[\w./-]*/g, '<EPHEMERAL_PATH>')
+        .replace(/rc=\[([\d,]+)\]/g, (m, g) => `rc=[${g.split(',').map(Number).sort((a, b) => a - b).join(',')}]`);
       lines.push(`UNEXPECTED:${norm}`);
     }
   }
@@ -91,11 +94,11 @@ function parseTranscript(text) {
 
 const transcripts = fs.readdirSync(bundle).filter((f) => f.endsWith('.transcript.txt')).sort();
 const projection = {
-  schema: 'arman-vpk-semantic-projection/v2',
+  schema: 'arman-vpk-semantic-projection/v3',
   sourceBundle: path.basename(bundle),
   generatedAt: new Date().toISOString(),
   comparisonPolicy: {
-    exact: ['probeFileSha256', 'vpkRepoHead', 'exitCode', 'stderrEmpty', 'platformClass', 'nodeMajor', 'envShape', 'stdoutProjection'],
+    exact: ['probeFileSha256', 'vpkRepoHead', 'exitCode', 'stderrEmpty', 'platformClass', 'nodeMajor', 'envShape', 'stdoutProjection', 'vpk20Atoms', 'vpk19Atoms', 'vpk21Atoms.provenance'],
     excludedBecauseHostOrTimeDependent: ['wall-clock-ms', 'start-utc', 'end-utc', 'host-dependent executable sha256 values', 'pids', 'ephemeral paths', 'server start timestamps', 'readiness measurement timestamps'],
     note: 'Assertion labels are compared exactly through stable prefixes. Dynamic measurement tails remain analyst evidence but are not cross-transport equality atoms.'
   },
@@ -109,11 +112,31 @@ for (const transcriptFile of transcripts) {
   const stdout = fs.existsSync(path.join(bundle, stdoutFile)) ? fs.readFileSync(path.join(bundle, stdoutFile), 'utf8') : '';
   const stderrFile = `${probe}.stderr.txt`;
   const stderr = fs.existsSync(path.join(bundle, stderrFile)) ? fs.readFileSync(path.join(bundle, stderrFile), 'utf8') : '';
-  projection.probes[probe] = {
+  const base = {
     ...parseTranscript(transcript),
     stderrEmpty: stderr.trim() === '',
     stdoutProjection: canonicalStdout(stdout)
   };
+  // v4.1 first-class atoms (pre-registered in arman v41r1 verification): extracted as
+  // dedicated comparison fields rather than relying on line-level projection alone.
+  const layerM = stdout.match(/refusal-layer atom: loserLayer=(\w+) overlap=(\w+)/);
+  const raceM = stdout.match(/raceWindowEntered=(\w+)/);
+  if (layerM || raceM) {
+    base.vpk20Atoms = {
+      loserLayer: layerM ? layerM[1] : null,
+      overlap: layerM ? layerM[2] : null,
+      raceWindowEntered: raceM ? raceM[1] : null
+    };
+  }
+  const harvestM = stdout.match(/harvest classes: serverLogs=(\d+) launcherAttestations=(\d+) emittedJson=(\d+)/);
+  if (harvestM) {
+    base.vpk19Atoms = { serverLogs: Number(harvestM[1]), launcherAttestations: Number(harvestM[2]), emittedJson: Number(harvestM[3]) };
+  }
+  const provM = stdout.match(/set-env provenance: (\{.*\})/);
+  if (provM) {
+    try { base.vpk21Atoms = { provenance: JSON.parse(provM[1]) }; } catch { base.vpk21Atoms = { provenanceUnparseable: true }; }
+  }
+  projection.probes[probe] = base;
 }
 
 console.log(JSON.stringify(projection, null, 2));
