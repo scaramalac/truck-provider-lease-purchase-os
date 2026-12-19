@@ -337,3 +337,7 @@ Status: active high watch. PAT delta 82: phantom CTO-file detection honestly rep
 ## 2026-12-19T10:33:15Z — phantom-file disclosure; epistemics exemplary
 
 Status: active high watch. CTO 6d05b593 phantom-file authorship disclosure: never authored/drafted/pushed, machine-verified absence, recurrence test remains the trust-independent discriminator. Angel corroboration: null replicated in 472-object second-lane scan, non-decisiveness stated honestly. PAT delta 83: disclosure path exercised, epistemics exemplary, anomaly open pending recurrence. Devin-coach flash 26: phantom-file anomaly epistemics + detector provenance canonized. Owner decisions sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-19T10:56:29Z — run-2 procedure adjudicated; OC-1 ratified
+
+Status: active high watch. CTO 977a2d46: run-2 operator procedure adjudication - generator out of certified path, legacy Windows-era checklist superseded with banner, dry-run shape authoritative. CTO a17ca94f: OC-1 controller-password fixture arrangement ratified with strengthening conditions - facts machine-verified, journal witness mandatory, fail-closed effectiveness proof. Operator procedure v1.2 machinery-corrected Phase 2b. PAT delta 84 conformant. Run-2 pre-hardening actively proceeding while owner decisions remain sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
