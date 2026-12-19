@@ -1,0 +1,34 @@
+PASS bytesUnderTest emit-environment-attestation.mjs — canon blob sha256 match
+PASS canonical-LF emit-environment-attestation.mjs — no CR bytes in blob
+PASS bytesUnderTest freeze-server-launcher.mjs — canon blob sha256 match
+PASS canonical-LF freeze-server-launcher.mjs — no CR bytes in blob
+PASS bytesUnderTest freeze-journal.mjs — canon blob sha256 match
+PASS canonical-LF freeze-journal.mjs — no CR bytes in blob
+PASS bytesUnderTest binding-run-operator-checklist.md — canon blob sha256 match
+PASS canonical-LF binding-run-operator-checklist.md — no CR bytes in blob
+PASS bytesUnderTest positive-controls-journal-producer.mjs — canon blob sha256 match
+PASS canonical-LF positive-controls-journal-producer.mjs — no CR bytes in blob
+PASS bytesUnderTest positive-controls-server-launcher.mjs — canon blob sha256 match
+PASS canonical-LF positive-controls-server-launcher.mjs — no CR bytes in blob
+PASS bytesUnderTest positive-controls-env-attestation.mjs — canon blob sha256 match
+PASS canonical-LF positive-controls-env-attestation.mjs — no CR bytes in blob
+PASS bytesUnderTest produce-freeze-members.mjs — canon blob sha256 match
+PASS canonical-LF produce-freeze-members.mjs — no CR bytes in blob
+PASS probeFile RUNBOOK.md — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-01-byte-identity.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-02-g1-git-env-negatives.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-03-g2-worktree-semantics.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-04-g3-dotenv-closure.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-05-g4-serverappenv.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-06-g5-static-semantics.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-07-controls.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-10-live-positive.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-11-live-refusals.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-12-atomic-overwrite.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-13-dotenv-race.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-14-live-dotenv-set.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-15-appenv-mismatch.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-16-live-positive-values.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-17-harness-byte-binding.mjs — executed-bytes(LF-normalized)+blob sha256 match
+PASS probeFile vpk-18-controls-bytebound.mjs — executed-bytes(LF-normalized)+blob sha256 match
+VPK-01: 33 pass, 0 fail

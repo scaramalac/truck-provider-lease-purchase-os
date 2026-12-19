@@ -1,0 +1,6 @@
+injection-fired=true rc=2
+preSpawnRefusal=true earlyRefusal=false
+phase 1: executing pin-tree negative startup probes (scripts/check-request-server-env.ts)
+phase 3: spawning binding server on 127.0.0.1:41100
+freeze-server-launcher fails closed: dotenv-loadable residue appeared before spawn: .env — mutation during the probe window voids the run; the launcher never spawns into this state (WIT-R2)
+VPK-13: PASS (pre-spawn re-enumeration caught injected .env)
