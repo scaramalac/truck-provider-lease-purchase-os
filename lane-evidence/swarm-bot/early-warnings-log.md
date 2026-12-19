@@ -2928,3 +2928,11 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-19T05:57:21.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T06:24:14.117Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-19T06:00:59.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
