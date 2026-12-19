@@ -2985,3 +2985,8 @@
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T06:35:14.000Z; assignment: V5 conformance review
 - WARNING: `transport-primary` entered idle (was active), age 21m, last activity 2026-12-19T06:34:05.000Z; assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T07:01:16.326Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
