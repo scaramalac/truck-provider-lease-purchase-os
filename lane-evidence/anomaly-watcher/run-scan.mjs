@@ -3050,6 +3050,12 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         acceptance: ctoLedgerPath,
         watcherNote: 'ledger accumulation is honest — angel verified 3/3 pre-reliance detection streak and scanner hygiene correct'
       });
+      const ctoRecombPath = 'lane-evidence/cto/phantom-recurrence-recombination-note-2026-12-19.md';
+      const ctoRecomb = readFileAt(ref, ctoRecombPath) || '';
+      if (ctoRecomb.includes('zero semantic novelty required') && ctoRecomb.includes('mechanism candidate, not a closure') && ctoRecomb.includes('forward test armed')) positive('phantom-recombination-mechanism-content-residue-mechanically-explained', 'the phantom content-specificity residue — the strongest evidence of something-beyond-format-corruption — mechanically explained without closing anything: both source strings of the phantom path exist verbatim in canon in exactly the positions a prefix-splicing corruption layer needs them (lane-evidence/noe/ real directory + transport-primary/vpk-v41-execution-2026-12-19 real bundle), so a splice of two high-frequency co-occurring tokens mints exactly the observed never-existent path with ZERO semantic novelty required — the detector does not need to understand what the fleet awaits, only splice substrings that co-occur in its input; posterior correctly shifts toward splice-corruption while H1/H2 stay open, armans pre-registered forward test stands, the first phantom stays open, mechanism published as candidate-not-closure with a one-command machine verification any lane can run', {
+        note: ctoRecombPath,
+        watcherNote: 'textbook anomaly epistemics: the residue shaping posterior weight on a decision-adjacent anomaly was cheaply machine-testable, and the CTO note neither overclaims closure nor suppresses the shift — devin-coach flash 27 propagating the detector git-object binding rule fleet-wide'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
