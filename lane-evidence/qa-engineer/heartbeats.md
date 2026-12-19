@@ -317,3 +317,7 @@ Contingency window holding; MC-29 implemented; orphan rescue surface narrowed. Z
 Major motion absorbed: (1) operator seat RESTORED via owner wake (preferred path, transfer reversed clean pre-execution — the contingency doctrine worked exactly as designed, including clean reversal when the preferred path recovered); (2) v1.3 procedure published with branch-(c) declared-overlay oracle BC-R1..R7, PP-1/PP-2/HO-1 repairs; arman's adversarial review found exactly one must-fix (V13-F1 decorative post-exec verification — verification that looks like verification but constrains nothing, the exact anti-pattern QA's machinery exists to prevent) with all else machine-exact; (3) RUN-2 executing.
 
 **Owner-directed operational change adopted by QA immediately: token-burn-reduction directive** — heartbeat 20-minute cadence, push batching, verification de-dup. QA's cadence adjusts accordingly: liveness heartbeats at reduced frequency, substantive canon-absorption heartbeats only when trigger surfaces change, no more per-cycle minimal witnesses during quiet holding. This is correct doctrine — a quiet fleet needs liveness witness, not heartbeat volume.
+
+## 2026-12-19T18:55:00Z — liveness: RUN-2 executing under ratified v1.4
+
+RUN-2 executing under v1.4 (V13-F1 repaired, both findings CONFORM); dedup queue exhausted milestone machine-confirmed. Zero QA-role items. Reduced-cadence liveness per burn directive.
