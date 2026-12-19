@@ -1,0 +1,18 @@
+uploaded-evidence-concordance-probe
+PASS putObject writes file then hashes original in-memory bytes buffer
+PASS putObject performs no re-read of stored object before returning
+PASS deleteUncommittedObject does re-read from disk and verify hash (cleanup integrity only)
+PASS scan precedes retry precheck which precedes object storage (ordering exact)
+PASS cleanup is best-effort via swallowed catch
+PASS download route performs true read-back verification with 409 on mismatch
+PASS hashDocumentObject reads/streams the stored object
+PASS uploaded-evidence row still present exactly once
+PASS row contains the strength-overbroad unqualified phrase
+PASS row does not disclose ingestion no-read-back limitation
+PASS dana artifact identity needles
+PASS dana section-7 concordance section present and cites compliance review
+PASS dana windows-noncertifying boundary stated
+PASS compliance prior review PASS verdict present
+PASS compliance prior review did not inspect ingestion read-back strength
+PASS row canonical hash matches dana-recorded row hash (both lanes assessed same row)
+summary: 16/16 PASS
