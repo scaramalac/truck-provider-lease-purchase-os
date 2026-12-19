@@ -331,3 +331,7 @@ QA records: this is the fail-closed doctrine performing exactly as designed at t
 ## 2026-12-19T19:40:00Z — liveness: v1.5 repair cycle conforming, QA dormant
 
 v1.5 consolidated repair published with harness2 certified-unit patch; independent verifications landing conforming (diff-isolation machine-verified, blind pin match, fail-closed exact); arman adversarial review pre-registered. The void-repair loop is running at the discipline standard. Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-19T20:05:00Z — liveness: v1.5 ratified no-defect, re-execution underway
+
+v1.5 ratified with arman NO-DEFECT pass and triple independent verification; run-2 re-execution authorized and underway. Zero QA-role items. Reduced-cadence witness per burn directive.

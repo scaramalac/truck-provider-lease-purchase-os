@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T19:35:56Z",
+  "generatedAt": "2026-12-19T19:58:57Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "04211aa7a0840c423aead0b0c14f52ccc9d8032c",
+    "originIntegration": "ed87660d5879052cbc97f2c18acfad0fb7ea8c20",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-19T19:35:56Z",
+      "generatedAt": "2026-12-19T19:58:57Z",
       "allNineObservedOpen": true,
       "states": {
         "105": "OPEN",
         "136": "OPEN",
+        "72": "OPEN",
         "77": "OPEN",
         "132": "OPEN",
         "114": "OPEN",
         "55": "OPEN",
         "42": "OPEN",
-        "72": "OPEN",
         "44": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Run-2 void-1 FAIL-CLOSED live (RC-E1/E2) - machinery performed as designed, void over false positive. CTO 6a56b5f5 adjudication: harness2 certified-unit-aware patch + v1.5 consolidated repair, fresh re-execution. v1.5 prepared attestation live-green, ariel blind pin match verified, arman review in flight. Close gate remains PREPARED_NOT_AUTHORIZED."
+      "note": "CTO 0e14a460: v1.5 + harness2 patch RATIFIED - arman NO-DEFECT PASS, triple independent verification, RE-EXECUTION AUTHORIZED. Rescue surface fully dispositioned (ratchet-fixture closure-safe). Close gate remains PREPARED_NOT_AUTHORIZED."
     }
   },
   "humanApprovalMergeCheck": {
