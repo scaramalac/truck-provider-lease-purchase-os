@@ -1,17 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-19T19:41:45.509Z)
+# SWARM BOT early warnings — current (2026-12-19T19:48:15.490Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **3**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **3**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-19T19:19:57.000Z |
-| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T19:18:10.000Z |
-| warning | noe | idle | 1h 20m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pluto | idle | 1h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T18:20:18.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-19T19:19:22.000Z |
-| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-19T19:19:00.000Z |
-| warning | space | idle | 20m | vanilla-router | — | 2026-12-19T19:21:42.000Z |
-| critical | transport-primary | dead | 11h 2m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-19T19:27:45.000Z |
+| warning | noe | idle | 1h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pluto | idle | 1h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T18:20:18.000Z |
+| critical | transport-primary | dead | 11h 8m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-19T19:26:12.000Z |
 
 ## Freeze-window warnings
 - **critical** 9e6149d landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair real sandbox adapter row dedup

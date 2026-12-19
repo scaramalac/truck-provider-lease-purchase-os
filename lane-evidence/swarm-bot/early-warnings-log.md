@@ -4098,3 +4098,12 @@
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-19T19:19:22.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-19T19:19:00.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-19T19:21:42.000Z; assignment: unknown
+
+## 2026-12-19T19:48:15.490Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T19:27:45.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-19T19:26:12.000Z; assignment: Independent wave verification; note stale heavy-green caveat
