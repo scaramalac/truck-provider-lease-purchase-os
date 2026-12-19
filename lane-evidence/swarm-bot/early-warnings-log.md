@@ -3686,3 +3686,11 @@
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-19T14:37:30.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-19T15:03:14.263Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-19T14:41:37.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-19T14:41:42.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-19T14:41:44.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
