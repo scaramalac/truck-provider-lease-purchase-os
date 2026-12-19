@@ -2877,3 +2877,9 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-19T05:33:19.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-19T05:36:35.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T06:02:22.652Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
