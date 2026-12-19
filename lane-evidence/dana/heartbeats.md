@@ -308,3 +308,4 @@ Committing and pushing.
 - 2026-12-19T16:22:39Z — P11-019 command-center verification complete: CORROBORATED/PASS, full per-atom coverage enumeration verified (post-P11-018 discipline). Probe 24/24, vitest 31/31. P11-020 landed, queued next.
 - 2026-12-19T16:46:11Z — P11-020 contractor-profile verification complete: CORROBORATED/PASS. Internal-only hiding coverage confirmed real in legal-workflows.spec.ts — P11-018 defect narrowed to file-misattribution of genuine coverage. Probe 19/19, vitest 31/31.
 - 2026-12-19T17:09:42Z — P11-022 executed-integrity verification complete: CORROBORATED/PASS, dual write-path distinction machine-verified exact. Probe 22/22, vitest 31/31. P11-023 audit trail landed, queued next.
+- 2026-12-19T17:33:35Z — P11-023 audit-trail verification complete: CORROBORATED/PASS, payload/state distinction verbatim-exact at trigger scope. Probe 20/20, vitest 31/31. 3 rows remain.
