@@ -1,6 +1,12 @@
-# RUN-2 OPERATOR PROCEDURE v1.4 — binding RC execution at pin 4d5fb191 (Linux)
+# RUN-2 OPERATOR PROCEDURE v1.5 — binding RC execution at pin 4d5fb191 (Linux)
 
-**Status:** v1.4 — repairs arman V13-F1 (must-fix) + V13-O1 (discretion, adopted) from run2-procedure-v13-adversarial-review-2026-12-19, as versioned delta never silent edit:
+**Status:** v1.5 — absorbs CTO run-2-void RC-E1/RC-E2 adjudication (run2-void-rc-e1-e2-adjudication-2026-12-19) as versioned delta, never silent edit. Voided run-2-void-1 (2026-12-19T19:09Z) disclosed in the certification record — driver precondition stop, zero product measurement, evidence preserved.
+- v1.5-D1 (RC-E1 repair): declared overlay extends to SIX files — harness2.mjs patched certified-unit-aware per the adjudicated strengthened shape: driver gate consumes the journal hash-chained declaredOverlayManifest (never env-var), membership exact-set comparison under full untracked enumeration (porcelain -uall — hostile-directory collapse impossible), per-file sha256 verification of every member byte-exact, scratch-class exclusion matching BC-R1 oracle semantics exactly, fail-closed on absent/malformed journal or manifest. Evidence labeling per arman PR-1: env.treeState stays LITERAL in every driver record (never claims clean under composition); facts.certifiedUnitOverlay carries the full oracle result machine-distinguishably. Diff isolation: changes confined to the cleanliness precondition evaluation + its evidence labeling — zero product-probe/mutation/canary/migration-verification changes. Patch base: canon harness2 bytes (0e2acba8 — post-pin timestamp instrumentation retained; patching pin bytes would fork the machinery backwards). Functional verification pre-commit: positive path hash-verified all declared members exact against the real voided-run journal; extra-detection/malformed/absent-manifest paths all fail-closed — machine-tested, transcript in run2-operator harness2-patch evidence.
+- v1.5-D2 (RC-E2 repair): Phase 3 adds `npm run attest:request-server-env` with REQUEST_ENV_ATTESTATION_OUTPUT + REQUEST_ENV_ATTESTATION_DIR pointed OUTSIDE the checkout — driver precondition satisfied with zero residue impact, zero machinery change. In-checkout production would itself violate the BC-R1 residue oracle; the out-checkout arrangement is the only consistent shape.
+- v1.5-D3 (PR-7 honest note): harness2.mjs hash-verifies its own bytes as an overlay member — sound at measurement time; mutation mid-driver-execution is outside the measurement window per BC-R5 scoping (at-start + post-exec binding, not continuous). Post-execution re-verification closes the window at journal-write time.
+- v1.5-D4 (PR-8 honest note): measureEnvironment/certified-unit measurement use PATH git via execSync — pre-existing pin shape retained per the diff-isolation constraint; controlled-binary sourcing is a machinery-hardening fast-follow candidate, not a defect: the operator shell pins UAT_GIT_BIN for all procedure-level git, and driver-internal PATH git measurement is corroborated post-hoc by the journal oracle comparisons.
+- v1.4 history carried verbatim below.
+**v1.4 status (carried):** v1.4 — repairs arman V13-F1 (must-fix) + V13-O1 (discretion, adopted) from run2-procedure-v13-adversarial-review-2026-12-19, as versioned delta never silent edit:
 - v1.4-D1 (V13-F1): post-execution overlay hashes now machine-COMPARED against the declared pins fail-closed (exit 2, acceptance void on any mismatch), and the measured per-file path+sha256 results recorded INTO the hash-chained journal as postExecutionOverlayManifest — closing the journal-producer-mutation window with chain-protected evidence. The decorative constant-pass shape is removed.
 - v1.4-D2 (V13-O1 adopted): preSupplementationPinPurity fact now interpolates measured values (HEAD sha, porcelain line count, dotenv residue count) captured at measurement time — measured-over-asserted applied uniformly per PP-2 doctrine.
 - v1.3 history carried verbatim below.
@@ -119,11 +125,12 @@ PIN_PURITY_MEASURED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 ## Phase 1b — declared-overlay supplementation (branch c certified unit) — v1.3-D1
 
-The certified unit is **pin tree + hash-bound declared overlay**. The overlay is exactly five files,
+The certified unit is **pin tree + hash-bound declared overlay**. The overlay is exactly six files,
 nothing else. Declared explicitly, hash-pinned (sha256 machine-copied from canon verification state):
 
 | overlay path (relative to checkout root) | sha256 pin |
 |---|---|
+| lane-evidence/atlas/uat-execution/harness/harness2.mjs | a80e3034b08e2363b25f8d2fec52ee222084a0c8e22e8082bfc443cdf5ba7195 |
 | lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs | cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c |
 | lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs | 496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161 |
 | lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs | bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75 |
@@ -137,6 +144,7 @@ hash-verified against the pin above fail-closed BEFORE the harness contract witn
 CANON_REF=origin/devin/phase11-ancillary-election-consent
 H=lane-evidence/atlas/uat-execution/harness
 declare -A OVERLAY=(
+  [$H/harness2.mjs]=a80e3034b08e2363b25f8d2fec52ee222084a0c8e22e8082bfc443cdf5ba7195
   [$H/freeze-journal.mjs]=cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c
   [$H/freeze-server-launcher.mjs]=496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161
   [$H/emit-environment-attestation.mjs]=bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75
@@ -181,7 +189,7 @@ node $H/freeze-journal.mjs witness \
 DIRTY_POST=$("$UAT_GIT_BIN" status --porcelain --untracked-files=all | awk '{print $2}' | sort)
 echo "$DIRTY_POST" | tee ../post-supplementation-dirty-enumeration.txt   # outside checkout (BC-R4)
 NONSCRATCH=$(echo "$DIRTY_POST" | grep -v '^scratch/' || true)
-DECLARED=$(printf '%s\n' $H/freeze-journal.mjs $H/freeze-server-launcher.mjs $H/emit-environment-attestation.mjs $H/assemble-freeze-package.mjs $H/produce-freeze-members.mjs | sort)
+DECLARED=$(printf '%s\n' $H/harness2.mjs $H/freeze-journal.mjs $H/freeze-server-launcher.mjs $H/emit-environment-attestation.mjs $H/assemble-freeze-package.mjs $H/produce-freeze-members.mjs | sort)
 [ "$NONSCRATCH" = "$DECLARED" ] || { echo "BC-R1 DIRTY-SET MISMATCH at supplementation time — run stops"; exit 2; }
 node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
   --key postSupplementationDirtyEnumeration \
@@ -211,12 +219,12 @@ to enumerate for CTO ratification. Machine expression in this procedure:
 
 - **BC-R1 exact-set equality (modified AND untracked) + nonWhitelistedResidue == empty.** Evidence:
   postSupplementationDirtyEnumeration fact (journal-hash-chained) + post-execution re-enumeration
-  (Phase 5). Oracle predicate: the dirty-entry path set minus scratch/ operator-output entries (scratch not gitignored at pin — measured fact) == exactly the five declared overlay paths;
+  (Phase 5). Oracle predicate: the dirty-entry path set minus scratch/ operator-output entries (scratch not gitignored at pin — measured fact) == exactly the six declared overlay paths;
   residue fact == []. Coverage note: `.env`-class gitignored non-dotenv residue cannot hide — the
   ignored enumeration is whitelist-bounded and measured (journal checkout-clean records the same
   class at start).
-- **BC-R2 per-file sha256 binding in the journal at measurement time.** Evidence: five
-  overlaySha256.<name> facts, hash-chained. Analyst post-hoc verification: recompute sha256 of the
+- **BC-R2 per-file sha256 binding in the journal at measurement time.** Evidence: six-member
+  declaredOverlayManifest fact, hash-chained. Analyst post-hoc verification: recompute sha256 of the
   journal-recorded values against the frozen inventory — same trust basis as every witness field
   (self-measured, post-hoc verifiable).
 - **BC-R3 overlay/whitelist disjointness.** Machine-checked pre-acceptance in the supplementation
@@ -318,6 +326,14 @@ node lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs 
   --out scratch/environment-attestation.json \
   --git "$UAT_GIT_BIN" --ss "$UAT_SS_BIN" --getconf "$UAT_GETCONF_BIN"
 # emission IMMEDIATELY after launch (freshness window 240min), BEFORE drivers
+# v1.5-D2 (RC-E2 repair): request-server environment attestation — driver precondition artifact,
+# produced OUTSIDE the checkout via env overrides (in-checkout production would violate the BC-R1
+# residue oracle). Zero machinery change: both overrides exist at pin bytes.
+export REQUEST_ENV_ATTESTATION_DIR="$(cd .. && pwd)/request-env-attestation"
+export REQUEST_ENV_ATTESTATION_OUTPUT="$REQUEST_ENV_ATTESTATION_DIR/request-server-environment.json"
+mkdir -p "$REQUEST_ENV_ATTESTATION_DIR"
+npm run attest:request-server-env 2>&1 | tee "$REQUEST_ENV_ATTESTATION_DIR/../request-env-attestation-transcript.txt"
+[ -f "$REQUEST_ENV_ATTESTATION_OUTPUT" ] || { echo "request-server attestation artifact absent — run stops"; exit 2; }
 ```
 
 ## Phase 4 — ordered driver execution (G12 LAST)
@@ -342,7 +358,7 @@ A2 mandatory procedure: for every canon-applicable gate (per `tests/fixtures/cer
 # declared overlay, residue still empty — closes the mid-run drift window at journal-write time:
 H=lane-evidence/atlas/uat-execution/harness
 DIRTY_FINAL=$("$UAT_GIT_BIN" status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^scratch/' | sort || true)
-DECLARED=$(printf '%s\n' $H/freeze-journal.mjs $H/freeze-server-launcher.mjs $H/emit-environment-attestation.mjs $H/assemble-freeze-package.mjs $H/produce-freeze-members.mjs | sort)
+DECLARED=$(printf '%s\n' $H/harness2.mjs $H/freeze-journal.mjs $H/freeze-server-launcher.mjs $H/emit-environment-attestation.mjs $H/assemble-freeze-package.mjs $H/produce-freeze-members.mjs | sort)
 [ "$DIRTY_FINAL" = "$DECLARED" ] || { echo "BC-R1 POST-EXECUTION MISMATCH — run acceptance void"; exit 2; }
 RESIDUE_FINAL=$("$UAT_GIT_BIN" ls-files --others --ignored --exclude-standard | grep -v -E '^(node_modules/|\.next/|scratch/)' || true)
 [ -z "$RESIDUE_FINAL" ] || { echo "BC-R1 POST-EXECUTION residue — acceptance void"; exit 2; }
@@ -375,4 +391,4 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs verify --file 
 - ~~OC-2~~ CLOSED by v1.3 — branch-(c) declared-overlay machinery absorbed exactly per GO step 1.
 - ~~OC-3~~ CLOSED by v1.3 — createdb binary, exact command line recorded in Phase 2 comment and verbatim migration transcript.
 
-— security-reviewer, operator seat, session 159e9e18268245a3b8f6cdf579bb738e — v1.1 drafted 2026-12-19T11:00Z pre-decision; v1.3 authored 2026-12-19T18:40Z post-decision per RUN-2 GO step 1 — submitted for arman adversarial review (step 2) and CTO ratification (step 3)
+— security-reviewer, operator seat, session 159e9e18268245a3b8f6cdf579bb738e — v1.1 drafted 2026-12-19T11:00Z pre-decision; v1.3 authored 2026-12-19T18:40Z per RUN-2 GO step 1; v1.5 authored 2026-12-19T20:05Z per the RC-E1/E2 adjudication consolidated single-pass commission — submitted for arman adversarial review and CTO ratification. NOTE: harness2.mjs patched semantics mean drivers now consume the journal declaredOverlayManifest — journal init ordering (post-supplementation, pre-driver) is unchanged and mandatory.
