@@ -61,7 +61,7 @@ export UAT_CONTRACTOR_EMAIL=synthetic.contractor1@example.invalid
 export UAT_CONTROLLER_EMAIL=synthetic.controller@example.invalid
 export UAT_OWNER_PW=$SEED_OWNER_PASSWORD
 export UAT_CONTRACTOR_PW=$SEED_CONTRACTOR_PASSWORD
-export UAT_CONTROLLER_PW=$SEED_CONTRACTOR_PASSWORD   # verify: controller password identity at seed — see open check OC-1
+export UAT_CONTROLLER_PW=<synthetic-dev-only>   # arranged post-seed per OC-1 canon closure — NEVER assume seed provides it
 ```
 
 ## Phase 1 — exact-pin checkout verification
@@ -150,7 +150,7 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs verify --file 
 
 ## Open checks to close at ratification
 
-- OC-1: controller password identity at seed time — seed.ts line 118 wires the controller role; verify whether controller shares SEED_CONTRACTOR_PASSWORD or owner password, and set UAT_CONTROLLER_PW accordingly (machine-verify at provisioning, never assume).
+- OC-1: RESOLVED AS RUN-BLOCKER CLASS — controller password is random at seed with no env override; G11 requires known-password login. Canon closure requested in oc1-controller-password-blocker-2026-12-19.md; procedure absorbs the ratified arrangement at v1.1.
 - OC-1b: UAT_SHOTS_DIR — required by any driver? verify per-driver config consumption before phase 4.
 - OC-2: whatever the management certification-path decision adds (supplementation-branch overlay verification etc.).
 - OC-3: exact createdb mechanism + verbatim journal recording of the provisioning command.
