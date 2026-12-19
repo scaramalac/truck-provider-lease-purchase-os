@@ -4284,3 +4284,12 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-19T21:43:59.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T21:43:48.000Z; assignment: V5 conformance review
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-19T21:44:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-19T22:10:58.302Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-19T21:49:15.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-19T21:50:54.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path

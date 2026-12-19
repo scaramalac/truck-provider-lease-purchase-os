@@ -1,17 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-19T22:05:42.198Z)
+# SWARM BOT early warnings — current (2026-12-19T22:10:58.302Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **7**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **7**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 46m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T21:19:05.000Z |
-| warning | dana | idle | 21m | silk-field | — | 2026-12-19T21:44:38.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-19T21:43:59.000Z |
-| critical | noe | dead | 3h 44m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-19T21:43:48.000Z |
-| warning | pluto | idle | 1h 8m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-19T21:44:33.000Z |
-| critical | transport-primary | dead | 13h 26m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-19T21:49:15.000Z |
+| critical | noe | dead | 3h 49m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-19T21:50:54.000Z |
+| warning | pluto | idle | 1h 14m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| critical | transport-primary | dead | 13h 31m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** cf8f85c landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(cto)+scan: UH-008 precision repair — canonical freeze-journal input binding ruled outside scratch-fallback prohibition, class-wide, self-test non-vacuous
