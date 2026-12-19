@@ -3095,3 +3095,8 @@
 
 ## 2026-12-19T08:21:36.996Z
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+
+## 2026-12-19T08:26:51.477Z
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-19T08:05:26.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-19T08:04:11.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-19T08:04:19.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
