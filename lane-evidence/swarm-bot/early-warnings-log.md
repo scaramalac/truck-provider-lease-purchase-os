@@ -3404,3 +3404,9 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-19T12:01:15.702Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-19T11:40:23.000Z; assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-19T11:40:28.000Z; assignment: Merge-train regression watch
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-19T11:40:16.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-19T11:40:58.000Z; assignment: Independent wave verification; note stale heavy-green caveat
