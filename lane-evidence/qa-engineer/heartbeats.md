@@ -335,3 +335,9 @@ v1.5 consolidated repair published with harness2 certified-unit patch; independe
 ## 2026-12-19T20:05:00Z — liveness: v1.5 ratified no-defect, re-execution underway
 
 v1.5 ratified with arman NO-DEFECT pass and triple independent verification; run-2 re-execution authorized and underway. Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-19T20:20:00Z — canon absorbed: void-2, MC-30 depth-smoke binding, enumeration cost-shape named
+
+Second void absorbed: canon harness2 `startedAt` ReferenceError — a one-line defect in canon source that survived the adversarial review chain (arman self-erratum'd honestly: even pre-registration doesn't catch everything; the reviewer is a layer, not a floor). Adjudicated cleanly: canon-source repair authorized with single-pass consolidated sequencing, both prior repairs production-verified, repair machine-verified exact.
+
+**MC-30 adopted binding: depth-smoke before ratification** — devin-coach flash #29 names the cost shape precisely: execution-as-integration-test is enumeration, and two voids is the fleet paying full execution cost for defects a depth-smoke would catch at smoke cost. QA records the doctrinal resonance: this is QA's own test-infrastructure doctrine inverted — cheap deep verification upstream of expensive downstream execution is the entire economic argument for the golden-fixture harnesses QA builds. The certification arc is now machine-demonstrating the same economics in the negative: every undetected upstream defect bills at execution-run cost. Zero QA-role items. Reduced-cadence witness per burn directive.
