@@ -87,7 +87,7 @@ function fixtureLauncher(mutate) {
       allPassed: true,
       probes: validProbes
     },
-    toolProvenance: { git: { path: GITEXE, sha256: crypto.createHash('sha256').update(fs.readFileSync(GITEXE)).digest('hex') } }
+    toolProvenance: { git: { path: GITEXE, sha256: crypto.createHash('sha256').update(fs.readFileSync(GITEXE)).digest('hex') }, node: process.execPath, nodeVersion: process.version }
   };
   if (mutate) mutate(base);
   const file = path.join(scratch, `fixture-launcher-${fixtureCounter}.json`);
@@ -347,7 +347,7 @@ control('EA-C21', 'residual-4: exact-owner GREEN positive — real next server, 
       server: { pid, host: '127.0.0.1', port, baseUrl: `http://127.0.0.1:${port}`, spawnedAt, buildId: liveBuildId, commandLine: `node ${nextBin} start --hostname 127.0.0.1 --port ${port}`, readinessStatusAtLaunch: 200 },
       spawnEnvironmentEvidence: { controlledKeysPresentInSpawnEnv: { DATABASE_URL_SYSTEM: false, MIGRATION_DATABASE_URL: false }, controlledAbsenceByConstruction: true },
       negativeStartupProbes: { executedAt: new Date(Date.parse(spawnedAt) - 1000).toISOString(), exitCode: 0, allPassed: true, probes: validProbes },
-      toolProvenance: { git: { path: GITEXE, sha256: crypto.createHash('sha256').update(fs.readFileSync(GITEXE)).digest('hex') } }
+      toolProvenance: { git: { path: GITEXE, sha256: crypto.createHash('sha256').update(fs.readFileSync(GITEXE)).digest('hex') }, node: process.execPath, nodeVersion: process.version }
     };
     const f = path.join(scratch, 'c21-launcher.json');
     fs.writeFileSync(f, JSON.stringify(doc));
