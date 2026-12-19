@@ -4212,3 +4212,13 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-19T20:47:56.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-19T21:20:11.903Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-19T20:58:48.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-19T20:58:13.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pluto` entered idle (was active), age 23m, last activity 2026-12-19T20:56:50.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-19T20:58:34.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
