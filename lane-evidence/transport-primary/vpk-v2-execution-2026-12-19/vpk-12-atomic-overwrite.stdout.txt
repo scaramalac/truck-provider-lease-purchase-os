@@ -1,0 +1,4 @@
+PASS VPK-12-1 launcher refuses overwrite of existing --out, file intact — rc=2 freeze-server-launcher fails closed: output '/tmp/vpk12-jjuLYn/exists.json' already exists — launche
+PASS VPK-12-2 emitter refuses overwrite of existing --out, file intact — rc=2 emit-environment-attestation fails closed: output '/tmp/vpk12-jjuLYn/emit-exists.json' already exists — attestation emission never overwrite
+PASS VPK-12-3 artifact publication dir writable — /home/ubuntu/vpk-transport/v2-artifacts
+VPK-12: 3 pass, 0 fail

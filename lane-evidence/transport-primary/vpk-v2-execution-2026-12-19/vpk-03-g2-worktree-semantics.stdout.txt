@@ -1,0 +1,7 @@
+PASS G2-0 clean fixture witnesses checkoutCleanAtStart=true — value=true rc=0
+PASS G2-1 visible untracked residue witnesses false — value=false
+PASS G2-2 ignored non-whitelisted residue witnesses false — value=false nonWhitelisted=1
+PASS G2-3 gitignored .env witnesses false via dotenv enumeration — value=false dotenv=[".env"]
+PASS G2-4 HEAD/pin mismatch witnesses false — value=false binds=false
+PASS G2-5 whitelisted node_modules residue does not false-positive — value=true
+VPK-03: 6 pass, 0 fail
