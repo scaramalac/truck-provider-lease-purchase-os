@@ -1,16 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-19T00:54:24.993Z)
+# SWARM BOT early warnings — current (2026-12-19T00:59:36.690Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-19T00:31:46.000Z |
-| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-19T00:31:38.000Z |
-| critical | cto | dead | 4h 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
-| critical | noe | dead | 3h 28m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T21:25:40.000Z |
-| critical | pluto | dead | 7h 53m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-19T00:31:53.000Z |
-| critical | security-reviewer | dead | 5h 38m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | alva | idle | 20m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-19T00:38:54.000Z |
+| warning | anomaly-watcher | idle | 23m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-19T00:36:33.000Z |
+| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-19T00:38:23.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T00:38:51.000Z |
+| warning | compliance | idle | 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-19T00:36:18.000Z |
+| critical | cto | dead | 4h 35m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
+| critical | noe | dead | 3h 33m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T21:25:40.000Z |
+| warning | pat | idle | 23m | foremost-balance | V5 conformance review | 2026-12-19T00:36:13.000Z |
+| critical | pluto | dead | 7h 59m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| critical | security-reviewer | dead | 5h 43m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-19T00:38:47.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
