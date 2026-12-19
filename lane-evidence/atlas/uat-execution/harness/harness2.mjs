@@ -370,6 +370,7 @@ export function validateRcDbName(dbName, rcSha, runId) {
 // attestation, loopback readiness, and an outside-repository output directory.
 // mutating:false records the same facts for evidence without enforcing freshness proofs.
 export async function beginUatRun({ name, mutating, mode = '' }) {
+  const startedAt = new Date().toISOString();
   assertRunToken(name, 'driver name');
   if (mode) assertRunToken(mode, 'mode');
   const c = cfg();
