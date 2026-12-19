@@ -290,7 +290,7 @@ control('EA-C21', 'residual-4: exact-owner GREEN positive — real next server, 
   const logFd = fs.openSync(path.join(scratch, 'c21-server.log'), 'a');
   const proc = spawn(process.execPath, [nextBin, 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
     cwd: REPO, detached: true, stdio: ['ignore', logFd, logFd],
-    env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, SYSTEMROOT: process.env.SYSTEMROOT, WINDIR: process.env.WINDIR, TEMP: process.env.TEMP, TMP: process.env.TMP, NEXT_TELEMETRY_DISABLED: '1' }
+    env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, SYSTEMROOT: process.env.SYSTEMROOT, WINDIR: process.env.WINDIR, TEMP: process.env.TEMP, TMP: process.env.TMP, NEXT_TELEMETRY_DISABLED: '1', NODE_ENV: 'production' }
   });
   fs.closeSync(logFd);
   const pid = proc.pid;
