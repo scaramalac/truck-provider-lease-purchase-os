@@ -3250,6 +3250,22 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           recommendedAction: 'CTO scope adjudication with owner visibility — witness semantic scoping to execution-relevant surfaces (overlay-repairable) vs certification-scope acknowledgment; consolidate with the key-collision gap in one repair cycle.'
         });
       }
+      const ctoAutoAdj = readFileAt(ref, 'lane-evidence/cto/autocrlf-keycollision-consolidated-adjudication-2026-12-19.md') || '';
+      const ctoAutoErr = readFileAt(ref, 'lane-evidence/cto/autocrlf-adjudication-erratum-2026-12-19.md') || '';
+      if (ctoAutoAdj.includes('oracle-layer') && ctoAutoAdj.includes('journal stays truthful') && ctoAutoAdj.includes('Owner override is explicitly available')) {
+        positive('autocrlf-oracle-layer-adjudication-journal-truthful-oracle-interprets', 'autocrlf adjudication is the model oracle-scope resolution: the witness KEEPS reporting its literal measurement honestly — autocrlfInputVerified=false is a TRUE fact about blob-content scope recorded in the journal as-is, journal stays truthful and the oracle interprets; acceptance criteria machine-verified end-to-end (leg-1 config exact transformation-absence-by-construction, zero CR in execution-critical surfaces machine-enumerated empty at measurement time, CR confined to the ratified 17-file census per-file hash-enumerated with any census mutation failing closed, compile-inertness machine-evidenced by demonstrated execution not assertion); freeze constraint decisive — byte-frozen witness never mutated, path-a rejected as doctrine-inconsistent; owner visibility handled with exact honesty — delegated authority explicitly reversible, owner override available at any time including now, nothing irreversible before the binding run; census machine-verified multi-lane converging — the dangerous classes exactly the clean ones (migrations 244/244 CR-clean independently)', {
+          adjudication: 'lane-evidence/cto/autocrlf-keycollision-consolidated-adjudication-2026-12-19.md',
+          watcherNote: 'and even here the erratum discipline fired: arman machine-check falsified the census-universal within hours — CTO erratum zero-material-impact honest, per-file TSV binding mandated for v1.7 so the acceptance census is machine-enumerated not narrative'
+        });
+        upsertFinding({
+          id: 'AW-RC-AUTOCRLF-WITNESS-STRUCTURAL-UNSATISFIABILITY',
+          class: 'validation-evidence', severity: 'high', status: 'resolved-adjudicated',
+          title: 'RESOLVED: autocrlf witness literal-vs-purpose divergence adjudicated oracle-layer — literal measurement honest in journal, oracle acceptance machine-verified, census hash-enumerated fail-closed, owner override explicitly preserved',
+          owner: 'CTO / owner', refs: { integration: ref },
+          evidence: { adjudication: 'lane-evidence/cto/autocrlf-keycollision-consolidated-adjudication-2026-12-19.md', erratum: 'census-universal falsified by arman machine-check post-publication — corrected with per-file TSV binding mandate, zero material impact' },
+          recommendedAction: 'None — v1.7 conformance tracked by standard sequence tripwires.'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');

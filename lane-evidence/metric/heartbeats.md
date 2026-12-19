@@ -129,3 +129,4 @@
 - 21:19Z procedure v1.6 RATIFIED — arman no-defect pass, all 9 suites depth-green, execution authorized. No metric routing. Lane idle-correct.
 - 21:43Z diagnostic run surfaced two certification-structural findings — autocrlf witness unsatisfiability (viktor independently machine-verified) + driver-complete key collision; consolidation with repair cycle in progress. No metric routing. Lane idle-correct.
 - 22:06Z consolidated repair awaited — migrations 244/244 CR-clean machine-verified, key collision independently verified. No metric routing. Lane idle-correct.
+- 22:29Z consolidated adjudication landed — procedure v1.7 census oracle green end-to-end (CRITICAL=0 ROWS=17 EQUALITY=pass), 9/9 overlay pins verified. No metric routing. Lane idle-correct.
