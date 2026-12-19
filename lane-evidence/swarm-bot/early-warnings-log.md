@@ -4276,3 +4276,32 @@
 ## 2026-12-19T22:00:05.304Z
 - INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-19T21:37:55.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T21:39:57.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-19T22:05:42.198Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-19T21:44:38.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-19T21:43:59.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T21:43:48.000Z; assignment: V5 conformance review
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-19T21:44:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-19T22:10:58.302Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-19T21:49:15.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-19T21:50:54.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-19T22:16:22.805Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-19T21:54:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T22:24:51.642Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-19T22:04:49.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T22:04:11.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T22:03:37.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-19T22:03:49.000Z; assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
