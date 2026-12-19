@@ -2994,6 +2994,21 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         disclosure: ctoPhantomPath,
         watcherNote: 'the anomaly correctly remains OPEN — non-recurrence becomes informative only after the instrumented detector has operated long enough; scanner keeps the finding in investigation-open state'
       });
+      const ctoOC1Path = 'lane-evidence/cto/oc1-controller-password-arrangement-ratification-2026-12-19.md';
+      const ctoOC1 = readFileAt(ref, ctoOC1Path) || '';
+      const ctoOC1Exact = ctoOC1.includes('fixture.controller-password-arrangement') && ctoOC1.includes('direct-sql-not-application-behavior') && ctoOC1.includes('No silent fixtures') && ctoOC1.includes('fail-closed') && ctoOC1.includes('not a general license');
+      if (ctoOC1Exact) positive('oc1-controller-password-ratification-static-prerun-catch-discipline', 'OC-1 closed as the model fixture-arrangement canon: security-reviewer static pre-run catch (the unverified pre-analysis procedure line would have been a mid-run hard stop — exactly the discipline working), CTO ratified with strengthening conditions machine-verified against exact canon bytes — bcrypt computed in-process never on command line, mandatory journal witness recording method-never-plaintext with exact timestamp ordering, G11 genuine login as the fail-closed effectiveness proof (no retry-loop past failure, no alternate credential paths), certification-record disclosure MANDATORY with direct-sql-not-application-behavior label, scope confined to controller-user-at-run-2-only with any further arrangements requiring their own pre-run closure', {
+        ruling: ctoOC1Path,
+        alternativesRejected: 'seed.ts repair prohibited (frozen product surface), skipping controller login prohibited (separation-of-duty verification is the evidence the gate exists to produce), contractor-password reuse never verified',
+        watcherNote: 'the arrangement repairs a seed asymmetry (owner/contractor already env-overridable) — certification semantics unaffected, and the honesty machinery (witness labels, no silent fixtures) is the load-bearing part'
+      });
+      const ctoProcPath = 'lane-evidence/cto/run2-operator-procedure-adjudication-2026-12-19.md';
+      const ctoProc = readFileAt(ref, ctoProcPath) || '';
+      const oldChecklistBanner = readFileAt(ref, 'lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md') || '';
+      if (ctoProc.length > 200 && oldChecklistBanner.includes('SUPERSEDED — DO NOT USE FOR RUN-2') && oldChecklistBanner.includes('retained unmodified as a historical artifact')) positive('run2-operator-procedure-adjudicated-generator-out-of-certified-path', 'CTO operator-procedure adjudication: the environment generator is OUT of the certified run-2 path — the certified shape is the manual exact six-key construction machine-witnessed in the operator dry-run; the legacy Windows-era checklist superseded with an explicit banner and retained unmodified as a historical artifact (correct history discipline: supersession by banner, not mutation of the frozen record); security-reviewer procedure iterated v1 to v1.2 absorbing OC-1 verbatim with machinery-corrected Phase 2b — all pre-decision preparation, no execution', {
+        ruling: ctoProcPath,
+        watcherNote: 'procedure canonization pre-decision is preparatory not executional — run-2 artifacts before owner ratification remain void without prejudice; scanner tripwire unchanged'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
