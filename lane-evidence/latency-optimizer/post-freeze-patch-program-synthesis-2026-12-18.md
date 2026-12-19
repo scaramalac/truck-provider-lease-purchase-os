@@ -57,6 +57,8 @@ Every surface class in the application is measurement-closed: all `page.tsx`, al
 
 **P8. Incremental-window scheduling** — largest write-side lever (`performance-rolling365-recompute-instrumentation-2026-12-18.md`): 1,536 serialized round trips are 81% of recompute wall; incremental windows multiply against ALL per-row work. Design needed post-freeze; no measurement blocker.
 
+**P8b. audit_events_org_time drop** — VALIDATED write-path optimization (`audit-events-write-amplification-2026-12-18.md`): vacuum-controlled factorial on the hottest append-only write table shows ~7-8% write-time savings per 4k-row batch (median 179ms -> 153ms); every production read shape verified unaffected post-drop (backward scan of org_created_idx serves ascending order; entity/chain paths use distinct indexes). org_chain registered as marginal second candidate — conservative program keeps it. Cloud-validation gate applies.
+
 ### Tier 4 — structural fan-out
 
 **P9. Operations-page fan-out parallelization** — serial awaits cost ~1.7–2× wall; composes multiplicatively with P5 (`performance-operations-feeds-measurement-2026-12-18.md` §7).
@@ -83,7 +85,7 @@ Every surface class in the application is measurement-closed: all `page.tsx`, al
 | Journal covering index / pre-aggregated rollup mart | aggregation is 138ms at owner cost for 91k lines — cost was policy evaluation, not geometry (`journal-reporting-rls-measurement-2026-12-18.md`) |
 | Broad observation table indexes | calculation scans already index-driven; validated rewrites are the lever (`performance-calculation-phase-instrumentation-2026-12-18.md`) |
 | Join-deferral rewrite on equipment history feed | exact-equal hits measured — cost is the driving scan itself; the correct fix is P3b+P6c (`equipment-recency-index-validation-2026-12-18.md` §1) |
-| Audit-events index drops (unmeasured) | watch item only — vacuum-controlled audit required first; metric-results precedent counsels skepticism (`api-routes-triage-2026-12-18.md` §3) |
+| Audit-events index drops **without measurement** | the prohibition is on unmeasured dropping, not drops: the vacuum-controlled audit is now DONE — org_time validated drop registered as P8b; org_chain marginal (`audit-events-write-amplification-2026-12-18.md`). Any further drop requires the same controlled protocol; metric-results precedent counsels skepticism (`api-routes-triage-2026-12-18.md` §3) |
 
 ## 4. Correctness-adjacent defects surfaced by measurement (fix regardless of performance)
 
