@@ -3990,3 +3990,18 @@
 - RESOLVED: `pluto` returned to active (was dead); assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-19T18:00:00.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T18:29:26.376Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-19T18:09:03.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-19T18:08:29.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-19T18:08:52.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-19T18:08:44.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
