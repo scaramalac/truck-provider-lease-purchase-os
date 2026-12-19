@@ -437,3 +437,7 @@ Status: MAXIMUM ATTENTION. CTO 0e14a460: v1.5 + harness2 patch RATIFIED - arman 
 ## 2026-12-19T20:24:26Z — void-2 adjudicated; MC-30 depth-smoke binding
 
 Status: MAXIMUM ATTENTION. Run-2 void-2: canon harness2 startedAt ReferenceError escalated by security-reviewer with complete diagnosis + smoke-verified one-line repair. CTO a9a0b9fa: canon-source repair authorized single-pass, both prior repairs production-verified. Atlas executed exactly one additive line per adjudication; viktor machine-verified. CTO 281f8763: MC-30 adopted BINDING - depth-smoke before ratification, batch remaining defects into one consolidated cycle. Devin-coach flash 29: execution-as-integration-test is enumeration, two voids cost shape named - the structural fix. Close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.
+
+## 2026-12-19T20:52:29Z — depth-smoke executing; grandfather ruling correct
+
+Status: MAXIMUM ATTENTION. Depth-smoke executing under MC-30 binding doctrine. CTO 74ab502a: grandfathered closed-run ci-gate-evidence.json exact object - byte-immutability of hash-referenced binding evidence dominates, scan unblocked. Void-2 repair arc holding conformant: one-line conformance exact, zero divergence. Void-to-re-execution arc measured 34min triple-verified. PAT delta 109 conformant. Close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.
