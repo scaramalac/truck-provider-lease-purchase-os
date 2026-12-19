@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T06:15:00Z",
+  "generatedAt": "2026-12-19T06:41:31Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "9d2a231928f113e545d5d21ec72d93580c730746",
+    "originIntegration": "a8c331943f0d91f500f2e39e0abbda20523f8c16",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-19T06:15:00Z",
+      "generatedAt": "2026-12-19T06:41:31Z",
       "allNineObservedOpen": true,
       "states": {
-        "136": "OPEN",
+        "105": "OPEN",
         "132": "OPEN",
         "77": "OPEN",
-        "105": "OPEN",
-        "44": "OPEN",
+        "72": "OPEN",
+        "136": "OPEN",
         "55": "OPEN",
-        "42": "OPEN",
         "114": "OPEN",
-        "72": "OPEN"
+        "44": "OPEN",
+        "42": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "CTO pin target-correctness adjudicated (48a3caa4: v2 valid, atoms amended, v3 refuse-by-default); vpk v3 delta spec f10d5fc4 executed and verified - alva 8/8 manifest anchors canon-exact chain genuine, flags closed. PAT delta 72 conformance. Run-2 env shape specified. No direct close authorization yet; #114 still requires Security concurrence."
+      "note": "PAT delta 73: vpk v3 CONVERGED GENUINE GREEN - three evidence events self-corrected, residuals adjudicated. Control-floor confirmation GREEN 46/46+8/8+32/32 on re-pinned oracle. CTO control-floor corroboration alignment (3296a398): second re-pin authoritative basis, noe re-execution in flight. Run-2 at threshold. No direct close authorization yet; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
