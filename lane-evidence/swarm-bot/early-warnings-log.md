@@ -3846,3 +3846,11 @@
 - WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-19T16:21:40.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-19T16:22:33.000Z; assignment: V5 conformance review
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T16:50:29.596Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-19T16:26:36.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-19T16:28:11.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-19T16:28:34.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
