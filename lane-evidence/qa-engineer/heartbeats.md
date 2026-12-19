@@ -197,3 +197,13 @@ v4.1-r1 full corrective loop closed with genuine race credit independently verif
 ## 2026-12-19T09:40:00Z — liveness: owner-decision sole gate, zero QA-lane state change
 
 v4.1-r1 machine-verified converged (ariel 12/12 byte-exact, race atoms genuine, three-clock chronology triangulation clean); owner decisions are now the sole gate for the certification. Batch composition probe 12/12 clean at current canon. Zero change in QA-armed trigger surfaces. Liveness heartbeat only.
+
+## 2026-12-19T10:15:00Z — POST-LANDING VERIFICATION EXECUTED: migration-EOL canonical-hash hardening (batch item 5) verified green at current HEAD
+
+QA's armed post-landing verification duty discharged. The migration-EOL canonical-hash hardening patch (sha256 40ccf610…, batch item 5) is confirmed landed in the first convergence batch (merge 4d5fb191, batch commit ecd594c6) and semantically correct at current integration HEAD:
+
+1. **Wiring exact**: canonicalizeMigrationSql/sha256MigrationSql exported from lib/migration-manifest.ts, consumed at both execution sites in scripts/migrate.ts (lines 151/188 — canonicalization immediately after read, before execution AND immutability hashing, exactly as proposed) and in scripts/sync-migration-list.mjs.
+2. **Test suites green**: migration-list-sync + migration-runner 25/25 PASS at current HEAD on this CRLF host — including the three-level behavioral pins (LF/CRLF fixture-tree manifest identity, release-audit manifest identity, canonical LF hash recording + second-run revalidation).
+3. **End-to-end defect-class closure machine-verified on the original failing host**: 231/244 migration files remain CRLF in this worktree (host condition persists as expected), but canonicalized worktree bytes now equal canonical git blob bytes exactly (sample file 0101: sha256 canonical LF 49a1a13705fde5ded8b4 identical both paths) — the false-immutability-mismatch class is closed by construction, not by host repair.
+
+Zero gaps between proposed and landed semantics. This closes QA's last outstanding batch-1 duty. Elsewhere: owner decisions remain sole gate for certification; first-batch post-merge hygiene verified clean fleet-wide (zero batch-introduced dead code). QA queue returns to empty; armed monitoring continues.
