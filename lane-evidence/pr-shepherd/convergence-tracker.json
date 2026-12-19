@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T20:24:26Z",
+  "generatedAt": "2026-12-19T20:52:29Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "72d3c8f6065b051d4eb8f4ce230843f6b4d39780",
+    "originIntegration": "fc964acd41da948e7a418ac8393548e78966e34f",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-19T20:24:26Z",
+      "generatedAt": "2026-12-19T20:52:29Z",
       "allNineObservedOpen": true,
       "states": {
         "105": "OPEN",
-        "132": "OPEN",
-        "72": "OPEN",
-        "77": "OPEN",
-        "114": "OPEN",
         "136": "OPEN",
-        "44": "OPEN",
         "55": "OPEN",
-        "42": "OPEN"
+        "77": "OPEN",
+        "44": "OPEN",
+        "42": "OPEN",
+        "114": "OPEN",
+        "72": "OPEN",
+        "132": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Run-2 void-2: canon harness2 startedAt ReferenceError - canon-source repair authorized (a9a0b9fa), exactly one additive line machine-verified. CTO 281f8763 MC-30 adopted BINDING: depth-smoke before ratification, batch remaining defects into one consolidated cycle - execution-as-integration-test cost shape closed structurally. Close gate remains PREPARED_NOT_AUTHORIZED."
+      "note": "Depth-smoke executing under MC-30. CTO 74ab502a grandfathered closed-run ci-gate-evidence exact object - byte-immutability of hash-referenced binding evidence dominates. Void-2 repair arc holding conformant. Close gate remains PREPARED_NOT_AUTHORIZED."
     }
   },
   "humanApprovalMergeCheck": {
