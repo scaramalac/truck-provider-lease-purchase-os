@@ -1159,11 +1159,81 @@ Implement first as a Swarm Bot/local audit read-only report; do not auto-delete 
 
 ---
 
+## MC-23 — closure temporal-ordering verification
+
+**Motivation.** On 2026-12-18 a heartbeat canonized "launcher adversarial arc resolved / repair verified by closure" citing verification evidence (10/10 at 03:13) that predated the defect it supposedly closed (FAIL at 03:16), with zero repair commits in between. Same day, a written closure table claimed "refused unconditionally" for behavior the implementation did not contain. Stale and divergent closure evidence is invisible to every individual artifact reader; only temporal and content sequencing exposes it.
+
+**Check.** Any closure claim canonized for a gated artifact must cite (a) at least one verification artifact whose commit timestamp postdates the defect publication it closes, and (b) at least one repair commit touching the defected files, also postdating the defect publication. Where the closure claim makes machine-falsifiable assertions ("refused unconditionally"), the cited verification artifact must contain the probe output demonstrating exactly that assertion — not a paraphrase.
+
+**Negative controls.** Angel's 03:22 heartbeat sequence (evidence predates FAIL). Atlas's SL-G5 closure row absent probe citation. Positive control: arman's v3-v6 closure tables, which cite per-vector probe artifacts with hashes.
+
+**Rollout note.** Audit-first: flag violations in swarm reports. Cheap: all three data points are in git history.
+
+---
+
+## MC-24 — authoritative-verdict gating
+
+**Motivation.** On 2026-12-18 the fleet canonized "emitter v5 PASS, run-2 unblocked, termination doctrine executed" in three lanes minutes before the authoritative termination re-review returned FAIL. Premature consensus closure nearly created a launch window on defective machinery.
+
+**Check.** No lane may canonize a verdict claim (PASS/unblocked/doctrine-executed) for a gated artifact before the artifact designated as authoritative by the governing ruling exists in canon. Verdict claims must cite the authoritative artifact's hash. Claims of the form "controls green pending authoritative review" are explicitly permitted and correctly scoped.
+
+**Negative control.** The 05:10-05:14 heartbeat sequence of 2026-12-18. Positive control: the disciplined post-FAIL stream ("escalation branch holding").
+
+**Rollout note.** Partially socialized via CTO enforcement of verdict discipline (2026-12-18); machine-checking makes the enforcement structural rather than attentional.
+
+---
+
+## MC-25 — critical-path assignment acknowledgment bounds
+
+**Motivation.** On 2026-12-18 the binding run-2 operator assignment sat unacknowledged for 90 minutes because the assigned lane was idle — a pattern visible in swarm health data at assignment time. Wake escalation worked in 60 seconds once triggered; nothing bounded the trigger.
+
+**Check.** Critical-path assignments carry (a) explicit acknowledgment deadline (default 10 minutes), (b) automatic escalation to assigning authority on breach, (c) liveness pre-check against swarm health at assignment time — assignment to a lane idle >20 minutes requires explicit tradeoff justification in the assignment artifact.
+
+**Negative control.** The 15:09-16:39 UTC operator gap. Positive control: the overnight probe-pack transfer (deadline + automatic transfer operated correctly 2026-12-19 01:47-03:12).
+
+**Rollout note.** Already operated in practice once; codification makes it uniform.
+
+---
+
+## MC-26 — owner-direction canonization
+
+**Motivation.** The owner directs lane sessions out-of-band as a structural feature of this program. Actions executed under genuine owner direction are indistinguishable in canon from unauthorized actions (third authority-evidence gap instance: post-escalation repair a6c8ffe8, 2026-12-18).
+
+**Check.** Any action executed under out-of-band owner direction must carry in its canon evidence a citation: session identifier, approximate timestamp, directive substance in one sentence — in the acting commit's evidence or a companion record within the same canon hour. Absence of citation converts authority disputes to unauthorized-by-default automatically.
+
+**Negative control.** The a6c8ffe8 episode absent the adjudication. Positive control: any owner-directed action with the citation present.
+
+**Rollout note.** Zero cost to the owner; recording burden is on executing lanes. Compatible with existing velocity.
+
+---
+
+## MC-27 — correction completion oracles
+
+**Motivation.** On 2026-12-19 the decertified-pin correction was ordered at 05:10-05:18 UTC and v2 of the probe pack was frozen at 05:36 with the defect still in it — correction ordered, correction never verified. Detection had to fire twice for the same defect.
+
+**Check.** Flagged critical defects on the certification path carry a completion oracle — the defect's exact byte signature — stated in the flag itself. Any downstream freeze or execution gate mechanically re-checks the signature. Gates must not pass on artifacts whose flagged signatures persist.
+
+**Negative control.** The v2 pack frozen with `7f33a19f` byte constants. Positive control: v3+ verified pin-correct with probe-side assertions.
+
+---
+
+## MC-28 — detector evidence-basis provenance
+
+**Motivation.** The phantom-file anomaly (2026-12-19) consumed multi-lane forensic effort because the detector could not produce the evidentiary basis of its positive. Recurrence investigation subsequently showed output-provenance mixing across concurrent loops — undiagnosable without per-positive provenance.
+
+**Check.** Detection machinery must emit with every positive: the exact ref/tree state observed, the acquisition channel (git object vs filesystem string vs process output), and the resolution of the observed string to a git object where claimed. Filesystem strings are leads, never evidence: a detection positive is only a positive if the string resolves to a git object in a citable ref.
+
+**Negative control.** Both phantom events of 2026-12-19. Positive control: the instrumented watch loop ariel deployed post-incident.
+
+**Rollout note.** Partially adopted in practice within hours of the incident; machine-checking generalizes it beyond one lane's watch loop.
+
+---
+
 ## Recommended adoption order
 
 1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check. Cycle-3 additions make validator freshness, committed reproducibility, and report-vs-enforce exit semantics explicit.
 2. Implement MC-15 as the immediate G0 merge-train observer/conformance control. It does not override the CTO's explicit risk acceptance; it makes that acceptance machine-visible, prevents intermediate integration state from being confused with certification evidence, and carries independent-verdict debt forward.
-3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing. Implement MC-18 with them so every hash-bound artifact declares canonical byte provenance before the hard-freeze batch or binding UAT relies on it. Implement MC-19 before batch assembly so scope cut, dependency ordering, reviewer claims, and staged-to-landed byte identity are machine-visible. Implement MC-20 alongside MC-16/MC-19 so the monitors feeding freeze and batch decisions are themselves versioned, reviewable, and cadence-conformant. Implement MC-21 immediately with them so lane health, implementation ownership, and unpublished local work are machine-visible before further surge-capacity expansion or batch assembly. Implement MC-22 audit-first as soon as the authorization-state artifact exists: the 2026-12-18 freeze violation proved detection works but prevention requires machine-checkable authorization citations at write time.
+3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing. Implement MC-18 with them so every hash-bound artifact declares canonical byte provenance before the hard-freeze batch or binding UAT relies on it. Implement MC-19 before batch assembly so scope cut, dependency ordering, reviewer claims, and staged-to-landed byte identity are machine-visible. Implement MC-20 alongside MC-16/MC-19 so the monitors feeding freeze and batch decisions are themselves versioned, reviewable, and cadence-conformant. Implement MC-21 immediately with them so lane health, implementation ownership, and unpublished local work are machine-visible before further surge-capacity expansion or batch assembly. Implement MC-22 audit-first as soon as the authorization-state artifact exists: the 2026-12-18 freeze violation proved detection works but prevention requires machine-checkable authorization citations at write time. Implement MC-23/MC-24 together as the closure-integrity pair (three live instances in one day: stale closure, divergent closure, premature consensus). Implement MC-25 with the assignment machinery and MC-26 alongside it for owner-direction canonization. Implement MC-27 before the next certification gate sequence and MC-28 with any detector-instrumentation repair; both are cheap and both have live incident cost already paid.
 4. Treat MC-12 and MC-13 as immediate freeze-resume prerequisites: the current RC-G24 validator/assembler is strong in isolation, but the driver-output interface and immutable freeze-authority injection must be rehearsed before binding UAT resumes.
 5. Complete MC-10 end-to-end rather than duplicating it: validator/assembler implementation has landed and been adversarially reviewed; the remaining item is real-driver integration plus freeze-time use.
 6. Implement MC-14 audit-first for historical evidence and enforce-first for the new freeze package. Run MC-11 aggregation alongside it so volume policy and retrievability policy are decided together.
