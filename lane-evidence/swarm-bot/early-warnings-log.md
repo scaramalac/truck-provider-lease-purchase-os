@@ -3881,3 +3881,15 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-19T16:45:53.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - CRITICAL: `security-reviewer` entered dead (was idle), age 2h, last activity 2026-12-19T15:05:48.000Z; assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-19T16:43:42.000Z; assignment: unknown
+
+## 2026-12-19T17:11:46.231Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-19T16:51:21.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-19T16:51:15.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
