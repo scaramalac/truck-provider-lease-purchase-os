@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T07:27:38Z",
+  "generatedAt": "2026-12-19T07:51:12Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "0f52e94dc6f6a01a9705e7a28b0ef8e3ead5b373",
+    "originIntegration": "df64753d2fdd649f7975ef4518d07ce58a9f1ebc",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-19T07:27:38Z",
+      "generatedAt": "2026-12-19T07:51:12Z",
       "allNineObservedOpen": true,
       "states": {
+        "136": "OPEN",
         "105": "OPEN",
         "132": "OPEN",
-        "72": "OPEN",
-        "114": "OPEN",
-        "136": "OPEN",
-        "55": "OPEN",
         "77": "OPEN",
+        "55": "OPEN",
         "44": "OPEN",
-        "42": "OPEN"
+        "72": "OPEN",
+        "42": "OPEN",
+        "114": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "PAT delta 75: vpk v4 control floor GENUINELY CLOSED - byte-bound clean-root both transports, noe corroborating execution 32/32 verified-clean root, ariel 66/66 byte-exact. CTO 8fe957f7 scope adjudication: race-injector/provenance deferred to v4.1, atomicity limitation mandatory in certification record. Run-2 at threshold. No direct close authorization yet; #114 still requires Security concurrence."
+      "note": "MILESTONE: verification cycle COMPLETE (PAT delta 76) - management decision is SOLE REMAINING GATE. CTO df0c15db management certification decision package published evidence-complete. Arman termination test final analysis: measurement surface complete dual-transport exact. Orphan-close execution context (G0 post-freeze-release) now depends solely on management certification decision. No direct close authorization yet; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
