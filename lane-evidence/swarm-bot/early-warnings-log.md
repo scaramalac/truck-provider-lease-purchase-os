@@ -4323,3 +4323,8 @@
 ## 2026-12-19T22:42:21.354Z
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-19T22:22:00.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-19T22:18:06.000Z; assignment: Security review/verdict relay
+
+## 2026-12-19T22:47:35.691Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T22:27:17.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T22:26:31.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
