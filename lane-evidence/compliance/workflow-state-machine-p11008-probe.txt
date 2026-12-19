@@ -1,0 +1,63 @@
+PASS 0106 table legal_workflow_definitions
+PASS 0106 table legal_workflow_versions
+PASS 0106 table legal_workflow_instances
+PASS 0106 table legal_workflow_stage_instances
+PASS 0106 table legal_required_document_instances
+PASS 0106 table legal_document_manifest_entries
+PASS 0106 table legal_document_dependency_rules
+PASS 0106 table legal_document_exceptions
+PASS 0106 table legal_signatories
+PASS 0106 table electronic_consent_records
+PASS 0106 table signature_requests
+PASS 0106 table signature_envelopes
+PASS immutable mutation prevention function
+PASS migration 0106 exists
+PASS migration 0107 exists
+PASS migration 0108 exists
+PASS migration 0109 exists
+PASS migration 0110 exists
+PASS migration 0111 exists
+PASS migration 0112 exists
+PASS migration 0113 exists
+PASS migration 0121 exists
+PASS migration 0124 exists
+PASS migration 0125 exists
+PASS migration 0126 exists
+PASS migration 0150 exists
+PASS migration 0151 exists
+PASS migration 0152 exists
+PASS migration 0153 exists
+PASS migration 0154 exists
+PASS migration 0155 exists
+PASS lifecycle-operations.ts exists
+PASS decline terminal outcome
+PASS cancellation preserving evidence
+PASS embedded session expiry conditional
+PASS persistence exactly 8 tests
+PASS lifecycle exactly 8 tests
+PASS pinned behavior: exactly-once loading
+PASS pinned behavior: re-resolution not mutation
+PASS pinned behavior: provenance-derived facts
+PASS pinned behavior: lifecycle preservation
+PASS pinned behavior: production-request db blocking
+PASS pinned behavior: contractor immutability
+PASS pinned behavior: append-only events
+PASS pinned behavior: terminal decline
+PASS pinned behavior: membership/hash locking
+PASS pinned behavior: cancellation preserving completed evidence
+PASS pinned behavior: conditional expiry
+PASS pinned behavior: wet/manual verification separation
+PASS pinned behavior: terminal-after-session blocking
+PASS pinned behavior: concurrency serialization
+PASS pinned behavior: terminal regression prevention
+PASS no generalized transition service exists
+PASS impl cell verbatim-equal
+PASS evidence cell verbatim-equal
+PASS status cell verbatim-equal
+PASS classification Partially implemented
+PASS col6 exactly two files
+PASS no col6 duplication
+PASS artifact claims 17 rows remain
+PASS artifact classification claim accurate
+PASS residual enumeration exact
+62/62 PASS
