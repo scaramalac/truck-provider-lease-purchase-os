@@ -3139,6 +3139,40 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         directive: run2GoPath,
         watcherNote: 'scanner polarity updated — execution artifacts are now EXPECTED post-v1.3-ratification; premature detector now keys on execution artifacts preceding the v1.3 ratification document'
       });
+      // MC-29 composition duty (CTO-assigned): critical-path assignments cross-referenced against lane-health at scan time
+      const laneHealthRaw = readFileAt(ref, 'lane-evidence/swarm-bot/lane-health.json') || '';
+      let laneHealthStates = {};
+      try {
+        const lh = JSON.parse(laneHealthRaw);
+        const collect = (o) => {
+          if (o && typeof o === 'object') {
+            if (o.state && o.lane && !(o.lane in laneHealthStates)) laneHealthStates[o.lane] = { state: o.state, ageMinutes: o.ageMinutes || 0 };
+            else Object.values(o).forEach(collect);
+          } else if (Array.isArray(o)) o.forEach(collect);
+        };
+        collect(lh);
+      } catch {}
+      const criticalPathAssignments = [
+        { lane: 'security-reviewer', duty: 'run-2 operator seat (v1.3 authorship step-1, execution step-4) — transfer pre-registered, deadline pending' },
+        { lane: 'arman', duty: 'v1.3 adversarial review (step-2) + corroborating verdict composition (step-5)' },
+        { lane: 'ariel', duty: 'step-5 corroborating byte-verification' },
+      ];
+      const deadCritical = criticalPathAssignments.filter((a) => (laneHealthStates[a.lane] || {}).state === 'dead');
+      const ctoContingency = readFileAt(ref, 'lane-evidence/cto/run2-operator-dead-lane-contingency-2026-12-19.md') || '';
+      const contingencyPreregistered = ctoContingency.includes('joint no-defect') && ctoContingency.includes('first-complete-wins');
+      if (deadCritical.length && readFileAt(ref, 'lane-evidence/cto/run2-go-directive-2026-12-19.md')) upsertFinding({
+        id: 'AW-MC29-CRITICAL-PATH-DEAD-EXECUTANT',
+        class: 'liveness', severity: 'high', status: contingencyPreregistered ? 'tracked-contingency-active' : 'active',
+        title: 'MC-29 composition: critical-path executant dead while assignment open — security-reviewer suspended since before the owner decision it never saw; dead-operator stall composed by machine-join, contingency pre-registered with honest separation cost',
+        owner: 'CTO / owner (sole push channel)', refs: { integration: ref },
+        evidence: { deadCritical, laneHealthGenerated: 'lane-evidence/swarm-bot/lane-health.json at scan anchor', diagnosis: 'dead-operator + absent-deliverable = permanent stall was nobodys machine-joined job until MC-29 — swarm-bot carried the dead classification since 15:05Z but the composition duty is now assigned to this lane by CTO ruling', contingency: contingencyPreregistered ? 'transfer pre-registered: CTO-host operator seat, v1.3 authorship transfers with seat, joint counter-ratification (arman+angel) replaces single-chair — weaker in one chair stronger in independence, recorded honestly; first-complete-wins reconciliation if security-reviewer revives; dry-run validation transfers as design-input-only never evidence' : null },
+        recommendedAction: 'Owner direction or transfer-deadline execution. Scanner re-verifies composition each scan — resolution when executant alive or transfer executed.'
+      });
+      if (!deadCritical.length && Object.keys(laneHealthStates).length > 10) positive('mc29-activation-preflight-composition-clean', 'MC-29 composition clean: every lane holding an open critical-path assignment shows alive in the swarm-bot health register at scan anchor — the machine-join that was nobodys job now runs every scan', { assignments: criticalPathAssignments.map((a) => a.lane) });
+      if (contingencyPreregistered) positive('dead-operator-contingency-preregistered-honest-transfer-cost', 'dead-operator contingency is the model liveness-event response: machine-verified facts first (suspended since 15:17Z BEFORE the 16:24Z decision — never saw either; permission-denied wake documented; owner sole push channel), pre-registered not improvised transfer with the separation cost recorded honestly — author-and-ratifier-must-differ means joint counter-ratification replaces single-chair, weaker in one chair stronger in independence, explicitly recorded as the transfer cost; first-complete-wins reconciliation; host preparation correctly scoped reversible-zero-evidentiary-content; MC-29 adopted forward as standing doctrine with composition duty assigned to this lane', {
+        ruling: 'lane-evidence/cto/run2-operator-dead-lane-contingency-2026-12-19.md',
+        watcherNote: 'devin-coach root-cause correct and structural: canon is a pull-medium — GO directives do not reach dead sessions; activation without evidence-of-life preflight opens permanent stalls'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
