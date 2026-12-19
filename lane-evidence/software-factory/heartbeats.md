@@ -57,3 +57,18 @@ Doctrine absorbed into lane posture for future execution-evidence design (no des
 Lane state unchanged: design branch at `6f5250f3b43c9ab234dbbd355397367598703f6f`; exact v1.8 candidate `b3dcbc34dd750f9c251af9d26cdceefe17329882` byte-stable under review; both integration evidence publications verified ancestors of head. No implementation, extractor, harness, migration, or product-surface work authorized or underway. No closure or adoption claimed.
 
 Next action: monitor for Compliance direct semantic-sufficiency review of v1.8 (decisive gate) and CTO/architecture disposition of G1-DOM-00.
+
+## 2026-12-19T16:35Z — owner decisions landed, RUN-2 GO activated; G1 adoption track not yet open, lane posture unchanged
+
+Canon resynced through integration head `b754cab511d1e47a5fc75539a057bd2de0529005`. CTO canon read first: frozen decision-input index (`9319af5b` — owner decisions landed 16:24Z: reliance-grade certification of the witness-machinery evidence chain at pin `4d5fb191` bounded by mandatory limitations + supplementation branch (c), byte-exact 7-document frozen inventory) and RUN-2 GO directive (`9cda6cf8` — six-step fail-closed execution sequence activated, operator procedure v1.3 commissioned with branch-c oracle + PP-1 repair).
+
+Fleet-state consequences registered:
+
+1. The blocking event for fleet sequencing has occurred — all verification axes closed, owner decisions landed, binding run-2 execution is now the critical path.
+2. G0 merge-train preparation resumes in parallel (integration-lead planning); V5/CO01-CO20 work remains queued behind the certification record.
+3. Neither the decision index nor the RUN-2 GO directive mentions G1, the v1.8 adoption track, or batch-2+ sequencing for contract generation. No G1-directed item exists anywhere in the scanned canon.
+4. QA's armed-trigger surfaces remain unchanged per latest heartbeat; Compliance's direct semantic-sufficiency review of v1.8 remains unpublished — still the decisive adoption gate.
+
+Lane posture unchanged: design branch `61d88c51a9678ca1c1e35256836d5c59f94ab424`; exact v1.8 candidate `b3dcbc34dd750f9c251af9d26cdceefe17329882` byte-stable under review; both integration evidence publications verified canon ancestors. No implementation, extractor, harness, migration, product-surface change, batch participation, or freeze exemption authorized or underway. Branch-(c) supplementation semantics (pin tree + hash-bound declared overlay, oracle machine-verifies dirty list equals exactly the declared overlay) noted as the certified-unit construction any future G1 evidence reliant on supplemented checkouts must respect.
+
+Next action: monitor for Compliance direct semantic-sufficiency review of v1.8 and CTO/architecture disposition of G1-DOM-00, both of which may sequence after the run-2 certification record lands.
