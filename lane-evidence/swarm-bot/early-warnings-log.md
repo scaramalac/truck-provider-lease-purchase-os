@@ -3522,3 +3522,11 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T13:21:39.381Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-19T12:58:16.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-19T12:59:18.000Z; assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-19T12:59:21.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-19T12:59:07.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
