@@ -3364,3 +3364,7 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-19T11:02:47.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-19T11:02:40.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-19T11:28:49.334Z
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
