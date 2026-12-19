@@ -3229,3 +3229,13 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-19T09:36:30.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T09:36:16.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T10:02:51.270Z
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-19T09:38:36.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-19T09:40:08.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-19T09:40:39.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-19T09:39:57.000Z; assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-19T09:42:48.000Z; assignment: unknown
