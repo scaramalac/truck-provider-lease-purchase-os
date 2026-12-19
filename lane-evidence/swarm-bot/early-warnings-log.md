@@ -3174,3 +3174,11 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-19T08:54:25.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-19T09:20:25.382Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- CRITICAL: `noe` entered dead (was idle), age 2h, last activity 2026-12-19T07:19:51.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T08:58:30.000Z; assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
