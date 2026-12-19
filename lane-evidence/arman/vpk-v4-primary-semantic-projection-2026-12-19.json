@@ -1,0 +1,59 @@
+{
+  "schema": "arman-vpk-semantic-projection/v2",
+  "sourceBundle": "vpk-v4-control-floor-2026-12-19",
+  "generatedAt": "2026-12-19T07:45:38.560Z",
+  "comparisonPolicy": {
+    "exact": [
+      "probeFileSha256",
+      "vpkRepoHead",
+      "exitCode",
+      "stderrEmpty",
+      "platformClass",
+      "nodeMajor",
+      "envShape",
+      "stdoutProjection"
+    ],
+    "excludedBecauseHostOrTimeDependent": [
+      "wall-clock-ms",
+      "start-utc",
+      "end-utc",
+      "host-dependent executable sha256 values",
+      "pids",
+      "ephemeral paths",
+      "server start timestamps",
+      "readiness measurement timestamps"
+    ],
+    "note": "Assertion labels are compared exactly through stable prefixes. Dynamic measurement tails remain analyst evidence but are not cross-transport equality atoms."
+  },
+  "probes": {
+    "vpk-18-controls-bytebound": {
+      "probeFileSha256": "673250b03c20114138d61aa7570aa9d9afc3e3dc743b9b88b960d7bea588219b",
+      "vpkRepoHead": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "exitCode": 0,
+      "stderrEmpty": true,
+      "platformClass": "Linux/x86_64",
+      "nodeMajor": "24",
+      "envShape": {
+        "VPK_GETCONF": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_GIT": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_PIN": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+        "VPK_PORT": "41100",
+        "VPK_REPO": "<ABSOLUTE_REPO_PATH>",
+        "VPK_SS": "<ABSOLUTE_EXECUTABLE_PATH>"
+      },
+      "stdoutProjection": [
+        "UNEXPECTED:VPK-18-0 VPK_REPO HEAD = 4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+        "PASS VPK-18-0 VPK_REPO HEAD equals VPK_PIN",
+        "UNEXPECTED:VPK-18-1 execution-root dotenv inventory: {\".env\":{\"present\":false},\".env.local\":{\"present\":false},\".env.production\":{\"present\":false},\".env.production.local\":{\"present\":false},\".env.development\":{\"present\":false},\".env.development.local\":{\"present\":false},\".env.test\":{\"present\":false},\".env.test.local\":{\"present\":false}}",
+        "PASS VPK-18-1 execution root verified clean",
+        "UNEXPECTED:VPK-18 suite-byte journal/producer: sha256=ca3364a610cd586d…",
+        "PASS journal/producer: 46/46 controls pass (floor 46)",
+        "UNEXPECTED:VPK-18 suite-byte launcher: sha256=11f3d378e70127a7…",
+        "PASS launcher: 8/8 controls pass (floor 8)",
+        "UNEXPECTED:VPK-18 suite-byte emitter: sha256=c4da123de97a20f2…",
+        "PASS emitter: 32/32 controls pass (floor 32)",
+        "VPK-18: 3/3 suites green (byte-bound, clean-root-verified)"
+      ]
+    }
+  }
+}
