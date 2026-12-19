@@ -4328,3 +4328,8 @@
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T22:27:17.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T22:26:31.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T22:52:53.018Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T22:31:12.000Z; assignment: V5 conformance review
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
