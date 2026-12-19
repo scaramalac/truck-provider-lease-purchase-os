@@ -3599,3 +3599,9 @@
 - WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-19T13:41:19.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-19T14:10:20.341Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-19T13:49:00.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-19T13:50:00.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-19T13:47:52.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
