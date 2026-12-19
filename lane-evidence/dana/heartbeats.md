@@ -303,3 +303,4 @@ Committing and pushing.
 - 2026-12-19T14:12:54Z — P11-014 consent-intent dedup verification complete: CORROBORATED/PASS, fully concordant (14th convergence). Probe 23/23, vitest 31/31. P11-015 writer delta landed, queued next.
 - 2026-12-19T14:36:44Z — P11-015 identity-assurance dedup verification complete: CORROBORATED/PASS, fully concordant (15th convergence). Probe 20/20, vitest 31/31. Dependency-attribution correction machine-verified genuine.
 - 2026-12-19T15:03:30Z — P11-016 transaction-generation verification complete: PARTIALLY CORROBORATED — test-count overstatement (7 actual vs 8 claimed, coverage-inflating) + CL-DOC-R1 forward recurrence (4th instance, post-3-clean-streak — extinction doctrine machine-confirmed). Probe 24/24.
+- 2026-12-19T15:29:53Z — P11-017 signature-field-mapping verification complete: CORROBORATED/PASS, clean at row+artifact level. Probe 25/25, vitest 31/31, typecheck PASS. P11-018 writer delta landed, queued next.
