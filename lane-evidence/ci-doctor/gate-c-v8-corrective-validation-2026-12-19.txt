@@ -1,0 +1,46 @@
+gate-C v7.1 re-review / v8 corrective validation transcript summary
+date: 2026-12-19T05:31Z
+canon: 0d5b11e151a86b0851575953cf972edfed2619df
+
+Exact patch application sequence (working tree):
+- git apply --check v7.patch: exit 0
+- git apply v7.patch: exit 0
+- git apply --check v71.patch: exit 0
+- git apply v71.patch: exit 0
+- git apply --check gate-c-parameter-matrix-scan-v8-corrective-v1.patch: exit 0
+- git apply gate-c-parameter-matrix-scan-v8-corrective-v1.patch: exit 0
+- git apply --reverse --check gate-c-parameter-matrix-scan-v8-corrective-v1.patch: exit 0
+
+Temporary-index canonical-byte sequence:
+- read-tree 0d5b11e151a86b0851575953cf972edfed2619df: exit 0
+- git apply --cached v7.patch: exit 0
+- git apply --cached v71.patch: exit 0
+- git apply --cached gate-c-parameter-matrix-scan-v8-corrective-v1.patch: exit 0
+
+Final composed git blobs:
+- scripts/gate-c-parameter-matrix-scan.ts: 5fff4b5157473391eb1cc7d0b187ad6ea7e2bef9
+- tests/unit/gate-c-parameter-matrix.test.ts: 1989a85db463e1304a9cda71180d202d62b5e9de
+- tests/unit/admin-optimistic-concurrency.test.ts: c1898b33cad70b4b7fc4479669a7b053de7850db
+
+Final file byte facts:
+- scanner: 48,719 bytes; sha256 9c962df0fa903fab3ab52145e6695a710f94e40421ca13f7e769897c27baab31; CR=0 NUL=0
+- matrix test: 41,909 bytes; sha256 55c070b0c0fccaaf27989e06e80e23c332c1dfb2898fd8ec46bc2ad4389a55e0; CR=0 NUL=0
+- admin fixture: 23,632 bytes; sha256 8095089450da189de179eb21ac5946e7291e2ac5a939814a80917f9ada029e63; CR=0 NUL=0
+
+Behavioral validation in author worktree byte-identical to final composition:
+- npx vitest run tests/unit/gate-c-parameter-matrix.test.ts --reporter=dot: exit 0; Test Files 1 passed; Tests 84 passed
+- npx tsc --noEmit: exit 0; output 0 bytes
+- npx eslint scripts/gate-c-parameter-matrix-scan.ts tests/unit/gate-c-parameter-matrix.test.ts tests/unit/admin-optimistic-concurrency.test.ts: exit 0; output 0 bytes
+- npx tsx lane-evidence/ci-doctor/gate-c-v8-capability-probes-2026-12-19.ts: exit 0; 24 probe results
+
+Probe posture:
+- baseline-unmutated: 0 violations
+- dynamic-import-approved-first-party-precision: 0 violations
+- simple-write-position-exemption-control: 0 violations
+- every adversarial capability probe: nonzero violations
+
+Patch artifact:
+- bytes: 41,383
+- sha256: 92c9fd9704ae0f928cecdd31350a06eff4e07b4b964d0f1c4bdd9f04a9933dcb
+- CR=0 NUL=0
+- additions=309 deletions=137
