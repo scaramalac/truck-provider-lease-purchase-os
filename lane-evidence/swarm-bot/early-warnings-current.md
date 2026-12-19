@@ -1,18 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-19T22:58:19.242Z)
+# SWARM BOT early warnings — current (2026-12-19T23:04:03.471Z)
 
 Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **7**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 22m | young-peace | Merge-train regression watch | 2026-12-19T22:36:06.000Z |
-| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T22:36:16.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-19T22:36:56.000Z |
-| critical | noe | dead | 4h 36m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-19T22:35:56.000Z |
-| critical | pluto | dead | 2h 1m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| warning | security-reviewer | idle | 40m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T22:18:06.000Z |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-19T22:38:02.000Z |
-| critical | transport-primary | dead | 14h 18m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-19T22:42:33.000Z |
+| warning | cto | idle | 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T22:36:16.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-19T22:43:45.000Z |
+| critical | noe | dead | 4h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 2h 7m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-19T22:43:49.000Z |
+| warning | security-reviewer | idle | 45m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T22:18:06.000Z |
+| critical | transport-primary | dead | 14h 24m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-19T22:41:51.000Z |
 
 ## Freeze-window warnings
 - **critical** cf8f85c landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(cto)+scan: UH-008 precision repair — canonical freeze-journal input binding ruled outside scratch-fallback prohibition, class-wide, self-test non-vacuous
