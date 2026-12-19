@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T20:52:29Z",
+  "generatedAt": "2026-12-19T21:20:28Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "fc964acd41da948e7a418ac8393548e78966e34f",
+    "originIntegration": "7744ffcdbc9eecc6c3c2583f17212fe39979dcb7",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-19T20:52:29Z",
+      "generatedAt": "2026-12-19T21:20:28Z",
       "allNineObservedOpen": true,
       "states": {
         "105": "OPEN",
         "136": "OPEN",
-        "55": "OPEN",
+        "132": "OPEN",
         "77": "OPEN",
-        "44": "OPEN",
-        "42": "OPEN",
-        "114": "OPEN",
         "72": "OPEN",
-        "132": "OPEN"
+        "114": "OPEN",
+        "55": "OPEN",
+        "44": "OPEN",
+        "42": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Depth-smoke executing under MC-30. CTO 74ab502a grandfathered closed-run ci-gate-evidence exact object - byte-immutability of hash-referenced binding evidence dominates. Void-2 repair arc holding conformant. Close gate remains PREPARED_NOT_AUTHORIZED."
+      "note": "CTO 0281ec99: v1.6 RATIFIED - arman NO-DEFECT PASS, ALL 9 driver suites depth-green at full depth, ZERO remaining defects, MC-30 enumeration complete, EXECUTION AUTHORIZED. Depth-smoke doctrine delivered: defects caught pre-execution. Close gate remains PREPARED_NOT_AUTHORIZED."
     }
   },
   "humanApprovalMergeCheck": {
