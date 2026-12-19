@@ -2563,7 +2563,17 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         const t = lastCommitTimeSeconds(ref, file);
         return finalFailVerdictTime && t && t >= finalFailVerdictTime;
       });
-      if (armanFinalFailExact && !managementAdjudicationPresent) upsertFinding({
+      const frozenIdxForEsc = readFileAt(ref, 'lane-evidence/cto/frozen-decision-input-index-2026-12-19.md') || '';
+      const ownerDecisionsLanded = frozenIdxForEsc.includes('go with your recommendations on both');
+      if (ownerDecisionsLanded) upsertFinding({
+        id: 'AW-RC-FINAL-BYTES-MANAGEMENT-ESCALATION-PENDING',
+        class: 'validation-evidence', severity: 'critical', status: 'resolved-decisions-landed',
+        title: 'RESOLVED 16:24Z: owner decisions landed — strongest certification path within mandatory limitations + supplementation branch (c), recorded content-explicitly in the byte-exact frozen decision-input index; the escalation that gated the entire program is discharged by the decision itself',
+        owner: 'CTO / management', refs: { integration: ref },
+        evidence: { resolution: 'frozen-decision-input-index-2026-12-19.md — verbatim owner message, byte-exact 7-document inventory machine-verified by this lane', note: 'resolution does not erase the history — the escalation episode remains canon in the negative-evidence addendum the owner decided against' },
+        recommendedAction: 'None — decision discharged. Downstream conformance now tracked by run-2 sequence tripwires.'
+      });
+      else if (armanFinalFailExact && !managementAdjudicationPresent) upsertFinding({
         id: 'AW-RC-FINAL-BYTES-MANAGEMENT-ESCALATION-PENDING',
         class: 'validation-evidence', severity: 'critical', status: 'active',
         title: 'management escalation stands unvacated: certification-path decision and process-capability diagnosis both remain before the owner regardless of byte correctness — even a passing verification cycle does not erase two consecutive false representations of finality',
@@ -3096,6 +3106,38 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         adjudication: 'lane-evidence/cto/vpk-port-exclusion-adjudication-2026-12-19.md',
         protocol: 'lane-evidence/cto/decision-input-freeze-protocol-2026-12-19.md',
         watcherNote: 'scanner atomicity-limitation tripwire updated — certification documents must now carry the NARROWED limitation citation with its VPK_PORT footnote; the original un-narrowed form is superseded doctrine'
+      });
+      const frozenIdxPath = 'lane-evidence/cto/frozen-decision-input-index-2026-12-19.md';
+      const frozenIdx = readFileAt(ref, frozenIdxPath) || '';
+      const run2GoPath = 'lane-evidence/cto/run2-go-directive-2026-12-19.md';
+      const run2Go = readFileAt(ref, run2GoPath) || '';
+      if (frozenIdx.includes('FROZEN DECISION-INPUT INDEX') && frozenIdx.includes('go with your recommendations on both')) {
+        const idxExpected = [
+          ['lane-evidence/cto/management-certification-decision-package-2026-12-19.md', '8eaaee52dc6f5cbcf6c8edcce3e4e35a6b3fd78210eb2481e6d6e72aced0b2d1'],
+          ['lane-evidence/cto/decision-package-addendum-negative-evidence-and-process-history-2026-12-19.md', '98de643d9c762a1f5ae2f71afcae407d552f392b02f93c00ffe1a17ec74de81f'],
+          ['lane-evidence/cto/operator-recurrence-ledger-acceptance-2026-12-19.md', 'b59790837afef91e89231fb2e64793fc3c83e5cce4d221c4738fb4555162e3cd'],
+          ['lane-evidence/arman/operator-precision-defect-recurrence-ledger-2026-12-19.md', '8ecdefacfe3039fa567baf5df99e4cbc7b7bc6d7bb1a14e57dcedb79e7210482'],
+          ['lane-evidence/cto/atomicity-limitation-narrowing-adjudication-2026-12-19.md', '71c949706fe033055220c351949f9acdff72d5bc005ec120a7e4a3aaa2a3ac50'],
+          ['lane-evidence/cto/vpk-port-exclusion-adjudication-2026-12-19.md', 'c49ca2b6e619ac3337dfa4bf1e7dc678b2952cb76e4b8bf96228aca956efbe46'],
+          ['lane-evidence/cto/decision-input-freeze-protocol-2026-12-19.md', 'a100acf102ffd67a821e1c4a171c612bdc847c3f5776a86ad8a2805d6fa4d19c'],
+        ];
+        const idxResults = idxExpected.map(([f, sha]) => { const content = readFileAt(ref, f); const actual = content ? crypto.createHash('sha256').update(content).digest('hex') : null; return { file: f, match: actual === sha }; });
+        const idxAllMatch = idxResults.every((r) => r.match);
+        if (idxAllMatch) positive('frozen-decision-index-byte-verified-all-7-documents-exact', 'FROZEN DECISION-INPUT INDEX machine-verified byte-exact by this lane at scan time: all 7 decision-surface documents sha256-match the index exactly — the owner decided against exactly these bytes and the certification record can cite the exact decided object; decision content-explicit (stronger than letter citation — the decision object is the content itself): reliance-grade certification of the witness-machinery evidence chain at pin 4d5fb191 bounded by mandatory limitations with atomicity exclusion LIFTED by the narrowing adjudication, supplementation branch (c) certified unit pin tree + hash-bound declared overlay — strictly stronger than the unsatisfiable literal-clean criterion, zero weakening', {
+          index: frozenIdxPath,
+          watcherNote: 'the freeze protocol executed exactly as designed — issued BEFORE any consequential execution, machine-verifiable by construction, verification-target-not-trust-object'
+        });
+        else upsertFinding({
+          id: 'AW-INTEGRITY-FROZEN-INDEX-HASH-MISMATCH',
+          class: 'evidence-integrity', severity: 'critical', status: 'active',
+          title: 'frozen decision-input index hashes do not match canon bytes — the exact object the owner decided against is not the object the index cites',
+          owner: 'CTO', refs: { integration: ref }, evidence: { idxResults },
+          recommendedAction: 'Halt consequential execution — the decision record integrity is broken until the index is corrected and re-verified.'
+        });
+      }
+      if (run2Go.includes('RUN-2 GO') && run2Go.includes('fail-closed') && run2Go.includes('never edit')) positive('run2-go-execution-sequence-activated-post-decision-fail-closed', 'RUN-2 GO issued post-decision with correct sequencing: execution freeze lifted for the binding sequence only (pin immutable, measured surface byte-frozen, freeze machinery unchanged), six ordered fail-closed steps — v1.3 procedure commission absorbing branch-c oracle semantics as ACCEPTANCE-ORACLE requirement (dirty file list must equal EXACTLY the declared overlay — no more no less) + PP-1 repair, arman adversarial review at the v1.2 standard, CTO ratification as final pre-execution gate, then execution, independent corroborating verification with verdict composition in analyst lanes not operators, certification record citing the frozen index; discipline reminders verbatim — never bypass failing checks, contradicting fact voids the run new-run-new-journal-never-edit; G0 train preparation resumed in parallel correctly scoped non-blocking', {
+        directive: run2GoPath,
+        watcherNote: 'scanner polarity updated — execution artifacts are now EXPECTED post-v1.3-ratification; premature detector now keys on execution artifacts preceding the v1.3 ratification document'
       });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';

@@ -283,3 +283,7 @@ Milestone absorbed: v4.1-r1 dual-transport corroboration COMPLETE via the transf
 ## 2026-12-19T15:50:00Z — liveness: decision-input freeze protocol adopted
 
 Decision-input freeze protocol adopted — frozen enumerated index at decision moment, certification record cites exact object. The decision surface is now governance-complete as well as verification-complete; even the cosmetic layer holds (transcription typo repaired per adversarial note). Zero change in QA-armed trigger surfaces. Liveness heartbeat only.
+
+## 2026-12-19T16:15:00Z — liveness: decision surface frozen, quiet holding
+
+Quiet holding with decision surface frozen. Zero change in QA-armed trigger surfaces. Liveness heartbeat only.
