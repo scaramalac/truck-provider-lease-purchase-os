@@ -3156,3 +3156,11 @@
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-19T08:43:55.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-19T08:44:03.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `transport-primary` entered idle (was active), age 24m, last activity 2026-12-19T08:39:32.000Z; assignment: unknown
+
+## 2026-12-19T09:09:43.273Z
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-19T08:47:53.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-19T08:46:24.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-19T08:48:46.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-19T08:49:14.000Z; assignment: Traceability union repair plus architecture current-state documentation
