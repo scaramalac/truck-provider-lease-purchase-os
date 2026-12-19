@@ -1,19 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-19T21:48:35.500Z)
+# SWARM BOT early warnings — current (2026-12-19T21:54:21.440Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **7**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **7**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-19T21:27:25.000Z |
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-19T21:27:11.000Z |
-| warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T21:19:05.000Z |
-| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-19T21:28:32.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-19T21:27:49.000Z |
-| critical | noe | dead | 3h 27m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-19T21:26:36.000Z |
-| warning | pluto | idle | 51m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-19T21:28:03.000Z |
-| critical | transport-primary | dead | 13h 9m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | cto | idle | 35m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T21:19:05.000Z |
+| critical | noe | dead | 3h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pluto | idle | 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| critical | transport-primary | dead | 13h 14m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** cf8f85c landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(cto)+scan: UH-008 precision repair — canonical freeze-journal input binding ruled outside scratch-fallback prohibition, class-wide, self-test non-vacuous
