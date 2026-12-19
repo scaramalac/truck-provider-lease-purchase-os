@@ -1,16 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-19T01:52:35.675Z)
+# SWARM BOT early warnings — current (2026-12-19T01:57:47.879Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 23m | young-peace | Merge-train regression watch | 2026-12-19T01:29:24.000Z |
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-19T01:29:38.000Z |
-| warning | metric | idle | 23m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-19T01:29:21.000Z |
-| warning | noe | idle | 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T01:28:01.000Z |
-| critical | pluto | dead | 8h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| warning | pr-shepherd | idle | 23m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-19T01:29:24.000Z |
-| critical | security-reviewer | dead | 6h 36m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-19T01:35:57.000Z |
+| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-19T01:36:05.000Z |
+| warning | noe | idle | 29m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T01:28:01.000Z |
+| critical | pluto | dead | 8h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| critical | security-reviewer | dead | 6h 41m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-19T01:36:02.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
