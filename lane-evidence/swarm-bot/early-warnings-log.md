@@ -4016,3 +4016,11 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-19T18:14:55.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T18:40:39.375Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pluto` entered idle (was active), age 20m, last activity 2026-12-19T18:20:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
