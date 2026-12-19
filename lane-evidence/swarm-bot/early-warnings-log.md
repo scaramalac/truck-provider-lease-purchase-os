@@ -2995,3 +2995,8 @@
 - WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-19T06:45:49.000Z; assignment: unknown
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-19T06:45:13.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-19T07:11:46.753Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-19T06:46:58.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
