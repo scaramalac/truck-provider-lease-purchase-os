@@ -3276,3 +3276,11 @@
 - WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-19T10:02:34.000Z; assignment: CI-truth corroboration
 - INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-19T10:03:22.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-19T10:03:41.000Z; assignment: unknown
+
+## 2026-12-19T10:29:33.840Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-19T10:06:58.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-19T10:06:57.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T10:07:42.000Z; assignment: V5 conformance review
