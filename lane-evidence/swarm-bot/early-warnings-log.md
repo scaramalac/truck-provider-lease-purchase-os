@@ -3540,3 +3540,12 @@
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-19T13:06:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-19T13:06:16.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-19T13:06:08.000Z; assignment: unknown
+
+## 2026-12-19T13:32:06.628Z
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-19T13:08:18.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-19T13:11:19.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-19T13:10:40.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
