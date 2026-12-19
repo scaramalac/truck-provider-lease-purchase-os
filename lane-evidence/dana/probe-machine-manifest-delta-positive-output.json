@@ -1,0 +1,163 @@
+{
+  "result": {
+    "generatedAt": "2026-12-19T08:58:04.742Z",
+    "probe": "machine-manifest-delta-positive",
+    "overallPass": true,
+    "groups": [
+      {
+        "name": "traceabilityConsistency",
+        "pass": true,
+        "controls": 11
+      },
+      {
+        "name": "generatorAndManifestFacts",
+        "pass": true,
+        "controls": 10
+      },
+      {
+        "name": "controlledRegenerationEvidence",
+        "pass": true,
+        "controls": 8
+      },
+      {
+        "name": "testAndFreshnessClaims",
+        "pass": true,
+        "controls": 8
+      },
+      {
+        "name": "scopeAndMissingStateHonesty",
+        "pass": true,
+        "controls": 5
+      },
+      {
+        "name": "precisionBoundary",
+        "pass": true,
+        "controls": 5
+      }
+    ],
+    "controlCounts": {
+      "total": 47,
+      "passed": 47,
+      "failed": 0
+    },
+    "failedControls": [],
+    "inventories": {
+      "p11RowCount": 37,
+      "mismatchedRows": [
+        "P11-002"
+      ],
+      "duplicatedInventoryRows": [
+        "P11-003",
+        "P11-004",
+        "P11-005",
+        "P11-006",
+        "P11-007",
+        "P11-008",
+        "P11-009",
+        "P11-010",
+        "P11-011",
+        "P11-012",
+        "P11-013",
+        "P11-014",
+        "P11-015",
+        "P11-016",
+        "P11-017",
+        "P11-018",
+        "P11-019",
+        "P11-020",
+        "P11-022",
+        "P11-023",
+        "P11-024",
+        "P11-025",
+        "P11-032"
+      ],
+      "commitFiles": [
+        "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "lane-evidence/technical-writer/machine-readable-manifest-dedup-repair-2026-12-19.md"
+      ],
+      "inventoryRawWorkingTreeSha256": "1b04b7c9b218821d843c4c7b0a7746322b2c41610f1896a519316e913b4f06e8",
+      "inventoryCanonicalSha256": "50b3acbe2d320c179986703a2686fb4e97483b55fdbd9f543d6244abee3e3919",
+      "crlfRecordedInventoryHash": "1b04b7c9b218821d843c4c7b0a7746322b2c41610f1896a519316e913b4f06e8",
+      "crlfRegeneratedSha256": "57a0d311e56cc91d1c5b87c5a0c1d53ed1b8b9a4f5bea5c4c321795abe4319c6",
+      "lfRegeneratedSha256": "f2fda3ee61aa767f9827ed52693c5c53258c428b0d6fe9e2e4caef1f5277ece3",
+      "committedManifestSha256": "f2fda3ee61aa767f9827ed52693c5c53258c428b0d6fe9e2e4caef1f5277ece3",
+      "crlfDifferingPositionCount": 62,
+      "crlfDifferencesConfinedToHash": true,
+      "lfByteExactCommittedGitBlob": true
+    },
+    "rowHashes": {
+      "csvSha256": "fae2711a527fcb2d281d657266a423d7b123fe90a4d6c2c48a04ab67410ae279",
+      "csvBytes": 3113,
+      "matrixSha256": "e414500559afe839938c502409f21a8e06c46843af515a4aa78c46d308fb30e0",
+      "matrixBytes": 2278
+    }
+  },
+  "details": {
+    "traceabilityConsistency": {
+      "csvRowPresent": true,
+      "csvRowMeasuredHashAndLength": true,
+      "matrixRowMeasuredHashAndLength": true,
+      "commitChangedExactlyMatrixCsvAndWriterArtifact": true,
+      "matrixCsvImplementationAndEvidenceMatchVerbatim": true,
+      "matrixCsvStatusCellsAreNotVerbatimSynchronized": true,
+      "col6NoLongerDuplicatesCol7AndNamesActualTestPlusManualRegenerationBoundary": true,
+      "allOtherThirtySixP11RowsRemainMatrixSynchronizedWhileP11002StatusMismatchIsDetected": true,
+      "remainingCol6EqualsCol7QueueIsExactly23WriterList": true,
+      "classificationAndRequiredReviewRemainUnchanged": true,
+      "bothDocumentsUniformCrlfWithoutTrailingWhitespace": true,
+      "pass": true
+    },
+    "generatorAndManifestFacts": {
+      "generatorReadsInventoryAndAssessmentsThenWritesManifest": true,
+      "generatorHasNoWallClockTimestampInput": true,
+      "manifestTopLevelContainsExpectedControlSurfaces": true,
+      "manifestCoversFortyNineOfFortyNineWithZeroUnassigned": true,
+      "manifestHasSeventeenLifecycleStageDefinitionsAndFiveMissingTypes": true,
+      "manifestExecutionPositionAndGenerationModeBlockExecution": true,
+      "manifestDocumentsContainApplicabilitySignatoryBlockerDependencyAndRiskFields": true,
+      "provenanceContainsInventoryPathAssessmentPathAndInventorySha256": true,
+      "committedInventoryHashMatchesCanonicalLfBlobExactly": true,
+      "rawWindowsWorkingTreeInventoryHashDiffersBecauseCrlf": true,
+      "pass": true
+    },
+    "controlledRegenerationEvidence": {
+      "crlfRegenerationExecutedSuccessfully": true,
+      "crlfRegenerationRecordsRawWindowsInventoryHash": true,
+      "crlfRegenerationDiffersFromCommittedOnlyInInventoryHash": true,
+      "lfRegenerationExecutedSuccessfully": true,
+      "lfRegenerationRecordsCanonicalInventoryHash": true,
+      "lfRegenerationIsByteExactCommittedGitBlob": true,
+      "regenerationEvidenceProvesCommittedManifestCurrentUnderLfCanonicalInputs": true,
+      "regenerationEvidenceProvesLineEndingDependentPlatformVariance": true,
+      "pass": true
+    },
+    "testAndFreshnessClaims": {
+      "testValidatesExactFortyNineCoverage": true,
+      "testValidatesLifecycleRequiredStatusAndApprovalPosture": true,
+      "testValidatesDependencyShapeOnlyForResolvedReferences": true,
+      "testValidatesBlockingExceptionsAndMissingWorkflowTypes": true,
+      "evidenceCellNoLongerOverclaimsPurposeOrUnresolvedDependencyAssertions": true,
+      "noTestValidatorOrCiReferenceInvokesGeneratorForFreshness": true,
+      "validateLegalPackageDoesNotRegenerateOrCompareManifest": true,
+      "writerArtifactDisclosesNoFreshnessCheckAndLineEndingVariance": true,
+      "pass": true
+    },
+    "scopeAndMissingStateHonesty": {
+      "noProductTestScriptMigrationOrLegalPackageFileChangedByCommit": true,
+      "finalStatusPreservesApprovalsAndNoExecutionApprovalInference": true,
+      "csvRiskCellDisclosesNoAutomatedFreshnessAndLineEndingDependency": true,
+      "writerArtifactAccuratelyStatesTwentyThreeRowResidualQueue": true,
+      "writerArtifactDisclosesGeneratedLegalValidationArtifactNotCommitted": true,
+      "pass": true
+    },
+    "precisionBoundary": {
+      "controlledRegenerationRanOnlyInTemporaryCopiesAndDidNotMutateRepository": true,
+      "lfByteExactnessIsStrongPositiveEvidenceForCurrentCommittedInputsAtThisHead": true,
+      "crlfVarianceIsWindowsCheckoutEvidenceAndNonCertifyingForLinuxBindingCanon": true,
+      "absenceScanUsesExactGeneratorNeedleAndDoesNotProveIndirectFutureFreshnessLogic": true,
+      "rowIsDocumentationManifestRepairNotCo01Co20ImplementationCertification": true,
+      "pass": true
+    }
+  }
+}
