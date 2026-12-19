@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HARNESS = path.dirname(fileURLToPath(import.meta.url));
@@ -280,79 +280,57 @@ control('EA-C20', 'V3-F3: emitter refuses probes completing after spawn — even
   assert(/postdates server spawn/.test(r.stderr), `refusal does not name ordering: ${r.stderr.slice(0, 160)}`);
 });
 
-control('EA-C21', 'residual-4: exact-owner GREEN positive — real next server, full corroboration chain, rc 0 emission', () => {
-  // honest positive control (V4-F3): spawns the REAL production next server from this
-  // checkout — the exact architecture the launcher mediates — and asserts green emission
-  // end-to-end: rc 0, artifact exists, readiness measured, exact pid equality recorded.
+control('EA-C21', 'residual-4: exact-owner GREEN positive — real launcher/server chain, full corroboration chain, rc 0 emission', () => {
+  // honest positive control (V4-F3): uses the REAL launcher to spawn the REAL production
+  // next server from this checkout — never a hand-built launcher-shaped fixture — then
+  // asserts green emission end-to-end: rc 0, artifact exists, readiness measured, exact
+  // pid equality recorded. this keeps dotenv gating, env construction, negative probes,
+  // server.log capture, and process identity in the measured architecture rather than
+  // duplicating them in the control oracle.
   const port = 4700 + Math.floor(Math.random() * 200);
-  const nextBin = path.join(REPO, 'node_modules', 'next', 'dist', 'bin', 'next');
-  assert(fs.existsSync(nextBin), 'next binary missing — control requires a built checkout');
-  const logFd = fs.openSync(path.join(scratch, 'c21-server.log'), 'a');
-  const proc = spawn(process.execPath, [nextBin, 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
-    cwd: REPO, detached: true, stdio: ['ignore', logFd, logFd],
-    env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, SYSTEMROOT: process.env.SYSTEMROOT, WINDIR: process.env.WINDIR, TEMP: process.env.TEMP, TMP: process.env.TMP, NEXT_TELEMETRY_DISABLED: '1', NODE_ENV: 'production' }
-  });
-  fs.closeSync(logFd);
-  const pid = proc.pid;
-  assert(pid, 'server spawn returned no pid');
-  proc.unref();
-  const spawnedAt = new Date().toISOString();
+  const launcher = path.join(HARNESS, 'freeze-server-launcher.mjs');
+  assert(fs.existsSync(launcher), 'real launcher missing — exact-owner positive cannot execute');
+  const launcherArtifact = path.join(scratch, 'c21-launcher.json');
+  const serverLog = path.join(scratch, 'c21-server.log');
+  const syntheticRunShapeEnv = {
+    APP_ENV: 'test',
+    DATABASE_URL: 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev',
+    DATABASE_URL_ANONYMOUS: 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev_anon',
+    DATABASE_URL_CONTRACTOR: 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev_contractor',
+    DATABASE_URL_MANAGEMENT: 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev_mgmt',
+    AUTH_SECRET: 'vpk-synthetic-dev-only-not-a-credential-000000000000000000000000'
+  };
+  const setEnvArgs = [];
+  for (const [key, value] of Object.entries(syntheticRunShapeEnv)) setEnvArgs.push('--set-env', `${key}=${value}`);
+  const launcherEnv = {};
+  for (const key of ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR', 'HOME', 'USER', 'USERPROFILE', 'COMSPEC']) {
+    if (process.env[key]) launcherEnv[key] = process.env[key];
+  }
+  let pid = null;
   try {
-    // await socket ownership by the spawned pid exactly
-    // ORACLE-PORTABILITY-REPAIR (CTO R1 2026-12-19): measurement platform-branched —
-    // win32 keeps powershell Get-NetTCPConnection/Invoke-WebRequest; posix uses the
-    // pinned ss binary with ss-native arguments and node-native HTTP fetch. The
-    // asserted properties are IDENTICAL on both platforms: exact-pid socket ownership
-    // of the listening tuple, readiness status exactly 200.
-    function socketOwnedExactlyByPid() {
-      if (process.platform === 'win32') {
-        const check = spawnSync(PSEXE, ['-NoProfile', '-Command', `(Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalAddress -eq '127.0.0.1' }).OwningProcess`], { encoding: 'utf8', timeout: 10000 });
-        return (check.stdout || '').trim() === String(pid);
-      }
-      const check = spawnSync(PSEXE, ['-tlnpH', `sport = :${port}`], { encoding: 'utf8', timeout: 10000 });
-      if (check.status !== 0 && !(check.stdout || '').trim()) return false;
-      const pids = new Set();
-      for (const line of (check.stdout || '').split('\n')) {
-        const fields = line.trim().split(/\s+/);
-        if (fields.length < 4) continue;
-        const local = fields[3];
-        if (local !== `127.0.0.1:${port}`) continue;
-        for (const m of line.matchAll(/pid=(\d+)/g)) pids.add(m[1]);
-        if (!/pid=\d+/.test(line)) return false; // pid-less exact-tuple row — unmeasurable, not owned
-      }
-      return pids.size === 1 && pids.has(String(pid));
+    const launched = spawnSync(process.execPath, [launcher, '--pin', head, '--port', String(port), '--out', launcherArtifact, '--server-log', serverLog, ...setEnvArgs, '--git', GITEXE], {
+      cwd: REPO, encoding: 'utf8', timeout: 300000, env: launcherEnv
+    });
+    assert(launched.status === 0, `real launcher failed rc=${launched.status}: ${(launched.stderr || launched.stdout || '').slice(-500)}`);
+    assert(fs.existsSync(launcherArtifact), 'real launcher rc=0 produced no launcher attestation');
+    const doc = JSON.parse(fs.readFileSync(launcherArtifact, 'utf8'));
+    pid = doc.server && doc.server.pid;
+    assert(Number.isInteger(pid), 'real launcher artifact carries no integer server pid');
+    assert(fs.existsSync(serverLog) && fs.statSync(serverLog).size > 0, 'real launcher produced no nonempty server log');
+    if (process.env.VPK_ARTIFACT_DIR) {
+      fs.mkdirSync(process.env.VPK_ARTIFACT_DIR, { recursive: true });
+      fs.copyFileSync(serverLog, path.join(process.env.VPK_ARTIFACT_DIR, `ea-c21-server-pid${pid}-${crypto.randomUUID()}.log`), fs.constants.COPYFILE_EXCL);
     }
-    function readinessIs200() {
-      if (process.platform === 'win32') {
-        const probe = spawnSync(PSEXE, ['-NoProfile', '-Command', `(Invoke-WebRequest -UseBasicParsing -Uri http://127.0.0.1:${port}/login -TimeoutSec 5).StatusCode`], { encoding: 'utf8', timeout: 10000 });
-        return (probe.stdout || '').trim() === '200';
-      }
-      const probe = spawnSync(process.execPath, ['-e', 'fetch(process.argv[1],{signal:AbortSignal.timeout(5000)}).then(r=>console.log(r.status)).catch(()=>console.log("err"))', `http://127.0.0.1:${port}/login`], { encoding: 'utf8', timeout: 10000 });
-      return (probe.stdout || '').trim() === '200';
-    }
-    let ready = false;
-    for (let i = 0; i < 120; i++) {
-      if (socketOwnedExactlyByPid() && readinessIs200()) { ready = true; break; }
-      spawnSync(process.execPath, ['-e', 'setTimeout(()=>{},500)'], { timeout: 5000 });
-    }
-    assert(ready, `control server pid ${pid} never reached socket-owned readiness on ${port}`);
-    const now = Date.now();
-    const validProbes = [];
-    for (const key of ['DATABASE_URL_SYSTEM', 'MIGRATION_DATABASE_URL']) for (const valueKind of ['nonempty', 'empty']) {
-      validProbes.push({ key, valueKind, sawGuardEvidence: true, sawReadiness: false, leakedSecret: false });
-    }
-    const doc = {
-      artifactType: 'server-launcher-attestation', schemaVersion: 1, commitSha: head,
-      generatedAt: new Date(now - 60000).toISOString(),
-      server: { pid, host: '127.0.0.1', port, baseUrl: `http://127.0.0.1:${port}`, spawnedAt, buildId: liveBuildId, commandLine: `node ${nextBin} start --hostname 127.0.0.1 --port ${port}`, readinessStatusAtLaunch: 200 },
-      spawnEnvironmentEvidence: { controlledKeysPresentInSpawnEnv: { DATABASE_URL_SYSTEM: false, MIGRATION_DATABASE_URL: false }, controlledAbsenceByConstruction: true },
-      negativeStartupProbes: { executedAt: new Date(Date.parse(spawnedAt) - 1000).toISOString(), exitCode: 0, allPassed: true, probes: validProbes },
-      toolProvenance: { git: { path: GITEXE, sha256: crypto.createHash('sha256').update(fs.readFileSync(GITEXE)).digest('hex') }, node: process.execPath, nodeVersion: process.version }
-    };
-    const f = path.join(scratch, 'c21-launcher.json');
-    fs.writeFileSync(f, JSON.stringify(doc));
+    assert(doc.commitSha === head, 'real launcher artifact commitSha is not this exact checkout head');
+    assert(doc.server.readinessStatusAtLaunch === 200, `real launcher readiness not 200 under synthetic run shape: ${doc.server.readinessStatusAtLaunch}`);
+    assert(doc.negativeStartupProbes && doc.negativeStartupProbes.allPassed === true && doc.negativeStartupProbes.exitCode === 0, 'real launcher negative startup probes not green');
+    assert(doc.spawnEnvironmentEvidence && doc.spawnEnvironmentEvidence.controlledAbsenceByConstruction === true, 'real launcher controlled absence by construction not proved');
+    const expectedSetEnvKeys = Object.keys(syntheticRunShapeEnv).sort();
+    assert(doc.spawnEnvironmentEvidence && JSON.stringify(doc.spawnEnvironmentEvidence.operatorSetEnvKeys) === JSON.stringify(expectedSetEnvKeys), 'real launcher operator set-env keys do not exactly match the synthetic run shape');
+    assert(doc.spawnEnvironmentEvidence && doc.spawnEnvironmentEvidence.nonSecretOperationalParameters && doc.spawnEnvironmentEvidence.nonSecretOperationalParameters.APP_ENV === 'test', 'real launcher APP_ENV operational value is not test');
+    assert(doc.dotenvLoadableAbsenceVerified && doc.dotenvLoadableAbsenceVerified.absentAtImmediatePreSpawnMeasurement === true, 'real launcher did not prove dotenv-loadable absence immediately before spawn');
     const outFile = path.join(scratch, 'c21-out.json');
-    const r = run(emitterArgs(f, 'c21-out.json'));
+    const r = run(emitterArgs(launcherArtifact, 'c21-out.json'));
     assert(r.status === 0, `GREEN positive refused — exact-owner genuine path broken: ${(r.stderr || '').slice(0, 300)}`);
     assert(fs.existsSync(outFile), 'green emission produced no artifact');
     const emitted = JSON.parse(fs.readFileSync(outFile, 'utf8'));
@@ -360,11 +338,12 @@ control('EA-C21', 'residual-4: exact-owner GREEN positive — real next server, 
     assert(emitted.serverIdentityCorroboration && emitted.serverIdentityCorroboration.pid === pid && emitted.serverIdentityCorroboration.socketOwnerPid === pid, 'exact pid equality not recorded in emitted artifact');
     assert(emitted.serverIdentityCorroboration.exactPidEquality === true, 'exactPidEquality evidence missing');
   } finally {
-    try { process.kill(-pid); } catch { try { process.kill(pid); } catch {} }
-    if (process.platform === 'win32') spawnSync(PSEXE, ['-NoProfile', '-Command', `Stop-Process -Id ${pid} -Force -ErrorAction SilentlyContinue`], { timeout: 10000 });
+    if (pid) {
+      try { process.kill(-pid); } catch { try { process.kill(pid); } catch {} }
+      if (process.platform === 'win32') spawnSync(PSEXE, ['-NoProfile', '-Command', `Stop-Process -Id ${pid} -Force -ErrorAction SilentlyContinue`], { timeout: 10000 });
+    }
   }
 });
-
 
 control('EA-C22', 'V4-F1: emitter refuses creation-after-spawn — pid-reuse direction closed, no false consistency', () => {
   // arman's critical vector: process created minutes AFTER the launcher-recorded spawn
