@@ -1,6 +1,13 @@
-# RUN-2 OPERATOR PROCEDURE v1.6 — binding RC execution at pin 4d5fb191 (Linux)
+# RUN-2 OPERATOR PROCEDURE v1.7 — binding RC execution at pin 4d5fb191 (Linux)
 
-**Status:** v1.6 — absorbs CTO run2-void2 adjudication + MC-30 depth-smoke directive as versioned delta, never silent edit. Voided run-2-void-2 (2026-12-19T19:56Z) disclosed in the certification record — canon machinery ReferenceError downstream of both v1.5 repairs (which production-verified green).
+**Status:** v1.7 — absorbs CTO autocrlf-keycollision consolidated adjudication (2026-12-19T22:10Z) + erratum (22:15Z) as versioned delta, never silent edit.
+- v1.7-D1 (Part 1, oracle-layer): autocrlf dimension accepted at the ORACLE layer, witness bytes frozen and honestly reporting literal false. New Phase 1c census step machine-enumerates CR contamination at measurement time fail-closed: (i) ZERO CR in shell/SQL/config/harness execution-critical surfaces — empty-set machine-verified; (ii) per-file census exact-equality against the ratified reference (cr-census-reference-2026-12-19.txt — per-file sha256 + byte-pattern class, cross-verified against arman's independent scan; NEVER the adjudication narrative's falsified universal per the erratum); (iii) leg-1 config transformation-absence already machine-witnessed. Journal facts recorded: crCensusExecutionCriticalCount (measured 0), crCensusMeasuredEnumeration (per-file evidence), crCensusReferenceEquality (pass). The certification semantic: transformation-absence + execution-critical-surface integrity + hash-enumerated inert census — never compressed to "autocrlf verified" (arman leg-inversion correction binding).
+- v1.7-D2 (Part 2, wrapper path): declared overlay extends 6→9 files — three mode-named wrapper shims (exec-chain-complete/decline/suspend-then-consent.mjs, thin auditable mode-injection executing the exact pin driver) give naturally-distinct journal keys with zero frozen-byte mutation. Driver sequence updated: chain modes execute the WRAPPERS, never exec-chain-fresh directly. Emission patterns unaffected (driver output names are mode-internal). Member-production coherence: driver entries derive from witness-observed path+sha256+role; wrappers are hash-bound overlay members under the same drift fail-closed control.
+- v1.7-D3: diagnostic harvest carried — emission partial-artifact handling verified safe by design; .storage restoration hardened in operator prep.
+- v1.6 history carried verbatim below.
+**v1.6 status (carried):** v1.6
+
+**Status (carried):** v1.6 — absorbs CTO run2-void2 adjudication + MC-30 depth-smoke directive as versioned delta, never silent edit. Voided run-2-void-2 (2026-12-19T19:56Z) disclosed in the certification record — canon machinery ReferenceError downstream of both v1.5 repairs (which production-verified green).
 - v1.6-D1 (void-2 repair): harness2.mjs canon repair landed at canon source — exactly one additive line (`const startedAt = new Date().toISOString();` at beginUatRun entry) per adjudication scope-binding; the canon defect is repaired in canon where all consumers benefit, never hidden inside the overlay. Patched certified-unit harness2 sha256 recomputed atop repaired canon: `1140549b07c34a5847991f5de0de1552487264f1cf1f4a541d2c03bb052fde3c` (canon blob 3120f04c1b78482004b8366d71693699e4e6ed1a). All other procedure content carried unchanged.
 - v1.6-D2 (MC-30): depth-smoke attestation published alongside (lane-evidence/security-reviewer/depth-smoke-attestation-2026-12-19.md) — full 9-driver sequence exercised non-binding against warm infrastructure, depth attained per suite machine-recorded, defect inventory consolidated into this same repair batch.
 - v1.6-D3 (depth-smoke enumeration): PRIVATE_STORAGE_ROOT arrangement added — G11's download-surface quarantine probe requires it set consistently in server spawn env AND driver ambient env, outside the repository (driver hard-refuses otherwise; server default .storage/documents is in-repo). Arrangement: exported in Phase 0b ambient env at a path inside the host output root, passed to the launcher via --set-env. Zero machinery change — environment configuration only.
@@ -134,12 +141,15 @@ PIN_PURITY_MEASURED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 ## Phase 1b — declared-overlay supplementation (branch c certified unit) — v1.3-D1
 
-The certified unit is **pin tree + hash-bound declared overlay**. The overlay is exactly six files,
+The certified unit is **pin tree + hash-bound declared overlay**. The overlay is exactly nine files,
 nothing else. Declared explicitly, hash-pinned (sha256 machine-copied from canon verification state):
 
 | overlay path (relative to checkout root) | sha256 pin |
 |---|---|
 | lane-evidence/atlas/uat-execution/harness/harness2.mjs | 1140549b07c34a5847991f5de0de1552487264f1cf1f4a541d2c03bb052fde3c |
+| lane-evidence/atlas/uat-execution/harness/exec-chain-complete.mjs | 0d2a16ed22deac6bf5ef4892f7ec91406686d7e1b1ca3a4642ede8a44c3db07e |
+| lane-evidence/atlas/uat-execution/harness/exec-chain-decline.mjs | 8e21d13e8817fd26a4d00b8de1b34aeab4ad523f5810bea15bb92b53fc11cf84 |
+| lane-evidence/atlas/uat-execution/harness/exec-chain-suspend-then-consent.mjs | 6f79d647a3c98d6876a4b04b365d2d09dbd55b8ca88614a972df823ae9ad65e5 |
 | lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs | cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c |
 | lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs | 496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161 |
 | lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs | bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75 |
@@ -154,6 +164,9 @@ CANON_REF=origin/devin/phase11-ancillary-election-consent
 H=lane-evidence/atlas/uat-execution/harness
 declare -A OVERLAY=(
   [$H/harness2.mjs]=1140549b07c34a5847991f5de0de1552487264f1cf1f4a541d2c03bb052fde3c
+  [$H/exec-chain-complete.mjs]=0d2a16ed22deac6bf5ef4892f7ec91406686d7e1b1ca3a4642ede8a44c3db07e
+  [$H/exec-chain-decline.mjs]=8e21d13e8817fd26a4d00b8de1b34aeab4ad523f5810bea15bb92b53fc11cf84
+  [$H/exec-chain-suspend-then-consent.mjs]=6f79d647a3c98d6876a4b04b365d2d09dbd55b8ca88614a972df823ae9ad65e5
   [$H/freeze-journal.mjs]=cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c
   [$H/freeze-server-launcher.mjs]=496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161
   [$H/emit-environment-attestation.mjs]=bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75
@@ -198,7 +211,7 @@ node $H/freeze-journal.mjs witness \
 DIRTY_POST=$("$UAT_GIT_BIN" status --porcelain --untracked-files=all | awk '{print $2}' | sort)
 echo "$DIRTY_POST" | tee ../post-supplementation-dirty-enumeration.txt   # outside checkout (BC-R4)
 NONSCRATCH=$(echo "$DIRTY_POST" | grep -v '^scratch/' || true)
-DECLARED=$(printf '%s\n' $H/harness2.mjs $H/freeze-journal.mjs $H/freeze-server-launcher.mjs $H/emit-environment-attestation.mjs $H/assemble-freeze-package.mjs $H/produce-freeze-members.mjs | sort)
+DECLARED=$(printf '%s\n' $H/harness2.mjs $H/exec-chain-complete.mjs $H/exec-chain-decline.mjs $H/exec-chain-suspend-then-consent.mjs $H/freeze-journal.mjs $H/freeze-server-launcher.mjs $H/emit-environment-attestation.mjs $H/assemble-freeze-package.mjs $H/produce-freeze-members.mjs | sort)
 [ "$NONSCRATCH" = "$DECLARED" ] || { echo "BC-R1 DIRTY-SET MISMATCH at supplementation time — run stops"; exit 2; }
 node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
   --key postSupplementationDirtyEnumeration \
@@ -214,6 +227,64 @@ node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
   --key postSupplementationNonWhitelistedResidue --value "$RESIDUE_JSON"
 ```
 
+## Phase 1c — CR census oracle measurement (v1.7-D1, measurement-time, fail-closed)
+
+The frozen autocrlf witness reports its literal measurement honestly (false at this pin — blob-content
+scope). Oracle acceptance per the consolidated adjudication is machine-verified HERE, never narrative.
+Reference census: lane-evidence/security-reviewer/cr-census-reference-2026-12-19.txt in canon —
+read as canon blob, never working tree. Embedded operator copy at <host-operator-store>/cr-census-reference.txt
+(hash-pinned to canon: verify equality before use, fail-closed).
+
+```bash
+# canon reference retrieval + integrity (one measurement source, machine-verified):
+"$UAT_GIT_BIN" show "$CANON_REF:lane-evidence/security-reviewer/cr-census-reference-2026-12-19.txt" > ../cr-census-canon.txt || { echo "canon census read failed"; exit 2; }
+diff ../cr-census-canon.txt <host-operator-store>/cr-census-reference.txt || { echo "operator census copy diverges from canon — run stops"; exit 2; }
+# measurement-time enumeration + classification + comparison — machine-generated, fail-closed:
+node --input-type=module -e '
+  import fs from "node:fs"; import crypto from "node:crypto"; import { execFileSync } from "node:child_process";
+  const files = execFileSync("/usr/bin/git", ["ls-files"], { encoding: "utf8" }).split("\n").filter(Boolean);
+  const rows = [];
+  const CRITICAL = /^(scripts\/|db\/|lane-evidence\/atlas\/uat-execution\/harness\/)|\.(sh|sql)$|^(package|tsconfig|next\.config|instrumentation)/;
+  let criticalCount = 0;
+  for (const f of files) {
+    let buf; try { buf = fs.readFileSync(f); } catch { continue; }
+    if (buf.subarray(0, 8192).includes(0)) continue;
+    const s = buf.toString("binary");
+    if (!s.includes("\r")) continue;
+    const crlf = (s.match(/\r\n/g) || []).length;
+    const crTotal = (s.match(/\r/g) || []).length;
+    const lonecr = crTotal - crlf;
+    const lf = (s.match(/\n/g) || []).length - crlf;
+    const cls = lonecr === 0 && lf === 0 ? "consistent-CRLF" : (lonecr === 0 ? "mixed-endings" : "lone-CR-present");
+    const sha = crypto.createHash("sha256").update(buf).digest("hex");
+    if (CRITICAL.test(f)) criticalCount++;
+    rows.push({ path: f, sha256: sha, bytePatternClass: cls });
+  }
+  rows.sort((a, b) => a.path < b.path ? -1 : 1);
+  const ref = fs.readFileSync("../cr-census-canon.txt", "utf8").split("\n").filter(l => l && !l.startsWith("#"))
+    .map(l => { const [path, sha256, cls] = l.split("\t"); return { path, sha256, bytePatternClass: cls }; })
+    .sort((a, b) => a.path < b.path ? -1 : 1);
+  const eq = JSON.stringify(rows) === JSON.stringify(ref);
+  console.log("CRITICAL_COUNT=" + criticalCount);
+  console.log("CENSUS_ROWS=" + rows.length);
+  console.log("CENSUS_EQUALITY=" + (eq ? "pass" : "FAIL"));
+  fs.writeFileSync("../cr-census-measured.json", JSON.stringify(rows));
+  if (criticalCount !== 0 || !eq) process.exit(2);
+' | tee ../cr-census-measurement.txt || { echo "CR CENSUS ORACLE FAIL — execution-critical CR present or census divergence — run stops"; exit 2; }
+# journal facts — measured values, hash-chained:
+node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
+  --key crCensusExecutionCriticalCount --value "$(grep '^CRITICAL_COUNT=' ../cr-census-measurement.txt | cut -d= -f2)"
+node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
+  --key crCensusMeasuredEnumeration --value "$(cat ../cr-census-measured.json | jq -c .)"
+node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
+  --key crCensusReferenceEquality --value pass
+```
+
+Oracle note: census files are pin-tree content untouched by the overlay — measurement timing within
+the run is drift-free by construction; BC-R5 post-execution overlay verification covers the mutation
+window uniformly. The certification record states the semantic scope explicitly per the adjudication
+— never compressed to "autocrlf verified".
+
 **BC-R4 operator checklist (explicit, pre-run):** ALL operational files live outside the checkout —
 credential store, env backups, operator notes, output root (UAT_OUTPUT_DIR), pin-purity and
 dirty-enumeration transcripts — nothing operational inside the checkout except the three whitelisted trees. The in-checkout exceptions are exactly:
@@ -228,11 +299,11 @@ to enumerate for CTO ratification. Machine expression in this procedure:
 
 - **BC-R1 exact-set equality (modified AND untracked) + nonWhitelistedResidue == empty.** Evidence:
   postSupplementationDirtyEnumeration fact (journal-hash-chained) + post-execution re-enumeration
-  (Phase 5). Oracle predicate: the dirty-entry path set minus scratch/ operator-output entries (scratch not gitignored at pin — measured fact) == exactly the six declared overlay paths;
+  (Phase 5). Oracle predicate: the dirty-entry path set minus scratch/ operator-output entries (scratch not gitignored at pin — measured fact) == exactly the nine declared overlay paths;
   residue fact == []. Coverage note: `.env`-class gitignored non-dotenv residue cannot hide — the
   ignored enumeration is whitelist-bounded and measured (journal checkout-clean records the same
   class at start).
-- **BC-R2 per-file sha256 binding in the journal at measurement time.** Evidence: six-member
+- **BC-R2 per-file sha256 binding in the journal at measurement time.** Evidence: nine-member
   declaredOverlayManifest fact, hash-chained. Analyst post-hoc verification: recompute sha256 of the
   journal-recorded values against the frozen inventory — same trust basis as every witness field
   (self-measured, post-hoc verifiable).
@@ -348,7 +419,7 @@ npm run attest:request-server-env 2>&1 | tee "$REQUEST_ENV_ATTESTATION_DIR/../re
 
 ## Phase 4 — ordered driver execution (G12 LAST)
 
-Order: chain → decline → suspend → g00-g03 → g11 → g14-v2 → eg-all-v2 → eg-contractor-probes → **g12-v2 LAST** (rate-budget ordering constraint machine-enforced). Drivers inherit the ambient UAT_* environment — UAT_RUN_ID already minted; drivers never re-mint. After EACH driver exit, machine-witness completion:
+Order: exec-chain-complete.mjs → exec-chain-decline.mjs → exec-chain-suspend-then-consent.mjs (v1.7-D2 WRAPPERS — never exec-chain-fresh.mjs directly) → g00-g03 → g11 → g14-v2 → eg-all-v2 → eg-contractor-probes → **g12-v2 LAST** (rate-budget ordering constraint machine-enforced). Drivers inherit the ambient UAT_* environment — UAT_RUN_ID already minted; drivers never re-mint. After EACH driver exit, machine-witness completion:
 
 ```bash
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
@@ -368,7 +439,7 @@ A2 mandatory procedure: for every canon-applicable gate (per `tests/fixtures/cer
 # declared overlay, residue still empty — closes the mid-run drift window at journal-write time:
 H=lane-evidence/atlas/uat-execution/harness
 DIRTY_FINAL=$("$UAT_GIT_BIN" status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^scratch/' | sort || true)
-DECLARED=$(printf '%s\n' $H/harness2.mjs $H/freeze-journal.mjs $H/freeze-server-launcher.mjs $H/emit-environment-attestation.mjs $H/assemble-freeze-package.mjs $H/produce-freeze-members.mjs | sort)
+DECLARED=$(printf '%s\n' $H/harness2.mjs $H/exec-chain-complete.mjs $H/exec-chain-decline.mjs $H/exec-chain-suspend-then-consent.mjs $H/freeze-journal.mjs $H/freeze-server-launcher.mjs $H/emit-environment-attestation.mjs $H/assemble-freeze-package.mjs $H/produce-freeze-members.mjs | sort)
 [ "$DIRTY_FINAL" = "$DECLARED" ] || { echo "BC-R1 POST-EXECUTION MISMATCH — run acceptance void"; exit 2; }
 RESIDUE_FINAL=$("$UAT_GIT_BIN" ls-files --others --ignored --exclude-standard | grep -v -E '^(node_modules/|\.next/|scratch/)' || true)
 [ -z "$RESIDUE_FINAL" ] || { echo "BC-R1 POST-EXECUTION residue — acceptance void"; exit 2; }
