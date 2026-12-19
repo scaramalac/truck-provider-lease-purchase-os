@@ -3473,3 +3473,12 @@
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-19T12:23:13.000Z; assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-19T12:22:57.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - CRITICAL: `security-reviewer` entered dead (was idle), age 2h, last activity 2026-12-19T10:43:21.000Z; assignment: Security review/verdict relay
+
+## 2026-12-19T12:48:40.323Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-19T12:26:54.000Z; assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-19T12:26:46.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T12:27:22.000Z; assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-19T12:27:45.000Z; assignment: Traceability union repair plus architecture current-state documentation
