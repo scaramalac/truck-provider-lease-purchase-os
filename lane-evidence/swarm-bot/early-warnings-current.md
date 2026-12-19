@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-19T04:52:17.402Z)
+# SWARM BOT early warnings — current (2026-12-19T04:57:52.798Z)
 
 Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 23m | mildly-darkness | CI-truth corroboration | 2026-12-19T04:28:54.000Z |
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-19T04:31:55.000Z |
-| warning | atlas | idle | 23m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-19T04:28:59.000Z |
-| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T04:29:58.000Z |
-| warning | dana | idle | 20m | silk-field | — | 2026-12-19T04:32:01.000Z |
-| info | qa-engineer | idle | 23m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-19T04:29:08.000Z |
+| warning | alva | idle | 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-19T04:36:46.000Z |
+| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-19T04:36:00.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T04:36:43.000Z |
+| warning | cto | idle | 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T04:29:58.000Z |
+| warning | noe | idle | 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T04:33:14.000Z |
+| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-19T04:36:39.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
