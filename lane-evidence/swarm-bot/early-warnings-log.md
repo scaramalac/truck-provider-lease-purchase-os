@@ -4333,3 +4333,12 @@
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T22:31:12.000Z; assignment: V5 conformance review
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T22:58:19.242Z
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-19T22:36:06.000Z; assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-19T22:36:16.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-19T22:36:56.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-19T22:35:56.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- CRITICAL: `pluto` entered dead (was idle), age 2h 1m, last activity 2026-12-19T20:56:50.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-19T22:38:02.000Z; assignment: Traceability union repair plus architecture current-state documentation
