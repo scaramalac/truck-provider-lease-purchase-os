@@ -5,7 +5,7 @@ arman vpk-v41r1-dual-transport-atoms-analysis-2026-12-19.md §4: envShape strict
 
 ## Adjudication
 
-**VPK_PORT is excluded from comparison atoms, ratified as host-dependent environment in exactly the class the pre-registration already ratifies for timing.** Reasoning verified sound: the port is an arbitrary free listen-port allocation with zero causal pathway into any measurement — readiness binds to the actual listen port dynamically, and no witness-machinery behavior is port-value-dependent. The corroborating leg's per-probe port variation (41120/41121/4122 — distinct ports per probe) is strictly better isolation, not a defect.
+**VPK_PORT is excluded from comparison atoms, ratified as host-dependent environment in exactly the class the pre-registration already ratifies for timing.** Reasoning verified sound: the port is an arbitrary free listen-port allocation with zero causal pathway into any measurement — readiness binds to the actual listen port dynamically, and no witness-machinery behavior is port-value-dependent. The corroborating leg's per-probe port variation (41120/41121/41122 — distinct ports per probe) is strictly better isolation, not a defect.
 
 Oracle-calibration erratum recorded as arman's own, openly, at the correct location (the pre-registration should have excluded port alongside timing). The correction is calibration-of-oracle, not evidence manipulation — the divergence was surfaced in the machine record before any normalization, which is exactly the discipline required.
 
