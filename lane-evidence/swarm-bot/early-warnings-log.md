@@ -3721,3 +3721,12 @@
 ## 2026-12-19T15:24:35.387Z
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-19T15:03:50.000Z; assignment: unknown
+
+## 2026-12-19T15:29:52.940Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-19T15:08:51.000Z; assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-19T15:08:47.000Z; assignment: Merge-train regression watch
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-19T15:07:01.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-19T15:08:32.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-19T15:05:48.000Z; assignment: Security review/verdict relay
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-19T15:09:06.000Z; assignment: Independent wave verification; note stale heavy-green caveat
