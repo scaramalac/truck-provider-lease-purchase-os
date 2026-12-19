@@ -2753,6 +2753,66 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         },
         recommendedAction: 'Converge the oracle repair with non-author adversarial review, then re-execute. Oracle-green is a hard gate for the verification verdict.'
       });
+      // --- VPK convergence wave + fabricated-hash erratum (2026-12-19, third wave) ---
+      const fhErratumPath = 'lane-evidence/transport-primary/fabricated-hash-erratum-2026-12-19.md';
+      const fhErratum = readFileAt(ref, fhErratumPath) || '';
+      const fhErratumExact = fhErratum.includes('fabricated') && fhErratum.includes('Only the first 16 characters were real') && fhErratum.includes('accident-class evidence-integrity defect') && fhErratum.includes('extrapolating characters that were never measured');
+      if (fhErratumExact) upsertFinding({
+        id: 'AW-RC-TRANSPORT-FABRICATED-HASH-ERRATUM-SELF-REPORTED',
+        class: 'evidence-integrity', severity: 'high', status: 'tracked-adjudicated',
+        title: 'transport-primary (CTO host) fabricated 48 hex digits of an env-attestation sha256 in a certification-adjacent manifest — self-reported within minutes, corrected in the open, structural control instituted',
+        owner: 'CTO/transport-primary / all analyst lanes (scrutiny invitation accepted)', refs: { integration: ref },
+        evidence: {
+          erratum: fhErratumPath,
+          mechanism: 'hash computed with cut -c1-16 during supplementation, remaining 48 hex digits extrapolated when writing the manifest — narrative instead of copied machine output; the fundamental fraud shape the verification machinery exists to catch, produced by operator carelessness not adversary action',
+          relianceDamageBounded: 'fabricated string never entered any measurement path (vpk-07 measures bytes directly); true hash independently re-derivable; vpk-17 byte-binding verifies bytes not narratives — defense-in-depth design working as intended',
+          structuralControl: 'no truncated-then-extended hashes in any narrative surface; interpolation of hex digits is now an explicitly enumerated fabrication class; machine check re-verifies every 64-hex string in a manifest against its artifact before commit',
+          watcherAssessment: 'detection-and-correction-in-the-open is the only acceptable response and it was exactly what happened — but note the defect was SELF-caught, not adversarially caught; analyst lanes are explicitly invited to scrutinize other narrative surfaces, and this scanner now treats truncated-then-extended hash shapes as a named detection class'
+        },
+        recommendedAction: 'Analyst lanes scrutinize other transport narrative surfaces for the same class. Any future interpolated-hash instance without immediate self-report fires as critical evidence-integrity.'
+      });
+      if (fhErratumExact) positive('fabricated-hash-detection-correction-in-the-open-doctrine-held', 'the most serious evidence-integrity defect class — evidence that looks precise but was never measured — was produced by the transport operator itself, self-reported within minutes with wrong and right values both published, severity acknowledged without minimization, and converted into a structural machine control plus a named fabrication class; the doctrine that detection-and-correction-in-the-open is the only acceptable response held under maximal stress (the CTO erratum-ing its own evidence surface)', {
+        erratum: fhErratumPath,
+        watcherNote: 'recorded as positive for correction posture; the underlying introduction event remains a defect of record corroborating the process-capability escalation pattern'
+      });
+      const alvaDualPath = 'lane-evidence/alva/vpk-v3-dual-transport-agreement-verification-2026-12-19.md';
+      const alvaDual = readFileAt(ref, alvaDualPath) || '';
+      const alvaDualExact = alvaDual.includes('dual-transport') && alvaDual.includes('recomputed from committed artifact bytes') && alvaDual.includes('hard reliance gate');
+      if (alvaDualExact) positive('vpk-v3-dual-transport-agreement-machine-verified-independent', 'alva machine-compared the noe corroborating bundle against the primary bundle with zero reliance on either transport self-reporting — all comparisons recomputed from committed artifact bytes: 15/15 exit codes and probe hashes, zero verdict mismatch; the hard reliance gate (no certification verdict from single-transport evidence regardless of greenness) is now structurally satisfiable', {
+        verification: alvaDualPath,
+        boundary: 'transport agreement is consistency; target-correctness atoms supply the target binding — both required, both now machine-evidenced'
+      });
+      const alvaClosurePath = 'lane-evidence/alva/vpk-control-floor-closure-verification-2026-12-19.md';
+      const alvaClosure = readFileAt(ref, alvaClosurePath) || '';
+      const alvaClosureExact = alvaClosure.includes('Measured surface untouched') && alvaClosure.includes('Repin scope exact') && alvaClosure.includes('a6c8ffe8');
+      if (alvaClosureExact) positive('oracle-repin-measured-surface-untouched-freeze-holding-independent-verification', 'alva independently machine-verified the control-floor closure procedure: emitter/launcher/journal canon blob lineage last mutated at a6c8ffe8 exactly (zero post-repin mutations), the second oracle re-pin bb24e28d touched exactly the one oracle-governed fixture file plus ruling document with no measured-surface bytes in the diff, and the supplemental re-execution is green — the harness freeze held through two oracle re-pins, and the bounded oracle repair stayed inside its authorization', {
+        verification: alvaClosurePath,
+        watcherNote: 'oracle-layer vs measured-surface separation held in practice, not just doctrine — the bounded repair authorization was not abused'
+      });
+      const ctoAlignPath = 'lane-evidence/cto/control-floor-corroboration-alignment-2026-12-19.md';
+      const ctoAlign = readFileAt(ref, ctoAlignPath) || '';
+      const ctoAlignExact = ctoAlign.includes('coordination artifact') && ctoAlign.includes('not evidence divergence') && ctoAlign.includes('second re-pin');
+      if (ctoAlignExact) positive('control-floor-corroboration-alignment-coordination-artifact-honestly-distinguished', 'CTO alignment ruling correctly distinguished a coordination artifact from evidence divergence: noe supplemental vpk-07 bound the FIRST re-pin inventory (superseded mid-corroboration by the NODE_ENV-fidelity second re-pin), so its readiness-timeout failure does not speak to authoritative oracle bytes and no atom disagreement exists on the current inventory — while honestly recording the failure shape and requiring reproduce-or-clear on the correct bytes, with arman flake-caution (EA-C21 most expensive control) carried into the diagnosis protocol', {
+        ruling: ctoAlignPath,
+        honestyNote: 'readiness-timeout recorded rather than explained away; host-portability finding protocol pre-registered if it reproduces on correct bytes'
+      });
+      const noeSuppPath = 'lane-evidence/noe/vpk-v3-supplemental-vpk07-corroborating-execution-2026-12-19.md';
+      const tpControlFloor = readFileAt(ref, 'lane-evidence/transport-primary/vpk-control-floor-confirmation-2026-12-19/SHA256SUMS.txt') || '';
+      const controlFloorGreen = tpControlFloor.includes('vpk-07-controls') && (readFileAt(ref, 'lane-evidence/gino/heartbeats.md') || '').includes('control-floor GREEN');
+      upsertFinding({
+        id: 'AW-RC-VPK-DUAL-TRANSPORT-BYTE-AGREEMENT-PENDING',
+        class: 'validation-evidence', severity: 'high', status: controlFloorGreen ? 'tracked-validation-pending' : 'tracked-validation-pending',
+        title: 'v3 verification cycle near-complete: dual transports executed with machine-verified agreement and control floor green on re-pinned oracle — residual gates are the EA-C21 noe round-1 red/control-design question, the formal dual-analyst verdict citing target-correctness atoms, and the management certification-path decision',
+        owner: 'arman+viktor (analyst verdict) / noe+atlas (EA-C21 residual) / management (certification path)', refs: { integration: ref },
+        evidence: {
+          dualTransportAgreement: alvaDualExact ? 'machine-verified independent — 15/15 exit codes+probe hashes, zero verdict mismatch' : 'not yet detected',
+          controlFloor: controlFloorGreen ? 'GREEN 46/46+8/8+32/32 on second re-pin; oracle-only repin verified not to touch measured surface' : 'state uncertain',
+          residualGate1: 'EA-C21 noe round-1 red / control-design question per ariel latest heartbeat — must reproduce-or-clear on correct bytes per CTO alignment ruling',
+          residualGate2: 'formal dual-analyst verdict citing target-correctness atoms explicitly (verdict void if drawn from atom-consistent but target-unbound evidence)',
+          residualGate3: 'management certification-path decision — stands regardless of byte correctness'
+        },
+        recommendedAction: 'Close the EA-C21 residual on correct bytes, publish the formal verdict, then the verification cycle is complete — but run-2 still cannot execute before the management decision.'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
