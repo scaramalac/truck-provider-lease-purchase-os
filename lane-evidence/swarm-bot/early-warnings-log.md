@@ -4319,3 +4319,7 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-19T22:42:21.354Z
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-19T22:22:00.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-19T22:18:06.000Z; assignment: Security review/verdict relay
