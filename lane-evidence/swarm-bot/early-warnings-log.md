@@ -4177,3 +4177,10 @@
 ## 2026-12-19T20:41:20.070Z
 - WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-19T20:21:17.000Z; assignment: unknown
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-19T20:20:55.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-19T20:46:36.665Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-19T20:26:00.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T20:26:12.000Z; assignment: V5 conformance review
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
