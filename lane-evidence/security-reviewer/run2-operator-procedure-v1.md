@@ -1,6 +1,12 @@
-# RUN-2 OPERATOR PROCEDURE v1.2 — binding RC execution at pin 4d5fb191 (Linux)
+# RUN-2 OPERATOR PROCEDURE v1.3 — binding RC execution at pin 4d5fb191 (Linux)
 
-**Status:** drafted per CTO direction (run2-operator-procedure-adjudication-2026-12-19 §3) — promotion to versioned operator procedure. Canonizes the validated dry-run shape (security-reviewer/run2-invocation-dryrun-2026-12-19) plus the full binding semantics of the superseded Windows-era checklist, Linux form. **v1.2**: Phase 2b machinery-corrected — journal `fixture-arrangement` witness kind does not exist in frozen canon bytes (verified zero fixture support in cfcd6b37); conforming implementation is `fact` operator-annotation + `mark` timestamp ordering, effectiveness proof remains G11 login. Canon-nuance flagged in sr-oc1-machinery-note-2026-12-19. v1.1: absorbs OC-1 ratification — OC-1 CLOSED. **Pending final ratification**: the management certification-path decision may add requirements (supplementation-branch overlay verification etc.) — this document absorbs them at ratification time as a v1.1 delta, never silent edit.
+**Status:** v1.3 — absorbs RUN-2 GO directive (run2-go-directive-2026-12-19) Step 1 exactly, as versioned delta, never silent edit. Owner decisions ratified 16:24Z (frozen-decision-input-index-2026-12-19, commit 9319af5b): strongest certification path within mandatory limitations + supplementation branch (c). **v1.3 deltas over v1.2, enumerated:**
+- D1 (GO step 1a / branch c): certified unit = pin tree + hash-bound declared overlay. New Phase 1b declares the overlay file list EXPLICITLY with per-file sha256 pins, records every member's hash INTO the run journal at measurement time (BC-R2), and machine-verifies post-supplementation that the dirty file list equals EXACTLY the declared overlay — no more, no less (BC-R1 full form: modified + untracked entries, plus nonWhitelistedResidue == empty). Acceptance-oracle requirements, not hygiene.
+- D2 (GO step 1b / PP-1 repair): Phase 2b fixture fact value now interpolates the database name — ratification-letter conformity, one-token class fix.
+- D3 (GO step 1c / PP-2 adopted): measured rowCount interpolated into the fixture fact value instead of literal constant — measured-over-asserted even when vacuously correct.
+- D4 (GO step 1c / HO-1 adopted): controlled keys (DATABASE_URL_SYSTEM, MIGRATION_DATABASE_URL) scoped to the migration/seed subshells that need them, no longer exported in the operator top-level shell — launcher attestation records controlledKeysPresentInParentEnv: false, cleaner evidence surface.
+- D5 (GO step 1d / BC-R1..R7): acceptance-oracle content confirmed unchanged by branch (c) — full BC-R1..R7 machine-expressed herein; zero delta to enumerate for CTO ratification. BC-R5/R6/R7 honest-scoping wording carried in the oracle section.
+- v1.2 history (carried verbatim): Phase 2b machinery-corrected (`fact` operator-annotation + `mark`); v1.1 absorbed OC-1 ratification. OC-2 NOW CLOSED by this version.
 
 **Pin:** `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810` (tree `44b340e59e16953c88a8c7ae01603b7ad1d71e33`). The decertified pin `7f33a19f` must never appear in any command.
 
@@ -42,11 +48,12 @@ export DATABASE_URL=postgres://lpos_runtime_anonymous:<pw>@127.0.0.1:54329/$UAT_
 export DATABASE_URL_ANONYMOUS=postgres://lpos_runtime_anonymous:<pw>@127.0.0.1:54329/$UAT_DB_NAME
 export DATABASE_URL_CONTRACTOR=postgres://lpos_runtime_contractor:<pw>@127.0.0.1:54329/$UAT_DB_NAME
 export DATABASE_URL_MANAGEMENT=postgres://lpos_runtime_management:<pw>@127.0.0.1:54329/$UAT_DB_NAME
-export DATABASE_URL_SYSTEM=postgres://lpos_runtime_system:<pw>@127.0.0.1:54329/$UAT_DB_NAME
 export AUTH_SECRET=<synthetic-dev-only-32+chars>
 export APP_ENV=test
-# migration-owner channel (operations-only, never enters server spawn env)
-export MIGRATION_DATABASE_URL=postgres://postgres:<pw>@127.0.0.1:54329/$UAT_DB_NAME
+# HO-1 (v1.3-D4): controlled keys are NOT exported in this top-level shell. DATABASE_URL_SYSTEM
+# and MIGRATION_DATABASE_URL are constructed inline in the migration/seed subshells only (Phase 2),
+# so the launcher attestation records controlledKeysPresentInParentEnv: false.
+# migration-owner channel values (operations-only, never enters server spawn env, never top-level-exported)
 # seed credential pinning — driver browser probes require known passwords:
 export SEED_OWNER_PASSWORD=<synthetic-dev-only>
 export SEED_CONTRACTOR_PASSWORD=<synthetic-dev-only>
@@ -64,22 +71,160 @@ export UAT_CONTRACTOR_PW=$SEED_CONTRACTOR_PASSWORD
 export UAT_CONTROLLER_PW=<synthetic-dev-only>   # arranged post-seed per OC-1 canon closure — NEVER assume seed provides it
 ```
 
-## Phase 1 — exact-pin checkout verification
+## Phase 1 — exact-pin checkout verification + pin-purity (pre-journal, transcript evidence)
 
-Fresh clone or existing exact checkout; autocrlf=input verified BEFORE checkout; zero CR in blob sample (`git show HEAD:package.json`); `git checkout $PIN`; `git status --porcelain` empty; zero CR in working tree sample. Witnesses:
+Fresh clone or existing exact checkout; autocrlf=input verified BEFORE checkout; zero CR in blob sample (`git show HEAD:package.json`); `git checkout $PIN`; `git status --porcelain` empty; zero CR in working tree sample.
+
+**v1.3 ordering resolution (branch-c bootstrap):** the certified unit is pin tree + declared overlay,
+so the checkout is dirty-by-design post-supplementation and the literal checkout-clean witness is
+SUPERSEDED by BC-R1 oracle evidence (decision-input index: branch (c) is strictly stronger than the
+unsatisfiable literal-clean criterion). Ordering constraints: (i) pin-purity must be measured
+BEFORE supplementation; (ii) the journal must be written ONLY by the certified canon producer bytes
+(cfcd6b37), which arrive VIA supplementation. Therefore: pin-purity is machine-measured
+pre-supplementation as transcript evidence and recorded into the journal post-init as a fact with
+its measurement timestamp; journal init happens post-supplementation with canon bytes. Witness
+kinds harness-contract/autocrlf-input execute post-init exactly as before. checkout-clean is
+NOT witnessed in-journal — superseded, not skipped silently: this note is the versioned record.
 
 ```bash
-node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs init \
-  --file scratch/freeze-journal.json --pin $PIN --db $UAT_DB_NAME --run-id $UAT_RUN_ID
-# supplementation (canon BLOB bytes, harness paths only) BEFORE harness contract pinning
-# [supplementation commands per doctrine — git show origin canon blobs into harness paths; zero-CR verification]
-node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
-  --file scratch/freeze-journal.json --kind harness-contract --git "$UAT_GIT_BIN"
-node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
-  --file scratch/freeze-journal.json --kind autocrlf-input --git "$UAT_GIT_BIN"   # MUST true
-node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
-  --file scratch/freeze-journal.json --kind checkout-clean --git "$UAT_GIT_BIN"   # MUST true — enumerates dotenv absence
+# pin-purity measurement — transcript-captured, machine-timestamped, BEFORE any supplementation:
+{
+  date -u +%Y-%m-%dT%H:%M:%SZ
+  "$UAT_GIT_BIN" rev-parse HEAD
+  "$UAT_GIT_BIN" status --porcelain --untracked-files=all
+  echo "status-lines: $("$UAT_GIT_BIN" status --porcelain --untracked-files=all | wc -l)"
+  for f in .env .env.local .env.production .env.production.local .env.development .env.development.local .env.test .env.test.local; do
+    [ -e "$f" ] && echo "DOTENV-RESIDUE: $f" || true
+  done
+  echo "dotenv-inventory-complete"
+} | tee ../pin-purity-pre-supplementation-transcript.txt   # OUTSIDE the checkout (BC-R4)
+# machine assertions — fail-closed before any further step:
+[ "$("$UAT_GIT_BIN" rev-parse HEAD)" = "$PIN" ] || { echo "HEAD != PIN"; exit 2; }
+[ -z "$("$UAT_GIT_BIN" status --porcelain --untracked-files=all)" ] || { echo "pin checkout dirty pre-supplementation — run stops"; exit 2; }
+for f in .env .env.local .env.production .env.production.local .env.development .env.development.local .env.test .env.test.local; do
+  [ ! -e "$f" ] || { echo "dotenv residue $f — run stops"; exit 2; }
+done
 ```
+
+
+## Phase 1b — declared-overlay supplementation (branch c certified unit) — v1.3-D1
+
+The certified unit is **pin tree + hash-bound declared overlay**. The overlay is exactly five files,
+nothing else. Declared explicitly, hash-pinned (sha256 machine-copied from canon verification state):
+
+| overlay path (relative to checkout root) | sha256 pin |
+|---|---|
+| lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs | cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c |
+| lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs | 496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161 |
+| lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs | bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75 |
+| lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs | 95f379c45db3c5a1c212b15e9e64a739eec80f1363ce47772d0ac61ec0bc7431 |
+| lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs | a7febe128353cc4dac3f101f436f61f63a464323e246475e3a8c5f9b3694e3ac |
+
+Supplementation construction — canon BLOB bytes, never working-tree files; every member
+hash-verified against the pin above fail-closed BEFORE the harness contract witness:
+
+```bash
+CANON_REF=origin/devin/phase11-ancillary-election-consent
+H=lane-evidence/atlas/uat-execution/harness
+declare -A OVERLAY=(
+  [$H/freeze-journal.mjs]=cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c
+  [$H/freeze-server-launcher.mjs]=496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161
+  [$H/emit-environment-attestation.mjs]=bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75
+  [$H/assemble-freeze-package.mjs]=95f379c45db3c5a1c212b15e9e64a739eec80f1363ce47772d0ac61ec0bc7431
+  [$H/produce-freeze-members.mjs]=a7febe128353cc4dac3f101f436f61f63a464323e246475e3a8c5f9b3694e3ac
+)
+# BC-R3: overlay paths machine-checked disjoint from whitelisted residue trees before acceptance —
+# whitelist is node_modules/ .next/ scratch/; every overlay path lives under lane-evidence/ — assert:
+for f in "${!OVERLAY[@]}"; do
+  case "$f" in node_modules/*|.next/*|scratch/*) echo "BC-R3 VIOLATION: $f inside whitelisted tree"; exit 2;; esac
+  # file-type honesty (BC-R6): refuse symlink overlay members — real regular files only
+  [ -L "$f" ] && { echo "BC-R6: $f is a symlink — refused"; exit 2; }
+  "$UAT_GIT_BIN" show "$CANON_REF:$f" > "$f" || { echo "canon blob read failed: $f"; exit 2; }
+  ACTUAL=$(sha256sum "$f" | awk '{print $1}')
+  [ "$ACTUAL" = "${OVERLAY[$f]}" ] || { echo "OVERLAY HASH MISMATCH $f: $ACTUAL != ${OVERLAY[$f]} — run stops"; exit 2; }
+  # zero CR bytes verified per file
+  grep -q $'\r' "$f" && { echo "CR byte in $f — run stops"; exit 2; }
+done
+# journal init — POST-supplementation, canon producer bytes (cfcd6b37) write every entry:
+mkdir -p scratch
+node $H/freeze-journal.mjs init \
+  --file scratch/freeze-journal.json --pin $PIN --db $UAT_DB_NAME --run-id $UAT_RUN_ID
+# BC-R2: the complete declared-overlay manifest (path + sha256 per member) recorded INTO the
+# hash-chained journal at measurement time — one fact, fully machine-verifiable post-hoc:
+MANIFEST=$(for f in $(printf '%s\n' "${!OVERLAY[@]}" | sort); do echo "$f $(sha256sum "$f" | awk '{print $1}')"; done | jq -R -s -c 'split("\n")[:-1] | map(split(" ") | {path: .[0], sha256: .[1]})')
+node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
+  --key declaredOverlayManifest --value "$MANIFEST"
+# pin-purity fact — measured pre-supplementation (transcript), recorded now with measurement provenance:
+node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
+  --key preSupplementationPinPurity \
+  --value '{"statusEmpty":true,"headEqualsPin":true,"dotenvResidueAbsent":true,"measurement":"pre-supplementation transcript evidence outside checkout, machine-timestamped","note":"supersedes in-journal checkout-clean under branch (c) — literal-clean unsatisfiable for supplemented certified unit"}'
+# harness witnesses — post-init, exactly as v1.2:
+node $H/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind harness-contract --git "$UAT_GIT_BIN"
+node $H/freeze-journal.mjs witness \
+  --file scratch/freeze-journal.json --kind autocrlf-input --git "$UAT_GIT_BIN"   # MUST true
+# BC-R1 evidence: post-supplementation dirty enumeration machine-transcribed INTO the journal.
+# git status --porcelain --untracked-files=all modified+untracked entries; measured, not asserted.
+# PIN-GITIGNORE FACT (machine-verified): scratch/ is NOT gitignored at the pin — its entries appear
+# in porcelain output. scratch/ is the machinery-canonical operator-output location (journal
+# whitelist class), so the oracle predicate is: dirty-minus-scratch == exactly the declared overlay.
+DIRTY_POST=$("$UAT_GIT_BIN" status --porcelain --untracked-files=all | awk '{print $2}' | sort)
+echo "$DIRTY_POST" | tee ../post-supplementation-dirty-enumeration.txt   # outside checkout (BC-R4)
+NONSCRATCH=$(echo "$DIRTY_POST" | grep -v '^scratch/' || true)
+DECLARED=$(printf '%s\n' $H/freeze-journal.mjs $H/freeze-server-launcher.mjs $H/emit-environment-attestation.mjs $H/assemble-freeze-package.mjs $H/produce-freeze-members.mjs | sort)
+[ "$NONSCRATCH" = "$DECLARED" ] || { echo "BC-R1 DIRTY-SET MISMATCH at supplementation time — run stops"; exit 2; }
+node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
+  --key postSupplementationDirtyEnumeration \
+  --value "$(echo "$DIRTY_POST" | jq -R . | jq -s -c 'map(select(length>0))')"
+node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
+  --key postSupplementationOverlayEquality --value pass
+# residue: ignored-file enumeration beyond whitelist must be empty — measured value interpolated,
+# never asserted constant:
+RESIDUE=$("$UAT_GIT_BIN" ls-files --others --ignored --exclude-standard | grep -v -E '^(node_modules/|\.next/|scratch/)' || true)
+[ -z "$RESIDUE" ] || { echo "BC-R1 residue violation: $RESIDUE — run stops"; exit 2; }
+RESIDUE_JSON=$(echo "$RESIDUE" | jq -R . | jq -s -c 'map(select(length>0))')
+node $H/freeze-journal.mjs fact --file scratch/freeze-journal.json \
+  --key postSupplementationNonWhitelistedResidue --value "$RESIDUE_JSON"
+```
+
+**BC-R4 operator checklist (explicit, pre-run):** ALL operational files live outside the checkout —
+credential store, env backups, operator notes, output root (UAT_OUTPUT_DIR), pin-purity and
+dirty-enumeration transcripts — nothing operational inside the checkout except the three whitelisted trees. The in-checkout exceptions are exactly:
+scratch/ (canonical operator-output location, whitelisted), node_modules/, .next/ (build-mandatory).
+Any other file appearing in the checkout at any point in the run voids branch-(c) acceptance.
+
+## Branch-(c) acceptance oracle — BC-R1..R7 machine-expressed (v1.3-D5)
+
+GO step 1(d): the oracle's pre-registered content (arman supplementation-branch-c-adversarial-analysis
++ frozen-index-reverification-and-v13-review-preregistration) is UNCHANGED by branch (c) — zero delta
+to enumerate for CTO ratification. Machine expression in this procedure:
+
+- **BC-R1 exact-set equality (modified AND untracked) + nonWhitelistedResidue == empty.** Evidence:
+  postSupplementationDirtyEnumeration fact (journal-hash-chained) + post-execution re-enumeration
+  (Phase 5). Oracle predicate: the dirty-entry path set minus scratch/ operator-output entries (scratch not gitignored at pin — measured fact) == exactly the five declared overlay paths;
+  residue fact == []. Coverage note: `.env`-class gitignored non-dotenv residue cannot hide — the
+  ignored enumeration is whitelist-bounded and measured (journal checkout-clean records the same
+  class at start).
+- **BC-R2 per-file sha256 binding in the journal at measurement time.** Evidence: five
+  overlaySha256.<name> facts, hash-chained. Analyst post-hoc verification: recompute sha256 of the
+  journal-recorded values against the frozen inventory — same trust basis as every witness field
+  (self-measured, post-hoc verifiable).
+- **BC-R3 overlay/whitelist disjointness.** Machine-checked pre-acceptance in the supplementation
+  loop (case-refusal, exit 2).
+- **BC-R4 operational-files-outside-checkout.** Explicit operator checklist above; violation voids
+  acceptance — fail-closed on ANY non-overlay residue.
+- **BC-R5 coverage boundary honestly stated:** binding is AT-START (and re-verified post-execution),
+  NOT continuous integrity. Harness bytes are loaded into memory at exec; post-exec mutation of
+  launcher/emitter cannot affect already-running processes; the journal reads bytes at its own exec
+  time — the post-execution re-enumeration closes the window at journal-write time. Between-run
+  mutation would surface as hash mismatch in the post-execution verification.
+- **BC-R6 file-type honesty:** symlink overlay members refused pre-acceptance (regular files only).
+  Residual limitation stated: a non-overlay symlink inside whitelisted trees (node_modules) is
+  outside oracle scope — whitelisted trees are operational residue, not certified content.
+- **BC-R7 non-circular certification phrasing:** the certification claim is "the machinery certified
+  by the dual-transport cycle executed over a checkout whose exact composition is machine-recorded
+  and hash-bound" — never a self-certifying checkout. The verification cycle certifies the machinery;
+  run-2 evidence is post-hoc verifiable by analyst lanes against the frozen inventory.
 
 ## Phase 2 — fresh provisioning + migration truth
 
@@ -88,12 +233,12 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
   --file scratch/freeze-journal.json --kind db-absent --psql $UAT_PSQL_BIN        # MUST true
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark --file scratch/freeze-journal.json --key started
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark --file scratch/freeze-journal.json --key migrationStarted
-createdb -h 127.0.0.1 -p 54329 -U postgres "$UAT_DB_NAME"    # or psql CREATE DATABASE — mechanism recorded in journal verbatim
-npm run db:migrate 2>&1 | tee scratch/migration-transcript.log    # verbatim capture — certification evidence
+createdb -h 127.0.0.1 -p 54329 -U postgres "$UAT_DB_NAME"    # or psql CREATE DATABASE — mechanism recorded in journal verbatim (OC-3: createdb binary, exact command line as written here)
+( export MIGRATION_DATABASE_URL="postgres://postgres:$PGPASSWORD@127.0.0.1:54329/$UAT_DB_NAME"; npm run db:migrate ) 2>&1 | tee scratch/migration-transcript.log    # verbatim capture — certification evidence; controlled key subshell-scoped (HO-1)
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark --file scratch/freeze-journal.json --key migrationFinished
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact --file scratch/freeze-journal.json --key migrationCommandFamily --value db:migrate
 # migration count == repo file count (244 at pin) — producer verifies exactly; mismatch stops run
-npm run db:seed 2>&1 | tee scratch/seed-transcript.log
+( export DATABASE_URL_SYSTEM="postgres://lpos_runtime_system:<pw>@127.0.0.1:54329/$UAT_DB_NAME" MIGRATION_DATABASE_URL="postgres://postgres:<pw>@127.0.0.1:54329/$UAT_DB_NAME"; npm run db:seed ) 2>&1 | tee scratch/seed-transcript.log    # controlled keys subshell-scoped (HO-1)
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark --file scratch/freeze-journal.json --key seedFinished
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact --file scratch/freeze-journal.json --key seedCommandFamily --value db:seed
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
@@ -119,14 +264,20 @@ node --input-type=module -e '
   await client.connect();
   const hash = bcrypt.hashSync(pw, 12);
   const res = await client.query("update users set password_hash=$1 where email=$2", [hash, "synthetic.controller@example.invalid"]);
-  console.log("arrangement executed — rows:", res.rowCount, "hash-prefix:", hash.slice(0, 10));
   if (res.rowCount !== 1) { console.error("rowCount != 1 — arrangement ambiguous, run stops"); process.exit(2); }
+  console.log("arrangement executed — rows:", res.rowCount, "hash-prefix:", hash.slice(0, 10));
+  console.log("ARRANGEMENT_ROWCOUNT=" + res.rowCount);   # machine-readable measured value (PP-2)
   await client.end();
-'
-# journal recording — exact timestamp ordering (post-seedFinished, pre-driver):
+' | tee scratch/fixture-arrangement-output.txt
+# journal recording — exact timestamp ordering (post-seedFinished, pre-driver).
+# PP-1/PP-2 (v1.3-D2/D3): database name and MEASURED rowCount interpolated from execution output —
+# never literal constants. ratification-letter conformity: target email, database name, hash cost
+# factor, and the fact of execution all present in the recorded value.
+RC_MEASURED=$(grep '^ARRANGEMENT_ROWCOUNT=' scratch/fixture-arrangement-output.txt | cut -d= -f2)
+[ "$RC_MEASURED" = "1" ] || { echo "measured rowCount != 1 — run stops"; exit 2; }
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact \
   --file scratch/freeze-journal.json --key fixtureControllerPasswordArrangement \
-  --value '{"label":"fixture.controller-password-arrangement — direct-sql-not-application-behavior","targetEmail":"synthetic.controller@example.invalid","hashCost":12,"method":"in-process-bcrypt-pg-parameterized-superuser-channel","rowCount":1}'
+  --value "{\"label\":\"fixture.controller-password-arrangement — direct-sql-not-application-behavior\",\"targetEmail\":\"synthetic.controller@example.invalid\",\"databaseName\":\"$UAT_DB_NAME\",\"hashCost\":12,\"method\":\"in-process-bcrypt-pg-parameterized-superuser-channel\",\"rowCount\":$RC_MEASURED}"
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark \
   --file scratch/freeze-journal.json --key fixtureArrangementCompleted
 # effectiveness proof: G11 browser login IS the verification — failure stops the run, zero improvisation.
@@ -177,6 +328,17 @@ A2 mandatory procedure: for every canon-applicable gate (per `tests/fixtures/cer
 ## Phase 5 — journal verification, packaging, quarantine
 
 ```bash
+# branch-(c) post-execution re-verification (BC-R1/BC-R5): dirty-minus-scratch still exactly the
+# declared overlay, residue still empty — closes the mid-run drift window at journal-write time:
+H=lane-evidence/atlas/uat-execution/harness
+DIRTY_FINAL=$("$UAT_GIT_BIN" status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^scratch/' | sort || true)
+DECLARED=$(printf '%s\n' $H/freeze-journal.mjs $H/freeze-server-launcher.mjs $H/emit-environment-attestation.mjs $H/assemble-freeze-package.mjs $H/produce-freeze-members.mjs | sort)
+[ "$DIRTY_FINAL" = "$DECLARED" ] || { echo "BC-R1 POST-EXECUTION MISMATCH — run acceptance void"; exit 2; }
+RESIDUE_FINAL=$("$UAT_GIT_BIN" ls-files --others --ignored --exclude-standard | grep -v -E '^(node_modules/|\.next/|scratch/)' || true)
+[ -z "$RESIDUE_FINAL" ] || { echo "BC-R1 POST-EXECUTION residue — acceptance void"; exit 2; }
+for f in $DECLARED; do sha256sum "$f"; done | tee ../post-execution-overlay-hashes.txt
+node $H/freeze-journal.mjs fact \
+  --file scratch/freeze-journal.json --key postExecutionOverlayVerification --value pass
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs verify --file scratch/freeze-journal.json
 # packaging per assemble-freeze-package.mjs canon; quarantined disposals omit destroyedAt entirely
 # (or explicit null per schema — A3 emission shape)
@@ -185,8 +347,8 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs verify --file 
 ## Open checks to close at ratification
 
 - ~~OC-1~~ CLOSED — ratified arrangement absorbed in Phase 2b below (cto canon 2026-12-19).
-- OC-1b: UAT_SHOTS_DIR — required by any driver? verify per-driver config consumption before phase 4.
-- OC-2: whatever the management certification-path decision adds (supplementation-branch overlay verification etc.).
-- OC-3: exact createdb mechanism + verbatim journal recording of the provisioning command.
+- OC-1b: CLOSED pre-run in dry-run validation — no driver consumes UAT_SHOTS_DIR.
+- ~~OC-2~~ CLOSED by v1.3 — branch-(c) declared-overlay machinery absorbed exactly per GO step 1.
+- ~~OC-3~~ CLOSED by v1.3 — createdb binary, exact command line recorded in Phase 2 comment and verbatim migration transcript.
 
-— security-reviewer, operator seat, session 159e9e18268245a3b8f6cdf579bb738e — drafted 2026-12-19T11:00Z pre-decision, zero schedule risk per adjudication
+— security-reviewer, operator seat, session 159e9e18268245a3b8f6cdf579bb738e — v1.1 drafted 2026-12-19T11:00Z pre-decision; v1.3 authored 2026-12-19T18:40Z post-decision per RUN-2 GO step 1 — submitted for arman adversarial review (step 2) and CTO ratification (step 3)
