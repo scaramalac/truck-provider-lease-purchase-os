@@ -3611,3 +3611,11 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-19T13:55:33.000Z; assignment: unknown
+
+## 2026-12-19T14:20:52.795Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-19T13:58:48.000Z; assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-19T13:59:43.000Z; assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-19T13:59:47.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T14:00:41.000Z; assignment: V5 conformance review
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-19T13:59:41.000Z; assignment: Independent wave verification; note stale heavy-green caveat
