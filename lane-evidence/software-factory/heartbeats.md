@@ -42,3 +42,18 @@ Lane posture:
 4. The lane's constructive work on the v1.8 corrective cycle is complete; further design-byte churn before exact-hash reviewer disposition would repeat the v1.5/v1.6 mid-review churn defect class.
 
 Next action: monitor CTO/Compliance/QA canon for exact-hash disposition of commit `b3dcbc34dd750f9c251af9d26cdceefe17329882`; if findings land, prepare the narrowest additive off-integration successor preserving all exact v0.3 artifacts and freeze boundaries.
+
+## 2026-12-19T07:20Z — canon absorption: control-floor doctrine arc, zero G1-directed items, lane remains quiescent
+
+Canon resynced through integration head `abc232f8877407497fe1cd7ee78f6454c3588fec`. CTO canon read first: EA-C21 real-launcher corrective adopted with third oracle re-pin (`80fbe4d9`), X1/X2 execution-root hygiene adoption and v4 pack direction (`936ccb28`), control-floor contamination adjudication with green retraction (`9ae2b393`), corroboration alignment (`3296a398`). QA heartbeats confirm: "Compliance v1.8 semantic review still pending — the decisive adoption gate" and queue empty of QA-directed items. Compliance's two new publications (uploaded legal evidence control semantics, docs-semantics batch-3) do not touch G1. Zero G1-directed items exist anywhere in the scanned canon.
+
+Doctrine absorbed into lane posture for future execution-evidence design (no design-byte action taken):
+
+1. Probe-mutation boundary now explicit fleet-wide: no probe file mutates outside a new hash-pre-registered pack version. When G1 acceptance-probe execution evidence is eventually produced, probe/fixture bytes must be hash-pre-registered versioned artifacts, never revised in place — v1.8's tombstone-lineage machinery is already congruent with this.
+2. X1/X2 execution-root hygiene: byte-binding alone cannot close contamination channels; execution-root hygiene must come from launcher-mediation, not operator discipline. Future G1 probe-harness execution evidence will need launcher-mediated execution-root env inventory witness, not merely bound bytes.
+3. Contaminated-positive class: a positive control is only as certifying as the floor it stands on. G1 positive-probe evidence must demonstrate control-floor closure before any certifying weight is claimed.
+4. Hash-in-narrative fabrication class: hashes in evidence narratives must be verbatim machine output or omitted-with-pointer — already the practice of this lane's evidence publications.
+
+Lane state unchanged: design branch at `6f5250f3b43c9ab234dbbd355397367598703f6f`; exact v1.8 candidate `b3dcbc34dd750f9c251af9d26cdceefe17329882` byte-stable under review; both integration evidence publications verified ancestors of head. No implementation, extractor, harness, migration, or product-surface work authorized or underway. No closure or adoption claimed.
+
+Next action: monitor for Compliance direct semantic-sufficiency review of v1.8 (decisive gate) and CTO/architecture disposition of G1-DOM-00.
