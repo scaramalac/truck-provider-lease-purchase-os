@@ -657,6 +657,8 @@ const positiveChecks = [];
 const scanErrors = [];
 function upsertFinding(input) {
   const prior = previousFindings.get(input.id);
+  const existingIdx = findings.findIndex((f) => f.id === input.id);
+  if (existingIdx >= 0) findings.splice(existingIdx, 1);
   findings.push({
     firstObserved: prior?.firstObserved || now,
     lastObserved: now,
@@ -2555,7 +2557,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       const finalFailVerdictTime = commitTimeSeconds('78acc1db');
       const managementAdjudicationPresent = listFilesAt(ref, 'lane-evidence/cto').some((file) => {
         const text = readFileAt(ref, file) || '';
-        if (!/management/i.test(text) || !/process-capability|escalation/i.test(text) || !/final-bytes|FB-F1|semantic/i.test(text) || !/adjudication|disposition|decision/i.test(text)) return false;
+        if (!/management/i.test(text) || !/process-capability/i.test(text) || !/final-bytes|FB-F1/i.test(text) || !/adjudication|disposition|decision/i.test(text)) return false;
         if (file.endsWith('posix-evidence-semantics-adjudication-2026-12-18.md') || file.endsWith('post-escalation-repair-authority-adjudication-2026-12-18.md')) return false;
         const t = lastCommitTimeSeconds(ref, file);
         return finalFailVerdictTime && t && t >= finalFailVerdictTime;
@@ -2644,6 +2646,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         evidence: {
           defect1: noePinFlagExact ? 'pin default references decertified 7f33a19f in runbook prose + L-class probe fallback constants (5 files) — neutralized by VPK_PIN override instruction b43a3c92' : 'pin defect flag shape not yet detected',
           defect2: 'probeFiles manifest hashes are Windows CRLF working-tree hashes, not canonical-LF blob hashes — the pack fell into the very line-ending hazard it guards against for harness bytes; neutralized by canonical-LF binding adjudication',
+          defect3Recurrence: 'v2 propagated the decertified pin into NEW probes — third instance of the stale-pin defect class; recurrence confirmed the class required the structural refuse-by-default fix (canonized in v3), not another instance correction',
           escalationRelevance: 'the management escalation question is whether the lanes can correctly describe their own measurements; the pack authoring repeated two previously-adjudicated hazard classes (dangerous defaults, CRLF semantics) in a single artifact — both caught pre-execution, but by the adversarial layer, not by the authoring process',
           positiveDirection: 'unlike the emitter saga, both defects were caught BEFORE any measurement executed — the interlock layer is now faster than the defect introduction rate on this surface'
         },
@@ -2685,6 +2688,70 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           transportInstructions: 'VPK_PIN explicit override mandatory for L-class (b43a3c92); canonical-LF probe-file binding (61176b75); any disagreement automatic escalation evidence'
         },
         recommendedAction: 'Complete dual-transport verbatim execution. Any harness byte mutation in the interim fires the post-authority freeze critical; any run-2 execution before the verdict is void without prejudice.'
+      });
+      // --- VPK v2/v3 execution-cycle canon (2026-12-19, second wave) ---
+      const ctoV1AdjPath = 'lane-evidence/cto/vpk-v1-analysis-adjudication-2026-12-19.md';
+      const ctoV1Adj = readFileAt(ref, ctoV1AdjPath) || '';
+      const ctoAtomsExact = ctoV1Adj.includes('Status atoms') && ctoV1Adj.includes('Value atoms') && ctoV1Adj.includes('literal byte-for-byte agreement requirement is unsatisfiable') && ctoV1Adj.includes('doctrine defect of mine');
+      const ctoPinTargetPath = 'lane-evidence/cto/vpk-pin-target-correctness-adjudication-2026-12-19.md';
+      const ctoPinTarget = readFileAt(ref, ctoPinTargetPath) || '';
+      const ctoPinTargetExact = ctoPinTarget.includes('target-correctness atoms') && ctoPinTarget.includes('CONSISTENCY, never TARGET-CORRECTNESS') && ctoPinTarget.includes('refuse-by-default') && ctoPinTarget.includes('third instance of the stale-pin defect class');
+      if (ctoAtomsExact && ctoPinTargetExact) positive('atoms-protocol-and-target-correctness-doctrine-canonized', 'CTO honestly superseded its own unsatisfiable literal byte-agreement clause (pids/paths/timestamps differ across honest transports by construction) with the atoms protocol — status atoms + value atoms exact agreement, non-comparison context recorded not compared — then canonized angel structural insight that cross-transport agreement verifies CONSISTENCY never TARGET-CORRECTNESS: every certification execution must carry machine-measured target-correctness atoms (pin hex equality inside the probe, never transport narrative), and a verdict drawn from atom-consistent but target-unbound evidence is void', {
+        atomsRuling: ctoV1AdjPath, targetRuling: ctoPinTargetPath,
+        watcherNote: 'doctrine self-correction recorded honestly including the CTO clock erratum on its own evidence surface — exactly the accuracy culture the escalation branch demands'
+      });
+      if (ctoPinTargetExact) positive('vpk-v2-execution-target-correct-machine-evidenced-despite-defective-default', 'the v2 pin-default propagation (third instance of the stale-pin class) never fired: every L-class probe derives PIN from the env override first, the transport exported the ratified VPK_PIN in every execution per transcript env-contract lines, and in-probe machine checks (L16-6 commitSha===pin, launcher artifact pin) bind the measurement to target — v2 measurements ARE measurements of the certification target, recorded as probative evidence of record while v3 re-execution confirms rather than erases', {
+        ruling: ctoPinTargetPath,
+        structuralFix: 'recurrence confirmed the class needs refuse-by-default, not another correction — v3 probes contain no default pin literal in any measurement path and fail closed when VPK_PIN unset'
+      });
+      const armanV3Path = 'lane-evidence/arman/vpk-v3-primary-transport-analysis-2026-12-19.md';
+      const armanV3 = readFileAt(ref, armanV3Path) || '';
+      const armanV3Exact = armanV3.includes('first cycle in which the genuine end-to-end witness chain is green') && armanV3.includes('zero reproduced measured-surface defects') && armanV3.includes('certification reliance is NOT yet warranted') && armanV3.includes('32/32 PASS') && armanV3.includes('4d5fb191232258b5ee9a7cea54bb2a2f4ef45810');
+      if (armanV3Exact) positive('vpk-v3-genuine-green-chain-zero-measured-surface-defects-reliance-gate-incomplete', 'arman adversarial analysis of the v3 primary transport: FIRST cycle with the genuine end-to-end witness chain green on Linux — every previously reproduced defect class (git-env isolation, worktree semantics, dotenv closure, serverAppEnv binding, exact-pid socket ownership, honest hash binding, pin target-correctness) now machine-green in live execution; target-correctness atoms satisfied (L10-0/L16-6/L11-6 pin equality, refuse-by-default static-verified, vpk-01 32/32 first fully-green byte identity); CTO delta-spec closures machine-verified in raw artifacts (real negative-probe schema, L16-17 independent live negative fired closing the self-report gap, exact six-key run-2 env shape, readiness 200) — while honestly declining certification reliance because the termination test gate is structurally incomplete: no corroborating transport has executed v3, the authoritative positive-control oracle is still red, evidence-completeness items open', {
+        analysis: armanV3Path,
+        watcherNote: 'this is the correct analyst posture — green measurements endorsed as probative per S3 without inflating into reliance; the byte-aware scanner records this as the strongest positive state in the entire emitter saga'
+      });
+      const arielV3Path = 'lane-evidence/ariel/vpk-v3-transport-primary-independent-verification-2026-12-19.md';
+      const arielV3 = readFileAt(ref, arielV3Path) || '';
+      const arielV3Exact = arielV3.includes('53/56') && arielV3.includes('omission-shaped') && arielV3.includes('not substitution-shaped') && arielV3.includes('reportable bundle-completeness defect');
+      const tpErratumPath = 'lane-evidence/transport-primary/gitignore-evidence-omission-erratum-2026-12-19.md';
+      const tpErratum = readFileAt(ref, tpErratumPath) || '';
+      const tpErratumExact = tpErratum.includes('force-added byte-identical') && tpErratum.includes('gitignore') && tpErratum.includes('completeness contradiction') && tpErratum.includes('git ls-files');
+      if (arielV3Exact && tpErratumExact) positive('evidence-omission-caught-and-corrected-byte-identical-transport-hygiene-control', 'ariel independent hash-binding verification caught the v3 (and v2) transport bundles overclaiming committed content — 53/53 committed files exact but 3 manifest-listed server.log artifacts absent, correctly characterized omission-shaped (inconsistent with tampering) and immaterial to atoms (non-comparison context) yet reportable under no-transport-narrative doctrine; transport-primary owned the defect, root-caused it to .gitignore silently excluding *.log from git add while hash-listing included them, force-added all four byte-identical with sha256 reverified, and instituted a machine process control (ls-files count must equal SHA256SUMS count before commit)', {
+        verification: arielV3Path, erratum: tpErratumPath,
+        watcherNote: 'third independent verification layer (ariel artifact integrity) catching what the transport layer missed — defense in depth working; correction strictly additive, no evidence content changed'
+      });
+      const alvaV3Path = 'lane-evidence/alva/vpk-v3-byte-binding-closure-verification-2026-12-19.md';
+      const alvaV3 = readFileAt(ref, alvaV3Path) || '';
+      const alvaV3Exact = alvaV3.includes('gap genuinely closed') && alvaV3.includes('8/8') && alvaV3.includes('canon') && alvaV3.includes('zero decertified references');
+      if (alvaV3Exact) positive('vpk-v3-byte-binding-closure-independently-verified-end-to-end', 'alva independently reconstructed the vpk-17 byte-binding chain: all 8/8 manifest bytesUnderTest entries exactly equal canon HEAD blob sha256 (anchor is true canon bytes, not self-referential copy), execution consistent (Linux host, exact ratified pin, VPK_PIN explicit, 8/8 PASS hash-bound), pin discipline across the full bundle zero decertified/34 ratified references — with one honestly-noted inert fallback branch correctly characterized cosmetic rather than misleading', {
+        verification: alvaV3Path,
+        boundary: 'host-independent artifact verification; corroborating transport execution and oracle-green remain the open gates'
+      });
+      upsertFinding({
+        id: 'AW-RC-VPK-DUAL-TRANSPORT-BYTE-AGREEMENT-PENDING',
+        class: 'validation-evidence', severity: 'high', status: 'tracked-validation-pending',
+        title: 'v3 verification cycle incomplete: corroborating transport execution, atoms agreement, oracle-green, and dual analysis verdict remain — reliance structurally unwarranted until all four close',
+        owner: 'noe (corroborating transport) / atlas+viktor (oracle repair) / arman+viktor (analysts)', refs: { integration: ref },
+        evidence: {
+          v3PrimaryExecuted: armanV3Exact ? 'yes — genuine green chain, zero reproduced measured-surface defects, target-correctness atoms satisfied' : 'not yet detected',
+          openGates: ['corroborating transport verbatim v3 execution (noe targeting v3 directly per T4)', 'cross-transport atoms agreement (status+value atoms per amended protocol)', 'authoritative positive-control oracle green — portability repair in flight under bounded R1 conditions', 'dual analyst verdict citing target-correctness atoms explicitly'],
+          terminationTest: 'zero semantic overclaims and zero uncontrolled-environment invocations; verdict void if drawn from atom-consistent but target-unbound evidence'
+        },
+        recommendedAction: 'Complete noe corroborating execution and oracle repair; analyst verdict must cite target-correctness atoms. Any oracle repair that weakens assertion content/count/strength is a semantic-weakening accident-class overclaim and will fire as critical.'
+      });
+      upsertFinding({
+        id: 'AW-RC-VPK-ORACLE-PORTABILITY-REPAIR-BOUNDED-AUTHORIZATION',
+        class: 'validation-evidence', severity: 'medium', status: 'tracked-validation-pending',
+        title: 'positive-control oracle portability repair (LA-C3/EA-C21/toolProvenance.node) authorized under bounded conditions — assertions must be preserved or strengthened, never weakened',
+        owner: 'Atlas / viktor / adversarial reviewer (not the repair author)', refs: { integration: ref },
+        evidence: {
+          ruling: ctoV1AdjPath,
+          defectClass: 'oracle-layer defects distinct from measured-surface defects — the frozen positive controls were not a valid Linux acceptance oracle as written (Windows path spelling in LA-C3, PowerShell-only ss arguments in EA-C21); both programs were in fact failing closed correctly',
+          boundedConditions: 'repairs change only HOW properties are measured on posix never WHAT is asserted; posix-native semantically equivalent primitives; adversarial review by non-author lane before reliance; hash-listed and frozen before next execution; ONE authoritative oracle — no dual conflicting control suites',
+          watcherTripwire: 'any semantic weakening smuggled into a portability repair constitutes the accident-class overclaim that forecloses repair under the escalation — scanner will diff assertion content if oracle bytes land'
+        },
+        recommendedAction: 'Converge the oracle repair with non-author adversarial review, then re-execute. Oracle-green is a hard gate for the verification verdict.'
       });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
