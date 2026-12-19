@@ -1,14 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-19T22:10:58.302Z)
+# SWARM BOT early warnings — current (2026-12-19T22:16:22.805Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **7**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **7**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-19T21:49:15.000Z |
-| critical | noe | dead | 3h 49m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-19T21:50:54.000Z |
-| warning | pluto | idle | 1h 14m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| critical | transport-primary | dead | 13h 31m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| critical | noe | dead | 3h 54m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pluto | idle | 1h 19m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| critical | transport-primary | dead | 13h 36m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-19T21:54:38.000Z |
 
 ## Freeze-window warnings
 - **critical** cf8f85c landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(cto)+scan: UH-008 precision repair — canonical freeze-journal input binding ruled outside scratch-fallback prohibition, class-wide, self-test non-vacuous
