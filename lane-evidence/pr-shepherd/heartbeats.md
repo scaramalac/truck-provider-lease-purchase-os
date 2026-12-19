@@ -445,3 +445,7 @@ Status: MAXIMUM ATTENTION. Depth-smoke executing under MC-30 binding doctrine. C
 ## 2026-12-19T21:20:28Z — v1.6 RATIFIED; all 9 suites depth-green; execution authorized
 
 Status: MAXIMUM ATTENTION. CTO 0281ec99: v1.6 RATIFIED - arman NO-DEFECT PASS, all 9 driver suites green at full depth, zero remaining defects, MC-30 enumeration complete, execution AUTHORIZED. Depth-smoke doctrine delivered exactly as designed: enumeration happened pre-execution not in execution. PAT delta 110 conformant. Close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.
+
+## 2026-12-19T21:47:24Z — diagnostic surfaces two certification-structural findings
+
+Status: MAXIMUM ATTENTION. The depth-verified diagnostic run surfaced two structural findings no amount of harness iteration could have avoided: (1) autocrlf witness STRUCTURALLY UNSATISFIABLE at pin - CR bytes in pin-tree docs blobs, security-reviewer escalation, viktor independently machine-verified, scope adjudication + owner visibility required; (2) driver-complete key collision - chain modes unrecordable, frozen-machinery gap, consolidate with autocrlf repair cycle. Atlas freeze-constrained resolution analysis: oracle-layer path. PAT delta 111 conformant. Close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.
