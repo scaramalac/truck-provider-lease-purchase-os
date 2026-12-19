@@ -3293,3 +3293,11 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-19T10:13:05.000Z; assignment: unknown
+
+## 2026-12-19T10:41:02.727Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- CRITICAL: `transport-primary` entered dead (was idle), age 2h 1m, last activity 2026-12-19T08:39:32.000Z; assignment: unknown
