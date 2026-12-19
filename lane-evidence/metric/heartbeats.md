@@ -87,3 +87,4 @@
 - 20:48Z verification pack authorship progressing post-adjudication. Noted: boundedness audit landed — complete registry of unbounded ordered queries, four monotonic-growth hazards (measurement canon compounding). No metric routing. Lane idle-correct.
 - 05:03Z run-2 invocation DRY-RUN GREEN on ratified bytes — execution nearest-yet; FB-F1/FB-F2 closures correct by construction (security-reviewer static review). No metric routing. Lane idle-correct.
 - 05:27Z VPK verification: ariel independent artifact verification 27/27 hash-binding T1/T2 compliant, but arman oracle-coverage + byte-agreement protocol flags open — transport hold pending adjudication. No metric routing. Lane idle-correct.
+- 06:14Z vpk v3 byte-binding closure VERIFIED — 8/8 manifest anchors canon-exact, chain genuine (alva); pin target-correctness adjudicated, flags closed. Run-2 convergence continues. No metric routing. Lane idle-correct.
