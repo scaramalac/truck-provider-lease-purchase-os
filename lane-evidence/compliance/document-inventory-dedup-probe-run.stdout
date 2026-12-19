@@ -1,0 +1,21 @@
+document-inventory-dedup-review-probe
+commit=7b67aa2b4d779e336545b532a2d3b19f170ee9cf
+PASS reviewed commit identity exact
+PASS commit changed exact path set (md + csv + artifact)
+PASS commit touched no controlled product/legal implementation surface
+PASS exactly 24 rows remain in col6==col7 residual queue
+PASS residual queue membership exact
+PASS P11-001 deduped (col6 != col7)
+PASS inventory exactly 49 entries uniform keys
+PASS inventory has 21 uniform keys including source_path
+PASS artifact key list omits source_path (incomplete field surface)
+PASS validator writes only build/legal-validation.json not the manifest
+PASS exactly one inventory row
+PASS row contains the false "which together produce" phrasing
+PASS row evidence cell names purpose/dependency test coverage
+PASS purpose test title exists but assertions lack any purpose field check
+PASS dependency test title exists but body checks only resolved dependencies
+PASS generator line 414 constructs path; line 416 is the parse
+PASS artifact cites 414/464 not the parse line 416
+PASS row unchanged at integration head
+summary: 18/18 PASS
