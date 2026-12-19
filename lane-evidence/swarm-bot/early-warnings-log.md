@@ -3585,3 +3585,11 @@
 - WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-19T13:33:23.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-19T13:32:55.000Z; assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-19T13:32:35.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-19T13:58:52.776Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-19T13:34:29.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-19T13:36:23.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T13:37:13.000Z; assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
