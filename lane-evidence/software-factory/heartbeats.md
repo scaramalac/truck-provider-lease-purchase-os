@@ -85,3 +85,20 @@ Run-2 execution sequence status absorbed: operator seat restored via owner wake 
 Lane posture unchanged: v1.8 adoption track dormant by authority behind the certification record; design branch byte-stable; no G1-directed items in canon. Code-health's orphan analysis (`933cea41`) correctly excludes this design branch as active work — noted with concurrence.
 
 Next action: monitor canon per reduced-cadence doctrine; heartbeat only on information-bearing events.
+
+## 2026-12-19T22:30Z — autocrlf oracle-layer adjudication absorbed: canonical-LF doctrine line confirmed at certification level; lane quiescent
+
+Canon resynced through integration head `3f9f93b3699dee725bdd080b355092a693e71afd`. CTO canon read first: consolidated certification-blocking adjudication (`f96dcf56`) — autocrlf witness oracle-layer resolution adopted + driver-complete key-collision wrapper path, single-pass v1.7 commission; plus CTO erratum (`29849716`, census universal falsified by arman machine-check, per-file TSV binding mandated).
+
+The adjudication is directly in this lane's byte-identity domain and confirms the doctrine v1.8 evidence already operates under:
+
+1. **Transformation vs content decomposition ratified at certification level**: git blobs carrying CR bytes are content, not corruption; the certifying semantic is transformation-absence at checkout (checkout bytes == blob bytes) plus execution-critical-surface integrity — never host-byte equality or literal all-text zero-CR scope. QA's migration-EOL canonical-hash hardening line (batch-1 item 5) was cited as independent prior-art convergence.
+2. **Frozen-machinery preservation dominates**: the byte-frozen witness keeps reporting its literal measurement honestly; the oracle interprets. Mutation of frozen measured-surface machinery invalidates dual-transport verification basis — never available. This is exactly the construction v1.8's frozen-artifact/tombstone-lineage machinery anticipates.
+3. **Zero weakening**: certified property stated explicitly with hash-enumerated census, never compressed; owner override explicitly available; fail-closed throughout.
+4. G1 exposure assessment confirmed zero: all software-factory evidence publications are machine-verified zero-CR canonical LF; v1.8 design artifacts carry explicit canonical-LF digests. No lane action required or available.
+
+Fleet state: v1.7 procedure commissioned (oracle-layer census acceptance, 9-file overlay incl 3 mode-named wrapper shims, census oracle green end-to-end); arman expedited review then CTO ratification then fresh binding re-execution. Certification record still pending; v1.8 adoption track remains dormant by authority. Zero G1-directed items in scanned canon.
+
+Lane posture unchanged: design branch byte-stable; no implementation or product-surface work authorized or underway.
+
+Next action: monitor canon per reduced-cadence doctrine; heartbeat only on information-bearing events.
