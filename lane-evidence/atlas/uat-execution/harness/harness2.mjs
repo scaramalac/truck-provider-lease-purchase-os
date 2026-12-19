@@ -236,6 +236,99 @@ export function measureEnvironment(extra = {}) {
   };
 }
 
+// ---------- certified-unit overlay measurement (branch-(c) owner decision 2026-12-19) ----------
+// The certified unit is pin tree + hash-bound declared overlay. The declaration's proper home is
+// the freeze journal's hash-chained declaredOverlayManifest fact — never an env var (operator-
+// mutable). This measurement independently recomputes porcelain state and file bytes: it measures
+// reality against the declaration; it never trusts the declaration.
+// Fail-closed everywhere: absent journal => null (legacy literal-clean semantics apply); present
+// journal with absent/malformed manifest => verified:false with reason (never default-permissive).
+export function measureCertifiedUnitOverlay() {
+  const journalPath = path.join(REPO_ROOT, 'scratch', 'freeze-journal.json');
+  if (!fs.existsSync(journalPath)) return null;
+  const out = {
+    journalPath,
+    present: true,
+    verified: false,
+    membershipExact: false,
+    hashesExact: false,
+    declaredCount: 0,
+    measuredNonScratchCount: 0,
+    scratchEntriesExcluded: 0,
+    membershipMissing: [],
+    membershipExtra: [],
+    hashMismatches: [],
+    reason: '',
+  };
+  let manifest = null;
+  try {
+    const journal = JSON.parse(fs.readFileSync(journalPath, 'utf8'));
+    const entries = Array.isArray(journal.entries) ? journal.entries : [];
+    const manifestEntries = entries.filter(e => e && e.key === 'declaredOverlayManifest');
+    if (manifestEntries.length === 0) {
+      out.reason = 'journal present but declaredOverlayManifest fact absent — no certified-unit declaration exists to measure against';
+      return out;
+    }
+    // most recent declaration is the current one; the hash chain makes every entry immutable,
+    // and post-execution oracle comparison consumes this same journal.
+    manifest = manifestEntries[manifestEntries.length - 1].value;
+    if (!Array.isArray(manifest) || manifest.length === 0
+        || !manifest.every(m => m && typeof m.path === 'string' && typeof m.sha256 === 'string' && /^[0-9a-f]{64}$/.test(m.sha256))) {
+      out.reason = 'declaredOverlayManifest malformed — fail-closed';
+      return out;
+    }
+  } catch (e) {
+    out.reason = 'journal unreadable/unparseable: ' + String(e && e.message || e).slice(0, 120) + ' — fail-closed';
+    return out;
+  }
+  out.declaredCount = manifest.length;
+  // full untracked enumeration: -uall expands untracked directories (default porcelain collapses
+  // them — a directory of hostile content would read as one entry).
+  let porcelain = '';
+  try {
+    porcelain = execSync('git -C ' + JSON.stringify(REPO_ROOT) + ' status --porcelain --untracked-files=all').toString();
+  } catch (e) {
+    out.reason = 'git status enumeration failed: ' + String(e && e.message || e).slice(0, 120) + ' — fail-closed';
+    return out;
+  }
+  const measured = [];
+  for (const line of porcelain.split('\n')) {
+    if (!line.trim()) continue;
+    let p = line.slice(3);
+    const arrow = p.indexOf(' -> ');
+    if (arrow !== -1) p = p.slice(arrow + 4);
+    p = p.trim();
+    if (p.startsWith('"') && p.endsWith('"')) p = p.slice(1, -1);
+    if (!p) continue;
+    if (p === 'scratch' || p.startsWith('scratch/')) { out.scratchEntriesExcluded++; continue; }
+    measured.push(p);
+  }
+  out.measuredNonScratchCount = measured.length;
+  const declaredPaths = manifest.map(m => m.path).sort();
+  const measuredSorted = [...measured].sort();
+  out.membershipMissing = declaredPaths.filter(p => !measuredSorted.includes(p));
+  out.membershipExtra = measuredSorted.filter(p => !declaredPaths.includes(p));
+  out.membershipExact = out.membershipMissing.length === 0 && out.membershipExtra.length === 0;
+  // per-file content verification — byte-exact hashing, independent of git's view
+  let allHash = true;
+  for (const m of manifest) {
+    let actual = '';
+    try {
+      actual = crypto.createHash('sha256').update(fs.readFileSync(path.join(REPO_ROOT, m.path))).digest('hex');
+    } catch (e) {
+      actual = 'UNREADABLE:' + String(e && e.message || e).slice(0, 60);
+    }
+    if (actual !== m.sha256) {
+      allHash = false;
+      out.hashMismatches.push({ path: m.path, declared: m.sha256, measured: actual });
+    }
+  }
+  out.hashesExact = allHash;
+  out.verified = out.membershipExact && out.hashesExact;
+  if (!out.verified) out.reason = 'certified-unit mismatch — membership or content divergence from the declared overlay';
+  return out;
+}
+
 // ---------- beginUatRun: the ONLY canonical driver entrypoint (blueprint section 2 item 5 / section 3) ----------
 // ARMAN-CI-CN-1: rc-database-name validation is compositional, never shape-only.
 // Two admitted forms, each validated for what it claims:
@@ -293,7 +386,18 @@ export async function beginUatRun({ name, mutating, mode = '' }) {
   if (mutating) {
     if (!c.rcSha) failures.push('UAT_RC_SHA is required for mutating runs');
     else if (c.rcSha !== env.commit) failures.push(`UAT_RC_SHA ${c.rcSha} != HEAD ${env.commit}`);
-    if (env.treeState !== 'clean') failures.push('working tree is not clean - RC evidence requires exact committed state');
+    // branch-(c) certified-unit semantics: when a freeze journal carries a declared overlay,
+    // the overlay-verification result is the ONLY cleanliness criterion (a literally clean tree
+    // would mean the certified unit is absent). Absent a declaration, legacy literal-clean applies.
+    // env.treeState stays literal in the evidence record — it never claims the tree is clean when
+    // it carries the certified composition; certifiedUnitOverlay carries the oracle result.
+    const cuo = measureCertifiedUnitOverlay();
+    if (cuo) {
+      facts.certifiedUnitOverlay = cuo;
+      if (!cuo.verified) failures.push('certified-unit overlay verification failed: ' + (cuo.reason || 'unverified') + ` (membershipExact=${cuo.membershipExact} hashesExact=${cuo.hashesExact} missing=${cuo.membershipMissing.length} extra=${cuo.membershipExtra.length} hashMismatches=${cuo.hashMismatches.length})`);
+    } else if (env.treeState !== 'clean') {
+      failures.push('working tree is not clean - RC evidence requires exact committed state');
+    }
     if (!env.buildId) failures.push('.next/BUILD_ID missing - no build provenance');
     const dbNameError = validateRcDbName(c.dbName, c.rcSha, process.env.UAT_RUN_ID || '');
     if (dbNameError) failures.push(dbNameError);
