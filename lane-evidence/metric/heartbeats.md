@@ -96,3 +96,4 @@
 - 08:33Z decision input COMPLETE — certification decision executable; angel verified all four corrective-loop items addressed; v4.1-r1 oracle-inversion caught pre-execution. Awaiting management decision. No metric routing. Lane idle-correct.
 - 08:57Z v4.1 primary verification PASS — V41-F1/F2/O1 closed in canon bytes, race genuinely exercised (alva); all probes green. Decisions pending. No metric routing. Lane idle-correct.
 - 09:20Z arman zero-defect close — decision pending, fleet in quiet holding window. No metric routing. Lane idle-correct.
+- 09:43Z ALL verification complete — owner decisions sole gate; run-2 env resolution sequencing ambient-only zero-dotenv documented. No metric routing. Lane idle-correct.
