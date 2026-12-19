@@ -353,3 +353,7 @@ Status: active high watch. CTO 3a0edd57: run-1 ci-gate exact-object scanner exce
 ## 2026-12-19T12:06:10Z — phantom recurrence disclosed; ledger accepted as decision-input
 
 Status: active high watch. Ariel disclosed detector phantom recurrence with exact facts and correctives - the recurrence test fired as designed. CTO 18a22d32: recurrence ledger accepted in full, five-row count correct, detection-symmetry endorsed AGAINST operator interest, precision-defect ledger confirmed decision-input status. The phantom anomaly is now machine-tracked negative evidence feeding the management decision rather than a trusted-away unknown. PAT delta 87 conformant. Owner decisions sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-19T12:29:39Z — phantom mechanism converged: splice candidate, test armed
+
+Status: active high watch. CTO 2c39af7a: phantom-recurrence recombination mechanism candidate - both source strings machine-verified present in canon, semantic novelty not required. Arman forensic analysis: content-specificity residue + pre-registered discriminating test armed. PAT delta 88: forensics converged on splice candidate. Devin-coach flash 27: shared-host visibility hazard + detector git-object binding rule canonized. The phantom anomaly is transitioning from unexplained to mechanically explained with a discriminating test pre-registered - never post-fitted. Owner decisions sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
