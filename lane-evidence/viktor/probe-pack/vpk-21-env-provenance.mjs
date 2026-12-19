@@ -37,13 +37,17 @@ try {
   port = Number(u.port) || (u.protocol === 'postgresql:' || u.protocol === 'postgres:' ? 5432 : 1);
 } catch { /* unparseable — witness records defaults */ }
 
-const reachable = await new Promise((resolve) => {
-  const s = net.connect({ host, port, timeout: 2000 });
-  const done = (v) => { try { s.destroy(); } catch { /* */ } resolve(v); };
-  s.on('connect', () => done(true));
-  s.on('timeout', () => done(false));
-  s.on('error', () => done(false));
-});
+// V41-O4 repair: hard watchdog — a blackhole override must not hang the witness.
+const reachable = await Promise.race([
+  new Promise((resolve) => {
+    const s = net.connect({ host, port, timeout: 2000 });
+    const done = (v) => { try { s.destroy(); } catch { /* */ } resolve(v); };
+    s.on('connect', () => done(true));
+    s.on('timeout', () => done(false));
+    s.on('error', () => done(false));
+  }),
+  new Promise((resolve) => setTimeout(() => resolve(false), 5000)),
+]);
 console.log(`VPK-21-5 db-reachability witness: ${dbUrl.startsWith('postgres') ? 'parseable' : 'unparseable'} host=${host} port=${port} reachable=${reachable}`);
 check('VPK-21-5 db-reachability witness recorded (boolean, either value honest)',
   typeof reachable === 'boolean', `reachable=${reachable}`);

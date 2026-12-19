@@ -108,15 +108,15 @@
     },
     {
       "file": "vpk-19-controls-durable.mjs",
-      "sha256": "2defad8e5342cb98b72d4dfed40e2a7f74ba0e9852467ddfdb49153b3f9172aa"
+      "sha256": "2482e7b50d6312b4bc809001e093d2027660f7441c41df22989950a57f056faf"
     },
     {
       "file": "vpk-20-atomic-race.mjs",
-      "sha256": "35eccca2ba92bcb1fcd9be09ba0d5c6814b7de5739265ac5159322f8ff272380"
+      "sha256": "e50b7ead2feb80fda68e553322389c1184cc565e9a29b5063cc73564206ab2dc"
     },
     {
       "file": "vpk-21-env-provenance.mjs",
-      "sha256": "702a29090c3511b95376508d772dc2f31ecd8d18ccba96aa70434f9fb10530d0"
+      "sha256": "c96957dff7ede0622b06e43f13f7745593c6ab7a08c1a993ae5cc62214280c2e"
     }
   ],
   "executionContract": {
@@ -125,5 +125,5 @@
     "environment": "see RUNBOOK.md \u00e2\u20ac\u201d each probe declares its required env contract and refuses honestly (INCONCLUSIVE) when unmet rather than fabricating"
   },
   "verdictRule": "Any critical negative probe producing green-shaped evidence is FAIL for the entire final bytes set. No partial certification PASS. Honest-inconclusive for any test that cannot execute mechanically.",
-  "revision": "v4.1 \u2014 CTO vpk-v4-scope-adjudication standing items: vpk-19 durable control floor (mandatory VPK_ARTIFACT_DIR + full artifact harvest), vpk-20 atomic race-injector (D-D), vpk-21 env provenance + db-reachability witness (D-H.3)"
+  "revision": "v4.1-r1 \u2014 arman V41 adversarial design review repairs: vpk-20 oracle inversion fixed (both never-overwrite refusal layers recognized + refusal-layer atom + raceWindowEntered machine-evidence, precheck-only = INCONCLUSIVE no race credit), structural VPK_ARTIFACT_DIR refusal, scrubbed child env; vpk-19 typed durability floor (server log + launcher attestation + emitted artifact classes) + recursive harvest; vpk-21 db-witness 5s watchdog"
 }

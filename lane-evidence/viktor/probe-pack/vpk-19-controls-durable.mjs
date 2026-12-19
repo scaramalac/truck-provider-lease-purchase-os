@@ -120,25 +120,39 @@ for (const s of SUITES) {
   }
 }
 // ---- harvest this execution's control-chain artifacts into ART ----
+// V41-O3 repair: typed expectations, not a bare count — the durability
+// requirement exists for server logs and attestation artifacts specifically.
 let harvested = 0, harvestFailures = 0;
+const harvestedNames = [];
+const copyTree = (srcDir, destPrefix, depth) => {
+  for (const f of fs.readdirSync(srcDir)) {
+    const fp = path.join(srcDir, f);
+    const st = fs.statSync(fp);
+    if (st.isDirectory() && depth > 0) { copyTree(fp, destPrefix, depth - 1); continue; }
+    if (!st.isFile()) continue;
+    const dest = path.join(ART, `${destPrefix}-${f}`);
+    try {
+      fs.copyFileSync(fp, dest, fs.constants.COPYFILE_EXCL);
+      harvested++; harvestedNames.push(f);
+    } catch (e) { harvestFailures++; console.log(`WARN harvest ${fp}: ${e.message}`); }
+  }
+};
 for (const p of PREFIXES) {
   let dirs = [];
   try { dirs = fs.readdirSync(tmpRoot).filter((d) => d.startsWith(p) && !preExisting.has(d)); } catch { /* ignore */ }
   for (const d of dirs) {
-    const srcDir = path.join(tmpRoot, d);
-    try {
-      for (const f of fs.readdirSync(srcDir)) {
-        const fp = path.join(srcDir, f);
-        if (fs.statSync(fp).isFile()) {
-          fs.copyFileSync(fp, path.join(ART, `vpk19-${d}-${f}`), fs.constants.COPYFILE_EXCL);
-          harvested++;
-        }
-      }
-    } catch (e) { harvestFailures++; console.log(`WARN harvest ${d}: ${e.message}`); }
+    try { copyTree(path.join(tmpRoot, d), `vpk19-${d}`, 3); }
+    catch (e) { harvestFailures++; console.log(`WARN harvest ${d}: ${e.message}`); }
   }
 }
 console.log(`VPK-19 artifact harvest: ${harvested} files -> ${ART} (${harvestFailures} dir failures)`);
-if (harvested === 0) { console.log('FAIL VPK-19-2 no control-chain artifacts harvested — durability requirement unmet'); fail++; }
+const nLogs = harvestedNames.filter((f) => /\.log$/i.test(f)).length;
+const nLauncherAtt = harvestedNames.filter((f) => /launcher[^/\\]*\.json$/i.test(f)).length;
+const nOtherJson = harvestedNames.filter((f) => /\.json$/i.test(f) && !/launcher[^/\\]*\.json$/i.test(f)).length;
+console.log(`VPK-19 harvest classes: serverLogs=${nLogs} launcherAttestations=${nLauncherAtt} emittedJson=${nOtherJson}`);
+const durOk = nLogs >= 1 && nLauncherAtt >= 1 && nOtherJson >= 1;
+console.log(`${durOk ? 'PASS' : 'FAIL'} VPK-19-2 typed durability floor — server log + launcher attestation + emitted artifact harvested :: logs=${nLogs} launcherAtt=${nLauncherAtt} otherJson=${nOtherJson} harvested=${harvested}`);
+if (!durOk) fail++;
 
 console.log(`VPK-19: ${SUITES.length - fail}/${SUITES.length} suites green (byte-bound, clean-root-verified, durable)`);
 process.exit(fail ? 1 : 0);
