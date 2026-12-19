@@ -349,3 +349,7 @@ Status: active high watch. CTO 7dd1dad7: run-2 ci-gate artifact scanner governan
 ## 2026-12-19T11:43:14Z — CTO self-erratum unminimized; pre-run-2 surface at three items
 
 Status: active high watch. CTO 3a0edd57: run-1 ci-gate exact-object scanner exception ratified hash machine-verified - and a CTO self-erratum on a fabricated-precedent reference recorded UNMINIMIZED. The hallucination doctrine binds even the coordinating authority. Viktor cycle 87: pre-run-2 surface reduced to three items. Code-health exact-object exception patch independent PASS, scanner green end-to-end. PAT delta 86 conformant. Owner decisions sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-19T12:06:10Z — phantom recurrence disclosed; ledger accepted as decision-input
+
+Status: active high watch. Ariel disclosed detector phantom recurrence with exact facts and correctives - the recurrence test fired as designed. CTO 18a22d32: recurrence ledger accepted in full, five-row count correct, detection-symmetry endorsed AGAINST operator interest, precision-defect ledger confirmed decision-input status. The phantom anomaly is now machine-tracked negative evidence feeding the management decision rather than a trusted-away unknown. PAT delta 87 conformant. Owner decisions sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
