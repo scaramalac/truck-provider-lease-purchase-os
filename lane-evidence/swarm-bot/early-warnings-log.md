@@ -4005,3 +4005,14 @@
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-19T18:08:52.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-19T18:08:44.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T18:35:07.193Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-19T18:14:29.000Z; assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-19T18:14:47.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-19T18:13:45.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-19T18:15:03.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-19T18:14:55.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first

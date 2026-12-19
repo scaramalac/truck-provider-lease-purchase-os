@@ -1,14 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-19T18:29:26.376Z)
+# SWARM BOT early warnings — current (2026-12-19T18:35:07.193Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **3**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **3**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-19T18:09:03.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-19T18:08:29.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-19T18:08:52.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-19T18:08:44.000Z |
-| critical | transport-primary | dead | 9h 49m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-19T18:14:29.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-19T18:14:47.000Z |
+| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-19T18:13:45.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-19T18:15:03.000Z |
+| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-19T18:14:55.000Z |
+| critical | transport-primary | dead | 9h 55m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 9e6149d landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair real sandbox adapter row dedup
