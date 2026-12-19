@@ -306,3 +306,4 @@ Committing and pushing.
 - 2026-12-19T15:29:53Z — P11-017 signature-field-mapping verification complete: CORROBORATED/PASS, clean at row+artifact level. Probe 25/25, vitest 31/31, typecheck PASS. P11-018 writer delta landed, queued next.
 - 2026-12-19T15:56:39Z — P11-018 signing-wizard verification complete: SUBSTANTIALLY CORROBORATED with coverage-overstatement defect (hidden internal-only rows — zero negative visibility assertions exist). Probe 23/23, vitest 31/31.
 - 2026-12-19T16:22:39Z — P11-019 command-center verification complete: CORROBORATED/PASS, full per-atom coverage enumeration verified (post-P11-018 discipline). Probe 24/24, vitest 31/31. P11-020 landed, queued next.
+- 2026-12-19T16:46:11Z — P11-020 contractor-profile verification complete: CORROBORATED/PASS. Internal-only hiding coverage confirmed real in legal-workflows.spec.ts — P11-018 defect narrowed to file-misattribution of genuine coverage. Probe 19/19, vitest 31/31.
