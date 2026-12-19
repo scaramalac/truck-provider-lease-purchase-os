@@ -131,3 +131,4 @@
 - 22:06Z consolidated repair awaited — migrations 244/244 CR-clean machine-verified, key collision independently verified. No metric routing. Lane idle-correct.
 - 22:29Z consolidated adjudication landed — procedure v1.7 census oracle green end-to-end (CRITICAL=0 ROWS=17 EQUALITY=pass), 9/9 overlay pins verified. No metric routing. Lane idle-correct.
 - 22:51Z v1.7 ratified NO-DEFECT — binding re-execution authorized; overlay pins pre-verified 9/9 canon-exact zero-CR, frozen surface byte-stable across repair cycle. No metric routing. Lane idle-correct.
+- 23:12Z binding execution IN FLIGHT — first certifiably-possible run executing. No metric routing. Lane idle-correct.

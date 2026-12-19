@@ -4359,3 +4359,24 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T23:15:58.317Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-19T22:55:23.000Z; assignment: unknown
+
+## 2026-12-19T23:21:12.418Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-19T23:00:31.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-19T23:00:01.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-19T23:26:48.444Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-19T23:06:34.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-19T23:05:17.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T23:32:08.126Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T23:12:08.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
