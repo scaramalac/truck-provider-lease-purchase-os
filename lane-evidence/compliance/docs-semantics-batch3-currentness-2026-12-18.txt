@@ -1,0 +1,77 @@
+# Compliance docs-semantics batch-3 canon-review currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: 57afabf0ced916236658e1342cb9b9fa40d7b60d
+## reviewed commit identity 490192a3
+  $ git show -s --format=%H%n%P%n%s 490192a33dbd97faee203ec9ba27730a06d85a0e
+490192a33dbd97faee203ec9ba27730a06d85a0e
+a299ce20baf9b9ae8c0bdc18436f6995ab54f10a
+docs(technical-writer): correct manual execution method scope semantics
+# exit_code=0
+
+## reviewed commit identity 5dca2278
+  $ git show -s --format=%H%n%P%n%s 5dca2278fee22540c736cb4ffdbb03a20409dc77
+5dca2278fee22540c736cb4ffdbb03a20409dc77
+205bd6b5b34cf04d77690e4be2d10608a575fe94
+docs(technical-writer): correct synthetic demonstration scope semantics
+# exit_code=0
+
+## reviewed commit identity 73dea675
+  $ git show -s --format=%H%n%P%n%s 73dea675dae96039c81e909a80f6a1eb8a8765fe
+73dea675dae96039c81e909a80f6a1eb8a8765fe
+a6dbe62f49ae6832ac6a512b6acde65022c77321
+docs(technical-writer): correct embedded signing mode semantics
+# exit_code=0
+
+## reviewed commit identity 60b69445
+  $ git show -s --format=%H%n%P%n%s 60b694459ae1305142a257483eee764209d1f03e
+60b694459ae1305142a257483eee764209d1f03e
+e3b75aa300ac8e90b7fecdac6229a7f1c936dd00
+docs(technical-writer): correct performance scorecard boundary semantics
+# exit_code=0
+
+## reviewed commit identity 94a6c465
+  $ git show -s --format=%H%n%P%n%s 94a6c465c9e4870a321e8b26b7f1623b6d6d0c66
+94a6c465c9e4870a321e8b26b7f1623b6d6d0c66
+2b888fd27a813ce1f9ada9a832d2e394bdf4d3fe
+docs(technical-writer): correct amendment version-control semantics
+# exit_code=0
+
+## controlled-surface drift check since earliest commit
+  $ git diff --name-only 73dea675dae96039c81e909a80f6a1eb8a8765fe..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output
+# exit_code=0
+
+## row persistence check (five rows)
+  $ python -c "import csv; rows=list(csv.DictReader(open('docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv',encoding='utf-8'))); [print(rid,next(x for x in rows if x['requirement_id']==rid)['phase12_classification']) for rid in ['P11-025','P11-013','P11-029','P11-026','P11-034']]"
+P11-025 Partially implemented
+P11-013 Partially implemented
+P11-029 Partially implemented
+P11-026 Partially implemented
+P11-034 Partially implemented
+# exit_code=0
+
+## compact canon probe
+  $ python lane-evidence/compliance/probe-docs-semantics-batch3-review.py
+64/64 PASS
+# exit_code=0
+
+## static documentation validation at reviewed-head working tree
+$ npx vitest run tests/unit/phase11-legal-manifest.test.ts tests/unit/phase12-traceability.test.ts
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/compliance
+
+
+ Test Files  2 passed (2)
+      Tests  31 passed (31)
+   Start at  22:53:10
+   Duration  555ms (import 58%, tests 20%, transform 16%, worker 5%)
+
+vitest_exit=0
+$ npx tsx scripts/validate-phase12-traceability.ts
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+phase12_exit=0
+$ node scripts/sync-migration-list.mjs --check
+sync-migration-list: dynamic reconciliation conformant (244 migrations)
+sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+migration_list_exit=0
+
