@@ -1,27 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-19T06:07:35.884Z)
+# SWARM BOT early warnings — current (2026-12-19T06:12:49.881Z)
 
-Fleet alerts: **1**; lane alerts: **16**; freeze alerts: **13**.
-
-- **WARNING** elevated fleet idleness: 12/30 local sessions idle >20m; watch for rate-limit/process degradation
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 20m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-19T05:47:08.000Z |
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-19T05:47:01.000Z |
-| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-19T05:45:50.000Z |
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T05:47:28.000Z |
-| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-19T05:45:53.000Z |
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-19T05:45:58.000Z |
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-19T05:45:59.000Z |
-| warning | cto | idle | 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T05:46:26.000Z |
-| warning | dana | idle | 21m | silk-field | — | 2026-12-19T05:45:51.000Z |
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-19T05:46:06.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-19T05:45:58.000Z |
-| warning | noe | idle | 21m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T05:46:30.000Z |
-| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-19T05:45:53.000Z |
-| warning | pluto | idle | 1h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
-| warning | security-reviewer | idle | 1h 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-19T05:47:24.000Z |
+| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-19T05:51:02.000Z |
+| warning | avatar | idle | 22m | young-peace | Merge-train regression watch | 2026-12-19T05:50:28.000Z |
+| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T05:46:26.000Z |
+| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-19T05:50:25.000Z |
+| warning | noe | idle | 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T05:46:30.000Z |
+| warning | pluto | idle | 1h 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
+| warning | pr-shepherd | idle | 22m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-19T05:50:28.000Z |
+| warning | security-reviewer | idle | 1h 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
 
 ## Freeze-window warnings
 - **critical** 1492b73 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct legal reports/exports semantics
