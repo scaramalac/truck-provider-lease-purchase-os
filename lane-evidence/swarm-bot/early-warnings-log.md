@@ -3712,3 +3712,8 @@
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-19T14:52:25.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-19T15:19:21.795Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-19T14:58:08.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
