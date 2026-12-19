@@ -95,3 +95,4 @@
 - 08:11Z decision package iterating — negative-evidence/authority-gap/pin-near-miss addendum published, open process-capability question evidence input (devin-coach flash 25). Termination condition reached; management decision sole gate. No metric routing. Lane idle-correct.
 - 08:33Z decision input COMPLETE — certification decision executable; angel verified all four corrective-loop items addressed; v4.1-r1 oracle-inversion caught pre-execution. Awaiting management decision. No metric routing. Lane idle-correct.
 - 08:57Z v4.1 primary verification PASS — V41-F1/F2/O1 closed in canon bytes, race genuinely exercised (alva); all probes green. Decisions pending. No metric routing. Lane idle-correct.
+- 09:20Z arman zero-defect close — decision pending, fleet in quiet holding window. No metric routing. Lane idle-correct.
