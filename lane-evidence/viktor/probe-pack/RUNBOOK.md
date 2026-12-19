@@ -41,10 +41,14 @@ Two probe classes:
 1. `vpk-01-byte-identity.mjs` — asserts every bytesUnderTest canon-blob sha256 matches the
    transport's checkout AND every probeFiles entry sha256 matches the executed file. Any
    mismatch: STOP, report INCONCLUSIVE-ENVIRONMENT, do not proceed.
-2. F-class probes in filename order: `vpk-02` … `vpk-07`.
-3. L-class probes in filename order: `vpk-10`, `vpk-11` (skip with explicit INCONCLUSIVE
-   if env unmet — never fake).
-4. Return all raw outputs.
+2. F-class probes in filename order: `vpk-02` … `vpk-07`, `vpk-12`.
+3. L-class probes in filename order: `vpk-17` first (harness byte-binding gate — MUST
+   pass before any live measurement is trusted), then `vpk-13`, `vpk-14`, `vpk-15`,
+   `vpk-16` (v2 decisive set; vpk-16 supersedes vpk-10's shallow assertions — vpk-10/11
+   retained for continuity). Skip unmet env with explicit INCONCLUSIVE — never fake.
+4. Set `VPK_ARTIFACT_DIR` to a durable published path — vpk-12/15/16 copy their
+   artifacts there; ephemeral /tmp alone is insufficient (arman B5).
+5. Return all raw outputs.
 
 ## Honesty rules for transports
 

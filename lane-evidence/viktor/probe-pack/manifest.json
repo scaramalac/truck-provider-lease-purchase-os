@@ -32,7 +32,7 @@
   "probeFiles": [
     {
       "file": "RUNBOOK.md",
-      "sha256": "10a4995a662d8f3a9a74194c7238a6df9d12ccb52c27d1c2737e2e05920a3caa"
+      "sha256": "ff222bf220f8378e54fd3db6deaa966b800c3170347718bbc2be82b679a693ac"
     },
     {
       "file": "vpk-01-byte-identity.mjs",
@@ -69,6 +69,30 @@
     {
       "file": "vpk-11-live-refusals.mjs",
       "sha256": "18398e87a7c0522bda45604ecd5bcdac0bbf9da97d52dddd3ab043282733c03f"
+    },
+    {
+      "file": "vpk-12-atomic-overwrite.mjs",
+      "sha256": "e7b866549fc36b9602aff88d6263af6b50a5c925b4dbc0a82375f258e3ac4ef2"
+    },
+    {
+      "file": "vpk-13-dotenv-race.mjs",
+      "sha256": "25bbf4984572df71a5f2a9fd82449709cbc0381a2b7ab4644f9619f9dde3d624"
+    },
+    {
+      "file": "vpk-14-live-dotenv-set.mjs",
+      "sha256": "a184bd5c6d23fb69f38e195e72265455a2dfd0c95d0456cf577c121b19fe88e1"
+    },
+    {
+      "file": "vpk-15-appenv-mismatch.mjs",
+      "sha256": "8588fe10a0083a23175a4c7def29814724a570e150bfc97bcd047b52f062b6e1"
+    },
+    {
+      "file": "vpk-16-live-positive-values.mjs",
+      "sha256": "9ecf34fd349ed3e7c0521810f2450442351ed0f0e71773fb9bc4233aa61c270b"
+    },
+    {
+      "file": "vpk-17-harness-byte-binding.mjs",
+      "sha256": "57d9f3ed47ec934ced0d0eb4b7763069133a962cb3ba35f47c6cfabd2eea844e"
     }
   ],
   "executionContract": {
@@ -76,5 +100,6 @@
     "analysis": "independent analyst lanes only; byte-level agreement across transports required for reliance",
     "environment": "see RUNBOOK.md \u00e2\u20ac\u201d each probe declares its required env contract and refuses honestly (INCONCLUSIVE) when unmet rather than fabricating"
   },
-  "verdictRule": "Any critical negative probe producing green-shaped evidence is FAIL for the entire final bytes set. No partial certification PASS. Honest-inconclusive for any test that cannot execute mechanically."
+  "verdictRule": "Any critical negative probe producing green-shaped evidence is FAIL for the entire final bytes set. No partial certification PASS. Honest-inconclusive for any test that cannot execute mechanically.",
+  "revision": "v2 \u2014 arman coverage/B-series flags addressed: atomic overwrite (gate8), dotenv race, remaining live dotenv set, APP_ENV mismatch, value-decisive positives+cleanup, harness byte-binding, artifact publication"
 }
