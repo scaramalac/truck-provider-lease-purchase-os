@@ -3910,3 +3910,9 @@
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-19T17:06:50.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-19T17:33:28.792Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-19T17:11:36.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-19T17:12:36.000Z; assignment: Traceability union repair plus architecture current-state documentation
