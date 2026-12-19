@@ -3325,3 +3325,16 @@
 - WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-19T10:37:46.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-19T10:40:04.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-19T10:39:45.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-19T11:07:35.650Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-19T10:45:37.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-19T10:45:25.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-19T10:46:10.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-19T10:46:40.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-19T10:46:44.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-19T10:43:21.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T10:46:33.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-19T10:45:00.000Z; assignment: unknown
