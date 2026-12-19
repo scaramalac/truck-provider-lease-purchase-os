@@ -32,12 +32,19 @@ function canonicalStdout(stdout) {
       lines.push(line.trim().replace(/\s+/g, ' '));
     } else if (/^VPK-\d+ artifacts retained at /.test(line)) {
       lines.push(line.replace(/ at \S+/, ' at <EPHEMERAL_ARTIFACT_DIR>'));
+    } else if (/^VPK-\d+ artifacts at /.test(line)) {
+      lines.push(line.replace(/ at \S+/, ' at <PUBLISHED_ARTIFACT_DIR>'));
     } else if (/^[\{\}\[\],]*$/.test(line.trim()) || /^\s*"[^"]+"\s*:/.test(line)) {
       // Continuation lines from nested JSON already gated by the preceding PASS/FAIL
       // assertion; they are formatting detail rather than independent oracle atoms.
       continue;
     } else {
-      lines.push(`UNEXPECTED:${line}`);
+      // Host-dependent absolute paths inside unstructured lines are normalized to
+      // stable atoms; semantic content (rc values, refusal basis, booleans) is retained.
+      const norm = line
+        .replace(/\/home\/[^\s/]+\/[\w./-]*vpk[\w./-]*/g, '<HOST_VPK_PATH>')
+        .replace(/\/tmp\/vpk[\w-]+[\w./-]*/g, '<EPHEMERAL_PATH>');
+      lines.push(`UNEXPECTED:${norm}`);
     }
   }
   return lines;
