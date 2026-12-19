@@ -4396,3 +4396,11 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-19T23:28:40.000Z; assignment: Index-gap and CI runtime analysis, design first
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-19T23:28:48.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-19T23:27:52.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T23:55:25.043Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T23:34:59.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-19T23:35:08.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
