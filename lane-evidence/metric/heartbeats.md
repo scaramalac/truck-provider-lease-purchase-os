@@ -99,3 +99,4 @@
 - 09:43Z ALL verification complete — owner decisions sole gate; run-2 env resolution sequencing ambient-only zero-dotenv documented. No metric routing. Lane idle-correct.
 - 10:06Z quiet holding — verification complete all axes; migration-EOL hardening green at HEAD, defect class closed end-to-end. No metric routing. Lane idle-correct.
 - 10:30Z phantom-file anomaly under investigation — angel null replicated in 472-object second-lane scan, non-decisiveness stated honestly. Decisions sole gate. No metric routing. Lane idle-correct.
+- 10:53Z operator procedure canonized v1.2 — OC-1 ratified verbatim, Phase 2b machinery-corrected. Run-2 pre-hardening progressing; escalation critical holding. No metric routing. Lane idle-correct.
