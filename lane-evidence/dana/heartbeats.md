@@ -284,3 +284,16 @@ the evidence-shape leniency half. System-behavior description accurate; migratio
 surfaces, conjuncts, deduction negative-amount scoping, ancillary election-stage requirement, 0116 framing, 2-test inventory,
 negative-space disclosures machine-verified exact. Probe PASS 23/23; vitest 31/31; migration(244)/phase12(175)/legal(49/185)/
 typecheck PASS. Committing and pushing.
+
+## 2026-12-19T12:30:03Z - dana verification heartbeat
+
+P11-010 esignature-architecture dedup verification complete (`esignature-architecture-delta-verification-2026-12-19.md`).
+Verdict: SUBSTANTIALLY CORROBORATED. All row-level claims machine-verified: seven-name union verbatim, capability union type,
+fail-closed non-synthetic adapters, deterministic envelope-id derivation (sha256 of idempotency key), process-local Map
+volatility mechanics, service surface, migration enumeration 0111-0113/0117-0126/0135/0137/0155 exact, webhook route exists,
+test pins verbatim. DEFECT: CL-DOC-R1 reverse recurrence 2nd consecutive - artifact says Partially implemented, actual col10
+Implemented but not independently verified (mechanically verified per no-trend-reliance standard absorbed from compliance
+concordance batch 2). Minor observation: per-provider capability declarations exist only for synthetic (1-of-7); per-provider
+secret mappings exist for all seven. Probe PASS 32/32 first-pass; vitest 30/30; migration(244)/phase12(175)/legal(49/185)/
+typecheck PASS. Compliance adopted Dana HG divergence as HG-DOC-R1; zero instances of Dana wrong across 11 dual assessments.
+Committing and pushing.
