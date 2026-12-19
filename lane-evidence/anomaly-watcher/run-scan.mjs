@@ -2978,7 +2978,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       if (phantomReported && !phantomFileExists) upsertFinding({
         id: 'AW-INTEGRITY-PHANTOM-CTO-FILE-DETECTION-09-39Z',
         class: 'branch-integrity', severity: 'medium', status: 'tracked-investigation-open',
-        title: 'ariel poll detector fired on cto/owner-decision-assistance-2026-12-19.md at 09:39Z but the file exists in no reachable commit (rev-list 30 commits negative, fsck clean) — unresolved transient-ref or detector artifact, honestly reported not suppressed',
+        title: 'ariel poll detector fired on cto/owner-decision-assistance-2026-12-19.md at 09:39Z but the file exists in no reachable commit — CTO authorship disclosure negative with machine-verified absence (testimony honestly scoped non-decisive); resolution burden is the recurrence test plus detector instrumentation; remains open per anti-compression doctrine',
         owner: 'Anomaly Watcher / CTO / fleet infrastructure', refs: { integration: ref },
         evidence: { report: 'lane-evidence/ariel/heartbeats.md 2026-12-19T09:41:13Z entry', scannerVerification: 'file absent from all reachable commits at scan anchor; no force-push detected on integration ref; branch rebase-push contention is extreme — most plausible explanation is a push-then-rebase-away race during heavy fleet traffic, with the alternative (detector artifact) not eliminated', significance: 'the filename implies an owner-decision-assistance document was at least drafted/attempted — if a commit was pushed and then withdrawn, the withdrawal itself is process-relevant and should be disclosed by the authoring lane' },
         recommendedAction: 'If any lane pushed then rebased-away a commit carrying this file, disclose it. Otherwise close as detector artifact with the ref-state race documented. Watch for recurrence — a second phantom detection would discriminate the explanations.'
@@ -2986,6 +2986,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       if (phantomReported && !phantomFileExists) positive('phantom-file-detection-honestly-reported-not-suppressed', 'ariel recorded an unresolvable detection anomaly in the open rather than suppressing it: poll detector fired on a cto file that exists in no reachable commit, rev-list search negative, fsck clean — reported with both candidate explanations (transient ref state vs detector artifact) explicitly unresolved', {
         report: 'lane-evidence/ariel/heartbeats.md',
         watcherNote: 'exactly the evidence-hygiene posture the escalation branch demands — unexplainable observations are evidence too'
+      });
+      const ctoPhantomPath = 'lane-evidence/cto/phantom-file-authorship-disclosure-2026-12-19.md';
+      const ctoPhantom = readFileAt(ref, ctoPhantomPath) || '';
+      const ctoPhantomExact = ctoPhantom.includes('ever authored, drafted, staged, committed, or pushed') && ctoPhantom.includes('testimony, not machine evidence') && ctoPhantom.includes('compression-to-exoneration');
+      if (ctoPhantomExact) positive('phantom-disclosure-recurrence-test-epistemically-exact-handling', 'the phantom-file investigation is the model for an undecidable anomaly: CTO disclosure states no file was ever authored/drafted/committed/pushed with machine-verified absence across refs/stash/filesystem — while explicitly scoping the disclosure as testimony-not-machine-evidence that cannot exclude E1 for a skeptic; arman forensic null result honestly scoped non-discriminating between pushed-then-withdrawn and detector artifact; resolution burden correctly assigned to the trust-independent recurrence test plus detector instrumentation repair (record ref+tree sha per positive — positives without recorded basis are undecidable by construction); closure as nothing-found explicitly rejected as compression-to-exoneration', {
+        disclosure: ctoPhantomPath,
+        watcherNote: 'the anomaly correctly remains OPEN — non-recurrence becomes informative only after the instrumented detector has operated long enough; scanner keeps the finding in investigation-open state'
       });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
