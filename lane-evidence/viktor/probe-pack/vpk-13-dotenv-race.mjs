@@ -16,7 +16,11 @@ const H = process.env.VPK_REPO
   : path.resolve(DIR, '../../atlas/uat-execution/harness');
 const LAUNCHER = path.join(H, 'freeze-server-launcher.mjs');
 const REPO = process.env.VPK_REPO;
-const PIN = process.env.VPK_PIN || '7f33a19fe1789b8c5fbe56d4230c857c77c7ba54';
+const PIN = process.env.VPK_PIN;
+if (!PIN || !/^[0-9a-f]{40}$/.test(PIN)) {
+  console.log('REFUSE: VPK_PIN unset or not a 40-hex pin — v3 probes carry no pin default (CTO pin-target-correctness T3)');
+  process.exit(2);
+}
 const GIT = process.env.VPK_GIT;
 const PORT = Number(process.env.VPK_PORT || '41300');
 const OUT = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'vpk13-'));

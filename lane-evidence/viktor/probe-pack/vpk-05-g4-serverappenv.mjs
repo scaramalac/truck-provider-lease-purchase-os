@@ -18,6 +18,7 @@ const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'vpk05-'));
 let pass = 0, fail = 0;
 const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`); ok ? pass++ : fail++; };
 const sh = (cmd, args, opts = {}) => spawnSync(cmd, args, { encoding: 'utf8', ...opts });
+// FIXTURE-ONLY pin-shaped constant (padded-invalid, never a real commit): exercises --pin plumbing on refusal paths that never reach pin verification — NOT a measurement target (CTO T1/T3).
 const PIN = '7f33a19f' + '0'.repeat(32);
 
 const newJournal = (name, pin = PIN) => {

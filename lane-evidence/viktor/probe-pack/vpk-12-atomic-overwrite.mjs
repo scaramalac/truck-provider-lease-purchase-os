@@ -25,6 +25,7 @@ fs.mkdirSync(ART, { recursive: true });
 let pass = 0, fail = 0;
 const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`); ok ? pass++ : fail++; };
 const sh = (cmd, args, opts = {}) => spawnSync(cmd, args, { encoding: 'utf8', timeout: 120000, ...opts });
+// FIXTURE-ONLY pin-shaped constant (padded-invalid, never a real commit): exercises --pin plumbing on refusal paths that never reach pin verification — NOT a measurement target (CTO T1/T3).
 const PIN = '7f33a19f' + '0'.repeat(32);
 // emitter requires absolute explicit executables — resolve real paths so the
 // probe reaches the overwrite check rather than dying earlier on provenance.

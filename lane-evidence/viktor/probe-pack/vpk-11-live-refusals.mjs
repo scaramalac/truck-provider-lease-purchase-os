@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
-// harness resolves INSIDE VPK_REPO — the supplemented pin-checkout copy is what
+// harness resolves INSIDE VPK_REPO - the supplemented pin-checkout copy is what
 // run-2 uses; the canon checkout copy is fallback for byte-reference only.
 const H = process.env.VPK_REPO
   ? path.join(process.env.VPK_REPO, 'lane-evidence', 'atlas', 'uat-execution', 'harness')
@@ -18,7 +18,11 @@ const H = process.env.VPK_REPO
 const JOURNAL = path.join(H, 'freeze-journal.mjs');
 const LAUNCHER = path.join(H, 'freeze-server-launcher.mjs');
 const REPO = process.env.VPK_REPO;
-const PIN = process.env.VPK_PIN || '7f33a19fe1789b8c5fbe56d4230c857c77c7ba54';
+const PIN = process.env.VPK_PIN;
+if (!PIN || !/^[0-9a-f]{40}$/.test(PIN)) {
+  console.log('REFUSE: VPK_PIN unset or not a 40-hex pin â€” v3 probes carry no pin default (CTO pin-target-correctness T3)');
+  process.exit(2);
+}
 const GIT = process.env.VPK_GIT;
 const PORT0 = Number(process.env.VPK_PORT || '41200');
 const OUT = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'vpk11-'));

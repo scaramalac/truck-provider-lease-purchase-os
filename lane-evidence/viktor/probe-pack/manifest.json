@@ -1,7 +1,7 @@
 {
   "packId": "vpk-final-witness-machinery-2026-12-19",
   "author": "viktor",
-  "authoredUnder": "CTO probe-pack-successor-direct-assignment-2026-12-19.md (edee5c26), transport doctrine d0a19086, oracle arman/final-witness-machinery-verification-oracle-2026-12-18.md",
+  "authoredUnder": "CTO probe-pack-successor-direct-assignment-2026-12-19.md (edee5c26), transport doctrine d0a19086, oracle arman/final-witness-machinery-verification-oracle-2026-12-18.md; v3 under CTO vpk-v3-delta-specification-2026-12-19.md (f10d5fc4), vpk-pin-target-correctness-adjudication-2026-12-19.md (48a3caa4), vpk-v1-analysis-adjudication-2026-12-19.md (e94e3754), vpk-probefile-lf-identity-adjudication-2026-12-19.md",
   "preRegistration": "This manifest and every probe file are hash-listed BEFORE any transport execution. Any mutation after publication voids the cycle for the changed surface. Probes measure; they do not certify. Verdicts are drawn exclusively from byte-for-byte transport-executed outputs analyzed independently by arman-successor analyst lanes.",
   "bytesUnderTest": {
     "note": "canonical LF blob sha256, verified at authorship tip \u00e2\u20ac\u201d matches CTO-recorded frozen inventory at adjudication tip 175865f7 exactly",
@@ -10,8 +10,8 @@
     "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs": "cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c",
     "lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md": "366b62fbec158bf3c8903e879c9855f77c6bb07aa310f142c7519bb22c3a0c90",
     "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs": "ca3364a610cd586d6978e3d738cc408ed80744cedb0318a0e2c7f4dea8785c4c",
-    "lane-evidence/atlas/uat-execution/harness/positive-controls-server-launcher.mjs": "e8b0e05d27f09b72820fff9d2344187b1d6de06961aead5374798ce1077c09bf",
-    "lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs": "2376bd5747610f9c658bbe2123b54557064f68c299c791e1f02660a8ca26bcb1",
+    "lane-evidence/atlas/uat-execution/harness/positive-controls-server-launcher.mjs": "11f3d378e70127a7e8d117cecaaee73d0c6c45daeb05093c83016e912b240772",
+    "lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs": "17da20137e70e79c1778a01eb8e352f04d8372f351985fdfbd994935d2479bde",
     "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs": "a7febe128353cc4dac3f101f436f61f63a464323e246475e3a8c5f9b3694e3ac"
   },
   "defectInventory": [
@@ -27,72 +27,77 @@
     "WIT-R1",
     "WIT-R2",
     "WIT-R3",
-    "WIT-R4"
+    "WIT-R4",
+    "VPK-V2-PIN-DEFAULT",
+    "VPK-V2-CRLF-MANIFEST",
+    "VPK-V2-L164-SCHEMA",
+    "VPK-V2-READINESS-SEMANTICS",
+    "VPK-V2-WORKTREE-DRIFT"
   ],
   "probeFiles": [
     {
       "file": "RUNBOOK.md",
-      "sha256": "ff222bf220f8378e54fd3db6deaa966b800c3170347718bbc2be82b679a693ac"
+      "sha256": "25fd4b55b5669c71ddd5d4000f75efd5c92a7c6de91c3fd148cebbfc50c8004d"
     },
     {
       "file": "vpk-01-byte-identity.mjs",
-      "sha256": "98c04f881c39b7901217f7b9a4d869de8c881d31f95492d5ad439a49d5e8a9c8"
+      "sha256": "a3415589ad2319c1b9c1c595a755b78aa80f390d2a5755ea3ba80427ad612e67"
     },
     {
       "file": "vpk-02-g1-git-env-negatives.mjs",
-      "sha256": "19fba9f4a8a476e94cc657b32d4c86bdbdc20fdb670061aaa3ab95b4e67a16e6"
+      "sha256": "dffeea438dbf7a2286bd09057f85b0cbdb2c7a73b4d55dc338c3e2368b042359"
     },
     {
       "file": "vpk-03-g2-worktree-semantics.mjs",
-      "sha256": "a51ec7644c303846be10b403d734f390a7f89d458f5f6bbbcb77853733810318"
+      "sha256": "b7aaa130f948ad6cf5a79a42b4d9b56151b8a2a98e8d3b884d3e461067104273"
     },
     {
       "file": "vpk-04-g3-dotenv-closure.mjs",
-      "sha256": "7f9957f6533aa0050eb765793ef0ad1891ee87e562d58fc1bd58e447b4e0a619"
+      "sha256": "a0565dd8ce58f805facb09160137c7f927b9eb535cd2b21b9dbde48df5f80f48"
     },
     {
       "file": "vpk-05-g4-serverappenv.mjs",
-      "sha256": "2977e57ddef7d3529db7c571b40d9bdf305b995ce8300ae8e98b35cab8e3e816"
+      "sha256": "a1b62f9196f59fa7aeaa0969434550be977c0fcfcc4dd0e501ccc8f6b71a2cd4"
     },
     {
       "file": "vpk-06-g5-static-semantics.mjs",
-      "sha256": "eef8eb4590c5690d5a33a625c091925cf012bc6eb98fd49a8a068b447cc54dec"
+      "sha256": "9120d05e1851d9821dc6c3a1e68fa0ece26321152c387eeb393e349cfccbefb3"
     },
     {
       "file": "vpk-07-controls.mjs",
-      "sha256": "ba5261c66a0d573cf4b308da02581df213ec9cede83a50bc7c838abb1704a1bf"
+      "sha256": "a89635c97885991a14c57c1af9e2a718ecb97a4d5d8680d4b3596b39268caec2"
     },
     {
       "file": "vpk-10-live-positive.mjs",
-      "sha256": "30c2182a238b0cb09260f5ae6714c4e6e7e2570668ed358c51b3b169acff72a6"
+      "sha256": "9b579742d3f1fcab8f984327fc5fabb585c8f5b750846c1e2e986deb195b1d3e"
     },
     {
       "file": "vpk-11-live-refusals.mjs",
-      "sha256": "18398e87a7c0522bda45604ecd5bcdac0bbf9da97d52dddd3ab043282733c03f"
+      "sha256": "14c901083da21f8f1a6d57a8bdf554bcdbf5b3a3baf23dc2abe41b8a7cb96be5"
     },
     {
       "file": "vpk-12-atomic-overwrite.mjs",
-      "sha256": "e7b866549fc36b9602aff88d6263af6b50a5c925b4dbc0a82375f258e3ac4ef2"
+      "sha256": "1f0629cf5f3f365b18c22bfaab50fccc88dd4852d79886d8a92236114154b998"
     },
     {
       "file": "vpk-13-dotenv-race.mjs",
-      "sha256": "25bbf4984572df71a5f2a9fd82449709cbc0381a2b7ab4644f9619f9dde3d624"
+      "sha256": "7a8501fde591058f4a9dfc08651d9eb3bca13c89909c65e559f85bf86891b3c0"
     },
     {
       "file": "vpk-14-live-dotenv-set.mjs",
-      "sha256": "a184bd5c6d23fb69f38e195e72265455a2dfd0c95d0456cf577c121b19fe88e1"
+      "sha256": "62ad594217d74dc2510889e0684a4bbba5f2e06452aba429ee0d164a74fbbc90"
     },
     {
       "file": "vpk-15-appenv-mismatch.mjs",
-      "sha256": "8588fe10a0083a23175a4c7def29814724a570e150bfc97bcd047b52f062b6e1"
+      "sha256": "315229706be833cfd1a3f12b3e27ad25e58b8a678d87c99fee2f9e17ad5cfe1f"
     },
     {
       "file": "vpk-16-live-positive-values.mjs",
-      "sha256": "9ecf34fd349ed3e7c0521810f2450442351ed0f0e71773fb9bc4233aa61c270b"
+      "sha256": "d687a741f36cf1775bc91861c50e441c7870d97c6f2c504eb5919959e13d2b5c"
     },
     {
       "file": "vpk-17-harness-byte-binding.mjs",
-      "sha256": "57d9f3ed47ec934ced0d0eb4b7763069133a962cb3ba35f47c6cfabd2eea844e"
+      "sha256": "0acb454a181b4701d2ddde910175906eea323cb4a7e08fca746960889e125512"
     }
   ],
   "executionContract": {
@@ -101,5 +106,5 @@
     "environment": "see RUNBOOK.md \u00e2\u20ac\u201d each probe declares its required env contract and refuses honestly (INCONCLUSIVE) when unmet rather than fabricating"
   },
   "verdictRule": "Any critical negative probe producing green-shaped evidence is FAIL for the entire final bytes set. No partial certification PASS. Honest-inconclusive for any test that cannot execute mechanically.",
-  "revision": "v2 \u2014 arman coverage/B-series flags addressed: atomic overwrite (gate8), dotenv race, remaining live dotenv set, APP_ENV mismatch, value-decisive positives+cleanup, harness byte-binding, artifact publication"
+  "revision": "v3 \u2014 CTO f10d5fc4 delta spec + 48a3caa4 pin target-correctness: refuse-by-default pins, run-2 six-key env shape, readiness-200 positives, real negativeStartupProbes schema, independent live negative, LF-blob manifest binding, durable artifact publication on all live positives; bytesUnderTest updated for atlas oracle-portability repair (CTO R1, closure 2026-12-19)"
 }

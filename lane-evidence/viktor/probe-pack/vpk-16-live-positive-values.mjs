@@ -1,11 +1,16 @@
 // VPK-16 L-class value-decisive live positive (supersedes vpk-10's presence-shaped
-// assertions per arman coverage flag §5; oracle live gates 1+2 fully).
-// Asserts NUMERIC/EXACT fields, not field-name presence: exactPidEquality===true,
-// launcher pid === socket-owner pid, readiness status recorded, controlled keys
+// assertions per arman coverage flag; v3 per CTO vpk-v3-delta-specification).
+// Asserts NUMERIC/EXACT fields: exactPidEquality===true, launcher pid ===
+// socket-owner pid, readiness === 200 under the run-2 env shape, controlled keys
 // absent===true, APP_ENV exact value, exec-env labels true, getconf CLK_TCK sane.
-// Copies ALL artifacts into VPK_ARTIFACT_DIR (default alongside OUT) and KILLS the
-// spawned server before exit — no orphan contamination (arman flag §6).
-// Requires vpk-10 env contract. Disposable VPK_REPO only.
+// v3 changes: refuse-by-default pin (T3); real negativeStartupProbes schema (S1 —
+// allPassed/exitCode/per-probe sawGuardEvidence+sawReadiness+leakedSecret, no
+// 'passed' field exists); run-2 six-key --set-env shape (S2); readiness 200
+// required (R2); one independent live negative vector inside the positive probe
+// (S1 self-report gap closure); kill-and-publish (S3).
+// Copies ALL artifacts into VPK_ARTIFACT_DIR and KILLS the spawned server before
+// exit — no orphan contamination. Requires vpk-10 env contract. Disposable
+// VPK_REPO only.
 // Exit: 0 pass, 1 fail, 2 inconclusive.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,7 +24,11 @@ const H = process.env.VPK_REPO
 const LAUNCHER = path.join(H, 'freeze-server-launcher.mjs');
 const EMITTER = path.join(H, 'emit-environment-attestation.mjs');
 const REPO = process.env.VPK_REPO;
-const PIN = process.env.VPK_PIN || '7f33a19fe1789b8c5fbe56d4230c857c77c7ba54';
+const PIN = process.env.VPK_PIN;
+if (!PIN || !/^[0-9a-f]{40}$/.test(PIN)) {
+  console.log('REFUSE: VPK_PIN unset or not a 40-hex pin — v3 probes carry no pin default (CTO pin-target-correctness T3)');
+  process.exit(2);
+}
 const GIT = process.env.VPK_GIT, SS = process.env.VPK_SS, GETCONF = process.env.VPK_GETCONF;
 const PORT = Number(process.env.VPK_PORT || '41600');
 const OUT = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'vpk16-'));
@@ -30,6 +39,23 @@ const need = (n, v) => { if (!v) { console.log(`INCONCLUSIVE: ${n} unset`); proc
 need('VPK_REPO', REPO); need('VPK_GIT', GIT); need('VPK_SS', SS); need('VPK_GETCONF', GETCONF);
 for (const f of [LAUNCHER, EMITTER]) if (!fs.existsSync(f)) { console.log(`INCONCLUSIVE: ${path.basename(f)} absent`); process.exit(2); }
 if (!fs.existsSync(path.join(REPO, '.next', 'BUILD_ID'))) { console.log('INCONCLUSIVE: VPK_REPO lacks .next/BUILD_ID'); process.exit(2); }
+
+// Run-2 invocation shape (CTO vpk-v3-delta-specification-2026-12-19 S2; operator
+// dry-run security-reviewer/run2-invocation-dryrun-2026-12-19.md): exactly these
+// six --set-env keys, synthetic development-only values — never real credentials.
+// Transports may override any value via VPK_RUN2_<KEY> (e.g. a reachable dev DB).
+// Controlled keys (DATABASE_URL_SYSTEM, MIGRATION_DATABASE_URL) are launcher-
+// refused and must never appear here.
+const RUN2_ENV = {
+  APP_ENV: process.env.VPK_RUN2_APP_ENV || 'test',
+  DATABASE_URL: process.env.VPK_RUN2_DATABASE_URL || 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev',
+  DATABASE_URL_ANONYMOUS: process.env.VPK_RUN2_DATABASE_URL_ANONYMOUS || 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev_anon',
+  DATABASE_URL_CONTRACTOR: process.env.VPK_RUN2_DATABASE_URL_CONTRACTOR || 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev_contractor',
+  DATABASE_URL_MANAGEMENT: process.env.VPK_RUN2_DATABASE_URL_MANAGEMENT || 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev_mgmt',
+  AUTH_SECRET: process.env.VPK_RUN2_AUTH_SECRET || 'vpk-synthetic-dev-only-not-a-credential-000000000000000000000000',
+};
+const run2SetEnvArgs = (overrides = {}) => Object.entries({ ...RUN2_ENV, ...overrides })
+  .flatMap(([k, v]) => ['--set-env', `${k}=${v}`]);
 
 let pass = 0, fail = 0;
 const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`); ok ? pass++ : fail++; };
@@ -42,7 +68,7 @@ let serverPid = null;
 try {
   {
     const r = sh('node', [LAUNCHER, '--pin', PIN, '--port', String(PORT), '--out', launcherArt,
-      '--server-log', path.join(OUT, 'server.log'), '--set-env', 'APP_ENV=test', '--git', GIT], { cwd: REPO });
+      '--server-log', path.join(OUT, 'server.log'), ...run2SetEnvArgs(), '--git', GIT], { cwd: REPO });
     check('L16-1 launcher rc=0 real server', r.status === 0 && fs.existsSync(launcherArt), `rc=${r.status}`);
     if (r.status !== 0) throw new Error('launcher failed');
   }
@@ -54,14 +80,20 @@ try {
     art.spawnEnvironmentEvidence.nonSecretOperationalParameters.APP_ENV === 'test', '');
   check('L16-3 controlledAbsenceByConstruction === true',
     art.spawnEnvironmentEvidence.controlledAbsenceByConstruction === true, '');
-  const probes = art.negativeStartupProbes && art.negativeStartupProbes.probes;
-  check('L16-4 negative probes executed AND all passed (count>0)',
-    Array.isArray(probes) && probes.length > 0 && probes.every((p) => p.passed === true), `count=${probes && probes.length}`);
+  // real artifact schema (CTO S1): top-level allPassed + exitCode, per-probe
+  // sawGuardEvidence/sawReadiness/leakedSecret booleans — no 'passed' field exists.
+  const np = art.negativeStartupProbes;
+  check('L16-4 negativeStartupProbes schema: allPassed && exitCode=0 && probes>0 && guard-evidence/no-leak/no-readiness per probe',
+    np && np.allPassed === true && np.exitCode === 0 && Array.isArray(np.probes) && np.probes.length > 0 &&
+    np.probes.every((p) => p.sawGuardEvidence === true && p.sawReadiness === false && p.leakedSecret === false),
+    np ? `allPassed=${np.allPassed} exitCode=${np.exitCode} count=${np.probes && np.probes.length}` : 'absent');
   check('L16-5 server pid/port/host recorded',
     Number.isInteger(art.server.pid) && art.server.port === PORT && art.server.host === '127.0.0.1',
     `pid=${art.server.pid} port=${art.server.port}`);
   check('L16-6 commitSha === pin', art.commitSha === PIN, String(art.commitSha).slice(0, 12));
-  check('L16-7 readiness status numeric recorded', Number.isInteger(art.server.readinessStatusAtLaunch), `readiness=${art.server.readinessStatusAtLaunch}`);
+  // readiness 200 required under run-2 env shape (CTO R2) — 500 is liveness-only.
+  check('L16-7 launcher readinessStatusAtLaunch === 200 (run-2 semantic)',
+    art.server.readinessStatusAtLaunch === 200, `readiness=${art.server.readinessStatusAtLaunch}`);
 
   {
     const r = sh('node', [EMITTER, '--pin', PIN, '--launcher-attestation', launcherArt, '--out', emitOut,
@@ -91,19 +123,30 @@ try {
     emit.toolProvenance && emit.toolProvenance.getconf && emit.toolProvenance.getconf.sha256 &&
     Number.isFinite(emit.toolProvenance.measuredClockTicksPerSecond) && emit.toolProvenance.measuredClockTicksPerSecond > 0,
     JSON.stringify({ getconf: emit.toolProvenance && emit.toolProvenance.getconf, ticks: emit.toolProvenance && emit.toolProvenance.measuredClockTicksPerSecond }));
-  check('L16-16 readiness status numeric in emitted artifact',
-    Number.isInteger(emit.readinessStatus), `readiness=${emit.readinessStatus}`);
+  check('L16-16 emitted readinessStatus === 200 (run-2 semantic)',
+    emit.readinessStatus === 200, `readiness=${emit.readinessStatus}`);
+
+  // ---- independent live negative vector (CTO S1 self-report gap closure):
+  // a controlled key via --set-env must be refused BEFORE spawn, producing no
+  // artifact — measured live here, not trusted from artifact self-report.
+  {
+    const negOut = path.join(OUT, 'neg-controlled.json');
+    const r = sh('node', [LAUNCHER, '--pin', PIN, '--port', String(PORT + 50), '--out', negOut,
+      '--server-log', path.join(OUT, 'neg-server.log'), '--set-env', 'DATABASE_URL_SYSTEM=vpk-independent-negative',
+      ...run2SetEnvArgs(), '--git', GIT], { cwd: REPO });
+    check('L16-17 independent negative: controlled key --set-env refused pre-spawn, no artifact',
+      r.status === 2 && !fs.existsSync(negOut), `rc=${r.status} ${(r.stderr || '').slice(0, 140)}`);
+  }
 
   // ---- durable artifact publication ----
   for (const f of ['launcher.json', 'attestation.json', 'server.log']) {
     const src = path.join(OUT, f);
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(ART, `vpk16-${f}`));
   }
-  check('L16-17 artifacts published to VPK_ARTIFACT_DIR',
+  check('L16-18 artifacts published to VPK_ARTIFACT_DIR',
     fs.existsSync(path.join(ART, 'vpk16-launcher.json')) && fs.existsSync(path.join(ART, 'vpk16-attestation.json')), ART);
 } finally {
   if (serverPid) { try { process.kill(serverPid); } catch { /* gone */ } }
-  // give the OS a moment then verify port freed (best effort, informational)
 }
 
 console.log(`VPK-16: ${pass} pass, ${fail} fail`);

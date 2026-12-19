@@ -19,7 +19,11 @@ const LAUNCHER = path.join(H, 'freeze-server-launcher.mjs');
 const EMITTER = path.join(H, 'emit-environment-attestation.mjs');
 const JOURNAL = path.join(H, 'freeze-journal.mjs');
 const REPO = process.env.VPK_REPO;
-const PIN = process.env.VPK_PIN || '7f33a19fe1789b8c5fbe56d4230c857c77c7ba54';
+const PIN = process.env.VPK_PIN;
+if (!PIN || !/^[0-9a-f]{40}$/.test(PIN)) {
+  console.log('REFUSE: VPK_PIN unset or not a 40-hex pin — v3 probes carry no pin default (CTO pin-target-correctness T3)');
+  process.exit(2);
+}
 const GIT = process.env.VPK_GIT, SS = process.env.VPK_SS, GETCONF = process.env.VPK_GETCONF;
 const PORT = Number(process.env.VPK_PORT || '41500');
 const OUT = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'vpk15-'));
@@ -33,13 +37,29 @@ let pass = 0, fail = 0;
 const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`); ok ? pass++ : fail++; };
 const sh = (cmd, args, opts = {}) => spawnSync(cmd, args, { encoding: 'utf8', timeout: 900000, env: process.env, ...opts });
 
+// Run-2 env shape for the live spawn (CTO S2 shape, APP_ENV overridden to
+// 'production' because this probe's whole point is the production-vs-test
+// substitution). Synthetic dev-only values; VPK_RUN2_<KEY> overrides allowed.
+const RUN2_ENV = {
+  APP_ENV: 'production',
+  DATABASE_URL: process.env.VPK_RUN2_DATABASE_URL || 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev',
+  DATABASE_URL_ANONYMOUS: process.env.VPK_RUN2_DATABASE_URL_ANONYMOUS || 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev_anon',
+  DATABASE_URL_CONTRACTOR: process.env.VPK_RUN2_DATABASE_URL_CONTRACTOR || 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev_contractor',
+  DATABASE_URL_MANAGEMENT: process.env.VPK_RUN2_DATABASE_URL_MANAGEMENT || 'postgresql://vpk_synthetic_dev_only:synthetic-only@127.0.0.1:1/vpk_dev_mgmt',
+  AUTH_SECRET: process.env.VPK_RUN2_AUTH_SECRET || 'vpk-synthetic-dev-only-not-a-credential-000000000000000000000000',
+};
+const run2SetEnvArgs = () => Object.entries(RUN2_ENV).flatMap(([k, v]) => ['--set-env', `${k}=${v}`]);
+const ART = process.env.VPK_ARTIFACT_DIR || OUT;
+fs.mkdirSync(ART, { recursive: true });
+
+
 const launcherArt = path.join(OUT, 'launcher.json');
 const serverLog = path.join(OUT, 'server.log');
 
 // real server with APP_ENV=production via --set-env (non-controlled key, allowed)
 {
   const r = sh('node', [LAUNCHER, '--pin', PIN, '--port', String(PORT), '--out', launcherArt,
-    '--server-log', serverLog, '--set-env', 'APP_ENV=production', '--git', GIT], { cwd: REPO });
+    '--server-log', serverLog, ...run2SetEnvArgs(), '--git', GIT], { cwd: REPO });
   if (r.status !== 0 || !fs.existsSync(launcherArt)) {
     console.log(`VPK-15: INCONCLUSIVE — launcher did not complete (rc=${r.status}); ${(r.stderr || '').slice(0, 200)}`);
     process.exit(2);
@@ -73,6 +93,13 @@ fs.writeFileSync(tamperedPath, JSON.stringify(tampered));
   check('VPK-15-2 untampered artifact emits rc=0 (non-vacuity)', r.status === 0, `rc=${r.status} ${(r.stderr || '').slice(0, 120)}`);
 }
 if (pid) { try { process.kill(pid); } catch { /* gone */ } }
+// durable artifact publication (CTO S3) — decisive artifacts never ephemeral-only
+for (const f of fs.readdirSync(OUT)) {
+  const src = path.join(OUT, f);
+  if (fs.statSync(src).isFile()) fs.copyFileSync(src, path.join(ART, `vpk15-${f}`));
+}
+check('VPK-15-3 artifacts published to VPK_ARTIFACT_DIR',
+  fs.existsSync(path.join(ART, 'vpk15-launcher.json')), ART);
 
 console.log(`VPK-15: ${pass} pass, ${fail} fail`);
 console.log(`VPK-15 artifacts retained at ${OUT}`);

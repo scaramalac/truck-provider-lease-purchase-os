@@ -34,11 +34,20 @@ for (const [rel, expected] of Object.entries(manifest.bytesUnderTest)) {
   check(`canonical-LF ${path.basename(rel)}`, !buf.includes(13), 'no CR bytes in blob');
 }
 
+// v3 (CTO probefile-LF-identity adjudication): probe-file identity is the
+// canonical-LF git blob hash — manifest stores blob sha256. The executed
+// working-tree bytes are additionally verified equal to the blob modulo CRLF
+// normalization, so a drifted working file cannot hide behind blob identity.
 for (const pf of manifest.probeFiles || []) {
   const abs = path.join(DIR, pf.file);
   if (!fs.existsSync(abs)) { check(`probeFile ${pf.file}`, false, 'absent'); continue; }
-  const actual = sha(fs.readFileSync(abs));
-  check(`probeFile ${pf.file}`, actual === pf.sha256, actual === pf.sha256 ? 'sha256 match' : `MISMATCH got ${actual}`);
+  const rel = path.relative(REPO, abs).split(path.sep).join('/');
+  const canon = blobBytes(rel);
+  const workLf = Buffer.from(fs.readFileSync(abs).toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
+  const execHash = sha(workLf);
+  const blobHash = canon ? sha(canon) : null;
+  check(`probeFile ${pf.file}`, execHash === pf.sha256 && blobHash === pf.sha256,
+    execHash === pf.sha256 ? 'executed-bytes(LF-normalized)+blob sha256 match' : `MISMATCH exec=${execHash} blob=${blobHash}`);
 }
 
 console.log(`VPK-01: ${pass} pass, ${fail} fail`);

@@ -3,6 +3,13 @@
 Pack: `vpk-final-witness-machinery-2026-12-19` · author: viktor · under CTO `edee5c26`,
 transport doctrine `d0a19086`, oracle `arman/final-witness-machinery-verification-oracle-2026-12-18.md`.
 
+**Revision v3** (CTO `f10d5fc4` delta spec + `48a3caa4` pin target-correctness adjudication):
+refuse-by-default pins (no literal defaults in any measurement path); run-2 six-key
+`--set-env` shape with synthetic dev-only values; readiness **200** required for any
+PASS-positive; real `negativeStartupProbes` schema; canonical-LF blob sha256 manifest
+binding; durable artifact publication on every live positive. v2 green measurements
+stand as probative evidence of record — v3 confirms, it does not erase.
+
 ## Transport contract (binding, from d0a19086 §4)
 
 1. Execute each probe file **verbatim**: `node <probe>.mjs` with the env contract it declares.
@@ -20,8 +27,12 @@ Two probe classes:
   (probes pin git explicitly where the measurement demands it). Runnable on any host,
   including Windows — but the CERTIFYING execution is the Linux transport.
 - **L-class (live)** — requires a prepared disposable pin checkout:
-  - `VPK_REPO` — absolute path to a checkout of the product repo at pin
-    `7f33a19fe1789b8c5fbe56d4230c857c77c7ba54` (full 40-hex; override with `VPK_PIN`),
+  - `VPK_PIN` — REQUIRED, full 40-hex ratified pin `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810`.
+    v3 probes carry NO pin default: unset/invalid `VPK_PIN` refuses (exit 2).
+    Before ANY L-class execution the transport MUST machine-verify
+    `git -C "$VPK_REPO" rev-parse HEAD` equals `VPK_PIN` (target-correctness atom,
+    CTO T2/T3) and record the measured hex in the transcript.
+  - `VPK_REPO` — absolute path to a checkout of the product repo at `VPK_PIN`,
     with `node_modules` installed, `.next/BUILD_ID` present (production build), and the
     harness supplemented EXACTLY as run-2 will: copy the canonical-LF blobs of
     `emit-environment-attestation.mjs`, `freeze-server-launcher.mjs`, `freeze-journal.mjs`
@@ -35,6 +46,15 @@ Two probe classes:
     non-certifying per `f464c08c` anyway).
   - `VPK_PORT` — first port for live probes (default 41100; each probe uses
     consecutive ports and refuses on conflict).
+  - `VPK_ARTIFACT_DIR` — REQUIRED durable published path for live-positive
+    artifacts (launcher.json/attestation.json/server.log copies). Ephemeral /tmp
+    alone is insufficient (CTO R4/S3).
+  - `VPK_RUN2_<KEY>` — optional per-key overrides for the six run-2 `--set-env`
+    values (APP_ENV, DATABASE_URL, DATABASE_URL_ANONYMOUS, DATABASE_URL_CONTRACTOR,
+    DATABASE_URL_MANAGEMENT, AUTH_SECRET). Defaults are embedded synthetic
+    dev-only constants — never real credentials; controlled keys
+    (DATABASE_URL_SYSTEM, MIGRATION_DATABASE_URL) are launcher-refused and must
+    never be supplied.
 
 ## Execution order
 
@@ -44,10 +64,12 @@ Two probe classes:
 2. F-class probes in filename order: `vpk-02` … `vpk-07`, `vpk-12`.
 3. L-class probes in filename order: `vpk-17` first (harness byte-binding gate — MUST
    pass before any live measurement is trusted), then `vpk-13`, `vpk-14`, `vpk-15`,
-   `vpk-16` (v2 decisive set; vpk-16 supersedes vpk-10's shallow assertions — vpk-10/11
-   retained for continuity). Skip unmet env with explicit INCONCLUSIVE — never fake.
-4. Set `VPK_ARTIFACT_DIR` to a durable published path — vpk-12/15/16 copy their
-   artifacts there; ephemeral /tmp alone is insufficient (arman B5).
+   then live positives `vpk-10` and `vpk-16` (vpk-16 is the value-decisive set —
+   run-2 env shape, readiness-200, real negative-probe schema, independent negative
+   corroboration), then `vpk-11` refusals. Skip unmet env with explicit
+   INCONCLUSIVE — never fake.
+4. Set `VPK_ARTIFACT_DIR` to a durable published path — every live positive copies
+   its decisive artifacts there; ephemeral /tmp alone is insufficient (CTO R4/S3).
 5. Return all raw outputs.
 
 ## Honesty rules for transports
