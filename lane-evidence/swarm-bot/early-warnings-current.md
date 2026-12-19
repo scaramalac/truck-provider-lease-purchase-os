@@ -1,17 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-19T06:12:49.881Z)
+# SWARM BOT early warnings — current (2026-12-19T06:18:20.402Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-19T05:51:02.000Z |
-| warning | avatar | idle | 22m | young-peace | Merge-train regression watch | 2026-12-19T05:50:28.000Z |
-| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T05:46:26.000Z |
-| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-19T05:50:25.000Z |
-| warning | noe | idle | 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T05:46:30.000Z |
-| warning | pluto | idle | 1h 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
-| warning | pr-shepherd | idle | 22m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-19T05:50:28.000Z |
-| warning | security-reviewer | idle | 1h 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
+| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-19T05:57:18.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-19T05:56:49.000Z |
+| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-19T05:56:54.000Z |
+| warning | noe | idle | 31m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T05:46:30.000Z |
+| warning | pluto | idle | 1h 32m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
+| warning | security-reviewer | idle | 1h 33m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
+| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-19T05:57:21.000Z |
 
 ## Freeze-window warnings
 - **critical** 1492b73 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct legal reports/exports semantics
