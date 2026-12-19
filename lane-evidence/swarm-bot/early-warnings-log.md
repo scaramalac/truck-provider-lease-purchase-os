@@ -2502,3 +2502,17 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-19T02:55:43.703Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-19T02:35:13.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-19T02:33:07.000Z; assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-19T02:34:45.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-19T02:34:22.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T02:34:56.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-19T02:33:11.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-19T02:34:40.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T02:34:51.000Z; assignment: V5 conformance review
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-19T02:33:57.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-19T02:34:39.000Z; assignment: Traceability union repair plus architecture current-state documentation
