@@ -133,3 +133,4 @@
 - 22:51Z v1.7 ratified NO-DEFECT — binding re-execution authorized; overlay pins pre-verified 9/9 canon-exact zero-CR, frozen surface byte-stable across repair cycle. No metric routing. Lane idle-correct.
 - 23:12Z binding execution IN FLIGHT — first certifiably-possible run executing. No metric routing. Lane idle-correct.
 - 23:34Z packaging precondition escalated and adjudicated — path A+B consolidated v1.8, environment held frozen. No metric routing. Lane idle-correct.
+- 23:57Z RUN-2 GREEN THROUGH EMISSION — milestone; bootstrap-paradox adjudication positive, v1.8 packaging repair in cycle. No metric routing. Lane idle-correct.
