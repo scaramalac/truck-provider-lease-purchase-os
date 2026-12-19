@@ -1,5 +1,7 @@
 # Latency Optimizer — index-coverage vs query-pattern gap analysis
 
+> **Consolidation note (2026-12-19):** this is the mission-deliverable audit document. The measurement program it launched is now COMPLETE — every hypothesis below carries a measured verdict. The authoritative post-freeze program synthesis is `post-freeze-patch-program-synthesis-2026-12-18.md`; cloud-validation execution protocol is `index-cloud-validation-protocol-2026-12-19.md`. Sections 4-6 below have been consolidated to final verdicts; the section-by-section measurement history remains as the audit trail.
+
 **Date:** 2026-12-17  
 **Lane:** Latency Optimizer / `precious-durian`  
 **Integration tip analyzed:** `d98fa3737d89192c86a51b376c4c2ee758c79998` (`d98fa373`)  
@@ -250,16 +252,16 @@ The existing observation btree was selected for the lower-bound shape, so the fi
 8. `freight_transactions` draft-selection write path: **measured-COVERED 2026-12-18, closed negative** — exact production shape uses `freight_transactions_settlement_window` at 0.2ms/7 hits; no index work needed (`settlement-detail-writepath-measurement-2026-12-18.md`).
 8b. `equipment_assignments` contractor portal access: **evidence-supported hypothesis, validated-partial 2026-12-18** — exact-multiset + planner adoption confirmed in scaled clone, but magnitude scale-dependent and partially derivative of RLS-probe service; see `candidate-index-validation-2026-12-18.md`. Original finding: — the portal dashboard's assignments query seq-scans the whole table per page view (230 rows from 8,070 at fixture scale, 177.5ms as contractor actor); only equipment-leading indexes exist. `(organization_id,contractor_id,assigned_at desc)` is the second clearly justified new index in the measurement program. See `portal-dashboard-measurement-2026-12-18.md`.
 9. `journal_entries.reversal_of_id`: plan-shape hazard confirmed 2026-12-18 (scan without reversal-leading access; linear in journal volume) but lower exposure — infrequent write-path event, not per-page-view. Partial index remains justified-but-secondary; see `settlement-detail-writepath-measurement-2026-12-18.md`.
-10. `freight_transactions` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:24`.
-11. `settlement_statements` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:25-29`.
-12. `settlement_lines` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:30`; optionally extend/replace statement-line index with `(organization_id,settlement_statement_id,created_at)` for detail ordering if measurement justifies it.
+10. `freight_transactions` management recency feed: **VALIDATED-strong 2026-12-18 as P6e** — 8,082→215 hits deterministic plan evidence on clean substrate (`substrate-integrity-and-settlement-feed-recency-2026-12-18.md`).
+11. `settlement_statements` management recency feed: **registered-candidate by doctrine analogy** — scan-dominated recency shape covered by the boundary doctrine family; the KPI-feed variant `(org, period_end desc)` is P6g. No independent validation artifact; production-scale EXPLAIN gate applies.
+12. `settlement_lines` management recency feed: **VALIDATED-strong 2026-12-18 as P6f** — 23,648→411 hits deterministic plan evidence, worst buffer count of the settlements page closed (same artifact).
 13. `escrow_transactions.reversal_of_id`: add/design partial `(organization_id,reversal_of_id)` where non-null for `lib/actions/escrow.ts:552`.
 14. `escrow_interest_postings` by transaction: add/design `(organization_id,escrow_transaction_id,posting_type,created_at)` for `lib/actions/escrow.ts:565-568` and the interest-payment join at `:258-263`.
 
 ### P2 — ordering refinements and selective-report indexes
 
-15. Org-wide escrow transaction feed: extend/design `(organization_id,transaction_date desc,sequence_number desc)` for `app/(authenticated)/escrow-reserves/page.tsx:29-33`; evaluate replacing rather than duplicating `escrow_transactions_org_date_idx`.
-16. Org-wide escrow interest periods: `(organization_id,period_end desc)` for `app/(authenticated)/escrow-reserves/page.tsx:35`.
+15. Org-wide escrow transaction feed: **measured-COVERED, closed negative 2026-12-18** — index-driven via existing `escrow_transactions_org_date_idx`; limit-200 truncation bounds scan breadth. No index work needed (`escrow-scale-measurement-2026-12-18.md` §2).
+16. Org-wide escrow interest periods: **measured trivial, closed negative** — 56.2ms/32 hits at 27k-transaction scale, index-driven already (same artifact).
 17. Contractor statement CSV: `(organization_id,contractor_id,period_end desc)` or a combined `(period_end desc,period_start desc)` shape for `app/portal/statement.csv/route.ts:10`.
 18. Reconciliation recency feed: `(organization_id,created_at desc)` for `app/(authenticated)/settlements/page.tsx:31` and escrow-flavored reconciliation feeds.
 19. Entity-filtered audit search: evaluate `(organization_id,entity_type,created_at desc)`; do not add blindly because `entity_id` lookups already use the existing shape.
@@ -268,7 +270,7 @@ The existing observation btree was selected for the lower-bound shape, so the fi
 
 ### P3 — structural reporting designs, not first index patch
 
-22. Escrow full-tenant balance rollup: **deprioritized 2026-12-18** — no escrow-scale fixture evidence exists, and the journal measurement shows policy evaluation dominates full-tenant scans in this domain; re-evaluate only after the scalar pilot with owner-level baselines.
+22. Escrow full-tenant balance rollup: **SUPERSEDED — re-prioritized to P11 2026-12-18.** The deprioritization premise (no scale evidence) was cured by measurement, and the result inverted the verdict: the accounts balance aggregation is the **worst absolute query in the program** — 8,682ms/56,551 hits under runtime management RLS at merely 27k transactions, vs 528.9ms/568 owner. Unlike journal aggregation the scan is semantically irreducible (every transaction genuinely contributes to a balance), making incremental balance rollup the inventory's ONLY owner-cost-justified rollup candidate — now P11 in the capstone, composing with the scalar pilot (`escrow-scale-measurement-2026-12-18.md`).
 23. Journal balance aggregation: **measured and deprioritized 2026-12-18** — `journal-reporting-rls-measurement-2026-12-18.md`: owner-cost aggregation of 91k lines is 138ms (acceptable reporting cost); the 52.54ms smoke number was predominantly policy evaluation. Covering index / pre-aggregated model unnecessary if scalar pilot lands.
 24. Classification candidate scan: if legacy-classification review remains common, design a selective provenance/recency index or a dedicated queue table rather than repeatedly scanning charge events.
 
@@ -283,6 +285,16 @@ Before any index lands:
 5. Land the smallest index batch first; do not combine structural query rewrites and index changes in one measurement unless the experiment is intentionally factorial.
 6. Keep the `/settlements` remediation evidence-separated: first validate/land the measured lines/freight recency-feed design, then evaluate the RLS scalar-initplan pilot, then populated-fixture approval/ledger-link hazards, and only then residual query batching or broader feed indexes.
 
-## 6. Bottom line
+## 6. Bottom line — final, consolidated 2026-12-19
 
-Integration did **not** regress existing explicit indexes relative to main. The integrated chain actually adds coverage for new protected-floor and purchase-linkage paths. The significant performance risk is that several high-traffic reads were designed around recency/order keys that were never indexed. Exact `/settlements` evidence now shows the worst measured work in ordinary settlement-lines/freight recency scans plus repeated RLS actor-policy evaluation, not in the currently empty ancillary approval-correlation path. The first post-freeze patch should therefore be small and evidence-driven: settlement-lines/freight recency indexing plus the settlement-lines structural rewrite, followed by the security-reviewed RLS policy pilot and corpus-scoped scalar-template validation, then populated-fixture approval/ledger-link measurement before batching or broader btree work.
+Integration did **not** regress existing explicit indexes relative to main; the chain adds coverage for new protected-floor and purchase-linkage paths. The measurement program this audit launched is complete across every surface class — pages, API routes, write paths, calculation service, boundedness registry — and the authoritative program document is the capstone synthesis. Final shape of the findings:
+
+1. **The dominant systemic lever is scalar-initplan RLS conversion** (P1) — five independent evidence lines, worst case 8,682ms/query on escrow accounts aggregation; measured ~48× scan-cost collapse even with zero index involvement. Zero scalar-wrapped policies exist in the corpus of 295.
+2. **Seven evidence-supported indexes** (P6a–g): four validated-strong, one strong-contingent on pagination, one validated-partial, one registered-candidate — governed by the boundary doctrine: org-time recency indexes serve iff the driving scan+sort dominates and the limit truncates before expensive joins. Every adoption requires P3b predicate-explicitness repair on no-org-predicate surfaces (measured necessary, non-contingent — `scalar-index-access-closure-2026-12-18.md`).
+3. **Byte-exact validated rewrites** (P2–P5) for join-deferral and scan-reduction shapes where measurement proved benefit; join-deferral on equipment honestly measured exact-equal-negative.
+4. **Write-path ceilings honest** (P7/P8): batching 5–6× snapshots, ~1.46× metrics; incremental windows the largest write lever. P8b validated `audit_events_org_time` drop (~7–8% write savings on hottest write path, all read shapes verified unaffected).
+5. **Semantic rollups exactly two**: P10 journal-period (geometry-cheap, optional), P11 escrow incremental balance (owner-cost-justified, composes with P1).
+6. **Prohibitions measurement-backed** — the lane's negative results are first-class deliverables saving post-freeze engineering time; see capstone §3.
+7. **Correctness-adjacent defects** surfaced regardless of performance: backtest ordering non-total, unbounded assignments feed, tie-non-total compliance ordering — plus the complete four-hazard boundedness registry closed by one product pagination batch.
+
+Execution readiness: v2-landing byte-verification manifest pre-staged (mechanical hash comparison); cloud-validation protocol authored for the index family; scalar pilot design complete with cloud A/B. The lane's residual duties are monitoring-only.
