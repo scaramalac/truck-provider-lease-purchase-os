@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-19T09:25:56.435Z",
+  "probe": "missing-gaps-delta-positive",
+  "groups": [
+    {
+      "name": "matrixCsvSynchronization",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "manifestGapInventory",
+      "pass": true,
+      "controls": 7
+    },
+    {
+      "name": "rulesEngineSurfacing",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "legalWorkflowsPageRendering",
+      "pass": true,
+      "controls": 4
+    },
+    {
+      "name": "positiveDefectDetection",
+      "pass": true,
+      "controls": 7
+    },
+    {
+      "name": "honestScopeBoundaries",
+      "pass": true,
+      "controls": 3
+    }
+  ],
+  "controlCounts": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0
+  },
+  "failedControls": [],
+  "rowHashes": {
+    "matrixImplLen": 1142,
+    "matrixEvidenceLen": 454,
+    "matrixStatusLen": 173,
+    "csvRowSha256": "f24754cb43f130bdcad29f141c25de314d5e38e023fdd381a3ffd8482db7236e"
+  },
+  "overallPass": true
+}

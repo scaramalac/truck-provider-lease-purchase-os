@@ -205,3 +205,17 @@
 ## 2026-12-19T09:01:24Z — dana verification heartbeat
 
 P11-002 machine-readable manifest dedup verification complete, report written (`machine-manifest-delta-verification-2026-12-19.md`). Verdict: PARTIALLY CORROBORATED — substantive line-ending regeneration claim independently reproduced (LF byte-exact `f2fda3ee…`; CRLF hash `1b04b7c9…` diverges only in embedded inventory-hash field), but writer artifact fails its own central claim: matrix/CSV status cells are NOT verbatim-synchronized for P11-002 (implementation/evidence are). Probe PASS 47/47 including positive defect detection; traceability 31/31; typecheck/migration-list(244)/phase12(175)/legal(49/185) all PASS. No non-lane changes after `9fef5403`. Committing and pushing evidence.
+
+## 2026-12-19T09:26:24Z - dana verification heartbeat
+
+P11-003 missing-document-gaps dedup verification complete (`missing-document-gaps-delta-verification-2026-12-19.md`).
+Verdict: PARTIALLY CORROBORATED - matrix/CSV verbatim synchronization PASS (unlike P11-002); gap inventory,
+rules-engine line-267, and page-rendering claims exact. BUT evidence cell carries two false coverage claims:
+(1) 'no test verifies blocker propagation into rules-engine resolution output' is false - legal-workflow-rules.test.ts:121
+tests exactly that and passed; persistence test pins exact length 5.
+(2) 'substituted gap record would not fail the suite' is false - arrayContaining requires all five types present.
+col6 also omits both rules-engine test files despite implementation claim centering on rules-engine surfacing.
+Errors understate coverage (inverse direction) but are false canon statements.
+Probe PASS 31/31 incl. positive defect detection; 41 pure tests passed, 8 persistence tests env-INCONCLUSIVE;
+typecheck/migration(244)/phase12(175)/legal(49/185) PASS. Compliance batch-1 review concordant with Dana P11-002
+verdict (MM-DOC-R1). Committing and pushing.
