@@ -4031,3 +4031,9 @@
 - WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-19T18:23:35.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-19T18:21:31.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T18:24:37.000Z; assignment: V5 conformance review
+
+## 2026-12-19T18:51:25.416Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-19T18:30:08.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
