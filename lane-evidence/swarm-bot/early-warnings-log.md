@@ -4328,3 +4328,34 @@
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T22:27:17.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T22:26:31.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T22:52:53.018Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T22:31:12.000Z; assignment: V5 conformance review
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T22:58:19.242Z
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-19T22:36:06.000Z; assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-19T22:36:16.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-19T22:36:56.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-19T22:35:56.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- CRITICAL: `pluto` entered dead (was idle), age 2h 1m, last activity 2026-12-19T20:56:50.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-19T22:38:02.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-19T23:04:03.471Z
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-19T22:42:33.000Z; assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-19T22:43:45.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-19T22:43:49.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-19T22:41:51.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T23:10:44.088Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-19T22:49:42.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat

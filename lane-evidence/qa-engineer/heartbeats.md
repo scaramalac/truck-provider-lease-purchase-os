@@ -363,3 +363,7 @@ The oracle acceptance criteria are machine-verified throughout with fail-closed 
 ## 2026-12-19T22:35:00Z — liveness: v1.7 census oracle green end-to-end
 
 v1.7 published with census oracle machine-expressed and verified end-to-end green (CRITICAL=0 ROWS=17 EQUALITY=pass); arman's machine-check caught a falsified universal in the adjudication (CTO erratum, zero material impact, per-file TSV binding mandated — the adversarial layer catching even the adjudicator). Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-19T22:55:00Z — liveness: v1.7 ratified no-defect, binding re-execution authorized
+
+v1.7 ratified NO-DEFECT with census 17/17 exact; binding re-execution authorized (attempt 4); frozen surface byte-stable across the repair cycle. Zero QA-role items. Reduced-cadence witness per burn directive.
