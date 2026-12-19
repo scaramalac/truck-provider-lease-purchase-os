@@ -1,14 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-19T01:36:46.345Z)
+# SWARM BOT early warnings — current (2026-12-19T01:41:57.943Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 5h 12m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
-| critical | pluto | dead | 8h 36m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
-| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-19T01:15:35.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-19T01:15:33.000Z |
-| critical | security-reviewer | dead | 6h 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
+| warning | angel | idle | 23m | mildly-darkness | CI-truth corroboration | 2026-12-19T01:18:56.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-19T01:21:46.000Z |
+| warning | atlas | idle | 23m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-19T01:18:54.000Z |
+| critical | cto | dead | 5h 18m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-18T20:23:57.000Z |
+| warning | dana | idle | 20m | silk-field | — | 2026-12-19T01:21:53.000Z |
+| critical | pluto | dead | 8h 41m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-18T17:00:27.000Z |
+| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-19T01:19:02.000Z |
+| critical | security-reviewer | dead | 6h 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-18T19:16:02.000Z |
 
 ## Freeze-window warnings
 - **critical** 2203edb landed on a frozen product surface after HARD FREEZE with no exemption channel: release-tester: heartbeat — watch posture, verification-armed for run-2 epoch
