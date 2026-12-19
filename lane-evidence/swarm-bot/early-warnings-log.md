@@ -3494,3 +3494,10 @@
 ## 2026-12-19T12:59:56.442Z
 - RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+
+## 2026-12-19T13:05:09.971Z
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-19T12:43:16.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-19T12:42:18.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-19T12:42:29.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-19T12:42:40.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-19T12:42:30.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
