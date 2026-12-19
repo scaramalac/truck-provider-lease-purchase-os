@@ -4272,3 +4272,7 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-19T22:00:05.304Z
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-19T21:37:55.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T21:39:57.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
