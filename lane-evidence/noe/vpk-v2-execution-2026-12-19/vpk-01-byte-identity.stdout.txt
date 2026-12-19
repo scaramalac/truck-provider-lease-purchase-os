@@ -1,0 +1,33 @@
+PASS bytesUnderTest emit-environment-attestation.mjs — canon blob sha256 match
+PASS canonical-LF emit-environment-attestation.mjs — no CR bytes in blob
+PASS bytesUnderTest freeze-server-launcher.mjs — canon blob sha256 match
+PASS canonical-LF freeze-server-launcher.mjs — no CR bytes in blob
+PASS bytesUnderTest freeze-journal.mjs — canon blob sha256 match
+PASS canonical-LF freeze-journal.mjs — no CR bytes in blob
+PASS bytesUnderTest binding-run-operator-checklist.md — canon blob sha256 match
+PASS canonical-LF binding-run-operator-checklist.md — no CR bytes in blob
+PASS bytesUnderTest positive-controls-journal-producer.mjs — canon blob sha256 match
+PASS canonical-LF positive-controls-journal-producer.mjs — no CR bytes in blob
+PASS bytesUnderTest positive-controls-server-launcher.mjs — canon blob sha256 match
+PASS canonical-LF positive-controls-server-launcher.mjs — no CR bytes in blob
+PASS bytesUnderTest positive-controls-env-attestation.mjs — canon blob sha256 match
+PASS canonical-LF positive-controls-env-attestation.mjs — no CR bytes in blob
+PASS bytesUnderTest produce-freeze-members.mjs — canon blob sha256 match
+PASS canonical-LF produce-freeze-members.mjs — no CR bytes in blob
+FAIL probeFile RUNBOOK.md — MISMATCH got 11d6f65adc57507fea0a8e4d167291997564ed3f72b36a0ee91aabf468ed717d
+FAIL probeFile vpk-01-byte-identity.mjs — MISMATCH got dacc998ea04c5c57d4b41af11c2cc3c2b3101bb61fc35a93448c3ac8953039b8
+FAIL probeFile vpk-02-g1-git-env-negatives.mjs — MISMATCH got dffeea438dbf7a2286bd09057f85b0cbdb2c7a73b4d55dc338c3e2368b042359
+FAIL probeFile vpk-03-g2-worktree-semantics.mjs — MISMATCH got b7aaa130f948ad6cf5a79a42b4d9b56151b8a2a98e8d3b884d3e461067104273
+FAIL probeFile vpk-04-g3-dotenv-closure.mjs — MISMATCH got e60e6d20b8a1f0d018878085f4c0b675854392aa717d37e451c839d1ce6be7c7
+FAIL probeFile vpk-05-g4-serverappenv.mjs — MISMATCH got ec5020e470843d7cc64c5627b2d8dd342c652a011ca8006b190f5b3c79397c9b
+FAIL probeFile vpk-06-g5-static-semantics.mjs — MISMATCH got 9120d05e1851d9821dc6c3a1e68fa0ece26321152c387eeb393e349cfccbefb3
+FAIL probeFile vpk-07-controls.mjs — MISMATCH got a89635c97885991a14c57c1af9e2a718ecb97a4d5d8680d4b3596b39268caec2
+FAIL probeFile vpk-10-live-positive.mjs — MISMATCH got 65c8d44f921480c9b9a94e0def10ebfe60acbeaef41c5ba404e7de941b2ff51e
+FAIL probeFile vpk-11-live-refusals.mjs — MISMATCH got d0b33f1919c4334a9f56ec5c046d88e67f182bb608382c210ace7e18866076a6
+FAIL probeFile vpk-12-atomic-overwrite.mjs — MISMATCH got e9fdbef394667ff63b165700c6770697f388732ef83384a91dce24693d88812c
+FAIL probeFile vpk-13-dotenv-race.mjs — MISMATCH got 7b25feadf6999b4b655b4ff335890a790e29f351942e97381ce394002afc8158
+FAIL probeFile vpk-14-live-dotenv-set.mjs — MISMATCH got a845f845210df1d58cf41c2e7597665e25ec01dc5bc1972a6278f6516d39aa71
+FAIL probeFile vpk-15-appenv-mismatch.mjs — MISMATCH got e0ad4eb8ddedca63b56f064f0f5bd5ec52f389a47cf08b860918da5090a68534
+FAIL probeFile vpk-16-live-positive-values.mjs — MISMATCH got 69f7bb959cb3014aca62d0641af968f69a6786886e9ef38f136ee0cae9fee40d
+FAIL probeFile vpk-17-harness-byte-binding.mjs — MISMATCH got 0acb454a181b4701d2ddde910175906eea323cb4a7e08fca746960889e125512
+VPK-01: 16 pass, 16 fail

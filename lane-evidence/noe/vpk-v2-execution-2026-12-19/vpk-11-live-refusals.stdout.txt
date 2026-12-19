@@ -1,0 +1,16 @@
+PASS L11-3 visible residue witnesses checkoutCleanAtStart=false — value=false
+PASS L11-4a .env.test residue refuses launcher before spawn — rc=2 freeze-server-launcher fails closed: dotenv-loadable residue present in worktree root: .env.test — Next startup would lo
+PASS L11-4b .env.production.local residue refuses launcher — rc=2
+PASS L11-5 --set-env NODE_ENV=test refused live — rc=2
+PASS L11-6 GIT_DIR substitution measures intended repo HEAD — measured=4d5fb1912322 head=4d5fb1912322
+PASS L11-7 server-app-env without attestation refuses live — rc=2
+PASS L11-8 journal hash-chain verifies intact after witness append — rc=0 {
+ "chainIntact": true,
+ "entries": 1,
+ "state": {
+  "checkoutCleanAtStart": false
+ }
+}
+
+VPK-11: 7 pass, 0 fail
+VPK-11 artifacts retained at /tmp/vpk11-KMnLfu
