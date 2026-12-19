@@ -311,3 +311,4 @@ Committing and pushing.
 - 2026-12-19T17:33:35Z — P11-023 audit-trail verification complete: CORROBORATED/PASS, payload/state distinction verbatim-exact at trigger scope. Probe 20/20, vitest 31/31. 3 rows remain.
 - 2026-12-19T17:59:55Z — P11-024 copy-delivery verification complete: CORROBORATED/PASS, enforcement asymmetry machine-verified exact. Probe 18/18, vitest 31/31. 2 rows remain.
 - 2026-12-19T18:27:35Z — P11-025 wet-signature verification complete: CORROBORATED/PASS, method-label honesty machine-verified exact. Probe 20/20, vitest 31/31. Final row P11-032 landed, queued next.
+- 2026-12-19T18:51:47Z — P11-032 security-RBAC verification complete: CORROBORATED/PASS. MILESTONE machine-confirmed: zero col6==col7 duplicates across all 37 P11 rows — dedup queue genuinely exhausted. Probe 17/17, vitest 31/31. Mission complete at current canon; transitioning to drift-watch.
