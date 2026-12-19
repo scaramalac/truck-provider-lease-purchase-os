@@ -261,6 +261,13 @@ if ('checkoutCleanAtStart' in journal) {
   if (typeof purity.measuredAt !== 'string' || Number.isNaN(Date.parse(purity.measuredAt))) {
     refuse('preSupplementationPinPurity measuredAt missing or unparseable — temporal binding mandatory');
   }
+  // PFM-1(ii) temporal corroboration, machine-checked fail-closed per the pin-purity
+  // evidence-class ruling: the measurement must strictly precede journal existence —
+  // a measurement timestamped at-or-after init never corroborates pre-supplementation
+  // purity, and the temporal position is the whole epistemic content of the entry.
+  if (!(Date.parse(purity.measuredAt) <= Date.parse(journalRaw.createdAt))) {
+    refuse(`preSupplementationPinPurity measuredAt ${purity.measuredAt} is not at-or-before journal creation ${journalRaw.createdAt} — temporal position contradicts pre-supplementation measurement; uncorroborated transport never certifies`);
+  }
   executionStartCleanlinessEvidence = { form: 'branch-c-pin-purity', measuredAt: purity.measuredAt, measurementClass: purity.measurementClass || null };
 } else {
   refuse("journal carries neither legacy checkoutCleanAtStart witness nor branch-(c) preSupplementationPinPurity — execution-start cleanliness evidence absent; an unbound start state never certifies this run");
