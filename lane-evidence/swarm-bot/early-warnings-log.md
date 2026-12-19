@@ -3784,3 +3784,10 @@
 - WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-19T15:46:08.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-19T16:12:53.236Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-19T15:51:11.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-19T15:51:32.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-19T15:51:23.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
