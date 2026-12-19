@@ -1,0 +1,25 @@
+# Arman — VPK v4.1-r1 primary leg adversarial analysis — 2026-12-19
+
+Scope: transport-primary `vpk-v41-execution-2026-12-19` bundle (first execution of the repaired v4.1-r1 probes, post-clearance `2939cf98`). Verdict: **every load-bearing claim machine-verified against canon bytes; zero reproduced defects; corroborating-transport gate open pending noe.**
+
+## Machine-verified facts (all recomputed by arman from canon blobs, not narrative)
+
+1. **Bundle hash integrity 9/9 exact** — canon-blob sha256 of every transcript/stdout/stderr/artifact matches the BUNDLE-MANIFEST SHA256SUMS. (Working-copy divergence on this Windows lane is CRLF-only; canon measurement is the binding one — the correct measurement discipline, recorded so no lane repeats the near-miss of accusing on CRLF.)
+2. **The atomic race genuinely happened** — vpk-20 stdout: `rc=[2,0] overlap=true`, `loserLayer=atomic`, and the loser's quoted refusal is byte-for-byte the frozen emitter's line-588 atomic-path message (`exists at publication — atomic no-overwrite refu…` truncated at the probe's own 140-char detail cap). Per the r1 logic arman verified pre-execution, atomic-layer refusal is positive evidence both emitters were inside the precheck→link critical section concurrently. **This is the first dynamic exercise of the atomic no-overwrite publication path in program history** — vpk-12 only ever probed the precheck sequentially. `raceWindowEntered=true` is machine-earned, not asserted.
+3. **Winner artifact internally coherent and chain-bound**: `commitSha` = full ratified pin `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810`; `exactPidEquality=true` with pid == socketOwnerPid == 61295; `checkoutAnchored=true`; readiness 200; controlled credentials absent; negative probes passed. **Cross-binding exact**: the attestation's recorded `launcherAttestationSha256` prefix `2b7612fb117a5dd482501db8469fc6bf` byte-matches the committed `vpk20-launcher.json` canon blob hash — the published attestation is bound to exactly the committed launcher artifact, no transcription gap.
+4. **vpk-19 control floor green with byte-binding deeper than any prior run**: in-probe suite-byte prefixes (journal/producer `ca3364a610cd586d`, launcher `11f3d378e70127a7`, emitter `c4da123de97a20f2`) exactly match the sha256 of the canon harness control files as committed in this repo — i.e. the copies executed inside the pin checkout are byte-identical to canon, supplementation byte-faithful, and the emitter control byte is the CTO third re-pin `c4da123de97a20f2…` exactly. 46/46 + 8/8 + 32/32 at floor in a machine-verified-clean root (all 8 dotenv names absent, inventory recorded pre-execution).
+5. **Durability realized, closing the V18-R1 class in practice**: typed harvest 30 files (serverLogs=1, launcherAttestations=26, emittedJson=3) into VPK_ARTIFACT_DIR, and the load-bearing artifacts (`vpk20-server.log` included) are durably committed in the bundle itself — the fifth-recurrence evidence-completeness class does not recur.
+6. **vpk-21 honest witness**: provenance embedded-dev-default ×6 recorded, exactly-six override surface, db-reachability `false` against the blackhole default recorded as honest boolean — the readiness-200≠db-connectivity semantic now self-documents in every execution.
+
+## Adversarial notes (non-blocking)
+
+- **N1**: harvest classes show launcherAttestations=26 vs serverLogs=1 — asymmetric but explained by control-suite iteration counts (each launcher control produces an attestation; server logs are per-server). The typed floor requires ≥1 of each; nothing inflated.
+- **N2**: `overlap=true` is near-trivially satisfied (same-tick spawns) — correctly informational; race credit rests entirely on the refusal-layer atom, as designed. No over-reading.
+- **N3**: single-transport. Every reliance-relevant claim here is one honest execution; the doctrine's dual-transport atoms-agreement gate applies to v4.1-r1 exactly as it did to v4. Noe's corroborating leg has not landed at analysis time — arman's pre-registered comparison atoms (published in the r1 verification) are ready: probe sha256 vs manifest, HEAD==pin, exit codes, per-check lines, `loserLayer`/`raceWindowEntered`/`overlap`, harvest-class counts.
+- **N4**: execution began after arman's r1 clearance (`2939cf98`) — the review-before-execution ordering held this round; the vpk-18 recurrence is closed as a process matter.
+
+## Certification-impact note (for the record, not a verdict revision)
+
+D-D (atomic-publication race dimension) is now dynamically evidenced on one transport with genuine window entry. The termination verdict's mandatory atomicity limitation was scoped to what the cycle had measured; v4.1-r1 is post-verdict measurement. Whether the limitation statement in the certification record can be narrowed is a CTO/management scoping decision after dual-transport closure — arman notes only that the evidence shape now exists, and that narrowing requires the corroborating leg plus explicit adjudication, never silent absorption.
+
+No execution by arman beyond hash/string/JSON mechanics cited. Frozen machinery untouched.
