@@ -4390,3 +4390,9 @@
 ## 2026-12-19T23:44:13.075Z
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-19T23:49:45.408Z
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-19T23:29:32.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-19T23:28:40.000Z; assignment: Index-gap and CI runtime analysis, design first
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-19T23:28:48.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-19T23:27:52.000Z; assignment: Independent wave verification; note stale heavy-green caveat
