@@ -1,0 +1,70 @@
+{
+  "schema": "ci-doctor/control-oracle-corrective/v2",
+  "dateUtc": "2026-12-19T06:55Z",
+  "lane": "ci-doctor",
+  "status": "unlanded-evidence-only",
+  "validatedAgainstCanon": "f520480cd3bfd10571a2b110059fd8e4897115a7",
+  "patch": {
+    "artifact": "lane-evidence/ci-doctor/ea-c21-real-launcher-corrective-v1.patch",
+    "sha256": "cd2c5ff38b7324135071bf4a270d9948ac09439fa6d35752f4f5b6d22fccc5fa",
+    "bytes": 12279,
+    "crCount": 0,
+    "nulCount": 0,
+    "unicodeReplacementCount": 0,
+    "target": "lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs",
+    "preimageBlob": "1a5ea8540c4d7f652e3b3f7dca9adc5c3e72e433",
+    "postimageBlob": "b19fa6c8c8028281bc9944c252ae300cfbbab9d2",
+    "postimageBytes": 38920,
+    "postimageCanonicalLfSha256": "c4da123de97a20f2128f05def5a1a0f1047891e489592ad86c38247988683962"
+  },
+  "semanticRepair": {
+    "usesRealFreezeServerLauncher": true,
+    "manualNextStartSpawnRemoved": true,
+    "handBuiltLauncherFixtureRemoved": true,
+    "controlCount": 32,
+    "assertionStrengthDirection": "increased",
+    "syntheticRunShapeKeysExactMatchVpk16": [
+      "APP_ENV",
+      "DATABASE_URL",
+      "DATABASE_URL_ANONYMOUS",
+      "DATABASE_URL_CONTRACTOR",
+      "DATABASE_URL_MANAGEMENT",
+      "AUTH_SECRET"
+    ],
+    "newTruthfulnessAssertions": [
+      "real launcher exact checkout commit",
+      "readinessStatusAtLaunch 200",
+      "negative startup probes allPassed and exitCode 0",
+      "controlled absence by construction",
+      "exact six operator set-env keys",
+      "APP_ENV exactly test",
+      "dotenv absence at immediate pre-spawn measurement",
+      "nonempty server log exists"
+    ],
+    "serverLogPublication": "copied to declared VPK_ARTIFACT_DIR when present with unique no-overwrite filename"
+  },
+  "validation": {
+    "applyCachedCheckExit": 0,
+    "applyCachedExit": 0,
+    "postimageBlobExact": true,
+    "nodeSyntaxCheckExit": 0,
+    "sixRunShapeValuesExactMatchVpk16": true,
+    "realLauncherChainCrossValidation": {
+      "primaryVpk16SatisfiesArtifactAssertions": true,
+      "noeVpk16SatisfiesArtifactAssertions": true
+    },
+    "livePosixExecutionOfPatchedControlClaimed": false
+  },
+  "governanceIfAccepted": {
+    "independentNonAuthorReviewRequired": true,
+    "oracleOnlyRepair": true,
+    "thirdRepinTargetSha256": "c4da123de97a20f2128f05def5a1a0f1047891e489592ad86c38247988683962",
+    "postRepinAction": "vpk-07-only re-execution on both transports in prepared full clone/root"
+  },
+  "notRepairedHere": [
+    "vpk-07 root-context dependence",
+    "vpk-07 raw-child-stderr suppression on early control exit",
+    "top-level .next/BUILD_ID absence in clean pack checkout"
+  ],
+  "measuredSurfaceMutated": false
+}

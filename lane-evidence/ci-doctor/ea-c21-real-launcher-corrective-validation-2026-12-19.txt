@@ -1,0 +1,56 @@
+EA-C21 real-launcher corrective validation transcript
+Generated 2026-12-19T06:55Z by ci-doctor lane
+Canon validated: f520480cd3bfd10571a2b110059fd8e4897115a7
+
+Patch byte identity
+  artifact: lane-evidence/ci-doctor/ea-c21-real-launcher-corrective-v1.patch
+  sha256: cd2c5ff38b7324135071bf4a270d9948ac09439fa6d35752f4f5b6d22fccc5fa
+  bytes: 12279
+  CR bytes: 0
+  NUL bytes: 0
+  Unicode replacement characters: 0
+
+Application validation using a temporary index at canon
+  git apply --cached --check: exit 0
+  git apply --cached: exit 0
+  postimage blob: b19fa6c8c8028281bc9944c252ae300cfbbab9d2
+  expected postimage blob: b19fa6c8c8028281bc9944c252ae300cfbbab9d2
+  exact match: yes
+
+Postimage byte validation
+  bytes: 38920
+  canonical-LF sha256: c4da123de97a20f2128f05def5a1a0f1047891e489592ad86c38247988683962
+  CR bytes: 0
+  NUL bytes: 0
+  Unicode replacement characters: 0
+  node --check: exit 0
+
+Static closure oracle
+  manual nextBin spawn removed: true
+  real freeze-server-launcher.mjs invocation present: true
+  hand-built launcher fixture removed: true
+  dotenv immediate-pre-spawn absence assertion present: true
+  controlled-absence assertion present: true
+  nonempty server-log assertion present: true
+  unused spawn import removed: true
+  exact six run-shape env values match vpk-16 constants: true
+
+Genuine-chain cross-validation from already executed vpk-16 artifacts
+  primary artifact: lane-evidence/transport-primary/vpk-v3-execution-2026-12-19/artifacts/vpk16-launcher.json
+    commitSha: 4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+    readinessStatusAtLaunch: 200
+    negativeStartupProbes: allPassed=true exitCode=0
+    controlledAbsenceByConstruction: true
+    dotenv absentAtImmediatePreSpawnMeasurement: true
+    operatorSetEnvKeys: APP_ENV, AUTH_SECRET, DATABASE_URL, DATABASE_URL_ANONYMOUS, DATABASE_URL_CONTRACTOR, DATABASE_URL_MANAGEMENT
+  noe artifact: lane-evidence/noe/vpk-v3-execution-2026-12-19/artifacts/vpk16-launcher.json
+    commitSha: 4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+    readinessStatusAtLaunch: 200
+    negativeStartupProbes: allPassed=true exitCode=0
+    controlledAbsenceByConstruction: true
+    dotenv absentAtImmediatePreSpawnMeasurement: true
+    operatorSetEnvKeys: APP_ENV, AUTH_SECRET, DATABASE_URL, DATABASE_URL_ANONYMOUS, DATABASE_URL_CONTRACTOR, DATABASE_URL_MANAGEMENT
+
+Boundary
+  Windows lane did not execute the patched posix control chain live.
+  The cross-validation proves the real launcher/emitter chain and env values are already feasible/green on both Linux transports; it is not a substitute for independent review and vpk-07 re-execution of exact patched control bytes.
