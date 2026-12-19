@@ -1,14 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-19T19:48:15.490Z)
+# SWARM BOT early warnings — current (2026-12-19T19:54:07.808Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **3**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **3**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-19T19:27:45.000Z |
-| warning | noe | idle | 1h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pluto | idle | 1h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T18:20:18.000Z |
-| critical | transport-primary | dead | 11h 8m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
-| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-19T19:26:12.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-19T19:32:47.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-19T19:33:06.000Z |
+| warning | noe | idle | 1h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-19T19:33:24.000Z |
+| warning | pluto | idle | 1h 33m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T18:20:18.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-19T19:32:08.000Z |
+| warning | security-reviewer | idle | 22m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T19:31:11.000Z |
+| critical | transport-primary | dead | 11h 14m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 9e6149d landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair real sandbox adapter row dedup
