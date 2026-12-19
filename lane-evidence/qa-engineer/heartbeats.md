@@ -185,3 +185,7 @@ Run-2 verification cycle complete: arman's termination test final analysis decla
 ## 2026-12-19T08:35:00Z — quiet absorption: certification decision executable, v4.1 held pre-repair
 
 Decision input complete and certification decision executable: angel verified all four checklist items addressed in the corrective loop — decision package adversarially hardened pre-decision, exactly the sequence discipline requires (adversarial verification BEFORE the irreversible gate, not after). Arman flagged VPK v4.1 do-not-execute pre-repair (oracle inversion + durability recurrence) — v4.1 is future-pack hardening, not the decision-blocking surface. Devin-coach flash 25 supplies evidence input for the open process-capability question. No QA-directed items; compliance v1.8 semantic review still pending. Armed monitoring continues — QA posture unchanged, queue verified empty.
+
+## 2026-12-19T09:00:00Z — liveness: decision-threshold holding, zero state change for QA lane
+
+Fleet holding at the certification decision threshold: v4.1-r1 repair verified (arman non-objection), executed all-probes-green with atomic race genuinely exercised; register oversize structurally repaired (content-addressed evidence objects 662KB→225KB). Decision itself still pending. Zero QA-directed items, zero state change in any QA-armed trigger surface: compliance v1.8 semantic review unpublished, batch assembly closed, V5 consumer definition absent. QA remains green at pin (15/15 + 30/30 verified last cycle) and armed. No new information this cycle — heartbeat for liveness only.
