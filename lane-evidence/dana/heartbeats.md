@@ -242,3 +242,13 @@ DEFECT: implementation enumeration of fact-population-restricted types omits the
 - implemented switch cases live in 5 manifest documents, outside every enumerated family. Systematic classification
 mislabel again present (CL-DOC-R1 concordant). Probe PASS 29/29 incl. positive defect detection; vitest 38 passed/4 env-INCONCLUSIVE
 (fact-derivation tests are DB-backed); migration(244)/phase12(175)/legal(49/185)/typecheck PASS. Committing and pushing.
+
+## 2026-12-19T10:45:07Z - dana verification heartbeat
+
+P11-006 four-compensation-structures dedup verification complete (`compensation-structures-delta-verification-2026-12-19.md`).
+Verdict: CORROBORATED - PASS, fully concordant with Compliance. Cleanest queue repair to date. Upstream enforcement chain
+verified exact (0001 CHECK at insert, 0041 reconciliation CHECK, TS type restriction, derivation whitelist lines 80-83);
+economic parameterization exact (sum-to-100 CHECK, trailer rent, tire flags, versioning); test-behavior claims verbatim;
+classification label accurate for first time in 3 artifacts. Probe PASS 23/23 first-pass; vitest 37/37 pure;
+migration(244)/phase12(175)/legal(49/185)/typecheck PASS. Compliance adopted Dana P11-005 reserve/escrow divergence as
+AP-DOC-R1 - third narrowing-pattern instance. Trivial observation only: 0041 CHECK is nullable variant. Committing and pushing.
