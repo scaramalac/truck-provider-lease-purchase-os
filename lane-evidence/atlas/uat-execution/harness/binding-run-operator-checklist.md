@@ -1,3 +1,5 @@
+> **SUPERSEDED — DO NOT USE FOR RUN-2.** This checklist is the Windows-era pre-pivot operator procedure. CTO adjudication `run2-operator-procedure-adjudication-2026-12-19` (lane-evidence/cto/) rules: the environment generator is OUT of the certified run-2 path; the certified shape is the manual exact six-key construction machine-witnessed in `security-reviewer/run2-invocation-dryrun-2026-12-19`. This document is retained unmodified as a historical artifact.
+
 # Binding RC run — operator checklist (executor: ATLAS)
 
 Pin-parameterized end-to-end sequence. Every step is fail-closed: a step that cannot complete correctly stops the run — never improvise past a failure. Rehearsal evidence never substitutes; every artifact derives from the fresh execution at the exact pin.
