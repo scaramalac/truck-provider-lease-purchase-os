@@ -2813,6 +2813,57 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         },
         recommendedAction: 'Close the EA-C21 residual on correct bytes, publish the formal verdict, then the verification cycle is complete — but run-2 still cannot execute before the management decision.'
       });
+      // --- CONTAMINATED-POSITIVE retraction wave (2026-12-19, fourth wave) ---
+      const ctoContamPath = 'lane-evidence/cto/control-floor-contamination-adjudication-2026-12-19.md';
+      const ctoContam = readFileAt(ref, ctoContamPath) || '';
+      const ctoContamExact = ctoContam.includes('green RETRACTED') && ctoContam.includes('CONTAMINATED-POSITIVE') && ctoContam.includes('manufactures green') && ctoContam.includes('reproduced in both directions') && ctoContam.includes('oracle-layer throughout');
+      if (ctoContamExact) upsertFinding({
+        id: 'AW-RC-CONTROL-FLOOR-CONTAMINATED-POSITIVE-RETRACTED',
+        class: 'evidence-integrity', severity: 'high', status: 'tracked-adjudicated',
+        title: 'control-floor green retracted as CONTAMINATED-POSITIVE: EA-C21 passed only because dotenv residue in the canon working tree invisibly supplied the mandatory keys its hand-minimal spawn omitted — green-only-when-dirty, reproduced in both directions',
+        owner: 'CTO/transport-primary / ci-doctor (detector) / viktor (vpk-07 probe redesign) / management (certification weight of CTO self-verification)', refs: { integration: ref },
+        evidence: {
+          ruling: ctoContamPath,
+          mechanism: 'vpk-07 executes controls from the canon working tree (probe-relative resolution), not the pin checkout; canon root carries .env residue (817 bytes, present since Dec 13) which Next loads post-exec — invisible to the emitter exec-environment inspection; identical bytes green in dirty tree, red in clean pin checkout, byte-for-byte the failure shape noe measured',
+          structuralDefects: 'oracle architecture defect (hand-spawn bypasses real launcher and its WIT-F3/WIT-R2 dotenv gates) + probe-design defect (byte-UNBOUND control copies executing in dirty context, defeating vpk-17 binding)',
+          namedClass: 'CONTAMINATED-POSITIVE — a positive control that can only pass in contaminated environments is worse than no control: it manufactures green; positive-control portability must now include a clean-environment executability proof',
+          evidenceIntegrityAccounting: 'SECOND operator evidence event in one night (after the fabricated hash), this one NOT self-caught — detected by ci-doctor independent analysis; green was reported to management as green and retracted within the hour; recurrence of evidence-surface defects in CTO-lane output is explicitly a legitimate management consideration for certification weight',
+          unaffected: 'measured surface verdict path intact — vpk-16/vpk-10 genuine positives execute through the REAL launcher in the hash-bound pin checkout on both transports; oracle-layer throughout'
+        },
+        recommendedAction: 'Control floor is OPEN until: real-launcher corrective dual-reviewed (done: atlas+arman no-defect), vpk-07 probe redesign executes byte-bound VPK_REPO copies with execution-root dotenv inventory witness, and both transports green in verifiably clean environments. Scanner note: my prior-cycle register recorded the retracted green as positive — this finding supersedes it; the scanner honestly carries the correction forward.'
+      });
+      if (ctoContamExact) positive('contaminated-positive-independent-detection-mitigation-chain-worked', 'the contamination was NOT self-caught — it was detected by ci-doctor independent analysis, machine-confirmed end-to-end on the primary host in both directions (dirty green / clean red, byte-identical failure shape to noe clean-clone), and retracted in the open within the hour with zero minimization: the independent-adversarial-lane mitigation chain worked exactly as designed on the hardest possible target (the adjudicating lane own evidence)', {
+        ruling: ctoContamPath,
+        watcherNote: 'contrast with fabricated-hash (self-caught): the fleet now has one instance of each correction path in the same night — both acceptable, but the independent-detection path is the structurally important one'
+      });
+      const alvaBindErrPath = 'lane-evidence/alva/vpk-v3-byte-binding-erratum-2026-12-19.md';
+      const alvaBindErr = readFileAt(ref, alvaBindErrPath) || '';
+      const alvaBindErrExact = alvaBindErr.includes('silent unbinding') && alvaBindErr.includes('FULL execution path') && alvaBindErr.includes('Scope overreach') && alvaBindErr.includes('Temporal staleness');
+      if (alvaBindErrExact) positive('binding-verification-full-execution-path-lesson-canonized', 'alva erratum corrects its own byte-binding closure with a permanent verification lesson: gate-binds-X plus process-executes-Y with X!=Y is a silent unbinding even when both halves are individually machine-green — binding verification must trace which resolved files the measured process actually opens, and freeze-vs-repin temporal interactions must be flagged as soon as a re-pin lands; unaffected portions (live-probe binding, dual-transport outcome agreement) honestly delineated and stand', {
+        erratum: alvaBindErrPath,
+        watcherNote: 'self-correcting analyst lane refining verification methodology itself — this lesson generalizes to every binding claim in the certification surface including run-2'
+      });
+      const ctoAdoptPath = 'lane-evidence/cto/ea-c21-real-launcher-corrective-adoption-2026-12-19.md';
+      const tpPosixGreen = (readFileAt(ref, 'lane-evidence/transport-primary/heartbeats.md') || '') + (readFileAt(ref, 'lane-evidence/transport-primary/ea-c21-posix-validation-note-2026-12-19.md') || '');
+      const posixGreenNonCert = tpPosixGreen.includes('32/32') && tpPosixGreen.includes('non-certifying');
+      const armanCorrectiveReview = readFileAt(ref, 'lane-evidence/arman/ea-c21-real-launcher-corrective-adversarial-review-2026-12-19.md') || readFileAt(ref, 'lane-evidence/arman/heartbeats.md') || '';
+      const correctiveEndorsed = armanCorrectiveReview.includes('no defect') || armanCorrectiveReview.includes('endorse');
+      if (posixGreenNonCert && correctiveEndorsed) positive('ea-c21-real-launcher-corrective-adopted-third-repin-honestly-noncertifying', 'the real-launcher corrective chain executed per the bounded procedure: ci-doctor authored with dotenv-mutation refusal evidence, atlas machinery-owner review no-defect, arman adversarial review no-defect-with-residuals, CTO adopted as third oracle re-pin — and the posix validation green 32/32 in clean pin checkout is explicitly labeled NON-CERTIFYING because the vpk-07 probe redesign (byte-bound resolution + dotenv inventory witness) and dual-transport clean-environment execution are still pending', {
+        watcherNote: 'correct epistemics: the implementer-side green is honestly scoped as non-certifying rather than inflated into closure — the regress-stopper principle (devin-coach flash 24) in operation'
+      });
+      upsertFinding({
+        id: 'AW-RC-VPK-DUAL-TRANSPORT-BYTE-AGREEMENT-PENDING',
+        class: 'validation-evidence', severity: 'high', status: 'tracked-validation-pending',
+        title: 'verification cycle regressed then recovering: measured-surface verdict path intact and dual-transport outcome agreement stands, but control floor is OPEN pending vpk-07 probe redesign plus dual clean-environment re-execution — v4 pack direction ruled',
+        owner: 'viktor (vpk-07 redesign) / both transports / arman+viktor (verdict) / management (certification path)', refs: { integration: ref },
+        evidence: {
+          retracted: 'primary control-floor green (8c90cd72) retracted as certification-grade evidence — contaminated positive; dual-transport vpk-07 agreement literally true but agreement-on-a-non-certifying-measurement',
+          stands: 'measured surface frozen bytes untouched; vpk-16/vpk-10 genuine positives green on both transports through the real launcher in hash-bound pin checkout; dual-transport outcome-agreement verification unaffected (measured convergence not byte-binding) per alva erratum',
+          openGates: ['vpk-07 probe redesign: byte-bound VPK_REPO resolution + execution-root dotenv inventory witness (viktor, small bounded change)', 'corrected control floor green on BOTH transports in verifiably clean environments', 'formal dual-analyst verdict citing target-correctness atoms', 'management certification-path decision'],
+          regressStopper: 'termination test is not met; run-2 remains blocked regardless — the contamination costs no additional calendar time unless management decisions land first'
+        },
+        recommendedAction: 'One dual clean-context execution closes both corrective and probe redesign if they land together. Verify the dotenv inventory witness is machine-recorded, not narrative.'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
