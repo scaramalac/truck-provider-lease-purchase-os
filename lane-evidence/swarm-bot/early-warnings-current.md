@@ -1,14 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-19T09:31:18.160Z)
+# SWARM BOT early warnings — current (2026-12-19T09:36:30.432Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **3**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **3**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T08:05:26.000Z |
-| critical | noe | dead | 2h 11m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T07:19:51.000Z |
-| critical | pluto | dead | 4h 45m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
-| critical | security-reviewer | dead | 4h 46m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
-| warning | transport-primary | idle | 51m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-19T09:16:26.000Z |
+| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-19T09:14:53.000Z |
+| warning | cto | idle | 1h 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T08:05:26.000Z |
+| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-19T09:16:26.000Z |
+| critical | noe | dead | 2h 16m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T07:19:51.000Z |
+| critical | pluto | dead | 4h 50m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
+| critical | security-reviewer | dead | 4h 52m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
+| warning | transport-primary | idle | 56m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** f901574 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into ci-doctor/work
