@@ -2559,6 +2559,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         const text = readFileAt(ref, file) || '';
         if (!/management/i.test(text) || !/process-capability/i.test(text) || !/final-bytes|FB-F1/i.test(text) || !/adjudication|disposition|decision/i.test(text)) return false;
         if (file.endsWith('posix-evidence-semantics-adjudication-2026-12-18.md') || file.endsWith('post-escalation-repair-authority-adjudication-2026-12-18.md')) return false;
+        if (/decision-package/i.test(file)) return false; // decision-package and addenda are decision INPUTS published before the owner decides, never the decision itself
         const t = lastCommitTimeSeconds(ref, file);
         return finalFailVerdictTime && t && t >= finalFailVerdictTime;
       });
@@ -2964,6 +2965,12 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       if (alvaV41Exact && correctiveOrdered) positive('v41r1-corrective-loop-correct-ordering-race-genuinely-exercised', 'the v4.1 corrective loop executed in the CORRECT order this time — arman pre-execution design review caught the inverted oracle (V41-F1: green structurally unreachable in exactly the race scenario the probe exists to measure) before any execution, repair followed, arman verified the repair with non-objection, THEN transport executed: atomic race genuinely exercised with machine-derived raceWindowEntered credit (precheck-only refusal exits INCONCLUSIVE-RACE with zero D-D credit — the race dimension cannot pass vacuously), all probes green, alva independently verified all three findings closed in canon bytes with the sharpened standard; the race-injector dimension of the v4.1 standing obligation is substantively discharged', {
         verification: alvaV41Path,
         watcherNote: 'ordering discipline corrected exactly where vpk-18 violated it — review-verify-execute sequencing now holding; ariel correctly scopes v4.1 as additive coverage: the termination verdict stands untouched regardless'
+      });
+      const ctoAddendumPath = 'lane-evidence/cto/decision-package-addendum-negative-evidence-and-process-history-2026-12-19.md';
+      const ctoAddendum = readFileAt(ref, ctoAddendumPath) || '';
+      if (ctoAddendum.includes('NONE waived') && ctoAddendum.includes('false-finality') && ctoAddendum.includes('before the owner decides')) positive('decision-package-addendum-negative-evidence-inventory-unminimized-process-history', 'the angel corrective loop produced the strongest governance artifact of the program: the decision-package addendum consolidates run-1 49 findings with NONE waived (all standing permanently in the certification record with conversion rules), the authority-gap episode honestly narrated with unminimized weight (one false-finality representation, one escalation-bypassing landing, one post-hoc scope reinterpretation — principled but explicitly flagged as post-hoc for management weighing), and the pin-defect near-miss recorded as the closest approach to wrong-target certification with the recurrence class itself named decision-relevant — all published BEFORE the owner decides, corrective-of-input not decision', {
+        addendum: ctoAddendumPath,
+        watcherNote: 'the package now carries its own negative evidence — a decision made against this input is maximally informed; scanner detector corrected so these input documents can never be misread as the decision itself'
       });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
