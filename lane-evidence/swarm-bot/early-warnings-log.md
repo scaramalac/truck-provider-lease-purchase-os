@@ -4386,3 +4386,7 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T23:15:56.000Z; assignment: V5 conformance review
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-19T23:15:04.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-19T23:44:13.075Z
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
