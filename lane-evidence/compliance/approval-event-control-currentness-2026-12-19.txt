@@ -1,0 +1,33 @@
+# Compliance approval-event-control canon-review currentness evidence
+generated_utc: 2026-12-19
+reviewed_integration_head: ff500b9b015b9c19fe171a5a722419c07759003f
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 4208d7771a464d5fe256ca8dddf8e8728663d6ce
+4208d7771a464d5fe256ca8dddf8e8728663d6ce
+580591a4cc4a50d5ebba62ad37a3625e94cc51a8
+docs(technical-writer): correct shared approval-event primitive semantics
+# exit_code=0
+
+## controlled-surface drift check since review commit
+  $ git diff --name-only 4208d7771a464d5fe256ca8dddf8e8728663d6ce..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output
+# exit_code=0
+
+## adoption counts at head
+  $ python -c "a=open('lib/actions/ancillary.ts',encoding='utf-8').read().count('recordApprovalEvent(db'); s=open('lib/actions/settlements.ts',encoding='utf-8').read().count('recordApprovalEvent(db'); d=open('lib/integrations/datatruck-import.ts',encoding='utf-8').read().count('recordApprovalEvent(db'); print('ancillary',a,'settlements',s,'datatruck',d)"
+ancillary 1 settlements 2 datatruck 3
+# exit_code=0
+
+## compact canon probe
+  $ python lane-evidence/compliance/probe-approval-event-control-review.py
+23/23 PASS
+# exit_code=0
+
+## static documentation validation at reviewed-head working tree
+   Start at  23:28:11
+   Duration  1.87s (import 65%, tests 23%, transform 9%, worker 3%)
+
+legal package validation passed with execution blockers: 49 documents, 185 decision rows
+sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+static validation reused — identical integration head ff500b9b, captured minutes prior
