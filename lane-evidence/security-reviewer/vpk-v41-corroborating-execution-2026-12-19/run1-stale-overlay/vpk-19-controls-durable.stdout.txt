@@ -1,0 +1,14 @@
+VPK-19-0 VPK_REPO HEAD = 4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+PASS VPK-19-0 VPK_REPO HEAD equals VPK_PIN
+VPK-19-1 execution-root dotenv inventory: {".env":{"present":false},".env.local":{"present":false},".env.production":{"present":false},".env.production.local":{"present":false},".env.development":{"present":false},".env.development.local":{"present":false},".env.test":{"present":false},".env.test.local":{"present":false}}
+PASS VPK-19-1 execution root verified clean — zero loadable dotenv residue
+VPK-19 suite-byte journal/producer: sha256=ca3364a610cd586d…
+PASS journal/producer: 46/46 controls pass (floor 46)
+VPK-19 suite-byte launcher: sha256=e8b0e05d27f09b72…
+FAIL launcher: rc=1 7/8 controls pass floor=8 :: 7/8 controls pass | FAIL LA-C3: launcher refuses nonexistent --git executable — unexpected refusal basis: freeze-server-launcher fails closed: --git must be an absolute executable path
+VPK-19 suite-byte emitter: sha256=2376bd5747610f9c…
+FAIL emitter: rc=1 31/32 controls pass floor=32 :: 31/32 controls pass | FAIL EA-C21: residual-4: exact-owner GREEN positive — real next server, full corroboration chain, rc 0 emission — control server pid 620363 never reached socket-owned readiness on 4731
+VPK-19 artifact harvest: 28 files -> /home/ubuntu/gatec-review/publish-clone/lane-evidence/security-reviewer/vpk-v41-corroborating-execution-2026-12-19/artifacts (0 dir failures)
+VPK-19 harvest classes: serverLogs=1 launcherAttestations=25 emittedJson=2
+PASS VPK-19-2 typed durability floor — server log + launcher attestation + emitted artifact harvested :: logs=1 launcherAtt=25 otherJson=2 harvested=28
+VPK-19: 1/3 suites green (byte-bound, clean-root-verified, durable)
