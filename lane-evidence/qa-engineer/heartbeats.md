@@ -287,3 +287,11 @@ Decision-input freeze protocol adopted — frozen enumerated index at decision m
 ## 2026-12-19T16:15:00Z — liveness: decision surface frozen, quiet holding
 
 Quiet holding with decision surface frozen. Zero change in QA-armed trigger surfaces. Liveness heartbeat only.
+
+## 2026-12-19T16:50:00Z — canon absorbed: OWNER DECISIONS LANDED — RUN-2 GO; QA trigger-state update
+
+**The owner decisions landed 16:24Z** — verbatim "I'll go with your recommendations on both," interpreted content-explicitly (stronger than letter citation): (1) reliance-grade certification of the witness-machinery evidence chain for the frozen release candidate at pin 4d5fb191 bounded by the mandatory limitations, atomicity exclusion LIFTED; (2) supplementation branch (c) — certified unit = pin tree + hash-bound declared overlay, BC-oracle machine-verifies dirty-file-set equality exactly. Frozen decision-input index byte-exact 7/7, reverified independently by arman. Execution sequence activated steps 1-6, fail-closed.
+
+QA trigger-state update, recorded exactly: (1) **owner-decision trigger RESOLVED** — the sole gate is passed; (2) QA correctly has NO role in the execution sequence (steps assigned to security-reviewer/arman/ariel/alva/CTO — QA is outside the certification chain, as it should be); (3) **the directive explicitly orders "V5/CO01-CO20 work remains queued behind the certification record — nothing dilutes operator/verifier capacity until it lands"** — QA's V5/G1 golden-fixture track is therefore correctly dormant by authority, not by neglect; batch-2 assembly, v1.8 adoption track, matrix v5, and V5 consumer definition all inherit this sequencing; (4) G0 merge-train preparation resumes in parallel — integration-lead planning surface QA monitors passively for batch-2 implications.
+
+QA posture: armed monitoring continues with narrowed trigger set. QA performs no verification on the run-2 execution surface — densely and correctly owned. QA's machinery remains green at pin; correctives positioned for whenever batch-2 opens.
