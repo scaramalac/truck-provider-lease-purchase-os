@@ -3040,3 +3040,14 @@
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-19T07:18:14.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-19T07:18:43.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-19T07:16:12.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T07:44:23.319Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-19T07:21:51.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-19T07:24:19.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-19T07:19:51.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-19T07:21:45.000Z; assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `transport-primary` entered idle (was active), age 24m, last activity 2026-12-19T07:20:02.000Z; assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
