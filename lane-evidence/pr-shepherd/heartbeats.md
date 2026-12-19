@@ -289,3 +289,7 @@ Status: active high watch. Security-reviewer: run-2 invocation dry-run GREEN on 
 ## 2026-12-19T05:27:51Z — VPK execution authorized; CRLF identity adjudicated
 
 Status: active high watch. CTO b43a3c92: VPK_PIN override transport instruction - execution authorized with ratified pin explicit. CTO 61176b75: probe-file canonical-LF identity adjudication - CRLF skew defect-of-record, corrected binding published. Ariel independent artifact verification 27/27 hash-binding T1/T2 compliant. Arman critical flags (live byte-binding, oracle coverage, byte-agreement protocol) absorbed into adjudication cycle. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-19T06:15:00Z — pin target-correctness adjudicated; vpk v3 verified
+
+Status: active high watch. CTO 48a3caa4: pin target-correctness adjudication - v2 valid, atoms amended, v3 refuse-by-default. CTO f10d5fc4: vpk v3 delta spec (L16-4 schema correction + run-2 env shape). Vpk v3 executed and verified: alva 8/8 manifest anchors canon-exact chain genuine; ariel 53/56 exact with 3 omissions erratum-corrected byte-identical. Angel: pin adjudication verified sound, flag closed. PAT delta 72 conformance. Code-health v8 PASS 84/84 corpus-clean. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
