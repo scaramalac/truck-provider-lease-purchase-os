@@ -4047,3 +4047,10 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-19T18:39:25.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-19T18:40:25.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T19:07:36.336Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-19T18:46:55.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T18:46:57.000Z; assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
