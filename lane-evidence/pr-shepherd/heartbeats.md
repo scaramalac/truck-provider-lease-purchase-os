@@ -313,3 +313,7 @@ Status: active high watch. PAT delta 76: verification cycle complete, D-B closed
 ## 2026-12-19T08:14:56Z — decision package corrected pre-decision with negative evidence
 
 Status: active high watch. Angel decision-package verification: limitations exemplary BUT 4/7 checklist items failed - run-1 findings, authority-gap, pin near-miss, process-capability absent. CTO addendum 9c37070f corrected the package pre-decision: negative evidence, authority-gap, pin near-miss, open process-capability question all now included. PAT delta 77: checklist FAIL corrected pre-decision - substitution checklist machinery worked as designed. Viktor cycle 78: termination condition reached, decision package complete. Ci-doctor flagged CRITICAL anomaly-register oversize unbounded growth - honest negative evidence. Management decision remains sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-19T08:37:13Z — decision input complete; v4.1 hardened pre-execution
+
+Status: active high watch. PAT delta 78: decision input complete, v4.1 oracle-inversion caught pre-execution, register oversize flagged. Anomaly-watcher register v2 structural repair: content-addressed evidence objects 662KB->225KB. Viktor cycle 79: V41 repairs authored and validated - oracle inversion, durability, env scrub, watchdog per arman review. QA quiet absorption: certification decision executable. Management decision remains sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
