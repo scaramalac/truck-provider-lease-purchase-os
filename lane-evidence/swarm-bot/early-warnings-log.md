@@ -4060,3 +4060,11 @@
 - WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-19T18:52:09.000Z; assignment: unknown
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-19T18:52:41.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-19T19:18:10.102Z
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-19T18:56:47.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-19T18:56:24.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-19T18:56:06.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
