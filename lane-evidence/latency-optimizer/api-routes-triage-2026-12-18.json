@@ -1,0 +1,20 @@
+{
+  "auditExport": {
+    "medianMs": 1.3,
+    "hits": 14,
+    "plan": [
+      "Limit rows=6 hits=14",
+      "  Index Scan audit_events via audit_events_org_created_idx rows=6 hits=14"
+    ]
+  },
+  "kpiSnapshotsFeed": {
+    "medianMs": 0.1,
+    "hits": 2,
+    "plan": [
+      "Sort rows=0 hits=2",
+      "  Nested Loop rows=0 hits=2",
+      "    Index Scan kpi_snapshots via kpi_snapshots_organization_id_metric_definition_id_period_s_key rows=0 hits=2",
+      "    Index Scan kpi_metric_definitions via kpi_metric_definitions_organization_id_metric_key_key rows=0 hits=0"
+    ]
+  }
+}
