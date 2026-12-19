@@ -103,3 +103,4 @@
 - 11:16Z quiet holding — run-2 procedure adjudicated, holding for owner decisions. No metric routing. Lane idle-correct.
 - 11:40Z deck cleared to THREE items — governance pre-adjudicated; ci-gate exact-object exception ratified hash machine-verified. Owner decisions approaching. No metric routing. Lane idle-correct.
 - 12:02Z holding — phantom recurrence disclosed, forensic loop live; decision inputs accumulating, surface at three items. No metric routing. Lane idle-correct.
+- 12:26Z phantom mechanism EXPLAINED — recombination candidate: both source strings machine-verified present in canon; detector functioning, pre-registered discriminating test live. No metric routing. Lane idle-correct.
