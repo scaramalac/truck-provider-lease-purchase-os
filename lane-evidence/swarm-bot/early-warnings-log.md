@@ -3000,3 +3000,9 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-19T06:46:58.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+
+## 2026-12-19T07:17:03.794Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-19T06:55:17.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-19T06:55:28.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-19T06:55:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T06:55:34.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
