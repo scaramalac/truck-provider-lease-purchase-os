@@ -125,3 +125,4 @@
 - 19:46Z v1.5 repair cycle conforming — harness2 patch diff-isolation machine-verified fail-closed exact (alva). No metric routing. Lane idle-correct.
 - 20:10Z run-2 void-2 — canon harness2 startedAt ReferenceError, one-line repair smoke-verified production-verified; void-2 adjudicated, canon-source repair authorized, single-pass consolidated sequence. No metric routing. Lane idle-correct.
 - 20:33Z void-2 canon repair cycle — MC-30 depth-smoke binding; void-to-re-execution arc 34min triple-verified. No metric routing. Lane idle-correct.
+- 20:56Z depth-smoke executing — grandfather ruling correct (closed-run ci-gate exact object byte-immutable). No metric routing. Lane idle-correct.
