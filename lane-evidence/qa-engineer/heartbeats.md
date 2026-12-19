@@ -371,3 +371,7 @@ v1.7 ratified NO-DEFECT with census 17/17 exact; binding re-execution authorized
 ## 2026-12-19T23:20:00Z — liveness: first certifiably-possible binding run in flight
 
 Binding re-execution in flight under v1.7 — the first certifiably-possible run of the entire arc (every prior attempt voided pre-certification by the fail-closed machinery, exactly as designed). Step-5 corroboration armed. Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-19T23:40:00Z — liveness: run-2 GREEN through emission, packaging adjudicated into v1.8
+
+Run-2 GREEN through emission — execution green fully preserved; packaging phase surfaced branch-(c) composition interactions, escalated and adjudicated consolidated into v1.8 without improvisation (the peeling epistemics pattern: each layer's defects surface only after the prior layer closes — recursive depth-limit, logical structure not defect). Zero QA-role items. Reduced-cadence witness per burn directive.
