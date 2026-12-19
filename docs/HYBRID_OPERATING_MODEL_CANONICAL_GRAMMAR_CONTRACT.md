@@ -1,11 +1,11 @@
 # Hybrid Operating Model Canonical Grammar Contract
 
-**Status:** G1 design contract, v0.5 — queued off-integration hardening candidate responsive to Compliance DS4-R1 through DS4-R4 and correcting the controlled-vocabulary registry identity pin.
+**Status:** G1 design contract, v0.6 — queued off-integration hardening candidate responsive to Compliance DS4-R1 through DS4-R4 and correcting controlled-value packaging boundaries.
 **Date:** 2026-12-18 UTC
 **Lane:** software-factory / domain architecture
 **Companion contracts:** source-envelope/import, canonical entity topology, and dimension snapshot resolver candidates
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, resolver implementation, source adapter, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
-**Candidate relationship:** additive hardening companion. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts. It is intended to be composed into v0.6 revisions of the source-envelope, snapshot-resolver, and canonical-entity candidates. Adoption requires CTO/architecture and Compliance review under the current freeze/batch posture.
+**Candidate relationship:** additive hardening companion. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts. It is intended to be composed into v0.7 revisions of the source-envelope, snapshot-resolver, and canonical-entity candidates. Adoption requires CTO/architecture and Compliance review under the current freeze/batch posture.
 
 ## 0. Purpose
 
@@ -28,7 +28,7 @@ Initial versions:
 | Canonical identity profile | `HS-ID-1` |
 | External source-key normalization profile family | `HS-SRCKEY-NORM-1` |
 | Controlled vocabulary registry | `HS-VOCAB-1` |
-| Governance policy registry artifact | `HS-GOV-POLICY-REG-2026-12-18.v2` |
+| Governance policy registry artifact | `HS-GOV-POLICY-REG-2026-12-18.v3` |
 | Controlled population registry within that artifact | `HS-POPULATION-REG-2026-12-18.v2` |
 | Canonical object/reference succession profile | `HS-ID-SUCC-1` |
 | Asserted relationship-evidence object profile | `HS-REL-EVIDENCE-1` |
@@ -302,7 +302,7 @@ Rules:
 3. Artifact references bind artifact kind, immutable version, canonical serialization, SHA-256 artifact bytes, registration digest, structured scope, valid time, controlled vocabulary use, and governance-policy use wherever artifact interpretation consumes policy rows.
 4. Review-artifact factual, arrangement, and jurisdiction scopes are `ControlledScopeRef` objects under `HS-SCOPE-1`; they are never free-text strings. Jurisdiction scope uses a jurisdiction target controlled by `ControlledJurisdictionKey`.
 5. Supersession and correction references are non-recursive exact identity objects. Recursive reference expansion is prohibited; validation walks the immutable correction/supersession chain with cycle detection and depth bounded by chain length.
-6. Legacy v0.3 references may be adapted only through explicit lossless mapping evidence: raw legacy values remain in restricted lineage, controlled values are assigned only by registered mappings or exact structured evidence, missing tenant/revision/scope/digest/vocabulary identity remains unresolved, and canonical use fails closed until the successor object is complete.
+6. Legacy v0.3 references may be adapted only through explicit lossless mapping evidence: raw legacy values remain in restricted lineage, controlled values are assigned only by registered mappings carrying machine-readable `canonicalAssignments` and `mappingCondition` or by exact structured evidence, missing tenant/revision/scope/digest/vocabulary identity remains unresolved, and canonical use fails closed until the successor object is complete.
 7. A successor object that cannot represent a legacy fact losslessly must not silently narrow it. It preserves the raw payload/lineage and produces unresolved/conflicted canonical state according to the owning contract.
 8. Digest inputs that contain source, artifact, review, or evidence references include the exact successor object fields above; producer-selected subsets are insufficient.
 
@@ -368,12 +368,12 @@ Registry identity for this candidate:
 
 | Property | Value |
 |---|---|
-| registry version | `HS-VOCAB-REG-2026-12-18.v2` |
-| registry schema version | `HS-VOCAB-REGISTRY-SCHEMA-1` |
-| canonical LF/git-blob SHA-256 | `087151a5e80e91ebed72fcc44aa0392599d7745c3a719720d4b3ff8af2f44f2e` |
-| canonical LF/git-blob bytes | `210354` |
-| canonical JSON SHA-256 under `HS-CANON-JSON-1` | `f234f9c77eccc1d39a3d2be456eda37f14837a5a417852c3e9e5e7a10412f929` |
-| canonical JSON bytes | `141025` |
+| registry version | `HS-VOCAB-REG-2026-12-18.v3` |
+| registry schema version | `HS-VOCAB-REGISTRY-SCHEMA-2` |
+| canonical LF/git-blob SHA-256 | `86bbfa4dc9bf6100729d634df137f751ec88208fd109f6524846462693007467` |
+| canonical LF/git-blob bytes | `256570` |
+| canonical JSON SHA-256 under `HS-CANON-JSON-1` | `2ed6ea650903c12b4f10ea6304d4f65abafa353e28d13433a0aa84afb8216d98` |
+| canonical JSON bytes | `170572` |
 | status | active design-candidate registry |
 
 The registry artifact is normative for initial values. It defines, for every controlled type and initial value: semantic meaning, valid use context, owning control plane, active/deprecated state, introduction version, deprecation/supersession fields, unknown-value handling, logical-vs-physical representation rules, change control, migration/restatement policy, raw-external-value preservation, and digest participation.
@@ -390,7 +390,7 @@ Rules:
 
 ### 6.2 Controlled logical types
 
-The initial registry covers at least the following logical types. These types remain distinct even when their physical representation is a string:
+The initial registry covers at least the following logical types. These types remain distinct even when their physical representation is a string. The v3 registry additionally centralizes access output granularity, identity-sensitive field classes, subject-access gate kind/status, access-use classes, and identity redaction projection forms; those types are normative in the exact registry artifact even when not redundantly restated as TypeScript aliases here:
 
 ```ts
 type ControlledDimensionKey = string;
@@ -533,28 +533,28 @@ Rules:
 6. `jurisdictionScope` is a convenience projection only when the target set implies exactly one jurisdiction; otherwise it is null. It must never contradict a jurisdiction target.
 7. `validFrom`/`validThrough` use `HS-TIME-1` inclusive-start/exclusive-end semantics and the central null-bound registry. They constrain the scope's validity; they do not replace target identity.
 8. Scope digest identity is the SHA-256 over canonical bytes of the full structured `ControlledScopeRef`, including `scopeVersion`, exact `vocabularyUse`, targets, nested population policy identity, jurisdiction projection, and valid bounds. Two scopes with different target composition are never equivalent merely because their display labels match.
-9. Every artifact, fact, capacity assignment, role occupancy, overlap/layer key, not-applicable decision, gate decision, readiness projection, and resolver digest that uses `ControlledScopeRef` uses this structured grammar. Legacy/free-text scope values are untrusted source evidence only and must be mapped explicitly or quarantined.
+9. Every artifact, fact, capacity assignment, role occupancy, overlap/layer key, not-applicable decision, gate decision, readiness projection, and resolver digest that uses `ControlledScopeRef` uses this structured grammar. Legacy/free-text scope values are untrusted source evidence only and must be mapped explicitly or quarantined. For access-policy evaluation, conservative `scopeCovers(factScope, requestedScope)` is true only when the two complete scope objects have byte-identical `HS-CANON-JSON-1` serialization or the fact scope is `global_tenant` for the same tenant; no narrower composite, population-membership, jurisdiction-containment, or fact-class subsumption inference is permitted. A fact `scopeRefs` array covers a requested array only when every requested scope is covered by at least one fact scope under that exact rule; unknown or malformed scope shape fails closed rather than partially covering.
 
 ### 6.4 Governance policy registry artifact identity — `HS-GOV-POLICY-REF-1`
 
 The exact machine-readable governance policy artifact for this candidate generation is `docs/HYBRID_OPERATING_MODEL_GOVERNANCE_POLICY_REGISTRY.json`:
 
-- registry artifact version `HS-GOV-POLICY-REG-2026-12-18.v2`;
-- canonical LF/git-blob SHA-256 `365d476334a88c3166d2e8c1d7484e682bd1b458c3a5589ab40fd0338669eff1`;
-- canonical JSON SHA-256 under `HS-CANON-JSON-1` `b166993503bac558b68b4018a676e0ae436ad99a573b9d3ab7ceae6188b60497`;
+- registry artifact version `HS-GOV-POLICY-REG-2026-12-18.v3`;
+- canonical LF/git-blob SHA-256 `b23907b74ba0b5982220444ffca476e2f87fa98baf90fa2d3639e1f97ab9d637`;
+- canonical JSON SHA-256 under `HS-CANON-JSON-1` `34970de392ac0271f7edaf23c9737247cdb551e5d8915f4cf40429607e30e3d4`;
 - controlled population registry version `HS-POPULATION-REG-2026-12-18.v2`;
 - artifact-requirement matrix version `HS-ARTIFACT-MATRIX-2`;
 - row-adaptation matrix version `G1-ROW-ADAPT-2026-12-18.v2`;
-- access-policy version `G1-ACCESS-2026-12-18.v3` and algorithm version `HS-ACCESS-ALGO-1`.
+- access-policy version `G1-ACCESS-2026-12-18.v4`, algorithm version `HS-ACCESS-ALGO-1`, subject-gate policy version `HS-SUBJECT-GATE-2`, and controlled-value packaging boundary `HS-POLICY-VALUE-BOUNDARY-1`.
 
-This artifact is the exact machine-verifiable authority for controlled population definitions, the artifact/review requirement matrix, the row-adaptation matrix, actor-authority groups, controlled entitlement predicates, access matrix entries, dimension overlays, and the ordered access-decision algorithm. Markdown tables in the design documents are explanatory excerpts only and are not complete or independently authoritative. A direct contradiction with the exact registry artifact is a design defect and implementation must fail closed until a reviewed revision resolves it; implementers must not choose between them dynamically.
+This artifact is the exact machine-verifiable authority for controlled population definitions, the artifact/review requirement matrix, the row-adaptation matrix, actor-authority groups, controlled entitlement predicates, access matrix entries, dimension overlays, the ordered access-decision algorithm, subject-access prohibition predicates, and the controlled-value packaging boundary. Markdown tables in the design documents are explanatory excerpts only and are not complete or independently authoritative. A direct contradiction with the exact registry artifact is a design defect and implementation must fail closed until a reviewed revision resolves it; implementers must not choose between them dynamically.
 
 Rules:
 
 1. Every use of a controlled population, artifact-requirement row, row-adaptation row, or access-policy evaluation carries exact `GovernancePolicyUse` identity or an exact reviewed successor.
 2. `registryCanonicalJsonSha256` is independently recomputed over the registry artifact's semantic JSON bytes before interpretation. The canonical LF digest additionally binds repository evidence identity. Floating branch, path-only, or version-only references are insufficient.
 3. A registry change creates a new artifact/version/digest and explicit migration/restatement disposition. Existing evidence is never silently reinterpreted.
-4. Probe evidence, resolver requests/results, adaptation decisions, artifact verification, scope evaluation, and access-projection digests must bind these exact versions/digests where they consume the corresponding policy content.
+4. Probe evidence, resolver requests/results, adaptation decisions, artifact verification, scope evaluation, and access-projection digests must bind these exact versions/digests where they consume the corresponding policy content. Access-policy evaluation must additionally bind `HS-POLICY-VALUE-BOUNDARY-1`: central controlled values resolve to active controlled-vocabulary members, exact policy-local machine keys are valid only inside the digest-pinned governance artifact boundary, and unclassified scalar values or shadow vocabularies fail closed.
 5. The registry artifact is design evidence only. It does not authorize implementation, schema migration, production access enforcement, or freeze bypass.
 
 ### 6.5 Registry digest participation
@@ -672,7 +672,7 @@ Rules:
 
 ## 9. Artifact/review requirement matrix — `HS-ARTIFACT-MATRIX-2`
 
-The exact machine-readable matrix is the `artifactRequirementMatrix` member of governance policy registry artifact `HS-GOV-POLICY-REG-2026-12-18.v2` with canonical LF SHA-256 `365d476334a88c3166d2e8c1d7484e682bd1b458c3a5589ab40fd0338669eff1` and canonical JSON SHA-256 `b166993503bac558b68b4018a676e0ae436ad99a573b9d3ab7ceae6188b60497`. The following table is a human-readable explanatory excerpt, is not complete, and is not independently authoritative. Matrix use must bind exact `GovernancePolicyUse`; it is versioned and must be narrowed only through Compliance/CTO review.
+The exact machine-readable matrix is the `artifactRequirementMatrix` member of governance policy registry artifact `HS-GOV-POLICY-REG-2026-12-18.v3` with canonical LF SHA-256 `b23907b74ba0b5982220444ffca476e2f87fa98baf90fa2d3639e1f97ab9d637` and canonical JSON SHA-256 `34970de392ac0271f7edaf23c9737247cdb551e5d8915f4cf40429607e30e3d4`. The following table is a human-readable explanatory excerpt, is not complete, and is not independently authoritative. Matrix use must bind exact `GovernancePolicyUse`; it is versioned and must be narrowed only through Compliance/CTO review.
 
 Every `factUse` key is a controlled `ControlledArtifactFactUseKey`. The exact registry artifact contains a machine-readable `factUseDefinitions` entry for each key binding controlled member dimensions, fact kinds, assertion keys, dimensionless-use semantics, join rules, and wrong-kind behavior. Dimension families are packaging metadata only: they never create parallel vocabularies, never expand resolver dimensions, and never broaden access. Empty member-dimension sets are exact for non-snapshot identity/artifact uses and are not implicit wildcards.
 
@@ -856,7 +856,7 @@ type DerivedRelationshipValue =
     };
 ```
 
-Integer basis points must be exact safe integers. Null means unknown, never zero. Arrays have schema-declared deterministic ordering; party IDs and controlled values are canonically sorted unless the schema explicitly defines another order. Any additional derivation kind requires a new registry/policy version and an exact output schema before use.
+Integer basis points must be exact safe integers. Null means unknown, never zero. Arrays have schema-declared deterministic ordering; party IDs and controlled values are canonically sorted unless the schema explicitly defines another order. Any additional derivation kind requires a new registry/policy version and an exact output schema before use. The `kind` discriminator must exactly mirror the controlling `ControlledDerivationKind` value and adds no independent vocabulary; output-state literal families are bounded schema-native literals only inside the exact type-member paths enumerated by the controlled-vocabulary registry schema-native boundary, not reusable business meaning or a shadow registry.
 
 ### 10.4 Derived relationship fact shape
 

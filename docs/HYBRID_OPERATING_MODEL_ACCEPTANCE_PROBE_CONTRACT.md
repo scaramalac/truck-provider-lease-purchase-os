@@ -1,6 +1,6 @@
 # Hybrid Operating Model Acceptance Probe Contract
 
-**Status:** G1 design contract, v1.7 — queued off-integration additive acceptance-probe candidate responsive to Compliance DS4-R1 through DS4-R4 upstream design-suite hardening, Compliance's V5/G1 monetary representation boundary, Compliance V12-R1 through V12-R3 exact artifact-identity residuals, V13-R4 monetary-position/Linux-disposition residuals, Compliance's canon-adopted builder-emitted monetary-position doctrine, and QA APC-V15-1 canonical-heading byte-range exactness failure. v1.1 repinned the upstream grammar/source/entity/resolver/vocabulary/governance artifacts and added the four upstream-design probe families; v1.2 added tagged exact-cent comparison representation, wrong-representation negative controls, extraction-profile coverage-pin corrections, and terminal probe-section byte boundaries; v1.3 corrected internal matrix-population consistency controls; v1.5 bound controlled monetary positions through builder-emitted digest-participating JSON-pointer metadata and dispositioned Linux binding-host reliance; v1.6 corrected exact-byte encoding/doctrine-text defects. This v1.7 candidate supersedes v1.6 before design adoption because QA's exact v1.5 review, published after v1.6, machine-verified that acceptance-contract inventory source-line assignments were displaced by the v1.5 ProbeEnvironmentRef insertion: canonical-heading byte ranges selected predecessor lines, probe heading lines were uncovered, and downstream leaf-item assignments were displaced, including displacement-created blank-line entries and form/content misclassification. v1.7 corrects the extraction-inventory line/byte assignments, retires the stale `HS-PROBE-EVIDENCE-3` canonical-heading identity to `HS-PROBE-EVIDENCE-4`, and corrects a stale extraction-inventory version sentence while preserving the v1.6 substantive machinery. It remains a design candidate only; it does not close design adoption or implementation readiness, and final closure remains subject to fresh exact-hash QA, Compliance, and CTO/architecture review.
+**Status:** G1 design contract, v1.8 — queued off-integration additive acceptance-probe candidate responsive to Compliance DS4-R1 through DS4-R4 upstream design-suite hardening, Compliance's V5/G1 monetary representation boundary, Compliance V12-R1 through V12-R3 exact artifact-identity residuals, V13-R4 monetary-position/Linux-disposition residuals, Compliance's canon-adopted builder-emitted monetary-position doctrine, QA APC-V15-1 canonical-heading byte-range exactness failure, and Compliance's direct DS4 semantic-sufficiency review DS4SEM-R1 through DS4SEM-R8. v1.7 corrected extraction-inventory anchors. This v1.8 candidate supersedes v1.7 before design adoption because direct semantic review found machine-incomplete legacy refinement mappings, unregistered subject-access reason codes, absent controlled-value packaging classification, unclassified output/identity/gate literal families, operative natural-language access predicate/projection authority, and shallow declared-corpus matrix binding. v1.8 repins the successor grammar/source/entity/resolver and v3 registries, binds machine-readable legacy canonicalAssignments/mappingCondition, controlled access packaging and deterministic subject-gate evaluation/projection forms, and expands matrix rows so every declared specialized synthetic corpus identifier is exactly fixture-bound. It remains a design candidate only; it does not close DS4 semantic sufficiency, design adoption, implementation readiness, or executable probe authorization, and final closure remains subject to fresh exact-hash QA, Compliance, and CTO/architecture review.
 **Date:** 2026-12-18 UTC
 **Lane:** software-factory / domain architecture
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, test implementation, resolver implementation, adapter implementation, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
@@ -12,23 +12,23 @@ Compliance review of the G1 design suite requires named acceptance probes before
 
 This is a probe contract, not a test implementation. It exists so future probes cannot be reduced to presence-of-text checks, happy-path demonstrations, or confidential oracle comparisons that cannot be independently reproduced.
 
-The canonical probe-contract version identifier for this v1.7 artifact is `HS-PROBE-CONTRACT-2026-12-18.v1.7`. Coverage-matrix `probeVersion` values must equal this exact identifier for rows governed by this artifact. The identifier is not floating: any semantic correction requires a new identifier, artifact version, canonical LF digest, and exact re-review. Logical fixture-case rows in coverage matrix `HS-PROBE-COVERAGE-2026-12-18.v15` use exact fixture-case version identifier `HS-FIXTURE-CASE-2026-12-18.v15`; a semantic row/specification correction requires a new fixture-case version or an explicitly reviewed narrower exception.
+The canonical probe-contract version identifier for this v1.8 artifact is `HS-PROBE-CONTRACT-2026-12-18.v1.8`. Coverage-matrix `probeVersion` values must equal this exact identifier for rows governed by this artifact. The identifier is not floating: any semantic correction requires a new identifier, artifact version, canonical LF digest, and exact re-review. Logical fixture-case rows in coverage matrix `HS-PROBE-COVERAGE-2026-12-18.v16` use exact fixture-case version identifier `HS-FIXTURE-CASE-2026-12-18.v16`; a semantic row/specification correction requires a new fixture-case version or an explicitly reviewed narrower exception.
 
 ## 1. Pinned design objects
 
-This v1.7 acceptance-probe contract composes the following exact canonical LF/git-blob design objects:
+This v1.8 acceptance-probe contract composes the following exact canonical LF/git-blob design objects:
 
 | Design object | Version | Canonical LF SHA-256 |
 |---|---|---|
-| `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` | v0.5 | `d3868a48a23f68221dec8abad41278df62a567f820deb96b2d3661322086b20f` |
-| `docs/HYBRID_OPERATING_MODEL_CONTROLLED_VOCABULARY_REGISTRY.json` | `HS-VOCAB-REG-2026-12-18.v2` | `087151a5e80e91ebed72fcc44aa0392599d7745c3a719720d4b3ff8af2f44f2e` |
-| `docs/HYBRID_OPERATING_MODEL_GOVERNANCE_POLICY_REGISTRY.json` | `HS-GOV-POLICY-REG-2026-12-18.v2` | `365d476334a88c3166d2e8c1d7484e682bd1b458c3a5589ab40fd0338669eff1` |
-| `docs/HYBRID_OPERATING_MODEL_DESIGN_EXTRACTION_PROFILE.json` | `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v11` | `903f0b3d8e251b0fca8ff539ee9453920fb5dcea855326f16965169e1c69e193` |
+| `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` | v0.6 | `c3eb80404e224e8175270e3f2f0ba5fe7dfea53d536baa71b43a85225fda98cd` |
+| `docs/HYBRID_OPERATING_MODEL_CONTROLLED_VOCABULARY_REGISTRY.json` | `HS-VOCAB-REG-2026-12-18.v3` | `86bbfa4dc9bf6100729d634df137f751ec88208fd109f6524846462693007467` |
+| `docs/HYBRID_OPERATING_MODEL_GOVERNANCE_POLICY_REGISTRY.json` | `HS-GOV-POLICY-REG-2026-12-18.v3` | `b23907b74ba0b5982220444ffca476e2f87fa98baf90fa2d3639e1f97ab9d637` |
+| `docs/HYBRID_OPERATING_MODEL_DESIGN_EXTRACTION_PROFILE.json` | `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v12` | `f4e7a5a687350633799afb3dd49cf5f4a0d3420bb7ccdb804a0b2a1ba703a51a` |
 | `docs/HYBRID_OPERATING_MODEL_DESIGN_CONTRADICTION_RULES.json` | `HS-DESIGN-CONTRADICTION-RULES-2026-12-18.v3` | `43bfd36f271b29303faf2b0d9f9bb37c00832782d3967fb9c72c3db15e734521` |
-| `docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json` | `HS-PROBE-COVERAGE-2026-12-18.v15` | `6fd69268297d9f0f7f8b1123cb894430dc2f9ab8e7f9a331a71a1f3541adb7df` |
-| `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` | v0.6 | `d9eebf13ca9b49f0c965a16cf8193fccc2f8a6dc61d1df6873acc61f310be978` |
-| `docs/HYBRID_OPERATING_MODEL_ENTITY_CONTRACT.md` | v0.6 | `4df42b89261e81c4a0887ecb81bb3c9be0c553c66aadaec5f6960bfd852d9c66` |
-| `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` | v0.6 | `716da0aecce69009cf2df732dd9fe16f251671d439b2dce3fd85d8f7fe8f62ef` |
+| `docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json` | `HS-PROBE-COVERAGE-2026-12-18.v16` | `fdd767ac4d44f5abc241c984aa450978219b7883f73dce397333aad8d9c25f95` |
+| `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` | v0.7 | `508ad7b97c5001983bc62ada108f90da07c9ab3c8d04da782ba25d7299c056f9` |
+| `docs/HYBRID_OPERATING_MODEL_ENTITY_CONTRACT.md` | v0.7 | `6dcbf3a437d54c721979a918458b46163f3bd5e47d1d7a6b75e2d486507e0eb9` |
+| `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` | v0.7 | `abdfb0972c146f65f95fb385430f18a1de210c57cc8cb8729beb7d1ddc856cc3` |
 
 Context objects whose exact v0.3 hashes must remain unchanged:
 
@@ -37,7 +37,7 @@ Context objects whose exact v0.3 hashes must remain unchanged:
 | `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md` | `373a93f60fd6a7afcc4cc0004d3082848887ede00ccb848f07d37b2bc51707e2` |
 | `docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md` | `52146f12f5c986bf8d15722b3834a701297d0bde366e62c7d556f5749192b3ec` |
 
-If any pinned design object changes, this probe contract must either be revised/repinned or explicitly review the newer exact object. A probe result against one artifact hash must never be represented as a result against another hash. The controlled-vocabulary registry also has canonical JSON SHA-256 `f234f9c77eccc1d39a3d2be456eda37f14837a5a417852c3e9e5e7a10412f929` under `HS-CANON-JSON-1`; the governance-policy registry has canonical JSON SHA-256 `b166993503bac558b68b4018a676e0ae436ad99a573b9d3ab7ceae6188b60497`; the design extraction profile has canonical JSON SHA-256 `15eed95bedd791515f24da93c72550c875b419573ac92fa3196b402537770401`; the design contradiction ruleset has canonical JSON SHA-256 `24bcd39d51d33a8c614907c713899bd3434f5ec0769f48dd184610c6d28b9b8b`; repository byte identity and canonical JSON identity must be verified for each machine-readable artifact. The probe coverage matrix has canonical JSON SHA-256 `df106b7dd5a76ee0fdd3469fe184321c834a5714938f38a39059b4c382ecc833`, 30,702 canonical LF lines, and 1,196,750 canonical LF bytes; both repository byte identity and canonical JSON identity must be verified. The matrix intentionally does not embed its own digest inside itself. Self-referential digest bootstrap is resolved by this external exact pin plus independent recomputation in every evidence envelope.
+If any pinned design object changes, this probe contract must either be revised/repinned or explicitly review the newer exact object. A probe result against one artifact hash must never be represented as a result against another hash. The controlled-vocabulary registry also has canonical JSON SHA-256 `2ed6ea650903c12b4f10ea6304d4f65abafa353e28d13433a0aa84afb8216d98` under `HS-CANON-JSON-1`; the governance-policy registry has canonical JSON SHA-256 `34970de392ac0271f7edaf23c9737247cdb551e5d8915f4cf40429607e30e3d4`; the design extraction profile has canonical JSON SHA-256 `21ba00d2a31c1702464a25bcfe066c00178134a0f29386cac62c705a4130b907`; the design contradiction ruleset has canonical JSON SHA-256 `24bcd39d51d33a8c614907c713899bd3434f5ec0769f48dd184610c6d28b9b8b`; repository byte identity and canonical JSON identity must be verified for each machine-readable artifact. The probe coverage matrix has canonical JSON SHA-256 `f9bfbbee39e20ea080bd4fb97f723b4f825edae602e26e83725153e4ca94ad1d`, 32,646 canonical LF lines, and 1,274,191 canonical LF bytes; both repository byte identity and canonical JSON identity must be verified. The matrix intentionally does not embed its own digest inside itself. Self-referential digest bootstrap is resolved by this external exact pin plus independent recomputation in every evidence envelope.
 
 ## 2. Probe canon
 
@@ -148,7 +148,7 @@ Ordering rules:
 5. An unsorted or duplicate-bearing array is schema-invalid. It is not an equivalent logical evidence object, not a merely different presentation, and not a PASS-with-warning condition.
 6. Canonical object-key order remains insignificant inside each object; array-element order is significant only because the schema requires the canonical sorted serialization above. Membership changes change the evidence digest.
 
-Embedded policies such as `HS-CANON-JSON-1`, `HS-SCOPE-1`, `HS-ARTIFACT-MATRIX-2`, `HS-REL-DERIVE-1`, `G1-ROW-ADAPT-2026-12-18.v2`, and `G1-ACCESS-2026-12-18.v3` are represented by exact policy references rather than section-name prose:
+Embedded policies such as `HS-CANON-JSON-1`, `HS-SCOPE-1`, `HS-ARTIFACT-MATRIX-2`, `HS-REL-DERIVE-1`, `G1-ROW-ADAPT-2026-12-18.v2`, and `G1-ACCESS-2026-12-18.v4` are represented by exact policy references rather than section-name prose:
 
 ```ts
 interface EmbeddedPolicyRef {
@@ -318,7 +318,7 @@ Rules:
 
 Fixture identifiers are logical labels. Implementations must generate deterministic synthetic keys/IDs through a reviewed fixture-builder mechanism rather than hard-coding production-shaped values.
 
-Fixture identity is exact. `HS-PROBE-COVERAGE-2026-12-18.v15` is the design-tier logical fixture registry: it binds probe IDs to concrete fixture family/case IDs, probe versions, fixture-case versions, fixture-case specification digests, tiers, input classes, positive/negative control classes, expected outcome classes, required artifact/policy references, mandatory evidence fields, and audit requirement classes. For V5/G1 golden-fixture comparison and handler-output boundaries, every controlled USD monetary expectation/result position uses exactly the representation-visible object shape `{ "unit": "usd_cents", "cents": <safe integer> }`; raw numbers, strings, missing or wrong unit tags, fractional/unsafe cents, and alternative objects are noncanonical at that boundary. This harness comparison representation does not replace the broader multi-currency domain money grammar; it is the exact canonical comparison projection for controlled USD positions. Before implementation is authorized, no physical fixture registry exists and none is claimed. After implementation authorization, a versioned fixture registry/build artifact must bind every logical fixture case to exact generated input objects, fixture versions, generated-object digests, input digests, builder version, and synthetic provenance while preserving the logical case-specification digest. That future registry becomes mandatory implementation-tier evidence; it does not silently replace the design-tier coverage matrix.
+Fixture identity is exact. `HS-PROBE-COVERAGE-2026-12-18.v16` is the design-tier logical fixture registry: it binds probe IDs to concrete fixture family/case IDs, probe versions, fixture-case versions, fixture-case specification digests, tiers, input classes, positive/negative control classes, expected outcome classes, required artifact/policy references, mandatory evidence fields, and audit requirement classes. For V5/G1 golden-fixture comparison and handler-output boundaries, every controlled USD monetary expectation/result position uses exactly the representation-visible object shape `{ "unit": "usd_cents", "cents": <safe integer> }`; raw numbers, strings, missing or wrong unit tags, fractional/unsafe cents, and alternative objects are noncanonical at that boundary. This harness comparison representation does not replace the broader multi-currency domain money grammar; it is the exact canonical comparison projection for controlled USD positions. Before implementation is authorized, no physical fixture registry exists and none is claimed. After implementation authorization, a versioned fixture registry/build artifact must bind every logical fixture case to exact generated input objects, fixture versions, generated-object digests, input digests, builder version, and synthetic provenance while preserving the logical case-specification digest. That future registry becomes mandatory implementation-tier evidence; it does not silently replace the design-tier coverage matrix.
 
 Minimum synthetic fixture families:
 
@@ -439,8 +439,8 @@ Purpose: prove controlled vocabularies are exact versioned/digested registry art
 Required positive controls:
 
 1. recompute the registry artifact canonical LF/git-blob SHA-256 and canonical JSON SHA-256 independently;
-2. verify registry version/schema/status, owning control plane, semantic meaning, valid-use context, state, deprecation/supersession fields, unknown-value handling, logical-vs-physical rule, migration/restatement rule, raw-value preservation rule, and digest-participation rule for every initial type/value;
-3. verify downstream grammar/source/entity/resolver digest identity carries registry version/digest where controlled meaning affects output.
+2. verify registry version/schema/status, owning control plane, semantic meaning, valid-use context, state, deprecation/supersession fields, unknown-value handling, logical-vs-physical rule, migration/restatement rule, raw-value preservation rule, digest-participation rule, machine-readable legacy `canonicalAssignments`/`mappingCondition`, and schema-native derived-output literal boundary for every initial type/value;
+3. verify downstream grammar/source/entity/resolver digest identity carries registry version/digest where controlled meaning affects output, including exact access output granularity, identity-sensitive field class, subject-access gate kind/status, access-use class, identity redaction projection form, and subject-access reason-code registration.
 
 Required negative controls:
 
@@ -788,7 +788,7 @@ Required positive controls:
 1. subject-level prohibited access produces hard `request_error`/`access_hard_denied` with no partial resolution;
 2. dimension-level sensitivity produces exact `redacted` or `suppressed` state plus machine-readable reason codes where partial resolution is permitted;
 3. consumers can distinguish redacted/suppressed evidence from genuinely absent/unknown evidence;
-4. `accessProjectionDigest` recomputes independently from access policy, purpose, actor authority class/kind, tenant/subject, dimension decisions, sensitivity classes, reasons, and times;
+4. `accessProjectionDigest` recomputes independently from access policy, packaging boundary, purpose, access-use class, actor authority class/kind, tenant/subject, dimension decisions, output granularities, sensitivity classes, identity-field granularity, subject-gate input/outcome lineage, reasons, and times;
 5. access-decision audit is created before sensitive fact access; resolution/read audit is created after digest computation; replay creates a new audit event and cannot expand authority;
 6. suppressed required dimensions prevent `domain_complete`; redacted dimensions resolve only where redacted detail is unnecessary to the dimension value.
 
@@ -808,17 +808,17 @@ Purpose: prove access decisions are deterministic machine evaluations rather tha
 
 Required positive controls:
 
-1. the exact governance-policy registry artifact contains actor groups, controlled entitlement predicates, matrix entries, dimension overlays, identity-sensitive field granularity, precedence ranks, decision/granularity restrictiveness ranks, and ordered algorithm `HS-ACCESS-ALGO-1`;
-2. every matrix entry has exact sensitivity class, purpose, actor group, entitlement predicate, decision, output granularity, precedence rank, and controlled reason-code use;
-3. every exact actor/authority/purpose/tenant/subject/dimension/sensitivity/scope/time input evaluates to exactly one decision and one output granularity;
+1. the exact governance-policy registry artifact contains actor groups, controlled entitlement predicates, matrix entries, dimension overlays, identity-sensitive field granularity, deterministic identity redaction projection forms, precedence ranks, decision/granularity restrictiveness ranks, controlled-value packaging boundary `HS-POLICY-VALUE-BOUNDARY-1`, and ordered algorithm `HS-ACCESS-ALGO-1`;
+2. every matrix entry has exact sensitivity class, purpose, actor group, entitlement predicate, decision, centrally controlled output granularity, precedence rank, and centrally controlled reason-code use;
+3. every exact actor/authority/access-use/purpose/tenant/subject/dimension/sensitivity/scope/time input evaluates to exactly one decision and one output granularity;
 4. overlapping actor groups resolve by explicit specificity precedence; equal-precedence overlaps merge restrictively; unresolved granularity conflict suppresses fail-closed;
 5. sensitivity-row and dimension-overlay interactions merge deterministically; subject-level hard denial precedes dimension-level partial resolution;
-6. raw identity-sensitive content hard-denies without exact scoped identity/audit need while permitted redacted reference metadata contains no raw identifier content;
+6. raw identity-sensitive content hard-denies without exact scoped identity/audit need while permitted redacted reference metadata exactly matches the controlled `redactedProjection` output form and contains no raw, hashed, masked, or derived identifier content beyond that exact form;
 7. decision/AI output remains non-authoritative and cannot unlock sensitive detail.
 
 Required negative controls:
 
-- prose-only multi-decision matrix cell, missing entitlement predicate, undefined finance/analysis/audit/identity need, missing precedence rule, missing overlay merge, or missing identity-field granularity fails design verification;
+- prose-only multi-decision matrix cell, missing entitlement predicate, undefined finance/analysis/audit/identity need, missing precedence rule, missing overlay merge, missing identity-field granularity, unregistered output granularity/reason code, or nondeterministic redaction projection alternative fails design verification;
 - conflicting equal-precedence decisions/granularities cannot be resolved arbitrarily;
 - unknown actor/purpose/tenant/scope/policy/digest fails closed before fact access;
 - synthetic-as-live misuse or raw identity access without exact need hard-denies;
@@ -1012,12 +1012,12 @@ Exact row semantics:
 Required positive controls:
 
 1. recompute canonical LF/git-blob and canonical JSON digests of `docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json` independently;
-2. validate matrix version `HS-PROBE-COVERAGE-2026-12-18.v15`, schema version `HS-PROBE-COVERAGE-SCHEMA-3`, status, controlled enum values, artifact catalog, policy catalog, and row schema;
+2. validate matrix version `HS-PROBE-COVERAGE-2026-12-18.v16`, schema version `HS-PROBE-COVERAGE-SCHEMA-3`, status, controlled enum values, artifact catalog, policy catalog, and row schema;
 3. verify every canonical probe ID in this contract has at least one positive row and at least one negative row in the matrix;
 4. verify probe/case keys are unique, case IDs are concrete, probe versions and fixture-case versions are controlled, fixture-case specification digests independently recompute, tier values are controlled, outcome classes are controlled, input/negative-control classes are non-empty/controlled where applicable, required artifact/policy keys resolve to catalog entries, unconditional mandatory evidence fields are present, and nullable/conditional evidence members are represented only through exact conditional-requirement metadata;
 5. verify rows requiring non-design implementation, integration-negative, or replay evidence encode `required_exact_environment_ref` for the applicable tier rather than listing nullable `environmentRef` as a blanket mandatory field;
 6. verify the matrix covers all DS2 probe families, all APC self-governance probe families named in this section, all DS3 extraction/artifact probe families, the evidence-array-canonicality/artifact-supersession-bound families, the requirement-coverage-binding/evidence-nullability-congruence families, and all DS4 upstream-design probe families;
-7. verify the exact matrix contains 52 probe IDs and 120 rows at this candidate version; any change requires a new matrix version/digest and acceptance-probe repinning;
+7. verify the exact matrix contains 52 probe IDs and 128 rows at this candidate version; any change requires a new matrix version/digest and acceptance-probe repinning;
 8. verify top-level rows, schema controlled-value arrays, and row-array fields satisfy the schema-required canonical UTF-8 byte-wise ordering and duplicate-free set semantics.
 9. verify every row binds exact extraction-profile requirement IDs, requirement classes, tier-necessity decisions, operation classes, environment applicability, audit applicability, environment shape, and conditional field nullability exactly as schema-3 requires;
 10. verify `design_structural` tier necessity is required for every requirement binding and no row carries an unauthorized or blank design-tier omission;
@@ -1037,7 +1037,7 @@ Synthetic corpus: `PROBE-COVERAGE-VALID-1`, `PROBE-COVERAGE-INVALID-1`, `PROBE-C
 
 Purpose: define non-vacuous design-tier verification so design PASS is neither keyword matching nor subjective prose affirmation.
 
-`HS-DESIGN-EXTRACT-1` is the required extraction grammar for machine-checkable design structure. Extraction profile `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v11` is the versioned member-exact profile for this contract. It supersedes profile v10 before design adoption to correct acceptance-contract inventory source-line assignments displaced by the v1.5 ProbeEnvironmentRef insertion, restore canonical-heading and leaf-item byte-range congruence, eliminate displacement-created blank-line inventory entries and form/content misclassification, and retire the stale `HS-PROBE-EVIDENCE-3` canonical-heading identity to `HS-PROBE-EVIDENCE-4`; profile v10 carried the v1.6 exact-byte/doctrine-text corrections; profile v9 carried the v1.5 monetary-position/builder-emission and host-reliance corrections; profile v8 carried the intermediate artifact-identity congruence assembly; profile v7 carried the v1.3 internal matrix-population consistency corrections; profile v6 corrected upstream successor-artifact coverage pins and carried the v1.2 exact-unit/monetary-representation and terminal-boundary inventory amendments; profile v5 carried the DS4/v1.1 probe-section inventory additions and upstream successor-artifact inventory; profile v4 corrected requirement-succession semantics so stable requirement IDs carry identity, positional ordinals are per-profile machine ordering, and retired IDs require tombstones. The exact profile lineage also replaces the pre-exact v0.6 loose `crossReferenceDigests` scalar-array concept with exact `crossReferences` objects and replaces the previously implied digest input with the explicit `DesignStructuralExtractionInput` schema below. No extraction-evidence migration is defined or needed because no extraction evidence has been accepted under any predecessor shape. An extraction output object contains:
+`HS-DESIGN-EXTRACT-1` is the required extraction grammar for machine-checkable design structure. Extraction profile `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v12` is the versioned member-exact profile for this contract. It supersedes profile v11 before design adoption to carry the v1.8 DS4 semantic-sufficiency corrections and repinned upstream artifact inventory; profile v11 carried the v1.7 extraction-inventory anchor corrections; profile v10 carried the v1.6 exact-byte/doctrine-text corrections; profile v9 carried the v1.5 monetary-position/builder-emission and host-reliance corrections; profile v8 carried the intermediate artifact-identity congruence assembly; profile v7 carried the v1.3 internal matrix-population consistency corrections; profile v6 corrected upstream successor-artifact coverage pins and carried the v1.2 exact-unit/monetary-representation and terminal-boundary inventory amendments; profile v5 carried the DS4/v1.1 probe-section inventory additions and upstream successor-artifact inventory; profile v4 corrected requirement-succession semantics so stable requirement IDs carry identity, positional ordinals are per-profile machine ordering, and retired IDs require tombstones. The exact profile lineage also replaces the pre-exact v0.6 loose `crossReferenceDigests` scalar-array concept with exact `crossReferences` objects and replaces the previously implied digest input with the explicit `DesignStructuralExtractionInput` schema below. No extraction-evidence migration is defined or needed because no extraction evidence has been accepted under any predecessor shape. An extraction output object contains:
 
 ```ts
 type DesignStructuralRequirementClass =
@@ -1053,7 +1053,7 @@ type DesignStructuralRequirementClass =
 
 interface DesignStructuralExtraction {
   extractionGrammar: 'HS-DESIGN-EXTRACT-1';
-  extractionProfileVersion: 'HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v11';
+  extractionProfileVersion: 'HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v12';
   extractionProfileRef: ExactProbeArtifactRef;
   contradictionRulesRef: ExactProbeArtifactRef;
   artifactRef: ExactProbeArtifactRef;
@@ -1077,7 +1077,7 @@ interface DesignStructuralExtraction {
 
 interface DesignStructuralExtractionInput {
   extractionGrammar: 'HS-DESIGN-EXTRACT-1';
-  extractionProfileVersion: 'HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v11';
+  extractionProfileVersion: 'HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v12';
   extractionProfileIdentity: ProbeArtifactIdentityRef;
   contradictionRulesIdentity: ProbeArtifactIdentityRef;
   artifactIdentity: ProbeArtifactIdentityRef;
@@ -1128,11 +1128,11 @@ Extraction byte-boundary and digest rules:
 
 Exact generation-side profile and contradiction-rules binding:
 
-1. The exact machine-readable extraction-profile artifact is `docs/HYBRID_OPERATING_MODEL_DESIGN_EXTRACTION_PROFILE.json`, version `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v11`. It contains the exact requirement inventory, stable requirement IDs, per-profile artifact/anchor/ordinal/table-row assignments, retired-requirement tombstones, byte-basis and half-open byte ranges, extracted-byte digests, reference-selection closure, compared-extraction population rule, inventory coverage boundary, and deterministic minimality rule. An extractor must consume that exact artifact digest; it must not infer a competing inventory from headings, keywords, or producer choice.
+1. The exact machine-readable extraction-profile artifact is `docs/HYBRID_OPERATING_MODEL_DESIGN_EXTRACTION_PROFILE.json`, version `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v12`. It contains the exact requirement inventory, stable requirement IDs, per-profile artifact/anchor/ordinal/table-row assignments, retired-requirement tombstones, byte-basis and half-open byte ranges, extracted-byte digests, reference-selection closure, compared-extraction population rule, inventory coverage boundary, and deterministic minimality rule. An extractor must consume that exact artifact digest; it must not infer a competing inventory from headings, keywords, or producer choice.
 2. The exact machine-readable contradiction-rules artifact is `docs/HYBRID_OPERATING_MODEL_DESIGN_CONTRADICTION_RULES.json`, version `HS-DESIGN-CONTRADICTION-RULES-2026-12-18.v3`. It contains exact contradiction class identifiers, controlled severity/outcome token vocabularies, machine-readable predicate kinds, outcome mappings, evaluation inputs, and vocabulary ownership. `detectedContradictionClasses` must be drawn only from that exact ruleset.
 3. Reference-selection closure is direct-only and non-transitive unless the exact profile explicitly declares otherwise. The extractor must use the profile-declared reference population exactly; it may not invent transitive closure, omit declared direct references, or treat artifact/policy references as requirement references.
 4. Compared-extraction population is exact and acyclic under the profile-declared rule. Self-comparison is prohibited, transitive closure is prohibited unless explicitly declared, and digest population order follows the canonical scalar-array rule.
-5. The v11 inventory coverage boundary is explicit: machine extraction covers exactly the inventory entries in the profile artifact. Requirements outside that inventory are not silently passed; they remain outside machine-extraction coverage and require human semantic review or a successor inventory before any design-structural completeness claim. This is an exact bootstrap inventory, not a claim of complete semantic requirement coverage.
+5. The v12 inventory coverage boundary is explicit: machine extraction covers exactly the inventory entries in the profile artifact. Requirements outside that inventory are not silently passed; they remain outside machine-extraction coverage and require human semantic review or a successor inventory before any design-structural completeness claim. This is an exact bootstrap inventory, not a claim of complete semantic requirement coverage.
 6. Wrong extraction-profile identity, wrong contradiction-rules identity, missing inventory entry, wrong anchor/ordinal/table-row assignment, wrong byte range, wrong reference closure, wrong compared-extraction population, unregistered contradiction class, or missing contradiction class fails closed or remains inconclusive as specified. Blank separator lines are not requirements and must not carry digest-participating inventory entries; inventory form classification is derived from the exact selected line content rather than neighboring position.
 
 Required protocol:
@@ -1187,7 +1187,7 @@ Purpose: prove extraction generation is bound to exact machine-readable profile 
 Required positive controls:
 
 1. recompute canonical LF/git-blob and canonical JSON digests of the exact extraction-profile and contradiction-rules artifacts independently;
-2. validate extraction-profile version `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v11`, schema version, status, artifact coverage, exact requirement inventory, anchor/ordinal/table-row assignments, byte ranges, extracted-byte digests, reference-selection closure, compared-extraction population rule, and inventory coverage boundary;
+2. validate extraction-profile version `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v12`, schema version, status, artifact coverage, exact requirement inventory, anchor/ordinal/table-row assignments, byte ranges, extracted-byte digests, reference-selection closure, compared-extraction population rule, and inventory coverage boundary;
 3. validate contradiction-rules version `HS-DESIGN-CONTRADICTION-RULES-2026-12-18.v3`, schema version, controlled contradiction class identifiers, severity/outcome token vocabularies, predicate kinds, outcome mappings, evaluation inputs, and exact ruleset-local vocabulary ownership;
 4. verify extraction inputs carry exact profile/rules artifact identities and those identities recompute against the exact artifacts;
 5. verify a conforming extraction object uses only inventory-declared requirement IDs, anchors, ordinals, table-row keys, byte ranges, direct reference closure, and acyclic compared-extraction population;
@@ -1211,7 +1211,7 @@ Purpose: prove the extraction-profile artifact itself is exact, complete within 
 Required positive controls:
 
 1. recompute canonical LF/git-blob and canonical JSON digests of `docs/HYBRID_OPERATING_MODEL_DESIGN_EXTRACTION_PROFILE.json` independently;
-2. validate profile version `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v11`, schema version `HS-DESIGN-EXTRACTION-PROFILE-SCHEMA-2`, status, canonical serialization, supersession version, artifact coverage, generation rules, and inventory cardinality;
+2. validate profile version `HS-DESIGN-EXTRACT-PROFILE-2026-12-18.v12`, schema version `HS-DESIGN-EXTRACTION-PROFILE-SCHEMA-2`, status, canonical serialization, supersession version, artifact coverage, generation rules, and inventory cardinality;
 3. verify every inventory entry carries exactly one stable requirement ID, artifact key, requirement class, anchor, ordinal, nullable table-row key, byte basis, half-open byte range, extracted-byte digest, inventory form, source-line span, and direct reference set;
 4. recompute every inventory byte range and extracted-byte digest against the exact canonical LF artifact bytes;
 5. verify direct references resolve exactly, remain direct-only/non-transitive, and use canonical ordering;
@@ -1362,7 +1362,7 @@ Required negative controls:
 - legacy v0.3 `SourceObjectRef`, `ImmutableArtifactRef`, or `ReviewArtifactRef` treated as successor types, lossy adaptation represented as lossless, or unmapped legacy values promoted to canonical meaning fails closed;
 - source/entity/resolver divergence in successor reference shape, digest input, controlled type, or correction semantics fails closed.
 
-Synthetic corpus: `OBJ-SUCC-VALID-1`, `OBJ-SUCC-LEGACY-ADAPT-VALID-1`, `OBJ-SUCC-INVALID-1`, `OBJ-SUCC-NEG-LEGACY-SUBSTITUTION`.
+Synthetic corpus: `OBJ-SUCC-VALID-1`, `OBJ-SUCC-LEGACY-ADAPT-VALID-1`, `OBJ-SUCC-INVALID-1`, `OBJ-SUCC-NEG-LEGACY-SUBSTITUTION`; every identifier is bound as an exact matrix `fixtureCase` in v16.
 
 ### 9.17 `G1-CONTROLLED-VOCABULARY-USE-CONGRUENCE`
 
@@ -1370,20 +1370,20 @@ Purpose: prove every business-meaning vocabulary in the upstream successor artif
 
 Required positive controls:
 
-1. verify controlled vocabulary registry `HS-VOCAB-REG-2026-12-18.v2` is exact, immutable, digestible, and contains controlled types for canonical subject kinds, actor kinds, source entity kinds, artifact fact-use keys, relationship evidence status, and all prior business-meaning vocabularies;
-2. verify legacy v0.3 relationship type/direction/ownership/overlap/artifact/review-authority/decision-independence/provenance values have exact lossless or explicitly fail-closed mappings under `HS-LEGACY-VOCAB-MAP-1`, including direct/indirect ownership refinement and the legacy `restatement_projection` to controlled `restated_projection` token correction;
+1. verify controlled vocabulary registry `HS-VOCAB-REG-2026-12-18.v3` is exact, immutable, digestible, and contains controlled types for canonical subject kinds, actor kinds, source entity kinds, artifact fact-use keys, relationship evidence status, access output granularity, identity-sensitive field classes, subject-access gate kind/status, access-use classes, identity redaction projection forms, subject-access reason codes, and all prior business-meaning vocabularies;
+2. verify legacy v0.3 relationship type/direction/ownership/overlap/artifact/review-authority/decision-independence/provenance values have exact lossless or explicitly fail-closed mappings under `HS-LEGACY-VOCAB-MAP-1`, including machine-readable direct/indirect ownership `canonicalAssignments`, machine-evaluable artifact-kind scope `mappingCondition` predicates, and the legacy `restatement_projection` to controlled `restated_projection` token correction;
 3. verify grammar, source, entity, and resolver contracts use controlled logical types for business meaning and do not retain parallel raw-string unions for canonical subject kind, actor kind, source entity kind, relationship vocabularies, artifact kind, review authority, provenance, sensitivity, decision independence, or artifact fact use;
-4. verify schema-native enumerations are limited to the exact boundary declared in the registry, cover only structural mechanics, and never introduce business meaning absent from the registry;
+4. verify schema-native enumerations are limited to the exact boundary declared in the registry, cover only structural mechanics or exact derivation output discriminator/state encodings enumerated by type-member path, and never introduce business meaning absent from the registry;
 5. verify controlled-vocabulary use objects bind exact registry version/canonical JSON digest wherever controlled meaning affects source projection, entity topology, resolver output, derivation, access, artifact verification, or digest construction;
 6. verify unregistered values, unmapped legacy values, floating registry identity, nearest-match inference, or contradictory raw/controlled pairings fail closed while raw external values may remain only restricted lineage.
 
 Required negative controls:
 
-- a legacy inline union or hard-coded subset represented as canonical authority, duplicate controlled vocabularies with divergent values, or schema-native enum expansion beyond the declared boundary fails closed;
+- a legacy inline union or hard-coded subset represented as canonical authority, duplicate controlled vocabularies with divergent values, prose-only structured refinement, schema-native enum expansion beyond the declared boundary, or derivation output literal reused as independent business meaning fails closed;
 - omission of registry version/digest, digest mismatch, token spelling drift such as `restatement_projection` canonical use, unknown fallback without registry permission, or conditional artifact/review mapping without exact scope evidence fails closed;
 - lossless mapping claims that drop direct/indirect ownership detail, reviewer authority narrowing/widening, artifact-kind scope conditions, or decision-independence distinctions fail closed.
 
-Synthetic corpus: `VOCAB-USE-VALID-1`, `VOCAB-USE-LEGACY-MAP-VALID-1`, `VOCAB-USE-INVALID-1`, `VOCAB-USE-NEG-PARALLEL-UNION`.
+Synthetic corpus: `VOCAB-USE-VALID-1`, `VOCAB-USE-LEGACY-MAP-VALID-1`, `VOCAB-USE-INVALID-1`, `VOCAB-USE-NEG-PARALLEL-UNION`; every identifier is bound as an exact matrix `fixtureCase` in v16.
 
 ### 9.18 `G1-RELATIONSHIP-EVIDENCE-DERIVATION-LINEAGE`
 
@@ -1404,7 +1404,7 @@ Required negative controls:
 - derivation input borrowing wrong revision/correction identity, omitting input derivation digest, using superseded/mismatched lineage, cyclic recursion, duplicate conflicting inputs, output omission from digest, or bare derivation-policy strings fails closed;
 - derived facts written back as asserted evidence, used as artifact substitutes, or represented as contract/activation/legal readiness fail closed.
 
-Synthetic corpus: `REL-EVIDENCE-VALID-1`, `REL-DERIVE-LINEAGE-VALID-1`, `REL-EVIDENCE-INVALID-1`, `REL-DERIVE-NEG-BARE-POLICY`.
+Synthetic corpus: `REL-EVIDENCE-VALID-1`, `REL-DERIVE-LINEAGE-VALID-1`, `REL-EVIDENCE-INVALID-1`, `REL-DERIVE-NEG-BARE-POLICY`; every identifier is bound as an exact matrix `fixtureCase` in v16.
 
 ### 9.19 `G1-ACCESS-ARTIFACT-POLICY-BOUNDARY-EXACTNESS`
 
@@ -1412,20 +1412,20 @@ Purpose: prove access-policy, artifact-matrix, population, adaptation, dimension
 
 Required positive controls:
 
-1. verify governance registry `HS-GOV-POLICY-REG-2026-12-18.v2` binds exact controlled-vocabulary registry identity and contains exact machine-readable subject-access gate input schema, decision sources, prohibition rules, precedence, evaluation boundary, unknown/malformed behavior, and audit rule;
-2. verify resolver subject-gate evaluation uses exact actor kind/authority/tenant/synthetic flag, canonical subject kind/ID/tenant, purpose/resolution purpose, structured scope refs, evaluation time, access-policy use, and exact scoped subject-access decision facts before dimension evaluation; cross-tenant, unknown actor/subject, synthetic misuse, scoped denial, or conflicting subject decisions hard-deny;
+1. verify governance registry `HS-GOV-POLICY-REG-2026-12-18.v3` binds exact controlled-vocabulary registry identity and contains exact machine-readable subject-access gate input schema, selector-only machine conditions, flat deterministic evaluation operations, decision sources, prohibition rules, precedence, evaluation boundary, controlled-value packaging boundary, deterministic identity redaction projections, unknown/malformed behavior, and audit rule;
+2. verify resolver subject-gate evaluation uses exact actor kind/authority/tenant/synthetic flag, controlled access-use class, canonical subject kind/ID/tenant, purpose/resolution purpose, structured scope refs, evaluation time, access-policy use, and exact scoped subject-access decision facts before dimension evaluation; cross-tenant, unknown actor/subject, synthetic misuse, scoped denial, or conflicting subject decisions hard-deny through the exact evaluation operations rather than operative natural-language conditions;
 3. verify dimension overlays declare exact controlled member dimensions, fact kinds, and assertion keys; empty member-dimension sets are exact for artifact/lineage uses rather than wildcards; overlay families never create parallel vocabularies, expand resolver dimensions, or broaden access authority;
 4. verify every artifact-matrix `factUse` key is a controlled `ControlledArtifactFactUseKey` resolving to exact `factUseDefinitions` member dimensions/fact kinds/assertion keys, join behavior, dimensionless-use semantics, and wrong-kind behavior;
-5. verify controlled populations, row-adaptation rows, artifact-matrix rows, access matrix entries, and entitlement predicates carry exact row/object versions/identity and exact governance artifact references rather than floating inline tables or bare mutable version strings;
+5. verify controlled populations, row-adaptation rows, artifact-matrix rows, access matrix entries, entitlement predicates, actor groups, overlay families, algorithm step names, operators/rule types, adaptation row types, output granularity, identity field classes, subject-gate literals, and derivation output literals have exact central-controlled, dependent-controlled, policy-local, schema-native structural, or non-vocabulary classification under `HS-POLICY-VALUE-BOUNDARY-1` rather than floating inline tables, bare mutable version strings, or unclassified scalar use;
 6. verify artifact requirement applicability, resolver access behavior, entity artifact necessity, and probe policy references all consume the same exact registry artifact version/canonical LF/canonical JSON digests or fail closed.
 
 Required negative controls:
 
-- non-controlled dimension family member, unregistered fact-use key, partially mapped fact kind/assertion, family-as-wildcard interpretation, or policy-local shadow vocabulary fails closed;
-- missing subject-gate input, subject permission inferred from role/seniority/adjacent access/absence of denial, conflicting subject decisions merged nonrestrictively, or subject-gate hard deny bypassed by matrix allow fails closed;
+- non-controlled dimension family member, unregistered fact-use key, partially mapped fact kind/assertion, family-as-wildcard interpretation, unclassified scalar value, central/policy-local boundary violation, or policy-local shadow vocabulary fails closed;
+- missing subject-gate input, subject permission inferred from role/seniority/adjacent access/absence of denial, operative natural-language predicate/projection text, malformed evaluation operation, conflicting subject decisions merged nonrestrictively, or subject-gate hard deny bypassed by matrix allow fails closed;
 - population/adaptation/artifact/access row reference by bare mutable version, prose-only matrix use, wrong-kind artifact substitution, or registry digest mismatch fails closed.
 
-Synthetic corpus: `POLICY-BOUNDARY-VALID-1`, `SUBJECT-GATE-VALID-1`, `POLICY-BOUNDARY-INVALID-1`, `POLICY-BOUNDARY-NEG-SHADOW-FAMILY`.
+Synthetic corpus: `POLICY-BOUNDARY-VALID-1`, `SUBJECT-GATE-VALID-1`, `POLICY-BOUNDARY-INVALID-1`, `POLICY-BOUNDARY-NEG-SHADOW-FAMILY`; every identifier is bound as an exact matrix `fixtureCase` in v16.
 
 ## 10. Probe result lifecycle
 
@@ -1465,7 +1465,7 @@ This acceptance-probe contract is not acceptable unless all of the following are
 9. Exact pinned design hashes are present and mutation requires repinning/re-review.
 10. No activation, payroll, settlement, contract generation, worker classification, legal readiness, production connector, migration, or freeze exemption is claimed.
 11. `HS-PROBE-EVIDENCE-4` exact envelope identity, conditional digest/environment/fixture/review/correction requirements, and controlled reason-code references are represented.
-12. `HS-PROBE-COVERAGE-2026-12-18.v15` is pinned by exact canonical LF and canonical JSON digests, declares canonical array ordering/uniqueness under `HS-PROBE-COVERAGE-SCHEMA-3`, and contains complete positive/negative probe-to-fixture coverage for 52 probes/120 rows, including permanent tagged-exact-cent wrong-representation negative controls whose target positions are builder-emitted `monetaryPositions` JSON pointers.
+12. `HS-PROBE-COVERAGE-2026-12-18.v16` is pinned by exact canonical LF and canonical JSON digests, declares canonical array ordering/uniqueness under `HS-PROBE-COVERAGE-SCHEMA-3`, and contains complete positive/negative probe-to-fixture coverage for 52 probes/128 rows, including permanent tagged-exact-cent wrong-representation negative controls whose target positions are builder-emitted `monetaryPositions` JSON pointers.
 13. `G1-ACCESS-DECISION-ALGORITHM-EXACTNESS` binds access behavior to the exact machine-readable governance policy registry, controlled entitlement predicates, deterministic precedence/merge rules, and exact identity-field granularity.
 14. `HS-DESIGN-EXTRACT-1` distinguishes machine structural extraction, human canon review, and executable implementation verification; keyword-only PASS is invalid, and extraction digest inputs are member-exact, byte-exact, canonically ordered, duplicate-free where applicable, bound to exact extraction-profile/contradiction-rules artifact identities, and independently reproducible.
 15. Conditional audit-reference requirements are machine-visible and mandatory operations cannot pass with null audit evidence.
@@ -1473,7 +1473,7 @@ This acceptance-probe contract is not acceptable unless all of the following are
 17. Extraction-profile succession treats stable requirement IDs as identity, positional ordinals as per-profile contiguous ordering, and retired IDs as tombstoned/non-reusable.
 18. Every matrix row binds exact extraction-profile requirement IDs and classes, explicit tier-necessity decisions, and null design-tier omission authority only because design-structural coverage is mandatory rather than omitted.
 19. Every matrix row encodes exact operation class, environment applicability, audit applicability, environment shape, and conditional field nullability congruent with the evidence envelope; nullable fields are never treated as blanket-mandatory.
-20. `G1-CANONICAL-OBJECT-SUCCESSION-CONGRUENCE`, `G1-CONTROLLED-VOCABULARY-USE-CONGRUENCE`, `G1-RELATIONSHIP-EVIDENCE-DERIVATION-LINEAGE`, and `G1-ACCESS-ARTIFACT-POLICY-BOUNDARY-EXACTNESS` are represented with exact positive and negative matrix coverage against the repinned upstream successor artifacts.
+20. `G1-CANONICAL-OBJECT-SUCCESSION-CONGRUENCE`, `G1-CONTROLLED-VOCABULARY-USE-CONGRUENCE`, `G1-RELATIONSHIP-EVIDENCE-DERIVATION-LINEAGE`, and `G1-ACCESS-ARTIFACT-POLICY-BOUNDARY-EXACTNESS` are represented with exact positive and negative matrix coverage against the repinned upstream successor artifacts, and every specialized synthetic corpus identifier declared by those probe sections is bound as an exact matrix `fixtureCase` rather than silently subsumed by a generic valid/invalid row.
 
 ## 13. Open decisions requiring disposition
 

@@ -529,51 +529,322 @@
       "redacted_reference_metadata": 200,
       "synthetic_labeled_full_value": 120
     },
+    "identityProjectionDeterminismRule": "redactedProjection is the sole machine-operative redacted reference output shape for each identity-sensitive field class. redactedReferenceRule is explanatory prose only and cannot create alternatives, authorization-dependent choices, or additional output members. Unknown or malformed projection input fails closed.",
     "identitySensitiveFieldClasses": [
       {
         "fieldClass": "legal_name",
         "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
-        "redactedReferenceRule": "role/party reference without full legal name"
+        "redactedProjection": {
+          "additionalMembersProhibited": true,
+          "constantMemberValues": {
+            "fieldClass": "legal_name"
+          },
+          "forbiddenMembers": [
+            "rawValue",
+            "fullValue",
+            "saltedHash",
+            "maskedValue",
+            "governmentTaxIdentifier",
+            "nationalIdentityNumber",
+            "driverLicenseNumber",
+            "bankAccountNumber",
+            "dateOfBirth",
+            "personalAddress",
+            "personalPhone",
+            "personalEmail"
+          ],
+          "memberTypes": {
+            "fieldClass": "ControlledIdentitySensitiveFieldClass",
+            "subjectRef": "CanonicalSubjectRef"
+          },
+          "outputSchemaVersion": "HS-IDENTITY-REDACTED-PROJECTION-1",
+          "projectionForm": "canonical_subject_reference_only",
+          "requiredMembers": [
+            "fieldClass",
+            "subjectRef"
+          ]
+        },
+        "redactedReferenceRule": "canonical subject reference only; no legal-name characters or derived identifier content"
       },
       {
         "fieldClass": "government_tax_identifier",
         "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
-        "redactedReferenceRule": "salted tenant-scoped hash or existence flag only"
+        "redactedProjection": {
+          "additionalMembersProhibited": true,
+          "constantMemberValues": {
+            "fieldClass": "government_tax_identifier"
+          },
+          "forbiddenMembers": [
+            "rawValue",
+            "fullValue",
+            "saltedHash",
+            "maskedValue",
+            "governmentTaxIdentifier",
+            "nationalIdentityNumber",
+            "driverLicenseNumber",
+            "bankAccountNumber",
+            "dateOfBirth",
+            "personalAddress",
+            "personalPhone",
+            "personalEmail"
+          ],
+          "memberTypes": {
+            "existenceFlag": "boolean",
+            "fieldClass": "ControlledIdentitySensitiveFieldClass"
+          },
+          "outputSchemaVersion": "HS-IDENTITY-REDACTED-PROJECTION-1",
+          "projectionForm": "existence_flag_only",
+          "requiredMembers": [
+            "existenceFlag",
+            "fieldClass"
+          ]
+        },
+        "redactedReferenceRule": "existence flag only; no raw value, salted hash, mask, or derived identifier content"
       },
       {
         "fieldClass": "national_identity_number",
         "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
-        "redactedReferenceRule": "salted tenant-scoped hash or existence flag only"
+        "redactedProjection": {
+          "additionalMembersProhibited": true,
+          "constantMemberValues": {
+            "fieldClass": "national_identity_number"
+          },
+          "forbiddenMembers": [
+            "rawValue",
+            "fullValue",
+            "saltedHash",
+            "maskedValue",
+            "governmentTaxIdentifier",
+            "nationalIdentityNumber",
+            "driverLicenseNumber",
+            "bankAccountNumber",
+            "dateOfBirth",
+            "personalAddress",
+            "personalPhone",
+            "personalEmail"
+          ],
+          "memberTypes": {
+            "existenceFlag": "boolean",
+            "fieldClass": "ControlledIdentitySensitiveFieldClass"
+          },
+          "outputSchemaVersion": "HS-IDENTITY-REDACTED-PROJECTION-1",
+          "projectionForm": "existence_flag_only",
+          "requiredMembers": [
+            "existenceFlag",
+            "fieldClass"
+          ]
+        },
+        "redactedReferenceRule": "existence flag only; no raw value, salted hash, mask, or derived identifier content"
       },
       {
         "fieldClass": "driver_license_number",
         "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
-        "redactedReferenceRule": "salted tenant-scoped hash or existence flag only"
+        "redactedProjection": {
+          "additionalMembersProhibited": true,
+          "constantMemberValues": {
+            "fieldClass": "driver_license_number"
+          },
+          "forbiddenMembers": [
+            "rawValue",
+            "fullValue",
+            "saltedHash",
+            "maskedValue",
+            "governmentTaxIdentifier",
+            "nationalIdentityNumber",
+            "driverLicenseNumber",
+            "bankAccountNumber",
+            "dateOfBirth",
+            "personalAddress",
+            "personalPhone",
+            "personalEmail"
+          ],
+          "memberTypes": {
+            "existenceFlag": "boolean",
+            "fieldClass": "ControlledIdentitySensitiveFieldClass"
+          },
+          "outputSchemaVersion": "HS-IDENTITY-REDACTED-PROJECTION-1",
+          "projectionForm": "existence_flag_only",
+          "requiredMembers": [
+            "existenceFlag",
+            "fieldClass"
+          ]
+        },
+        "redactedReferenceRule": "existence flag only; no raw value, salted hash, mask, or derived identifier content"
       },
       {
         "fieldClass": "bank_account_number",
         "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
-        "redactedReferenceRule": "masked existence/reference metadata only"
+        "redactedProjection": {
+          "additionalMembersProhibited": true,
+          "constantMemberValues": {
+            "fieldClass": "bank_account_number"
+          },
+          "forbiddenMembers": [
+            "rawValue",
+            "fullValue",
+            "saltedHash",
+            "maskedValue",
+            "governmentTaxIdentifier",
+            "nationalIdentityNumber",
+            "driverLicenseNumber",
+            "bankAccountNumber",
+            "dateOfBirth",
+            "personalAddress",
+            "personalPhone",
+            "personalEmail"
+          ],
+          "memberTypes": {
+            "existenceFlag": "boolean",
+            "fieldClass": "ControlledIdentitySensitiveFieldClass"
+          },
+          "outputSchemaVersion": "HS-IDENTITY-REDACTED-PROJECTION-1",
+          "projectionForm": "existence_flag_only",
+          "requiredMembers": [
+            "existenceFlag",
+            "fieldClass"
+          ]
+        },
+        "redactedReferenceRule": "existence flag only; no raw value, salted hash, mask, or derived identifier content"
       },
       {
         "fieldClass": "date_of_birth",
         "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
-        "redactedReferenceRule": "age-band or existence flag only where separately authorized"
+        "redactedProjection": {
+          "additionalMembersProhibited": true,
+          "constantMemberValues": {
+            "fieldClass": "date_of_birth"
+          },
+          "forbiddenMembers": [
+            "rawValue",
+            "fullValue",
+            "saltedHash",
+            "maskedValue",
+            "governmentTaxIdentifier",
+            "nationalIdentityNumber",
+            "driverLicenseNumber",
+            "bankAccountNumber",
+            "dateOfBirth",
+            "personalAddress",
+            "personalPhone",
+            "personalEmail"
+          ],
+          "memberTypes": {
+            "existenceFlag": "boolean",
+            "fieldClass": "ControlledIdentitySensitiveFieldClass"
+          },
+          "outputSchemaVersion": "HS-IDENTITY-REDACTED-PROJECTION-1",
+          "projectionForm": "existence_flag_only",
+          "requiredMembers": [
+            "existenceFlag",
+            "fieldClass"
+          ]
+        },
+        "redactedReferenceRule": "existence flag only; no raw value, salted hash, mask, or derived identifier content"
       },
       {
         "fieldClass": "personal_address",
         "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
-        "redactedReferenceRule": "jurisdiction/region granularity only where separately authorized"
+        "redactedProjection": {
+          "additionalMembersProhibited": true,
+          "constantMemberValues": {
+            "fieldClass": "personal_address"
+          },
+          "forbiddenMembers": [
+            "rawValue",
+            "fullValue",
+            "saltedHash",
+            "maskedValue",
+            "governmentTaxIdentifier",
+            "nationalIdentityNumber",
+            "driverLicenseNumber",
+            "bankAccountNumber",
+            "dateOfBirth",
+            "personalAddress",
+            "personalPhone",
+            "personalEmail"
+          ],
+          "memberTypes": {
+            "existenceFlag": "boolean",
+            "fieldClass": "ControlledIdentitySensitiveFieldClass"
+          },
+          "outputSchemaVersion": "HS-IDENTITY-REDACTED-PROJECTION-1",
+          "projectionForm": "existence_flag_only",
+          "requiredMembers": [
+            "existenceFlag",
+            "fieldClass"
+          ]
+        },
+        "redactedReferenceRule": "existence flag only; no raw value, salted hash, mask, or derived identifier content"
       },
       {
         "fieldClass": "personal_phone",
         "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
-        "redactedReferenceRule": "salted tenant-scoped hash or existence flag only"
+        "redactedProjection": {
+          "additionalMembersProhibited": true,
+          "constantMemberValues": {
+            "fieldClass": "personal_phone"
+          },
+          "forbiddenMembers": [
+            "rawValue",
+            "fullValue",
+            "saltedHash",
+            "maskedValue",
+            "governmentTaxIdentifier",
+            "nationalIdentityNumber",
+            "driverLicenseNumber",
+            "bankAccountNumber",
+            "dateOfBirth",
+            "personalAddress",
+            "personalPhone",
+            "personalEmail"
+          ],
+          "memberTypes": {
+            "existenceFlag": "boolean",
+            "fieldClass": "ControlledIdentitySensitiveFieldClass"
+          },
+          "outputSchemaVersion": "HS-IDENTITY-REDACTED-PROJECTION-1",
+          "projectionForm": "existence_flag_only",
+          "requiredMembers": [
+            "existenceFlag",
+            "fieldClass"
+          ]
+        },
+        "redactedReferenceRule": "existence flag only; no raw value, salted hash, mask, or derived identifier content"
       },
       {
         "fieldClass": "personal_email",
         "rawContentRule": "hard_deny_without_exact_identity_need_or_audit_need",
-        "redactedReferenceRule": "salted tenant-scoped hash or domainless existence flag only"
+        "redactedProjection": {
+          "additionalMembersProhibited": true,
+          "constantMemberValues": {
+            "fieldClass": "personal_email"
+          },
+          "forbiddenMembers": [
+            "rawValue",
+            "fullValue",
+            "saltedHash",
+            "maskedValue",
+            "governmentTaxIdentifier",
+            "nationalIdentityNumber",
+            "driverLicenseNumber",
+            "bankAccountNumber",
+            "dateOfBirth",
+            "personalAddress",
+            "personalPhone",
+            "personalEmail"
+          ],
+          "memberTypes": {
+            "existenceFlag": "boolean",
+            "fieldClass": "ControlledIdentitySensitiveFieldClass"
+          },
+          "outputSchemaVersion": "HS-IDENTITY-REDACTED-PROJECTION-1",
+          "projectionForm": "existence_flag_only",
+          "requiredMembers": [
+            "existenceFlag",
+            "fieldClass"
+          ]
+        },
+        "redactedReferenceRule": "existence flag only; no raw value, salted hash, mask, or derived identifier content"
       }
     ],
     "matrixEntries": [
@@ -1311,7 +1582,7 @@
         "step": 12
       }
     ],
-    "policyVersion": "G1-ACCESS-2026-12-18.v3",
+    "policyVersion": "G1-ACCESS-2026-12-18.v4",
     "precedenceSemantics": {
       "equalRankConflictBehavior": "same decisions merge to higher granularityRestrictivenessRank; incompatible granularity or differing decisions merge to the higher decisionRestrictivenessRank, with unresolved incompatibility suppress",
       "genericSuppressRank": 0,
@@ -1325,6 +1596,7 @@
     },
     "subjectAccessGatePolicy": {
       "auditRule": "the exact subject-gate inputs excluding raw sensitive identifiers, rule IDs considered, decision, reason code, policy identity, and evaluation time must be captured in the access-decision audit before fact access",
+      "conditionRepresentationRule": "machineCondition.predicateKind selects exactly one predicateDefinitions entry; evaluationOperations are the sole machine-operative predicate logic for every subjectProhibitionRules entry. condition strings and evaluation text are explanatory prose only, must be consistent with evaluationOperations, and are never separately interpreted as executable logic.",
       "decisionSources": [
         {
           "meaning": "cross-tenant or missing tenant identity is hard deny before fact use",
@@ -1344,6 +1616,30 @@
         }
       ],
       "evaluationBoundary": "evaluated at orderedDecisionAlgorithm step 3 after context validation and synthetic-misuse prohibition and before identity raw gating or dimension evaluation",
+      "evaluationOperationSchema": {
+        "operationDefinitions": {
+          "all_of": "Emits logical AND over boolean inputRefs in listed order. The operation is pure; ordering is for reproducible diagnostics only.",
+          "any_of": "Emits logical OR over boolean inputRefs in listed order. The operation is pure; ordering is for reproducible diagnostics only.",
+          "boolean_equals": "Emits true when inputRef is exactly the boolean value; otherwise false.",
+          "controlled_equals": "Emits true when inputRef is exactly the declared active controlled type value; otherwise false.",
+          "controlled_membership": "Emits true when inputRef is exactly one active controlled value in values for the declared controlledType; otherwise false.",
+          "exists_fact_controlled_membership": "Emits true when at least one fact in inputRef has factPath equal to one active controlled value in values for controlledType.",
+          "exists_group_member_mismatch": "Emits true when any group contains at least two distinct facts whose values differ in at least one member named in mismatchFields. Canonical object members compare by canonical JSON serialization.",
+          "exists_nonempty": "Emits true when inputRef is an array containing at least one element.",
+          "filter_facts_canonical_object_equals_input": "Filters fact array inputRef to facts whose factPath object has HS-CANON-JSON-1 serialization byte-identical to comparisonInputRef.",
+          "filter_facts_controlled_equals": "Filters fact array inputRef to facts whose factPath exactly equals the declared active controlled type value.",
+          "filter_facts_controlled_membership": "Filters fact array inputRef to facts whose factPath exactly equals one active controlled value in values for controlledType.",
+          "filter_facts_input_equals": "Filters fact array inputRef to facts whose factPath scalar is exactly equal to comparisonInputRef. Canonical strings/identifiers compare byte-for-byte after schema validation.",
+          "filter_facts_scope_covers_input": "Filters fact array inputRef to facts whose scopeRefs array covers every requested scope ref in comparisonInputRef under HS-SCOPE-1 conservative coverage: exact canonical scope equality or global_tenant fact scope only. No broader inference is permitted.",
+          "filter_facts_valid_time_contains": "Filters fact array inputRef to facts whose validFrom is less than or equal to evaluationTime and whose validThrough is null or strictly greater than evaluationTime under HS-TIME-1 normalized instant comparison.",
+          "group_facts_by_coverage_key": "Groups fact array inputRef by the canonical JSON serialization of the exact object composed from coverageKeyFields. Two facts are in one group only when every listed field is canonically identical.",
+          "load_input": "Copies the exact schema-valid input member at inputPath into outputRef. Missing or malformed input is handled by unknownOrMalformedBehavior.",
+          "scalar_not_equals_any": "Emits true when inputRef differs by exact scalar byte comparison from every comparisonInputRefs member. It emits false when inputRef equals at least one comparison input."
+        },
+        "resultRule": "The final operation outputRef named result is the boolean predicate result. True selects the containing prohibition rule; false means that rule is not selected. Truth never grants permission by itself.",
+        "schemaVersion": "HS-SUBJECT-GATE-EXPR-1",
+        "unknownOrMalformedBehavior": "Any missing input, malformed type, unregistered controlled value, unknown reference, invalid interval, malformed scope, duplicate conflicting input object, or operation type mismatch makes the gate input malformed and produces hard_deny before matrix evaluation; no predicate defaults true or false in those cases."
+      },
       "inputSchema": {
         "actorFields": [
           "actorId",
@@ -1353,30 +1649,38 @@
           "syntheticTestOnly"
         ],
         "decisionFactRequiredFields": [
+          "accessPolicyUse",
+          "actorAuthorityClass",
+          "actorId",
           "factKind",
-          "subjectRef",
           "gateKind",
           "gateStatus",
-          "validFrom",
-          "validThrough",
           "payloadHash",
-          "policyUse"
+          "policyUse",
+          "provenanceClass",
+          "purpose",
+          "scopeRefs",
+          "subjectRef",
+          "tenantOrganizationId",
+          "validFrom",
+          "validThrough"
         ],
         "requiredFields": [
+          "accessPolicyUse",
+          "accessUseClass",
+          "evaluationTime",
           "organizationId",
+          "purpose",
+          "requester.actorAuthorityClass",
           "requester.actorId",
           "requester.actorKind",
-          "requester.actorAuthorityClass",
-          "requester.tenantOrganizationId",
           "requester.syntheticTestOnly",
-          "subject.subjectKind",
-          "subject.subjectId",
-          "subject.tenantOrganizationId",
-          "purpose",
+          "requester.tenantOrganizationId",
           "resolutionPurpose",
           "scopeRefs",
-          "evaluationTime",
-          "accessPolicyUse",
+          "subject.subjectId",
+          "subject.subjectKind",
+          "subject.tenantOrganizationId",
           "subjectAccessDecisionFacts"
         ],
         "subjectFields": [
@@ -1385,12 +1689,353 @@
           "tenantOrganizationId"
         ]
       },
-      "policyVersion": "HS-SUBJECT-GATE-1",
+      "policyVersion": "HS-SUBJECT-GATE-2",
       "precedenceRule": "all subject-gate hard_denies outrank every matrixEntry allow/redact/suppress decision; if no subject-gate hard deny applies, normal matrix evaluation proceeds. Subject-gate permission evidence may restrict but never broaden matrix authority.",
+      "predicateDefinitions": {
+        "conflicting_subject_decision_facts": {
+          "evaluation": "hard deny when same-scope subject access decision facts conflict or carry mismatched payload digests or policy identities",
+          "evaluationOperations": [
+            {
+              "inputPath": "subjectAccessDecisionFacts",
+              "operation": "load_input",
+              "outputRef": "facts"
+            },
+            {
+              "coverageKeyFields": [
+                "actorAuthorityClass",
+                "actorId",
+                "purpose",
+                "scopeRefs",
+                "subjectRef",
+                "tenantOrganizationId",
+                "validFrom",
+                "validThrough"
+              ],
+              "inputRef": "facts",
+              "operation": "group_facts_by_coverage_key",
+              "outputRef": "coverageGroups"
+            },
+            {
+              "inputRef": "coverageGroups",
+              "mismatchFields": [
+                "gateStatus",
+                "payloadHash",
+                "policyUse"
+              ],
+              "operation": "exists_group_member_mismatch",
+              "outputRef": "result"
+            }
+          ],
+          "inputFields": [
+            "subjectAccessDecisionFacts"
+          ],
+          "predicateKind": "conflicting_subject_decision_facts"
+        },
+        "scoped_subject_gate_denial_fact": {
+          "evaluation": "hard deny when an exact scoped gate_decision_fact with controlled gateKind access_gate and controlled gateStatus denied covers the actor, subject, purpose, scope, tenant, and evaluation time",
+          "evaluationOperations": [
+            {
+              "inputPath": "subjectAccessDecisionFacts",
+              "operation": "load_input",
+              "outputRef": "facts"
+            },
+            {
+              "controlledType": "ControlledFactKind",
+              "factPath": "factKind",
+              "inputRef": "facts",
+              "operation": "filter_facts_controlled_equals",
+              "outputRef": "f01",
+              "value": "gate_decision_fact"
+            },
+            {
+              "controlledType": "ControlledSubjectAccessGateKind",
+              "factPath": "gateKind",
+              "inputRef": "f01",
+              "operation": "filter_facts_controlled_equals",
+              "outputRef": "f02",
+              "value": "access_gate"
+            },
+            {
+              "controlledType": "ControlledSubjectAccessGateStatus",
+              "factPath": "gateStatus",
+              "inputRef": "f02",
+              "operation": "filter_facts_controlled_equals",
+              "outputRef": "f03",
+              "value": "denied"
+            },
+            {
+              "inputPath": "requester.actorId",
+              "operation": "load_input",
+              "outputRef": "actorId"
+            },
+            {
+              "comparisonInputRef": "actorId",
+              "factPath": "actorId",
+              "inputRef": "f03",
+              "operation": "filter_facts_input_equals",
+              "outputRef": "f04"
+            },
+            {
+              "inputPath": "requester.actorAuthorityClass",
+              "operation": "load_input",
+              "outputRef": "actorAuthorityClass"
+            },
+            {
+              "comparisonInputRef": "actorAuthorityClass",
+              "factPath": "actorAuthorityClass",
+              "inputRef": "f04",
+              "operation": "filter_facts_input_equals",
+              "outputRef": "f05"
+            },
+            {
+              "inputPath": "purpose",
+              "operation": "load_input",
+              "outputRef": "purpose"
+            },
+            {
+              "comparisonInputRef": "purpose",
+              "factPath": "purpose",
+              "inputRef": "f05",
+              "operation": "filter_facts_input_equals",
+              "outputRef": "f06"
+            },
+            {
+              "inputPath": "organizationId",
+              "operation": "load_input",
+              "outputRef": "organizationId"
+            },
+            {
+              "comparisonInputRef": "organizationId",
+              "factPath": "tenantOrganizationId",
+              "inputRef": "f06",
+              "operation": "filter_facts_input_equals",
+              "outputRef": "f07"
+            },
+            {
+              "inputPath": "subject",
+              "operation": "load_input",
+              "outputRef": "subject"
+            },
+            {
+              "comparisonInputRef": "subject",
+              "factPath": "subjectRef",
+              "inputRef": "f07",
+              "operation": "filter_facts_canonical_object_equals_input",
+              "outputRef": "f08"
+            },
+            {
+              "inputPath": "scopeRefs",
+              "operation": "load_input",
+              "outputRef": "requestedScopes"
+            },
+            {
+              "comparisonInputRef": "requestedScopes",
+              "coverageSemantics": "exact_or_global_tenant_HS-SCOPE-1",
+              "factPath": "scopeRefs",
+              "inputRef": "f08",
+              "operation": "filter_facts_scope_covers_input",
+              "outputRef": "f09"
+            },
+            {
+              "inputPath": "evaluationTime",
+              "operation": "load_input",
+              "outputRef": "evaluationTime"
+            },
+            {
+              "boundarySemantics": "inclusive_start_exclusive_end_HS-TIME-1",
+              "comparisonInputRef": "evaluationTime",
+              "inputRef": "f09",
+              "operation": "filter_facts_valid_time_contains",
+              "outputRef": "f10",
+              "validFromPath": "validFrom",
+              "validThroughPath": "validThrough"
+            },
+            {
+              "inputRef": "f10",
+              "operation": "exists_nonempty",
+              "outputRef": "result"
+            }
+          ],
+          "inputFields": [
+            "organizationId",
+            "requester.actorAuthorityClass",
+            "requester.actorId",
+            "purpose",
+            "scopeRefs",
+            "evaluationTime",
+            "subject",
+            "subjectAccessDecisionFacts"
+          ],
+          "predicateKind": "scoped_subject_gate_denial_fact"
+        },
+        "synthetic_live_misuse": {
+          "evaluation": "hard deny when a synthetic actor kind or synthetic evidence is presented for live authority, reviewed authority, or production subject access",
+          "evaluationOperations": [
+            {
+              "inputPath": "requester.actorKind",
+              "operation": "load_input",
+              "outputRef": "actorKind"
+            },
+            {
+              "controlledType": "ControlledActorKind",
+              "inputRef": "actorKind",
+              "operation": "controlled_equals",
+              "outputRef": "actorSynthetic",
+              "value": "synthetic_test_actor"
+            },
+            {
+              "inputPath": "requester.syntheticTestOnly",
+              "operation": "load_input",
+              "outputRef": "syntheticFlag"
+            },
+            {
+              "inputRef": "syntheticFlag",
+              "operation": "boolean_equals",
+              "outputRef": "flagSynthetic",
+              "value": true
+            },
+            {
+              "inputPath": "subjectAccessDecisionFacts",
+              "operation": "load_input",
+              "outputRef": "decisionFacts"
+            },
+            {
+              "controlledType": "ControlledProvenanceClass",
+              "factPath": "provenanceClass",
+              "inputRef": "decisionFacts",
+              "operation": "exists_fact_controlled_membership",
+              "outputRef": "syntheticEvidence",
+              "values": [
+                "shadow_replay",
+                "synthetic_mock"
+              ]
+            },
+            {
+              "inputRefs": [
+                "actorSynthetic",
+                "flagSynthetic",
+                "syntheticEvidence"
+              ],
+              "operation": "any_of",
+              "outputRef": "syntheticPresent"
+            },
+            {
+              "inputPath": "accessUseClass",
+              "operation": "load_input",
+              "outputRef": "accessUseClass"
+            },
+            {
+              "controlledType": "ControlledAccessUseClass",
+              "inputRef": "accessUseClass",
+              "operation": "controlled_membership",
+              "outputRef": "restrictedUse",
+              "values": [
+                "production_fact_access",
+                "reviewed_evidence_access"
+              ]
+            },
+            {
+              "inputRefs": [
+                "syntheticPresent",
+                "restrictedUse"
+              ],
+              "operation": "all_of",
+              "outputRef": "result"
+            }
+          ],
+          "inputFields": [
+            "accessUseClass",
+            "requester.actorKind",
+            "requester.syntheticTestOnly",
+            "subjectAccessDecisionFacts"
+          ],
+          "predicateKind": "synthetic_live_misuse"
+        },
+        "tenant_boundary_mismatch": {
+          "evaluation": "hard deny when subject tenant identity differs from either requester tenant identity or request organization identity",
+          "evaluationOperations": [
+            {
+              "inputPath": "subject.tenantOrganizationId",
+              "operation": "load_input",
+              "outputRef": "subjectTenant"
+            },
+            {
+              "inputPath": "requester.tenantOrganizationId",
+              "operation": "load_input",
+              "outputRef": "requesterTenant"
+            },
+            {
+              "inputPath": "organizationId",
+              "operation": "load_input",
+              "outputRef": "organizationTenant"
+            },
+            {
+              "comparisonInputRefs": [
+                "requesterTenant",
+                "organizationTenant"
+              ],
+              "inputRef": "subjectTenant",
+              "operation": "scalar_not_equals_any",
+              "outputRef": "result"
+            }
+          ],
+          "inputFields": [
+            "organizationId",
+            "requester.tenantOrganizationId",
+            "subject.tenantOrganizationId"
+          ],
+          "predicateKind": "tenant_boundary_mismatch"
+        },
+        "unknown_actor_or_unresolved_subject": {
+          "evaluation": "hard deny when requester actor kind is unknown_actor or subject kind is unresolved_subject for canonical fact access",
+          "evaluationOperations": [
+            {
+              "inputPath": "requester.actorKind",
+              "operation": "load_input",
+              "outputRef": "actorKind"
+            },
+            {
+              "controlledType": "ControlledActorKind",
+              "inputRef": "actorKind",
+              "operation": "controlled_equals",
+              "outputRef": "actorUnknown",
+              "value": "unknown_actor"
+            },
+            {
+              "inputPath": "subject.subjectKind",
+              "operation": "load_input",
+              "outputRef": "subjectKind"
+            },
+            {
+              "controlledType": "ControlledCanonicalSubjectKind",
+              "inputRef": "subjectKind",
+              "operation": "controlled_equals",
+              "outputRef": "subjectUnresolved",
+              "value": "unresolved_subject"
+            },
+            {
+              "inputRefs": [
+                "actorUnknown",
+                "subjectUnresolved"
+              ],
+              "operation": "any_of",
+              "outputRef": "result"
+            }
+          ],
+          "inputFields": [
+            "requester.actorKind",
+            "subject.subjectKind"
+          ],
+          "predicateKind": "unknown_actor_or_unresolved_subject"
+        }
+      },
       "subjectProhibitionRules": [
         {
           "condition": "subject.tenantOrganizationId differs from requester.tenantOrganizationId or organizationId",
           "decision": "hard_deny",
+          "machineCondition": {
+            "predicateKind": "tenant_boundary_mismatch"
+          },
           "precedenceRank": 1000,
           "reasonCode": "access_subject_cross_tenant",
           "ruleId": "SG-001-cross-tenant-subject"
@@ -1398,6 +2043,9 @@
         {
           "condition": "requester.actorKind is unknown_actor or subject.subjectKind is unresolved_subject for canonical fact access",
           "decision": "hard_deny",
+          "machineCondition": {
+            "predicateKind": "unknown_actor_or_unresolved_subject"
+          },
           "precedenceRank": 990,
           "reasonCode": "access_subject_unresolved",
           "ruleId": "SG-002-unknown-actor-or-subject-kind"
@@ -1405,6 +2053,9 @@
         {
           "condition": "synthetic_test_actor or synthetic evidence is presented for live/reviewed authority or production subject access",
           "decision": "hard_deny",
+          "machineCondition": {
+            "predicateKind": "synthetic_live_misuse"
+          },
           "precedenceRank": 980,
           "reasonCode": "access_synthetic_misuse",
           "ruleId": "SG-003-synthetic-live-misuse"
@@ -1412,6 +2063,9 @@
         {
           "condition": "an exact scoped gate_decision_fact with gateKind access_gate and gateStatus denied covers actor/subject/purpose/time",
           "decision": "hard_deny",
+          "machineCondition": {
+            "predicateKind": "scoped_subject_gate_denial_fact"
+          },
           "precedenceRank": 970,
           "reasonCode": "access_subject_gate_denied",
           "ruleId": "SG-004-scoped-subject-denial-fact"
@@ -1419,6 +2073,9 @@
         {
           "condition": "same-scope subject access decision facts conflict or carry mismatched digests/policy identities",
           "decision": "hard_deny",
+          "machineCondition": {
+            "predicateKind": "conflicting_subject_decision_facts"
+          },
           "precedenceRank": 960,
           "reasonCode": "access_subject_decision_conflict",
           "ruleId": "SG-005-conflicting-subject-decisions"
@@ -2050,10 +2707,814 @@
     "schemaVersion": "HS-ARTIFACT-MATRIX-SCHEMA-2"
   },
   "canonicalSerialization": "HS-CANON-JSON-1",
+  "controlledValuePackagingBoundary": {
+    "boundaryScopeRule": "This boundary governs value use in the registry content outside /controlledValuePackagingBoundary. Values quoted inside the boundary object are schema machinery or citations of classified values, not independent canonical uses; the boundary schema version and digest bind them exactly.",
+    "boundaryVersion": "HS-POLICY-VALUE-BOUNDARY-1",
+    "centralControlledBindings": [
+      {
+        "bindingId": "CVB-001",
+        "controlledType": "ControlledActorAuthorityClass",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Actor-authority group members are central controlled actor authority classes.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/actorAuthorityGroups/*/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-002",
+        "controlledType": "ControlledArtifactKind",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Artifact kinds required by entitlement evidence are central controlled artifact kinds.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/entitlementPredicates/*/artifactRequirement/artifactKind",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-003",
+        "controlledType": "ControlledActorAuthorityClass",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Reviewer authority classes in entitlement evidence requirements are central controlled actor authority classes.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/entitlementPredicates/*/artifactRequirement/reviewerAuthorityClasses/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-004",
+        "controlledType": "ControlledActorAuthorityClass",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Authority classes directly qualifying for entitlement predicates are central controlled actor authority classes.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/entitlementPredicates/*/authorityClasses/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-005",
+        "controlledType": "ControlledResolutionPurpose",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "System-service allowed purposes are central controlled resolution purposes.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/entitlementPredicates/*/systemServiceRule/allowedPurposes/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-006",
+        "controlledType": "ControlledAccessDecision",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Access matrix decisions are central controlled access decisions.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/matrixEntries/*/decision",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-007",
+        "controlledType": "ControlledResolutionPurpose",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Access matrix purposes are central controlled resolution purposes.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/matrixEntries/*/purpose",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-008",
+        "controlledType": "ControlledReasonCode",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Access matrix reason codes are central controlled reason codes when present.",
+        "nullableStructuralNullPermitted": true,
+        "pathPattern": "/accessPolicy/matrixEntries/*/reasonCode",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-009",
+        "controlledType": "ControlledSensitivityClass",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Access matrix sensitivity classes are central controlled sensitivity classes.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/matrixEntries/*/sensitivityClass",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-010",
+        "controlledType": "ControlledAccessOutputGranularity",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Access output granularity values are central controlled output granularity values.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/matrixEntries/*/outputGranularity",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-011",
+        "controlledType": "ControlledAccessDecision",
+        "matchedValuePosition": "object_key",
+        "meaning": "Decision restrictiveness rank keys are central controlled access decisions.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/decisionRestrictivenessRank/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-012",
+        "controlledType": "ControlledAccessOutputGranularity",
+        "matchedValuePosition": "object_key",
+        "meaning": "Granularity restrictiveness rank keys are central controlled output granularity values.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/granularityRestrictivenessRank/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-013",
+        "controlledType": "ControlledSensitivityClass",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Overlay additional sensitivity classes are central controlled sensitivity classes.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/dimensionOverlays/*/additionalSensitivityClasses/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-014",
+        "controlledType": "ControlledAssertionKey",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Overlay member assertion keys are central controlled assertion keys.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/dimensionOverlays/*/controlledMemberAssertionKeys/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-015",
+        "controlledType": "ControlledDimensionKey",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Overlay member dimensions are central controlled dimension keys.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/dimensionOverlays/*/controlledMemberDimensions/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-016",
+        "controlledType": "ControlledFactKind",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Overlay member fact kinds are central controlled fact kinds.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/dimensionOverlays/*/controlledMemberFactKinds/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-017",
+        "controlledType": "ControlledIdentitySensitiveFieldClass",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Identity-sensitive field classes are central controlled identity field classes.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/identitySensitiveFieldClasses/*/fieldClass",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-018",
+        "controlledType": "ControlledAccessDecision",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Subject-gate rule decisions are central controlled access decisions.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/subjectAccessGatePolicy/subjectProhibitionRules/*/decision",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-019",
+        "controlledType": "ControlledReasonCode",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Subject-gate rule reason codes are central controlled reason codes.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/subjectAccessGatePolicy/subjectProhibitionRules/*/reasonCode",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-026",
+        "controlledType": "ControlledAssertionKey",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Artifact fact-use member assertion keys are central controlled assertion keys.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/artifactRequirementMatrix/factUseDefinitions/*/controlledMemberAssertionKeys/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-027",
+        "controlledType": "ControlledDimensionKey",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Artifact fact-use member dimensions are central controlled dimension keys.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/artifactRequirementMatrix/factUseDefinitions/*/controlledMemberDimensions/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-028",
+        "controlledType": "ControlledFactKind",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Artifact fact-use member fact kinds are central controlled fact kinds.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/artifactRequirementMatrix/factUseDefinitions/*/controlledMemberFactKinds/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-029",
+        "controlledType": "ControlledArtifactFactUseKey",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Artifact fact-use definition keys are central controlled artifact fact-use keys.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/artifactRequirementMatrix/factUseDefinitions/*/factUseKey",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-030",
+        "controlledType": "ControlledArtifactFactUseKey",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Artifact matrix factUse values are central controlled artifact fact-use keys.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/artifactRequirementMatrix/rows/*/factUse",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-031",
+        "controlledType": "ControlledArtifactFactUseKey",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Artifact matrix fact-use references are central controlled artifact fact-use keys.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/artifactRequirementMatrix/rows/*/factUseDefinitionRef/factUseKey",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-032",
+        "controlledType": "ControlledPopulationKey",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Population keys are central controlled population keys.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/populationRegistry/populations/*/populationKey",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-033",
+        "controlledType": "ControlledPopulationKey",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Nested population-version keys are central controlled population keys.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/populationRegistry/populations/*/populationVersion/populationKey",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-034",
+        "controlledType": "ControlledControlPlane",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Population owners are central controlled control-plane values.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/populationRegistry/populations/*/owner",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-035",
+        "controlledType": "ControlledDimensionKey",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Population membership dimension keys are central controlled dimension keys.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/populationRegistry/populations/*/membershipPredicate/conjunction/*/dimensionKey",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-042",
+        "controlledType": "ControlledIdentityRedactionProjectionForm",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Identity redaction projection forms are central controlled deterministic output forms.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/identitySensitiveFieldClasses/*/redactedProjection/projectionForm",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-043",
+        "controlledType": "ControlledIdentitySensitiveFieldClass",
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Identity redaction constant fieldClass members are central controlled identity-sensitive field classes.",
+        "nullableStructuralNullPermitted": false,
+        "pathPattern": "/accessPolicy/identitySensitiveFieldClasses/*/redactedProjection/constantMemberValues/fieldClass",
+        "requiredRegistration": "active_controlled_value"
+      }
+    ],
+    "defaultUnclassifiedScalarBehavior": "A string scalar or object key not matched by a central controlled binding, dependent controlled binding, policy-local namespace, structural metadata classification, or non-vocabulary specification-text classification is a packaging-boundary violation and fails closed. A match only classifies packaging; it never proves semantic authorization by itself.",
+    "dependentControlledBindings": [
+      {
+        "bindingId": "CVB-DEP-001",
+        "controlledTypeResolution": {
+          "classification_review": "ControlledClassificationReviewStatus",
+          "observed_worker_relationship": "ControlledObservedWorkerRelationship",
+          "operating_model": "ControlledOperatingModel",
+          "pay_channel": "ControlledPayChannel"
+        },
+        "dimensionKeyPath": "dimensionKey",
+        "meaning": "Population membership values are active controlled values of the controlled type determined by the sibling dimensionKey in the same conjunction term.",
+        "pathPattern": "/populationRegistry/populations/*/membershipPredicate/conjunction/*/values/*",
+        "requiredRegistration": "active_controlled_value"
+      },
+      {
+        "bindingId": "CVB-DEP-002",
+        "controlledTypeResolution": {
+          "mode": "sibling_member_controlledType",
+          "siblingMember": "controlledType"
+        },
+        "matchedValuePosition": "scalar_value",
+        "meaning": "Controlled comparison values inside subject-gate evaluation operations resolve through the exact sibling controlledType identifier.",
+        "pathPatterns": [
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/value",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/values/*"
+        ],
+        "requiredRegistration": "active_controlled_value"
+      }
+    ],
+    "digestParticipation": "boundary version, path patterns, controlled type bindings, policy-local namespace definitions, and exact registry artifact identity participate in governance registry canonical JSON digest and in access/artifact/population policy-use evidence wherever those policies are consumed",
+    "externalSchemaLiteralClassifications": [
+      {
+        "artifactKey": "controlled_vocabulary_registry",
+        "artifactVersion": "HS-VOCAB-REG-2026-12-18.v3",
+        "classification": "legacy_mapping_and_schema_native_structural_literals",
+        "jsonPointerClassPaths": [
+          "/legacyVocabularyMappings/structuredMappingSchema",
+          "/legacyVocabularyMappings/mappings/*/entries/*/canonicalAssignments",
+          "/legacyVocabularyMappings/mappings/*/entries/*/mappingCondition",
+          "/legacyVocabularyMappings/schemaNativeEnumerationBoundary/schemaNativeTypes"
+        ],
+        "rule": "Assignment kinds, condition kinds, predicate kinds, target field names, scope/time relation literals, and schema-native type-member names are exact structural machinery of the digest-pinned vocabulary registry. They are not central business vocabulary and may not be reused as shadow registries."
+      },
+      {
+        "artifactKey": "canonical_grammar_contract",
+        "artifactVersion": "v0.6",
+        "classification": "derived_output_schema_native_literals",
+        "rule": "These exact type-member literal families are bounded schema-native discriminator/state encodings under the controlled-vocabulary registry schemaNativeEnumerationBoundary. The kind discriminator mirrors ControlledDerivationKind exactly and adds no independent meaning; state literals are valid only inside their exact derivation output schema members.",
+        "typeMemberPaths": [
+          "DerivedRelationshipValue.kind",
+          "DerivedRelationshipValue.common_control_projection.commonControlState",
+          "DerivedRelationshipValue.circular_chain_detection.circularityState",
+          "DerivedRelationshipValue.matrix_completeness.completenessState",
+          "DerivedRelationshipValue.required_party_class_coverage.coverageState",
+          "DerivedRelationshipValue.independence_summary.independenceState"
+        ]
+      }
+    ],
+    "nonVocabularySpecificationTextPathPatterns": [
+      "/accessPolicy/dimensionOverlays/*/boundaryRule",
+      "/accessPolicy/dimensionOverlays/*/dimensionlessFamilyRule",
+      "/accessPolicy/dimensionOverlays/*/rule",
+      "/accessPolicy/dimensionOverlays/*/unknownFamilyMemberBehavior",
+      "/accessPolicy/entitlementPredicates/*/artifactRequirement/unknownOrMalformedBehavior",
+      "/accessPolicy/entitlementPredicates/*/artifactRequirement/validTimeEvaluation",
+      "/accessPolicy/entitlementPredicates/*/meaning",
+      "/accessPolicy/identityProjectionDeterminismRule",
+      "/accessPolicy/identitySensitiveFieldClasses/*/redactedReferenceRule",
+      "/accessPolicy/orderedDecisionAlgorithm/*/rule",
+      "/accessPolicy/precedenceSemantics/equalRankConflictBehavior",
+      "/accessPolicy/precedenceSemantics/rule",
+      "/accessPolicy/predicateEvaluationRules/*",
+      "/accessPolicy/subjectAccessGatePolicy/auditRule",
+      "/accessPolicy/subjectAccessGatePolicy/conditionRepresentationRule",
+      "/accessPolicy/subjectAccessGatePolicy/decisionSources/*/meaning",
+      "/accessPolicy/subjectAccessGatePolicy/evaluationBoundary",
+      "/accessPolicy/subjectAccessGatePolicy/evaluationOperationSchema/operationDefinitions/*",
+      "/accessPolicy/subjectAccessGatePolicy/evaluationOperationSchema/resultRule",
+      "/accessPolicy/subjectAccessGatePolicy/evaluationOperationSchema/unknownOrMalformedBehavior",
+      "/accessPolicy/subjectAccessGatePolicy/precedenceRule",
+      "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluation",
+      "/accessPolicy/subjectAccessGatePolicy/subjectProhibitionRules/*/condition",
+      "/accessPolicy/subjectAccessGatePolicy/unknownOrMalformedBehavior",
+      "/artifactRequirementMatrix/factUseDefinitions/*/dimensionlessUseRule",
+      "/artifactRequirementMatrix/factUseDefinitions/*/factKindJoinRule",
+      "/artifactRequirementMatrix/factUseDefinitions/*/wrongKindBehavior",
+      "/artifactRequirementMatrix/rows/*/approvalGateReadinessRequirement",
+      "/artifactRequirementMatrix/rows/*/artifactReferenceRule",
+      "/artifactRequirementMatrix/rows/*/unknownApplicabilityBehavior",
+      "/artifactRequirementMatrix/rows/*/wrongKindSubstitutionBehavior",
+      "/controlledValuePackagingBoundary/centralControlledBindings/*/meaning",
+      "/controlledValuePackagingBoundary/defaultUnclassifiedScalarBehavior",
+      "/controlledValuePackagingBoundary/dependentControlledBindings/*/meaning",
+      "/controlledValuePackagingBoundary/digestParticipation",
+      "/controlledValuePackagingBoundary/pathPatternGrammar/*",
+      "/controlledValuePackagingBoundary/policyLocalNamespaces/*/prohibitedUse",
+      "/controlledValuePackagingBoundary/policyLocalNamespaces/*/useBoundary",
+      "/controlledValuePackagingBoundary/schemaNativeEnumerationBoundary",
+      "/populationRegistry/populations/*/meaning",
+      "/populationRegistry/populations/*/populationVersion/policyArtifactReferenceRule",
+      "/populationRegistry/populations/*/unknownHandling",
+      "/rowAdaptationMatrix/rows/*/allowedCanonicalUse",
+      "/rowAdaptationMatrix/rows/*/artifactReferenceRule",
+      "/rowAdaptationMatrix/rows/*/conflictBehavior",
+      "/rowAdaptationMatrix/rows/*/decidingAuthority",
+      "/rowAdaptationMatrix/rows/*/prohibitedInference",
+      "/rowAdaptationMatrix/rows/*/requiredEvidenceBeforeAdaptation",
+      "/rowAdaptationMatrix/rows/*/unknownHandling"
+    ],
+    "pathPatternGrammar": {
+      "arrayWildcardToken": "*",
+      "escapeRule": "Path patterns use slash-separated object-member names evaluated after JSON parsing. Literal member names use RFC 6901 escaping (~0 for tilde and ~1 for slash). The one-segment token * is reserved as a wildcard matching any object-member key or array index; this registry contains no literal member named *.",
+      "grammarVersion": "HS-POLICY-PATH-PATTERN-1",
+      "rootRule": "Patterns are evaluated from the governance registry JSON document root.",
+      "specificityRule": "Central controlled bindings outrank policy-local namespace classifications for the same scalar or object key; overlapping or contradictory matches fail closed rather than being resolved by implementation preference."
+    },
+    "policyLocalNamespaces": [
+      {
+        "definitionPathPattern": "/accessPolicy/actorAuthorityGroups/*",
+        "exactKeys": [
+          "ANALYSIS",
+          "ANY_ACTOR",
+          "AUDIT",
+          "COMPLIANCE",
+          "COMPLIANCE_AUDIT",
+          "CONTROL",
+          "OPS_FIN",
+          "PAYROLL",
+          "PAYROLL_COMPLIANCE"
+        ],
+        "keyKind": "actor_authority_group_name",
+        "matchedValuePosition": "object_key",
+        "namespaceId": "PLN-001",
+        "prohibitedUse": "not canonical controlled meaning; cannot be emitted as an actor authority class or business vocabulary value",
+        "referencePathPatterns": [
+          "/accessPolicy/matrixEntries/*/actorGroup"
+        ],
+        "useBoundary": "valid only as an exact object key inside this digest-pinned accessPolicy and as a matrixEntry actorGroup reference to that key"
+      },
+      {
+        "definitionPathPattern": "/accessPolicy/entitlementPredicates/*",
+        "exactKeys": [
+          "analysis_detail_entitlement",
+          "audit_need_artifact",
+          "compliance_detail_entitlement",
+          "control_detail_entitlement",
+          "exact_identity_need",
+          "finance_detail_entitlement",
+          "none",
+          "payroll_detail_entitlement",
+          "synthetic_label_visible"
+        ],
+        "keyKind": "entitlement_predicate_name",
+        "matchedValuePosition": "object_key",
+        "namespaceId": "PLN-002",
+        "prohibitedUse": "not canonical controlled meaning; cannot be emitted as a controlled ownership, authority, artifact, or vocabulary value",
+        "referencePathPatterns": [
+          "/accessPolicy/matrixEntries/*/entitlementPredicate",
+          "/accessPolicy/entitlementPredicates/*/artifactRequirement/requirementKey"
+        ],
+        "useBoundary": "valid only as an exact object key inside this digest-pinned accessPolicy and as a matrixEntry entitlementPredicate reference to that key"
+      },
+      {
+        "definitionPathPattern": "/accessPolicy/dimensionOverlays/*/dimensionFamily",
+        "exactKeys": [
+          "artifact_lineage_metadata",
+          "classification_review_and_contract_readiness",
+          "party_relationship_control",
+          "payer_compensation_payroll",
+          "synthetic_dimensions"
+        ],
+        "keyKind": "dimension_overlay_family_name",
+        "matchedValuePosition": "scalar_value",
+        "namespaceId": "PLN-003",
+        "prohibitedUse": "not a controlled dimension key and cannot expand resolver dimensions or broaden access authority",
+        "referencePathPatterns": [],
+        "useBoundary": "valid only as policy-packaging metadata inside this digest-pinned governance artifact"
+      },
+      {
+        "definitionPathPattern": "/accessPolicy/matrixEntries/*/entryId",
+        "exactKeys": [
+          "employment_sensitive:audit_explanation:AUDIT:redact:r100",
+          "employment_sensitive:control_risk:ANY_ACTOR:suppress:r0",
+          "employment_sensitive:control_risk:COMPLIANCE:allow:r100",
+          "employment_sensitive:decision_ai:ANY_ACTOR:suppress:r0",
+          "employment_sensitive:financial_truth:ANY_ACTOR:suppress:r0",
+          "employment_sensitive:financial_truth:PAYROLL:redact:r100",
+          "employment_sensitive:internal_analysis:ANY_ACTOR:suppress:r0",
+          "employment_sensitive:opportunity_portfolio:ANY_ACTOR:suppress:r0",
+          "employment_sensitive:outcome_value:ANY_ACTOR:suppress:r0",
+          "financial_confidential:audit_explanation:AUDIT:allow:r100",
+          "financial_confidential:control_risk:ANY_ACTOR:suppress:r0",
+          "financial_confidential:control_risk:CONTROL:allow:r100",
+          "financial_confidential:decision_ai:ANY_ACTOR:suppress:r0",
+          "financial_confidential:financial_truth:ANALYSIS:redact:r10",
+          "financial_confidential:financial_truth:ANY_ACTOR:suppress:r0",
+          "financial_confidential:financial_truth:OPS_FIN:allow:r100",
+          "financial_confidential:internal_analysis:ANALYSIS:redact:r20",
+          "financial_confidential:internal_analysis:ANY_ACTOR:suppress:r0",
+          "financial_confidential:opportunity_portfolio:ANALYSIS:redact:r20",
+          "financial_confidential:opportunity_portfolio:ANY_ACTOR:suppress:r0",
+          "financial_confidential:outcome_value:ANALYSIS:redact:r20",
+          "financial_confidential:outcome_value:ANY_ACTOR:suppress:r0",
+          "identity_sensitive:audit_explanation:AUDIT:redact:r100",
+          "identity_sensitive:control_risk:ANY_ACTOR:suppress:r0",
+          "identity_sensitive:control_risk:COMPLIANCE:redact:r100",
+          "identity_sensitive:decision_ai:ANY_ACTOR:suppress:r0",
+          "identity_sensitive:financial_truth:ANY_ACTOR:suppress:r0",
+          "identity_sensitive:financial_truth:PAYROLL:redact:r100",
+          "identity_sensitive:internal_analysis:ANY_ACTOR:suppress:r0",
+          "identity_sensitive:opportunity_portfolio:ANY_ACTOR:suppress:r0",
+          "identity_sensitive:outcome_value:ANY_ACTOR:suppress:r0",
+          "legal_compliance_sensitive:audit_explanation:AUDIT:redact:r100",
+          "legal_compliance_sensitive:control_risk:ANY_ACTOR:suppress:r0",
+          "legal_compliance_sensitive:control_risk:COMPLIANCE:allow:r100",
+          "legal_compliance_sensitive:decision_ai:ANY_ACTOR:suppress:r0",
+          "legal_compliance_sensitive:financial_truth:ANY_ACTOR:suppress:r0",
+          "legal_compliance_sensitive:internal_analysis:ANY_ACTOR:suppress:r0",
+          "legal_compliance_sensitive:opportunity_portfolio:ANY_ACTOR:suppress:r0",
+          "legal_compliance_sensitive:outcome_value:ANY_ACTOR:suppress:r0",
+          "operational_internal:audit_explanation:AUDIT:allow:r10",
+          "operational_internal:control_risk:CONTROL:allow:r10",
+          "operational_internal:decision_ai:ANALYSIS:allow:r10",
+          "operational_internal:financial_truth:OPS_FIN:allow:r10",
+          "operational_internal:internal_analysis:ANALYSIS:allow:r10",
+          "operational_internal:opportunity_portfolio:ANALYSIS:allow:r10",
+          "operational_internal:outcome_value:ANALYSIS:allow:r10",
+          "relationship_sensitive:audit_explanation:AUDIT:redact:r100",
+          "relationship_sensitive:control_risk:ANY_ACTOR:suppress:r0",
+          "relationship_sensitive:control_risk:COMPLIANCE:allow:r100",
+          "relationship_sensitive:decision_ai:ANY_ACTOR:suppress:r0",
+          "relationship_sensitive:financial_truth:ANY_ACTOR:suppress:r0",
+          "relationship_sensitive:internal_analysis:ANY_ACTOR:suppress:r0",
+          "relationship_sensitive:opportunity_portfolio:ANY_ACTOR:suppress:r0",
+          "relationship_sensitive:outcome_value:ANY_ACTOR:suppress:r0",
+          "synthetic_nonconfidential:audit_explanation:ANY_ACTOR:allow:r10",
+          "synthetic_nonconfidential:control_risk:ANY_ACTOR:allow:r10",
+          "synthetic_nonconfidential:decision_ai:ANY_ACTOR:allow:r10",
+          "synthetic_nonconfidential:financial_truth:ANY_ACTOR:allow:r10",
+          "synthetic_nonconfidential:internal_analysis:ANY_ACTOR:allow:r10",
+          "synthetic_nonconfidential:opportunity_portfolio:ANY_ACTOR:allow:r10",
+          "synthetic_nonconfidential:outcome_value:ANY_ACTOR:allow:r10"
+        ],
+        "keyKind": "access_matrix_entry_id",
+        "matchedValuePosition": "scalar_value",
+        "namespaceId": "PLN-004",
+        "prohibitedUse": "not canonical controlled meaning or independent evidence identity",
+        "referencePathPatterns": [],
+        "useBoundary": "valid only as an exact row identifier inside this digest-pinned accessPolicy"
+      },
+      {
+        "definitionPathPattern": "/accessPolicy/orderedDecisionAlgorithm/*/name",
+        "exactKeys": [
+          "audit_fail_closed",
+          "collect_applicable_sensitivities",
+          "decision_ai_nonauthoritative",
+          "identity_raw_gate",
+          "match_matrix_entries",
+          "merge_across_sensitivities",
+          "no_match_fail_closed",
+          "precedence_then_restrictiveness",
+          "prohibit_synthetic_misuse",
+          "state_mapping",
+          "subject_level_gate",
+          "validate_context"
+        ],
+        "keyKind": "access_algorithm_step_name",
+        "matchedValuePosition": "scalar_value",
+        "namespaceId": "PLN-005",
+        "prohibitedUse": "not canonical controlled meaning",
+        "referencePathPatterns": [],
+        "useBoundary": "valid only as an exact ordered algorithm step key inside this digest-pinned accessPolicy"
+      },
+      {
+        "definitionPathPattern": "/accessPolicy/predicateEvaluationRules/*",
+        "exactKeys": [
+          "artifact_required",
+          "authority_or_artifact",
+          "constant",
+          "projection_flag_required"
+        ],
+        "keyKind": "entitlement_predicate_rule_type",
+        "matchedValuePosition": "object_key",
+        "namespaceId": "PLN-006",
+        "prohibitedUse": "not canonical controlled meaning",
+        "referencePathPatterns": [
+          "/accessPolicy/entitlementPredicates/*/ruleType"
+        ],
+        "useBoundary": "valid only as an exact evaluation-rule key inside this digest-pinned accessPolicy and as a predicate ruleType reference to that key"
+      },
+      {
+        "definitionPathPattern": "/accessPolicy/subjectAccessGatePolicy/decisionSources/*/source",
+        "exactKeys": [
+          "actor_identity_boundary",
+          "policy_prohibition_rules",
+          "subject_access_gate_facts",
+          "tenant_boundary"
+        ],
+        "keyKind": "subject_access_decision_source",
+        "matchedValuePosition": "scalar_value",
+        "namespaceId": "PLN-007",
+        "prohibitedUse": "not canonical controlled meaning",
+        "referencePathPatterns": [],
+        "useBoundary": "valid only inside the digest-pinned subjectAccessGatePolicy"
+      },
+      {
+        "definitionPathPattern": "/accessPolicy/subjectAccessGatePolicy/subjectProhibitionRules/*/ruleId",
+        "exactKeys": [
+          "SG-001-cross-tenant-subject",
+          "SG-002-unknown-actor-or-subject-kind",
+          "SG-003-synthetic-live-misuse",
+          "SG-004-scoped-subject-denial-fact",
+          "SG-005-conflicting-subject-decisions"
+        ],
+        "keyKind": "subject_access_rule_id",
+        "matchedValuePosition": "scalar_value",
+        "namespaceId": "PLN-008",
+        "prohibitedUse": "not canonical controlled meaning or independent evidence identity",
+        "referencePathPatterns": [],
+        "useBoundary": "valid only as a rule identifier inside the digest-pinned subjectAccessGatePolicy"
+      },
+      {
+        "definitionPathPattern": "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*",
+        "exactKeys": [
+          "conflicting_subject_decision_facts",
+          "scoped_subject_gate_denial_fact",
+          "synthetic_live_misuse",
+          "tenant_boundary_mismatch",
+          "unknown_actor_or_unresolved_subject"
+        ],
+        "keyKind": "subject_access_predicate_kind",
+        "matchedValuePosition": "object_key",
+        "namespaceId": "PLN-009",
+        "prohibitedUse": "not canonical controlled meaning",
+        "referencePathPatterns": [
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/predicateKind",
+          "/accessPolicy/subjectAccessGatePolicy/subjectProhibitionRules/*/machineCondition/predicateKind"
+        ],
+        "useBoundary": "valid only as an exact structured-predicate key inside the digest-pinned subjectAccessGatePolicy and as a machineCondition predicateKind reference to that key"
+      },
+      {
+        "definitionPathPattern": "/accessPolicy/identitySensitiveFieldClasses/*/rawContentRule",
+        "exactKeys": [
+          "hard_deny_without_exact_identity_need_or_audit_need"
+        ],
+        "keyKind": "identity_raw_content_rule_key",
+        "matchedValuePosition": "scalar_value",
+        "namespaceId": "PLN-010",
+        "prohibitedUse": "not canonical controlled meaning",
+        "referencePathPatterns": [],
+        "useBoundary": "valid only as an exact policy-local raw-content rule key inside this digest-pinned accessPolicy"
+      },
+      {
+        "definitionPathPattern": "/populationRegistry/populations/*/membershipPredicate/conjunction/*/operator",
+        "exactKeys": [
+          "eq",
+          "in"
+        ],
+        "keyKind": "population_membership_operator",
+        "matchedValuePosition": "scalar_value",
+        "namespaceId": "PLN-011",
+        "prohibitedUse": "not canonical controlled meaning or a general query-language license",
+        "referencePathPatterns": [],
+        "useBoundary": "valid only as an exact membership-operator key inside this digest-pinned population registry"
+      },
+      {
+        "definitionPathPattern": "/rowAdaptationMatrix/rows/*/rowType",
+        "exactKeys": [
+          "contract_document_evidence",
+          "contractors",
+          "equipment_units",
+          "external_provider_integration_mapping",
+          "legal_entities_carrier",
+          "legal_entities_equipment_owner",
+          "manual_source_party_evidence",
+          "performance_drivers",
+          "program_options_configuration"
+        ],
+        "keyKind": "row_adaptation_row_type",
+        "matchedValuePosition": "scalar_value",
+        "namespaceId": "PLN-012",
+        "prohibitedUse": "not canonical controlled meaning and never intrinsic party-kind evidence",
+        "referencePathPatterns": [],
+        "useBoundary": "valid only as an exact row-type key inside this digest-pinned row-adaptation matrix"
+      }
+    ],
+    "schemaNativeEnumerationBoundary": "Schema mechanics, object keys, versions, digests, ordering metadata, input field names, booleans/nulls, exact policy-local machine keys expressly classified in policyLocalNamespaces, and explanatory specification text expressly classified in nonVocabularySpecificationTextPathPatterns are not central controlled business meaning. They cannot be emitted as canonical controlled vocabulary or shadow registries.",
+    "schemaVersion": "HS-POLICY-VALUE-BOUNDARY-SCHEMA-1",
+    "structuralMetadataClassifications": [
+      {
+        "classification": "artifact_identity_or_version",
+        "pathPatterns": [
+          "/accessPolicy/algorithmVersion",
+          "/accessPolicy/dimensionOverlays/*/familyMappingVersion",
+          "/accessPolicy/identitySensitiveFieldClasses/*/redactedProjection/outputSchemaVersion",
+          "/accessPolicy/policyVersion",
+          "/accessPolicy/subjectAccessGatePolicy/evaluationOperationSchema/schemaVersion",
+          "/accessPolicy/subjectAccessGatePolicy/policyVersion",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/boundarySemantics",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/coverageSemantics",
+          "/artifactRequirementMatrix/factUseDefinitions/*/definitionVersion",
+          "/artifactRequirementMatrix/matrixVersion",
+          "/artifactRequirementMatrix/rows/*/factUseDefinitionRef/definitionVersion",
+          "/artifactRequirementMatrix/rows/*/matrixRowId",
+          "/artifactRequirementMatrix/rows/*/matrixRowVersion",
+          "/artifactRequirementMatrix/schemaVersion",
+          "/canonicalSerialization",
+          "/controlledVocabularyRegistry/*",
+          "/digestAlgorithm",
+          "/digestEncoding",
+          "/effectiveDate",
+          "/populationRegistry/populationRegistryVersion",
+          "/populationRegistry/populations/*/populationRowId",
+          "/populationRegistry/populations/*/populationVersion/populationRegistryVersion",
+          "/populationRegistry/populations/*/populationVersion/populationVersion",
+          "/populationRegistry/populations/*/rowVersion",
+          "/registryVersion",
+          "/rowAdaptationMatrix/matrixVersion",
+          "/rowAdaptationMatrix/rows/*/matrixRowId",
+          "/rowAdaptationMatrix/rows/*/matrixRowVersion",
+          "/rowAdaptationMatrix/schemaVersion",
+          "/schemaVersion",
+          "/status",
+          "/supersedesRegistryVersion"
+        ]
+      },
+      {
+        "classification": "controlled_type_identifier_reference",
+        "pathPatterns": [
+          "/accessPolicy/identitySensitiveFieldClasses/*/redactedProjection/memberTypes/*",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/controlledType"
+        ]
+      },
+      {
+        "classification": "finite_lifecycle_state",
+        "pathPatterns": [
+          "/populationRegistry/populations/*/state"
+        ],
+        "permittedValues": [
+          "active"
+        ]
+      },
+      {
+        "classification": "finite_machine_operation_literal",
+        "pathPatterns": [
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/operation"
+        ],
+        "permittedValues": [
+          "all_of",
+          "any_of",
+          "boolean_equals",
+          "controlled_equals",
+          "controlled_membership",
+          "exists_fact_controlled_membership",
+          "exists_group_member_mismatch",
+          "exists_nonempty",
+          "filter_facts_canonical_object_equals_input",
+          "filter_facts_controlled_equals",
+          "filter_facts_controlled_membership",
+          "filter_facts_input_equals",
+          "filter_facts_scope_covers_input",
+          "filter_facts_valid_time_contains",
+          "group_facts_by_coverage_key",
+          "load_input",
+          "scalar_not_equals_any"
+        ]
+      },
+      {
+        "classification": "numeric_boolean_null_or_ordering_metadata",
+        "pathPatterns": [
+          "/accessPolicy/decisionRestrictivenessRank/*",
+          "/accessPolicy/entitlementPredicates/*/artifactRequirement/artifactSha256Required",
+          "/accessPolicy/entitlementPredicates/*/artifactRequirement/artifactVersionRequired",
+          "/accessPolicy/entitlementPredicates/*/artifactRequirement/canonicalSerializationRequired",
+          "/accessPolicy/entitlementPredicates/*/systemServiceRule/humanReviewSatisfaction",
+          "/accessPolicy/entitlementPredicates/*/systemServiceRule/mayQualify",
+          "/accessPolicy/entitlementPredicates/none/value",
+          "/accessPolicy/entitlementPredicates/synthetic_label_visible/requiredValue",
+          "/accessPolicy/granularityRestrictivenessRank/*",
+          "/accessPolicy/matrixEntries/*/precedenceRank",
+          "/accessPolicy/orderedDecisionAlgorithm/*/step",
+          "/accessPolicy/precedenceSemantics/genericSuppressRank",
+          "/accessPolicy/subjectAccessGatePolicy/subjectProhibitionRules/*/precedenceRank",
+          "/artifactRequirementMatrix/rows/*/qualifiedReviewArtifactRequired",
+          "/artifactRequirementMatrix/rows/*/rawEvidenceRequired"
+        ]
+      },
+      {
+        "classification": "schema_field_name_or_input_shape_metadata",
+        "pathPatterns": [
+          "/accessPolicy/entitlementPredicates/*/artifactRequirement/requiredScopeFields/*",
+          "/accessPolicy/entitlementPredicates/synthetic_label_visible/flag",
+          "/accessPolicy/identitySensitiveFieldClasses/*/redactedProjection/forbiddenMembers/*",
+          "/accessPolicy/identitySensitiveFieldClasses/*/redactedProjection/requiredMembers/*",
+          "/accessPolicy/subjectAccessGatePolicy/inputSchema/actorFields/*",
+          "/accessPolicy/subjectAccessGatePolicy/inputSchema/decisionFactRequiredFields/*",
+          "/accessPolicy/subjectAccessGatePolicy/inputSchema/requiredFields/*",
+          "/accessPolicy/subjectAccessGatePolicy/inputSchema/subjectFields/*",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/comparisonInputRef",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/comparisonInputRefs/*",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/coverageKeyFields/*",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/factPath",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/inputPath",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/inputRef",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/inputRefs/*",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/mismatchFields/*",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/outputRef",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/validFromPath",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/evaluationOperations/*/validThroughPath",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/inputFields/*",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/left",
+          "/accessPolicy/subjectAccessGatePolicy/predicateDefinitions/*/rightAnyOf/*",
+          "/accessPolicy/subjectAccessGatePolicy/subjectProhibitionRules/*/machineCondition/left",
+          "/accessPolicy/subjectAccessGatePolicy/subjectProhibitionRules/*/machineCondition/rightAnyOf/*",
+          "/rowAdaptationMatrix/rows/*/keysSorted/*"
+        ]
+      }
+    ]
+  },
   "controlledVocabularyRegistry": {
-    "artifactVersion": "HS-VOCAB-REG-2026-12-18.v2",
-    "canonicalJsonSha256": "f234f9c77eccc1d39a3d2be456eda37f14837a5a417852c3e9e5e7a10412f929",
-    "canonicalLFSha256": "087151a5e80e91ebed72fcc44aa0392599d7745c3a719720d4b3ff8af2f44f2e"
+    "artifactVersion": "HS-VOCAB-REG-2026-12-18.v3",
+    "canonicalJsonSha256": "2ed6ea650903c12b4f10ea6304d4f65abafa353e28d13433a0aa84afb8216d98",
+    "canonicalLFSha256": "86bbfa4dc9bf6100729d634df137f751ec88208fd109f6524846462693007467"
   },
   "digestAlgorithm": "sha256",
   "digestEncoding": "lowercase_hex",
@@ -2271,7 +3732,7 @@
       }
     ]
   },
-  "registryVersion": "HS-GOV-POLICY-REG-2026-12-18.v2",
+  "registryVersion": "HS-GOV-POLICY-REG-2026-12-18.v3",
   "rowAdaptationMatrix": {
     "matrixVersion": "G1-ROW-ADAPT-2026-12-18.v2",
     "rows": [
@@ -2494,7 +3955,7 @@
     ],
     "schemaVersion": "HS-ROW-ADAPT-MATRIX-SCHEMA-2"
   },
-  "schemaVersion": "HS-GOV-POLICY-REGISTRY-SCHEMA-2",
+  "schemaVersion": "HS-GOV-POLICY-REGISTRY-SCHEMA-3",
   "status": "candidate_design_off_integration",
-  "supersedesRegistryVersion": "HS-GOV-POLICY-REG-2026-12-17.v1"
+  "supersedesRegistryVersion": "HS-GOV-POLICY-REG-2026-12-18.v2"
 }

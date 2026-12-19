@@ -21,58 +21,201 @@
         "canonicalControlledType": "ControlledArtifactKind",
         "entries": [
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledArtifactKind",
+                "targetField": "artifactKind",
+                "value": "classification_review_artifact"
+              }
+            ],
             "canonicalValue": "classification_review_artifact",
             "exactSemantics": "valid only when exact factual scope establishes classification review; otherwise fail closed",
             "legacyValue": "review_artifact",
-            "mappingClass": "conditional_scope_dependent"
+            "mappingClass": "conditional_scope_dependent",
+            "mappingCondition": {
+              "conditionKind": "all_predicates",
+              "predicates": [
+                {
+                  "acceptedReviewAuthorityClasses": [
+                    "compliance_officer",
+                    "legal_counsel",
+                    "qualified_independent_reviewer",
+                    "qualified_internal_reviewer"
+                  ],
+                  "acceptedReviewStatuses": [
+                    "pending",
+                    "approved_within_scope"
+                  ],
+                  "assertionKey": "review_status",
+                  "factKind": "classification_review_fact",
+                  "predicateKind": "classification_review_fact_scope_established",
+                  "scopeRelation": "exact_or_narrower_factual_scope",
+                  "validTimeRelation": "overlaps_artifact_valid_interval"
+                }
+              ]
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledArtifactKind",
+                "targetField": "artifactKind",
+                "value": "signed_election_artifact"
+              }
+            ],
             "canonicalValue": "signed_election_artifact",
             "exactSemantics": "signed election artifact",
             "legacyValue": "signed_election",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledArtifactKind",
+                "targetField": "artifactKind",
+                "value": "template_snapshot"
+              }
+            ],
             "canonicalValue": "template_snapshot",
             "exactSemantics": "template snapshot artifact",
             "legacyValue": "template_artifact",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledArtifactKind",
+                "targetField": "artifactKind",
+                "value": "generated_contract_artifact"
+              }
+            ],
             "canonicalValue": "generated_contract_artifact",
             "exactSemantics": "generated contract artifact",
             "legacyValue": "generated_document",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledArtifactKind",
+                "targetField": "artifactKind",
+                "value": "financing_election_artifact"
+              }
+            ],
             "canonicalValue": "financing_election_artifact",
             "exactSemantics": "financing election artifact",
             "legacyValue": "financing_election",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledArtifactKind",
+                "targetField": "artifactKind",
+                "value": "related_party_matrix_artifact"
+              }
+            ],
             "canonicalValue": "related_party_matrix_artifact",
             "exactSemantics": "related-party matrix artifact",
             "legacyValue": "related_party_matrix",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledArtifactKind",
+                "targetField": "artifactKind",
+                "value": "classification_review_artifact"
+              }
+            ],
             "canonicalValue": "classification_review_artifact",
             "exactSemantics": "valid only when exact factual scope establishes the controlled approval/review kind; otherwise fail closed",
             "legacyValue": "approval_artifact",
-            "mappingClass": "conditional_scope_dependent"
+            "mappingClass": "conditional_scope_dependent",
+            "mappingCondition": {
+              "conditionKind": "all_predicates",
+              "predicates": [
+                {
+                  "acceptedReviewAuthorityClasses": [
+                    "compliance_officer",
+                    "legal_counsel",
+                    "qualified_independent_reviewer",
+                    "qualified_internal_reviewer"
+                  ],
+                  "acceptedReviewStatuses": [
+                    "approved_within_scope"
+                  ],
+                  "assertionKey": "review_status",
+                  "factKind": "classification_review_fact",
+                  "predicateKind": "classification_review_fact_scope_established",
+                  "scopeRelation": "exact_or_narrower_factual_scope",
+                  "validTimeRelation": "overlaps_artifact_valid_interval"
+                }
+              ]
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledArtifactKind",
+                "targetField": "artifactKind",
+                "value": "gate_evidence_artifact"
+              }
+            ],
             "canonicalValue": "gate_evidence_artifact",
             "exactSemantics": "gate evidence artifact",
             "legacyValue": "gate_evidence",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledArtifactKind",
+                "targetField": "artifactKind",
+                "value": "unknown_artifact"
+              }
+            ],
             "canonicalValue": "unknown_artifact",
             "exactSemantics": "other legacy artifact has no canonical meaning until scoped mapping exists",
             "legacyValue": "other_artifact",
-            "mappingClass": "fail_closed_unknown"
+            "mappingClass": "fail_closed_unknown",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           }
         ],
         "legacyType": "ArtifactKind",
@@ -83,28 +226,76 @@
         "canonicalControlledType": "ControlledDecisionIndependenceScope",
         "entries": [
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledDecisionIndependenceScope",
+                "targetField": "decisionIndependenceScope",
+                "value": "leasing"
+              }
+            ],
             "canonicalValue": "leasing",
             "exactSemantics": "leasing scope",
             "legacyValue": "leasing",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledDecisionIndependenceScope",
+                "targetField": "decisionIndependenceScope",
+                "value": "pricing"
+              }
+            ],
             "canonicalValue": "pricing",
             "exactSemantics": "pricing scope",
             "legacyValue": "pricing",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledDecisionIndependenceScope",
+                "targetField": "decisionIndependenceScope",
+                "value": "credit"
+              }
+            ],
             "canonicalValue": "credit",
             "exactSemantics": "credit scope",
             "legacyValue": "credit",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledDecisionIndependenceScope",
+                "targetField": "decisionIndependenceScope",
+                "value": "disposition"
+              }
+            ],
             "canonicalValue": "disposition",
             "exactSemantics": "disposition scope",
             "legacyValue": "disposition",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           }
         ],
         "legacyType": "DecisionIndependenceScope",
@@ -115,58 +306,166 @@
         "canonicalControlledType": "ControlledProvenanceClass",
         "entries": [
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledProvenanceClass",
+                "targetField": "provenanceClass",
+                "value": "live_external"
+              }
+            ],
             "canonicalValue": "live_external",
             "exactSemantics": "live external",
             "legacyValue": "live_external",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledProvenanceClass",
+                "targetField": "provenanceClass",
+                "value": "sandbox_external"
+              }
+            ],
             "canonicalValue": "sandbox_external",
             "exactSemantics": "sandbox external",
             "legacyValue": "sandbox_external",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledProvenanceClass",
+                "targetField": "provenanceClass",
+                "value": "manual_internal"
+              }
+            ],
             "canonicalValue": "manual_internal",
             "exactSemantics": "manual internal",
             "legacyValue": "manual_internal",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledProvenanceClass",
+                "targetField": "provenanceClass",
+                "value": "imported_csv"
+              }
+            ],
             "canonicalValue": "imported_csv",
             "exactSemantics": "imported csv",
             "legacyValue": "imported_csv",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledProvenanceClass",
+                "targetField": "provenanceClass",
+                "value": "synthetic_mock"
+              }
+            ],
             "canonicalValue": "synthetic_mock",
             "exactSemantics": "synthetic mock",
             "legacyValue": "synthetic_mock",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledProvenanceClass",
+                "targetField": "provenanceClass",
+                "value": "shadow_replay"
+              }
+            ],
             "canonicalValue": "shadow_replay",
             "exactSemantics": "shadow replay",
             "legacyValue": "shadow_replay",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledProvenanceClass",
+                "targetField": "provenanceClass",
+                "value": "derived_internal"
+              }
+            ],
             "canonicalValue": "derived_internal",
             "exactSemantics": "derived internal",
             "legacyValue": "derived_internal",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledProvenanceClass",
+                "targetField": "provenanceClass",
+                "value": "restated_projection"
+              }
+            ],
             "canonicalValue": "restated_projection",
             "exactSemantics": "restatement/restated projection",
             "legacyValue": "restatement_projection",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledProvenanceClass",
+                "targetField": "provenanceClass",
+                "value": "unknown_provenance"
+              }
+            ],
             "canonicalValue": "unknown_provenance",
             "exactSemantics": "unknown provenance",
             "legacyValue": "unknown_provenance",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           }
         ],
         "legacyType": "EvidenceProvenanceClass",
@@ -177,34 +476,94 @@
         "canonicalControlledType": "ControlledOverlapRole",
         "entries": [
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOverlapRole",
+                "targetField": "overlapRole",
+                "value": "officer"
+              }
+            ],
             "canonicalValue": "officer",
             "exactSemantics": "officer overlap",
             "legacyValue": "officer",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOverlapRole",
+                "targetField": "overlapRole",
+                "value": "director"
+              }
+            ],
             "canonicalValue": "director",
             "exactSemantics": "director overlap",
             "legacyValue": "director",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOverlapRole",
+                "targetField": "overlapRole",
+                "value": "manager"
+              }
+            ],
             "canonicalValue": "manager",
             "exactSemantics": "manager overlap",
             "legacyValue": "manager",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOverlapRole",
+                "targetField": "overlapRole",
+                "value": "control_person"
+              }
+            ],
             "canonicalValue": "control_person",
             "exactSemantics": "control-person overlap",
             "legacyValue": "control_person",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOverlapRole",
+                "targetField": "overlapRole",
+                "value": "other_overlap"
+              }
+            ],
             "canonicalValue": "other_overlap",
             "exactSemantics": "other overlap role",
             "legacyValue": "other",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           }
         ],
         "legacyType": "OverlapRole",
@@ -215,46 +574,130 @@
         "canonicalControlledType": "ControlledOwnershipType",
         "entries": [
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOwnershipType",
+                "targetField": "ownershipType",
+                "value": "none"
+              }
+            ],
             "canonicalValue": "none",
             "exactSemantics": "evidence-backed no ownership",
             "legacyValue": "none",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOwnershipType",
+                "targetField": "ownershipType",
+                "value": "direct"
+              }
+            ],
             "canonicalValue": "direct",
             "exactSemantics": "direct ownership",
             "legacyValue": "direct",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOwnershipType",
+                "targetField": "ownershipType",
+                "value": "indirect"
+              }
+            ],
             "canonicalValue": "indirect",
             "exactSemantics": "indirect ownership",
             "legacyValue": "indirect",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOwnershipType",
+                "targetField": "ownershipType",
+                "value": "beneficial"
+              }
+            ],
             "canonicalValue": "beneficial",
             "exactSemantics": "beneficial ownership",
             "legacyValue": "beneficial",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOwnershipType",
+                "targetField": "ownershipType",
+                "value": "mixed"
+              }
+            ],
             "canonicalValue": "mixed",
             "exactSemantics": "mixed ownership",
             "legacyValue": "mixed",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOwnershipType",
+                "targetField": "ownershipType",
+                "value": "unknown"
+              }
+            ],
             "canonicalValue": "unknown",
             "exactSemantics": "unknown ownership",
             "legacyValue": "unknown",
-            "mappingClass": "fail_closed_unknown"
+            "mappingClass": "fail_closed_unknown",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOwnershipType",
+                "targetField": "ownershipType",
+                "value": "not_applicable"
+              }
+            ],
             "canonicalValue": "not_applicable",
             "exactSemantics": "not applicable",
             "legacyValue": "not_applicable",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           }
         ],
         "legacyType": "OwnershipType",
@@ -265,82 +708,250 @@
         "canonicalControlledType": "ControlledRelationshipType",
         "entries": [
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "ownership"
+              },
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOwnershipType",
+                "targetField": "ownershipType",
+                "value": "direct"
+              }
+            ],
             "canonicalValue": "ownership",
             "exactSemantics": "ownershipType must be direct",
             "legacyValue": "direct_ownership",
-            "mappingClass": "lossless_structured_refinement"
+            "mappingClass": "lossless_structured_refinement",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "ownership"
+              },
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledOwnershipType",
+                "targetField": "ownershipType",
+                "value": "indirect"
+              }
+            ],
             "canonicalValue": "ownership",
             "exactSemantics": "ownershipType must be indirect",
             "legacyValue": "indirect_ownership",
-            "mappingClass": "lossless_structured_refinement"
+            "mappingClass": "lossless_structured_refinement",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "common_control"
+              }
+            ],
             "canonicalValue": "common_control",
             "exactSemantics": "common ownership/control evidence",
             "legacyValue": "common_ownership_or_control",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "control"
+              }
+            ],
             "canonicalValue": "control",
             "exactSemantics": "management control evidence",
             "legacyValue": "management_control",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "control"
+              }
+            ],
             "canonicalValue": "control",
             "exactSemantics": "operations control evidence",
             "legacyValue": "operations_control",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "independence_fact"
+              }
+            ],
             "canonicalValue": "independence_fact",
             "exactSemantics": "decision-influence/independence evidence",
             "legacyValue": "decision_influence",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "family"
+              }
+            ],
             "canonicalValue": "family",
             "exactSemantics": "family relationship evidence",
             "legacyValue": "family_relationship",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "proxy_or_nominee"
+              }
+            ],
             "canonicalValue": "proxy_or_nominee",
             "exactSemantics": "proxy/nominee evidence",
             "legacyValue": "proxy_or_nominee",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "guarantee"
+              }
+            ],
             "canonicalValue": "guarantee",
             "exactSemantics": "guarantee/support evidence; support facts may use support where evidence distinguishes them",
             "legacyValue": "guarantor_or_support",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "dependence"
+              }
+            ],
             "canonicalValue": "dependence",
             "exactSemantics": "financial dependence evidence",
             "legacyValue": "financial_dependence",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "independence_fact"
+              }
+            ],
             "canonicalValue": "independence_fact",
             "exactSemantics": "independence fact evidence",
             "legacyValue": "independence_evidence",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "other_evidence"
+              }
+            ],
             "canonicalValue": "other_evidence",
             "exactSemantics": "other explicitly evidenced relationship fact",
             "legacyValue": "other_evidence",
-            "mappingClass": "lossless_legacy_extension"
+            "mappingClass": "lossless_legacy_extension",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipType",
+                "targetField": "relationshipType",
+                "value": "unknown"
+              }
+            ],
             "canonicalValue": "unknown",
             "exactSemantics": "unknown relationship type",
             "legacyValue": "unknown",
-            "mappingClass": "fail_closed_unknown"
+            "mappingClass": "fail_closed_unknown",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           }
         ],
         "legacyType": "PartyRelationshipType",
@@ -351,34 +962,94 @@
         "canonicalControlledType": "ControlledRelationshipDirection",
         "entries": [
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipDirection",
+                "targetField": "relationshipDirection",
+                "value": "subject_to_related"
+              }
+            ],
             "canonicalValue": "subject_to_related",
             "exactSemantics": "exact direction",
             "legacyValue": "subject_to_related",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipDirection",
+                "targetField": "relationshipDirection",
+                "value": "related_to_subject"
+              }
+            ],
             "canonicalValue": "related_to_subject",
             "exactSemantics": "exact reverse direction",
             "legacyValue": "related_to_subject",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipDirection",
+                "targetField": "relationshipDirection",
+                "value": "bidirectional"
+              }
+            ],
             "canonicalValue": "bidirectional",
             "exactSemantics": "mutual/common direction",
             "legacyValue": "mutual_or_common",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipDirection",
+                "targetField": "relationshipDirection",
+                "value": "unknown"
+              }
+            ],
             "canonicalValue": "unknown",
             "exactSemantics": "unknown direction",
             "legacyValue": "unknown",
-            "mappingClass": "fail_closed_unknown"
+            "mappingClass": "fail_closed_unknown",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledRelationshipDirection",
+                "targetField": "relationshipDirection",
+                "value": "not_applicable"
+              }
+            ],
             "canonicalValue": "not_applicable",
             "exactSemantics": "direction not applicable",
             "legacyValue": "not_applicable",
-            "mappingClass": "exact"
+            "mappingClass": "exact",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           }
         ],
         "legacyType": "RelationshipDirection",
@@ -389,34 +1060,94 @@
         "canonicalControlledType": "ControlledReviewAuthorityClass",
         "entries": [
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledReviewAuthorityClass",
+                "targetField": "reviewAuthorityClass",
+                "value": "legal_counsel"
+              }
+            ],
             "canonicalValue": "legal_counsel",
             "exactSemantics": "legal counsel authority",
             "legacyValue": "counsel",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledReviewAuthorityClass",
+                "targetField": "reviewAuthorityClass",
+                "value": "cpa_payroll_reviewer"
+              }
+            ],
             "canonicalValue": "cpa_payroll_reviewer",
             "exactSemantics": "CPA/payroll reviewer authority",
             "legacyValue": "cpa_payroll",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledReviewAuthorityClass",
+                "targetField": "reviewAuthorityClass",
+                "value": "qualified_internal_reviewer"
+              }
+            ],
             "canonicalValue": "qualified_internal_reviewer",
             "exactSemantics": "qualified internal review authority",
             "legacyValue": "qualified_internal_review",
-            "mappingClass": "lossless_semantic_mapping"
+            "mappingClass": "lossless_semantic_mapping",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledReviewAuthorityClass",
+                "targetField": "reviewAuthorityClass",
+                "value": "other_review_authority"
+              }
+            ],
             "canonicalValue": "other_review_authority",
             "exactSemantics": "other governed review authority",
             "legacyValue": "other_review_authority",
-            "mappingClass": "lossless_legacy_extension"
+            "mappingClass": "lossless_legacy_extension",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           },
           {
+            "canonicalAssignments": [
+              {
+                "assignmentKind": "controlled_value_assignment",
+                "controlledType": "ControlledReviewAuthorityClass",
+                "targetField": "reviewAuthorityClass",
+                "value": "unknown_review_authority"
+              }
+            ],
             "canonicalValue": "unknown_review_authority",
             "exactSemantics": "unknown review authority",
             "legacyValue": "unknown",
-            "mappingClass": "fail_closed_unknown"
+            "mappingClass": "fail_closed_unknown",
+            "mappingCondition": {
+              "conditionKind": "unconditional",
+              "predicates": []
+            }
           }
         ],
         "legacyType": "ReviewAuthorityClass",
@@ -426,24 +1157,80 @@
     ],
     "schemaNativeEnumerationBoundary": {
       "controlledLogicalTypeRule": "Canonical subject kinds, actor kinds, source entity kinds, artifact fact-use keys, provenance, sensitivity, relationship vocabularies, artifact kinds, review authorities, decision scopes, fact/dimension/assertion keys, and all other business-meaning vocabularies are registry-controlled logical types, not parallel TypeScript registries.",
+      "derivedOutputLiteralRule": "DerivedRelationshipValue schema member literals listed in schemaNativeTypes are bounded schema-native discriminator/state encodings only. The kind discriminator must exactly equal the controlling ControlledDerivationKind value and adds no independent vocabulary. State literals are valid only inside the exact derivation output schema member for which they are enumerated; they cannot be emitted as reusable business meaning, access meaning, readiness meaning, or a shadow registry. Any new derivation output literal requires a reviewed successor registry/grammar version.",
       "rule": "TypeScript union syntax in successor contracts is only a physical encoding of the controlled logical vocabulary when the type name is Controlled*; schema-native enums are limited to structural mechanics and must be enumerated here.",
       "schemaNativeTypes": [
+        "ControlledScopeTarget.targetKind",
+        "DerivedRelationshipInputRef.inputKind",
+        "DerivedRelationshipValue.circular_chain_detection.circularityState",
+        "DerivedRelationshipValue.common_control_projection.commonControlState",
+        "DerivedRelationshipValue.independence_summary.independenceState",
+        "DerivedRelationshipValue.kind",
+        "DerivedRelationshipValue.matrix_completeness.completenessState",
+        "DerivedRelationshipValue.required_party_class_coverage.coverageState",
+        "HybridMappingDisposition",
         "SourceKeyNormalizationProfile",
         "SourceRevisionSemantics",
-        "HybridMappingDisposition",
-        "TriStateFactValue",
-        "ControlledScopeTarget.targetKind",
-        "DerivedRelationshipInputRef.inputKind"
+        "TriStateFactValue"
       ]
     },
     "sourceBoundary": "Exact Compliance-reviewed v0.3 domain-contract interfaces are preserved historical context. These mappings adapt their legacy physical values into the controlled registry without amending those bytes.",
+    "structuredMappingSchema": {
+      "canonicalAssignmentSchema": {
+        "additionalMembersProhibited": true,
+        "assignmentKinds": [
+          "controlled_value_assignment"
+        ],
+        "requiredMembers": [
+          "assignmentKind",
+          "controlledType",
+          "targetField",
+          "value"
+        ],
+        "valueResolutionRule": "value must resolve to an active member of controlledType in this exact registry artifact; assignments are applied exactly and never inferred from exactSemantics prose"
+      },
+      "machineExactnessRule": "For mappingClass lossless_structured_refinement or conditional_scope_dependent, canonicalAssignments and mappingCondition are the sole machine-operative adaptation output/condition. exactSemantics is explanatory prose and cannot add, remove, widen, or narrow assignments or conditions. If machine structure is absent, malformed, internally inconsistent, or references inactive controlled values, adaptation fails closed.",
+      "mappingConditionSchema": {
+        "additionalMembersProhibited": true,
+        "classification_review_fact_scope_established": {
+          "comparisonSemantics": "There must exist at least one governed classification_review_fact whose review_status assertion is in acceptedReviewStatuses, whose review authority class is in acceptedReviewAuthorityClasses, whose factual scope exactly matches or is narrower than the artifact factual scope under HS-SCOPE-1 conservative scope coverage, and whose valid interval overlaps the artifact valid interval under HS-TIME-1 inclusive-start/exclusive-end semantics. Missing, malformed, cross-tenant, superseded, or ambiguous evidence makes the condition false; it never defaults true.",
+          "requiredPredicateMembers": [
+            "acceptedReviewAuthorityClasses",
+            "acceptedReviewStatuses",
+            "assertionKey",
+            "factKind",
+            "predicateKind",
+            "scopeRelation",
+            "validTimeRelation"
+          ],
+          "scopeRelations": [
+            "exact_or_narrower_factual_scope"
+          ],
+          "validTimeRelations": [
+            "overlaps_artifact_valid_interval"
+          ]
+        },
+        "conditionKinds": [
+          "unconditional",
+          "all_predicates"
+        ],
+        "predicateKinds": [
+          "classification_review_fact_scope_established"
+        ],
+        "requiredMembers": [
+          "conditionKind",
+          "predicates"
+        ]
+      },
+      "schemaVersion": "HS-LEGACY-VOCAB-MAP-SCHEMA-2"
+    },
     "unknownLegacyValueBehavior": "Unmapped or unknown legacy values fail closed for canonical successor use; the raw value may remain only in restricted source lineage."
   },
   "logicalVsPhysicalRepresentation": "Logical values are controlled concepts. Physical storage may use strings only as lossless encodings of these exact logical values; display labels, external IDs, localized text, and free text are not canonical values.",
-  "registryVersion": "HS-VOCAB-REG-2026-12-18.v2",
+  "registryVersion": "HS-VOCAB-REG-2026-12-18.v3",
   "schemaVersion": "HS-VOCAB-REGISTRY-SCHEMA-2",
   "status": "candidate_design_off_integration",
-  "supersedesRegistryVersion": "HS-VOCAB-REG-2026-12-17.v1",
+  "supersedesRegistryVersion": "HS-VOCAB-REG-2026-12-18.v2",
   "types": {
     "ControlledAccessDecision": {
       "meaning": "Access decisions for sensitive resolver/entity projections.",
@@ -498,6 +1285,154 @@
             "access"
           ],
           "value": "suppress"
+        }
+      ]
+    },
+    "ControlledAccessOutputGranularity": {
+      "meaning": "Machine-visible output granularity for resolver access projections.",
+      "owner": "security_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Only the dimension access/resolution state is visible; no fact content or reference metadata is emitted.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "dimension_state_only"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Only fact or dimension existence is visible; no value content is emitted.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "existence_only"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "The full canonical value is visible for the exact actor, purpose, tenant, scope, and time.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "full_value"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "The full value may be visible only as non-authoritative analytical output and cannot unlock authoritative use.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "full_value_non_authoritative"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "No fact content, existence, or usable reference metadata is emitted for the access decision.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "no_content"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Only redacted reference, lineage, or metadata explicitly permitted by the access policy is emitted.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "redacted_reference_metadata"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "A synthetic full value may be visible only with explicit synthetic labeling and never as live evidence.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "synthetic_labeled_full_value"
+        }
+      ]
+    },
+    "ControlledAccessUseClass": {
+      "meaning": "Controlled access-use classes distinguishing production/review access from nonbinding synthetic or development use.",
+      "owner": "security_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Access to canonical production tenant facts or fact-derived production projections.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "production_fact_access"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Access to evidence presented as live or reviewed authority-bearing evidence.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "reviewed_evidence_access"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Access confined to explicitly synthetic validation subjects/evidence.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "synthetic_validation_access"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Access confined to nonbinding development or design corroboration.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "development_nonbinding_access"
         }
       ]
     },
@@ -2987,6 +3922,163 @@
         }
       ]
     },
+    "ControlledIdentityRedactionProjectionForm": {
+      "meaning": "Controlled deterministic output forms for redacted identity-sensitive reference metadata.",
+      "owner": "security_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Redacted output contains only the exact canonical subject reference and field class; no raw or derived identifier content.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "canonical_subject_reference_only"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Redacted output contains only the field class and boolean existence flag; no raw value, hash, mask, or derived identifier content.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "existence_flag_only"
+        }
+      ]
+    },
+    "ControlledIdentitySensitiveFieldClass": {
+      "meaning": "Identity-sensitive field classes controlling raw identity-material denial, redaction, and minimum-necessary projection.",
+      "owner": "security_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Bank account number or equivalent financial account identifier.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "identity"
+          ],
+          "value": "bank_account_number"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Date of birth or equivalent age-determining personal fact.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "identity"
+          ],
+          "value": "date_of_birth"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Driver license number or equivalent government-issued driving credential identifier.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "identity"
+          ],
+          "value": "driver_license_number"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Government tax identifier or equivalent taxpayer identification number.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "identity"
+          ],
+          "value": "government_tax_identifier"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Full legal name of a natural or legal person where identity-sensitive.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "identity"
+          ],
+          "value": "legal_name"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "National identity number or equivalent government personal identifier.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "identity"
+          ],
+          "value": "national_identity_number"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Personal residential address or equivalent location-identifying personal information.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "identity"
+          ],
+          "value": "personal_address"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Personal email address or equivalent direct personal electronic contact identifier.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "identity"
+          ],
+          "value": "personal_email"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Personal telephone number or equivalent direct personal contact identifier.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "identity"
+          ],
+          "value": "personal_phone"
+        }
+      ]
+    },
     "ControlledIdentitySubjectKind": {
       "meaning": "Existing system-of-record row classes usable in typed adaptation links.",
       "owner": "cto_architecture",
@@ -4499,6 +5591,66 @@
             "access"
           ],
           "value": "access_policy_unknown"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Subject access crosses the tenant boundary.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "access_subject_cross_tenant"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Same-scope subject-access decision facts conflict or carry mismatched digest/policy identity.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "access_subject_decision_conflict"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "An exact scoped subject-access gate decision fact denies the actor/subject/purpose/time access.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "access_subject_gate_denied"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "The actor kind or canonical subject kind is unknown or unresolved for canonical subject access.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "access_subject_unresolved"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Synthetic actor or synthetic evidence is presented for live, reviewed, or production subject access.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "access_synthetic_misuse"
         },
         {
           "deprecatedBy": null,
@@ -6135,6 +7287,48 @@
             "quarantine"
           ],
           "value": "unknown_source_system"
+        }
+      ]
+    },
+    "ControlledSubjectAccessGateKind": {
+      "meaning": "Subject-access gate decision kinds consumed by the exact access-policy subject gate.",
+      "owner": "security_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Access-control gate decision restricting actor access to a canonical subject for an exact scope, purpose, and time.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "gate"
+          ],
+          "value": "access_gate"
+        }
+      ]
+    },
+    "ControlledSubjectAccessGateStatus": {
+      "meaning": "Subject-access gate decision statuses consumed by the exact access-policy subject gate.",
+      "owner": "security_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-18.v3",
+          "meaning": "Subject access is denied for the exact actor, subject, purpose, scope, tenant, and valid time.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "gate"
+          ],
+          "value": "denied"
         }
       ]
     }
