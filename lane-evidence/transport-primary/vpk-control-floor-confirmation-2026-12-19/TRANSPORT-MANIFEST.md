@@ -2,7 +2,7 @@
 
 Machine-generated execution window (from transcript fields per CTO C1 discipline): 2026-12-19T06:20:40.208Z to 2026-12-19T06:20:48.812Z.
 
-Basis: CTO control-oracle-repin-addendum (3a4d853b). positive-controls-env-attestation.mjs re-pinned to 26f796385ec4f4a7d214f47a38ab9d1b9fe95e28d5d82c67f42a7d1c95f0b86 (verify: sha256sum of supplemented copy); all other oracle/measured bytes unchanged. Supplement extraction recorded: git show HEAD:…positive-controls-env-attestation.mjs > VPK_REPO copy, sha256 verified equal before execution.
+Basis: CTO control-oracle-repin-addendum (3a4d853b). positive-controls-env-attestation.mjs re-pinned to 26f796385ec4f4a77696819a88d9356c456f948a3423645af13c784a41a3f804 (verify: sha256sum of supplemented copy); all other oracle/measured bytes unchanged. Supplement extraction recorded: git show HEAD:…positive-controls-env-attestation.mjs > VPK_REPO copy, sha256 verified equal before execution.
 
 ## Result (raw facts)
 
