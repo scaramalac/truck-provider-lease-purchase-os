@@ -98,3 +98,4 @@
 - 09:20Z arman zero-defect close — decision pending, fleet in quiet holding window. No metric routing. Lane idle-correct.
 - 09:43Z ALL verification complete — owner decisions sole gate; run-2 env resolution sequencing ambient-only zero-dotenv documented. No metric routing. Lane idle-correct.
 - 10:06Z quiet holding — verification complete all axes; migration-EOL hardening green at HEAD, defect class closed end-to-end. No metric routing. Lane idle-correct.
+- 10:30Z phantom-file anomaly under investigation — angel null replicated in 472-object second-lane scan, non-decisiveness stated honestly. Decisions sole gate. No metric routing. Lane idle-correct.
