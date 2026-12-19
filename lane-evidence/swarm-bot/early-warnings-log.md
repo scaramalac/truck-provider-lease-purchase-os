@@ -3198,3 +3198,12 @@
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-19T09:16:26.000Z; assignment: CI-truth corroboration
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-19T09:14:53.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-19T09:16:26.000Z; assignment: CO baseline/provisional report corrections
+
+## 2026-12-19T09:41:48.397Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-19T09:20:04.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-19T09:20:45.000Z; assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-19T09:20:24.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
