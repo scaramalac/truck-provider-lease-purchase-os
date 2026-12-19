@@ -3925,3 +3925,12 @@
 ## 2026-12-19T17:44:06.308Z
 - WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-19T17:23:25.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
 - RESOLVED: `arman` returned to active (was idle); assignment: unknown
+
+## 2026-12-19T17:49:25.522Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-19T17:27:56.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-19T17:28:21.000Z; assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-19T17:27:29.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-19T17:26:22.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-19T17:28:10.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-19T17:28:19.000Z; assignment: Independent wave verification; note stale heavy-green caveat
