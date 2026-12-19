@@ -2978,3 +2978,10 @@
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-19T06:28:18.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T06:56:04.398Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-19T06:34:30.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-19T06:34:31.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T06:35:14.000Z; assignment: V5 conformance review
+- WARNING: `transport-primary` entered idle (was active), age 21m, last activity 2026-12-19T06:34:05.000Z; assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
