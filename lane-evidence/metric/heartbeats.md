@@ -106,3 +106,4 @@
 - 12:26Z phantom mechanism EXPLAINED — recombination candidate: both source strings machine-verified present in canon; detector functioning, pre-registered discriminating test live. No metric routing. Lane idle-correct.
 - 12:49Z quiet holding — phantom forensics converged, discriminating test armed. No metric routing. Lane idle-correct.
 - 13:13Z quiet holding — owner decisions sole gate; devin-coach machine-check specs MC-23..28 extended. No metric routing. Lane idle-correct.
+- 13:36Z phantom anomaly CLOSED — mechanism proven by absence-at-source, testimony machine-corroborated, stdout untrusted channel; doctrine cost accounting honest both directions. No metric routing. Lane idle-correct.
