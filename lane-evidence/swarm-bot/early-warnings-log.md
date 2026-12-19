@@ -3637,3 +3637,12 @@
 - WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-19T14:08:20.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-19T14:37:02.876Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-19T14:16:47.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-19T14:15:11.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-19T14:15:16.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T14:15:13.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
