@@ -2936,3 +2936,9 @@
 - RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-19T06:00:59.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T06:29:41.050Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-19T06:07:51.000Z; assignment: CI-truth corroboration
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-19T06:08:05.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-19T06:07:20.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
