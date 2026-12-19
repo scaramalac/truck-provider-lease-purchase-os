@@ -1,0 +1,528 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ❯ tests/unit/legal-fact-derivation.test.ts (5 tests | 4 failed) 182ms
+   ❯ authoritative legal fact derivation and provenance (5)
+     × derives a complete accelerated Equipment Group transaction with exact facts, provenance, service filtering, and lifecycle mapping 74ms
+     × derives a walkaway third-party transaction with exact false reserve booleans, single-driver structure, and governing-law fallback 48ms
+     × pins absent transaction-input payload behavior, raw unmapped transaction provenance, and exact missing-source ordering 5ms
+     × pins other-jurisdiction normalization and empty-string jurisdiction precedence over governing law 9ms
+ ❯ tests/unit/signature-lifecycle.test.ts (1 test | 1 failed) 131ms
+   ❯ Phase 11 synthetic signing lifecycle (1)
+     × requires package intent before embedded access and creates validated nonbinding execution/delivery evidence only after all recipients sign 116ms
+ ❯ tests/unit/legal-lifecycle-operations.test.ts (8 tests | 8 failed) 205ms
+   ❯ Phase 11 lifecycle exception operations (8)
+     × records contractor decline as an explicit terminal lifecycle outcome 116ms
+     × locks envelope document membership and hashes after preparation and terminal outcomes 14ms
+     × cancels an incomplete synthetic package without touching completed evidence 11ms
+     × expires active embedded sessions and expires the envelope only when no active recipients remain 8ms
+     × verifies wet/manual execution separately from electronic completion and creates delivered nonbinding evidence 10ms
+     × blocks completion when an envelope becomes terminal after a session was issued 7ms
+     × serializes concurrent decline and completion so terminal state cannot be resurrected 9ms
+     × does not allow direct provider reconciliation to regress a terminal envelope and completes reconciliation evidence 12ms
+ ❯ tests/unit/contract-generation.test.ts (7 tests | 4 failed) 239ms
+   ❯ transaction-specific contract generation (7)
+     × generates populated immutable agreements from preserved template snapshots and a verifiable ZIP manifest 39ms
+     × serializes concurrent package generation and returns the original assembly exactly once 5ms
+     × protects immutable legal version artifacts and append-only approval evidence 5ms
+     × generates representative rendered packages for all four programs and the walk-away financing structure 7ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/contract-generation.test.ts > transaction-specific contract generation > generates populated immutable agreements from preserved template snapshots and a verifiable ZIP manifest
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/contract-generation.test.ts:128:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  tests/unit/contract-generation.test.ts > transaction-specific contract generation > serializes concurrent package generation and returns the original assembly exactly once
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/contract-generation.test.ts:260:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  tests/unit/contract-generation.test.ts > transaction-specific contract generation > protects immutable legal version artifacts and append-only approval evidence
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/contract-generation.test.ts:331:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  tests/unit/contract-generation.test.ts > transaction-specific contract generation > generates representative rendered packages for all four programs and the walk-away financing structure
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/contract-generation.test.ts:357:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  tests/unit/legal-fact-derivation.test.ts > authoritative legal fact derivation and provenance > derives a complete accelerated Equipment Group transaction with exact facts, provenance, service filtering, and lifecycle mapping
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ firstUser tests/unit/helpers.ts:19:10
+ ❯ createFactFixture tests/unit/legal-fact-derivation.test.ts:89:46
+ ❯ tests/unit/legal-fact-derivation.test.ts:265:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  tests/unit/legal-fact-derivation.test.ts > authoritative legal fact derivation and provenance > derives a walkaway third-party transaction with exact false reserve booleans, single-driver structure, and governing-law fallback
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ createFactFixture tests/unit/legal-fact-derivation.test.ts:90:22
+ ❯ tests/unit/legal-fact-derivation.test.ts:376:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  tests/unit/legal-fact-derivation.test.ts > authoritative legal fact derivation and provenance > pins absent transaction-input payload behavior, raw unmapped transaction provenance, and exact missing-source ordering
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ createFactFixture tests/unit/legal-fact-derivation.test.ts:90:22
+ ❯ tests/unit/legal-fact-derivation.test.ts:437:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  tests/unit/legal-fact-derivation.test.ts > authoritative legal fact derivation and provenance > pins other-jurisdiction normalization and empty-string jurisdiction precedence over governing law
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ createFactFixture tests/unit/legal-fact-derivation.test.ts:90:22
+ ❯ tests/unit/legal-fact-derivation.test.ts:494:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  tests/unit/legal-lifecycle-operations.test.ts > Phase 11 lifecycle exception operations > records contractor decline as an explicit terminal lifecycle outcome
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-lifecycle-operations.test.ts:46:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  tests/unit/legal-lifecycle-operations.test.ts > Phase 11 lifecycle exception operations > locks envelope document membership and hashes after preparation and terminal outcomes
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-lifecycle-operations.test.ts:80:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  tests/unit/legal-lifecycle-operations.test.ts > Phase 11 lifecycle exception operations > cancels an incomplete synthetic package without touching completed evidence
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-lifecycle-operations.test.ts:135:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  tests/unit/legal-lifecycle-operations.test.ts > Phase 11 lifecycle exception operations > expires active embedded sessions and expires the envelope only when no active recipients remain
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-lifecycle-operations.test.ts:155:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  tests/unit/legal-lifecycle-operations.test.ts > Phase 11 lifecycle exception operations > verifies wet/manual execution separately from electronic completion and creates delivered nonbinding evidence
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-lifecycle-operations.test.ts:191:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  tests/unit/legal-lifecycle-operations.test.ts > Phase 11 lifecycle exception operations > blocks completion when an envelope becomes terminal after a session was issued
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-lifecycle-operations.test.ts:236:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  tests/unit/legal-lifecycle-operations.test.ts > Phase 11 lifecycle exception operations > serializes concurrent decline and completion so terminal state cannot be resurrected
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-lifecycle-operations.test.ts:270:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  tests/unit/legal-lifecycle-operations.test.ts > Phase 11 lifecycle exception operations > does not allow direct provider reconciliation to regress a terminal envelope and completes reconciliation evidence
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-lifecycle-operations.test.ts:346:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  tests/unit/signature-lifecycle.test.ts > Phase 11 synthetic signing lifecycle > requires package intent before embedded access and creates validated nonbinding execution/delivery evidence only after all recipients sign
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/signature-lifecycle.test.ts:19:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  17 failed | 4 passed (21)
+   Start at  12:57:46
+   Duration  11.12s (import 90%, transform 6%, tests 3%, worker 1%)
+
+synthetic_demonstration_db_attempt_rc=1
