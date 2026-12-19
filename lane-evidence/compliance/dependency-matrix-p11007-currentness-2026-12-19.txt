@@ -1,0 +1,59 @@
+# Compliance dependency-matrix P11-007 currentness evidence
+generated_utc: 2026-12-19
+reviewed_integration_head: 43b097b5c9e584c3e70f7ebe61141f067e64d81e
+## P11-007 reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 2e376a52
+2e376a52a98d1dda3fdf82db26c0257470dfec51
+c1da7a7ac0e2ffa09f3fbb95b66104c78432ba01
+docs(technical-writer): repair document dependency matrix row dedup
+# exit_code=0
+
+## controlled-surface drift check since review commit
+  $ git diff --name-only 2e376a52..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output
+# exit_code=0
+
+## compact probe
+  $ python lane-evidence/compliance/probe-dependency-matrix-p11007.py
+PASS composite uniqueness
+PASS self-reference prohibition check
+PASS either/or inclusive-or check
+PASS blocking effect default
+PASS insert into dependency_rules
+PASS idempotent on conflict do nothing
+PASS skip null/unresolvable referenced
+PASS blocking effect persisted literal
+PASS exactly 82 manifest dependencies
+PASS uniformly cross_reference
+PASS zero null/unresolvable deps
+PASS dependency_matrix report type
+PASS exact boundary string
+PASS joins rules to manifest entries
+PASS manifest test TP-LP identifier assertion
+PASS persistence test counts dependency rows
+PASS reports test dependency_matrix rows
+PASS reports test boundary assertion
+PASS serializer csv test
+PASS serializer xlsx test
+PASS no unresolved-skip test coverage
+PASS no exact-pair completeness test
+PASS impl cell verbatim-equal
+PASS evidence cell verbatim-equal
+PASS status cell verbatim-equal
+PASS classification Implemented but not independently verified
+PASS legacy 0029 path insert exists
+PASS legacy path seed-only
+PASS no app-route caller of legacy import
+PASS artifact claims 18 rows remain
+PASS residual queue enumeration exact
+PASS artifact classification claim accurate
+32/32 PASS
+# exit_code=0
+
+## static documentation validation at reviewed-head working tree
+   Start at  03:00:31
+   Duration  1.22s (import 63%, transform 21%, tests 14%, worker 2%)
+
+legal package validation passed with execution blockers: 49 documents, 185 decision rows
+sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
