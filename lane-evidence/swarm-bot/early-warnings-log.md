@@ -4016,3 +4016,34 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-19T18:14:55.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T18:40:39.375Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pluto` entered idle (was active), age 20m, last activity 2026-12-19T18:20:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+
+## 2026-12-19T18:45:55.457Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-19T18:24:40.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-19T18:25:16.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-19T18:23:35.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-19T18:21:31.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T18:24:37.000Z; assignment: V5 conformance review
+
+## 2026-12-19T18:51:25.416Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-19T18:30:08.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-19T18:56:41.965Z
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-19T18:33:18.000Z; assignment: Security review/verdict relay
+
+## 2026-12-19T19:01:56.576Z
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-19T18:39:37.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-19T18:39:25.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-19T18:40:25.000Z; assignment: Independent wave verification; note stale heavy-green caveat
