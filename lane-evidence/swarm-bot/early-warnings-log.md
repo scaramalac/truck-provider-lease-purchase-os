@@ -4363,3 +4363,8 @@
 ## 2026-12-19T23:15:58.317Z
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-19T22:55:23.000Z; assignment: unknown
+
+## 2026-12-19T23:21:12.418Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-19T23:00:31.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-19T23:00:01.000Z; assignment: Traceability union repair plus architecture current-state documentation
