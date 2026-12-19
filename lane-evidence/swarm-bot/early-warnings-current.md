@@ -1,14 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-19T06:29:41.050Z)
+# SWARM BOT early warnings — current (2026-12-19T06:34:57.103Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-19T06:07:51.000Z |
-| warning | pluto | idle | 1h 43m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-19T06:08:05.000Z |
-| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-19T06:07:20.000Z |
-| warning | security-reviewer | idle | 1h 45m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-19T06:13:59.000Z |
+| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-19T06:14:45.000Z |
+| warning | pluto | idle | 1h 48m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T04:46:07.000Z |
+| warning | security-reviewer | idle | 1h 50m | cloud/evidence-only | Security review/verdict relay | 2026-12-19T04:44:27.000Z |
 
 ## Freeze-window warnings
 - **critical** 1492b73 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct legal reports/exports semantics
