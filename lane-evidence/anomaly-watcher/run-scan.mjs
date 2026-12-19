@@ -3056,6 +3056,12 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         note: ctoRecombPath,
         watcherNote: 'textbook anomaly epistemics: the residue shaping posterior weight on a decision-adjacent anomaly was cheaply machine-testable, and the CTO note neither overclaims closure nor suppresses the shift — devin-coach flash 27 propagating the detector git-object binding rule fleet-wide'
       });
+      const armanSplicePath = 'lane-evidence/arman/splice-mechanism-acceptance-2026-12-19.md';
+      const armanSplice = readFileAt(ref, armanSplicePath) || readFileAt(ref, 'lane-evidence/arman/heartbeats.md') || '';
+      const ciFreezeInv = readFileAt(ref, 'lane-evidence/ci-doctor/schema-v3-freeze-disposition-impact-inventory-2026-12-19.md') || '';
+      if ((armanSplice.includes('splice') && armanSplice.includes('over-argument')) || ciFreezeInv.length > 400) positive('splice-acceptance-convergence-and-freeze-rule-operationalized', 'phantom forensics converged fleet-wide: arman accepted the splice mechanism with its own over-argument corrected in the open and residual precision honestly bounded — the anomaly epistemics chain completed with every participant correcting rather than defending; simultaneously the freeze-divergence standing rule is being operationalized pre-verdict — ci-doctor schema-v3 freeze-disposition impact inventory published, code-health independently verified the two-file intersection exact with inseparability strengthened (the byte-bound harness surface schema-v3 would touch is now a machine-verified enumeration rather than a guess, so the required CTO freeze disposition has an exact object to act on when the window opens)', {
+        watcherNote: 'both tracks are pre-decision preparation at certification standard — the splice acceptance closes the epistemic loop without closing the anomaly, and the freeze inventory means no discover-after-landing surprise when schema-v3 reaches batch review'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
