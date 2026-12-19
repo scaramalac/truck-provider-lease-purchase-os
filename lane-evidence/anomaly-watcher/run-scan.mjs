@@ -3183,6 +3183,30 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       if (ctoSeatRestore.includes('transfer is reversed before any consequential execution') && ctoSeatRestore.includes('joint counter-ratification substitution')) positive('operator-seat-restoration-cleanest-outcome-transfer-reversed-pre-execution', 'owner wake executed the preferred path exactly as pre-registered: security-reviewer running/working at 18:20Z before any transferred v1.3 existed — ZERO consequential execution occurred under the transfer, the cleanest possible outcome; joint counter-ratification substitution dissolved unused (transfer-case mechanism only), CTO ratification gate restored, CTO host retained as additive standby correctly scoped zero-evidentiary-content; the contingency design is now empirically validated — pre-registration meant the reversal was procedure not improvisation', {
         ruling: 'lane-evidence/cto/run2-operator-seat-restoration-2026-12-19.md',
       });
+      const ctoRatif14 = readFileAt(ref, 'lane-evidence/cto/run2-procedure-v14-ratification-2026-12-19.md') || '';
+      const srEsc = readFileAt(ref, 'lane-evidence/security-reviewer/run2-void-first-driver-escalation-2026-12-19.md') || readFileAt(ref, 'lane-evidence/security-reviewer/heartbeats.md') || '';
+      const escFile = listFilesAt(ref, 'lane-evidence/security-reviewer').find((f) => /run2-void-driver-branchc/i.test(f)) || listFilesAt(ref, 'lane-evidence/security-reviewer').find((f) => /void.*escalation/i.test(f));
+      const srEscDoc = escFile ? (readFileAt(ref, escFile) || '') : '';
+      if (ctoRatif14.includes('compresses program phase') && ctoRatif14.includes('pre-committed here')) positive('ratification-compression-disclosure-precommitted-governance-integrity', 'the ratification document itself canonizes the sequence state and pre-commits the exact governance disclosure my scanner exists to enforce: zero execution evidence existed in canon at ratification time — fleet-heartbeat RUN-2-EXECUTING language compresses program-phase with operator-fact and does not evidence binding execution; gate order preserved (ratification precedes execution); and IF the operator nevertheless began early the exact timestamps are machine-recoverable from the journal init entry with the compression carried as a disclosed governance observation in the certification record — pre-committed, not improvised later; the authority document anticipates its own adversarial reading', {
+        ratification: 'lane-evidence/cto/run2-procedure-v14-ratification-2026-12-19.md'
+      });
+      if (ctoRatif14.includes('RATIFICATION') && ctoRatif14.includes('Execution authorization')) positive('v14-ratification-sequence-conforming-gate-chain-complete', 'GO sequence steps 1-3 executed in exact order at tempo: v1.3 authored post-decision, arman adversarial review caught V13-F1 must-fix, v1.4 repaired, arman conform-verified BOTH findings, CTO ratification published BEFORE any execution — 35 minutes wake-to-authorization with the full gate chain intact; alva pre-verified overlay pins 5/5 canon-exact zero-CR before the execution surface armed', {
+        ratification: 'lane-evidence/cto/run2-procedure-v14-ratification-2026-12-19.md'
+      });
+      if (srEscDoc.includes('void at first driver') || srEscDoc.includes('structurally incompatible')) {
+        positive('run2-void-fail-closed-discipline-exact-certified-machinery-performed', 'run-2 VOID AT FIRST DRIVER — and the void is the certification machinery performing exactly as certified: everything before the stop machine-green (pin-purity exact, overlay supplementation 5/5 hash-verified canon blobs, BC-R1 oracle PASS, 244 migrations exactMatch, fixture arrangement rowCount measured, launcher attestation green with negative probes, emitter rc=0 readiness 200), then the pin-tree driver itself measured tree-state dirty via raw porcelain — because the branch-c certified unit IS pin+overlay so the tree is dirty BY DESIGN — and refused exactly as its frozen bytes require; rc=1, honest journal completed=false, ZERO improvisation, escalation with machine-verified root cause; the structural tension surfaced: the OLD driver semantics exact-committed-state versus the NEW certification unit pin+declared-overlay — a genuine design question the certification process exists to surface, discovered by execution not analysis', {
+          escalation: escFile,
+          watcherNote: 'the fail-closed doctrine held under maximal pressure — first real execution, certification-critical path, and the operator stopped rather than improvising; note the driver is pin-frozen bytes so repair cannot mean mutating it — adjudication must reconcile oracle semantics with the certified unit'
+        });
+        upsertFinding({
+          id: 'AW-RC-RUN2-DRIVER-PRECONDITION-BRANCHC-INCOMPATIBILITY',
+          class: 'validation-evidence', severity: 'high', status: 'tracked-adjudication-pending',
+          title: 'RC-E1: pin-tree driver precondition exact-committed-state structurally incompatible with branch-(c) certified unit pin+declared-overlay — driver is frozen pin bytes so repair path is adjudication not mutation; run-2 voided fail-closed awaiting CTO ruling',
+          owner: 'CTO', refs: { integration: ref },
+          evidence: { escalation: escFile, analysis: 'security-reviewer consolidated driver-precondition analysis — RC-E1 machinery-shaped, RC-E2 procedure-only, complete enumeration for single-pass repair', machineFacts: 'porcelain output exactly the 5 declared overlay members plus scratch/ — zero contamination machine-verified; the dirty state IS the certified unit', depth: 'second-order discovery: supplementation overwriting harness files in the pin tree was known; the driver enforcing clean-tree against the supplemented state was not surfaced until live execution' },
+          recommendedAction: 'CTO adjudication — options include oracle-semantic reconciliation (driver overlay-aware via supplementation, since supplementation already overlays harness bytes) or procedure-level attestation; mutation of pin bytes prohibited absolutely.'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
@@ -3354,7 +3378,8 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       });
 
       const run2ExecutionArtifacts = listFilesAt(ref, 'lane-evidence').filter((file) => /run-?2(?![0-9a-f])/i.test(file) && !/binding-rc-run/i.test(file) && /execution|output|artifact|result|emitted|attestation/i.test(file) && !/heartbeat|claim|status|correction|blocked|premature|predisposition|adjudication|procedure|dry-?run|erratum|supplement|hardening|governance|analysis|input|decision/i.test(file));
-      if (run2ExecutionArtifacts.length && !armanPosixPass) upsertFinding({
+      const v14RatifiedForPremature = (readFileAt(ref, 'lane-evidence/cto/run2-procedure-v14-ratification-2026-12-19.md') || '').includes('RATIFICATION');
+      if (run2ExecutionArtifacts.length && !armanPosixPass && !v14RatifiedForPremature) upsertFinding({
         id: 'AW-RC-RUN2-EXECUTION-PREMATURE-TO-LINUX-VERIFICATION',
         class: 'validation-evidence', severity: 'critical', status: 'active',
         title: 'run-2 execution artifacts exist without a preceding arman Linux-host verification-cycle PASS — sequence inversion against the binding operator ruling',

@@ -1,0 +1,232 @@
+{
+  "schema": "data-analyst/evidence-quality-compact-summary/v3",
+  "generatedAtUtc": "2026-12-19T19:06Z",
+  "ref": "1cbf47df8cfacbda102f6e962951d5286b366766",
+  "since": "2026-12-18T19:06:57Z",
+  "method": {
+    "unit": "unique added lane-evidence file in reachable git history during rolling window, exact blob content read at analysis ref when present",
+    "scoreDimensions": [
+      "exactness(file:line or SHA/hash)",
+      "mechanical reproducibility(command/query/output/machine artifact/executable probe)",
+      "provenance/chronology",
+      "verdict/control result"
+    ],
+    "tiers": {
+      "A": "score >= 3",
+      "B": "score = 2",
+      "C": "score = 1",
+      "D": "score = 0"
+    },
+    "compactness": "aggregate counts and small examples only; no per-file inventory embedded",
+    "carriageReturnMethod": "raw CR bytes are separated into binary/compressed occurrences, where they can occur by chance, versus text files, where they are provenance/line-ending hazards",
+    "limit": "mechanical density heuristic only; does not validate factual correctness, independence, semantic adequacy, or compliance; merge-commit file omission and subsequent amendment can affect attribution/content"
+  },
+  "totals": {
+    "files": 2424,
+    "byClass": {
+      "tier-a-high-mechanical-density": 1697,
+      "tier-c-single-anchor": 419,
+      "tier-b-anchored-or-reproducible": 261,
+      "operational-heartbeat": 42,
+      "tier-d-narrative-only": 4,
+      "missing-at-pin": 1
+    },
+    "byLane": {
+      "alva": 13,
+      "angel": 12,
+      "anomaly-watcher": 551,
+      "ariel": 9,
+      "arman": 80,
+      "arsen": 41,
+      "atlas": 7,
+      "ci-doctor": 62,
+      "code-health": 34,
+      "code-reaper": 1,
+      "compliance": 426,
+      "cto": 42,
+      "dana": 310,
+      "data-analyst": 212,
+      "devin-coach": 8,
+      "latency-optimizer": 19,
+      "noe": 189,
+      "pat": 40,
+      "qa-engineer": 3,
+      "release-tester": 3,
+      "security-reviewer": 92,
+      "software-factory": 3,
+      "technical-writer": 36,
+      "transport-primary": 174,
+      "viktor": 57
+    },
+    "bySignal": {
+      "exact-sha-or-hash-token": 1346,
+      "command-query-output-vocabulary": 2351,
+      "verdict-or-control-result": 1502,
+      "provenance-or-chronology": 1753
+    }
+  },
+  "byLaneClass": {
+    "alva": {
+      "tier-a-high-mechanical-density": 12,
+      "operational-heartbeat": 1
+    },
+    "angel": {
+      "tier-a-high-mechanical-density": 12
+    },
+    "anomaly-watcher": {
+      "tier-a-high-mechanical-density": 466,
+      "tier-c-single-anchor": 13,
+      "tier-b-anchored-or-reproducible": 71,
+      "missing-at-pin": 1
+    },
+    "ariel": {
+      "tier-a-high-mechanical-density": 9
+    },
+    "arman": {
+      "tier-a-high-mechanical-density": 75,
+      "tier-c-single-anchor": 3,
+      "tier-b-anchored-or-reproducible": 2
+    },
+    "arsen": {
+      "operational-heartbeat": 40,
+      "tier-b-anchored-or-reproducible": 1
+    },
+    "atlas": {
+      "tier-a-high-mechanical-density": 7
+    },
+    "ci-doctor": {
+      "tier-a-high-mechanical-density": 48,
+      "tier-c-single-anchor": 6,
+      "tier-b-anchored-or-reproducible": 7,
+      "tier-d-narrative-only": 1
+    },
+    "code-health": {
+      "tier-a-high-mechanical-density": 30,
+      "tier-b-anchored-or-reproducible": 4
+    },
+    "code-reaper": {
+      "tier-a-high-mechanical-density": 1
+    },
+    "compliance": {
+      "tier-a-high-mechanical-density": 210,
+      "tier-c-single-anchor": 184,
+      "tier-b-anchored-or-reproducible": 31,
+      "tier-d-narrative-only": 1
+    },
+    "cto": {
+      "tier-a-high-mechanical-density": 41,
+      "tier-b-anchored-or-reproducible": 1
+    },
+    "dana": {
+      "tier-a-high-mechanical-density": 173,
+      "tier-b-anchored-or-reproducible": 54,
+      "tier-c-single-anchor": 82,
+      "tier-d-narrative-only": 1
+    },
+    "data-analyst": {
+      "tier-a-high-mechanical-density": 184,
+      "tier-b-anchored-or-reproducible": 28
+    },
+    "devin-coach": {
+      "tier-a-high-mechanical-density": 8
+    },
+    "latency-optimizer": {
+      "tier-a-high-mechanical-density": 15,
+      "tier-c-single-anchor": 4
+    },
+    "noe": {
+      "tier-b-anchored-or-reproducible": 28,
+      "tier-a-high-mechanical-density": 104,
+      "tier-c-single-anchor": 57
+    },
+    "pat": {
+      "tier-a-high-mechanical-density": 36,
+      "tier-c-single-anchor": 2,
+      "tier-b-anchored-or-reproducible": 2
+    },
+    "qa-engineer": {
+      "tier-a-high-mechanical-density": 3
+    },
+    "release-tester": {
+      "tier-a-high-mechanical-density": 2,
+      "tier-b-anchored-or-reproducible": 1
+    },
+    "security-reviewer": {
+      "tier-a-high-mechanical-density": 71,
+      "operational-heartbeat": 1,
+      "tier-d-narrative-only": 1,
+      "tier-c-single-anchor": 16,
+      "tier-b-anchored-or-reproducible": 3
+    },
+    "software-factory": {
+      "tier-a-high-mechanical-density": 3
+    },
+    "technical-writer": {
+      "tier-a-high-mechanical-density": 36
+    },
+    "transport-primary": {
+      "tier-a-high-mechanical-density": 99,
+      "tier-c-single-anchor": 52,
+      "tier-b-anchored-or-reproducible": 23
+    },
+    "viktor": {
+      "tier-a-high-mechanical-density": 52,
+      "tier-b-anchored-or-reproducible": 5
+    }
+  },
+  "qualityFlags": {
+    "filesWithMovingReferenceTerms": 402,
+    "filesWithLiteralBackslashR": 69,
+    "filesWithActualCarriageReturnBytes": 1,
+    "textFilesWithActualCarriageReturnBytes": 1
+  },
+  "oversizeArtifacts": [],
+  "examplesByClass": {
+    "tier-a-high-mechanical-density": [
+      "lane-evidence/alva/run2-v14-overlay-pins-preexecution-verification-2026-12-19.md",
+      "lane-evidence/cto/run2-procedure-v14-ratification-2026-12-19.md",
+      "lane-evidence/arman/run2-procedure-v14-repair-verification-2026-12-19.md",
+      "lane-evidence/anomaly-watcher/evidence-objects/ev-06777bda94550188.json",
+      "lane-evidence/anomaly-watcher/evidence-objects/ev-41067bdc05fa493a.json",
+      "lane-evidence/anomaly-watcher/evidence-objects/ev-6d9433c5ad7b6ec1.json",
+      "lane-evidence/anomaly-watcher/evidence-objects/ev-b60d76a2afd22887.json",
+      "lane-evidence/anomaly-watcher/evidence-objects/ev-d6b957537f6089de.json"
+    ],
+    "tier-c-single-anchor": [
+      "lane-evidence/anomaly-watcher/evidence-objects/ev-c1d6c5cb556b19b9.json",
+      "lane-evidence/pat/v5-conformance-delta102-2026-12-19.md",
+      "lane-evidence/pat/v5-conformance-delta100-2026-12-19.md",
+      "lane-evidence/security-reviewer/vpk-v41-corroborating-execution-2026-12-19/artifacts/ea-c21-server-pid622945-9325f8f3-8e3b-411e-83b7-f6d76a7240e7.log",
+      "lane-evidence/security-reviewer/vpk-v41-corroborating-execution-2026-12-19/artifacts/vpk19-env-att-ctrl-ixtggC-c2.json",
+      "lane-evidence/security-reviewer/vpk-v41-corroborating-execution-2026-12-19/artifacts/vpk19-env-att-ctrl-uhmkhC-c2.json",
+      "lane-evidence/security-reviewer/vpk-v41-corroborating-execution-2026-12-19/artifacts/vpk19-env-att-ctrl-uhmkhC-c21-server.log",
+      "lane-evidence/security-reviewer/vpk-v41-corroborating-execution-2026-12-19/artifacts/vpk19-launcher-ctrl-5yZcjN-c4.json"
+    ],
+    "tier-b-anchored-or-reproducible": [
+      "lane-evidence/anomaly-watcher/evidence-objects/ev-d65d52de19651a03.json",
+      "lane-evidence/dana/security-rbac-validation.txt",
+      "lane-evidence/dana/probe-wet-signature-delta-positive.mjs",
+      "lane-evidence/dana/wet-signature-validation.txt",
+      "lane-evidence/anomaly-watcher/evidence-objects/ev-8ecd7e84f7f58e29.json",
+      "lane-evidence/cto/lane-wake-system-doctrine-2026-12-19.md",
+      "lane-evidence/noe/owner-direction-operator-wake-2026-12-19.md",
+      "lane-evidence/viktor/resume-cycle-104-2026-12-19.md"
+    ],
+    "operational-heartbeat": [
+      "lane-evidence/arsen/heartbeat-20261219-1046.md",
+      "lane-evidence/arsen/heartbeat-20261219-1023.md",
+      "lane-evidence/security-reviewer/heartbeat-2026-12-19.md",
+      "lane-evidence/arsen/heartbeat-20261219-0954.md",
+      "lane-evidence/arsen/heartbeat-20261219-0843.md",
+      "lane-evidence/arsen/heartbeat-20261219-0932.md",
+      "lane-evidence/arsen/heartbeat-20261219-0909.md",
+      "lane-evidence/arsen/heartbeat-20261219-0843b.md"
+    ],
+    "tier-d-narrative-only": [
+      "lane-evidence/security-reviewer/vpk-v41-corroborating-execution-2026-12-19/.t0",
+      "lane-evidence/compliance/dana-co20-completeness-assessment-probe-run.stdout",
+      "lane-evidence/ci-doctor/gate-c-v8-capability-probes-2026-12-19.ts",
+      "lane-evidence/dana/test-bin/python3"
+    ]
+  }
+}

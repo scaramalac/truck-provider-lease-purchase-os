@@ -121,3 +121,4 @@
 - 18:14Z contingency window holding — rescue surface narrows. No metric routing. Lane idle-correct.
 - 18:37Z RUN-2 EXECUTING — owner wake, operator restored; procedure v1.4 with V13-F1 must-fix repaired (fail-closed post-execution hash comparison). No metric routing. Lane idle-correct.
 - 18:59Z procedure v1.4 RATIFIED — execution authorized, GO step 4 open; dedup queue EXHAUSTED milestone machine-confirmed. No metric routing. Lane idle-correct.
+- 19:22Z run-2 VOID at first driver — pin-tree driver preconditions structurally incompatible with branch-(c) certified unit; CTO adjudicated RC-E1/E2, harness2 certified-unit-aware patch commissioned, v1.5 consolidated repair, fresh re-execution planned. Fail-closed doctrine performing. No metric routing. Lane idle-correct.
