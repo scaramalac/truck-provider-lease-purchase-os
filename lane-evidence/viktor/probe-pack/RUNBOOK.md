@@ -19,23 +19,31 @@ Two probe classes:
   journals, and artifacts under a temp dir. Requires only `node` ≥ 18 and `git` on PATH
   (probes pin git explicitly where the measurement demands it). Runnable on any host,
   including Windows — but the CERTIFYING execution is the Linux transport.
-- **L-class (live)** — requires a real pin checkout:
-  - `VPK_REPO` — absolute path to a clean checkout of the product repo at pin `7f33a19f…`
-    (full 40-hex recorded in the probe output), with `.next/BUILD_ID` present (production build).
-  - `VPK_GIT`, `VPK_SS`, `VPK_GETCONF` — absolute paths to the explicit executables
-    (sha256 recorded by the machinery itself in artifacts).
-  - `VPK_PORT_BASE` — first free port for live server probes (default 41000; probes use
-    consecutive ports and refuse on conflict).
-  - postgres is NOT required — launcher/emitter probes measure process/socket/env machinery,
-    not database truth (db witnesses are journal-side fixtures).
+- **L-class (live)** — requires a prepared disposable pin checkout:
+  - `VPK_REPO` — absolute path to a checkout of the product repo at pin
+    `7f33a19fe1789b8c5fbe56d4230c857c77c7ba54` (full 40-hex; override with `VPK_PIN`),
+    with `node_modules` installed, `.next/BUILD_ID` present (production build), and the
+    harness supplemented EXACTLY as run-2 will: copy the canonical-LF blobs of
+    `emit-environment-attestation.mjs`, `freeze-server-launcher.mjs`, `freeze-journal.mjs`
+    (and checklist/controls as needed) into `VPK_REPO/lane-evidence/atlas/uat-execution/harness/`
+    — the probe pack's `bytesUnderTest` hashes define the required bytes; verify with
+    `git show <canon>:<path> > <dest>` extraction, never working-tree copies (CRLF).
+    VPK_REPO must be DISPOSABLE — vpk-11 mutates it transiently (residue/.env files)
+    and restores each case; never point it at the run-2 checkout.
+  - `VPK_GIT`, `VPK_SS`, `VPK_GETCONF` — absolute paths to explicit executables
+    (posix; on win32 transports L-class reports INCONCLUSIVE — Windows output is
+    non-certifying per `f464c08c` anyway).
+  - `VPK_PORT` — first port for live probes (default 41100; each probe uses
+    consecutive ports and refuses on conflict).
 
 ## Execution order
 
-1. `vpk-manifest-verify.mjs` — asserts every bytesUnderTest sha256 matches the transport's
-   checkout AND every probeFiles entry sha256 matches the executed file. Any mismatch: STOP,
-   report INCONCLUSIVE-ENVIRONMENT, do not proceed.
-2. F-class probes in filename order.
-3. L-class probes in filename order (skip with explicit INCONCLUSIVE if env unmet — never fake).
+1. `vpk-01-byte-identity.mjs` — asserts every bytesUnderTest canon-blob sha256 matches the
+   transport's checkout AND every probeFiles entry sha256 matches the executed file. Any
+   mismatch: STOP, report INCONCLUSIVE-ENVIRONMENT, do not proceed.
+2. F-class probes in filename order: `vpk-02` … `vpk-07`.
+3. L-class probes in filename order: `vpk-10`, `vpk-11` (skip with explicit INCONCLUSIVE
+   if env unmet — never fake).
 4. Return all raw outputs.
 
 ## Honesty rules for transports

@@ -4,7 +4,7 @@
   "authoredUnder": "CTO probe-pack-successor-direct-assignment-2026-12-19.md (edee5c26), transport doctrine d0a19086, oracle arman/final-witness-machinery-verification-oracle-2026-12-18.md",
   "preRegistration": "This manifest and every probe file are hash-listed BEFORE any transport execution. Any mutation after publication voids the cycle for the changed surface. Probes measure; they do not certify. Verdicts are drawn exclusively from byte-for-byte transport-executed outputs analyzed independently by arman-successor analyst lanes.",
   "bytesUnderTest": {
-    "note": "canonical LF blob sha256, verified at authorship tip — matches CTO-recorded frozen inventory at adjudication tip 175865f7 exactly",
+    "note": "canonical LF blob sha256, verified at authorship tip \u00e2\u20ac\u201d matches CTO-recorded frozen inventory at adjudication tip 175865f7 exactly",
     "lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs": "bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75",
     "lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs": "496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161",
     "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs": "cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c",
@@ -14,12 +14,67 @@
     "lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs": "2376bd5747610f9c658bbe2123b54557064f68c299c791e1f02660a8ca26bcb1",
     "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs": "a7febe128353cc4dac3f101f436f61f63a464323e246475e3a8c5f9b3694e3ac"
   },
-  "defectInventory": ["FB-F1", "FB-F2", "FB-F3", "SAE-1", "WIT-R5", "PC-R1", "PC-R2", "PC-R3", "PC-R4", "WIT-R1", "WIT-R2", "WIT-R3", "WIT-R4"],
-  "probeFiles": [],
+  "defectInventory": [
+    "FB-F1",
+    "FB-F2",
+    "FB-F3",
+    "SAE-1",
+    "WIT-R5",
+    "PC-R1",
+    "PC-R2",
+    "PC-R3",
+    "PC-R4",
+    "WIT-R1",
+    "WIT-R2",
+    "WIT-R3",
+    "WIT-R4"
+  ],
+  "probeFiles": [
+    {
+      "file": "RUNBOOK.md",
+      "sha256": "10a4995a662d8f3a9a74194c7238a6df9d12ccb52c27d1c2737e2e05920a3caa"
+    },
+    {
+      "file": "vpk-01-byte-identity.mjs",
+      "sha256": "98c04f881c39b7901217f7b9a4d869de8c881d31f95492d5ad439a49d5e8a9c8"
+    },
+    {
+      "file": "vpk-02-g1-git-env-negatives.mjs",
+      "sha256": "19fba9f4a8a476e94cc657b32d4c86bdbdc20fdb670061aaa3ab95b4e67a16e6"
+    },
+    {
+      "file": "vpk-03-g2-worktree-semantics.mjs",
+      "sha256": "a51ec7644c303846be10b403d734f390a7f89d458f5f6bbbcb77853733810318"
+    },
+    {
+      "file": "vpk-04-g3-dotenv-closure.mjs",
+      "sha256": "7f9957f6533aa0050eb765793ef0ad1891ee87e562d58fc1bd58e447b4e0a619"
+    },
+    {
+      "file": "vpk-05-g4-serverappenv.mjs",
+      "sha256": "2977e57ddef7d3529db7c571b40d9bdf305b995ce8300ae8e98b35cab8e3e816"
+    },
+    {
+      "file": "vpk-06-g5-static-semantics.mjs",
+      "sha256": "eef8eb4590c5690d5a33a625c091925cf012bc6eb98fd49a8a068b447cc54dec"
+    },
+    {
+      "file": "vpk-07-controls.mjs",
+      "sha256": "ba5261c66a0d573cf4b308da02581df213ec9cede83a50bc7c838abb1704a1bf"
+    },
+    {
+      "file": "vpk-10-live-positive.mjs",
+      "sha256": "30c2182a238b0cb09260f5ae6714c4e6e7e2570668ed358c51b3b169acff72a6"
+    },
+    {
+      "file": "vpk-11-live-refusals.mjs",
+      "sha256": "18398e87a7c0522bda45604ecd5bcdac0bbf9da97d52dddd3ab043282733c03f"
+    }
+  ],
   "executionContract": {
-    "transports": "inert — execute verbatim, return raw stdout/stderr/exit codes/timing/uname unmodified; zero interpretation",
+    "transports": "inert \u00e2\u20ac\u201d execute verbatim, return raw stdout/stderr/exit codes/timing/uname unmodified; zero interpretation",
     "analysis": "independent analyst lanes only; byte-level agreement across transports required for reliance",
-    "environment": "see RUNBOOK.md — each probe declares its required env contract and refuses honestly (INCONCLUSIVE) when unmet rather than fabricating"
+    "environment": "see RUNBOOK.md \u00e2\u20ac\u201d each probe declares its required env contract and refuses honestly (INCONCLUSIVE) when unmet rather than fabricating"
   },
   "verdictRule": "Any critical negative probe producing green-shaped evidence is FAIL for the entire final bytes set. No partial certification PASS. Honest-inconclusive for any test that cannot execute mechanically."
 }
