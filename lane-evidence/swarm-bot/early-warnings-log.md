@@ -3730,3 +3730,13 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-19T15:08:32.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-19T15:05:48.000Z; assignment: Security review/verdict relay
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-19T15:09:06.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T15:35:08.681Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 24m, last activity 2026-12-19T15:11:00.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-19T15:14:54.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-19T15:12:52.000Z; assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
