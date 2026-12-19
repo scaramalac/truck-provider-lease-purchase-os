@@ -219,3 +219,15 @@ Errors understate coverage (inverse direction) but are false canon statements.
 Probe PASS 31/31 incl. positive defect detection; 41 pure tests passed, 8 persistence tests env-INCONCLUSIVE;
 typecheck/migration(244)/phase12(175)/legal(49/185) PASS. Compliance batch-1 review concordant with Dana P11-002
 verdict (MM-DOC-R1). Committing and pushing.
+
+## 2026-12-19T09:52:48Z - dana verification heartbeat
+
+P11-004 legal-research-register dedup verification complete (`research-register-delta-verification-2026-12-19.md`).
+Verdict: SUBSTANTIALLY CORROBORATED - cleanest queue repair to date. Matrix/CSV verbatim sync PASS; register structure exact
+(4 four-column tables, 4 domains, all citations present, exactly 7 engineering conclusions, exactly 8 counsel items);
+assessments json exactly 32 sequential rows TP-LP-001..032 all carrying 5 claimed field families; TP-LP-033..049 gap
+explicitly documented; zero automated coverage claim accurate; 2026-12-12 sole verification date.
+Defects artifact-level only: (1) artifact mislabels classification as Implemented-but-not-independently-verified when actual
+col10 is Partially implemented (unchanged verified); (2) col6 negative declaration continues unresolved column-semantics pattern.
+Probe PASS 32/32; vitest 31/31; migration(244)/phase12(175)/legal(49/185)/typecheck PASS.
+Compliance P11-003 review fully concordant with Dana (MD-DOC-R1). MM-DOC-R1 P11-002 corrective still open. Committing and pushing.
