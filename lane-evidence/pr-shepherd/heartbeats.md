@@ -433,3 +433,7 @@ Status: MAXIMUM ATTENTION. Run-2 void-1: RC-E1/E2 findings voided the execution 
 ## 2026-12-19T19:58:57Z — v1.5 RATIFIED no-defect; re-execution authorized
 
 Status: MAXIMUM ATTENTION. CTO 0e14a460: v1.5 + harness2 patch RATIFIED - arman NO-DEFECT PASS isolation exact, triple independent verification (alva diff-isolation machine-verified, ariel blind pin, viktor pin), re-execution AUTHORIZED. Void-to-reauthorized arc completed in one consolidated pass per bounded-remediation doctrine. Rescue surface fully dispositioned (ratchet-fixture closure-safe, concept incorporated-in-evolved-form). PAT delta 107 conformant. Close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.
+
+## 2026-12-19T20:24:26Z — void-2 adjudicated; MC-30 depth-smoke binding
+
+Status: MAXIMUM ATTENTION. Run-2 void-2: canon harness2 startedAt ReferenceError escalated by security-reviewer with complete diagnosis + smoke-verified one-line repair. CTO a9a0b9fa: canon-source repair authorized single-pass, both prior repairs production-verified. Atlas executed exactly one additive line per adjudication; viktor machine-verified. CTO 281f8763: MC-30 adopted BINDING - depth-smoke before ratification, batch remaining defects into one consolidated cycle. Devin-coach flash 29: execution-as-integration-test is enumeration, two voids cost shape named - the structural fix. Close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.
