@@ -329,10 +329,10 @@ node lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs 
 # v1.5-D2 (RC-E2 repair): request-server environment attestation — driver precondition artifact,
 # produced OUTSIDE the checkout via env overrides (in-checkout production would violate the BC-R1
 # residue oracle). Zero machinery change: both overrides exist at pin bytes.
-export REQUEST_ENV_ATTESTATION_DIR=../request-env-attestation
-export REQUEST_ENV_ATTESTATION_OUTPUT=../request-env-attestation/request-server-environment.json
+export REQUEST_ENV_ATTESTATION_DIR="$(cd .. && pwd)/request-env-attestation"
+export REQUEST_ENV_ATTESTATION_OUTPUT="$REQUEST_ENV_ATTESTATION_DIR/request-server-environment.json"
 mkdir -p "$REQUEST_ENV_ATTESTATION_DIR"
-npm run attest:request-server-env 2>&1 | tee ../request-env-attestation-transcript.txt
+npm run attest:request-server-env 2>&1 | tee "$REQUEST_ENV_ATTESTATION_DIR/../request-env-attestation-transcript.txt"
 [ -f "$REQUEST_ENV_ATTESTATION_OUTPUT" ] || { echo "request-server attestation artifact absent — run stops"; exit 2; }
 ```
 
