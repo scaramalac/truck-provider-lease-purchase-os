@@ -2958,3 +2958,15 @@
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-19T06:18:02.000Z; assignment: unknown
 - WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-19T06:16:36.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-19T06:17:26.000Z; assignment: unknown
+
+## 2026-12-19T06:45:29.466Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-19T06:25:16.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T06:24:32.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-19T06:24:44.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-19T06:24:36.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- CRITICAL: `security-reviewer` entered dead (was idle), age 2h 1m, last activity 2026-12-19T04:44:27.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
