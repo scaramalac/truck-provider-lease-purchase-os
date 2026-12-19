@@ -1,6 +1,11 @@
-# RUN-2 OPERATOR PROCEDURE v1.5 — binding RC execution at pin 4d5fb191 (Linux)
+# RUN-2 OPERATOR PROCEDURE v1.6 — binding RC execution at pin 4d5fb191 (Linux)
 
-**Status:** v1.5 — absorbs CTO run-2-void RC-E1/RC-E2 adjudication (run2-void-rc-e1-e2-adjudication-2026-12-19) as versioned delta, never silent edit. Voided run-2-void-1 (2026-12-19T19:09Z) disclosed in the certification record — driver precondition stop, zero product measurement, evidence preserved.
+**Status:** v1.6 — absorbs CTO run2-void2 adjudication + MC-30 depth-smoke directive as versioned delta, never silent edit. Voided run-2-void-2 (2026-12-19T19:56Z) disclosed in the certification record — canon machinery ReferenceError downstream of both v1.5 repairs (which production-verified green).
+- v1.6-D1 (void-2 repair): harness2.mjs canon repair landed at canon source — exactly one additive line (`const startedAt = new Date().toISOString();` at beginUatRun entry) per adjudication scope-binding; the canon defect is repaired in canon where all consumers benefit, never hidden inside the overlay. Patched certified-unit harness2 sha256 recomputed atop repaired canon: `1140549b07c34a5847991f5de0de1552487264f1cf1f4a541d2c03bb052fde3c` (canon blob 3120f04c1b78482004b8366d71693699e4e6ed1a). All other procedure content carried unchanged.
+- v1.6-D2 (MC-30): depth-smoke attestation published alongside (lane-evidence/security-reviewer/depth-smoke-attestation-2026-12-19.md) — full 9-driver sequence exercised non-binding against warm infrastructure, depth attained per suite machine-recorded, defect inventory consolidated into this same repair batch.
+- v1.6-D3 (depth-smoke enumeration): PRIVATE_STORAGE_ROOT arrangement added — G11's download-surface quarantine probe requires it set consistently in server spawn env AND driver ambient env, outside the repository (driver hard-refuses otherwise; server default .storage/documents is in-repo). Arrangement: exported in Phase 0b ambient env at a path inside the host output root, passed to the launcher via --set-env. Zero machinery change — environment configuration only.
+- v1.5 history carried verbatim below.
+**v1.5 status (carried):** v1.5 — absorbs CTO run-2-void RC-E1/RC-E2 adjudication (run2-void-rc-e1-e2-adjudication-2026-12-19) as versioned delta, never silent edit. Voided run-2-void-1 (2026-12-19T19:09Z) disclosed in the certification record — driver precondition stop, zero product measurement, evidence preserved.
 - v1.5-D1 (RC-E1 repair): declared overlay extends to SIX files — harness2.mjs patched certified-unit-aware per the adjudicated strengthened shape: driver gate consumes the journal hash-chained declaredOverlayManifest (never env-var), membership exact-set comparison under full untracked enumeration (porcelain -uall — hostile-directory collapse impossible), per-file sha256 verification of every member byte-exact, scratch-class exclusion matching BC-R1 oracle semantics exactly, fail-closed on absent/malformed journal or manifest. Evidence labeling per arman PR-1: env.treeState stays LITERAL in every driver record (never claims clean under composition); facts.certifiedUnitOverlay carries the full oracle result machine-distinguishably. Diff isolation: changes confined to the cleanliness precondition evaluation + its evidence labeling — zero product-probe/mutation/canary/migration-verification changes. Patch base: canon harness2 bytes (0e2acba8 — post-pin timestamp instrumentation retained; patching pin bytes would fork the machinery backwards). Functional verification pre-commit: positive path hash-verified all declared members exact against the real voided-run journal; extra-detection/malformed/absent-manifest paths all fail-closed — machine-tested, transcript in run2-operator harness2-patch evidence.
 - v1.5-D2 (RC-E2 repair): Phase 3 adds `npm run attest:request-server-env` with REQUEST_ENV_ATTESTATION_OUTPUT + REQUEST_ENV_ATTESTATION_DIR pointed OUTSIDE the checkout — driver precondition satisfied with zero residue impact, zero machinery change. In-checkout production would itself violate the BC-R1 residue oracle; the out-checkout arrangement is the only consistent shape.
 - v1.5-D3 (PR-7 honest note): harness2.mjs hash-verifies its own bytes as an overlay member — sound at measurement time; mutation mid-driver-execution is outside the measurement window per BC-R5 scoping (at-start + post-exec binding, not continuous). Post-execution re-verification closes the window at journal-write time.
@@ -79,6 +84,10 @@ export UAT_CONTROLLER_EMAIL=synthetic.controller@example.invalid
 export UAT_OWNER_PW=$SEED_OWNER_PASSWORD
 export UAT_CONTRACTOR_PW=$SEED_CONTRACTOR_PASSWORD
 export UAT_CONTROLLER_PW=<synthetic-dev-only>   # arranged post-seed per OC-1 canon closure — NEVER assume seed provides it
+# G11 download-surface probe arrangement (v1.6-D3): consistent storage root, outside the checkout,
+# server spawn env AND driver ambient must match exactly:
+export PRIVATE_STORAGE_ROOT=<host-output-root>/private-storage
+mkdir -p "$PRIVATE_STORAGE_ROOT"
 ```
 
 ## Phase 1 — exact-pin checkout verification + pin-purity (pre-journal, transcript evidence)
@@ -130,7 +139,7 @@ nothing else. Declared explicitly, hash-pinned (sha256 machine-copied from canon
 
 | overlay path (relative to checkout root) | sha256 pin |
 |---|---|
-| lane-evidence/atlas/uat-execution/harness/harness2.mjs | a80e3034b08e2363b25f8d2fec52ee222084a0c8e22e8082bfc443cdf5ba7195 |
+| lane-evidence/atlas/uat-execution/harness/harness2.mjs | 1140549b07c34a5847991f5de0de1552487264f1cf1f4a541d2c03bb052fde3c |
 | lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs | cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c |
 | lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs | 496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161 |
 | lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs | bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75 |
@@ -144,7 +153,7 @@ hash-verified against the pin above fail-closed BEFORE the harness contract witn
 CANON_REF=origin/devin/phase11-ancillary-election-consent
 H=lane-evidence/atlas/uat-execution/harness
 declare -A OVERLAY=(
-  [$H/harness2.mjs]=a80e3034b08e2363b25f8d2fec52ee222084a0c8e22e8082bfc443cdf5ba7195
+  [$H/harness2.mjs]=1140549b07c34a5847991f5de0de1552487264f1cf1f4a541d2c03bb052fde3c
   [$H/freeze-journal.mjs]=cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c
   [$H/freeze-server-launcher.mjs]=496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161
   [$H/emit-environment-attestation.mjs]=bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75
@@ -316,6 +325,7 @@ node lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs \
   --set-env "DATABASE_URL_CONTRACTOR=$DATABASE_URL_CONTRACTOR" \
   --set-env "DATABASE_URL_MANAGEMENT=$DATABASE_URL_MANAGEMENT" \
   --set-env "AUTH_SECRET=$AUTH_SECRET" \
+  --set-env "PRIVATE_STORAGE_ROOT=$PRIVATE_STORAGE_ROOT" \
   --git "$UAT_GIT_BIN"
 # negative probes all-passed MUST print true; controlled absence by construction MUST print true
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
@@ -391,4 +401,4 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs verify --file 
 - ~~OC-2~~ CLOSED by v1.3 — branch-(c) declared-overlay machinery absorbed exactly per GO step 1.
 - ~~OC-3~~ CLOSED by v1.3 — createdb binary, exact command line recorded in Phase 2 comment and verbatim migration transcript.
 
-— security-reviewer, operator seat, session 159e9e18268245a3b8f6cdf579bb738e — v1.1 drafted 2026-12-19T11:00Z pre-decision; v1.3 authored 2026-12-19T18:40Z per RUN-2 GO step 1; v1.5 authored 2026-12-19T20:05Z per the RC-E1/E2 adjudication consolidated single-pass commission — submitted for arman adversarial review and CTO ratification. NOTE: harness2.mjs patched semantics mean drivers now consume the journal declaredOverlayManifest — journal init ordering (post-supplementation, pre-driver) is unchanged and mandatory.
+— security-reviewer, operator seat, session 159e9e18268245a3b8f6cdf579bb738e — v1.1 drafted 2026-12-19T11:00Z pre-decision; v1.3 authored 2026-12-19T18:40Z per RUN-2 GO step 1; v1.5 authored 2026-12-19T20:05Z per the RC-E1/E2 adjudication; v1.6 authored 2026-12-19T21:00Z per the void-2 adjudication + MC-30 — submitted for arman expedited consolidated review and CTO ratification. NOTE: harness2.mjs patched semantics mean drivers now consume the journal declaredOverlayManifest — journal init ordering (post-supplementation, pre-driver) is unchanged and mandatory.
