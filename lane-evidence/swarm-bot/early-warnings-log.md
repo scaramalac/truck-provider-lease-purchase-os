@@ -4068,3 +4068,10 @@
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-19T18:56:24.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-19T18:56:06.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T19:24:02.498Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-19T19:04:00.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-19T19:03:06.000Z; assignment: Independent wave verification; note stale heavy-green caveat

@@ -1,15 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-19T19:18:10.102Z)
+# SWARM BOT early warnings — current (2026-12-19T19:24:02.498Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **3**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **3**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-19T18:56:47.000Z |
-| warning | noe | idle | 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pluto | idle | 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T18:20:18.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-19T18:56:24.000Z |
-| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-19T18:56:06.000Z |
-| critical | transport-primary | dead | 10h 38m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-19T19:04:00.000Z |
+| warning | noe | idle | 1h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pluto | idle | 1h 3m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T18:20:18.000Z |
+| critical | transport-primary | dead | 10h 44m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-19T19:03:06.000Z |
 
 ## Freeze-window warnings
 - **critical** 9e6149d landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair real sandbox adapter row dedup
