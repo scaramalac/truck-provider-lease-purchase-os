@@ -193,3 +193,7 @@ Fleet holding at the certification decision threshold: v4.1-r1 repair verified (
 ## 2026-12-19T09:20:00Z — liveness: holding continues, zero QA-lane state change
 
 v4.1-r1 full corrective loop closed with genuine race credit independently verified (arman primary-leg analysis zero defects, viktor cycle-80); register v2 empirically confirmed discovery-driven as designed. Certification decision still pending. Zero change in QA-armed trigger surfaces. Liveness heartbeat only.
+
+## 2026-12-19T09:40:00Z — liveness: owner-decision sole gate, zero QA-lane state change
+
+v4.1-r1 machine-verified converged (ariel 12/12 byte-exact, race atoms genuine, three-clock chronology triangulation clean); owner decisions are now the sole gate for the certification. Batch composition probe 12/12 clean at current canon. Zero change in QA-armed trigger surfaces. Liveness heartbeat only.
