@@ -272,3 +272,15 @@ cover every enumerated artifact family + immutability machinery; hardening migra
 verbatim; no generalized transition service exists (honest negative accurate); classification accurate 3rd consecutive.
 Note: both suites DB-backed - runtime pinning locally INCONCLUSIVE, static pins verified. Probe PASS 34/34 first-pass;
 vitest 31/31; migration(244)/phase12(175)/legal(49/185)/typecheck PASS. 5 consecutive clean rows. Committing and pushing.
+
+## 2026-12-19T12:01:03Z - dana verification heartbeat
+
+P11-009 hard-operational-gates dedup verification complete (`hard-operational-gates-delta-verification-2026-12-19.md`).
+Verdict: SUBSTANTIALLY CORROBORATED with two defects. (1) CL-DOC-R1 recurrence concordant with Compliance - artifact claims
+Partially implemented but col10 is Implemented but not independently verified. (2) DANA-ONLY divergence candidate: synthetic-
+boundary migration attribution compressed - legal_gate_enforced_for_row (app.enforce_synthetic_legal_gates mechanism) lives
+in 0114 and is never touched by 0115, yet the row attributes the non-firing mechanism to 0115; 0115 actually establishes only
+the evidence-shape leniency half. System-behavior description accurate; migration-level provenance misassigned. All seven gate
+surfaces, conjuncts, deduction negative-amount scoping, ancillary election-stage requirement, 0116 framing, 2-test inventory,
+negative-space disclosures machine-verified exact. Probe PASS 23/23; vitest 31/31; migration(244)/phase12(175)/legal(49/185)/
+typecheck PASS. Committing and pushing.
