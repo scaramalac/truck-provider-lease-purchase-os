@@ -1,0 +1,65 @@
+{
+ "schema": "freeze-execution-journal/2",
+ "pin": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "dbName": "vpk",
+ "runUuid": "12345678-1234-1234-1234-123456789abc",
+ "createdAt": "2026-12-19T05:22:56.069Z",
+ "syntheticDevelopmentEvidenceOnly": true,
+ "entries": [
+  {
+   "seq": 1,
+   "key": "checkoutCleanAtStart",
+   "value": false,
+   "recordedAt": "2026-12-19T05:22:56.223Z",
+   "prevEntryHash": "50ae74c4ff7735d506f7868ef231e4e7494717693783e16b5a7ea62bea127940",
+   "witness": {
+    "type": "machine",
+    "kind": "checkout-clean",
+    "command": "git status --porcelain --untracked-files=all (explicit measurement env) + exact dotenv-loadable absence enumeration + pin-bound HEAD + whitelist-bounded residue",
+    "observed": {
+     "dirtyFileCount": 8,
+     "headSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+     "dirtyFiles": [
+      " M lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md",
+      " M lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs",
+      " M lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs",
+      " M lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs",
+      "?? lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs",
+      "?? lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs",
+      "?? lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs",
+      "?? lane-evidence/atlas/uat-execution/harness/positive-controls-server-launcher.mjs"
+     ],
+     "headBindsToPin": true,
+     "journalPin": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+     "dotenvLoadableResidue": [],
+     "ignoredResidueInventoryCount": 19206,
+     "nonWhitelistedResidueCount": 2,
+     "nonWhitelistedResidue": [
+      ".env.operations",
+      "deploy/scripts/__pycache__/pg_exec.cpython-312.pyc"
+     ],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "/home/ubuntu/vpk-transport/vpk-repo/.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "/opt/.devin/package/custom_binaries:/home/ubuntu/.local/bin:/opt/.devin/package/custom_binaries:/home/ubuntu/.local/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/ubuntu/.cargo/bin:/home/ubuntu/.pyenv/shims:/home/ubuntu/.pyenv/bin:/home/ubuntu/.nvm/versions/node/v24.22.3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "/usr/bin/git",
+      "sha256": "d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"
+     }
+    }
+   },
+   "entryHash": "15acd165fbee05cd5a267538c2f116634be85f1810939957ddae06df059a5cbf"
+  }
+ ]
+}
