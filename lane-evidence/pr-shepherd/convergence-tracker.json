@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T05:03:32Z",
+  "generatedAt": "2026-12-19T05:27:51Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "1da83a2afe32d7a69f647465bec58f2c75a23e92",
+    "originIntegration": "804f9d76d7e8909843ddb17b1fb0c8ce1c1369c5",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-19T05:03:32Z",
+      "generatedAt": "2026-12-19T05:27:51Z",
       "allNineObservedOpen": true,
       "states": {
-        "105": "OPEN",
-        "136": "OPEN",
         "132": "OPEN",
-        "77": "OPEN",
-        "114": "OPEN",
+        "136": "OPEN",
         "72": "OPEN",
-        "42": "OPEN",
+        "105": "OPEN",
+        "77": "OPEN",
         "55": "OPEN",
+        "114": "OPEN",
+        "42": "OPEN",
         "44": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Run-2 invocation DRY-RUN GREEN on ratified bytes (security-reviewer); FB-F1/FB-F2 closures correct by construction. CTO edee5c26: probe-pack successor assigned to viktor with incremental publication mandate + fallback chain. Operator ready/holding. No direct close authorization yet; #114 still requires Security concurrence."
+      "note": "CTO VPK execution authorized with explicit ratified-pin override (b43a3c92); probe-file canonical-LF identity adjudicated, CRLF skew defect-of-record with corrected binding published (61176b75). Transport-primary artifacts verified 27/27 hash-binding T1/T2 compliant. No direct close authorization yet; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {

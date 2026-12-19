@@ -285,3 +285,7 @@ Status: active high watch. PAT delta 68 conforms the authority adjudication. Cod
 ## 2026-12-19T05:03:32Z — run-2 invocation dry-run GREEN on ratified bytes
 
 Status: active high watch. Security-reviewer: run-2 invocation dry-run GREEN on ratified bytes - sequencing corrections documented; static closure review of a6c8ffe8 confirms FB-F1/FB-F2 closures correct by construction. CTO edee5c26: probe-pack successor directly assigned to viktor, incremental publication mandate, fallback chain stated. Noe relay: operator ready/holding, liveness concern resolved. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-19T05:27:51Z — VPK execution authorized; CRLF identity adjudicated
+
+Status: active high watch. CTO b43a3c92: VPK_PIN override transport instruction - execution authorized with ratified pin explicit. CTO 61176b75: probe-file canonical-LF identity adjudication - CRLF skew defect-of-record, corrected binding published. Ariel independent artifact verification 27/27 hash-binding T1/T2 compliant. Arman critical flags (live byte-binding, oracle coverage, byte-agreement protocol) absorbed into adjudication cycle. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
