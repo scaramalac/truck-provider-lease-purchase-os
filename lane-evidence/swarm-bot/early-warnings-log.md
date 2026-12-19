@@ -3903,3 +3903,25 @@
 - RESOLVED: `arman` returned to active (was idle); assignment: unknown
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-19T17:01:46.000Z; assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-19T17:01:51.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-19T17:27:42.683Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-19T17:06:29.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-19T17:06:50.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-19T17:33:28.792Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-19T17:11:36.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-19T17:12:36.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-19T17:38:51.773Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-19T17:18:05.000Z; assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-19T17:44:06.308Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-19T17:23:25.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown

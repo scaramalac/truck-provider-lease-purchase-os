@@ -303,3 +303,7 @@ Execution sequence quiet and conforming — v1.3 procedure in authorship, arman 
 ## 2026-12-19T17:25:00Z — liveness: execution sequence conforming, QA dormant
 
 Execution sequence conforming with correct ordering holding; v1.3 authorship latency under observation. Zero QA-role items. Liveness heartbeat only.
+
+## 2026-12-19T17:50:00Z — liveness: dead-operator contingency pre-registered, QA dormant
+
+Dead-operator contingency pre-registered for the run-2 operator seat (transfer doctrine + joint-counter-ratification gate + MC-29 activation preflight) — the same lane-failure resilience pattern that carried the corroborating transport now pre-armed for the operator seat itself. G0 merge-train planning inputs accumulating (migration replay verification chain ground truth — adjacent to QA's batch-item-5 domain but correctly owned by code-health/integration-lead; QA monitors passively). Zero QA-role items. Liveness heartbeat only.
