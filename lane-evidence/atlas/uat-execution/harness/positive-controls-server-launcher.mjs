@@ -56,7 +56,13 @@ control('LA-C2', 'SL-G5: launcher refuses relative --git path — ambient-resolu
 });
 
 control('LA-C3', 'launcher refuses nonexistent --git executable', () => {
-  const r = run([...baseArgs('c3.json').slice(0, -1), 'C:\\nonexistent\\git.exe']);
+  // ORACLE-PORTABILITY-REPAIR (CTO R1 2026-12-19): the nonexistent-path oracle input
+  // must be ABSOLUTE on the measuring platform — the win32 spelling is not absolute
+  // on posix, where the launcher would refuse on relative-path basis instead of the
+  // asserted nonexistent-path basis. posix equivalent primitive: absolute nonexistent
+  // path. Asserted property identical: refusal with does-not-exist basis, rc nonzero.
+  const nonexistentGit = process.platform === 'win32' ? 'C:\\nonexistent\\git.exe' : '/nonexistent-atlas-oracle-path/git';
+  const r = run([...baseArgs('c3.json').slice(0, -1), nonexistentGit]);
   assert(r.status !== 0, 'nonexistent git executable accepted');
   assert(/does not exist/.test(r.stderr), `unexpected refusal basis: ${r.stderr.slice(0, 160)}`);
 });

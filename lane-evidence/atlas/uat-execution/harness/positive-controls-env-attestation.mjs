@@ -299,13 +299,40 @@ control('EA-C21', 'residual-4: exact-owner GREEN positive — real next server, 
   const spawnedAt = new Date().toISOString();
   try {
     // await socket ownership by the spawned pid exactly
+    // ORACLE-PORTABILITY-REPAIR (CTO R1 2026-12-19): measurement platform-branched —
+    // win32 keeps powershell Get-NetTCPConnection/Invoke-WebRequest; posix uses the
+    // pinned ss binary with ss-native arguments and node-native HTTP fetch. The
+    // asserted properties are IDENTICAL on both platforms: exact-pid socket ownership
+    // of the listening tuple, readiness status exactly 200.
+    function socketOwnedExactlyByPid() {
+      if (process.platform === 'win32') {
+        const check = spawnSync(PSEXE, ['-NoProfile', '-Command', `(Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalAddress -eq '127.0.0.1' }).OwningProcess`], { encoding: 'utf8', timeout: 10000 });
+        return (check.stdout || '').trim() === String(pid);
+      }
+      const check = spawnSync(PSEXE, ['-tlnpH', `sport = :${port}`], { encoding: 'utf8', timeout: 10000 });
+      if (check.status !== 0 && !(check.stdout || '').trim()) return false;
+      const pids = new Set();
+      for (const line of (check.stdout || '').split('\n')) {
+        const fields = line.trim().split(/\s+/);
+        if (fields.length < 4) continue;
+        const local = fields[3];
+        if (local !== `127.0.0.1:${port}`) continue;
+        for (const m of line.matchAll(/pid=(\d+)/g)) pids.add(m[1]);
+        if (!/pid=\d+/.test(line)) return false; // pid-less exact-tuple row — unmeasurable, not owned
+      }
+      return pids.size === 1 && pids.has(String(pid));
+    }
+    function readinessIs200() {
+      if (process.platform === 'win32') {
+        const probe = spawnSync(PSEXE, ['-NoProfile', '-Command', `(Invoke-WebRequest -UseBasicParsing -Uri http://127.0.0.1:${port}/login -TimeoutSec 5).StatusCode`], { encoding: 'utf8', timeout: 10000 });
+        return (probe.stdout || '').trim() === '200';
+      }
+      const probe = spawnSync(process.execPath, ['-e', 'fetch(process.argv[1],{signal:AbortSignal.timeout(5000)}).then(r=>console.log(r.status)).catch(()=>console.log("err"))', `http://127.0.0.1:${port}/login`], { encoding: 'utf8', timeout: 10000 });
+      return (probe.stdout || '').trim() === '200';
+    }
     let ready = false;
     for (let i = 0; i < 120; i++) {
-      const check = spawnSync(PSEXE, ['-NoProfile', '-Command', `(Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalAddress -eq '127.0.0.1' }).OwningProcess`], { encoding: 'utf8', timeout: 10000 });
-      if ((check.stdout || '').trim() === String(pid)) {
-        const probe = spawnSync(PSEXE, ['-NoProfile', '-Command', `(Invoke-WebRequest -UseBasicParsing -Uri http://127.0.0.1:${port}/login -TimeoutSec 5).StatusCode`], { encoding: 'utf8', timeout: 10000 });
-        if ((probe.stdout || '').trim() === '200') { ready = true; break; }
-      }
+      if (socketOwnedExactlyByPid() && readinessIs200()) { ready = true; break; }
       spawnSync(process.execPath, ['-e', 'setTimeout(()=>{},500)'], { timeout: 5000 });
     }
     assert(ready, `control server pid ${pid} never reached socket-owned readiness on ${port}`);
