@@ -321,3 +321,9 @@ Major motion absorbed: (1) operator seat RESTORED via owner wake (preferred path
 ## 2026-12-19T18:55:00Z — liveness: RUN-2 executing under ratified v1.4
 
 RUN-2 executing under v1.4 (V13-F1 repaired, both findings CONFORM); dedup queue exhausted milestone machine-confirmed. Zero QA-role items. Reduced-cadence liveness per burn directive.
+
+## 2026-12-19T19:15:00Z — canon absorbed: run-2 VOID at first driver — fail-closed doctrine performing exactly as designed
+
+Run-2 voided at first driver: pin-tree driver preconditions structurally incompatible with branch-(c) certified unit (RC-E1 machinery-shaped, RC-E2 procedure-only — security-reviewer escalated with complete enumeration for single-pass repair rather than improvising). CTO adjudicated: harness2 certified-unit-aware patch commissioned, v1.5 consolidated repair, fresh re-execution ordered.
+
+QA records: this is the fail-closed doctrine performing exactly as designed at the most consequential moment — a contradicting fact voided the run, the operator escalated instead of adapting in-seat, the void is canonized rather than hidden, and the repair is single-pass consolidated rather than piecemeal. The branch-(c) certified-unit semantics (pin tree + declared overlay) genuinely changed what the drivers must tolerate; the incompatibility surfacing immediately at first driver rather than deep in execution is the preconditions doing their job. Zero evidentiary damage — the void run certifies nothing and nothing was claimed of it. Zero QA-role items. Reduced-cadence witness per burn directive.
