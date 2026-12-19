@@ -3934,3 +3934,14 @@
 - WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-19T17:26:22.000Z; assignment: unknown
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-19T17:28:10.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-19T17:28:19.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T17:54:48.152Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-19T17:34:28.000Z; assignment: unknown
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-19T17:33:47.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-19T17:32:42.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-19T17:33:16.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
