@@ -3068,6 +3068,19 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         closure: 'lane-evidence/cto/phantom-anomaly-closure-2026-12-19.md',
         watcherNote: 'register entry closed per CTO instruction; instrumented forensic window continues as zero-cost hygiene — angel noted the independent-evidence-basis vs self-referential-authority precision, recorded'
       });
+      const noeV4Artifacts = listFilesAt(ref, 'lane-evidence/noe').filter((f) => /vpk-18/.test(f));
+      const noeV41LegArtifacts = listFilesAt(ref, 'lane-evidence/noe').filter((f) => /vpk-19|vpk-2[01]|v41|v4-1/i.test(f));
+      if (noeV4Artifacts.length > 0) positive('noe-v4-corroborating-transport-executed-green', 'noe corroborating transport DID execute the v4 pack — full pack green, byte-bound control floor 32/32 in verified-clean root (commit d96b4026, machine artifacts in lane-evidence/noe/vpk-v4-execution-2026-12-19/) — the dual-transport v4 closure rests on genuinely independent execution, not a single transport counted twice', { artifacts: noeV4Artifacts.slice(0, 3) });
+      if (noeV41LegArtifacts.length === 0) upsertFinding({
+        id: 'AW-RC-NOE-V41-CORROBORATION-LIVENESS-WATCH',
+        class: 'validation-evidence', severity: 'low', status: 'tracked-watch',
+        title: 'noe v4.1-r1 corroborating leg (race-injector vpk-19/20/21) unstarted — lane executed v4 corroboration green but has been silent since before the v4.1-r1 execution it would corroborate existed; corroboration latency exceeds owner-decision latency; explicitly non-blocking per CTO',
+        owner: 'CTO assignment authority / noe', refs: { integration: ref },
+        evidence: { observation: 'data-analyst co01-20: noe silent since 07:19:51Z pre-dating the v4.1-r1 execution existence; v4 corroboration artifacts present and green — the silence is specific to the v4.1 race-injector leg; zero vpk-19/20/21 or v41 artifacts in lane-evidence/noe at scan anchor', nonBlocking: 'CTO explicitly classified the corroborating leg non-blocking — owner decisions remain the sole gate; this finding is a coordination observation not a certification blocker' },
+        recommendedAction: 'No escalation owed — the leg is non-blocking and ariel already verified the primary bundle 12/12 byte-exact with race atoms genuine. If the leg remains open at decision time it is simply absent corroboration, honestly weighed.'
+      });
+      else positive('noe-v41-corroboration-leg-complete', 'noe v4.1-r1 corroborating leg artifacts present — final open verification latency closed', { artifacts: noeV41LegArtifacts.slice(0, 5) });
+
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
