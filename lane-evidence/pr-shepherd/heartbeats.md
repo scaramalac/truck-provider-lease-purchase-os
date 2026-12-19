@@ -317,3 +317,7 @@ Status: active high watch. Angel decision-package verification: limitations exem
 ## 2026-12-19T08:37:13Z — decision input complete; v4.1 hardened pre-execution
 
 Status: active high watch. PAT delta 78: decision input complete, v4.1 oracle-inversion caught pre-execution, register oversize flagged. Anomaly-watcher register v2 structural repair: content-addressed evidence objects 662KB->225KB. Viktor cycle 79: V41 repairs authored and validated - oracle inversion, durability, env scrub, watchdog per arman review. QA quiet absorption: certification decision executable. Management decision remains sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-19T09:00:33Z — v4.1-r1 executed green with genuine race credit
+
+Status: active high watch. vpk v4.1-r1 primary execution: atomic race genuinely exercised, all probes green. Alva verification: V41-F1/F2/O1 closed in canon bytes, race genuinely exercised. Arman: no defect reproduced, non-objection. PAT delta 79: full corrective loop with genuine race credit, register v2 repair verified. No new CTO canon this cycle. Management decision remains sole gate. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
