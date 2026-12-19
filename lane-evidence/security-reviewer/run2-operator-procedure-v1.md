@@ -1,6 +1,6 @@
-# RUN-2 OPERATOR PROCEDURE v1.1 — binding RC execution at pin 4d5fb191 (Linux)
+# RUN-2 OPERATOR PROCEDURE v1.2 — binding RC execution at pin 4d5fb191 (Linux)
 
-**Status:** drafted per CTO direction (run2-operator-procedure-adjudication-2026-12-19 §3) — promotion to versioned operator procedure. Canonizes the validated dry-run shape (security-reviewer/run2-invocation-dryrun-2026-12-19) plus the full binding semantics of the superseded Windows-era checklist, Linux form. **v1.1**: absorbs OC-1 ratification (cto oc1-controller-password-arrangement-ratification-2026-12-19) verbatim — OC-1 CLOSED. **Pending final ratification**: the management certification-path decision may add requirements (supplementation-branch overlay verification etc.) — this document absorbs them at ratification time as a v1.1 delta, never silent edit.
+**Status:** drafted per CTO direction (run2-operator-procedure-adjudication-2026-12-19 §3) — promotion to versioned operator procedure. Canonizes the validated dry-run shape (security-reviewer/run2-invocation-dryrun-2026-12-19) plus the full binding semantics of the superseded Windows-era checklist, Linux form. **v1.2**: Phase 2b machinery-corrected — journal `fixture-arrangement` witness kind does not exist in frozen canon bytes (verified zero fixture support in cfcd6b37); conforming implementation is `fact` operator-annotation + `mark` timestamp ordering, effectiveness proof remains G11 login. Canon-nuance flagged in sr-oc1-machinery-note-2026-12-19. v1.1: absorbs OC-1 ratification — OC-1 CLOSED. **Pending final ratification**: the management certification-path decision may add requirements (supplementation-branch overlay verification etc.) — this document absorbs them at ratification time as a v1.1 delta, never silent edit.
 
 **Pin:** `4d5fb191232258b5ee9a7cea54bb2a2f4ef45810` (tree `44b340e59e16953c88a8c7ae01603b7ad1d71e33`). The decertified pin `7f33a19f` must never appear in any command.
 
@@ -101,33 +101,37 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
 ```
 
 
-## Phase 2b — controller-password fixture arrangement (ratified canon, mandatory shape)
+## Phase 2b — controller-password fixture arrangement (ratified canon, machinery-exact)
 
-Post-seed, pre-driver — machine-witnessed ordering mandatory:
+Post-seed, pre-driver. Implementation note: the frozen journal canon has no fixture-arrangement witness kind — the conforming recording shape is `fact` operator-annotation (honest type: the arrangement IS an operator action, corroborated downstream by the G11 login effectiveness proof) plus `mark` timestamp ordering. Canon nuance flagged to CTO in sr-oc1-machinery-note-2026-12-19 — if a witness-kind repair is canonized before run start, it supersedes this shape.
 
 ```bash
-# bcrypt hash computed IN-PROCESS, reading the synthetic password from scrubbed env —
-# never on a command line, never in shell history, never in the journal:
-node -e '
-  const bcrypt = require("bcryptjs");
+# bcrypt hash computed IN-PROCESS, password read from scrubbed env, update via pg driver
+# parameterized (zero SQL quoting surface) — plaintext never on a command line, never in
+# shell history, never in the journal:
+node --input-type=module -e '
+  import bcrypt from "bcryptjs";
+  import pg from "pg";
   const pw = process.env.UAT_CONTROLLER_PW;
   if (!pw) { console.error("UAT_CONTROLLER_PW unset"); process.exit(2); }
+  const url = "postgres://postgres:" + encodeURIComponent(process.env.PGPASSWORD) + "@127.0.0.1:54329/" + process.env.UAT_DB_NAME;
+  const client = new pg.Client(url);
+  await client.connect();
   const hash = bcrypt.hashSync(pw, 12);
-  const { execFileSync } = require("child_process");
-  execFileSync(process.env.UAT_PSQL_BIN, ["-h","127.0.0.1","-p","54329","-U","postgres","-d",process.env.UAT_DB_NAME,"-At","-c",
-    "update users set password_hash=$x$" + hash.replace(/\$/g,"$$") + "$x$ where email=''"synthetic.controller@example.invalid"''"
-  ], { env: { ...process.env, PGPASSWORD: process.env.PGPASSWORD }, stdio: "inherit" });
-  console.log("arrangement executed — hash prefix:", hash.slice(0,10));
+  const res = await client.query("update users set password_hash=$1 where email=$2", [hash, "synthetic.controller@example.invalid"]);
+  console.log("arrangement executed — rows:", res.rowCount, "hash-prefix:", hash.slice(0, 10));
+  if (res.rowCount !== 1) { console.error("rowCount != 1 — arrangement ambiguous, run stops"); process.exit(2); }
+  await client.end();
 '
-# NOTE: exact dollar-quoting verified at execution time against psql — the witness records method, never plaintext.
-# mandatory journal witness with exact ordering (post-seedFinished, pre-driver):
-node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
-  --file scratch/freeze-journal.json --kind fixture-arrangement \
-  --label "fixture.controller-password-arrangement — direct-sql-not-application-behavior" \
-  --fact "target-email=synthetic.controller@example.invalid" --fact "db=$UAT_DB_NAME" --fact "hash-cost=12"
-# effectiveness proof: G11's browser login IS the verification — login failure stops the run, no improvisation.
+# journal recording — exact timestamp ordering (post-seedFinished, pre-driver):
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact \
+  --file scratch/freeze-journal.json --key fixtureControllerPasswordArrangement \
+  --value '{"label":"fixture.controller-password-arrangement — direct-sql-not-application-behavior","targetEmail":"synthetic.controller@example.invalid","hashCost":12,"method":"in-process-bcrypt-pg-parameterized-superuser-channel","rowCount":1}'
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark \
+  --file scratch/freeze-journal.json --key fixtureArrangementCompleted
+# effectiveness proof: G11 browser login IS the verification — failure stops the run, zero improvisation.
 # disclosure: arrangement appears in the final certification evidence inventory with its label — no silent fixtures.
-# scope: controller user only, run-2 only — not a general license for direct-sql credential manipulation.
+# scope: controller user only, run-2 only — not a general license.
 ```
 
 ## Phase 3 — build + launcher-mediated serve + attestation
