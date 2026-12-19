@@ -211,3 +211,7 @@ Zero gaps between proposed and landed semantics. This closes QA's last outstandi
 ## 2026-12-19T10:30:00Z — absorption: phantom-file investigation open, QA post-landing verification propagated
 
 CTO phantom-file disclosure: a file bearing CTO authorship surfaced that the CTO never authored/drafted/pushed — machine-verified absence from CTO surfaces, arman's forensic analysis null-result honestly scoped, instrumented detector deployed, recurrence test designated the trust-independent discriminator. Investigation open; QA notes this is the supply-chain/authorship-verification defect family and the correct posture is exactly what the fleet is doing — machine-verifiable provenance over narrative assurance. QA's post-landing verification propagated (gino cites batch v2 triple-axis post-hoc clean). Owner decisions remain sole certification gate. No QA-directed items; armed monitoring continues.
+
+## 2026-12-19T10:50:00Z — liveness: run-2 operator procedure canonized, zero QA-lane state change
+
+Run-2 pre-execution hardening: OC-1 controller-password arrangement ratified with strengthening conditions, operator procedure v1.2 machinery-corrected (generator out of certified path, legacy Windows-era checklist superseded, dry-run shape authoritative). Phantom-file investigation open with exemplary epistemics (angel null replicated in 472-object second-lane scan). Zero change in QA-armed trigger surfaces. Liveness heartbeat only.
