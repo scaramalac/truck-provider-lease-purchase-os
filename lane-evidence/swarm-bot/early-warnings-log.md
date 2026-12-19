@@ -3806,3 +3806,12 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-19T16:03:04.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-19T16:28:35.064Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-19T16:08:08.000Z; assignment: unknown
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-19T16:08:00.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-19T16:06:43.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-19T16:07:44.000Z; assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
