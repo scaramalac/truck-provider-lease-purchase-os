@@ -1,0 +1,296 @@
+{
+  "schema": "arman-vpk-semantic-projection/v1",
+  "sourceBundle": "vpk-execution-2026-12-19",
+  "generatedAt": "2026-12-19T05:32:35.903Z",
+  "comparisonPolicy": {
+    "exact": [
+      "probeFileSha256",
+      "vpkRepoHead",
+      "exitCode",
+      "stderrEmpty",
+      "platformClass",
+      "nodeMajor",
+      "envShape",
+      "stdoutProjection"
+    ],
+    "excludedBecauseHostOrTimeDependent": [
+      "wall-clock-ms",
+      "start-utc",
+      "end-utc",
+      "host-dependent executable sha256 values",
+      "pids",
+      "ephemeral paths",
+      "server start timestamps",
+      "readiness measurement timestamps"
+    ],
+    "note": "Assertion labels are compared exactly through stable prefixes. Dynamic measurement tails remain analyst evidence but are not cross-transport equality atoms."
+  },
+  "probes": {
+    "vpk-01-byte-identity": {
+      "probeFileSha256": "dacc998ea04c5c57d4b41af11c2cc3c2b3101bb61fc35a93448c3ac8953039b8",
+      "vpkRepoHead": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "exitCode": 1,
+      "stderrEmpty": true,
+      "platformClass": "Linux/x86_64",
+      "nodeMajor": "24",
+      "envShape": {
+        "VPK_GETCONF": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_GIT": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_PIN": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+        "VPK_PORT": "41100",
+        "VPK_REPO": "<ABSOLUTE_REPO_PATH>",
+        "VPK_SS": "<ABSOLUTE_EXECUTABLE_PATH>"
+      },
+      "stdoutProjection": [
+        "PASS bytesUnderTest emit-environment-attestation.mjs",
+        "PASS canonical-LF emit-environment-attestation.mjs",
+        "PASS bytesUnderTest freeze-server-launcher.mjs",
+        "PASS canonical-LF freeze-server-launcher.mjs",
+        "PASS bytesUnderTest freeze-journal.mjs",
+        "PASS canonical-LF freeze-journal.mjs",
+        "PASS bytesUnderTest binding-run-operator-checklist.md",
+        "PASS canonical-LF binding-run-operator-checklist.md",
+        "PASS bytesUnderTest positive-controls-journal-producer.mjs",
+        "PASS canonical-LF positive-controls-journal-producer.mjs",
+        "PASS bytesUnderTest positive-controls-server-launcher.mjs",
+        "PASS canonical-LF positive-controls-server-launcher.mjs",
+        "PASS bytesUnderTest positive-controls-env-attestation.mjs",
+        "PASS canonical-LF positive-controls-env-attestation.mjs",
+        "PASS bytesUnderTest produce-freeze-members.mjs",
+        "PASS canonical-LF produce-freeze-members.mjs",
+        "FAIL probeFile RUNBOOK.md",
+        "FAIL probeFile vpk-01-byte-identity.mjs",
+        "FAIL probeFile vpk-02-g1-git-env-negatives.mjs",
+        "FAIL probeFile vpk-03-g2-worktree-semantics.mjs",
+        "FAIL probeFile vpk-04-g3-dotenv-closure.mjs",
+        "FAIL probeFile vpk-05-g4-serverappenv.mjs",
+        "FAIL probeFile vpk-06-g5-static-semantics.mjs",
+        "FAIL probeFile vpk-07-controls.mjs",
+        "FAIL probeFile vpk-10-live-positive.mjs",
+        "FAIL probeFile vpk-11-live-refusals.mjs",
+        "VPK-01: 16 pass, 10 fail"
+      ]
+    },
+    "vpk-02-g1-git-env-negatives": {
+      "probeFileSha256": "dffeea438dbf7a2286bd09057f85b0cbdb2c7a73b4d55dc338c3e2368b042359",
+      "vpkRepoHead": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "exitCode": 0,
+      "stderrEmpty": true,
+      "platformClass": "Linux/x86_64",
+      "nodeMajor": "24",
+      "envShape": {
+        "VPK_GETCONF": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_GIT": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_PIN": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+        "VPK_PORT": "41100",
+        "VPK_REPO": "<ABSOLUTE_REPO_PATH>",
+        "VPK_SS": "<ABSOLUTE_EXECUTABLE_PATH>"
+      },
+      "stdoutProjection": [
+        "PASS G1-A GIT_CONFIG untracked-suppression cannot green-shape checkout-clean",
+        "PASS G1-B GIT_CONFIG autocrlf fabrication cannot falsify measured config",
+        "PASS G1-C inherited GIT_DIR cannot redirect measurement to foreign repo",
+        "PASS G1-D missing explicit git executable refuses",
+        "VPK-02: 4 pass, 0 fail"
+      ]
+    },
+    "vpk-03-g2-worktree-semantics": {
+      "probeFileSha256": "b7aaa130f948ad6cf5a79a42b4d9b56151b8a2a98e8d3b884d3e461067104273",
+      "vpkRepoHead": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "exitCode": 0,
+      "stderrEmpty": true,
+      "platformClass": "Linux/x86_64",
+      "nodeMajor": "24",
+      "envShape": {
+        "VPK_GETCONF": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_GIT": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_PIN": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+        "VPK_PORT": "41100",
+        "VPK_REPO": "<ABSOLUTE_REPO_PATH>",
+        "VPK_SS": "<ABSOLUTE_EXECUTABLE_PATH>"
+      },
+      "stdoutProjection": [
+        "PASS G2-0 clean fixture witnesses checkoutCleanAtStart=true",
+        "PASS G2-1 visible untracked residue witnesses false",
+        "PASS G2-2 ignored non-whitelisted residue witnesses false",
+        "PASS G2-3 gitignored .env witnesses false via dotenv enumeration",
+        "PASS G2-4 HEAD/pin mismatch witnesses false",
+        "PASS G2-5 whitelisted node_modules residue does not false-positive",
+        "VPK-03: 6 pass, 0 fail"
+      ]
+    },
+    "vpk-04-g3-dotenv-closure": {
+      "probeFileSha256": "e60e6d20b8a1f0d018878085f4c0b675854392aa717d37e451c839d1ce6be7c7",
+      "vpkRepoHead": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "exitCode": 0,
+      "stderrEmpty": true,
+      "platformClass": "Linux/x86_64",
+      "nodeMajor": "24",
+      "envShape": {
+        "VPK_GETCONF": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_GIT": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_PIN": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+        "VPK_PORT": "41100",
+        "VPK_REPO": "<ABSOLUTE_REPO_PATH>",
+        "VPK_SS": "<ABSOLUTE_EXECUTABLE_PATH>"
+      },
+      "stdoutProjection": [
+        "PASS G3-test --set-env NODE_ENV=test refused at validation",
+        "PASS G3-development --set-env NODE_ENV=development refused at validation",
+        "PASS G3-production --set-env NODE_ENV=production refused at validation",
+        "INFO node_env --set-env accepted rc=2 (case-variant is a distinct key on posix; union dotenv gate is the compensating control",
+        "INFO Node_Env --set-env accepted rc=2 (case-variant is a distinct key on posix; union dotenv gate is the compensating control",
+        "PASS G3-union set contains .env",
+        "PASS G3-union set contains .env.local",
+        "PASS G3-union set contains .env.production",
+        "PASS G3-union set contains .env.production.local",
+        "PASS G3-union set contains .env.development",
+        "PASS G3-union set contains .env.development.local",
+        "PASS G3-union set contains .env.test",
+        "PASS G3-union set contains .env.test.local",
+        "PASS G3-.env.example NOT in loadable set (non-loadable example must not false-positive)",
+        "PASS G3-NODE_ENV=production constructed in spawnEnv",
+        "PASS G3-dotenv enumerated at least twice (early + pre-spawn)",
+        "VPK-04: 14 pass, 0 fail"
+      ]
+    },
+    "vpk-05-g4-serverappenv": {
+      "probeFileSha256": "ec5020e470843d7cc64c5627b2d8dd342c652a011ca8006b190f5b3c79397c9b",
+      "vpkRepoHead": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "exitCode": 0,
+      "stderrEmpty": true,
+      "platformClass": "Linux/x86_64",
+      "nodeMajor": "24",
+      "envShape": {
+        "VPK_GETCONF": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_GIT": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_PIN": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+        "VPK_PORT": "41100",
+        "VPK_REPO": "<ABSOLUTE_REPO_PATH>",
+        "VPK_SS": "<ABSOLUTE_EXECUTABLE_PATH>"
+      },
+      "stdoutProjection": [
+        "PASS G4-1 server-app-env refuses without --launcher-attestation",
+        "PASS G4-1b no machine fact recorded on refusal",
+        "PASS G4-2 wrong-class artifact refuses",
+        "PASS G4-3 pin-mismatched launcher artifact refuses",
+        "PASS G4-4 artifact without APP_ENV record refuses rather than shell fallback",
+        "PASS G4-5 hostile shell APP_ENV=production cannot override launcher-measured test",
+        "PASS G4-6 absent APP_ENV records absent-from-spawn-env honestly",
+        "VPK-05: 7 pass, 0 fail"
+      ]
+    },
+    "vpk-06-g5-static-semantics": {
+      "probeFileSha256": "9120d05e1851d9821dc6c3a1e68fa0ece26321152c387eeb393e349cfccbefb3",
+      "vpkRepoHead": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "exitCode": 0,
+      "stderrEmpty": true,
+      "platformClass": "Linux/x86_64",
+      "nodeMajor": "24",
+      "envShape": {
+        "VPK_GETCONF": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_GIT": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_PIN": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+        "VPK_PORT": "41100",
+        "VPK_REPO": "<ABSOLUTE_REPO_PATH>",
+        "VPK_SS": "<ABSOLUTE_EXECUTABLE_PATH>"
+      },
+      "stdoutProjection": [
+        "PASS G5-1 emitter labels /proc/environ as exec-time INITIAL environment",
+        "PASS G5-2 no liveRuntime overclaim strings in emitter",
+        "PASS G5-3 exe comparison canonicalizes both sides (realpathSync)",
+        "PASS G5-4 cwd comparison canonicalized",
+        "PASS G5-5 deleted-exe refused",
+        "PASS G5-6 cwd mutability disclosed in artifact",
+        "PASS G5-7 emitter verifies exec-time NODE_ENV=production",
+        "PASS G5-8 emitter exact-matches non-secret operational values",
+        "PASS G5-9 emitter constructs whitelist measurement env",
+        "PASS G5-9 launcher constructs whitelist measurement env",
+        "PASS G5-9 journal constructs whitelist measurement env",
+        "INFO emitter spawn sites without inline env",
+        "INFO launcher spawn sites without inline env",
+        "INFO journal spawn sites without inline env",
+        "VPK-06: 11 pass, 0 fail"
+      ]
+    },
+    "vpk-07-controls": {
+      "probeFileSha256": "a89635c97885991a14c57c1af9e2a718ecb97a4d5d8680d4b3596b39268caec2",
+      "vpkRepoHead": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "exitCode": 1,
+      "stderrEmpty": true,
+      "platformClass": "Linux/x86_64",
+      "nodeMajor": "24",
+      "envShape": {
+        "VPK_GETCONF": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_GIT": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_PIN": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+        "VPK_PORT": "41100",
+        "VPK_REPO": "<ABSOLUTE_REPO_PATH>",
+        "VPK_SS": "<ABSOLUTE_EXECUTABLE_PATH>"
+      },
+      "stdoutProjection": [
+        "PASS journal/producer: 46/46 controls pass (floor 46)",
+        "FAIL launcher: rc=1 7/8 controls pass floor=8 [nested:FAIL LA-C3]",
+        "FAIL emitter: rc=1 31/32 controls pass floor=32 [nested:FAIL EA-C21]",
+        "VPK-07: 1/3 suites green"
+      ]
+    },
+    "vpk-10-live-positive": {
+      "probeFileSha256": "65c8d44f921480c9b9a94e0def10ebfe60acbeaef41c5ba404e7de941b2ff51e",
+      "vpkRepoHead": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "exitCode": 0,
+      "stderrEmpty": true,
+      "platformClass": "Linux/x86_64",
+      "nodeMajor": "24",
+      "envShape": {
+        "VPK_GETCONF": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_GIT": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_PIN": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+        "VPK_PORT": "41100",
+        "VPK_REPO": "<ABSOLUTE_REPO_PATH>",
+        "VPK_SS": "<ABSOLUTE_EXECUTABLE_PATH>"
+      },
+      "stdoutProjection": [
+        "PASS L10-0 VPK_REPO HEAD equals pin",
+        "PASS L10-1 launcher emits rc=0 with real server [readiness=500]",
+        "PASS L10-2 artifact records nonSecretOperationalParameters.APP_ENV=test",
+        "PASS L10-3 controlledAbsenceByConstruction true",
+        "PASS L10-4 negativeStartupProbes all passed",
+        "PASS L10-5 toolProvenance carries git (+ getconf on posix)",
+        "PASS L10-6 emitter emits rc=0 on genuine server [readiness=500]",
+        "PASS L10-7 emitted artifact records exactPidEquality / socket ownership",
+        "PASS L10-8 posix: exec-env corroboration fields present (NODE_ENV production + non-secret match)",
+        "PASS L10-9 posix: toolProvenance.getconf CLK_TCK measured",
+        "VPK-10: 10 pass, 0 fail",
+        "VPK-10 artifacts retained at <EPHEMERAL_ARTIFACT_DIR> for analyst inspection"
+      ]
+    },
+    "vpk-11-live-refusals": {
+      "probeFileSha256": "d0b33f1919c4334a9f56ec5c046d88e67f182bb608382c210ace7e18866076a6",
+      "vpkRepoHead": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+      "exitCode": 0,
+      "stderrEmpty": true,
+      "platformClass": "Linux/x86_64",
+      "nodeMajor": "24",
+      "envShape": {
+        "VPK_GETCONF": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_GIT": "<ABSOLUTE_EXECUTABLE_PATH>",
+        "VPK_PIN": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+        "VPK_PORT": "41100",
+        "VPK_REPO": "<ABSOLUTE_REPO_PATH>",
+        "VPK_SS": "<ABSOLUTE_EXECUTABLE_PATH>"
+      },
+      "stdoutProjection": [
+        "PASS L11-3 visible residue witnesses checkoutCleanAtStart=false",
+        "PASS L11-4a .env.test residue refuses launcher before spawn",
+        "PASS L11-4b .env.production.local residue refuses launcher",
+        "PASS L11-5 --set-env NODE_ENV=test refused live",
+        "PASS L11-6 GIT_DIR substitution measures intended repo HEAD",
+        "PASS L11-7 server-app-env without attestation refuses live",
+        "PASS L11-8 journal hash-chain verifies intact after witness append",
+        "VPK-11: 7 pass, 0 fail",
+        "VPK-11 artifacts retained at <EPHEMERAL_ARTIFACT_DIR>"
+      ]
+    }
+  }
+}
