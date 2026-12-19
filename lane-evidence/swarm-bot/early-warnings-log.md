@@ -3182,3 +3182,9 @@
 - CRITICAL: `noe` entered dead (was idle), age 2h, last activity 2026-12-19T07:19:51.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T08:58:30.000Z; assignment: V5 conformance review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-19T09:25:57.383Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-19T09:04:05.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-19T09:03:49.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-19T09:05:53.000Z; assignment: unknown
