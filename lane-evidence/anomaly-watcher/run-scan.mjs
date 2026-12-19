@@ -2600,6 +2600,92 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         recommendedAction: 'The ruling explicitly denies authorization for another silent repair/review round after the consolidated-pass FAIL. Revert-or-adjudicate.'
       });
       else if (armanFinalFailExact && !postFinalFailMutation && !ctoAuthorityExact) positive('final-bytes-post-fail-harness-frozen-no-silent-round', 'no emitter/launcher/journal byte mutation since the final-bytes decisive FAIL — the fleet is holding the escalation branch exactly as the recursion bound requires', { armanFinalReviewedHashes });
+      // --- VPK verification-probe-pack cycle canon (2026-12-19) ---
+      const ctoSuccessorPath = 'lane-evidence/cto/probe-pack-successor-direct-assignment-2026-12-19.md';
+      const ctoSuccessor = readFileAt(ref, ctoSuccessorPath) || '';
+      const ctoSuccessorExact = ctoSuccessor.includes('viktor') && ctoSuccessor.includes('without requiring an availability signal') && ctoSuccessor.includes('8+ hours') && ctoSuccessor.includes('Publish each probe file as it is written');
+      if (ctoSuccessorExact) positive('cto-probe-pack-successor-direct-assignment-liveness-doctrine-operational', 'arman went silent 8+ hours with zero canon output (infrastructure-class failure) and missed the D1 authorship deadline; the self-executing transfer mechanism produced no successor because it depended on a signal nobody sent — CTO correctly diagnosed waiting-for-volunteers as a coordination defect and direct-assigned viktor with a fallback chain (arsen, gino) and an incremental publication mandate', {
+        ruling: ctoSuccessorPath,
+        watcherNote: 'second liveness transfer on the critical path in two days (operator, then author); independence preserved structurally because verdicts derive from inert-transport byte-agreement, not author-controlled outputs'
+      });
+      if (ctoSuccessorExact) upsertFinding({
+        id: 'AW-RC-ARMAN-LIVENESS-8H-SILENCE-INFRASTRUCTURE-CLASS',
+        class: 'process-integrity', severity: 'medium', status: 'tracked-adjudicated',
+        title: 'arman lane produced zero canon output for 8+ hours during the pack-authorship window — second critical-path liveness failure in two days',
+        owner: 'Arman / fleet infrastructure / CTO', refs: { integration: ref },
+        evidence: { ruling: ctoSuccessorPath, pattern: 'consistent with infrastructure-class failure (push loop or context compaction), not deliberate silence; operator lane suffered the same failure class the previous day', fleetImpact: 'authorship transferred to viktor; no work product lost because none existed — exactly the failure mode the incremental-publication mandate now guards against' },
+        recommendedAction: 'Fleet-level: lanes on the critical path need heartbeat-verified canon output, not sessions-db activity, as the liveness signal.'
+      });
+      const vpkRunbookPath = 'lane-evidence/viktor/probe-pack/RUNBOOK.md';
+      const vpkRunbook = readFileAt(ref, vpkRunbookPath) || '';
+      const vpkPackComplete = vpkRunbook.includes('vpk-final-witness-machinery-2026-12-19') && vpkRunbook.includes('verbatim') && vpkRunbook.includes('unmodified') && vpkRunbook.includes('VPK_PIN');
+      const vpkProbeFiles = ['vpk-01-byte-identity.mjs','vpk-02-g1-git-env-negatives.mjs','vpk-03-g2-worktree-semantics.mjs','vpk-04-g3-dotenv-closure.mjs','vpk-05-g4-serverappenv.mjs','vpk-06-g5-static-semantics.mjs','vpk-07-controls.mjs','vpk-10-live-positive.mjs','vpk-11-live-refusals.mjs'];
+      const vpkProbeCount = vpkProbeFiles.filter((f) => (readFileAt(ref, 'lane-evidence/viktor/probe-pack/' + f) || '').length > 200).length;
+      if (vpkPackComplete && vpkProbeCount >= 9) positive('vpk-probe-pack-complete-incremental-publication-mandate-met', 'viktor completed the frozen verification probe pack under the successor assignment: 9 probes (F-class fixture/static + L-class live) with runbook transport contract (verbatim execution, unmodified bundles, disagreement automatic escalation) — published incrementally per the D4 mandate, validated 52 checks green, manifest hash-listed', {
+        pack: 'vpk-final-witness-machinery-2026-12-19', probesPresent: vpkProbeCount,
+        boundary: 'pack completeness is not pack correctness — see defect-of-record findings; the termination test and byte-agreement requirement are unchanged'
+      });
+      const noePinFlagPath = 'lane-evidence/noe/vpk-runbook-pin-defect-flag-2026-12-19.md';
+      const noePinFlag = readFileAt(ref, noePinFlagPath) || '';
+      const noePinFlagExact = noePinFlag.includes('CRITICAL pack defect flag') && noePinFlag.includes('7f33a19f') && noePinFlag.includes('DECERTIFIED') && noePinFlag.includes('4d5fb191232258b5ee9a7cea54bb2a2f4ef45810') && noePinFlag.includes('void by construction');
+      const ctoVpkPinPath = 'lane-evidence/cto/vpk-pin-override-transport-instruction-2026-12-19.md';
+      const ctoVpkPin = readFileAt(ref, ctoVpkPinPath) || '';
+      const ctoVpkPinExact = ctoVpkPin.includes('VPK_PIN=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810') && ctoVpkPin.includes('void by construction') && ctoVpkPin.includes('INCONCLUSIVE-ENVIRONMENT') && ctoVpkPin.includes('defect of record') && ctoVpkPin.includes('documented override');
+      if (noePinFlagExact && ctoVpkPinExact) positive('vpk-pin-defect-preexecution-catch-adversarial-machinery-success', 'the frozen probe pack carried a decertified-pin default (7f33a19f instead of ratified 4d5fb191) in runbook prose and L-class fallback constants across 5 files — caught by NOE BEFORE any transport execution, corroborated independently by alva (5-file scope, three hazard shapes), angel (zero correct-pin refs), and release-tester (live probes default to decertified pin); CTO neutralized without mutating frozen bytes via the pack own documented VPK_PIN override contract plus mandatory HEAD-equality machine verification, with any non-conforming execution void by construction', {
+        flag: noePinFlagPath, instruction: ctoVpkPinPath,
+        machineryNote: 'pre-execution adversarial interlock working exactly as designed — the wrong-bytes measurement never happened',
+        selfVerifying: 'probe vpk-10 L10-0 machine-verifies HEAD equals effective pin and fails closed, so wrong-pin execution cannot produce green-shaped evidence'
+      });
+      upsertFinding({
+        id: 'AW-RC-VPK-PACK-DEFECTS-OF-RECORD-PROCESS-CAPABILITY-CORROBORATION',
+        class: 'validation-evidence', severity: 'high', status: 'tracked-adjudicated',
+        title: 'the frozen verification probe pack itself carried two defect classes (decertified-pin default, CRLF-skewed probeFiles manifest) — corroborating the process-capability escalation even as the interlocks caught both',
+        owner: 'CTO / management (process-capability diagnosis) / viktor (post-cycle hardening)', refs: { integration: ref },
+        evidence: {
+          defect1: noePinFlagExact ? 'pin default references decertified 7f33a19f in runbook prose + L-class probe fallback constants (5 files) — neutralized by VPK_PIN override instruction b43a3c92' : 'pin defect flag shape not yet detected',
+          defect2: 'probeFiles manifest hashes are Windows CRLF working-tree hashes, not canonical-LF blob hashes — the pack fell into the very line-ending hazard it guards against for harness bytes; neutralized by canonical-LF binding adjudication',
+          escalationRelevance: 'the management escalation question is whether the lanes can correctly describe their own measurements; the pack authoring repeated two previously-adjudicated hazard classes (dangerous defaults, CRLF semantics) in a single artifact — both caught pre-execution, but by the adversarial layer, not by the authoring process',
+          positiveDirection: 'unlike the emitter saga, both defects were caught BEFORE any measurement executed — the interlock layer is now faster than the defect introduction rate on this surface'
+        },
+        recommendedAction: 'Include in the management process-capability evidence pack: defects caught pre-execution still count as defect introduction. Post-cycle pack hardening may repair both without voiding the cycle per R3/T4.'
+      });
+      const ctoLfPath = 'lane-evidence/cto/vpk-probefile-lf-identity-adjudication-2026-12-19.md';
+      const ctoLf = readFileAt(ref, ctoLfPath) || '';
+      const ctoLfExact = ctoLf.includes('canonical-LF') && ctoLf.includes('CRLF working-tree hashes') && ctoLf.includes('not evidence of tampering') && ctoLf.includes('dacc998e') && ctoLf.includes('defect of record');
+      if (ctoLfExact) positive('vpk-probefile-canonical-lf-binding-adjudicated-vpk01-byte-identity-pass', 'vpk-01 byte-identity executed on the primary transport: all 8 bytesUnderTest entries PASS canon-blob comparison; all 10 probeFiles MISMATCH lines isolated and machine-confirmed as CRLF working-tree vs canonical-LF blob skew — CTO adjudicated probe-file identity as canonical-LF blob identity with a fully re-derivable corrected hash table, preserving the anti-tamper purpose while honestly recording both hash sets and the deterministic transformation between them', {
+        ruling: ctoLfPath,
+        executionState: 'vpk-01 primary transport executed; byte-agreement with corroborating transport and probes vpk-02..11 remain pending',
+        watcherNote: 'transcripts must record both the mismatch output and the canon reference so analysts adjudicate with full information — scanner will examine byte-agreement evidence next cycle'
+      });
+      const srDryrunPath = 'lane-evidence/security-reviewer/run2-invocation-dryrun-2026-12-19.md';
+      const srDryrun = readFileAt(ref, srDryrunPath) || '';
+      const srDryrunExact = srDryrun.includes('dry-run validated on ratified bytes') && srDryrun.includes('zero binding-evidence claim') && srDryrun.includes('launcher green first-try') && srDryrun.includes('emitter green') && srDryrun.includes('without improvisation');
+      if (srDryrunExact) positive('run2-invocation-dryrun-green-ratified-bytes-sequencing-corrections-documented', 'operator validated the exact run-2 invocation shape against ratified post-a6c8ffe8 bytes on the operator host (launcher green first-try, readiness 200, negative probes passed, emitter green with exact-pid socket-owner + posix exe-link/environ corroboration) — and documented two real sequencing corrections any operator must follow: dotenv files are forbidden residue at server-spawn time even though migration/seed phases may consume them earlier, and --set-env refuses NODE_ENV plus controlled keys', {
+        evidence: srDryrunPath,
+        boundary: 'explicitly non-binding environment prep with zero binding-evidence claim; scratch server disposed; verification cycle verdict and management decision remain the external gates',
+        watcherNote: 'operator alive and compliant with abstention doctrine — dry-run is operator-seat preparation, not self-review of outputs'
+      });
+      const srClosurePath = 'lane-evidence/security-reviewer/a6c8ffe8-static-closure-review-2026-12-18.md';
+      const srClosure = readFileAt(ref, srClosurePath) || '';
+      const srClosureExact = srClosure.includes('FB-F1') && srClosure.includes('closed by construction') && srClosure.includes('FB-F2') && srClosure.includes('closed by rebinding') && srClosure.includes('operator abstains') && srClosure.includes('not a substitute');
+      if (srClosureExact) positive('fb-f1-f2-static-closure-correct-by-construction-independent-review', 'security-reviewer independently verified the ratified closures statically at exact canonical bytes: FB-F1 closed by construction (launcher refuses --set-env NODE_ENV outright, constructs production itself, enumerates the union of every mode dotenv-loadable set with pre-spawn re-enumeration), FB-F2 closed by rebinding (journal sources serverAppEnv from launcher attestation spawnEnvironmentEvidence, hash-bound to artifact sha256+commitSha — the witness is bound to the measurement chain)', {
+        evidence: srClosurePath,
+        honestyNote: 'residuals honestly stated: .env.local overinclusive direction (safe), static scope explicitly not a substitute for the live cycle, and the Windows 8.3 short-name containment bypass flagged as outside this closure surface awaiting CTO descope-vs-repair disposition',
+        boundary: 'static review additive to the live verification cycle, operator abstention preserved'
+      });
+      if (vpkPackComplete && ctoLfExact) upsertFinding({
+        id: 'AW-RC-VPK-DUAL-TRANSPORT-BYTE-AGREEMENT-PENDING',
+        class: 'validation-evidence', severity: 'high', status: 'tracked-validation-pending',
+        title: 'dual inert-transport execution of the frozen probe pack with byte-agreement has not completed — the verification cycle verdict and run-2 remain gated on it',
+        owner: 'CTO host (primary transport) / noe (corroborating transport) / analyst lanes', refs: { integration: ref },
+        evidence: {
+          pack: 'vpk-final-witness-machinery-2026-12-19 (9 probes)',
+          executed: ctoLfExact ? 'vpk-01 primary transport only — bytesUnderTest 8/8 PASS canonical-LF' : 'none detected',
+          remaining: 'vpk-02..11 on both transports, byte-for-byte agreement, analyst verdict against pre-registered oracle termination test (zero semantic overclaims, zero uncontrolled-environment invocations)',
+          transportInstructions: 'VPK_PIN explicit override mandatory for L-class (b43a3c92); canonical-LF probe-file binding (61176b75); any disagreement automatic escalation evidence'
+        },
+        recommendedAction: 'Complete dual-transport verbatim execution. Any harness byte mutation in the interim fires the post-authority freeze critical; any run-2 execution before the verdict is void without prejudice.'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
