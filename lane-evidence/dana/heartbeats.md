@@ -297,3 +297,4 @@ concordance batch 2). Minor observation: per-provider capability declarations ex
 secret mappings exist for all seven. Probe PASS 32/32 first-pass; vitest 30/30; migration(244)/phase12(175)/legal(49/185)/
 typecheck PASS. Compliance adopted Dana HG divergence as HG-DOC-R1; zero instances of Dana wrong across 11 dual assessments.
 Committing and pushing.
+- 2026-12-19T12:55:25Z — P11-011 provider-register dedup verification complete: substantially corroborated, CL-DOC-R1 forward recurrence (third consecutive classification mislabel). Probe 28/28, vitest 31/31, all structural validators PASS.
