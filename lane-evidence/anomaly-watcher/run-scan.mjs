@@ -3875,8 +3875,33 @@ const register = {
   }
 };
 fs.mkdirSync(outputDir, { recursive: true });
-fs.writeFileSync(registerPath, `${JSON.stringify(register)}\n`);
 writeMarkdownReport(register, path.join(outputDir, 'heartbeat-latest.md'));
+// --- register v2: content-addressed evidence externalization (ci-doctor oversize critical repair; anomaly-watcher owns, CTO disposition pending) ---
+// cumulative embedding in republished artifacts is unbounded by construction; detail payloads move to immutable content-addressed objects and the register becomes a bounded index.
+const evidenceObjectsDir = path.join(outputDir, 'evidence-objects');
+fs.mkdirSync(evidenceObjectsDir, { recursive: true });
+function externalizeDetail(payload) {
+  if (payload == null) return null;
+  const json = JSON.stringify(payload);
+  const hash = crypto.createHash('sha256').update(json).digest('hex');
+  const fname = `ev-${hash.slice(0, 16)}.json`;
+  const fpath = path.join(evidenceObjectsDir, fname);
+  if (!fs.existsSync(fpath)) fs.writeFileSync(fpath, `${json}
+`);
+  return { ref: `lane-evidence/anomaly-watcher/evidence-objects/${fname}`, sha256_16: hash.slice(0, 16), bytes: json.length };
+}
+const slimFindings = findings.map((finding) => {
+  const { evidence, recommendedAction, ...slim } = finding;
+  const detailRef = (evidence != null || recommendedAction != null) ? externalizeDetail({ id: finding.id, evidence, recommendedAction }) : null;
+  return { ...slim, detailRef };
+});
+const slimPositives = positiveChecks.map((check) => {
+  const detailRef = externalizeDetail({ id: check.id, summary: check.summary, evidence: check.evidence });
+  return { id: check.id, observedAt: check.observedAt, detailRef };
+});
+const slimRegister = { ...register, schema: 'anomaly-watcher-register/v2', schemaNote: 'v2 externalizes finding evidence/recommendedAction and positive-check detail into immutable content-addressed objects under evidence-objects/ (ci-doctor anomaly-register-oversize-growth-critical repair; the v1 cumulative shape was exception-ineligible by construction). Detail payloads exclude volatile recurrence fields so identical content dedupes to the same object across scans.', findings: slimFindings, positiveChecks: slimPositives };
+fs.writeFileSync(registerPath, `${JSON.stringify(slimRegister)}
+`);
 console.log(JSON.stringify({
   generatedAt: now,
   integration: short(tips.integration),
