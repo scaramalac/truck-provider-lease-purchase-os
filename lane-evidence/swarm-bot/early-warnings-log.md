@@ -4380,3 +4380,9 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-19T23:37:31.170Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-19T23:15:56.000Z; assignment: V5 conformance review
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-19T23:15:04.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
