@@ -25,6 +25,12 @@ full control-chain artifact harvest), `vpk-20-atomic-race.mjs` (D-D concurrent
 emission race-injector — exactly one winner, coherent artifact), and
 `vpk-21-env-provenance.mjs` (D-H.3 set-env provenance + db-reachability witness).
 vpk-19 supersedes vpk-18 for reliance; vpk-18/vpk-07 remain continuity-only.
+**v4.1-r1** repairs arman's V41 adversarial design review: vpk-20 recognizes BOTH
+never-overwrite refusal layers and machine-evidences race-window entry — an
+atomic-layer loser refusal is required for D-D race credit; a precheck-layer
+refusal exits INCONCLUSIVE (no-overwrite held, race untested). vpk-19 harvest is
+typed (server log + launcher attestation + emitted artifact classes required);
+vpk-21 db witness carries a 5s watchdog; vpk-20 spawns under a scrubbed env.
 
 ## Transport contract (binding, from d0a19086 §4)
 
