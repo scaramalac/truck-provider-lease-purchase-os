@@ -2575,3 +2575,13 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T03:01:34.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T03:27:52.030Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 23m, last activity 2026-12-19T03:04:11.000Z; assignment: Merge-train regression watch
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-19T03:04:17.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 23m, last activity 2026-12-19T03:04:08.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-19T03:04:11.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
