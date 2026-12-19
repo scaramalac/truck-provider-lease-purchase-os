@@ -4166,3 +4166,10 @@
 - WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-19T20:04:23.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-19T20:06:38.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-19T20:05:52.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-19T20:35:30.592Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-19T20:13:13.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
