@@ -2970,3 +2970,11 @@
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-19T06:24:36.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - CRITICAL: `security-reviewer` entered dead (was idle), age 2h 1m, last activity 2026-12-19T04:44:27.000Z; assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-19T06:50:42.089Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- CRITICAL: `pluto` entered dead (was idle), age 2h 4m, last activity 2026-12-19T04:46:07.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-19T06:28:18.000Z; assignment: Independent wave verification; note stale heavy-green caveat
