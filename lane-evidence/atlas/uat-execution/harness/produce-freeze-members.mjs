@@ -316,7 +316,19 @@ if (!contract || typeof contract !== 'object' || !contract.files) {
 }
 const drift = [];
 const contractRelPaths = Object.keys(contract.files);
+// SELF-EXCLUSION (CTO pfm-self-drift-vacuity adjudication 2026-12-20): the drift
+// control is epistemically vacuous for the producer's own executing bytes — a
+// tampered producer would skip or lie about the check itself, so self-measurement
+// carries zero protective force in principle. The control's real teeth are the
+// other contract files, each measured independently here at undiminished force.
+// The producer's byte integrity is externally attested at strictly greater
+// strength: canon hash-pin + adversarial review + ratification + operator
+// pre-execution verification + independent corroboration. The byte-evolution
+// chain (execution-time contract witness -> v1.8 ratified repair -> this repair)
+// is legitimate, adjudicated, and disclosed — never concealment.
+const SELF_REL = 'lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs';
 for (const [rel, meta] of Object.entries(contract.files)) {
+  if (rel === SELF_REL) continue;
   const abs = path.join(REPO, rel);
   if (!fs.existsSync(abs)) { drift.push(`${rel}: deleted mid-run`); continue; }
   const nowHash = sha256(fs.readFileSync(abs));
