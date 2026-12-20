@@ -994,3 +994,7 @@
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T14:46:07.144Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-20T14:25:08.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
