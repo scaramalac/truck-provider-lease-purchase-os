@@ -1,16 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-20T22:00:02.937Z)
+# SWARM BOT early warnings — current (2026-12-20T22:05:33.049Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **33**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **33**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T21:37:47.000Z |
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T21:37:20.000Z |
-| warning | cto | idle | 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T21:27:41.000Z |
+| warning | cto | idle | 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T21:27:41.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-20T21:39:41.000Z |
-| critical | pluto | dead | 19h 15m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | security-reviewer | dead | 3h 1m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| critical | pluto | dead | 19h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| critical | security-reviewer | dead | 3h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
