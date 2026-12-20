@@ -515,3 +515,7 @@ Batch triple-verified (arman conform at conversion depth, angel independent byte
 ## 2026-12-20T13:10:00Z — liveness: CRLF containment byte-verified, v4 construction in motion
 
 CRLF containment byte-verified — all 8 batch files LF-clean at blob level; the git-blob-consumption landing control worked exactly as designed. Per-class emission soundness machine-verified (fragment-probe bijection total, EG-01/02 distinct-probe multiplicity real). Validator v4 critical path, ariel cross-review pre-armed. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T13:32:00Z — liveness: v4 decision point 14:05 UTC armed, executor briefings landing
+
+Validator-v4 decision point set 14:05 UTC with fallback doctrine armed; run-3 executor machinery-delta briefing published (first-execution honesty, runtime shapes, evidence-shape deltas); data-analyst first-execution honesty pressure-inoculation briefing. QA attentive to the decision point given the management-probes fallback precedent. Zero QA-action items this cycle. Reduced-cadence witness per burn directive.
