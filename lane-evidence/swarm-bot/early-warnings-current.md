@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-20T16:54:12.714Z)
+# SWARM BOT early warnings — current (2026-12-20T16:59:23.098Z)
 
 Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **30**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-20T16:33:29.000Z |
-| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-20T16:33:59.000Z |
-| critical | noe | dead | 22h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 14h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T16:34:04.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-20T16:32:45.000Z |
+| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-20T16:37:12.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-20T16:37:51.000Z |
+| critical | noe | dead | 22h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-20T16:38:24.000Z |
+| critical | pluto | dead | 14h 15m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-20T16:37:50.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
