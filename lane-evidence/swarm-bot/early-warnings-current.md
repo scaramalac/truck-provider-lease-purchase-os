@@ -1,16 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-20T15:44:43.832Z)
+# SWARM BOT early warnings — current (2026-12-20T15:50:36.093Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **27**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **27**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-20T15:24:23.000Z |
-| warning | ci-doctor | idle | 23m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T15:21:40.000Z |
-| warning | code-health | idle | 23m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-20T15:21:43.000Z |
-| warning | cto | idle | 50m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T14:53:47.000Z |
-| critical | noe | dead | 21h 23m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 13h | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | software-factory | idle | 23m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T15:21:17.000Z |
+| warning | anomaly-watcher | idle | 22m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-20T15:28:10.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T15:29:24.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-20T15:29:02.000Z |
+| warning | cto | idle | 56m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T14:53:47.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-20T15:28:30.000Z |
+| critical | noe | dead | 21h 29m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 13h 6m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-20T15:29:50.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T15:28:59.000Z |
+| warning | security-reviewer | idle | 21m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T15:29:06.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
