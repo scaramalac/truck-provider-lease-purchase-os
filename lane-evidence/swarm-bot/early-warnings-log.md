@@ -4454,3 +4454,16 @@
 - WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-20T00:12:24.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-20T00:12:11.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-20T00:12:32.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T00:39:08.084Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-20T00:16:41.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-20T00:17:09.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T00:18:32.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-20T00:17:05.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-20T00:19:01.000Z; assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
