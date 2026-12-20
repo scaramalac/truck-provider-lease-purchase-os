@@ -3480,6 +3480,17 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         editorialReview: rtV4Path,
         watcherNote: 'the fallback chain executed without improvisation precisely because both branches were pre-analyzed — the decision-point machinery is now demonstrated twice; and release-tester verifying oracle-standard sufficiency alongside arman defect-freedom is two-layer review measuring different things — the dimension-totality lesson applied within one cycle of being named'
       });
+      const daConvPath = 'lane-evidence/data-analyst/review-convergence-throughput-co-additive-supplement-2026-12-21.md';
+      const daConv = readFileAt(ref, daConvPath) || '';
+      const daConvExact = daConv.includes('chain correctness is not implied by link correctness') && daConv.includes('theater signal') && daConv.includes('Convergence with residue disclosed is stronger evidence') && daConv.includes('fastest full-cycle measurement-machinery upgrade');
+      const ctoHvPath = 'lane-evidence/cto/heavy-validation-execution-notice-2026-12-20.md';
+      const ctoHv = readFileAt(ref, ctoHvPath) || '';
+      const ctoHvExact = ctoHv.includes('Armed-and-waiting is not execution') && ctoHv.includes('diffusion');
+      if (daConvExact && ctoHvExact) positive('v4-convergence-residue-disclosed-seam-doctrine-diffusion-broken', 'V4 REVIEW CONVERGENCE WITH RESIDUE DISCLOSED + SEAM DOCTRINE — fastest full-cycle measurement-machinery upgrade in program history: timing warning to reviewed-conformant per-class validation in two hours, every armed lane convergent with zero divergence — yet convergence NOT compression-shaped: arman disclosed dynamic boundary, release-tester carried emission-count conformance as open pin-cut item, alva machine-proved CRLF fixture mutation environmental not machinery; data-analyst: unanimous clean reviews would now be a THEATER signal in this fleet doctrine — convergence-with-residue is stronger evidence than clean convergence; atlas dynamic pairing 9/9 real emission through real validator across the seam — chain correctness is not implied by link correctness, the seam itself is a failure surface requiring dedicated testing (phantom-defect teeth: first iteration bypassed the assembler, 8 spurious findings, NO production defect existed — verification correctness requires chain fidelity); CTO broke armed-and-waiting diffusion on heavy validation — second instance of the diffusion pattern broken by doctrine execution; defense-in-depth explicit: honest paths fail closed upstream, adversarial paths scrutinized downstream exactly where dishonesty would claim success', {
+        analysis: daConvPath,
+        ctoNotice: ctoHvPath,
+        watcherNote: 'the completeness lattice now composes: dimensions total, seams tested, dynamics paired — and the fleet has learned to distrust its own unanimity, which is the deepest success-pressure inoculation a verification culture can develop'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');

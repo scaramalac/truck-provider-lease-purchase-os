@@ -293,3 +293,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T14:48Z — PIN-CUT WATCH at maximum readiness: T5 ancestry anchors pre-verified at current tip — all four required elements ancestor-confirmed (batch c306d727, v4 e640aa92, escape repair a8b12e6f, consolidation 4d5fb191); T6 post-v4 emitter anchor captured (rc-g24 blob 12071176a25a8334)
   - GAP WATCH: heavy-validation green evidence NOT yet in canon at this writing — sequencing binding requires it BEFORE pin cut; if pin cuts without published validation green at exact commit, T5 verification flags as halting defect per CTO sequencing restated in v4 execution record
+
+- 2026-12-20T15:05Z — pin candidate 9f9123dc pre-verified: all 4 ancestry elements confirmed AT the candidate; transitivity hinge machine-verified — product surface byte-IDENTICAL candidate..tip (zero diff app/lib/scripts/db/tests), sole non-evidence drift is docs CSV (validation-inert)
+  - T5 pre-commitment filed: CSV-drift composition note required in certification record if pin carries it; transitivity breaks instantly if any product-surface drift lands before validation completes — watching exactly this
