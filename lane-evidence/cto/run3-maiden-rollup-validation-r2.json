@@ -1,0 +1,254 @@
+{
+  "schema": "rc-g24-uat-rollup-validation/v1",
+  "artifactType": "rc-g24-uat-rollup-validation",
+  "validatedAt": "2026-12-20T18:43:46.314Z",
+  "syntheticDevelopmentEvidenceOnly": true,
+  "productionAuthorization": false,
+  "verdict": "fail",
+  "conditionalReasons": [],
+  "checks": [
+    {
+      "family": "R24-SCHEMA",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-FREEZE",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-DB",
+      "status": "fail",
+      "findingCount": 1
+    },
+    {
+      "family": "R24-HARNESS",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-SERVER",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-SUBJECTS",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-INVENTORY",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-RECORDS",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-ASSERTIONS",
+      "status": "fail",
+      "findingCount": 1
+    },
+    {
+      "family": "R24-NEGATIVES",
+      "status": "fail",
+      "findingCount": 3
+    },
+    {
+      "family": "R24-G12",
+      "status": "fail",
+      "findingCount": 23
+    },
+    {
+      "family": "R24-BOUNDARY",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-CI-GATE",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-WAIVERS",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-MANIFEST",
+      "status": "pass",
+      "findingCount": 0
+    }
+  ],
+  "findings": [
+    {
+      "family": "R24-DB",
+      "detail": "disposal.destroyedAt malformed",
+      "waivable": false
+    },
+    {
+      "family": "R24-ASSERTIONS",
+      "detail": "script 'UAT-G13' assertions[1] ('inactive_write_denied'): vacuous observed value — a count, state enum, error class, hash, id set, or machine-inspectable text is required",
+      "waivable": false
+    },
+    {
+      "family": "R24-NEGATIVES",
+      "detail": "required negative probes missing — blanket non-applicability is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-NEGATIVES",
+      "detail": "passed probe count 12 does not cover applicable count 13",
+      "waivable": false
+    },
+    {
+      "family": "R24-NEGATIVES",
+      "detail": "script 'UAT-G13' negativeResults[0] ('G13-N1-inactive-write-attempt'): negative probe failed — zero-failure requirement",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[0]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[1]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[1]: synthetic boundary wording absent in export content",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[2]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[2]: synthetic boundary wording absent in export content",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[3]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[4]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[4]: synthetic boundary wording absent in export content",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[5]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[5]: synthetic boundary wording absent in export content",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[6]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[7]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[7]: synthetic boundary wording absent in export content",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[8]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[8]: synthetic boundary wording absent in export content",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[9]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[10]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[10]: synthetic boundary wording absent in export content",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[11]: audit request-id correlation absent — latest-row correlation is invalid",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[11]: synthetic boundary wording absent in export content",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "negative probe purpose token missing or nonconforming",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "negative probe arrangement: artifact reference is not an object",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "negative probe evidence: artifact reference is not an object",
+      "waivable": false
+    }
+  ],
+  "artifactsRecomputed": 244,
+  "validatorSelfProvenance": {
+    "validator": {
+      "path": "scripts/validate-rc-g24-uat-rollup.ts",
+      "sha256": "a54b12f75d1b3761668f83998c8b94f4385a70f36944ac34d32cf73b4428c445"
+    },
+    "evaluator": {
+      "path": "lib/rc-g24-uat-rollup.ts",
+      "sha256": "12071176a25a833434a019bcc053c50b38cce9522ed67148dd8929cb2d737805"
+    },
+    "ciGateEvaluator": {
+      "path": "lib/phase12-ci-gate-evidence.ts",
+      "sha256": "2928f0bd4457739157e425e858465044deb0ec13c81bec3b1e48f3033511356e"
+    }
+  },
+  "g14ApplicabilityProvenance": {
+    "egMetaPath": "tests/fixtures/certification/eg-meta.json",
+    "egMetaSha256": "cef6bc660d57fcc42270cd22c966b98464dccd1cfdf1bb51e368c2680778ce5d",
+    "canonPath": "tests/fixtures/certification/g14-effect-class-canon.json",
+    "canonSha256": "2b31db84aee20b555b0fba0f98c6f8126fcb99bc35f3875e57e559fa9b8b64d8",
+    "applicabilityPath": "/tmp/hv-mc-scratch/g14-applicability-derived.json",
+    "applicabilitySha256": "13f556cddac0bcd65483c8df9b579212903fb246313615b795b31ad03b7204f5",
+    "applicableScriptCount": 20,
+    "rederivationByteExactVerified": true
+  },
+  "rollupSha256": "5bbe02cd72220edfd6de47e419e28593aaf0ce419b3aedf00ed4d01eac4612eb"
+}
