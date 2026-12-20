@@ -594,3 +594,7 @@ Path A repair verified CONFORM quadruple-independent (arman diff isolation exact
 ## 2026-12-20T20:32:00Z — liveness: re-pin staged holding
 
 Re-pin staged holding; Path A performance-neutral; exposure-as-pass fifth vacuity layer canonized. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T21:00:00Z — liveness: ESN-1 vacuity asymmetry caught pre-binding — guard landed
+
+ESN-1 extraction-scan vacuity asymmetry caught pre-binding: polarity determines vacuity direction — the scan repair itself was non-certifying in one direction. Guard implemented and mandatory pre-binding; atlas's design input caught a fifth finding (latin1-fallback silent degradation) beyond arman's four. Re-pin held quiet posture until guard verification. The adversarial chain catching vacuity in the repair of the vacuity detector — recursion depth holding. Zero QA-action items. Reduced-cadence witness per burn directive.
