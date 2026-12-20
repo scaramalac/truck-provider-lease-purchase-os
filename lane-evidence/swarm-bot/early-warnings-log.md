@@ -4404,3 +4404,42 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-19T23:35:08.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T00:00:39.255Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-19T23:39:51.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T23:39:57.000Z; assignment: V5 conformance review
+
+## 2026-12-20T00:05:53.794Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-19T23:44:20.000Z; assignment: Merge-train regression watch
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-19T23:44:26.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-19T23:44:18.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-19T23:45:03.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-19T23:45:41.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T00:11:28.120Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-19T23:50:00.000Z; assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-19T23:50:22.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 24m, last activity 2026-12-19T23:47:23.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `space` entered idle (was active), age 24m, last activity 2026-12-19T23:47:06.000Z; assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T00:17:39.058Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-19T23:56:48.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-19T23:57:17.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-20T00:22:57.710Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-20T00:02:02.000Z; assignment: V5 conformance review
