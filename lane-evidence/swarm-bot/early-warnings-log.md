@@ -46,3 +46,9 @@
 - WARNING: `pluto` entered idle (was active), age 26m, last activity 2026-12-20T02:44:19.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T03:16:44.318Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-20T02:52:51.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 25m, last activity 2026-12-20T02:51:31.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-20T02:53:52.000Z; assignment: unknown
