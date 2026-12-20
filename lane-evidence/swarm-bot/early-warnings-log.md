@@ -269,3 +269,8 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-20T06:33:23.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T07:01:00.393Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-20T06:40:02.000Z; assignment: Independent wave verification; note stale heavy-green caveat
