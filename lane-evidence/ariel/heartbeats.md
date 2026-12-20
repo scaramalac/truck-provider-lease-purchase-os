@@ -356,3 +356,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T22:55Z — procedure maiden-absorption gap corroborated 7/7 byte-exact + nearest-miss phrasing amplification filed (L37 journal-key distinctness conflation hazard); run-fatal emission mechanics confirmed; v2.4 absorption-diff verification pre-armed
 
 - 2026-12-20T23:25Z — erratum filed on own T5v2 doc: drift totality 4-files tree-wide (docs CSV 4th, machine-verified), scope-compression class absorbed; lessons 8-10 verified additive improvisation-trap class; v2.4 verification re-armed against expanded 10-lesson census
+
+- 2026-12-20T23:45Z — certification-record disclosure ledger pre-registered ex-ante: 12 elements across product-residual/arrangement/calibration/machinery-provenance classes; compression-phrasing fails verification exactly as absence does; binding-run record verification now checklist-execution against ex-ante expectations

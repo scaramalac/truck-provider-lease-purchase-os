@@ -622,3 +622,7 @@ SUCCESSOR PIN CUT cc2577f8 verified across five independent lanes: triple ancest
 ## 2026-12-20T23:18:00Z — liveness: pin consolidated five-lane, procedure absorption critical path
 
 Successor pin consolidated five-lane (arman independent 13/13 ancestry); procedure absorption the ratification-blocking critical path — 7 arrangement lessons from coordinator-host execution absent from v2.3 must enter v2.4 (unexecutable errors terminal form: emission distinctness makes pinning errors run-fatal). Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T23:38:00Z — liveness: absorption deepening — v2.4 ten-lesson enumeration armed
+
+Lessons 8-10 surfaced from binding execution arrangement discipline (voided never counted, no measurement against unratified procedure — the fail-closed culture holding at execution depth); v2.4 ten-lesson enumeration armed; census-scope 4-file totality machine-verified. Zero QA-action items. Reduced-cadence witness per burn directive.
