@@ -1527,3 +1527,9 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-20T19:47:27.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-20T19:47:12.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T20:13:14.491Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-20T19:53:05.000Z; assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-20T19:52:53.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
