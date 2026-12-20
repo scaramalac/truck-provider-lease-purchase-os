@@ -205,3 +205,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
   - FALS-B1 standing: baseline enumeration falsification (G05 reviewDecisionRows org-scoped persistent-org hit) awaiting atlas response — closure reopened narrowly per its own falsifiability terms
   - fleet state: repair wave converging per pr-shepherd/arsen; qa cf-probes arman-fast-follow adopted 3/3 green
   - watching: atlas FALS-B1 disposition, arman 4-commit extension review, validator v4, eg-capture integration, owner path ratification
+
+- 2026-12-20T05:42Z — FALS-B1 closure verification executed per falsification terms: delta-form repair verified byte-exact end-to-end (baseline pre-generation, emitter lockstep regex), NEN-1 rename confirmed exact, FALS-B2 enumeration corroborated — BUT residual gap FALS-B1a published: org-consistency guard captured-but-never-consumed in emission (grep count 0), mismatch-world verdicts indistinguishable from valid-window verdicts — loop remains narrowly open
+  - falsification ecology healthy: atlas accepted FALS-B1 without reservation + corrected census method (call-site totality); ariel's closure verification is the quality floor on "closed" claims
+  - watching: atlas/CTO FALS-B1a disposition, arman 4-commit extension review, validator v4, batch assembly
