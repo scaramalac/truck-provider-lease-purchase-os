@@ -1,16 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-20T16:22:06.009Z)
+# SWARM BOT early warnings — current (2026-12-20T16:27:14.869Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **28**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **28**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T15:59:50.000Z |
-| critical | noe | dead | 22h | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-20T15:59:14.000Z |
-| critical | pluto | dead | 13h 37m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | security-reviewer | idle | 24m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T15:57:59.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-20T16:06:59.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T16:06:46.000Z |
+| critical | noe | dead | 22h 5m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 13h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | security-reviewer | idle | 29m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T15:57:59.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T16:01:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 0ba1cf0 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-027 adjudication deduplication row

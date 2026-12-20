@@ -1170,3 +1170,10 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-20T15:57:59.000Z; assignment: Security review/verdict relay
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-20T16:01:32.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T16:27:14.869Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-20T16:06:59.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-20T16:06:46.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
