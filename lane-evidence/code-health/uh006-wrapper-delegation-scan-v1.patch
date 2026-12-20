@@ -1,0 +1,28 @@
+diff --git a/scripts/uat-harness-scan.ts b/scripts/uat-harness-scan.ts
+index e8264e3..fa8ef52 100644
+--- a/scripts/uat-harness-scan.ts
++++ b/scripts/uat-harness-scan.ts
+@@ -120,6 +120,23 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] }
+   checksRun.push('UH-006');
+   for (const file of canonicalDrivers) {
+     const text = read(file);
++    // Delegating wrapper shims (v1.7 mode-named certified-unit wrappers): a file whose entire
++    // executable content is exactly one process.argv.push('--mode=...') line plus one
++    // await import('./<target>') line carries no mutation surface of its own; the UH-006
++    // ordering obligation lives in the delegation target, which must itself be a canonical
++    // driver scanned in this same loop. Exact-shape match, non-broadening: any additional
++    // executable content or deviation falls through to the standard scan (fail-closed).
++    const executableLines = text.split('\n').map((l) => l.trim()).filter((l) => l !== '' && !l.startsWith('//'));
++    const delegationTarget = executableLines.length === 2
++      && /^process\.argv\.push\('--mode=[a-z0-9-]+'\);$/.test(executableLines[0])
++      ? (executableLines[1].match(/^await import\('\.\/([A-Za-z0-9_-]+\.mjs)'\);$/)?.[1] ?? null)
++      : null;
++    if (delegationTarget !== null) {
++      if (!canonicalDrivers.includes(delegationTarget)) {
++        fail('UH-006', file, `delegating wrapper targets non-canonical driver ${delegationTarget}`);
++      }
++      continue;
++    }
+     const beginIdx = text.indexOf('beginUatRun(');
+     if (beginIdx === -1) { fail('UH-006', file, 'never invokes beginUatRun'); continue; }
+     const mutationTokens = ['requestSubmit', 'setInputFiles', "psql(`begin", 'fetch('];
