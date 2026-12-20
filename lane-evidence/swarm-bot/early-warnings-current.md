@@ -1,19 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T13:37:52.079Z)
+# SWARM BOT early warnings — current (2026-12-20T14:03:51.744Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **20**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **21**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | dana | idle | 21m | silk-field | — | 2026-12-20T13:16:34.000Z |
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T13:15:50.000Z |
-| critical | noe | dead | 19h 16m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-20T13:15:27.000Z |
-| critical | pluto | dead | 10h 53m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T13:16:05.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T13:16:37.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T13:43:01.000Z |
+| critical | noe | dead | 19h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 11h 19m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** 64f2c6b landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-021 no-credit-underwriting row
 - **critical** 23a3725 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-020 obligation analytics row
 - **critical** 9eb72af landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into ci-doctor/work
 - **critical** c306d72 landed on a frozen product surface after HARD FREEZE with no exemption channel: Scanner repair batch: UH-006 wrapper-delegation + UH-019 structural-boundary

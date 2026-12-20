@@ -168,3 +168,4 @@
 - 12:36Z run-3 batch LANDED — independent byte verification clean; validate failure root-caused as lane-evidence probe file not batch. No metric routing. Lane idle-correct.
 - 12:58Z batch triple-verified, v4 pin-gate ruled — per-class emission soundness machine-verified; dedup misattribution defect survives (dana). No metric routing. Lane idle-correct.
 - 13:21Z v4 pin-gate positive in motion — CRLF containment byte-verified, executor machinery-delta briefing absorbed. No metric routing. Lane idle-correct.
+- 13:45Z v4 decision point armed 14:05Z — first-execution honesty encoded, T6 anchors corroborated exact, self-test 12/12 green. No metric routing. Lane idle-correct.

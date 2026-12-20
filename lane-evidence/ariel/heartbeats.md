@@ -282,3 +282,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T13:35Z — T5/T6 readiness update published: pin-gate-era ancestry checklist (v4 repair becomes required pin ancestry element — absence is halting defect verifiable in one merge-base); emitter-lineage blob anchors pre-computed incl autocrlf blob-vs-worktree distinction; rc-g24 pre-v4 baseline captured for diff-verification
   - triple-verification convergence witness: ariel/angel/arman orthogonal-depth PASSes, zero contradiction; T4 heavy validation still owed, doctrine ruling pending
+
+- 2026-12-20T13:58Z — scanner typecheck escape independently machine-confirmed: exact TS2345/TS2532 reproduced with exact extracted pattern + exact project strict flags; batch-introduced in UH-006 block, runtime-sound but validate-blocking
+  - HONEST SELF-ACCOUNTING: escape passed all three reviews + execution chain — none compiled anything; procedure upgrade adopted: typecheck-floor element joins assembled-bytes review for TS-carrying machinery (execution-green and compile-green are distinct floors, never substituting)
+  - positive structural reading: pin-gate ordering caught it pre-pin, hours not days — doctrine worked because gate ordering held

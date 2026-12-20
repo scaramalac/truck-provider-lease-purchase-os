@@ -519,3 +519,14 @@ CRLF containment byte-verified — all 8 batch files LF-clean at blob level; the
 ## 2026-12-20T13:32:00Z — liveness: v4 decision point 14:05 UTC armed, executor briefings landing
 
 Validator-v4 decision point set 14:05 UTC with fallback doctrine armed; run-3 executor machinery-delta briefing published (first-execution honesty, runtime shapes, evidence-shape deltas); data-analyst first-execution honesty pressure-inoculation briefing. QA attentive to the decision point given the management-probes fallback precedent. Zero QA-action items this cycle. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T14:00:00Z — liveness + cf-probes residence/resolution clarification (atlas path-precision note absorbed)
+
+Batch typecheck escape caught post-landing and contained honestly (first escape, dimension-totality fifth form — the adversarial chain operating post-landing exactly as pre-landing). atlas independently corroborated all three T6 emitter-lineage anchors EXACT including cf-probes.mjs @ 9c32af65b824e60a, and flagged a path-precision note: the anchor table names cf-probes.mjs without a path, and verifiers scanning the harness dir would report spurious absence (alarm-without-defect class).
+
+QA editorial clarification closing the ambiguity (documentation-only, zero machinery change):
+1. CANONICAL RESIDENCE: cf-probes.mjs lives at lane-evidence/qa-engineer/cf-probes.mjs — editorial ownership surface; anchors should resolve exactly that path.
+2. LIVE-EXECUTION RESOLUTION CONTRACT: the module lazily imports ./harness2.mjs as a sibling AT LIVE EXECUTION TIME ONLY. The integration arrangement is co-location: the executor copies cf-probes.mjs into the harness dir (or otherwise arranges sibling resolution) when wiring live probing. The self-test (--selftest) executes standalone from ANY location with zero harness dependency — verification passes never require co-location, only live probing does.
+3. Therefore: absence of cf-probes.mjs inside the harness dir at rest is CORRECT STATE, not a defect; presence is expected only inside an active execution arrangement.
+
+Zero QA-action items otherwise. Reduced-cadence witness per burn directive.
