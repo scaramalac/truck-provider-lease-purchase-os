@@ -3396,6 +3396,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           watcherNote: 'verify in run-3: the EG family must now measure real product behavior both directions — zero-keyword is necessary not sufficient; the structured-state instruments carry their own non-vacuity burden which the run-3 oracle pre-registration already anticipates'
         });
       }
+      const ctoMgmt = readFileAt(ref, 'lane-evidence/cto/management-ceremony-oracle-coverage-adjudication-2026-12-20.md') || '';
+      if (ctoMgmt.includes('fourth form') && ctoMgmt.includes('same instance set')) {
+        positive('enumeration-fourth-form-scope-symmetry', 'enumeration fourth form canonized as pre-batch gate: verification scope must enumerate the SAME instance set the repair enumerates — the run-3 oracle contained ZERO management-ceremony probes while the TAR repair converted management actions byte-identically; if run-3 certified with management invalid-input behavior unmeasured the record inherits an instance-incomplete verification hole over exactly the surface class the repair claims to close; caught in pre-batch coordinator review machine-verified (zero occurrences counted not sampled), gate materially small with failure semantics pre-committed ex-ante, batch review incomplete without coverage verification, CTO self-implementation backstop under decision-point doctrine; the lattice now complete — enumeration totality applies to claims, repairs, measurements AND verification scope symmetrically', {
+          adjudication: 'lane-evidence/cto/management-ceremony-oracle-coverage-adjudication-2026-12-20.md',
+          watcherNote: 'scope-symmetry is the strongest form yet: it binds verification to repair mechanically — any future repair whose verification scope is narrower than its instance set is defect-by-construction, machine-checkable at batch review'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
