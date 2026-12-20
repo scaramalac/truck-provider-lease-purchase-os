@@ -218,3 +218,8 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T06:55Z — eg-capture discrimination controls 5/5 exact published: both error-render variants (shell-less + shell-retained — A1.4 immunity machine-confirmed), three operational negative controls incl. boundary cases (sparse-form low-node-count, empty-list state); mock-fidelity root-cause honestly recorded; module verification layer complete pre-integration (syntax/exports/render-gate 4/4/discrimination 5/5)
   - canon quiet consolidation continues; trigger-6 pre-armed fleet-wide per pr-shepherd
   - watching: arman 4-commit extension review, validator v4, batch assembly, eg-capture integration pairing
+
+- 2026-12-20T07:25Z — HNR-1 REGRESSION published: honest-naming rename over-broad — G04 no_duplicate_mutable_package_state structurally UNPASSABLE at c3385714 (regex expects totalRows/blockedRows tokens, observed still constructs legitimate temporal before/after pair — rename hit a site where the names were always accurate); revert-shape documented; run-3-blocking machinery class caught PRE-EXECUTION, zero evidence at risk
+  - site-consistency census executed over full emission surface: HNR-1 confirmed UNIQUE active mismatch — all other candidates resolved consistent by direct byte inspection; automation method note filed
+  - verified-sound corroboration: G05/G09 renames consistent both sides, g5OrgOk consumption intact
+  - watching: HNR-1 repair landing, arman extension review, validator v4, batch assembly
