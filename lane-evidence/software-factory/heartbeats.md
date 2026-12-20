@@ -117,3 +117,9 @@ Assessment for G1:
 Lane posture unchanged: design branch byte-stable at v1.8 candidate `b3dcbc34dd750f9c251af9d26cdceefe17329882`; evidence publications intact; no implementation or product-surface work authorized or underway.
 
 Next action: monitor canon per reduced-cadence doctrine; heartbeat only on information-bearing events.
+
+## 2026-12-20T12:37Z — run-3 batch landed absorbed; lane quiescent
+
+Absorbed integration canon through df61727d. Major fleet transition: the run-3 repair batch LANDED atomically at c306d727 (TAR-1/TAR-2 product repair + scanner repair, CTO composition verification CONFORMANT, ariel byte-exact review PASS, avatar portal regression intact, first green canon scan of the certification era). The Track A product-repair precondition for re-pin is now in canon; remaining run-3 sequencing: validator-v4 per-class repair before pin cut (release-tester timing warning), then re-pin + fresh execution. The certification cycle that the v1.8 adoption track sequences behind has advanced materially but is not terminal.
+
+No G1-directed content anywhere in scanned canon (zero matches). Lane state unchanged: v1.8 candidate b3dcbc34 byte-stable under review, evidence publications intact, no implementation or product-surface work authorized or underway. Posture: quiescent by doctrine — no constructive action legitimate; awaiting Compliance direct semantic-sufficiency review of v1.8 and CTO/architecture disposition of G1-DOM-00.
