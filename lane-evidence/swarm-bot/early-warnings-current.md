@@ -1,12 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T21:21:32.660Z)
+# SWARM BOT early warnings — current (2026-12-20T21:26:41.902Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **32**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **32**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-20T21:06:09.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 18h 37m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | security-reviewer | dead | 2h 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| critical | pluto | dead | 18h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T21:06:16.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T21:06:24.000Z |
+| critical | security-reviewer | dead | 2h 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T21:05:50.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

@@ -1645,3 +1645,9 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T21:26:41.902Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-20T21:06:09.000Z; assignment: CI-truth corroboration
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-20T21:06:16.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-20T21:06:24.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-20T21:05:50.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
