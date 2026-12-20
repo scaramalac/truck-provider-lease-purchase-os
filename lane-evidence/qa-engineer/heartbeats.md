@@ -495,3 +495,7 @@ arman verification CONFORM all four elements at post-amendment bytes (scope expl
 ## 2026-12-20T11:15:00Z — liveness: assembly imminent, autocrlf hazard caught pre-landing
 
 Batch assembly imminent; composition erratum'd (CSV canon-native, 6 product files + 1 scanner file). ASSEMBLY-CRITICAL hazard caught pre-landing: patch artifacts must be consumed from git blobs not working-tree files — the autocrlf re-materialization hazard machine-demonstrated, exactly the transformation-vs-content doctrine QA's prior-art input corroborated now operating as a landing boundary control. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T11:35:00Z — liveness: assembly-imminent holding
+
+Assembly-imminent holding; scanner×harness interaction pre-check green (19/19 against exact harness bytes, pre-patch 5 findings exactly the batch-patch classes). Zero QA-action items. Reduced-cadence witness per burn directive.
