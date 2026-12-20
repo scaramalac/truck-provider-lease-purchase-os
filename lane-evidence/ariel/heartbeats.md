@@ -237,3 +237,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
   - CRITICAL carriage requirement filed: EG access-denial verdict surface is evidence-carrying-but-unmeasured pending v4 per-gate expectation table — epistemically superior to vacuous measurement but must never compress to "EG verified" in certification record
   - Track B.1 largest repair verification-complete pending mirror execution
   - watching: arman extension review, validator v4 per-gate pairing, batch assembly, mirror verification wave
+
+- 2026-12-20T09:05Z — contractor_boundary_structural verification published: zero keyword residue, Q2 zero-mutation shape exact, production path honest-encoded; CBP-1 mirror-validation precondition registered (count-equality sensitive to portal rendering invariants — pagination/grouping false-fail class; invariant validation binding before certification-load-bearing; row-identity comparison documented as stronger shape)
+  - fleet at keyword-era-complete triple-verified convergence; scanner composed green 19/19
+  - watching: arman extension review (critical path), validator v4, batch assembly, mirror verification wave
