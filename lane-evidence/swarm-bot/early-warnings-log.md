@@ -599,3 +599,10 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-20T10:27:52.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-20T10:27:17.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T10:53:53.437Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-20T10:31:40.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-20T10:32:07.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
