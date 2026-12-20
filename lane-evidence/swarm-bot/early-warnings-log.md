@@ -827,3 +827,11 @@
 - WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-20T12:39:55.000Z; assignment: Merge-train regression watch
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-20T12:40:32.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T13:06:22.856Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-20T12:41:37.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-20T12:46:18.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-20T12:45:23.000Z; assignment: unknown
