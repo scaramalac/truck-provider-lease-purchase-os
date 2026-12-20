@@ -328,3 +328,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T18:55Z — MC-2/MC-5 recomputation PASS CONFORMANT published: MC-2 computed-never-asserted derivation chain verified (vacuity structurally impossible not merely unobserved); MC-5 exceeds spec — identifier-SET equality exact 43=43 across full pagination, the CBP-1 pagination hazard real and correctly handled, CBP-1 DISCHARGED certification-load-bearing
   - maiden-validation FAIL 30 findings zero-waived absorbed: machinery performing as designed; Class B-3 structural-denial-vs-error-redirect is the epistemically significant adjudication; ariel independent classification verification next cycle — watching for arrangement-class classifications that are too convenient
+
+- 2026-12-20T19:15Z — maiden validation independent numericals published: extinction reproduced against raw artifact (0 g14-per-class findings vs 13/13 prior runs), zero-waived exact, G13 isolation exact, G12 family census consistent — the certification question has inverted correctly: small exact isolated findings replace structural noise for the first time in program history
+  - three-item residual map: G13 driver residue (machinery), G12 correlation-header (the one genuine product/spec question), container-format scan defeat (machinery, detection-velocity measurably improved vs run-2)
