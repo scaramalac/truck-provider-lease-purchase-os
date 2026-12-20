@@ -1,0 +1,538 @@
+{
+  "schemaVersion": "uat-harness-v2-run/1",
+  "runId": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0",
+  "driver": "uat-g12",
+  "mode": null,
+  "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "environment": {
+    "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "treeState": "dirty",
+    "branch": "HEAD",
+    "nodeVersion": "v24.22.3",
+    "platform": "linux/x64",
+    "baseUrl": "http://127.0.0.1:3110",
+    "dbName": "lease_purchase_os_rc_4d5fb191_9c1b812da80f",
+    "buildId": "gAPu1i2BweyiAjWFqgL2y",
+    "playwrightVersion": "1.65.2",
+    "measuredAt": "2026-12-19T23:00:25.867Z"
+  },
+  "preflight": {
+    "mutating": true,
+    "checkedAt": "2026-12-19T23:00:25.840Z",
+    "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "treeState": "dirty",
+    "buildId": "gAPu1i2BweyiAjWFqgL2y",
+    "certifiedUnitOverlay": {
+      "journalPath": "/home/ubuntu/gatec-review/run2-operator/rc-binding/scratch/freeze-journal.json",
+      "present": true,
+      "verified": true,
+      "membershipExact": true,
+      "hashesExact": true,
+      "declaredCount": 9,
+      "measuredNonScratchCount": 9,
+      "scratchEntriesExcluded": 4,
+      "membershipMissing": [],
+      "membershipExtra": [],
+      "hashMismatches": [],
+      "reason": ""
+    },
+    "syntheticCanary": "pass",
+    "organizationCanary": "pass",
+    "migrationManifest": {
+      "plannedCount": 244,
+      "appliedCount": 244,
+      "exactMatch": true,
+      "mismatches": [],
+      "migrationHead": "0248_posting_batches_source_unique_constraint_rename.sql",
+      "manifestSha256": "94a76d3bb07e5254903446277e848bf36c425c3d3ddcced47907cabbaa778173"
+    },
+    "attestation": {
+      "path": "[host-local-file:request-server-environment.json]",
+      "sha256": "08fb962ed1a34dda4e657ba34d7f8d26a815b292db6202fa330454112713f6cb"
+    },
+    "attestationProofPath": "proc-environ-readback",
+    "serverLoginStatus": 200,
+    "failures": [],
+    "passed": true
+  },
+  "artifactInventory": [],
+  "started": "2026-12-19T23:00:26.085Z",
+  "finished": "2026-12-19T23:00:29.688Z",
+  "combos": {
+    "inventory.csv": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-inventory-csv",
+      "status": 200,
+      "byteLength": 54739,
+      "sha256": "c0efa16928fdec58abccaa4022a264ddbfef0459e364f2f94d84584c8d60be4d",
+      "contentType": "text/csv",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-inventory.csv\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/inventory.csv",
+        "sha256": "c0efa16928fdec58abccaa4022a264ddbfef0459e364f2f94d84584c8d60be4d",
+        "byteLength": 54739,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "inventory",
+        "format": "csv"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": true
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "c0efa16928fdec58abccaa4022a264ddbfef0459e364f2f94d84584c8d60be4d",
+        "byteLength": "54739",
+        "rowCount": "49",
+        "requestId": "fd4100a2-4321-480d-ad40-a76627b3ce7d"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    },
+    "inventory.xlsx": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-inventory-xlsx",
+      "status": 200,
+      "byteLength": 8296,
+      "sha256": "bf1f28e4c9146a04b094e433f81262ada4fa532dca7626f19455c876519660eb",
+      "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-inventory.xlsx\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/inventory.xlsx",
+        "sha256": "bf1f28e4c9146a04b094e433f81262ada4fa532dca7626f19455c876519660eb",
+        "byteLength": 8296,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "inventory",
+        "format": "xlsx"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": "n/a-binary-format"
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "bf1f28e4c9146a04b094e433f81262ada4fa532dca7626f19455c876519660eb",
+        "byteLength": "8296",
+        "rowCount": "49",
+        "requestId": "10dcdbd8-725c-4530-a047-d19695c97385"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    },
+    "inventory.pdf": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-inventory-pdf",
+      "status": 200,
+      "byteLength": 25810,
+      "sha256": "e50715cacdd60cc12e713ea1cfbb8dea40f01259fb7bcb5f7ca58dafeab2a294",
+      "contentType": "application/pdf",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-inventory.pdf\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/inventory.pdf",
+        "sha256": "e50715cacdd60cc12e713ea1cfbb8dea40f01259fb7bcb5f7ca58dafeab2a294",
+        "byteLength": 25810,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "inventory",
+        "format": "pdf"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": "n/a-binary-format"
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "e50715cacdd60cc12e713ea1cfbb8dea40f01259fb7bcb5f7ca58dafeab2a294",
+        "byteLength": "25810",
+        "rowCount": "49",
+        "requestId": "29126890-0b0f-4b93-8134-2798c9599896"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    },
+    "dependency_matrix.csv": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-dependency_matrix-csv",
+      "status": 200,
+      "byteLength": 10682,
+      "sha256": "7c5f97315def75441c7d3d62ab378c241ce72f39a40443a2808f92132efe6c7b",
+      "contentType": "text/csv",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-dependency_matrix.csv\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/dependency_matrix.csv",
+        "sha256": "7c5f97315def75441c7d3d62ab378c241ce72f39a40443a2808f92132efe6c7b",
+        "byteLength": 10682,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "dependency_matrix",
+        "format": "csv"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": true
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "7c5f97315def75441c7d3d62ab378c241ce72f39a40443a2808f92132efe6c7b",
+        "byteLength": "10682",
+        "rowCount": "82",
+        "requestId": "39e395de-5508-4c43-902b-a0786fea4f2a"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    },
+    "dependency_matrix.xlsx": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-dependency_matrix-xlsx",
+      "status": 200,
+      "byteLength": 4220,
+      "sha256": "9e33fb105bca8264d2df296bf4c6c448ba866a173bd4edfb10aed1788d1d8200",
+      "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-dependency_matrix.xlsx\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/dependency_matrix.xlsx",
+        "sha256": "9e33fb105bca8264d2df296bf4c6c448ba866a173bd4edfb10aed1788d1d8200",
+        "byteLength": 4220,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "dependency_matrix",
+        "format": "xlsx"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": "n/a-binary-format"
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "9e33fb105bca8264d2df296bf4c6c448ba866a173bd4edfb10aed1788d1d8200",
+        "byteLength": "4220",
+        "rowCount": "82",
+        "requestId": "2fd590c5-26ce-4f93-a974-736a906368c8"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    },
+    "dependency_matrix.pdf": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-dependency_matrix-pdf",
+      "status": 200,
+      "byteLength": 22655,
+      "sha256": "0b1df00ee63f7f5aa9a54fd91b66f74e905955b37f2198b2e2d9482891d6bf2d",
+      "contentType": "application/pdf",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-dependency_matrix.pdf\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/dependency_matrix.pdf",
+        "sha256": "0b1df00ee63f7f5aa9a54fd91b66f74e905955b37f2198b2e2d9482891d6bf2d",
+        "byteLength": 22655,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "dependency_matrix",
+        "format": "pdf"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": "n/a-binary-format"
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "0b1df00ee63f7f5aa9a54fd91b66f74e905955b37f2198b2e2d9482891d6bf2d",
+        "byteLength": "22655",
+        "rowCount": "82",
+        "requestId": "3b77529a-5bf0-4304-9b74-61f63b2f7c98"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    },
+    "readiness.csv": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-readiness-csv",
+      "status": 200,
+      "byteLength": 326440,
+      "sha256": "f16322275b024995a8b5727d093d555186bd575b0165f7307f38c330fe9c6f3d",
+      "contentType": "text/csv",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-readiness.csv\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/readiness.csv",
+        "sha256": "f16322275b024995a8b5727d093d555186bd575b0165f7307f38c330fe9c6f3d",
+        "byteLength": 326440,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "readiness",
+        "format": "csv"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": true
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "f16322275b024995a8b5727d093d555186bd575b0165f7307f38c330fe9c6f3d",
+        "byteLength": "326440",
+        "rowCount": "539",
+        "requestId": "e58f4293-0d1f-43ed-bfb4-0e064cd12f09"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    },
+    "readiness.xlsx": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-readiness-xlsx",
+      "status": 200,
+      "byteLength": 44758,
+      "sha256": "055f4dcdeea757dc7ff1b49eff48644ae914468ead99fd84ccc657e3cc057364",
+      "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-readiness.xlsx\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/readiness.xlsx",
+        "sha256": "055f4dcdeea757dc7ff1b49eff48644ae914468ead99fd84ccc657e3cc057364",
+        "byteLength": 44758,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "readiness",
+        "format": "xlsx"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": "n/a-binary-format"
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "055f4dcdeea757dc7ff1b49eff48644ae914468ead99fd84ccc657e3cc057364",
+        "byteLength": "44758",
+        "rowCount": "539",
+        "requestId": "c348ec96-f1f5-4fe3-9d75-70f536ba0a7d"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    },
+    "readiness.pdf": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-readiness-pdf",
+      "status": 200,
+      "byteLength": 24069,
+      "sha256": "0d24051108795072373fd00b598091288d95e90032695f49227d3f20fbef2c44",
+      "contentType": "application/pdf",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-readiness.pdf\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/readiness.pdf",
+        "sha256": "0d24051108795072373fd00b598091288d95e90032695f49227d3f20fbef2c44",
+        "byteLength": 24069,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "readiness",
+        "format": "pdf"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": "n/a-binary-format"
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "0d24051108795072373fd00b598091288d95e90032695f49227d3f20fbef2c44",
+        "byteLength": "24069",
+        "rowCount": "539",
+        "requestId": "5315bad1-f7c3-4a30-8a91-ad70f2f64cae"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    },
+    "audit.csv": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-audit-csv",
+      "status": 200,
+      "byteLength": 51048,
+      "sha256": "1f954f7e0bf0573620a6fb6e8329c18b6492fa641446fa1cdb966d49d5a0b96b",
+      "contentType": "text/csv",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-audit.csv\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/audit.csv",
+        "sha256": "1f954f7e0bf0573620a6fb6e8329c18b6492fa641446fa1cdb966d49d5a0b96b",
+        "byteLength": 51048,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "audit",
+        "format": "csv"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": true
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "1f954f7e0bf0573620a6fb6e8329c18b6492fa641446fa1cdb966d49d5a0b96b",
+        "byteLength": "51048",
+        "rowCount": "113",
+        "requestId": "6541e48c-8355-4393-b623-f97d155fb0a0"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    },
+    "audit.xlsx": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-audit-xlsx",
+      "status": 200,
+      "byteLength": 8965,
+      "sha256": "96c9a3a364f51a4f518357948945860d2ba2692faea71b74e7426e4dd75233fa",
+      "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-audit.xlsx\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/audit.xlsx",
+        "sha256": "96c9a3a364f51a4f518357948945860d2ba2692faea71b74e7426e4dd75233fa",
+        "byteLength": 8965,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "audit",
+        "format": "xlsx"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": "n/a-binary-format"
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "96c9a3a364f51a4f518357948945860d2ba2692faea71b74e7426e4dd75233fa",
+        "byteLength": "8965",
+        "rowCount": "113",
+        "requestId": "50e0bba7-025f-4e8c-93da-c99a00e75a3c"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    },
+    "audit.pdf": {
+      "purpose": "rc-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0-audit-pdf",
+      "status": 200,
+      "byteLength": 27356,
+      "sha256": "ac4966cd3333756b3889852b0049e5b70f30cf1b72374c296e7fc8b76f60d438",
+      "contentType": "application/pdf",
+      "contentDisposition": "attachment; filename=\"synthetic-legal-audit.pdf\"",
+      "artifact": {
+        "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/export-artifacts/audit.pdf",
+        "sha256": "ac4966cd3333756b3889852b0049e5b70f30cf1b72374c296e7fc8b76f60d438",
+        "byteLength": 27356,
+        "kind": "export-bytes",
+        "driver": "uat-g12",
+        "report": "audit",
+        "format": "pdf"
+      },
+      "scan": {
+        "secretsShaped": false,
+        "productionClaims": false,
+        "realHostnames": false,
+        "boundaryLanguage": "n/a-binary-format"
+      },
+      "auditRowCount": 1,
+      "responseCorrelationHeaders": {},
+      "responseCorrelation": "not_exposed",
+      "audit": {
+        "afterHash": "ac4966cd3333756b3889852b0049e5b70f30cf1b72374c296e7fc8b76f60d438",
+        "byteLength": "27356",
+        "rowCount": "113",
+        "requestId": "ff2f9b91-7e69-44e3-bb96-71c1e88ee4fb"
+      },
+      "hashBound": true,
+      "byteLengthBound": true,
+      "requestIdUuidShape": true
+    }
+  },
+  "negativeProbes": {
+    "unauthenticated": {
+      "status": 307,
+      "redirectedToLogin": true,
+      "contentType": "",
+      "bodyByteLength": 0,
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "looksLikeExportArtifact": false,
+      "disclosesExportBytes": false,
+      "auditRowsForPurpose": 0,
+      "artifactFileCreated": false,
+      "pass": true
+    },
+    "rateRejection": {
+      "fixtureArrangement": "direct-sql-audit-event-inserts-not-application-behavior",
+      "actorResolved": true,
+      "inWindowRowsAfterArrangement": "89",
+      "contentType": "text/plain;charset=UTF-8",
+      "bodyByteLength": 99,
+      "bodySha256": "7c8460f4b57673e8d0801269938946426f4f5d3d203d5912fc9457f0dad199e1",
+      "looksLikeExportArtifact": false,
+      "status": 429,
+      "auditRowsForNegativePurpose": 0,
+      "artifactFileCreated": false,
+      "pass": true,
+      "fixtureRowsPersist": "append-only-immutable-no-cleanup-possible-disposable-db-expires",
+      "appendOnlyProbe": {
+        "errorExcerpt": "ERROR:  audit_events rows are append-only/immutable and cannot be DELETE\nCONTEXT:  PL/pgSQL function prevent_update_delete() line 3 at RAISE\n",
+        "rejected": true
+      },
+      "appendOnlyEnforcementConfirmed": true
+    }
+  },
+  "orderingConstraint": {
+    "inWindowSuccessfulExports": 17,
+    "headroom": 43,
+    "required": 12,
+    "enforced": true
+  },
+  "rollup": {
+    "combosTotal": 12,
+    "statusAll200": true,
+    "nonzeroBytes": true,
+    "hashBoundCount": 12,
+    "byteLengthBoundCount": 12,
+    "exactlyOneAuditRowEach": true,
+    "contentHygieneClean": true,
+    "unauthenticatedPass": true,
+    "rateRejectionPass": true,
+    "requestIdUuidShapeAll": true,
+    "responseCorrelationRecorded": true,
+    "negativeBodiesNotArtifactShaped": true,
+    "appendOnlyProbeEnforced": true,
+    "artifactPathsPackageRelative": true
+  }
+}
