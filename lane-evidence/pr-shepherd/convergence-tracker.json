@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T17:04:59Z",
+  "generatedAt": "2026-12-20T17:28:29Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "d24d9f7e15a3e57c83d40958f3279c814bac8f83",
+    "originIntegration": "6dca92130649a309e722dc76d79b748267c04d7c",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-20T17:04:59Z",
+      "generatedAt": "2026-12-20T17:28:29Z",
       "allNineObservedOpen": true,
       "states": {
-        "136": "OPEN",
-        "77": "OPEN",
         "132": "OPEN",
-        "114": "OPEN",
-        "72": "OPEN",
         "105": "OPEN",
+        "114": "OPEN",
+        "77": "OPEN",
+        "72": "OPEN",
         "42": "OPEN",
         "44": "OPEN",
-        "55": "OPEN"
+        "55": "OPEN",
+        "136": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "PIN CUT at df1b16bf96aaa1b9a2e7dbfea55e27149930dc51: heavy validation GREEN all 7/7 steps single continuous execution — 1541/1541 tests serial, lint/typecheck/migrations(244)/evidence-scan/build/UAT(19/19) all green, evidence hash 23a8639c published. Pin ceremony verified byte-exact by angel (ancestry both atoms, zero-unexplained composition, LF census pass), alva (census totality, exact-commit chain closed), atlas, code-health. Run-3 procedure v2.0 adversarially reviewed CONFORM by arman. Freeze-watch ended, consolidation-watch begun. Execution-gates era. Close gate remains PREPARED_NOT_AUTHORIZED."
+      "note": "Run-3 preparation advancing at pin df1b16bf: procedure v2.1 absorbs arman machine-answers + probe choreography spec (insertion points, ordering, arrangement multiplicity, failure semantics) — 3/4 OQs closed, arman absorption verification CONFORM. Ariel TRIGGER 5 pin verification CLOSED — all elements machine-verified independently. Angel: migration tree object cryptographically identical across re-pin. CTO commits coordinator host execution availability for MC wave + run-3 (e1be937b). Pin checkout staged inert. Close gate remains PREPARED_NOT_AUTHORIZED."
     }
   },
   "humanApprovalMergeCheck": {
