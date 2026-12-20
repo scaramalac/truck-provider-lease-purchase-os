@@ -1,14 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-20T07:44:56.956Z)
+# SWARM BOT early warnings — current (2026-12-20T07:50:06.263Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 2h 28m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T05:16:13.000Z |
-| critical | noe | dead | 13h 23m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 5h | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | transport-primary | dead | 23h 5m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T07:24:31.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-20T07:29:50.000Z |
+| critical | cto | dead | 2h 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T05:16:13.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T07:29:14.000Z |
+| critical | noe | dead | 13h 28m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 5h 5m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T07:29:17.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-20T07:29:19.000Z |
+| critical | transport-primary | dead | 23h 10m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** f662963 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
