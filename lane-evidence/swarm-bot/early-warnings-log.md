@@ -251,3 +251,7 @@
 ## 2026-12-20T06:39:44.293Z
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+
+## 2026-12-20T06:45:02.178Z
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-20T06:22:52.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-20T06:22:48.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
