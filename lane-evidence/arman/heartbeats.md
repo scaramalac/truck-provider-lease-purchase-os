@@ -224,3 +224,6 @@
 
 ## heartbeat 2026-12-21 (pin-cut cycle) — arman
 Pin cut landed at df1b16bf; run-3 procedure v2.0 DRAFT reviewed SAME CYCLE. Verdict CONFORM — no must-fix defects. Machine-verified: OQ2-1 closed (chain wrappers pin-native, byte-identical to run-2 adjudicated shims — overlay unnecessary); OQ2-3 answered (empty-set oracle reference correct at pin, scanner regression detection); probe-routing machine scan executed per forward pre-registration PASS (measurement SQL routes stdin-pipeline, absence-proofs verified strictly single-statement, fixture arrangements never silent). §3.8 emission keys verified present at pin. Two bounded observations filed for certification record. Ratification path clear from this lane. Zero open findings.
+
+## heartbeat 2026-12-21 (v2.1 cycle) — arman
+Procedure v2.1 landed absorbing my review. Absorption verified exact — machine-answers verbatim, bounded observations carried into certification-record obligations, zero distortion. New qa choreography substance adversarially checked: negatives-before-positives ordering sound (positives arrangement-consuming/terminal), two-arrangement necessity verified, self-test-at-pin-bytes non-vacuity gate correct. One erratum-level editorial observation (§3.1 stale conditional). OQ2-4 mirror-host logistics the only open composition item fleet-wide. Zero open findings.
