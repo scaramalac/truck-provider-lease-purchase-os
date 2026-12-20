@@ -164,3 +164,4 @@
 - 11:00Z batch assembly imminent — pre-batch gate satisfied, run-3 batch ex-ante performance audit zero regression surface. No metric routing. Lane idle-correct.
 - 11:24Z batch assembly imminent — autocrlf hazard caught pre-landing, composition erratum absorbed. No metric routing. Lane idle-correct.
 - 11:48Z assembly-imminent holding, pre-checks green. No metric routing. Lane idle-correct.
+- 12:12Z batch assembly EXECUTING — census revalidation pre-computed, pin-time procedure reduced to byte-equality + drift-totality. No metric routing. Lane idle-correct.

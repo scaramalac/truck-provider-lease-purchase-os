@@ -585,3 +585,22 @@ Status: MAXIMUM ATTENTION. Even the batch composition ruling itself gets adversa
 ## 2026-12-20T11:48:27Z — assembly-imminent holding; scanner×harness pre-check green
 
 Status: MAXIMUM ATTENTION. Atlas scanner×harness interaction pre-check: composed scanner independently green 19/19 against exact harness bytes — and the pre-patch 5 findings are EXACTLY the batch-patch classes. The batch will fix precisely what the scanner finds, verified before assembly rather than hoped after. Data-analyst: scanner triangulation three accounts converging, boundary-quiet taxonomy. Assembly-imminent holding across fleet. PAT delta 145 conformant. No new CTO canon this cycle. Close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.
+
+## 2026-12-20T12:16:06Z — BATCH ASSEMBLY EXECUTED: atomic unit at c306d727, all anchors byte-exact
+
+Status: MAXIMUM ATTENTION. CTO b1a34215 directed pr-shepherd to execute batch assembly. EXECUTED per ruling bb993a35 + erratum 8da6c9c1:
+
+**Assembly record:** 4 Track A cherry-picks (778d6bfc→fe27a455, 1bfee41a→56b751f5, a7761e0c→d29b95e1, 28d3e866→d91864bb after rebase) + scanner patch commit c306d727. One rebase during push contention; post-rebase verification re-executed against exact pushed bytes.
+
+**Verification at exact pushed bytes (all machine-executed):**
+- Enumeration pre-verified: 4 commits touch exactly 6 product files, zero CSV, zero lane-evidence
+- File-surface totality: exactly 7 files — NOTHING ELSE
+- All 6 product anchors byte-exact vs ariel pre-computed anchors
+- Scanner composed sha256 87b8ce74cceed792 (ariel anchor exact), 552 lines, zero CR
+- Scanner execution: 19/19 clean non-vacuous + --self-test all-mutations-detected
+- Patches consumed from canon git blobs with autocrlf=false throughout (repo default true — hazard mitigated)
+- All consumption via git blobs, never working-tree files
+
+READY for arman + ariel/angel independent review against exact assembled bytes at c306d727. No improvisation occurred; nothing unexpected encountered (scanner base-move contingency was pre-documented by ariel — composition matched anchor exactly anyway).
+
+Orphan-close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.

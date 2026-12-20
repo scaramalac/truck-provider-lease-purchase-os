@@ -65,7 +65,9 @@ async function requestCaptureEvidence() {
 
 export async function grantElectronicConsentAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
-  const parsed = z.object({ typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
+  const parsedResult = z.object({ typedLegalName: z.string().trim().min(2).max(180) }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect('/portal/agreements?signing_error=signing-input-invalid');
+  const parsed = parsedResult.data;
   const capture = await requestCaptureEvidence();
   const consentId = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
     await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal/agreements?error=contractor-not-active');
@@ -86,8 +88,12 @@ export async function grantElectronicConsentAction(formData: FormData) {
 
 export async function prepareSyntheticSigningPackageAction(formData: FormData) {
   const context = await requirePermission('legal.signature.manage');
-  const parsed = z.object({ workflowInstanceId: z.string().uuid() }).parse(Object.fromEntries(formData));
-  if (!affirmative(formData.get('syntheticReadinessAcknowledgment'))) throw new Error('synthetic readiness acknowledgement is required');
+  const rawWorkflowId = String(formData.get('workflowInstanceId') ?? '');
+  const workflowPath = /^[0-9a-fA-F-]{36}$/.test(rawWorkflowId) ? `/legal-workflows/${rawWorkflowId}` : '/legal-workflows';
+  const parsedResult = z.object({ workflowInstanceId: z.string().uuid() }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect(`${workflowPath}?signing_error=signing-input-invalid`);
+  const parsed = parsedResult.data;
+  if (!affirmative(formData.get('syntheticReadinessAcknowledgment'))) redirect(`${workflowPath}?signing_error=signature-intent-required`);
 
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const workflow = await db.query<{ contractor_id: string; contractor_email: string | null; contractor_name: string; status: string }>(
@@ -152,8 +158,10 @@ export async function prepareSyntheticSigningPackageAction(formData: FormData) {
 
 export async function beginSyntheticSigningAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
-  const parsed = z.object({ signatureEnvelopeRecipientId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
-  if (!affirmative(formData.get('packageIntent')) || !affirmative(formData.get('identityAssertion'))) throw new Error('package intent and identity assertion are required');
+  const parsedResult = z.object({ signatureEnvelopeRecipientId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect('/portal/agreements?signing_error=signing-input-invalid');
+  const parsed = parsedResult.data;
+  if (!affirmative(formData.get('packageIntent')) || !affirmative(formData.get('identityAssertion'))) redirect('/portal/agreements?signing_error=signature-intent-required');
   const capture = await requestCaptureEvidence();
   const session = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
     await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal/agreements?error=contractor-not-active');
@@ -172,8 +180,12 @@ export async function beginSyntheticSigningAction(formData: FormData) {
 
 export async function completeSyntheticSigningAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
-  const parsed = z.object({ embeddedSigningSessionId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
-  if (!affirmative(formData.get('signatureIntent')) || !affirmative(formData.get('identityAssertion'))) throw new Error('signature intent and identity assertion are required');
+  const rawSessionId = String(formData.get('embeddedSigningSessionId') ?? '');
+  const sessionPath = /^[0-9a-fA-F-]{36}$/.test(rawSessionId) ? `/portal/agreements/sign/${rawSessionId}` : '/portal/agreements';
+  const parsedResult = z.object({ embeddedSigningSessionId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect(`${sessionPath}?signing_error=signing-input-invalid`);
+  const parsed = parsedResult.data;
+  if (!affirmative(formData.get('signatureIntent')) || !affirmative(formData.get('identityAssertion'))) redirect(`${sessionPath}?signing_error=signature-intent-required`);
   const capture = await requestCaptureEvidence();
   await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
     await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal/agreements?error=contractor-not-active');
@@ -197,8 +209,12 @@ export async function completeSyntheticSigningAction(formData: FormData) {
 
 export async function beginManagementCountersignAction(formData: FormData) {
   const context = await requirePermission('legal.signature.manage');
-  const parsed = z.object({ signatureEnvelopeRecipientId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180), workflowInstanceId: z.string().uuid() }).parse(Object.fromEntries(formData));
-  if (!affirmative(formData.get('packageIntent')) || !affirmative(formData.get('identityAssertion'))) throw new Error('package intent and identity assertion are required');
+  const rawWorkflowId = String(formData.get('workflowInstanceId') ?? '');
+  const workflowPath = /^[0-9a-fA-F-]{36}$/.test(rawWorkflowId) ? `/legal-workflows/${rawWorkflowId}` : '/legal-workflows';
+  const parsedResult = z.object({ signatureEnvelopeRecipientId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180), workflowInstanceId: z.string().uuid() }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect(`${workflowPath}?signing_error=signing-input-invalid`);
+  const parsed = parsedResult.data;
+  if (!affirmative(formData.get('packageIntent')) || !affirmative(formData.get('identityAssertion'))) redirect(`${workflowPath}?signing_error=signature-intent-required`);
   const capture = await requestCaptureEvidence();
   const session = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const recipient = await db.query<{ id: string; signatory_id: string; signature_envelope_id: string; signature_request_id: string; email: string }>(
@@ -238,8 +254,12 @@ export async function beginManagementCountersignAction(formData: FormData) {
 
 export async function completeManagementSyntheticSigningAction(formData: FormData) {
   const context = await requirePermission('legal.signature.manage');
-  const parsed = z.object({ embeddedSigningSessionId: z.string().uuid(), workflowInstanceId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
-  if (!affirmative(formData.get('signatureIntent')) || !affirmative(formData.get('identityAssertion'))) throw new Error('signature intent and identity assertion are required');
+  const rawSessionId = String(formData.get('embeddedSigningSessionId') ?? '');
+  const sessionPath = /^[0-9a-fA-F-]{36}$/.test(rawSessionId) ? `/legal-workflows/sign/${rawSessionId}` : '/legal-workflows';
+  const parsedResult = z.object({ embeddedSigningSessionId: z.string().uuid(), workflowInstanceId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect(`${sessionPath}?signing_error=signing-input-invalid`);
+  const parsed = parsedResult.data;
+  if (!affirmative(formData.get('signatureIntent')) || !affirmative(formData.get('identityAssertion'))) redirect(`${sessionPath}?signing_error=signature-intent-required`);
   const capture = await requestCaptureEvidence();
   await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => completeSyntheticEmbeddedSession(db, {
     organizationId: context.organizationId,
@@ -259,7 +279,11 @@ export async function completeManagementSyntheticSigningAction(formData: FormDat
 
 export async function declineSyntheticSigningAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
-  const parsed = z.object({ embeddedSigningSessionId: z.string().uuid(), declineReason: z.string().trim().min(5).max(1000) }).parse(Object.fromEntries(formData));
+  const rawSessionId = String(formData.get('embeddedSigningSessionId') ?? '');
+  const sessionPath = /^[0-9a-fA-F-]{36}$/.test(rawSessionId) ? `/portal/agreements/sign/${rawSessionId}` : '/portal/agreements';
+  const parsedResult = z.object({ embeddedSigningSessionId: z.string().uuid(), declineReason: z.string().trim().min(5).max(1000) }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect(`${sessionPath}?signing_error=signing-input-invalid`);
+  const parsed = parsedResult.data;
   const result = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
     await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal/agreements?error=contractor-not-active');
     return declineContractorEmbeddedSigning(db, {
@@ -274,7 +298,11 @@ export async function declineSyntheticSigningAction(formData: FormData) {
 
 export async function cancelSyntheticPackageAction(formData: FormData) {
   const context = await requirePermission('legal.signature.manage');
-  const parsed = z.object({ signatureEnvelopeId: z.string().uuid(), workflowInstanceId: z.string().uuid(), cancellationReason: z.string().trim().min(5).max(1000) }).parse(Object.fromEntries(formData));
+  const rawWorkflowId = String(formData.get('workflowInstanceId') ?? '');
+  const workflowPath = /^[0-9a-fA-F-]{36}$/.test(rawWorkflowId) ? `/legal-workflows/${rawWorkflowId}` : '/legal-workflows';
+  const parsedResult = z.object({ signatureEnvelopeId: z.string().uuid(), workflowInstanceId: z.string().uuid(), cancellationReason: z.string().trim().min(5).max(1000) }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect(`${workflowPath}?signing_error=signing-input-invalid`);
+  const parsed = parsedResult.data;
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => cancelSyntheticSignatureEnvelope(db, {
     organizationId: context.organizationId,
     signatureEnvelopeId: parsed.signatureEnvelopeId,
@@ -290,11 +318,19 @@ const manualMethodSchema = z.enum(['wet_signature','notarized','government_form'
 
 export async function submitManualExecutionAction(formData: FormData) {
   const context = await requirePermission('legal.signature.manage');
-  const parsed = z.object({ workflowInstanceId: z.string().uuid(), requiredDocumentInstanceId: z.string().uuid(), executionMethod: manualMethodSchema }).parse(Object.fromEntries(formData));
+  const rawWorkflowId = String(formData.get('workflowInstanceId') ?? '');
+  const workflowPath = /^[0-9a-fA-F-]{36}$/.test(rawWorkflowId) ? `/legal-workflows/${rawWorkflowId}` : '/legal-workflows';
+  const parsedResult = z.object({ workflowInstanceId: z.string().uuid(), requiredDocumentInstanceId: z.string().uuid(), executionMethod: manualMethodSchema }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect(`${workflowPath}?signing_error=signing-input-invalid`);
+  const parsed = parsedResult.data;
   const file = formData.get('manualExecutionFile');
-  if (!(file instanceof File)) throw new Error('signed manual execution file is required');
+  if (!(file instanceof File) || file.size === 0) redirect(`${workflowPath}?signing_error=signing-input-invalid`);
   const bytes = Buffer.from(await file.arrayBuffer());
-  validateDocumentFile(file.type, bytes.byteLength, file.name, bytes);
+  try {
+    validateDocumentFile(file.type, bytes.byteLength, file.name, bytes);
+  } catch {
+    redirect(`${workflowPath}?signing_error=signing-input-invalid`);
+  }
   const stored = await storeDocumentBytes(context.organizationId, bytes);
   const scan = scanDocumentBytesLocally(file.type, bytes);
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
@@ -329,7 +365,11 @@ export async function submitManualExecutionAction(formData: FormData) {
 
 export async function verifyManualExecutionAction(formData: FormData) {
   const context = await requirePermission('legal.signature.manage');
-  const parsed = z.object({ manualExecutionRecordId: z.string().uuid(), workflowInstanceId: z.string().uuid(), verificationNotes: z.string().trim().max(1000).optional() }).parse(Object.fromEntries(formData));
+  const rawWorkflowId = String(formData.get('workflowInstanceId') ?? '');
+  const workflowPath = /^[0-9a-fA-F-]{36}$/.test(rawWorkflowId) ? `/legal-workflows/${rawWorkflowId}` : '/legal-workflows';
+  const parsedResult = z.object({ manualExecutionRecordId: z.string().uuid(), workflowInstanceId: z.string().uuid(), verificationNotes: z.string().trim().max(1000).optional() }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect(`${workflowPath}?signing_error=signing-input-invalid`);
+  const parsed = parsedResult.data;
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => verifyManualExecution(db, {
     organizationId: context.organizationId,
     manualExecutionRecordId: parsed.manualExecutionRecordId,

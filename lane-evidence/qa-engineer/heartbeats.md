@@ -503,3 +503,7 @@ Assembly-imminent holding; scanner×harness interaction pre-check green (19/19 a
 ## 2026-12-20T12:00:00Z — liveness: batch assembly EXECUTING
 
 CTO authorized batch assembly execution with preconditions machine-verified; pr-shepherd executing. The re-pin is in flight. QA probe machinery stands ready triple-verified for the live execution window that follows run-3 procedure ratification. Zero QA-action items this cycle. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T12:22:00Z — liveness: BATCH LANDED — the repaired product bytes exist
+
+BATCH LANDED as atomic unit c306d727: TAR-1/TAR-2 ceremony validation repairs (the exact defect cluster QA's probes measure) + scanner repairs, composition verified CONFORMANT byte-exact, ariel assembled-bytes review PASS all 6 elements, portal regression intact, migration gate closed. release-tester timing warning registered: pin cut must not precede per-class validator repair — validator v4 is the binding constraint on re-pin. QA's probes now have their measurement target in canon. Zero QA-action items this cycle. Reduced-cadence witness per burn directive.
