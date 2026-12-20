@@ -401,3 +401,11 @@
 - WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T08:22:16.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-20T08:22:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - CRITICAL: `transport-primary` entered no-signal (was dead), age 3d, last activity never observed; assignment: unknown
+
+## 2026-12-20T08:47:46.353Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-20T08:25:36.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-20T08:26:35.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
