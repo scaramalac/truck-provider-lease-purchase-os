@@ -1,15 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T16:16:48.622Z)
+# SWARM BOT early warnings — current (2026-12-20T16:22:06.009Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **28**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **28**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-20T15:56:11.000Z |
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-20T15:56:19.000Z |
-| critical | noe | dead | 21h 55m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 13h 32m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-20T15:56:39.000Z |
+| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T15:59:50.000Z |
+| critical | noe | dead | 22h | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-20T15:59:14.000Z |
+| critical | pluto | dead | 13h 37m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | security-reviewer | idle | 24m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T15:57:59.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T16:01:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 0ba1cf0 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-027 adjudication deduplication row
