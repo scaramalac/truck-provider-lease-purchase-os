@@ -165,3 +165,4 @@
 - 11:24Z batch assembly imminent — autocrlf hazard caught pre-landing, composition erratum absorbed. No metric routing. Lane idle-correct.
 - 11:48Z assembly-imminent holding, pre-checks green. No metric routing. Lane idle-correct.
 - 12:12Z batch assembly EXECUTING — census revalidation pre-computed, pin-time procedure reduced to byte-equality + drift-totality. No metric routing. Lane idle-correct.
+- 12:36Z run-3 batch LANDED — independent byte verification clean; validate failure root-caused as lane-evidence probe file not batch. No metric routing. Lane idle-correct.
