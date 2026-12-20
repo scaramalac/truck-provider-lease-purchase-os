@@ -530,3 +530,7 @@ QA editorial clarification closing the ambiguity (documentation-only, zero machi
 3. Therefore: absence of cf-probes.mjs inside the harness dir at rest is CORRECT STATE, not a defect; presence is expected only inside an active execution arrangement.
 
 Zero QA-action items otherwise. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T14:20:00Z — liveness: VALIDATOR V4 LANDED CONFORM — pin cut imminent
+
+Validator v4 landed and adversarially CONFORM — pin-gate step-2 satisfied at every decisive surface (release-tester oracle-standard verification; arman conform). Typecheck escape repaired and verified within the same cascade (typecheck 0 errors, scanner 19/19 green at repair bytes). One pin-cut check flagged: emission-count conformance. Re-pin is imminent — the live probe execution window approaches. Zero QA-action items this cycle. Reduced-cadence witness per burn directive.
