@@ -332,3 +332,8 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-20T07:19:07.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T07:44:56.956Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-20T07:24:31.000Z; assignment: Independent wave verification; note stale heavy-green caveat
