@@ -1,0 +1,22 @@
+diff --git a/lib/rc-g24-uat-rollup.ts b/lib/rc-g24-uat-rollup.ts
+index e034d7a6..f1781cfd 100644
+--- a/lib/rc-g24-uat-rollup.ts
++++ b/lib/rc-g24-uat-rollup.ts
+@@ -349,17 +349,6 @@ export const G14_CLASS_PROBE_FRAGMENT_MAP: Readonly<Record<string, string>> = Ob
+   title_transfer: 'title-transfer-event'
+ });
+ 
+-// EG gates whose consequential mutation class requires a UAT-G14 cross-reference.
+-export const G14_CROSS_REFERENCE_EFFECTS: readonly string[] = Object.freeze([
+-  'contract_execution',
+-  'contractor_activation',
+-  'equipment_assignment_activation',
+-  'settlement_posting',
+-  'settlement_deduction',
+-  'ancillary_authorization',
+-  'title_transfer'
+-]);
+-
+ // ---------- main validator ----------
+ 
+ interface ValidationState {
