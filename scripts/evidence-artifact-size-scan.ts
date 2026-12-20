@@ -39,7 +39,11 @@ const grandfatheredArtifacts = new Map<string, string>([
   ['lane-evidence/release-tester/api-evidence/runs-branch-page1.json', 'e0c4e8ab4c6a8e34de5d054764d3bd56fd3b6487244421a118b37483bf10dbfa'],
   ['lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json', '7e04e85f8777e72a6f64a9871150e5df5304fde5d04b07c5caadf1ace50be7d6'],
   ['docs/evidence/gate-c-final-zero-count-scan.json', 'dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5'],
-  ['lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json', 'a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d']
+  ['lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json', 'a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d'],
+  // run-2 exact-object exception per CTO pre-adjudication
+  // run2-cigate-artifact-predisposition-2026-12-19 -- sha256 cross-verified against
+  // the package rollup ciGateLinkage.artifactRef record.
+  ['lane-evidence/security-reviewer/run2-freeze-package-9c1b812d/ci-gate-evidence.json', '53cbea3781d070ee14ba88f65ff12c8de4f110f54042fb90982d2f3312b8376f']
 ]);
 
 export function isScannedEvidenceArtifact(file: string, contentClass: EvidenceArtifactContentClass = 'unknown') {
