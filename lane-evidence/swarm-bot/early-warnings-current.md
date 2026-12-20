@@ -1,17 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-20T01:20:47.926Z)
+# SWARM BOT early warnings — current (2026-12-20T01:26:45.812Z)
 
 Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T00:58:32.000Z |
-| warning | cto | idle | 28m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T00:51:58.000Z |
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T00:58:39.000Z |
-| critical | noe | dead | 6h 59m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 4h 23m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-20T00:58:48.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T00:58:50.000Z |
-| critical | transport-primary | dead | 16h 41m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T01:04:25.000Z |
+| warning | code-reaper | idle | 22m | adjoining-fanatic | — | 2026-12-20T01:04:12.000Z |
+| warning | cto | idle | 34m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T00:51:58.000Z |
+| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-20T01:04:50.000Z |
+| critical | noe | dead | 7h 5m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 4h 29m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T01:04:22.000Z |
+| critical | transport-primary | dead | 16h 47m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 7c6070a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-008 functional testing evidence
