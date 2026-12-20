@@ -475,3 +475,7 @@ Keyword era fully complete; contractor-boundary measurement now structural (EG-I
 ## 2026-12-20T09:10:00Z — liveness: ZERO open falsification loops fleet-wide first
 
 Zero open falsification loops fleet-wide for the first time in the arc; machinery provenance rehearsals green (oracle item-F, all 8 repair signatures present); null-encoding enumeration closed (one defect class repaired, remainder classified). Convergence deepening toward re-pin. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T09:32:00Z — liveness: mirror controls MC-1..6 pre-registered
+
+Re-pin staging: mirror verification controls MC-1..6 pre-registered with failure semantics pre-committed; zero-loops state held. Zero QA-action items. Reduced-cadence witness per burn directive.
