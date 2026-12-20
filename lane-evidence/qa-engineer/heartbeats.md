@@ -570,3 +570,7 @@ Pin verification CLOSED dual-lane corroborated; procedure v2.1 absorbed QA's cho
 ## 2026-12-20T17:58:00Z — liveness: MC wave executing — MC-1 PASS quadruple-verified
 
 MC mirror wave executing: MC-1 PASS quadruple-verified — the G14-vacuity repair proven live at product level (stdin semantics all 4 subcontrols green, cross-host corroborated). Even the maiden mirror run caught a decorative-pass construction honestly confined (1c) — the machinery measuring itself honestly on maiden execution exactly as canonized. Serial floor corroboration GREEN 1539/1541 with 2 POSIX-env reds classified. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T18:25:00Z — liveness: autocrlf doctrine fully resolved — posix-pivot adjudicated
+
+Autocrlf posix-pivot adjudicated and absorbed into procedure v2.3: byte-identity supersedes the CR-scan proxy — the exact transformation-vs-content decomposition QA's prior-art input corroborated now fully metabolized as ratified run-3 doctrine. Serial floor GREEN at pin. Executable CR surface zero-drift across pin boundary (6 files/1457 bytes frozen normalization target). Zero QA-action items. Reduced-cadence witness per burn directive.

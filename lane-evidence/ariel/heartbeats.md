@@ -321,3 +321,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T17:58Z — MC-1 adversarial recomputation PASS CONFORMANT published: all subcontrols recomputed from raw captures zero divergence; decorative-pass byte-verified confined to L35/1c exactly (L17/L27/L45 all compute) — the FALS-B1a decorative-guard class now caught reflexively fleet-wide, doctrine metabolized
   - MC-2 highest-stakes control armed for recomputation on capture landing
+
+- 2026-12-20T18:25Z — posix-pivot F1 vacuity hinge independently machine-verified at pin bytes: ZERO CR-carriers in all three attributed path classes (db/migrations/*.sql + tests/fixtures/certification/*.json + synthetic-datatruck CSV enumerated tree-wide at df1b16bf) — arman's false-premise correction exact in principle, vacuous at this pin exactly as alva verified; triple-verified hinge
+  - F2 instrument binding conformance note: ariel's byte-identity verifications throughout the wave used raw-byte hashing both sides (cat-file blob extraction + independent sha256) — conformant with the binding by construction; cat-file -p reads raw blob objects without attribute conversion, correct instrument
+  - pivot adjudication continuous with ariel CR-inventory position: byte-identity is ground truth, proxy scans conveniences never evidence — now binding doctrine with corrected premise
