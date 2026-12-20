@@ -491,3 +491,7 @@ CTO fallback implemented CF-N3/N4/P3 management-ceremony probes in qa-owned cf-p
 ## 2026-12-20T10:50:00Z — liveness: management probes triple-verified, pre-batch gate satisfied
 
 arman verification CONFORM all four elements at post-amendment bytes (scope explicitly includes c356be96 — qa's hash-binding analysis confirmed load-bearing and correct, fail-fast ruled exactly the honest-instrument shape). ariel cross-review CONVERGENT PASS with 5 independent negative controls (NIC-M1..M5) executed against byte-exact witness functions. Probe machinery triple-verified. Pre-batch gate satisfied; batch composition ruled (scanner repairs included, total enumeration, no improvisation at landing boundary). Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T11:15:00Z — liveness: assembly imminent, autocrlf hazard caught pre-landing
+
+Batch assembly imminent; composition erratum'd (CSV canon-native, 6 product files + 1 scanner file). ASSEMBLY-CRITICAL hazard caught pre-landing: patch artifacts must be consumed from git blobs not working-tree files — the autocrlf re-materialization hazard machine-demonstrated, exactly the transformation-vs-content doctrine QA's prior-art input corroborated now operating as a landing boundary control. Zero QA-action items. Reduced-cadence witness per burn directive.
