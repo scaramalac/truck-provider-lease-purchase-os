@@ -172,8 +172,12 @@ export async function beginSyntheticSigningAction(formData: FormData) {
 
 export async function completeSyntheticSigningAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
-  const parsed = z.object({ embeddedSigningSessionId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
-  if (!affirmative(formData.get('signatureIntent')) || !affirmative(formData.get('identityAssertion'))) throw new Error('signature intent and identity assertion are required');
+  const rawSessionId = String(formData.get('embeddedSigningSessionId') ?? '');
+  const sessionPath = /^[0-9a-fA-F-]{36}$/.test(rawSessionId) ? `/portal/agreements/sign/${rawSessionId}` : '/portal/agreements';
+  const parsedResult = z.object({ embeddedSigningSessionId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect(`${sessionPath}?signing_error=signing-input-invalid`);
+  const parsed = parsedResult.data;
+  if (!affirmative(formData.get('signatureIntent')) || !affirmative(formData.get('identityAssertion'))) redirect(`${sessionPath}?signing_error=signature-intent-required`);
   const capture = await requestCaptureEvidence();
   await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
     await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal/agreements?error=contractor-not-active');
@@ -259,7 +263,11 @@ export async function completeManagementSyntheticSigningAction(formData: FormDat
 
 export async function declineSyntheticSigningAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
-  const parsed = z.object({ embeddedSigningSessionId: z.string().uuid(), declineReason: z.string().trim().min(5).max(1000) }).parse(Object.fromEntries(formData));
+  const rawSessionId = String(formData.get('embeddedSigningSessionId') ?? '');
+  const sessionPath = /^[0-9a-fA-F-]{36}$/.test(rawSessionId) ? `/portal/agreements/sign/${rawSessionId}` : '/portal/agreements';
+  const parsedResult = z.object({ embeddedSigningSessionId: z.string().uuid(), declineReason: z.string().trim().min(5).max(1000) }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect(`${sessionPath}?signing_error=signing-input-invalid`);
+  const parsed = parsedResult.data;
   const result = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
     await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal/agreements?error=contractor-not-active');
     return declineContractorEmbeddedSigning(db, {
