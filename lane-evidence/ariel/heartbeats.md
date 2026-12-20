@@ -290,3 +290,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T14:40Z — validator-v4 cross-review CONFORM published: key migration byte-exact vs verified atlas index, per-class logic adversarially probed clean (no vacuous-pass path), scanner escape repair verified compile+runtime green
   - 3 local test failures ROOT-CAUSED machine-exact: autocrlf provenance-hash contamination (artifact embeds blob-sha cef6bc66, working-tree derives 6a159880 — 310 CR bytes) — FOURTH surface of CR hazard family; environment-induced not implementation defect; CI unaffected
   - pin-gate step-2 GREEN from ariel's seat — three independent lanes orthogonal depths
+
+- 2026-12-20T14:48Z — PIN-CUT WATCH at maximum readiness: T5 ancestry anchors pre-verified at current tip — all four required elements ancestor-confirmed (batch c306d727, v4 e640aa92, escape repair a8b12e6f, consolidation 4d5fb191); T6 post-v4 emitter anchor captured (rc-g24 blob 12071176a25a8334)
+  - GAP WATCH: heavy-validation green evidence NOT yet in canon at this writing — sequencing binding requires it BEFORE pin cut; if pin cuts without published validation green at exact commit, T5 verification flags as halting defect per CTO sequencing restated in v4 execution record
