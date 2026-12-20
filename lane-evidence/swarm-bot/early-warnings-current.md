@@ -1,17 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-20T15:01:50.822Z)
+# SWARM BOT early warnings — current (2026-12-20T15:06:59.562Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **24**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **24**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T14:40:12.000Z |
-| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-20T14:39:53.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-20T14:40:00.000Z |
-| critical | noe | dead | 20h 40m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 12h 17m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-20T14:40:53.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T14:39:59.000Z |
+| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-20T14:46:34.000Z |
+| critical | noe | dead | 20h 45m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 12h 22m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | security-reviewer | idle | 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T14:41:53.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T14:46:24.000Z |
 
 ## Freeze-window warnings
 - **critical** ed434c6 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-024 conduct evidence row

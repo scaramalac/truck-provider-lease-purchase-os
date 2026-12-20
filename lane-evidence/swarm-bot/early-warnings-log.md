@@ -1013,3 +1013,13 @@
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-20T14:40:00.000Z; assignment: unknown
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-20T14:40:53.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-20T14:39:59.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-20T15:06:59.562Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-20T14:46:34.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-20T14:41:53.000Z; assignment: Security review/verdict relay
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-20T14:46:24.000Z; assignment: Independent wave verification; note stale heavy-green caveat
