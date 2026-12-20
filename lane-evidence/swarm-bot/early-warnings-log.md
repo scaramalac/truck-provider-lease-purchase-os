@@ -844,3 +844,8 @@
 ## 2026-12-20T13:16:41.424Z
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-20T12:56:18.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T13:21:51.023Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-20T12:59:20.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-20T12:59:11.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
