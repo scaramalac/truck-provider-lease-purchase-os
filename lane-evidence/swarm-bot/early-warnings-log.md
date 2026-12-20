@@ -4627,3 +4627,6 @@
 ## 2026-12-20T02:16:23.903Z
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-20T01:55:04.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T02:21:38.876Z
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
