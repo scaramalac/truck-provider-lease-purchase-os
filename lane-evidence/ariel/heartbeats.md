@@ -168,3 +168,6 @@ Increment 4 published: 13/52 scripts honest-FAIL inside attested scope, failure 
 
 ## 2026-12-20T04:05Z — attribution increments 5-6 published — Class-D mechanisms exact
 Increment 5: probe_surface_blocked keyword-instrument mechanism exact (regex vocabulary, never access state) + visual ground truth from frozen screenshots. Increment 6: G13 full reconstruction — form-absence blind spot, baseline-stripping absolute-count construction, transform-layer emission gaps; deciding fields existed at runtime, never emitted. Raw driver outputs systemically absent from package. Continuing G00/G08/G10/G14-positive instrument inspection.
+
+## 2026-12-20T04:35Z — attribution assignment scope COMPLETE — increments 5-8 published
+Full 13-script census machine-measured: 11/13 exact Class-D instrument mechanisms demonstrated at pin bytes, G14-positive sole genuinely-open residue, zero clean product-defect attributions. EG uniformity = single recurring surface consistent. G02 internal inconsistency machine-demonstrated. Systemic emission findings enumerated for certification record. Watch for CTO composition; step-5 journal surface still open (publication requested by arman too).
