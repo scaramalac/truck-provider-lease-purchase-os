@@ -1820,3 +1820,12 @@
 - RESOLVED: `ariel` returned to active (was idle); assignment: unknown
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-20T23:02:36.000Z; assignment: unknown
+
+## 2026-12-20T23:28:52.895Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-20T23:08:04.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-20T23:07:57.000Z; assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T23:07:54.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-20T23:08:32.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-20T23:07:39.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-20T23:07:52.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
