@@ -1,19 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T20:46:51.330Z)
+# SWARM BOT early warnings — current (2026-12-20T20:54:00.656Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **34**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **34**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 23m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T20:23:32.000Z |
-| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-20T20:25:38.000Z |
-| warning | cto | idle | 1h 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T19:19:57.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T20:26:43.000Z |
+| warning | cto | idle | 1h 34m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T19:19:57.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-20T20:25:46.000Z |
-| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-20T20:23:54.000Z |
-| critical | pluto | dead | 18h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | security-reviewer | idle | 1h 48m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| critical | pluto | dead | 18h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | security-reviewer | idle | 1h 55m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T20:33:45.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T20:33:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 6e13205 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-038 UAT expansion row
