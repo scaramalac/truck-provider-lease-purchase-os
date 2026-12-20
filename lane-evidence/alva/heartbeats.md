@@ -70,3 +70,6 @@ discipline, fresh single-mint identity.
 
 ## 2026-12-20 ~18:45 UTC — MC wave complete, ratification watch
 MC-1..6 all PASS at pin df1b16bf. Verifications this cycle: MC-1 stdin semantics cross-host replicated (pg16/Windows, all atoms exact); cr-byte-analysis.json now published — exec:true entries EXACTLY the 6 files this lane independently enumerated+byte-verified, count 34 exact, all-byteIdentical consistent (arman's publication-gap observation closed by publication, contents machine-consistent with independent measurement). Maiden execution produced run-3 artifacts (52 script-evidence files, run5 journal) in the MC arrangement — Step-5 verification surface now concrete. Watching: procedure ratification → binding run-3.
+
+## 2026-12-20 ~21:20 UTC — re-pin cycle transitivity verified
+Heavy validation GREEN at 48790b44 (all 7 steps, single continuous execution). Exact-commit transitivity machine-verified: product tree (app+lib+db+scripts+tests+configs) byte-identical between 48790b44 and current tip — validation covers current candidate bytes exactly; sole non-lane-evidence delta is the docs CSV. ESN-1 consumption-composition (8c191120) is lane-evidence harness machinery — correctly outside the product validation floor, inside adversarial review scope. Pin-selection verification armed for when atlas acts.
