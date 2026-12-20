@@ -1640,3 +1640,8 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-20T20:54:19.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-20T20:55:10.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T21:21:32.660Z
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
