@@ -72,3 +72,9 @@
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-20T03:43:12.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T04:15:45.113Z
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-20T03:53:18.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-20T03:52:04.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-20T03:53:18.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
