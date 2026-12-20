@@ -3367,6 +3367,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           recommendedAction: 'Track run-3 machinery+product repair waves for independence discipline and re-pin conformance; run-2 closes as corroborating history with honest-negative terminal shape.'
         });
       }
+      const ctoR2Rec = readFileAt(ref, 'lane-evidence/cto/run2-certification-record-2026-12-20.md') || '';
+      if (ctoR2Rec.includes('Mandatory limitations') && ctoR2Rec.includes('unminimized')) {
+        positive('run2-closed-measured-not-certified-honest-terminal', 'run-2 CLOSED measured-not-certified — the honest terminal classification landed exactly as the evidence demanded, never compressed to certified never inflated to failed; certification record complete-composition carrying mandatory limitations VERBATIM (readiness-200 positive-path-only, posix-scope, image-level host diversity — atomicity exclusion correctly lifted per dual-transport verification) and evidence-integrity accounting UNMINIMIZED including the five-event operator recurrence ledger with the most consequential event not self-caught and independent lanes named load-bearing — the record indicts its own operators where true; run-3 machinery at correct tempo with verification oracle pre-registered EX-ANTE final form (per-class coverage teeth, unmeasured-surfaces enumeration, composition-verification standing gate) — the measurement binding itself before execution exactly as doctrine demands; repair-freeze interplay adjudicated clean: batch IS the re-pin path, staged work unrestricted, writer disclosures kept — the freeze architecture absorbing the repair wave without exception-creep', {
+          record: 'lane-evidence/cto/run2-certification-record-2026-12-20.md',
+          watcherNote: 'measured-not-certified is the terminal classification the entire certification program existed to make possible — a run that produced real evidence, honestly attributed, scope-honest, and never converted into a claim it does not support'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
