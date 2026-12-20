@@ -165,3 +165,6 @@ State: run-2 packaging COMPLETE in production (da9e544c); validator fail 56 find
 
 ## 2026-12-20T03:40Z — increments 1-4 published — substantive core measured
 Increment 4 published: 13/52 scripts honest-FAIL inside attested scope, failure shapes substantive (not capture defects), depth-smoke coherence measured no-contradiction. Validator-56 measurements predominantly Horn-A-shaped; the script-FAIL surface is the deeper Horn-B-shaped evidence for CTO composition. Continuing: ci-gate reduction exactness, journal hunt, BC-R oracle atoms.
+
+## 2026-12-20T04:05Z — attribution increments 5-6 published — Class-D mechanisms exact
+Increment 5: probe_surface_blocked keyword-instrument mechanism exact (regex vocabulary, never access state) + visual ground truth from frozen screenshots. Increment 6: G13 full reconstruction — form-absence blind spot, baseline-stripping absolute-count construction, transform-layer emission gaps; deciding fields existed at runtime, never emitted. Raw driver outputs systemically absent from package. Continuing G00/G08/G10/G14-positive instrument inspection.
