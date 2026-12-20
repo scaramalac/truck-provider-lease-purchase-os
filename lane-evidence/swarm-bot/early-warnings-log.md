@@ -109,3 +109,15 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-20T04:48:25.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pablo` entered idle (was active), age 24m, last activity 2026-12-20T04:44:48.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-20T04:48:39.000Z; assignment: V5 conformance review
+
+## 2026-12-20T05:16:43.365Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-20T04:53:44.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-20T04:54:43.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-20T04:56:39.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-20T04:55:38.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-20T04:55:34.000Z; assignment: unknown
