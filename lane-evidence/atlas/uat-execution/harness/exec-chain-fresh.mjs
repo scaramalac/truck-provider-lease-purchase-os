@@ -239,6 +239,17 @@ if (mode === 'suspend-then-consent') {
     writeResult(run, { ...out, partial: true }, 'probe-error');
     throw new Error('G13 probe error - run disposition inconclusive: ' + g13ProbeError);
   }
+  if (out.g13 && out.g13.consentFormPresent === false) {
+    // fail-closed arrangement semantics (atlas G13 adjudication input 2026-12-20):
+    // a conditional measurement that no-ops is the vacuity defect class in arrangement
+    // form. Form-absent at suspension means the subject has no live write surface —
+    // the suspended-write denial control is unmeasurable and the run must not emit
+    // a skipped measurement as evidence. Arrangement correction: suspend mid-signing.
+    out.disposition = 'inconclusive';
+    out.inconclusiveReason = 'G13 arrangement violation: consent form absent at suspension — subject has no live write surface (signing-complete or pre-form state); suspended-write denial control unmeasurable. Arrangement must suspend a subject mid-signing.';
+    writeResult(run, { ...out, partial: true }, 'arrangement-failure');
+    throw new Error('G13 arrangement failure - run disposition inconclusive: consent form absent at suspension');
+  }
   await cp.goto(`${c.baseUrl}/portal/agreements`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await cp.waitForTimeout(1200);
 }
