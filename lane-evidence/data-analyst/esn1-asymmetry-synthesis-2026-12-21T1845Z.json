@@ -1,0 +1,56 @@
+{
+  "synthesisId": "esn1-asymmetry-synthesis-2026-12-21T1845Z",
+  "asOf": "2026-12-20T18:45-08:00",
+  "pin": "b13bed2f",
+  "window": "esn1-asymmetry-repin-holding",
+  "period": "2026-12-21T18:10Z..2026-12-21T18:45Z UTC cycle",
+  "throughput": {
+    "reachableCommits24h": 1668,
+    "nonMergeProduction": 1488,
+    "evidenceOnly": 1416,
+    "evidenceOnlyRatio": 0.9516,
+    "trend": "flat-holding"
+  },
+  "evidenceQuality": {
+    "tierA": 80.5,
+    "tierD": 0.06,
+    "files": 1635,
+    "note": "maximum as plateau not spike \u2014 third consecutive reading"
+  },
+  "keyFindings": [
+    {
+      "id": "polarity-determines-vacuity",
+      "finding": "positive assertions true-for-pass fail-closed correct, negative assertions false-for-pass vacuously satisfied by empty extraction \u2014 asymmetry inherent to assertion polarity; assertion-direction enumeration adopted across lanes within the hour"
+    },
+    {
+      "id": "severity-honesty",
+      "finding": "NOT present-evidence contamination \u2014 49 xlsx extraction hits prove extraction worked on maiden bytes; forward-looking robustness window but certification-negative claims zero weight until guarded"
+    },
+    {
+      "id": "vacuity-vector",
+      "finding": "measurement sufficiency vector property not scalar \u2014 directional dimension joins the spectrum; certification record carries lesson in executable form"
+    },
+    {
+      "id": "quiet-posture",
+      "finding": "re-pin boundary held without rushing or unrequested work; performance audit neutral dimension-freeze refused"
+    },
+    {
+      "id": "zero-latency-encoding",
+      "finding": "fifth-layer positive encoded same-cycle exact language"
+    }
+  ],
+  "co0120": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "measurement": 92
+  },
+  "artifacts": {
+    "supplementMd": "esn1-asymmetry-throughput-co-additive-supplement-2026-12-21.md",
+    "throughputJson": "fleet-throughput-snapshot-merge-conscious-2026-12-20T2041Z.json",
+    "eqSummary": "evidence-quality-compact-summary-2026-12-20T2041Z.json",
+    "coDelta": "co01-20-esn1-asymmetry-delta-2026-12-21T1845Z.json",
+    "scanObservation": "postpin-evidence-size-scan-observation-2026-12-20T2041Z.json"
+  }
+}
