@@ -640,7 +640,8 @@ function publishOutputs(outputs, report) {
   const env = { GIT_INDEX_FILE: indexPath };
   const message = `lane-evidence(swarm-bot): fleet health snapshot ${report.generatedAt}\n\nGenerated with [Devin](https://devin.ai)\n\nCo-Authored-By: Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>`;
   let lastError = null;
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
+  const publishDeadline = Date.now() + 4 * 60 * 1000; // bounded retry: never consume the scan-child timeout budget
+  for (let attempt = 1; attempt <= 8 && Date.now() < publishDeadline; attempt += 1) {
     try {
       git(['fetch', 'origin', BRANCH]);
       const tip = git(['rev-parse', REF]).trim();

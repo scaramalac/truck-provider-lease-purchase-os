@@ -1,22 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-20T19:07:29.495Z)
+# SWARM BOT early warnings — current (2026-12-20T19:51:49.263Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **32**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **35**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-20T18:46:23.000Z |
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-20T18:46:28.000Z |
-| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-20T18:45:57.000Z |
-| warning | cto | idle | 20m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T18:46:41.000Z |
-| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T18:46:25.000Z |
+| warning | cto | idle | 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T19:19:57.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-20T18:44:49.000Z |
-| critical | pluto | dead | 16h 23m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-20T18:45:42.000Z |
+| critical | pluto | dead | 17h 7m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-20T19:30:48.000Z |
+| warning | security-reviewer | idle | 53m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T19:30:43.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T18:45:42.000Z |
 
 ## Freeze-window warnings
+- **critical** 37c31dc landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-036 export reporting row
+- **critical** b324ab4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into ci-doctor/work
+- **critical** 2d8f3f7 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-035 correlation analytics row
 - **critical** c0ee91f landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-031 command center row
 - **critical** 8efa4c4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-030 scorecard UI row
 - **critical** 517af48 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-029 grades intervention row
