@@ -1,17 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-20T16:49:02.215Z)
+# SWARM BOT early warnings — current (2026-12-20T16:54:12.714Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **29**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **30**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | dana | idle | 20m | silk-field | — | 2026-12-20T16:28:04.000Z |
-| critical | noe | dead | 22h 27m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 14h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T16:27:08.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T16:27:36.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-20T16:33:29.000Z |
+| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-20T16:33:59.000Z |
+| critical | noe | dead | 22h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 14h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T16:34:04.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-20T16:32:45.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** 517af48 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-029 grades intervention row
 - **critical** 437a40a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-028 explainable scoring row
 - **critical** 0ba1cf0 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-027 adjudication deduplication row
 - **critical** 4e07225 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-026 confidence coverage row
