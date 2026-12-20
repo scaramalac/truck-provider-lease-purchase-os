@@ -155,3 +155,4 @@
 - 07:35Z HNR-1 regression caught+reverted pre-assembly — class contained to G04 machine-verified. No metric routing. Lane idle-correct.
 - 07:57Z HNR-1 loop closed byte-exact — vacuity spectrum complete, EG integration active. No metric routing. Lane idle-correct.
 - 08:19Z EG integration complete — D1 adjudicated static disclosure correct, driver cutover zero keyword residue, adversarial verification conform. No metric routing. Lane idle-correct.
+- 08:41Z keyword era COMPLETE — structured capture fully landed, EG verification CONFORM vendoring byte-identical. No metric routing. Lane idle-correct.
