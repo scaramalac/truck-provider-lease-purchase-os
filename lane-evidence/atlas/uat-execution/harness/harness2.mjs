@@ -113,7 +113,16 @@ export function psql(sql, db) {
 export function psqlProbe(sqlText) {
   const c = cfg();
   try {
-    const stdout = execFileSync(c.psqlBin, ['-h', c.dbHost, '-U', c.dbUser, '-d', c.dbName, '-At', '-c', sqlText], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, PGPASSWORD: c.pgPassword } });
+    // RUN-3 instrument repair (G14 vacuity class, run-2 attribution): SQL is piped via
+    // stdin, never `-c`. `psql -c` sends multi-statement input as ONE simple-query
+    // message — only the LAST statement's result reaches stdout, so any probe relying
+    // on mid-transaction SELECT visibility measured vacuously (incapable of passing
+    // regardless of product behavior — byte-exact-confirmed in run-2 attribution).
+    // Stdin execution evaluates statements individually in one session: every result
+    // reaches stdout, and transaction scoping (begin/rollback) is preserved.
+    // ON_ERROR_STOP=1 restores `-c`-equivalent abort semantics: first error terminates
+    // the session nonzero instead of silently continuing past a failed statement.
+    const stdout = execFileSync(c.psqlBin, ['-h', c.dbHost, '-U', c.dbUser, '-d', c.dbName, '-At', '-v', 'ON_ERROR_STOP=1'], { encoding: 'utf8', input: sqlText, stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, PGPASSWORD: c.pgPassword } });
     return { ok: true, status: 0, stdout, stderr: '' };
   } catch (e) {
     return { ok: false, status: e.status == null ? -1 : e.status, stdout: (e.stdout || '').toString(), stderr: (e.stderr || '').toString() };
@@ -152,7 +161,9 @@ export function psqlProbeAs(sqlText, databaseUrl, db) {
   const c = cfg();
   const conn = laneConnection(databaseUrl, db);
   try {
-    const stdout = execFileSync(c.psqlBin, [...conn.args, '-c', sqlText], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, PGPASSWORD: conn.password } });
+    // RUN-3 instrument repair: stdin pipeline, never `-c` — same vacuity class as
+    // psqlProbe (multi-statement simple-query returns only the last result).
+    const stdout = execFileSync(c.psqlBin, [...conn.args, '-v', 'ON_ERROR_STOP=1'], { encoding: 'utf8', input: sqlText, stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, PGPASSWORD: conn.password } });
     return { ok: true, status: 0, stdout, stderr: '' };
   } catch (e) {
     return { ok: false, status: e.status == null ? -1 : e.status, stdout: (e.stdout || '').toString(), stderr: (e.stderr || '').toString() };
