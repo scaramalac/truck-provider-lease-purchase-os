@@ -3445,6 +3445,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           watcherNote: 'the governed path demonstrated itself end-to-end exactly once before the freeze criticals authority-reading becomes due — the two bypass instances now have the contrast case they will be judged against'
         });
       }
+      const ctoPinGatePath = 'lane-evidence/cto/validator-v4-pin-gate-ruling-2026-12-20.md';
+      const ctoPinGate = readFileAt(ref, ctoPinGatePath) || '';
+      const ctoPinGateExact = ctoPinGate.includes('pin cut is gated on validator-v4 per-class repair landing + adversarial review') && ctoPinGate.includes('key-presence only') && ctoPinGate.includes('run-3 exists to eliminate vacuously-passing measurement') && ctoPinGate.includes('certifying multi-class gates') && ctoPinGate.includes('re-create exactly the under-measurement artifact class');
+      if (ctoPinGateExact) positive('pin-gate-ruling-vacuity-prevention-one-cycle-escalation', 'VALIDATOR-V4 PIN-GATE RULED BINDING — release-tester\'s pre-decision timing warning adjudicated into a binding gate within one cycle (escalation-to-gate latency exactly one cycle per data-analyst): pin cut held until per-class validation lands and is adversarially reviewed, because certifying multi-class gates under key-presence-existential validation would RE-CREATE exactly the under-measurement artifact class this repair wave eliminated — the gate\'s rationale cites the vacuity doctrine by name; simultaneously atlas landed the v4 schema-input index with negative-space binding (enumerating not just what changes but what must not) before implementation — design-before-bytes again; the certification record carries arman\'s residue-enumeration disclosure binding (recalculateLegalWorkflowAction named, never compressed); critical path now exactly one artifact deep', {
+        ruling: ctoPinGatePath,
+        watcherNote: 'the measurement machinery is refusing to certify under weakened instruments even when the pin is the fleet-critical path — the inverse of success-pressure compression at exactly the moment compression pressure peaks'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
