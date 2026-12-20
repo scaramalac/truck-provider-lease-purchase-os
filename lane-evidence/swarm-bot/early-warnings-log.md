@@ -255,3 +255,10 @@
 ## 2026-12-20T06:45:02.178Z
 - WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-20T06:22:52.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-20T06:22:48.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-20T06:50:10.827Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-20T06:28:17.000Z; assignment: CI-truth corroboration
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-20T06:30:00.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-20T06:28:34.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
