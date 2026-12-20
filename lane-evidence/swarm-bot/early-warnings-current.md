@@ -1,16 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-20T22:05:33.049Z)
+# SWARM BOT early warnings — current (2026-12-20T22:10:44.802Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **33**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **34**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T21:27:41.000Z |
+| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-20T21:49:57.000Z |
+| warning | cto | idle | 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T21:27:41.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 19h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | security-reviewer | dead | 3h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| critical | pluto | dead | 19h 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| critical | security-reviewer | dead | 3h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** 1dc0273 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-042 synthetic fleet row
 - **critical** 511c6ea landed on a frozen product surface after HARD FREEZE with no exemption channel: Remove decorative script-level secretsScanPassed — field, schema literal, and consumption together
 - **critical** 6e13205 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-038 UAT expansion row
 - **critical** 37c31dc landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-036 export reporting row

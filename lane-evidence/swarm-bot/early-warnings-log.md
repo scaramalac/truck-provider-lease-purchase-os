@@ -1700,3 +1700,6 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-20T22:10:44.802Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-20T21:49:57.000Z; assignment: unknown
