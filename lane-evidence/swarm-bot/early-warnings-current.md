@@ -1,17 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-20T12:18:25.690Z)
+# SWARM BOT early warnings — current (2026-12-20T12:23:34.949Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **19**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **19**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T11:56:05.000Z |
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-20T11:57:26.000Z |
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T11:57:17.000Z |
-| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-20T11:55:54.000Z |
-| critical | noe | dead | 17h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 9h 34m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | security-reviewer | idle | 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T11:52:53.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-20T12:02:33.000Z |
+| critical | noe | dead | 18h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 9h 39m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T12:02:50.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T12:02:38.000Z |
 
 ## Freeze-window warnings
 - **critical** c306d72 landed on a frozen product surface after HARD FREEZE with no exemption channel: Scanner repair batch: UH-006 wrapper-delegation + UH-019 structural-boundary
