@@ -174,3 +174,6 @@ Full 13-script census machine-measured: 11/13 exact Class-D instrument mechanism
 
 ## 2026-12-20T04:40Z — validator-families measurement CLOSED — all 56 per-finding machine-measured
 CI-GATE x4 reduction exact: honest-fail carriage of adjudicated-immaterial CIG-004, zero residue. Full ariel measurement surface now published: increments 1-4 (M1/M2 families), cigate reduction, attribution increments 5-8 (13-script census). Watch state: journal publication (chain verification armed), CTO composition, fleet cross-review.
+
+## 2026-12-20T05:00Z — DECISIVE environment-resident measurements — increment 9 published
+74 raw artifacts published under corroborated-environment-transport ruling (my inc-7 erratum cited as question-presented). G13 RESOLVED clean: zero mutation machine-proven (before=after=1), form-absence confirmed, cross-mode contamination exact. EG uniformity RESOLVED: 3 recurring regex-nonmatching surfaces explain all 7 scripts, instrument anti-correlation machine-demonstrated both directions. G08 REVERSED: genuine server-error page visually confirmed — instrument accurate, Class-P-shaped input-validation evidence, zero-mutation held. G10/G14/G00 measurements continuing.
