@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-20T00:11:28.120Z)
+# SWARM BOT early warnings — current (2026-12-20T00:17:39.058Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-19T23:50:00.000Z |
-| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-19T23:50:22.000Z |
-| warning | gino | idle | 24m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-19T23:47:23.000Z |
-| critical | noe | dead | 5h 49m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 3h 14m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| warning | space | idle | 24m | vanilla-router | — | 2026-12-19T23:47:06.000Z |
-| critical | transport-primary | dead | 15h 31m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-19T23:56:48.000Z |
+| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-19T23:57:17.000Z |
+| critical | noe | dead | 5h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 3h 20m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| critical | transport-primary | dead | 15h 38m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 7c6070a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-008 functional testing evidence
