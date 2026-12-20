@@ -346,3 +346,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
   - ESN-1 full-empty self-correction recorded honestly: negative-direction reachability overstated in original note, corrected within the hour
 
 - 2026-12-20T21:30Z — fourth decorative-pass instance corroborated byte-exact (literal-type concealment novel: schema-level constant invisible to computed-field tracing); ESN-1a emission repair verified conform — scanCertifying fail-closed exactly per closure shape; syntheticOnly emission-absence loose end flagged for siblings adjudication; T5 ancestry set updated
+
+- 2026-12-20T21:50Z — decorative-4 removal verified scope-exact + coverage premise byte-verified sound (recursive scan genuine, fail-closed every step, validator consumption real — epistemically stronger post-removal); wave taxonomy five-forms-one-doctrine filed; T5 ancestry set updated with guard/composition/removal elements
