@@ -16,13 +16,26 @@ export async function awaitRenderComplete(page, { timeoutMs = 15000 } = {}) {
   // application data-fetch cascade to settle. networkidle is a load-shape signal,
   // not a text signal — admissible structural transport.
   try { await page.waitForLoadState('networkidle', { timeout: Math.min(8000, timeoutMs) }); } catch { /* settle-timeout is data, not failure */ }
-  // structural stabilization: poll DOM composition until node-count stable across
-  // two consecutive samples or deadline. Skeleton renders are composition-unstable
-  // (skeleton nodes replaced by content nodes); stable composition = terminal render.
-  let lastCount = -1, stable = 0;
+  // structural stabilization: node-count must remain unchanged across a MINIMUM
+  // DURATION, never merely consecutive samples (self-falsification ARC-1: three 250ms
+  // samples of a transiently-stable skeleton composition read as terminal render —
+  // the exact G00 capture-timing class this gate exists to prevent). Stability is
+  // sustained-uninterrupted-duration >= STABLE_MS; any count change resets the window.
+  // BOUNDEDNESS HONESTLY STATED: heuristic only — a skeleton persisting longer than
+  // STABLE_MS with zero network activity is composition-indistinguishable from terminal
+  // render. The networkidle-first ordering is load-bearing: skeletons exist because
+  // data is in flight, and the load-state gate preceding this loop is what actually
+  // sequences past them in the common case.
+  const STABLE_MS = 1500;
+  let lastCount = -1, stableSince = 0;
   while (Date.now() < deadline) {
     const count = await page.evaluate(() => document.querySelectorAll('body *').length).catch(() => -1);
-    if (count === lastCount && count > 0) { stable += 1; if (stable >= 2) return { renderComplete: true, terminalNodeCount: count, stabilized: true }; } else stable = 0;
+    const now = Date.now();
+    if (count === lastCount && count > 0) {
+      if (stableSince && now - stableSince >= STABLE_MS) return { renderComplete: true, terminalNodeCount: count, stabilized: true };
+    } else {
+      stableSince = count > 0 ? now : 0;
+    }
     lastCount = count;
     await page.waitForTimeout(250);
   }
