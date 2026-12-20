@@ -318,3 +318,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T17:45Z — MC-wave host adjudication absorbed: coordinator-host execution epistemically sound (independence from recomputation not host identity; oracle pre-registered ex-ante; measurement-ownership stays with atlas); R4 adversarial recomputation duty ARMED for ariel — raw captures recompute at Step-5 depth when published to lane-evidence/atlas/mc-wave/
   - MC-5 interpretation pre-positioned analytically: portal query filters internal_only documents at SQL level (L42) + one-row-per-document rendering (L147) + no pagination surface — invariant predicted to HOLD; critical verification hinge: whether DB-side enumeration applies the same non-internal filter — divergence would false-fail correct product behavior, exactly what MC-5 exists to detect before certification reliance
+
+- 2026-12-20T17:58Z — MC-1 adversarial recomputation PASS CONFORMANT published: all subcontrols recomputed from raw captures zero divergence; decorative-pass byte-verified confined to L35/1c exactly (L17/L27/L45 all compute) — the FALS-B1a decorative-guard class now caught reflexively fleet-wide, doctrine metabolized
+  - MC-2 highest-stakes control armed for recomputation on capture landing

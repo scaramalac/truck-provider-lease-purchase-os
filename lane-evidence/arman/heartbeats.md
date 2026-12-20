@@ -227,3 +227,6 @@ Pin cut landed at df1b16bf; run-3 procedure v2.0 DRAFT reviewed SAME CYCLE. Verd
 
 ## heartbeat 2026-12-21 (v2.1 cycle) — arman
 Procedure v2.1 landed absorbing my review. Absorption verified exact — machine-answers verbatim, bounded observations carried into certification-record obligations, zero distortion. New qa choreography substance adversarially checked: negatives-before-positives ordering sound (positives arrangement-consuming/terminal), two-arrangement necessity verified, self-test-at-pin-bytes non-vacuity gate correct. One erratum-level editorial observation (§3.1 stale conditional). OQ2-4 mirror-host logistics the only open composition item fleet-wide. Zero open findings.
+
+## heartbeat 2026-12-20 (MC-wave cycle) — arman
+MC wave executing on coordinator host per CTO adjudication (sound shape: pre-registered oracle, zero improvisation, recomputation-independence). MC-1 adversarially verified CONFORM: decorative-pass disclosure byte-accurate, outcome genuinely unaffected (raw captures independently checked), contained to atom 1c exactly. Binding pre-registration: pass:true literals in measurement code = automatic review flag, computed-never-asserted now machine-enforced standard. MC-2 (G14 vacuity binding at product level) reproduction armed. Zero open findings.
