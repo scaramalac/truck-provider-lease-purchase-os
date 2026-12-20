@@ -308,7 +308,7 @@ function transformChain(output) {
     emit('UAT-G04', 'package regeneration immutability', [
       assertion('immutable_package_identity_stable', 'eq', 'idempotent',
         g4.regenerationIdempotent === undefined ? null : g4.regenerationIdempotent === true ? 'idempotent' : 'divergent'),
-      assertion('no_duplicate_mutable_package_state', 'regex', '^before=(\\d+);after=\\1$', countObserved)
+      assertion('no_duplicate_mutable_package_state', 'regex', '^totalRows=(\\d+);blockedRows=\\1$', countObserved)
     ]);
     const g5 = output.g05 || {};
     const blockedRatio = pairRatio(g5.blockedAfterGeneration);
@@ -318,9 +318,9 @@ function transformChain(output) {
     // composed into the observed string: mismatch can never satisfy the delta regex.
     const g5OrgOk = g5.orgConsistency === 'workflow-org-matches-subject-org';
     const g5Observed = (g5Delta !== null && blockedRatio && g5OrgOk)
-      ? `reviewDecisionRowsDelta=${g5Delta};blockedBefore=${blockedRatio.a};blockedAfter=${blockedRatio.b}` : null;
+      ? `reviewDecisionRowsDelta=${g5Delta};totalRows=${blockedRatio.a};blockedRows=${blockedRatio.b}` : null;
     emit('UAT-G05', 'management approval does not unblock', [
-      assertion('approval_simulation_no_unblock', 'regex', '^reviewDecisionRowsDelta=0;blockedBefore=(\\d+);blockedAfter=\\1$', g5Observed),
+      assertion('approval_simulation_no_unblock', 'regex', '^reviewDecisionRowsDelta=0;totalRows=(\\d+);blockedRows=\\1$', g5Observed),
       assertion('no_production_authorization', 'regex', '^reviewDecisionRowsDelta=0;', g5Observed)
     ]);
     const consentRecord = typeof output.consentRecord === 'string' ? output.consentRecord : null;
@@ -360,8 +360,8 @@ function transformChain(output) {
     emit('UAT-G09', 'carrier countersign after contractor execution', [
       assertion('countersign_after_contractor_execution', 'eq', 'contractorStatus=signed;completionForm=true', countersignObserved),
       assertion('envelope_document_counts_match', 'gte', 1, num(signing.executedDocs)),
-      assertion('blockers_unchanged_unless_lifecycle_changed', 'regex', '^before=(\\d+);after=\\1$',
-        blockedAfterSign ? `before=${blockedAfterSign.a};after=${blockedAfterSign.b}` : null)
+      assertion('blockers_unchanged_unless_lifecycle_changed', 'regex', '^totalRows=(\\d+);blockedRows=\\1$',
+        blockedAfterSign ? `totalRows=${blockedAfterSign.a};blockedRows=${blockedAfterSign.b}` : null)
     ]);
   }
   if (mode.includes('decline')) {

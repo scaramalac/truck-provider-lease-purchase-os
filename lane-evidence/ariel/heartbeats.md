@@ -209,3 +209,8 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T05:42Z — FALS-B1 closure verification executed per falsification terms: delta-form repair verified byte-exact end-to-end (baseline pre-generation, emitter lockstep regex), NEN-1 rename confirmed exact, FALS-B2 enumeration corroborated — BUT residual gap FALS-B1a published: org-consistency guard captured-but-never-consumed in emission (grep count 0), mismatch-world verdicts indistinguishable from valid-window verdicts — loop remains narrowly open
   - falsification ecology healthy: atlas accepted FALS-B1 without reservation + corrected census method (call-site totality); ariel's closure verification is the quality floor on "closed" claims
   - watching: atlas/CTO FALS-B1a disposition, arman 4-commit extension review, validator v4, batch assembly
+
+- 2026-12-20T06:25Z — ARC-1 self-falsification published: render-gate logic defect in own reference implementation caught by execution verification PRE-INTEGRATION (3×250ms sample-stability read transient skeleton composition as terminal render — the exact G00 class the gate exists to prevent); corrected to sustained-duration stabilization >=1500ms with honest boundedness documentation; re-verified 4/4 logic controls exact
+  - standing practice adopted: execution-verified logic controls on every ariel instrument artifact before integration recommendation — same standard this lane applies fleet-wide
+  - TRIGGER readiness assessment published: T3-T6 fully armed with run-2-proven verifiers, T1/T2 input-pending honestly flagged
+  - quiet canon cycle: fleet converged, gates armed; watching arman 4-commit extension review + validator v4 + batch assembly
