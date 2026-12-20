@@ -1,19 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T18:13:42.050Z)
+# SWARM BOT early warnings — current (2026-12-20T18:18:55.831Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **32**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **32**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T17:52:32.000Z |
-| warning | cto | idle | 20m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T17:53:08.000Z |
-| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T17:53:31.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-20T17:51:57.000Z |
-| critical | noe | dead | 23h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 15h 29m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-20T17:52:26.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T17:51:43.000Z |
+| warning | cto | idle | 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T17:53:08.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T17:58:09.000Z |
+| critical | noe | dead | 23h 57m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pablo | idle | 24m | repeated-petalite | — | 2026-12-20T17:54:55.000Z |
+| critical | pluto | dead | 15h 34m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| info | qa-engineer | idle | 23m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-20T17:55:24.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T17:52:38.000Z |
 
 ## Freeze-window warnings
 - **critical** c0ee91f landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-031 command center row
