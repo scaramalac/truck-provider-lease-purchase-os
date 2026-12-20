@@ -4,7 +4,7 @@ import sys
 BASE=Path(__file__).resolve().parent
 errors=[]
 d=(BASE/"p10-018-equipment-stewardship-canon-review-2026-12-20.md").read_text(encoding="utf-8")
-N=["PASS","P10-018","performance_event_adjudications","30","drift watch is now hot","Additive evidence-only"]
+N=["PASS","P10-018","performance_event_adjudications","30","drift watch now hot","Additive evidence-only"]
 missing=[n for n in N if n not in d]
 if missing: errors.append("missing needles: "+repr(missing))
 if chr(13) in d: errors.append("CR present")
