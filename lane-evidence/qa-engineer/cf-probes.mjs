@@ -332,6 +332,23 @@ export async function probeCfP2(ctx) {
 //     as the management signatory on /legal-workflows/sign/[sessionId]
 //   arrangement for CF-N4: envelope countersign-pending with carrier recipient NOT yet begun,
 //     browser authenticated as management on /legal-workflows/[workflowInstanceId]
+//   ctx.managementLegalName — REQUIRED for CF-N3/CF-N4/CF-P3: the typed-name string consistent
+//     with the arrangement's package-intent hash binding. Load-bearing semantics (qa editorial
+//     review 2026-12-20): signature-service countersign hash-binds the typed legal name against
+//     the package-intent evidence created at begin-countersign time (typed_name_sha256 equality,
+//     signature-service.ts). The arrangement machinery types each actor's canonical legal name;
+//     the management probes MUST receive the management signatory's name, NOT the contractor's.
+//     Reusing ctx.contractorLegalName would false-negative CF-P3 by construction (arrangement
+//     defect masquerading as product defect) — therefore NO silent fallback is provided: the
+//     probes fail fast with an arrangement error if managementLegalName is absent.
+
+function requireManagementLegalName(ctx, probeId) {
+  const v = ctx.managementLegalName;
+  if (typeof v !== 'string' || v.trim().length < 2) {
+    throw new Error(probeId + ' ARRANGEMENT ERROR: ctx.managementLegalName absent or invalid — the typed legal name is hash-bound to the arrangement package-intent evidence and must be the management signatory legal name; refusing to measure with a false-negative-by-construction input');
+  }
+  return v;
+}
 
 const MANAGEMENT_SIGN_ROUTE = /\/legal-workflows\/sign\/[0-9a-f-]{36}/;
 const MANAGEMENT_DETAIL_ROUTE = /\/legal-workflows\/[0-9a-f-]{36}/;
@@ -355,7 +372,8 @@ function managementWitnessZero(before, after) {
 // management actor). typedLegalName filled + signatureIntent checked, identityAssertion omitted.
 export async function probeCfN3(ctx) {
   await loadHarness();
-  const { page, run, envelopeId, workflowInstanceId, contractorLegalName, ceremonyUrl } = ctx;
+  const { page, run, envelopeId, workflowInstanceId, ceremonyUrl } = ctx;
+  const managementLegalName = requireManagementLegalName(ctx, 'CF-N3');
   const shots = [];
   const offending = 'input[name=identityAssertion]';
   const mutBefore = managementWitnessBefore(envelopeId, workflowInstanceId);
@@ -369,7 +387,7 @@ export async function probeCfN3(ctx) {
     const intentBox = form.querySelector('input[name=signatureIntent]');
     if (intentBox && !intentBox.checked) intentBox.click();
     form.noValidate = true;
-  }, contractorLegalName);
+  }, managementLegalName);
   const exchange = await captureSubmitExchange(page, async () => {
     await page.evaluate(() => { document.querySelector('input[name=signatureIntent]').closest('form').requestSubmit(); });
   });
@@ -390,7 +408,8 @@ export async function probeCfN3(ctx) {
 // Pass requires controlled feedback, zero mutation, NO embedded session created.
 export async function probeCfN4(ctx) {
   await loadHarness();
-  const { page, run, envelopeId, workflowInstanceId, contractorLegalName, ceremonyUrl } = ctx;
+  const { page, run, envelopeId, workflowInstanceId, ceremonyUrl } = ctx;
+  const managementLegalName = requireManagementLegalName(ctx, 'CF-N4');
   const shots = [];
   const offending = 'input[name=packageIntent]';
   const mutBefore = managementWitnessBefore(envelopeId, workflowInstanceId);
@@ -402,7 +421,7 @@ export async function probeCfN4(ctx) {
     const nameInput = form.querySelector('input[name=typedLegalName]');
     if (nameInput) setVal(nameInput, legal);
     form.noValidate = true;
-  }, contractorLegalName);
+  }, managementLegalName);
   const exchange = await captureSubmitExchange(page, async () => {
     await page.evaluate(() => { document.querySelector('input[name=packageIntent]').closest('form').requestSubmit(); });
   });
@@ -422,7 +441,8 @@ export async function probeCfN4(ctx) {
 // recipient transition to signed exactly once and signEventCount +1.
 export async function probeCfP3(ctx) {
   await loadHarness();
-  const { page, run, envelopeId, workflowInstanceId, contractorLegalName, ceremonyUrl } = ctx;
+  const { page, run, envelopeId, workflowInstanceId, ceremonyUrl } = ctx;
+  const managementLegalName = requireManagementLegalName(ctx, 'CF-P3');
   const shots = [];
   const mutBefore = managementWitnessBefore(envelopeId, workflowInstanceId);
   await page.evaluate((legal) => {
@@ -434,7 +454,7 @@ export async function probeCfP3(ctx) {
       const box = form.querySelector(`input[name=${name}]`);
       if (box && !box.checked) box.click();
     }
-  }, contractorLegalName);
+  }, managementLegalName);
   const exchange = await captureSubmitExchange(page, async () => {
     await page.evaluate(() => { document.querySelector('input[name=signatureIntent]').closest('form').requestSubmit(); });
   });

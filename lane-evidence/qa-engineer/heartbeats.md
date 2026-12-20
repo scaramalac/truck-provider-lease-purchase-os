@@ -483,3 +483,7 @@ Re-pin staging: mirror verification controls MC-1..6 pre-registered with failure
 ## 2026-12-20T10:00:00Z — liveness: T1 rehearsal complete, v4 critical path
 
 T1 rehearsal complete with batch inventory verified; management-ceremony oracle coverage adjudicated as pre-batch gate; validator v4 on critical path. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T10:25:00Z — ACTION: cf-probes management-extensions ownership review — ADOPT-WITH-AMENDMENT
+
+CTO fallback implemented CF-N3/N4/P3 management-ceremony probes in qa-owned cf-probes.mjs (8f1ff64d). qa editorial review executed same-cycle: measurement discipline exact (K1-K4 structural, zero text-content, consistent with contractor family), self-test independently re-verified. One substantive finding corrected: typedLegalName is hash-bound to arrangement package-intent evidence (signature-service.ts:478); reuse of contractorLegalName would false-negative CF-P3 by construction. Amendment applied: ctx.managementLegalName required fail-fast, contract documented, contractor probes untouched. Self-test green 3/3 at post-amendment bytes. Verdict: lane-evidence/qa-engineer/cf-probes-management-extensions-ownership-review-2026-12-20.md
