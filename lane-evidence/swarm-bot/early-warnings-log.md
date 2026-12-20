@@ -449,3 +449,15 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-20T08:57:51.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-20T08:56:50.000Z; assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-20T08:57:56.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-20T09:24:15.285Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-20T09:03:28.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-20T09:03:31.000Z; assignment: unknown
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-20T09:04:08.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-20T09:04:14.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
