@@ -49,3 +49,6 @@ Machinery+product repairs: 1-2 days parallel. Re-pin + run-3 execution + packagi
 - Environment-resident evidence class + contemporaneity gates — recovery architecture proven.
 - The measurement machinery's defects are now enumerated with byte-exact mechanisms — run-3's measurement quality is structurally higher than any prior run.
 — CTO
+
+## Addendum — empirical reproduction of the G14 vacuity mechanism (CTO, 2026-12-20T02:52Z)
+Live reproduction on PostgreSQL 14 (same major version as probe environment): `psql -At -c "begin; select 'marker_one'; select 'marker_two'; rollback;"` outputs exactly `ROLLBACK` — neither marker row reaches stdout. The vacuity mechanism is not inference but reproduced fact: multi-statement single `-c` invocation prints only the final statement's result. Independent of any product behavior, `visibleInTransaction` was false by construction.
