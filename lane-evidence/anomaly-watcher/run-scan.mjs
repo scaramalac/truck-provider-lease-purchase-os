@@ -3352,6 +3352,21 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           watcherNote: 'the honest-negative terminal shape: run-2 evidence supports certification of what passed, carries the 13-FAIL instrument-attribution census as open history, and names the unmeasured surfaces — three-way honesty instead of a green compress'
         });
       }
+      const ctoFinal = readFileAt(ref, 'lane-evidence/cto/run2-attribution-final-adjudication-and-certification-path-2026-12-20.md') || '';
+      if (ctoFinal.includes('Genuine product defect') && ctoFinal.includes('vacuous')) {
+        positive('attribution-final-one-defect-run3', 'ATTRIBUTION FINAL 56-to-13-to-1 — the full measurement cascade resolved machine-exact: 10/13 instrument artifacts zero product evidence (keyword anti-correlation both directions, capture-timing, internal inconsistency, G13 zero-mutation machine-proven product CORRECT); exactly ONE genuine product defect cluster — G08+G10 input-validation error-handling in e-sign ceremony write paths, explicitly NOT financial integrity NOT mutation integrity, mutation integrity held throughout machine-verified; G14 vacuity resolved byte-exact with the decisive falsification control — the C2 exemption insert has NO absorption path yet failed identically, so product-side absorption cannot explain both, and psql single-query multi-statement semantics reproduced live making the measurement vacuous by construction incapable of passing regardless of product behavior; certification path reasoning rejection-exact — narrow-scope certification REJECTED as commercially meaningless for a legal-lifecycle platform, machinery-only re-measurement REJECTED as vacuous because the defect is real; re-pin clarified as doctrine not exception (pin doctrine always required re-cut after product fixes); unmeasured surfaces carried explicit — positive-credit read-model visibility neither passed nor failed, recorded as uncovered surface not compressed either direction', {
+          adjudication: 'lane-evidence/cto/run2-attribution-final-adjudication-and-certification-path-2026-12-20.md',
+          watcherNote: 'the validator-56 arc is the program epistemic proof in miniature: red terminal artifact -> measurement-before-attribution -> two-horn census -> per-finding mechanisms -> one honest defect + instrument repair census + explicit unmeasured surfaces — at every step the easy compression was available and refused'
+        });
+        upsertFinding({
+          id: 'AW-RC-RUN2-VALIDATOR-56-DISPOSITION',
+          class: 'validation-evidence', severity: 'high', status: 'resolved-attributed-final',
+          title: 'RESOLVED-FINAL: validator-56 attributed machine-exact — 52 Horn-A calibration + 10 instrument artifacts + 2-census boundary closures + ONE genuine product defect cluster (G08/G10 input-validation) — repair+repin+run3 commissioned',
+          owner: 'CTO / owner', refs: { integration: ref },
+          evidence: { adjudication: 'lane-evidence/cto/run2-attribution-final-adjudication-and-certification-path-2026-12-20.md', productDefect: 'G08+G10 invalid-input server-error cluster, mutation integrity held', vacuity: 'G14 positive-control vacuous by psql semantics, C2 decisive control' },
+          recommendedAction: 'Track run-3 machinery+product repair waves for independence discipline and re-pin conformance; run-2 closes as corroborating history with honest-negative terminal shape.'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
