@@ -371,3 +371,12 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-20T07:54:42.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-20T07:55:01.000Z; assignment: unknown
+
+## 2026-12-20T08:21:25.974Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-20T08:00:41.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-20T08:01:11.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-20T08:00:26.000Z; assignment: V5 conformance review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-20T08:00:48.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-20T07:59:21.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
