@@ -1,16 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-20T10:53:53.437Z)
+# SWARM BOT early warnings — current (2026-12-20T11:15:38.717Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 22m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-20T10:31:40.000Z |
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T10:32:07.000Z |
-| critical | noe | dead | 16h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 8h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T10:54:48.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T10:55:19.000Z |
+| critical | noe | dead | 16h 54m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-20T10:53:33.000Z |
+| critical | pluto | dead | 8h 31m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T10:54:18.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** 00dfce8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-016 load offers row
 - **critical** 66a3909 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-012 telematics normalization row
 - **critical** f662963 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** baf8250 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent

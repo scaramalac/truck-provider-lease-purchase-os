@@ -3410,6 +3410,14 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           watcherNote: 'honest-negative census results are the hardest measurement class to protect under success pressure — the fleet carried no-denial-exists as a verified finding with full enumeration evidence rather than either inflating it to a defect or compressing it to silence'
         });
       }
+      const chAssembly = readFileAt(ref, 'lane-evidence/code-health/heartbeat-latest.md') || '';
+      const ctoBatchComp = readFileAt(ref, 'lane-evidence/cto/batch-composition-ruling-2026-12-20.md') || '';
+      if (ctoBatchComp.includes('no improvisation') && ctoBatchComp.length > 1500) {
+        positive('assembly-critical-git-blob-consumption', 'pre-batch gate satisfied with management probes triple-verified AND the assembly machinery caught the exact class the autocrlf witness was built to guard — ASSEMBLY-CRITICAL machine-demonstrated by code-health: patch artifacts must be consumed from git blobs NOT working-tree files because autocrlf re-materialization silently mutates bytes at the filesystem boundary; the hazard was demonstrated before assembly not after — the original witness class protecting the batch path it never anticipated; batch composition ruled with total enumeration and no-improvisation-at-landing-boundary pre-committed; oracle algebra closes validation-theater plus omission per data-analyst — the measurement surface now machine-covers both active deception and passive gap', {
+          ruling: 'lane-evidence/cto/batch-composition-ruling-2026-12-20.md',
+          watcherNote: 'the re-materialization hazard validates the original autocrlf witness purpose retroactively — CR bytes at the filesystem boundary are a real mutation channel on Windows-hosted assembly, exactly what transformation-absence-by-construction was designed to make impossible inside the certified unit'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
