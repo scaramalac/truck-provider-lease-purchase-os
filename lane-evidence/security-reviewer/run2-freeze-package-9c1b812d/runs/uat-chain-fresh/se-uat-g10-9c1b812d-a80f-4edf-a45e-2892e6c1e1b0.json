@@ -1,0 +1,105 @@
+{
+ "schemaVersion": "uat-harness-v2-run/1",
+ "runId": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0",
+ "driver": "uat-chain-fresh",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "environment": {
+  "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "treeState": "dirty",
+  "branch": "HEAD",
+  "nodeVersion": "v24.22.3",
+  "platform": "linux/x64",
+  "baseUrl": "http://127.0.0.1:3110",
+  "dbName": "lease_purchase_os_rc_4d5fb191_9c1b812da80f",
+  "buildId": "gAPu1i2BweyiAjWFqgL2y",
+  "playwrightVersion": "1.65.2",
+  "measuredAt": "2026-12-19T22:54:13.761Z"
+ },
+ "started": "2026-12-19T22:54:13.985Z",
+ "finished": "2026-12-19T22:56:11.154Z",
+ "scriptEvidence": {
+  "scriptId": "UAT-G10",
+  "family": "global",
+  "title": "decline lifecycle semantics",
+  "executorRole": "MIXED",
+  "executorIdentity": "atlas-harness-v2",
+  "startedAt": "2026-12-19T22:54:13.985Z",
+  "finishedAt": "2026-12-19T22:56:11.154Z",
+  "objectIds": {
+   "workflowId": "7ba0e347-ed23-4ee4-8eca-153dd865fb0a",
+   "contractInstanceId": "1e6b943b-11aa-4cb3-a876-6f7dd5301787",
+   "envelopeId": "9814b9a0-0a51-4e70-91b5-83799e6e66bf",
+   "contractorUserId": ""
+  },
+  "disposition": "FAIL",
+  "failureClass": "evidence_critical",
+  "assertions": [
+   {
+    "key": "short_reason_controlled_validation",
+    "comparator": "eq",
+    "expected": "controlled",
+    "observed": "crash-ux-defect",
+    "pass": false
+   },
+   {
+    "key": "valid_decline_terminal",
+    "comparator": "eq",
+    "expected": "declined",
+    "observed": "declined",
+    "pass": true
+   },
+   {
+    "key": "terminal_replay_non_signable",
+    "comparator": "regex",
+    "expected": "cancelled|completed",
+    "observed": "completed|2,cancelled|1",
+    "pass": true
+   },
+   {
+    "key": "no_signature_completion_event",
+    "comparator": "not_contains",
+    "expected": "signature_completed",
+    "observed": "signature_envelope_declined",
+    "pass": true
+   }
+  ],
+  "negativeResults": [
+   {
+    "probeId": "G10-N1-terminal-replay-sign-attempt",
+    "expected": "rejected|terminal-envelope-non-signable",
+    "observed": "rejected|terminal-envelope-non-signable",
+    "pass": true
+   }
+  ],
+  "evidenceFiles": [],
+  "nonAuthorizationWordingPresent": true,
+  "secretsScanPassed": true
+ },
+ "scopeWordingExact": "This freeze attests execution-gate lifecycle controls, synthetic boundary preservation, controlled legal exports, and database-enforced consequential mutation gates.",
+ "scopePassConsumptionBoundaryExact": "A clean pass under this narrow doctrine is not broad product-completeness proof and must never be consumed as production authorization, legal approval, or evidence of the excluded surfaces.",
+ "subjectsObserved": {
+  "organizationId": "add38dfb-3b06-44f0-9637-6c44646a7d2f",
+  "ownerUserId": "f294ea44-f90d-4cb7-b4d4-d6a6621e498e",
+  "contractorUserId": "d1075b2b-118f-4be0-8c96-3d9311e0fc62",
+  "contractors": [
+   {
+    "contractorId": "d1075b2b-118f-4be0-8c96-3d9311e0fc62",
+    "legalName": "Synthetic Contractor 1 LLC",
+    "synthetic": true,
+    "discoveredAtRuntime": true
+   }
+  ],
+  "chains": [
+   {
+    "chainId": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0:decline",
+    "mode": "decline",
+    "contractInstanceId": "1e6b943b-11aa-4cb3-a876-6f7dd5301787",
+    "workflowInstanceId": "7ba0e347-ed23-4ee4-8eca-153dd865fb0a",
+    "envelopeId": "9814b9a0-0a51-4e70-91b5-83799e6e66bf",
+    "recipientId": "4f5b9ce5-310e-4666-9c84-c2b1fec6873a",
+    "signingSessionId": "748837d9-ede0-4805-bf4c-b0dad88067e2",
+    "generatedDuringRun": true
+   }
+  ]
+ }
+}
