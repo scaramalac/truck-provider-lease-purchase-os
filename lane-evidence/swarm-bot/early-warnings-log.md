@@ -436,3 +436,8 @@
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-20T08:47:50.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-20T08:48:17.000Z; assignment: unknown
+
+## 2026-12-20T09:13:46.964Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
