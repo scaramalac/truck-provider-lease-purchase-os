@@ -202,6 +202,8 @@ function transformEgAll(output, ctx) {
         assertion('checklist_documents_exact', 'exact_set', meta.docs, null),
         assertion('blocking_state_matches', 'regex', '^disclosurePills=(\\d+);dbBlockedRows=[1-9]\\d*$', null),
         assertion('probe_surface_capture_complete', 'eq', 0, null),
+        assertion('surface_read_access_operational', 'eq', 0, null),
+        assertion('contractor_boundary_structural', 'regex', '^portalRows=(\\d+);dbRows=\\1$', null),
         assertion('evidence_artifact_present', 'eq', 0, null)
       ], {}, { disposition: 'NOT_RUN' })]);
       continue;
@@ -219,16 +221,27 @@ function transformEgAll(output, ctx) {
     const probes = Array.isArray(gate.probes) ? gate.probes : [];
     // RUN-3 structural-capture consumption: surfaces now carry structure vectors, never
     // keyword booleans. Measurement-integrity evaluation (captures complete, render-gated)
-    // is honestly assertable NOW; per-gate structural ACCESS semantics are adjudication-
-    // pending (escalated) — recorded as structure transcription, never compressed into
-    // invented thresholds.
+    // per-gate structural access semantics ADJUDICATED (CTO eg-access-semantics-architecture-
+    // adjudication): uniform structural-health composition binding for run-3.
     let captureGaps = 0;
     const surfaceStructures = [];
+    // CTO access-semantics adjudication (binding for run-3): UI-surface probes verify
+    // exactly three things — read-access operational, disclosure-presence corroboration,
+    // capture-integrity — NEVER denial verdicts (UI-expressed denial does not exist in
+    // the product architecture; denial verification is exclusively the G14 layer).
+    // Uniform structural-health composition per ruling (c): no per-gate expectation table.
+    let readAccessViolations = 0;
     for (const surface of applicableSurfaces) {
       const capture = probes.find((p) => p.surface === surface);
       const structComplete = capture && typeof capture.operationalControlCount === 'number'
         && capture.render && typeof capture.render === 'object';
       if (!structComplete) captureGaps += 1;
+      const operational = structComplete
+        && capture.httpStatus === 200
+        && capture.render && capture.render.renderComplete === true
+        && capture.appShellPresent === true
+        && capture.errorRenderStructured === false;
+      if (!operational) readAccessViolations += 1;
       surfaceStructures.push({
         surface,
         httpStatus: capture && capture.httpStatus !== undefined ? capture.httpStatus : null,
@@ -237,7 +250,8 @@ function transformEgAll(output, ctx) {
         formCount: capture && typeof capture.formCount === 'number' ? capture.formCount : null,
         dataRowCount: capture && typeof capture.dataRowCount === 'number' ? capture.dataRowCount : null,
         errorRenderStructured: capture && capture.errorRenderStructured !== undefined ? capture.errorRenderStructured : null,
-        appShellPresent: capture && capture.appShellPresent !== undefined ? capture.appShellPresent : null
+        appShellPresent: capture && capture.appShellPresent !== undefined ? capture.appShellPresent : null,
+        readAccessOperational: structComplete ? operational : null
       });
     }
     // gate-applicable artifact binding: each applicable surface must have a
@@ -277,6 +291,7 @@ function transformEgAll(output, ctx) {
       assertion('checklist_documents_exact', 'exact_set', meta.docs, visibleDocs),
       assertion('blocking_state_matches', 'regex', '^disclosurePills=(\\d+);dbBlockedRows=[1-9]\\d*$', blockingObserved),
       assertion('probe_surface_capture_complete', 'eq', 0, captureGaps),
+      assertion('surface_read_access_operational', 'eq', 0, readAccessViolations),
       assertion('contractor_boundary_structural', 'regex', '^portalRows=(\\d+);dbRows=\\1$', boundaryObserved),
       assertion('evidence_artifact_present', 'eq', 0, artifactGaps)
     ];
@@ -291,7 +306,7 @@ function transformEgAll(output, ctx) {
     out.push([scriptId, baseEvidence(output, scriptId, 'execution_gate', `execution gate ${scriptId} ${meta.effect}`, assertions,
       { workflowId: output.workflowId || '', orgId: output.orgId || '',
         surfaceStructures,
-        structuralAccessSemantics: 'adjudication-pending-structure-transcribed-never-invented-thresholds',
+        structuralAccessSemantics: 'adjudicated-read-access-disclosure-corroboration-capture-integrity-never-denial-verdicts',
         disclosureSemantics: 'D1-adjudicated-static-disclosure-presence-inert-corroborating' },
       { evidenceFiles: gateArtifacts.slice(0, 6).map((p) => `runs/${output.driver || 'exec-eg-all-v2'}/artifacts/${String(p).split('/').pop()}`) })]);
   }

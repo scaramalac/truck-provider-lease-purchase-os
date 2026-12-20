@@ -255,3 +255,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
   - composition facts absorbed: scanner repairs generation-time-coupled (pin-frozen machinery bytes forever for certification life) + all inclusion candidates file-disjoint — T1 disjointness verification mechanical at assembly
   - oracle/probe management extensions not yet landed (gate items a/b open)
   - batch review elements pre-registered for ariel execution: diff isolation, mechanism completeness, management probe/oracle coverage, machinery provenance hashes, assembled-tree equality, ref-freshness pre-step
+
+- 2026-12-20T10:45Z — cf-probes management extensions cross-review CONVERGENT PASS: self-tests re-executed green + 5 independent negative controls (NIC-M1..M5) executed against byte-exact witness functions — partial-execution visibility machine-real; all 3 management probes correctly wire management witnesses; fail-fast arrangement error correct
+  - EG access-semantics adjudication absorbed — measurement target architecturally absent from UI by correct product design; carriage-requirement framing superseded; census-revalidation-at-pin added to Step-5 checklist
+  - gate item (a) oracle extension still open — release-tester v4 management supplement pending
