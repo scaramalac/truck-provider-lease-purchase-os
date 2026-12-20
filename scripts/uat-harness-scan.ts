@@ -120,6 +120,23 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
   checksRun.push('UH-006');
   for (const file of canonicalDrivers) {
     const text = read(file);
+    // Delegating wrapper shims (v1.7 mode-named certified-unit wrappers): a file whose entire
+    // executable content is exactly one process.argv.push('--mode=...') line plus one
+    // await import('./<target>') line carries no mutation surface of its own; the UH-006
+    // ordering obligation lives in the delegation target, which must itself be a canonical
+    // driver scanned in this same loop. Exact-shape match, non-broadening: any additional
+    // executable content or deviation falls through to the standard scan (fail-closed).
+    const executableLines = text.split('\n').map((l) => l.trim()).filter((l) => l !== '' && !l.startsWith('//'));
+    const delegationTarget = executableLines.length === 2
+      && /^process\.argv\.push\('--mode=[a-z0-9-]+'\);$/.test(executableLines[0])
+      ? (executableLines[1].match(/^await import\('\.\/([A-Za-z0-9_-]+\.mjs)'\);$/)?.[1] ?? null)
+      : null;
+    if (delegationTarget !== null) {
+      if (!canonicalDrivers.includes(delegationTarget)) {
+        fail('UH-006', file, `delegating wrapper targets non-canonical driver ${delegationTarget}`);
+      }
+      continue;
+    }
     const beginIdx = text.indexOf('beginUatRun(');
     if (beginIdx === -1) { fail('UH-006', file, 'never invokes beginUatRun'); continue; }
     const mutationTokens = ['requestSubmit', 'setInputFiles', "psql(`begin", 'fetch('];
@@ -351,11 +368,20 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
   // access boundary is not an operational authorization surface merely because it lacks the
   // generic blocked/unavailable wording used on management screens.
   checksRun.push('UH-019');
-  for (const file of ['exec-eg-all-v2.mjs', 'exec-eg-contractor-probes.mjs']) {
-    const text = read(file);
-    if (!/blocked\|unavailable\|not authorized\|pending\|approval\|access boundary/.test(text)) {
-      fail('UH-019', file, 'surface classification does not recognize contractor-portal access-boundary language');
-    }
+  // Post keyword-era migration (D1-adjudicated, EG-IW2 conform-verified): the contractor-portal
+  // access boundary is negative boundary evidence carried by structural-correspondence machinery,
+  // never keyword classification. Enforcement follows the semantic's actual locations:
+  // the probes driver must emit the self-describing query-shape-replication measurementBasis, and
+  // the emission transformer must carry the contractor_boundary_structural assertion.
+  // exec-eg-all-v2 is intentionally absent here: post-cutover it is a pure structural-capture
+  // orchestrator with zero boundary semantics of its own.
+  const probesText = read('exec-eg-contractor-probes.mjs');
+  if (!probesText.includes("measurementBasis: 'exact-portal-query-shape-replication'")) {
+    fail('UH-019', 'exec-eg-contractor-probes.mjs', 'contractor boundary measurement is not the structural query-shape-replication correspondence');
+  }
+  const emitTextUh019 = read('emit-script-evidence.mjs');
+  if (!emitTextUh019.includes("assertion('contractor_boundary_structural'")) {
+    fail('UH-019', 'emit-script-evidence.mjs', 'emission does not carry the contractor_boundary_structural assertion');
   }
 
   return { findings, checksRun };
@@ -481,10 +507,10 @@ function selfTest(): boolean {
       name: 'portal access-boundary classification removed',
       expectId: 'UH-019',
       mutate: (dir) => {
-        for (const file of ['exec-eg-all-v2.mjs', 'exec-eg-contractor-probes.mjs']) {
-          const p = path.join(dir, file);
-          fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/\|access boundary/g, ''));
-        }
+        const pp = path.join(dir, 'exec-eg-contractor-probes.mjs');
+        fs.writeFileSync(pp, fs.readFileSync(pp, 'utf8').replace(/measurementBasis: 'exact-portal-query-shape-replication'/g, ''));
+        const pe = path.join(dir, 'emit-script-evidence.mjs');
+        fs.writeFileSync(pe, fs.readFileSync(pe, 'utf8').replace(/assertion\('contractor_boundary_structural'/g, ''));
       },
     },
   ];
