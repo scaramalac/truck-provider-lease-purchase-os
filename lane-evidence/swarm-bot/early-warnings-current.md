@@ -1,14 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-20T09:45:38.922Z)
+# SWARM BOT early warnings — current (2026-12-20T09:50:47.743Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-20T09:23:44.000Z |
-| warning | cto | idle | 1h 44m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T08:01:11.000Z |
-| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T09:25:37.000Z |
-| critical | noe | dead | 15h 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 7h 1m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-20T09:29:54.000Z |
+| critical | noe | dead | 15h 29m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 7h 6m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-20T09:30:33.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

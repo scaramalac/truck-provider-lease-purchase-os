@@ -489,3 +489,10 @@
 - WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-20T09:23:44.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-20T09:25:37.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-20T09:50:47.743Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T09:29:54.000Z; assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-20T09:30:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
