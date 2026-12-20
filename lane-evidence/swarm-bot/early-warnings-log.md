@@ -441,3 +441,11 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-20T09:19:01.448Z
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-20T08:57:07.000Z; assignment: unknown
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-20T08:57:57.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-20T08:57:54.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-20T08:57:51.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-20T08:56:50.000Z; assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-20T08:57:56.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
