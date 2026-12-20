@@ -4443,3 +4443,38 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-20T00:02:02.000Z; assignment: V5 conformance review
+
+## 2026-12-20T00:28:15.310Z
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-20T00:33:31.548Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-20T00:13:22.000Z; assignment: CI-truth corroboration
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-20T00:11:27.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-20T00:12:35.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-20T00:12:24.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-20T00:12:11.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-20T00:12:32.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T00:39:08.084Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-20T00:16:41.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-20T00:17:09.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T00:18:32.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-20T00:17:05.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-20T00:19:01.000Z; assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T00:46:35.147Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-20T00:26:35.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-20T00:24:51.000Z; assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-20T00:26:31.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-20T00:26:16.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown

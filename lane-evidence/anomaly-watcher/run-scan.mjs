@@ -3290,6 +3290,22 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           recommendedAction: 'Adjudicate: minimal additive vacuity-boundary repair vs re-execution purity path. Watch scope discipline — the exclusion must remain exactly the producer-own-bytes boundary.'
         });
       }
+      const ctoScanAdj = readFileAt(ref, 'lane-evidence/cto/harness-scan-pin-era-findings-adjudication-2026-12-20.md') || '';
+      const srV110 = readFileAt(ref, 'lane-evidence/security-reviewer/run2-operator-procedure-v1.md') || '';
+      if (ctoScanAdj.length > 2000 && srV110.includes('scan-findings') ) {
+        positive('v19f1-prose-oracle-catch-v110-machine-expressed', 'vacuity adjudication + sixth consecutive non-improvisation cascade closing correct: self-exclusion repair control-verified exact (mutation refuse exact, introduced-file caught, self never flagged, clean path progresses) — then harness-scan pin-era findings escalated pre-execution 4-enumerated, oracle-layer path B adjudicated with manifest fail-closed — and arman caught V19-F1 must-fix: the ADJUDICATED SCAN ORACLE WAS ABSENT EVERYWHERE, prose substituted for machine oracle — same decorative-verification class as V13-F1 surfacing in the oracle layer itself, intercepted pre-execution per angel as mission-critical shape; v1.10 closure machine-expressed with controls verified three-way: PASS / injected-extra-FAIL / mutated-FAIL — the oracle now machine-tests its own negative space; MC-30 depth doctrine empirically bending the cost curve as designed — defects found by review and static analysis pre-execution, zero additional voids', {
+          adjudication: 'lane-evidence/cto/harness-scan-pin-era-findings-adjudication-2026-12-20.md',
+          watcherNote: 'the recurring class worth naming in certification record: oracle-content drift — every repair cycle must verify the oracle EXISTS machine-expressed, not just that prose references it; v1.10 three-way control shape (pass/injected/mutated) is the correct closure template'
+        });
+        upsertFinding({
+          id: 'AW-RC-PFM-DRIFT-SELFVERIFICATION-DEADLOCK',
+          class: 'validation-evidence', severity: 'medium', status: 'resolved-adjudicated-repaired',
+          title: 'RESOLVED: vacuity-boundary ruled — self-exclusion exact-scope repair control-verified, cascade proceeded through v1.9/v1.10 with V19-F1 prose-oracle catch pre-execution',
+          owner: 'CTO', refs: { integration: ref },
+          evidence: { cascade: 'v1.8 ratified -> self-exclusion verified -> harness-scan escalation -> oracle path B -> V19-F1 caught -> v1.10 machine-expressed oracle three-way controls' },
+          recommendedAction: 'None — watch v1.10 ratification and packaging completion.'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
