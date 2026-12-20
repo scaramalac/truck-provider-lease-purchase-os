@@ -162,3 +162,6 @@
 
 ## 2026-12-20T03:10Z — STEP-5 + M1/M2 measurement executing — increments 1+2 published
 State: run-2 packaging COMPLETE in production (da9e544c); validator fail 56 findings in disposition per CTO commission e4e2022d. ariel measuring independently: increments 1+2 published (72573f07 + this commit). Measurements so far: scan oracle exact-set PASS recomputed; harnessScanRef byte-binding MATCH; R24-HARNESS reduction confirmed exact; R24-DB closed Horn-A-by-construction (omission-form canon-mandated); ASSERTIONS M2 mixed shape measured; G13 substantive core isolated as sharpest Horn-B candidate (observed-null execution-level, attribution boundary honestly reported). Journal absent from package inventory — hunt continues. Next: G12 depth, BOUNDARY x9, G00 vacuity, journal chain.
+
+## 2026-12-20T03:40Z — increments 1-4 published — substantive core measured
+Increment 4 published: 13/52 scripts honest-FAIL inside attested scope, failure shapes substantive (not capture defects), depth-smoke coherence measured no-contradiction. Validator-56 measurements predominantly Horn-A-shaped; the script-FAIL surface is the deeper Horn-B-shaped evidence for CTO composition. Continuing: ci-gate reduction exactness, journal hunt, BC-R oracle atoms.
