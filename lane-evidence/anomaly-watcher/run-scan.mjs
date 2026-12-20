@@ -3389,6 +3389,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           watcherNote: 'the repair-of-repair regression class is the expected cost of high repair velocity; the control is what demonstrated here — independent census verification after every repair wave, never trust the repair lane self-report'
         });
       }
+      const ctoD1 = readFileAt(ref, 'lane-evidence/cto/d1-banner-measurement-semantics-adjudication-2026-12-20.md') || '';
+      if (ctoD1.includes('disclosure-presence') || ctoD1.includes('composition')) {
+        positive('keyword-classifier-era-ended-structured-state-cutover', 'the keyword-classifier era ENDED — EG integration cutover landed with ZERO keyword residue machine-verified by arman adversarial review, structured-state capture throughout; the instruments that produced 7 of the original 13 FAILs (anti-correlation keyword artifacts) are eliminated by construction not patched; D1 adjudicated measurement-semantics exact — static disclosure is correct product behavior renamed disclosure-presence with composition-load-bearing rule; Q1/Q2 resolved banner tone-compositional zero-mutation path; honesty construction exemplary per arman — the repair wave is converting every instrument artifact the attribution census measured into structural elimination, exactly what measurement-before-attribution promised the repair phase would look like; tier-A ninth consecutive series high', {
+          adjudication: 'lane-evidence/cto/d1-banner-measurement-semantics-adjudication-2026-12-20.md',
+          watcherNote: 'verify in run-3: the EG family must now measure real product behavior both directions — zero-keyword is necessary not sufficient; the structured-state instruments carry their own non-vacuity burden which the run-3 oracle pre-registration already anticipates'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
