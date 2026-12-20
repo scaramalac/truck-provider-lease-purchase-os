@@ -1,0 +1,80 @@
+diff --git a/lane-evidence/swarm-bot/monitor.mjs b/lane-evidence/swarm-bot/monitor.mjs
+index 1b71384..7a827bf 100644
+--- a/lane-evidence/swarm-bot/monitor.mjs
++++ b/lane-evidence/swarm-bot/monitor.mjs
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env node
+ import { execFileSync } from 'node:child_process';
+ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
++import { gzipSync } from 'node:zlib';
+ import { dirname, join, resolve } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { DatabaseSync } from 'node:sqlite';
+@@ -22,6 +23,7 @@ const INTERVAL_SECONDS = Number(args.get('interval-seconds') ?? 300);
+ const PUBLISH_INTERVAL_SECONDS = Number(args.get('publish-interval-seconds') ?? 900);
+ const IDLE_MINUTES = Number(args.get('idle-minutes') ?? 20);
+ const DEAD_MINUTES = Number(args.get('dead-minutes') ?? 120);
++const ROTATION_THRESHOLD_BYTES = Number(args.get('rotation-threshold-bytes') ?? 400 * 1024);
+ const ONCE = args.has('once');
+ const NO_PUSH = args.has('no-push');
+ const NO_FETCH = args.has('no-fetch');
+@@ -612,17 +614,42 @@ function buildWarningsMarkdown(report) {
+   }
+   return `${md.join('\n')}\n`;
+ }
++function warningLogSection(report, transitions) {
++  const lines = [];
++  lines.push(`## ${report.generatedAt}`);
++  for (const t of transitions) {
++    if (t.to === 'active') lines.push(`- RESOLVED: \`${t.lane}\` returned to active (was ${t.from ?? 'unseen'}); assignment: ${t.assignment ?? 'unknown'}`);
++    else lines.push(`- ${t.severity.toUpperCase()}: \`${t.lane}\` entered ${t.to} (was ${t.from ?? 'unseen'}), age ${relAge(t.ageMs)}, last activity ${t.lastActivity ?? 'never observed'}; assignment: ${t.assignment ?? 'unknown'}`);
++  }
++  return lines.join('\n');
++}
+ function appendWarningLog(existing, report, transitions) {
+   if (!transitions.length) return existing.endsWith('\n') ? existing : `${existing}\n`;
+   const md = [existing.trimEnd() || '# SWARM BOT early-warning transition log'];
+   md.push('');
+-  md.push(`## ${report.generatedAt}`);
+-  for (const t of transitions) {
+-    if (t.to === 'active') md.push(`- RESOLVED: \`${t.lane}\` returned to active (was ${t.from ?? 'unseen'}); assignment: ${t.assignment ?? 'unknown'}`);
+-    else md.push(`- ${t.severity.toUpperCase()}: \`${t.lane}\` entered ${t.to} (was ${t.from ?? 'unseen'}), age ${relAge(t.ageMs)}, last activity ${t.lastActivity ?? 'never observed'}; assignment: ${t.assignment ?? 'unknown'}`);
+-  }
++  md.push(warningLogSection(report, transitions));
+   return `${md.join('\n')}\n`;
+ }
++function rotationStampMinute(isoString) {
++  const m = String(isoString).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/);
++  return m ? `${m[1]}T${m[2]}${m[3]}Z` : String(isoString).replace(/[:.]/g, '');
++}
++function rotationIsoMinute(isoString) {
++  const m = String(isoString).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/);
++  return m ? `${m[1]}T${m[2]}:${m[3]}Z` : String(isoString);
++}
++function rotateWarningLogIfNeeded(appendedLog, existingLog, report, transitions, thresholdBytes) {
++  if (Buffer.byteLength(appendedLog, 'utf8') <= thresholdBytes) return { log: appendedLog, archive: null };
++  const archiveName = `early-warnings-log-rotation-${rotationStampMinute(report.generatedAt)}.md.gz`;
++  const archiveContent = gzipSync(Buffer.from(existingLog, 'utf8'), { level: 9 });
++  const header = `# early-warnings log — rotated ${rotationIsoMinute(report.generatedAt)}; prior content in ${archiveName} (gzip -d to read)`;
++  const parts = [header];
++  if (transitions.length) {
++    parts.push('');
++    parts.push(warningLogSection(report, transitions));
++  }
++  return { log: `${parts.join('\n')}\n`, archive: { name: archiveName, content: archiveContent } };
++}
+ function writeStageOutputs(outputs) {
+   for (const [path, content] of outputs) {
+     const outPath = join(OUT_DIR, path.replace(`${OUT_PREFIX}/`, ''));
+@@ -798,7 +825,10 @@ function scanAndPublish(state) {
+   outputs.set(`${OUT_PREFIX}/lane-health-latest.md`, buildMarkdown(report));
+   outputs.set(`${OUT_PREFIX}/early-warnings-current.md`, buildWarningsMarkdown(report));
+   const existingLog = gitShow(`${OUT_PREFIX}/early-warnings-log.md`) ?? '# SWARM BOT early-warning transition log\n';
+-  outputs.set(`${OUT_PREFIX}/early-warnings-log.md`, appendWarningLog(existingLog, report, transitions));
++  const appendedLog = appendWarningLog(existingLog, report, transitions);
++  const rotation = rotateWarningLogIfNeeded(appendedLog, existingLog, report, transitions, ROTATION_THRESHOLD_BYTES);
++  if (rotation.archive) outputs.set(`${OUT_PREFIX}/${rotation.archive.name}`, rotation.archive.content);
++  outputs.set(`${OUT_PREFIX}/early-warnings-log.md`, rotation.log);
+   outputs.set(`${OUT_PREFIX}/monitor-state.json`, `${JSON.stringify({ generatedAt: report.generatedAt, lanes: state.lanes, publish: state.publish ?? {}, freezeAttentionKeys, thresholds: report.thresholds, cadence: report.cadence }, null, 2)}\n`);
+   try { outputs.set(`${OUT_PREFIX}/monitor.mjs`, readFileSync(fileURLToPath(import.meta.url), 'utf8')); } catch {}
+   writeStageOutputs(outputs);

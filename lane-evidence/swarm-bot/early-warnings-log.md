@@ -78,3 +78,22 @@
 - WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-20T03:52:04.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-20T03:53:18.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-20T04:41:16.451Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pablo` entered idle (was active), age 24m, last activity 2026-12-20T04:16:55.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-20T04:20:28.000Z; assignment: V5 conformance review
+
+## 2026-12-20T04:50:44.378Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-20T04:30:30.000Z; assignment: CI-truth corroboration
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-20T04:29:56.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- CRITICAL: `pluto` entered dead (was idle), age 2h 6m, last activity 2026-12-20T02:44:19.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+
+## 2026-12-20T04:56:59.466Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-20T04:36:30.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
