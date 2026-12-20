@@ -5,7 +5,9 @@
 - OQ2-3 CLOSED: scan oracle reference = EMPTY SET at pin (scanner canon-native green; any finding fail-closed-red); oracle retained as regression detection, reference machine-derived at pin composition never reused.
 - OB-P1/OB-P2 carried into certification-record obligations: measurement/fixture SQL classification load-bearing at this pin exactly; migration-count execution-time-verified never documentation-trust.
 - OQ2-4 remains open (CTO adjudication surface — mirror host logistics).
-**v2.2 delta (arman E-P1 erratum swept):** §3.1 stale conditional removed — the resolution is authoritative in-body: execute the pin-native wrappers exactly as run-2 (byte-identical canonized shims). v2.1/v2.0 history carried verbatim below.
+**v2.2 delta (arman E-P1 erratum swept):** §3.1 stale conditional removed — the resolution is authoritative in-body: execute the pin-native wrappers exactly as run-2 (byte-identical canonized shims). **v2.3 delta (CTO autocrlf posix-pivot adjudication absorbed):** the certification measurement is DIRECT byte-identity (checkout bytes == blob bytes, machine-enumerated tree-wide fail-closed), strictly stronger than the CR-scan proxy it supersedes. Census oracle reframed: byte-identity enumeration is the certification gate; CR-content census is retained as informational inventory only (blob-native CR in canon bytes is irrelevant to provenance — pin bytes are exactly what heavy validation measured green). Witness false-reading on posix is expected and non-blocking when byte-identity passes; the journal records both measurements honestly.
+
+v2.1/v2.0 history carried verbatim below.
 
 (prior) v2.0 history carried verbatim below.
 
@@ -21,7 +23,7 @@ Author: security-reviewer, operator seat (warm-host reuse adopted per CTO OQ-4).
 1. MC-1..6 mirror verification GREEN — the repaired machinery's maiden live run, failure blocks ratification ex-ante (pre-committed semantics; no execution before ratification regardless).
 2. Procedure ratified by CTO after arman adversarial review NO-DEFECT or findings-absorbed.
 3. Fresh exact-pin checkout on warm Linux host: clone, unshallow (full provenance history), byte-verified against pin tree hash; scratch/ operator-output discipline.
-4. CR census oracle: fresh reference generated AT THE NEW PIN (never reused from run-2), execution-critical zero-CR fail-closed + census exact-equality, journal facts recorded as in run-2 v1.7-D1.
+4. Byte-identity provenance oracle (v2.3, superseding the CR-scan proxy per CTO posix-pivot adjudication): tree-wide enumeration that every tracked file's checkout bytes are byte-identical to its HEAD blob — fail-closed on any divergence. CR-content census retained as informational inventory only, fresh at the new pin, never a certification gate. Journal records both measurements honestly.
 5. Host readiness verified: pgestate postgres live (54329), socat 127.0.0.1:5432 forwarder live, disk headroom, port 3000 free.
 6. run-2 frozen environment untouched — held per OQ-3, zero interaction.
 
