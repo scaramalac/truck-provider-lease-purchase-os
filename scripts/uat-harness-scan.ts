@@ -127,9 +127,12 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
     // driver scanned in this same loop. Exact-shape match, non-broadening: any additional
     // executable content or deviation falls through to the standard scan (fail-closed).
     const executableLines = text.split('\n').map((l) => l.trim()).filter((l) => l !== '' && !l.startsWith('//'));
+    const [firstExecutableLine, secondExecutableLine] = executableLines;
     const delegationTarget = executableLines.length === 2
-      && /^process\.argv\.push\('--mode=[a-z0-9-]+'\);$/.test(executableLines[0])
-      ? (executableLines[1].match(/^await import\('\.\/([A-Za-z0-9_-]+\.mjs)'\);$/)?.[1] ?? null)
+      && firstExecutableLine !== undefined
+      && secondExecutableLine !== undefined
+      && /^process\.argv\.push\('--mode=[a-z0-9-]+'\);$/.test(firstExecutableLine)
+      ? (secondExecutableLine.match(/^await import\('\.\/([A-Za-z0-9_-]+\.mjs)'\);$/)?.[1] ?? null)
       : null;
     if (delegationTarget !== null) {
       if (!canonicalDrivers.includes(delegationTarget)) {
