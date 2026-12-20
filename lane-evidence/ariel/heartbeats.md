@@ -250,3 +250,8 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
   - MEASUREMENT-HYGIENE INCIDENT recorded: stale remote-tracking ref produced critical-looking false anomaly (extension commits "missing"); root-caused pre-publication via content cross-check contradiction — ref-freshness verification now standing pre-step in T1/T3 execution
   - critical path confirmed: validator v4 is the next expected major landing per arman census; v4/re-pin/procedure-candidate absent
   - convergence note: arman EG verification CONFORM independent — matches ariel verdict exactly
+
+- 2026-12-20T10:20Z — pre-batch gate adjudication absorbed: verification scope must enumerate what repair enumerates (enumeration lesson fourth form) — management-ceremony probe/oracle coverage now batch-blocking; batch review shape "arman + one of ariel/angel" — ariel pre-positioned with assembled-tree review duty distinct from piecemeal
+  - composition facts absorbed: scanner repairs generation-time-coupled (pin-frozen machinery bytes forever for certification life) + all inclusion candidates file-disjoint — T1 disjointness verification mechanical at assembly
+  - oracle/probe management extensions not yet landed (gate items a/b open)
+  - batch review elements pre-registered for ariel execution: diff isolation, mechanism completeness, management probe/oracle coverage, machinery provenance hashes, assembled-tree equality, ref-freshness pre-step
