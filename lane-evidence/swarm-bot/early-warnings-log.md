@@ -4589,3 +4589,12 @@
 - WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-20T01:27:19.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-20T01:28:11.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T01:53:52.098Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-20T01:32:43.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-20T01:31:12.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
