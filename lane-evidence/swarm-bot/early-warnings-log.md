@@ -394,3 +394,10 @@
 ## 2026-12-20T08:37:27.800Z
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-20T08:42:37.393Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-20T08:21:55.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-20T08:20:50.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T08:22:16.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-20T08:22:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- CRITICAL: `transport-primary` entered no-signal (was dead), age 3d, last activity never observed; assignment: unknown
