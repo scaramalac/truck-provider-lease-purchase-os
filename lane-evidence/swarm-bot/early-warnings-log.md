@@ -496,3 +496,10 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-20T09:30:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T09:55:59.639Z
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-20T09:33:28.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-20T09:34:19.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-20T09:33:37.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
