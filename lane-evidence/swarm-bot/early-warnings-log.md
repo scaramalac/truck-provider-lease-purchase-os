@@ -1556,3 +1556,7 @@
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-20T20:07:29.000Z; assignment: unknown
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-20T20:34:41.347Z
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 23m, last activity 2026-12-20T20:11:35.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs

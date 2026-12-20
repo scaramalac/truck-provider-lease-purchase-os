@@ -1,17 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-20T20:28:49.041Z)
+# SWARM BOT early warnings — current (2026-12-20T20:34:41.347Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **35**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **36**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 8m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T19:19:57.000Z |
-| warning | dana | idle | 21m | silk-field | — | 2026-12-20T20:07:29.000Z |
+| warning | cto | idle | 1h 14m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T19:19:57.000Z |
+| warning | metric | idle | 23m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-20T20:11:35.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 17h 44m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | security-reviewer | idle | 1h 30m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| critical | pluto | dead | 17h 50m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | security-reviewer | idle | 1h 36m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** 6e13205 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-038 UAT expansion row
 - **critical** 37c31dc landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-036 export reporting row
 - **critical** b324ab4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into ci-doctor/work
 - **critical** 2d8f3f7 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-035 correlation analytics row
