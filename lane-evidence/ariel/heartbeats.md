@@ -335,3 +335,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T19:55Z — x-request-id repair verification published: server-authoritative construction sound (same-variable threading, no second source), emitter honest both-directions exact, G12 surface fully covered via single dynamic route
   - SCOPING PRECISION NOTE filed: recordExportEvidence has 5+ caller routes, only legal-workflows repaired — TAR-1-pattern at lower stakes; certification claims must scope to G12 surface or fast-follow enumeration; input to arman's pending adversarial review
   - re-pin path armed: T5 re-execution with updated ancestry, extraction-scan convergence check, subject-distinctness arrangement implication absorbed
+
+- 2026-12-20T20:15Z — scoping convergence confirmed: arman's adversarial review CONFORM with mandatory disclosure binding — 14-route residual (15 machine-enumerated call sites total, deeper than ariel's 5-caller census) must be named post-certification hardening never compressed to "export correlation repaired" — subsumes ariel's scoping precision note exactly; independent convergence on the same binding without coordination
+  - re-pin staged: T5 re-execution armed with updated ancestry (7c144ac8 required element); acceptance floor pre-committed by atlas; watch on re-pin ceremony
