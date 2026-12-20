@@ -1,13 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T03:22:32.922Z)
+# SWARM BOT early warnings — current (2026-12-20T03:28:21.133Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-20T03:00:07.000Z |
-| critical | noe | dead | 9h 1m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pluto | idle | 38m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | transport-primary | dead | 18h 43m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T03:06:50.000Z |
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T03:06:17.000Z |
+| critical | noe | dead | 9h 6m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pluto | idle | 44m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T03:07:45.000Z |
+| critical | transport-primary | dead | 18h 48m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T03:06:38.000Z |
 
 ## Freeze-window warnings
 - **critical** dafc127 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-017 controlled pilot evidence
