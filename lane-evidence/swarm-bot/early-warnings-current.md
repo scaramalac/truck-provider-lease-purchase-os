@@ -1,15 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-20T13:06:22.856Z)
+# SWARM BOT early warnings — current (2026-12-20T13:11:32.067Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **19**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **19**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T12:41:37.000Z |
-| critical | noe | dead | 18h 44m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 10h 22m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-20T12:46:18.000Z |
-| warning | space | idle | 20m | vanilla-router | — | 2026-12-20T12:45:23.000Z |
+| warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T12:41:37.000Z |
+| critical | noe | dead | 18h 50m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 10h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T12:49:16.000Z |
 
 ## Freeze-window warnings
 - **critical** 9eb72af landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into ci-doctor/work
