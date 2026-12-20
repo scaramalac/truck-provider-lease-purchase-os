@@ -341,3 +341,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T20:40Z — ESN-1 precision note filed: extraction-scan vacuity asymmetry machine-traced — boundary-presence fails closed correctly, but secrets/production-claims/real-hostnames negative assertions pass vacuously on empty extraction (container-defeat class subtler-path re-entry); bounded honest: no present-evidence contamination (alva verified non-vacuous extraction on maiden bytes), forward robustness exposure; repair shape documented, machinery-owner territory
   - method lesson: assertion directions must be enumerated before concluding fail-closure — positive and negative assertions have opposite vacuity directions
+
+- 2026-12-20T21:05Z — ESN-1a decorative-guard followup filed: extractionNonVacuous/contentHygieneClean machine-verified ZERO consumption in emission/validator — FALS-B1a class third instance this wave; masking analysis honest (full-empty extraction red via positive-direction coupling in practice; PARTIAL extraction is the live residual); closure shape documented per-combination composition
+  - ESN-1 full-empty self-correction recorded honestly: negative-direction reachability overstated in original note, corrected within the hour
