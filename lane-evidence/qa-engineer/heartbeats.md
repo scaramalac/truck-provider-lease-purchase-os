@@ -618,3 +618,7 @@ BINDING heavy validation floor GREEN at cc2577f8 — all 7 steps at composition-
 ## 2026-12-20T22:52:00Z — liveness: SUCCESSOR PIN CUT cc2577f8 — binding run-3 is the next act
 
 SUCCESSOR PIN CUT cc2577f8 verified across five independent lanes: triple ancestry, composition exact 3 files, decorative-4 surgical, validator blob change verified as the adjudicated decorative excision with per-class logic intact, emitter canon-tip-exact with all repair layers machine-confirmed, migration invariant. df1b16bf superseded. The binding run-3 — with QA's CF probe suite mandatory in sequence — is the next act. QA probe readiness reconfirmed at the successor pin: cf-probes.mjs unchanged since triple verification; choreography specification ratification-track absorbed. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T23:18:00Z — liveness: pin consolidated five-lane, procedure absorption critical path
+
+Successor pin consolidated five-lane (arman independent 13/13 ancestry); procedure absorption the ratification-blocking critical path — 7 arrangement lessons from coordinator-host execution absent from v2.3 must enter v2.4 (unexecutable errors terminal form: emission distinctness makes pinning errors run-fatal). Zero QA-action items. Reduced-cadence witness per burn directive.

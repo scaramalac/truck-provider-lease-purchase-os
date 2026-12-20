@@ -354,3 +354,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T22:32Z — T5 v2 SUCCESSOR PIN VERIFIED cc2577f8: ancestry 14/14 independent, drift totality exactly-3-files byte-exact, census 4/4 byte-exact raw-hash, floor-green evidence shape + 6-lane convergence, supersession correct — pin binding confirmed, binding run-3 proceeds
 
 - 2026-12-20T22:55Z — procedure maiden-absorption gap corroborated 7/7 byte-exact + nearest-miss phrasing amplification filed (L37 journal-key distinctness conflation hazard); run-fatal emission mechanics confirmed; v2.4 absorption-diff verification pre-armed
+
+- 2026-12-20T23:25Z — erratum filed on own T5v2 doc: drift totality 4-files tree-wide (docs CSV 4th, machine-verified), scope-compression class absorbed; lessons 8-10 verified additive improvisation-trap class; v2.4 verification re-armed against expanded 10-lesson census
