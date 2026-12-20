@@ -3404,7 +3404,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         });
       }
       const ctoEgAcc = readFileAt(ref, 'lane-evidence/cto/eg-access-semantics-architecture-adjudication-2026-12-20.md') || '';
-      if (ctoEgAcc.includes('server-enforced')) {
+      if (ctoEgAcc.includes('does not exist in the probe surface set')) {
         positive('eg-census-honest-negative-access-semantics', 'the census that dissolves an expectation table: EG surface census 14/14 enumeration-complete with the HONEST NEGATIVE result — no UI-expressed denial exists anywhere in the product surface; access-semantics adjudicated architecturally correct: server-enforced denial is the correct enforcement shape, UI probes measure structural-health only, v4 pairing reduced accordingly — measurement scope now matches product reality exactly instead of probing for a surface that was never designed to exist; management oracle supplement implemented ex-ante via CTO fallback per decision-point doctrine (tempo governance working as designed), qa-engineer ownership review ADOPT-WITH-AMENDMENT with hash-binding repair and self-test green — layered review improving rather than merely passing; package-intent count added for partial-execution visibility per enumeration discipline', {
           adjudication: 'lane-evidence/cto/eg-access-semantics-architecture-adjudication-2026-12-20.md',
           watcherNote: 'honest-negative census results are the hardest measurement class to protect under success pressure — the fleet carried no-denial-exists as a verified finding with full enumeration evidence rather than either inflating it to a defect or compressing it to silence'
