@@ -92,3 +92,8 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - CRITICAL: `pluto` entered dead (was idle), age 2h 6m, last activity 2026-12-20T02:44:19.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+
+## 2026-12-20T04:56:59.466Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-20T04:36:30.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
