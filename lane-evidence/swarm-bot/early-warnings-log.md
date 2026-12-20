@@ -767,3 +767,12 @@
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-20T12:02:50.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-20T12:02:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T12:28:44.618Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-20T12:06:09.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-20T12:07:15.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-20T12:05:55.000Z; assignment: Index-gap and CI runtime analysis, design first
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-20T12:06:05.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
