@@ -387,3 +387,7 @@ v1.8 ratified no-defect, packaging resumed; then the packaging layer produced th
 ## 2026-12-20T00:50:00Z — liveness: V19-F1 prose-oracle caught pre-execution, v1.10 machine-expressed
 
 Peeling reached layer 6: arman caught V19-F1 — adjudicated scan oracle absent everywhere, doctrine-without-bytes, prose substituting for machinery (the decorative-verification class recurring at the governance layer; caught pre-execution exactly as the adversarial chain exists to do). v1.10 machine-expresses closure with controls verified PASS/injected-extra-FAIL/mutated-FAIL — negative controls proving the oracle actually constrains. Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T01:15:00Z — liveness: FULL POSITIVE CONTROL green end-to-end — packaging terminal cascade conforming
+
+v1.9+v1.10 ratified consolidated; v1.12 full positive control GREEN end-to-end — 6/6 members atomically published in complete mirror, provenance completion repaired, final pin canon-exact (alva), coherence finding (stale table/array pin) caught fail-closed and fixed same-cycle. The packaging terminal cascade is conforming; step-5 surface in final form. Zero QA-role items. Reduced-cadence witness per burn directive.

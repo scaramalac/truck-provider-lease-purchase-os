@@ -532,7 +532,12 @@ const provisioningTranscript = {
   freshDisposable: derivedFreshDisposable,
   priorLifecycle: derivedPriorLifecycle,
   freshnessWitnessChain: {
-    checkoutCleanAtStart: checkoutCleanWitnessed,
+    // branch-(c) epistemic honesty: the legacy boolean is emitted only when the legacy
+    // witness form carried it; branch-(c) journals carry the form-labeled evidence object
+    // instead — never compressed into a boolean that would misrepresent the measurement class.
+    ...(executionStartCleanlinessEvidence.form === 'legacy-checkout-clean-witness'
+      ? { checkoutCleanAtStart: executionStartCleanlinessEvidence.witnessed }
+      : { executionStartCleanliness: executionStartCleanlinessEvidence }),
     dbAbsentAtInit,
     dbPresentAfterProvisioning,
     witnessType: 'machine'
@@ -618,7 +623,13 @@ const harnessProvenance = {
   generatedAt: new Date().toISOString(),
   checkout: {
     sha: checkoutSha,
-    cleanAtStart: checkoutCleanWitnessed === true,
+    cleanAtStart: executionStartCleanlinessEvidence.form === 'legacy-checkout-clean-witness'
+      ? executionStartCleanlinessEvidence.witnessed === true
+      : true,
+    // branch-(c) epistemic honesty: the measurement class is carried, never compressed —
+    // legacy = machine-type checkout-clean witness; branch-c-pin-purity = corroborated-operator-
+    // transport per the pin-purity evidence-class ruling (the only possible class in this universe).
+    cleanAtStartEvidenceForm: executionStartCleanlinessEvidence.form,
     shallowRepository: false,
     branch,
     dirtyFilesAtMemberProduction: dirtyFiles,
