@@ -1,4 +1,4 @@
-// cf-probes.mjs — controlled-validation-feedback structural probes (CF-N1/N2/P1/P2 + NIC hooks)
+// cf-probes.mjs — controlled-validation-feedback structural probes (CF-N1/N2/P1/P2 contractor + CF-N3/N4/P3 management + NIC hooks)
 // Implementation of lane-evidence/qa-engineer/ceremony-validation-probe-specification-2026-12-20.md
 // Design invariant: ZERO text-content measurement. Every measurement is one of:
 //   K1 HTTP response semantics (network layer)   K2 DOM node-structure state
@@ -317,6 +317,136 @@ export async function probeCfP2(ctx) {
   rec.positiveControl = { declinedTransition, envelopeStatusAfter: mutAfter.envelopeStatus };
   return rec;
 }
+
+
+// ---------- management ceremony probes (CTO adjudication 88a1c52f — pre-batch gate) ----------
+// Management-path mirrors of the contractor probes. The G08/G10 defect class was mechanism-
+// repaired across BOTH surfaces (TAR-1 a7761e0c + TAR-2 28d3e866); verification scope must
+// enumerate the same instance set the repair enumerates. Field names are identical by design
+// (typedLegalName/signatureIntent/identityAssertion) — the differences are route, actor, and
+// arrangement. Integration contract additions for management probes:
+//   ctx.embeddedSigningSessionId — the live management embedded session (CF-N3/CF-P3)
+//   ctx.signatureEnvelopeId — for the embedded-session-count witness (CF-N4)
+//   arrangement for CF-N3/CF-P3: envelope countersign-pending — contractor recipient signed,
+//     carrier recipient invited/begun, management embedded session live, browser authenticated
+//     as the management signatory on /legal-workflows/sign/[sessionId]
+//   arrangement for CF-N4: envelope countersign-pending with carrier recipient NOT yet begun,
+//     browser authenticated as management on /legal-workflows/[workflowInstanceId]
+
+const MANAGEMENT_SIGN_ROUTE = /\/legal-workflows\/sign\/[0-9a-f-]{36}/;
+const MANAGEMENT_DETAIL_ROUTE = /\/legal-workflows\/[0-9a-f-]{36}/;
+
+function managementWitnessBefore(envId, wfId) {
+  const base = mutationWitnessBefore(envId, wfId);
+  base.embeddedSessionCount = parseInt((sysq(`select count(*) from embedded_signing_sessions where signature_envelope_id='${envId}';`)[0] || '0').trim(), 10);
+  return base;
+}
+function managementWitnessZero(before, after) {
+  return mutationWitnessZero(before, after) && before.embeddedSessionCount === after.embeddedSessionCount;
+}
+
+// CF-N3: management signing ceremony, omitted identityAssertion (TAR-1/G08-class regression,
+// management actor). typedLegalName filled + signatureIntent checked, identityAssertion omitted.
+export async function probeCfN3(ctx) {
+  await loadHarness();
+  const { page, run, envelopeId, workflowInstanceId, contractorLegalName, ceremonyUrl } = ctx;
+  const shots = [];
+  const offending = 'input[name=identityAssertion]';
+  const mutBefore = managementWitnessBefore(envelopeId, workflowInstanceId);
+  await awaitRenderComplete(page);
+  const domBefore = await domStructuralSnapshot(page, offending);
+  await page.evaluate((legal) => {
+    const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+    const form = document.querySelector('input[name=signatureIntent]').closest('form');
+    const nameInput = form.querySelector('input[name=typedLegalName]');
+    if (nameInput) setVal(nameInput, legal);
+    const intentBox = form.querySelector('input[name=signatureIntent]');
+    if (intentBox && !intentBox.checked) intentBox.click();
+    form.noValidate = true;
+  }, contractorLegalName);
+  const exchange = await captureSubmitExchange(page, async () => {
+    await page.evaluate(() => { document.querySelector('input[name=signatureIntent]').closest('form').requestSubmit(); });
+  });
+  shots.push(await shot(page, run, 'cf-n3-post-submit'));
+  const domAfter = await domStructuralSnapshot(page, offending);
+  const mutAfter = managementWitnessBefore(envelopeId, workflowInstanceId);
+  const urlAfter = page.url();
+  const mutZero = managementWitnessZero(mutBefore, mutAfter);
+  const sv = composeSVector({ exchange, before: domBefore, after: domAfter, mutZero, urlAfter, ceremonyRoutePattern: MANAGEMENT_SIGN_ROUTE });
+  const pass = sv.s1 && sv.s2 && sv.s3 && sv.s4 && sv.s5;
+  const rec = evidenceRecord('CF-N3', { envelopeId, workflowInstanceId, ceremonyUrl, actor: 'management' }, exchange, domBefore, domAfter, mutBefore, mutAfter, urlAfter, sv, pass, shots);
+  rec.mutationWitness.zeroMutation = mutZero;
+  return rec;
+}
+
+// CF-N4: begin-management-countersign invalid input — packageIntent/identityAssertion omitted
+// on the workflow detail page begin form (TAR-2 converted action beginManagementCountersign).
+// Pass requires controlled feedback, zero mutation, NO embedded session created.
+export async function probeCfN4(ctx) {
+  await loadHarness();
+  const { page, run, envelopeId, workflowInstanceId, contractorLegalName, ceremonyUrl } = ctx;
+  const shots = [];
+  const offending = 'input[name=packageIntent]';
+  const mutBefore = managementWitnessBefore(envelopeId, workflowInstanceId);
+  await awaitRenderComplete(page);
+  const domBefore = await domStructuralSnapshot(page, offending);
+  await page.evaluate((legal) => {
+    const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+    const form = document.querySelector('input[name=packageIntent]').closest('form');
+    const nameInput = form.querySelector('input[name=typedLegalName]');
+    if (nameInput) setVal(nameInput, legal);
+    form.noValidate = true;
+  }, contractorLegalName);
+  const exchange = await captureSubmitExchange(page, async () => {
+    await page.evaluate(() => { document.querySelector('input[name=packageIntent]').closest('form').requestSubmit(); });
+  });
+  shots.push(await shot(page, run, 'cf-n4-post-submit'));
+  const domAfter = await domStructuralSnapshot(page, offending);
+  const mutAfter = managementWitnessBefore(envelopeId, workflowInstanceId);
+  const urlAfter = page.url();
+  const mutZero = managementWitnessZero(mutBefore, mutAfter);
+  const sv = composeSVector({ exchange, before: domBefore, after: domAfter, mutZero, urlAfter, ceremonyRoutePattern: MANAGEMENT_DETAIL_ROUTE });
+  const pass = sv.s1 && sv.s2 && sv.s3 && sv.s4 && sv.s5;
+  const rec = evidenceRecord('CF-N4', { envelopeId, workflowInstanceId, ceremonyUrl, actor: 'management' }, exchange, domBefore, domAfter, mutBefore, mutAfter, urlAfter, sv, pass, shots);
+  rec.mutationWitness.zeroMutation = mutZero;
+  return rec;
+}
+
+// CF-P3: management valid countersigning input — positive control. Pass requires the carrier
+// recipient transition to signed exactly once and signEventCount +1.
+export async function probeCfP3(ctx) {
+  await loadHarness();
+  const { page, run, envelopeId, workflowInstanceId, contractorLegalName, ceremonyUrl } = ctx;
+  const shots = [];
+  const mutBefore = managementWitnessBefore(envelopeId, workflowInstanceId);
+  await page.evaluate((legal) => {
+    const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+    const form = document.querySelector('input[name=signatureIntent]').closest('form');
+    const nameInput = form.querySelector('input[name=typedLegalName]');
+    if (nameInput) setVal(nameInput, legal);
+    for (const name of ['signatureIntent', 'identityAssertion']) {
+      const box = form.querySelector(`input[name=${name}]`);
+      if (box && !box.checked) box.click();
+    }
+  }, contractorLegalName);
+  const exchange = await captureSubmitExchange(page, async () => {
+    await page.evaluate(() => { document.querySelector('input[name=signatureIntent]').closest('form').requestSubmit(); });
+  });
+  shots.push(await shot(page, run, 'cf-p3-post-submit'));
+  const mutAfter = managementWitnessBefore(envelopeId, workflowInstanceId);
+  const carrierRow = mutAfter.recipientStatuses.find((r) => /carrier/.test(r));
+  const signedTransition = carrierRow && /signed/.test(carrierRow)
+    && mutAfter.signEventCount === mutBefore.signEventCount + 1;
+  const rec = evidenceRecord('CF-P3', { envelopeId, workflowInstanceId, ceremonyUrl, actor: 'management' }, exchange,
+    await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
+    await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
+    mutBefore, mutAfter, page.url(),
+    { s1: !exchange.any5xx, s2: true, s3: true, s4: true, s5: true, feedbackStructure: {} },
+    !exchange.any5xx && !!signedTransition, shots);
+  rec.positiveControl = { signedTransition: !!signedTransition, carrierRow };
+  return rec;
+}
+
 
 // ---------- negative instrument controls (spec section 4.4) ----------
 // NIC-1: mutation-injection — probe must FAIL when S4 witness detects an induced mutation.
