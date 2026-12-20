@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { auditLog, objectHash } from '@/lib/audit';
 
@@ -31,6 +32,10 @@ export async function recordExportEvidence(db: PoolClient, input: {
     // the disclosed artifact. The fallback object hash binds metadata only.
     contentFingerprinted: typeof input.artifactHash === 'string'
   };
+  // the request_id is generated here so the caller can thread it into the
+  // export response headers — server-authoritative correlation between the
+  // response and the audit row, never arrangement-side token trust alone.
+  const requestId = crypto.randomUUID();
   await auditLog({
     organizationId: input.organizationId,
     contractorId: input.contractorId ?? null,
@@ -39,6 +44,8 @@ export async function recordExportEvidence(db: PoolClient, input: {
     action: `${input.artifact}.${input.format}_exported`,
     entityType: 'controlled_export',
     afterHash: input.artifactHash ?? objectHash(reference),
-    afterReference: reference
+    afterReference: reference,
+    requestId
   }, db);
+  return requestId;
 }

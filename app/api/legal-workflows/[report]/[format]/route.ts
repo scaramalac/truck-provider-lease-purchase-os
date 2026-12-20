@@ -40,8 +40,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ repo
     contentType = 'application/pdf';
   }
   const bytes = typeof content === 'string' ? Buffer.from(content, 'utf8') : Buffer.from(content);
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: `legal_${report}`, format, purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'organization', rowCount: rows.length, byteLength: bytes.byteLength, artifactHash: fingerprintExportContent(bytes) });
+  const requestId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    return recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: `legal_${report}`, format, purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'organization', rowCount: rows.length, byteLength: bytes.byteLength, artifactHash: fingerprintExportContent(bytes) });
   });
-  return new NextResponse(content, { headers: { ...headers, 'content-type': contentType, 'content-disposition': `attachment; filename="${filename}"` } });
+  // x-request-id threads the audit row's server-generated identity into the
+  // response — server-authoritative correlation, certification-required.
+  return new NextResponse(content, { headers: { ...headers, 'content-type': contentType, 'content-disposition': `attachment; filename="${filename}"`, 'x-request-id': requestId } });
 }

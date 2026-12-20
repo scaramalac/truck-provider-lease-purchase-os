@@ -623,9 +623,10 @@ function transformG12(output) {
         auditCorrelation: {
           action: `legal_${report}.${format}_exported`,
           exactlyOneRow: num(c.auditRowCount) === 1,
-          // honest fail-closed: the server does not expose a request-correlation
-          // header in current capture ('not_exposed') — cannot be proven true.
-          requestIdMatches: c.responseCorrelation === 'not_exposed' ? false : (c.responseCorrelation ? true : false),
+          // honest fail-closed both directions: unexposed correlation cannot be
+          // proven true; exposed-but-mismatching must never emit true — the value
+          // is the machine-computed comparison, never the exposure fact alone.
+          requestIdMatches: c.responseCorrelation === 'exposed' && c.responseCorrelationMatchesAudit === true,
           purposeMatches: typeof c.purpose === 'string' && c.purpose.length >= 16,
           afterHashMatchesResponse: auditAfterHash !== null && responseSha !== null && auditAfterHash === responseSha,
           byteLengthMatchesResponse: auditByteLength !== null && num(c.byteLength) !== null && auditByteLength === num(c.byteLength),
