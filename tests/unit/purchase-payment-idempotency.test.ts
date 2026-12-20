@@ -14,6 +14,10 @@ async function createCleanPaymentFixture() {
           select 1 from purchase_schedule_installments installment
            where installment.organization_id=ps.organization_id and installment.purchase_schedule_id=ps.id
         )
+        and (not ps.in_house_financing or exists (
+          select 1 from legal_entities le
+           where le.organization_id=ps.organization_id and le.legal_name='Equipment Group LLC'
+        ))
         order by ps.in_house_financing desc,ps.created_at
         limit 1`
     );
