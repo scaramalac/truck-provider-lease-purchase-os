@@ -556,3 +556,10 @@
 - WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-20T10:00:52.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-20T10:27:46.655Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-20T10:06:59.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-20T10:06:35.000Z; assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-20T10:07:08.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
