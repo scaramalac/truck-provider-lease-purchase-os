@@ -276,3 +276,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T12:50Z — dual-lane review COMPLETE convergent PASS (arman content-depth + ariel byte-fidelity-depth = orthogonal complete coverage); lint repair independently verified byte-exact (T-comma disambiguation, eslint rc=0 at canon)
   - certification-record bindings registered for Step-5: arman residue disclosure + EG naming semantics + census-revalidation-at-pin
   - open doctrine question watching: exact-commit validation composition with post-batch lint repair (CTO territory)
+
+- 2026-12-20T13:10Z — pin-gate ruling absorbed: pin held on validator-v4 per-class repair + dual review; ariel assigned cross-review — PRE-ARMED by byte-verifying atlas's schema-input index 8/8 anchors exact + removed-keys grep-zero + fallback uniformity confirmed
+  - v4 review pre-positioned to minutes-scale: expectation-table correspondence vs verified index + per-class depth + frozen-bytes comparison + fixture-control execution

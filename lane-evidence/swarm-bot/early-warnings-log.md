@@ -816,3 +816,31 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-20T12:29:05.000Z; assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-20T12:29:45.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-20T12:56:03.155Z
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-20T12:35:34.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-20T13:01:12.928Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-20T12:39:30.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-20T12:39:55.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-20T12:40:32.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T13:06:22.856Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-20T12:41:37.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-20T12:46:18.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-20T12:45:23.000Z; assignment: unknown
+
+## 2026-12-20T13:11:32.067Z
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-20T12:49:16.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T13:16:41.424Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-20T12:56:18.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat

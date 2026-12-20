@@ -511,3 +511,7 @@ BATCH LANDED as atomic unit c306d727: TAR-1/TAR-2 ceremony validation repairs (t
 ## 2026-12-20T12:50:00Z — liveness: batch triple-verified, validator-v4 pin-gate ruled
 
 Batch triple-verified (arman conform at conversion depth, angel independent byte-level composition exact 6+1, scanner-green at canon first of era). CTO pin-gate ruling: pin cut HELD until per-class validation lands and is adversarially reviewed — validator v4 formally binding. Validator-v4 schema-input consolidated index published with negative space binding. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T13:10:00Z — liveness: CRLF containment byte-verified, v4 construction in motion
+
+CRLF containment byte-verified — all 8 batch files LF-clean at blob level; the git-blob-consumption landing control worked exactly as designed. Per-class emission soundness machine-verified (fragment-probe bijection total, EG-01/02 distinct-probe multiplicity real). Validator v4 critical path, ariel cross-review pre-armed. Zero QA-action items. Reduced-cadence witness per burn directive.
