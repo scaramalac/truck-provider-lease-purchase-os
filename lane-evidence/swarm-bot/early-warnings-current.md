@@ -1,17 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-20T14:25:29.573Z)
+# SWARM BOT early warnings — current (2026-12-20T14:30:38.421Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **23**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **23**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 23m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-20T14:02:17.000Z |
-| warning | dana | idle | 21m | silk-field | — | 2026-12-20T14:03:35.000Z |
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T14:03:21.000Z |
-| critical | noe | dead | 20h 3m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-20T14:03:27.000Z |
-| critical | pluto | dead | 11h 41m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T14:03:49.000Z |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T14:04:34.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-20T14:10:24.000Z |
+| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T14:10:25.000Z |
+| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T14:06:50.000Z |
+| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-20T14:09:57.000Z |
+| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-20T14:09:39.000Z |
+| critical | noe | dead | 20h 9m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 11h 46m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | security-reviewer | idle | 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T14:07:02.000Z |
+| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T14:09:57.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-20T14:09:50.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
