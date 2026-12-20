@@ -263,3 +263,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T11:05Z — batch composition ruling absorbed; pre-assembly review readiness ARMED with pre-computed anchors: 6 product-file blob hashes at staging tip + scanner composition independently reproduced (sha256 87b8ce74..., both patches apply clean from blob extraction, CR counts 0/0)
   - COMPOSITION DISCREPANCY flagged pre-assembly: ruling enumerates traceability-CSV honest-status corrections, machine-verified ZERO CSV involvement in the 4 staging commits — erratum-or-missing-content must resolve before assembly per landing-boundary discipline
   - autocrlf patch-consumption rule adopted: all artifact consumption via git blobs never working-tree
+
+- 2026-12-20T11:30Z — CSV composition discrepancy resolved same-cycle: CTO erratum 8da6c9c1 corrects enumeration to 6 product files + 1 scanner file (CSV already canon-native) — exactly matching ariel's pre-computed anchor set; enumeration-totality doctrine applied to the batch enumeration itself, caught pre-assembly at zero cost
+  - pre-assembly readiness anchors remain valid as-published; assembly watch armed — assembled-bytes review executes on landing per CTO item 3 (arman + one of ariel/angel)
