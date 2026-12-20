@@ -171,3 +171,6 @@ Increment 5: probe_surface_blocked keyword-instrument mechanism exact (regex voc
 
 ## 2026-12-20T04:35Z — attribution assignment scope COMPLETE — increments 5-8 published
 Full 13-script census machine-measured: 11/13 exact Class-D instrument mechanisms demonstrated at pin bytes, G14-positive sole genuinely-open residue, zero clean product-defect attributions. EG uniformity = single recurring surface consistent. G02 internal inconsistency machine-demonstrated. Systemic emission findings enumerated for certification record. Watch for CTO composition; step-5 journal surface still open (publication requested by arman too).
+
+## 2026-12-20T04:40Z — validator-families measurement CLOSED — all 56 per-finding machine-measured
+CI-GATE x4 reduction exact: honest-fail carriage of adjudicated-immaterial CIG-004, zero residue. Full ariel measurement surface now published: increments 1-4 (M1/M2 families), cigate reduction, attribution increments 5-8 (13-script census). Watch state: journal publication (chain verification armed), CTO composition, fleet cross-review.
