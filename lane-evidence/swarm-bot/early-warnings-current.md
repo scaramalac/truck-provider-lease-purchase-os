@@ -1,19 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-20T21:04:24.050Z)
+# SWARM BOT early warnings — current (2026-12-20T21:10:40.195Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **33**.
+Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **33**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T20:43:23.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-20T20:43:40.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T20:49:58.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-20T20:48:42.000Z |
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T20:48:28.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-20T20:50:06.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-20T20:48:58.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T20:50:05.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 18h 20m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-20T20:43:13.000Z |
-| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T20:41:39.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T20:43:25.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-20T20:44:10.000Z |
-| critical | security-reviewer | dead | 2h 6m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
-| warning | software-factory | idle | 23m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T20:41:21.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-20T20:49:08.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-20T20:49:59.000Z |
+| critical | pluto | dead | 18h 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| critical | security-reviewer | dead | 2h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
