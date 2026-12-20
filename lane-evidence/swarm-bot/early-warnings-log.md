@@ -130,3 +130,7 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-20T05:28:01.130Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
