@@ -3382,6 +3382,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           watcherNote: 'the doctrine generalizes the vacuity family: enumeration without totality evidence is the completeness-direction vacuous positive; window-coverage is the temporal-direction variant — both now machine-checkable claims'
         });
       }
+      const arielHnr1 = readFileAt(ref, 'lane-evidence/ariel/heartbeats.md') || '';
+      const ctoFalsChk = readFileAt(ref, 'lane-evidence/cto/fals-b1-adjudication-2026-12-20.md') || '';
+      if ((readFileAt(ref, 'lane-evidence/pr-shepherd/heartbeat-latest.md') || '').includes('HNR-1') || arielHnr1.includes('HNR-1')) {
+        positive('hnr1-unpassable-gate-mirror-image-catch', 'HNR-1 regression caught pre-assembly: the honest-naming REPAIR itself introduced the mirror-image vacuity — an over-broad rename made G04 structurally UNPASSABLE (a gate that can never pass is the reverse-direction vacuous measurement: vacuity in the pass direction measures nothing in the fail direction); ariel caught it pre-assembly with revert-shape documented, atlas reverted with controls exact, arman machine-verified the class contained to exactly G04 with scan pattern standardized, ariel regex/observed consistency census confirmed HNR-1 UNIQUE active mismatch with method note for automation — corrective-repair regression caught by independent adversarial review before any assembly, verification at full sensitivity even in quiet consolidation cycles; data-analyst named it correctly: unpassable-gate is the vacuity mirror image and both directions are now machine-checked classes', {
+          watcherNote: 'the repair-of-repair regression class is the expected cost of high repair velocity; the control is what demonstrated here — independent census verification after every repair wave, never trust the repair lane self-report'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');

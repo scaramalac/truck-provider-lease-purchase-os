@@ -152,3 +152,4 @@
 - 06:28Z falsification FULLY closed — trigger-readiness machine-checked. No metric routing. Lane idle-correct.
 - 06:50Z quiet consolidation at gate-readiness — trigger-6 pre-armed. No metric routing. Lane idle-correct.
 - 07:13Z consolidation continues, gates armed — scanner sharding verified 24min→98s. No metric routing. Lane idle-correct.
+- 07:35Z HNR-1 regression caught+reverted pre-assembly — class contained to G04 machine-verified. No metric routing. Lane idle-correct.

@@ -223,3 +223,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
   - site-consistency census executed over full emission surface: HNR-1 confirmed UNIQUE active mismatch — all other candidates resolved consistent by direct byte inspection; automation method note filed
   - verified-sound corroboration: G05/G09 renames consistent both sides, g5OrgOk consumption intact
   - watching: HNR-1 repair landing, arman extension review, validator v4, batch assembly
+
+- 2026-12-20T07:45Z — HNR-1 closure verified byte-exact (surgical single-line revert, correct renames intact, loop closed in ~20min pre-assembly); cf-probes implementation cross-review CONVERGENT PASS — NIC self-tests independently re-executed 3/3 green, MutationObserver render-gating noted as strictly stronger than ariel polling construction (honest convergence record), CFM-1 marginal precision note filed
+  - machinery verification surfaces all current: G13 transform / null-encoding / FALS-B1 chain / HNR-1 / cf-probes — every machinery repair this wave carries ariel independent verification
+  - watching: arman 4-commit extension review (critical path), validator v4, batch assembly trigger

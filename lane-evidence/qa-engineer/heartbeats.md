@@ -455,3 +455,7 @@ Quiet consolidation at gate-readiness; machinery repairs converging (honest-nami
 ## 2026-12-20T07:15:00Z — liveness: consolidation at gate-readiness
 
 Consolidation continues at gate-readiness; EG integration design in pre-bytes. Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T07:45:00Z — liveness: HNR-1 regression caught+reverted pre-assembly
+
+HNR-1 honest-naming repair itself introduced a regression (G04 temporal-pair regex over-broad); caught and reverted pre-assembly — adversarial chain operating on the repair wave itself. Zero QA-role items. Reduced-cadence witness per burn directive.
