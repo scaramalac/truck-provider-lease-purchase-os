@@ -1520,3 +1520,10 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-20T19:41:54.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-20T19:40:12.000Z; assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-20T20:08:05.483Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-20T19:47:27.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-20T19:47:12.000Z; assignment: Independent wave verification; note stale heavy-green caveat
