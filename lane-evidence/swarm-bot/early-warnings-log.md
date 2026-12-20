@@ -1703,3 +1703,12 @@
 
 ## 2026-12-20T22:10:44.802Z
 - WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-20T21:49:57.000Z; assignment: unknown
+
+## 2026-12-20T22:15:55.153Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-20T21:54:52.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-20T21:54:39.000Z; assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-20T21:55:40.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-20T21:54:36.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-20T21:54:58.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-20T21:54:55.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
