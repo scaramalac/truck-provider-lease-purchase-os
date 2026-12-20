@@ -137,8 +137,13 @@ function composeSVector({ exchange, before, after, mutZero, urlAfter, ceremonyRo
     offendingFieldAriaInvalid: after.offendingField && after.offendingField.ariaInvalid === 'true',
     describedbyResolves: !!(after.offendingField && after.offendingField.ariaDescribedbyResolves),
     adjacentFeedbackVisible: !!(after.offendingField && after.offendingField.adjacentFeedbackVisible),
+    // arm (d) tightened per arman bounded observation: the arm fires only on a before/after
+    // delta — the feedback container appeared or became visible DURING the exchange — never
+    // on ambient after-only presence (which is repair-uncorrelated page structure).
+    adjacentFeedbackDelta: !!(after.offendingField && after.offendingField.adjacentFeedbackVisible)
+      && !(before.offendingField && before.offendingField.adjacentFeedbackVisible),
   };
-  const s3 = fb.offendingFieldAriaInvalid || fb.describedbyResolves || fb.adjacentFeedbackVisible;
+  const s3 = fb.offendingFieldAriaInvalid || fb.describedbyResolves || fb.adjacentFeedbackDelta;
   const s4 = mutZero;
   const s5 = ceremonyRoutePattern.test(urlAfter);
   return { s1, s2, s3, s4, s5, feedbackStructure: { ...fb, associationVectorPass: s3 } };
@@ -343,12 +348,34 @@ export function nicCrashSimulationSelfTest() {
   return { s1False: sv.s1 === false, s2False: sv.s2 === false, passFalse: pass === false, pass: sv.s1 === false && sv.s2 === false && pass === false };
 }
 
+// NIC-3: ambient-feedback discrimination — the tightened arm (d) must pass on a true delta
+// (feedback appears during the exchange) and FAIL on ambient presence (visible before AND after,
+// no aria arms). Added with the arman fast-follow tightening; guards the discrimination itself.
+export function nicAmbientDiscriminationSelfTest() {
+  const mk = (beforeFb, afterFb) => composeSVector({
+    exchange: { any5xx: false, submitStatus: 200 },
+    before: { alertRegionCount: 0, alertRegionContentLength: 0, offendingField: { present: true, ariaInvalid: null, ariaDescribedbyResolves: false, adjacentFeedbackVisible: beforeFb } },
+    after: { ceremonyInputPresent: true, formCount: 1, alertRegionCount: 0, alertRegionContentLength: 0, offendingField: { present: true, ariaInvalid: null, ariaDescribedbyResolves: false, adjacentFeedbackVisible: afterFb } },
+    mutZero: true,
+    urlAfter: 'http://127.0.0.1:3110/portal/agreements/sign/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+    ceremonyRoutePattern: /\/portal\/agreements\/sign\/[0-9a-f-]{36}/,
+  });
+  const delta = mk(false, true);   // feedback appears during exchange -> s3 must hold
+  const ambient = mk(true, true);  // ambient presence both sides -> s3 must NOT hold
+  return {
+    deltaPassesS3: delta.s3 === true,
+    ambientFailsS3: ambient.s3 === false,
+    pass: delta.s3 === true && ambient.s3 === false,
+  };
+}
+
 // self-test runner: harness integrator invokes with `--selftest` before any live probing.
 if (process.argv.includes('--selftest')) {
   const n1 = nicMutationInjectionSelfTest();
   const n2 = nicCrashSimulationSelfTest();
-  const green = n1.pass && n2.pass;
-  console.log(JSON.stringify({ nic1: n1, nic2: n2, instrumentSelfTestPass: green }));
+  const n3 = nicAmbientDiscriminationSelfTest();
+  const green = n1.pass && n2.pass && n3.pass;
+  console.log(JSON.stringify({ nic1: n1, nic2: n2, nic3: n3, instrumentSelfTestPass: green }));
   if (!green) { console.error('INSTRUMENT SELF-TEST FAILURE — probes do not constrain; never run live'); process.exit(2); }
   console.log('instrument self-test green — probes verified non-vacuous');
 }
