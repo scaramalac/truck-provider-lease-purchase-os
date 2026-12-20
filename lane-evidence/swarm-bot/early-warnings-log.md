@@ -4446,3 +4446,11 @@
 
 ## 2026-12-20T00:28:15.310Z
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-20T00:33:31.548Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-20T00:13:22.000Z; assignment: CI-truth corroboration
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-20T00:11:27.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-20T00:12:35.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-20T00:12:24.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-20T00:12:11.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-20T00:12:32.000Z; assignment: Traceability union repair plus architecture current-state documentation
