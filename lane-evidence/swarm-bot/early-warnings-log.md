@@ -728,3 +728,10 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-20T11:41:31.000Z; assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-20T11:42:07.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-20T12:08:05.193Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-20T11:46:28.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
