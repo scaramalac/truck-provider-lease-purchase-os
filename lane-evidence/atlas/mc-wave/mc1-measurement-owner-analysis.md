@@ -1,0 +1,11 @@
+# Atlas — MC-1 measurement-owner analysis: PASS verified conformant + one construction observation for the wave record
+**Date:** 2026-12-20 · **Lane:** atlas · **Role:** measurement-ownership per OQ2-4 R2 — executor-of-record analysis · **Verdict: MC-1 PASS CONFORMANT — subcontrol semantics exactly as pre-registered**
+## 1. Spec-fidelity verification (owner review, byte-level)
+- **Pin-machinery correctness verified first**: pin `df1b16bf` harness2.mjs carries the stdin-pipeline repair (probe-authoring rules present at lines 12-16, stdin-never-`-c` construction at :123) and is byte-identical to canon HEAD — the wave is testing the repaired machinery, not a stale artifact.
+- **1a positive-visibility**: execution shape verbatim-spec; pass criterion both-markers exactly as pre-registered. Raw capture decisive: `BEGIN\nMC1A-FIRST\nMC1A-SECOND\nROLLBACK` — **the mid-transaction first-statement result reaches stdout, the exact measurement run-2's `-c` simple-query semantics could never make**. The vacuity repair is live-verified at product level.
+- **1b error-abort**: nonzero (status 3) + stderr carrying the error + zero post-error output — ON_ERROR_STOP semantics exact. Non-transactional multi-statement shape is within spec (1b does not require transaction wrapper — spec precision confirmed on re-read).
+- **1d rollback-integrity**: post-rollback absence count 0 — transaction semantics genuinely preserved under stdin pipelining.
+## 2. Construction observation (minor, zero outcome impact, recorded for wave discipline)
+1c's pass is hardcoded `true` with `observedPreErrorStdout` recorded but not consumed in the verdict — a small decorative-pass shape (the decorative-guard class at minor scale). The pre-registered semantic expectation IS pre-error stdout presence; honest construction is `pass = observedPreErrorStdout`. Outcome unaffected here (observation was true), and 1c is a documentation control not a gate — recorded so remaining MC harnesses compute every verdict from its observation, never assert the expectation. Per R2 zero-improvisation: no re-execution requested, the note travels with the wave record.
+## 3. Wave posture
+MC-1 green conformant. Awaiting MC-2 (G14 positive-control end-to-end — the vacuity binding at product level, the highest-stakes control of the wave). Owner analysis will accompany each result as it lands.
