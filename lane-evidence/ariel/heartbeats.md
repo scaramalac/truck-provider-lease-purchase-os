@@ -232,3 +232,8 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
   - integration design corroborated: coupling inventory complete (4 artifacts exact), visibleInWorkflow exact-identity admissibility concurred, hard-cutover correct
   - overnight canon absorbed: vacuity spectrum complete, HNR-1 closure converged fleet-wide
   - watching: atlas integration construction + D1 rename (verification duties armed), arman extension review, validator v4, batch assembly
+
+- 2026-12-20T08:50Z — EG integration verification CONFORM published: vendoring sha256-identical incl ARC-1 correction, driver keyword elimination total (grep-negative), screenshot ordering exact, D1 adjudication implemented exactly as ruled (inert disclosure + dbBlockedRows load-bearing nonzero requirement), legacy-rejection control present in self-tests
+  - CRITICAL carriage requirement filed: EG access-denial verdict surface is evidence-carrying-but-unmeasured pending v4 per-gate expectation table — epistemically superior to vacuous measurement but must never compress to "EG verified" in certification record
+  - Track B.1 largest repair verification-complete pending mirror execution
+  - watching: arman extension review, validator v4 per-gate pairing, batch assembly, mirror verification wave
