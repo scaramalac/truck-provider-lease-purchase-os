@@ -1,20 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-20T22:26:19.653Z)
+# SWARM BOT early warnings — current (2026-12-20T22:31:32.013Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **34**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **35**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-20T22:04:24.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-20T22:04:51.000Z |
+| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-20T22:11:08.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 19h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-20T22:04:19.000Z |
-| critical | security-reviewer | dead | 3h 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T22:06:08.000Z |
+| critical | pluto | dead | 19h 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| critical | security-reviewer | dead | 3h 33m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T22:04:07.000Z |
 
 ## Freeze-window warnings
+- **critical** 919f31c landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-043 regression examples row
 - **critical** 1dc0273 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-042 synthetic fleet row
 - **critical** 511c6ea landed on a frozen product surface after HARD FREEZE with no exemption channel: Remove decorative script-level secretsScanPassed — field, schema literal, and consumption together
 - **critical** 6e13205 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-038 UAT expansion row
