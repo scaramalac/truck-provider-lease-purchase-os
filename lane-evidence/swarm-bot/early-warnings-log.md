@@ -1188,3 +1188,17 @@
 - WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-20T16:09:46.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `metric` entered idle (was active), age 23m, last activity 2026-12-20T16:09:24.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-20T16:09:48.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T16:38:36.069Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-20T16:17:01.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-20T16:16:53.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-20T16:16:41.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-20T16:17:29.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-20T16:16:37.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
