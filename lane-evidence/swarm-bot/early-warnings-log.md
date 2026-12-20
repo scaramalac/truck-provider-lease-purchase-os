@@ -673,3 +673,12 @@
 - WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-20T11:08:03.000Z; assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T11:36:26.163Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-20T11:15:57.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-20T11:14:49.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-20T11:14:24.000Z; assignment: Independent wave verification; note stale heavy-green caveat

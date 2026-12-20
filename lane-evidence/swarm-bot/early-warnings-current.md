@@ -1,17 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T11:31:06.751Z)
+# SWARM BOT early warnings — current (2026-12-20T11:36:26.163Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **14**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T11:08:16.000Z |
-| warning | cto | idle | 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T11:03:39.000Z |
-| warning | data-analyst | idle | 24m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T11:06:53.000Z |
-| warning | devin-coach | idle | 23m | uttermost-sail | — | 2026-12-20T11:08:03.000Z |
-| critical | noe | dead | 17h 9m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 8h 46m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | security-reviewer | idle | 26m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T11:04:32.000Z |
+| warning | cto | idle | 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T11:03:39.000Z |
+| warning | dana | idle | 20m | silk-field | — | 2026-12-20T11:15:57.000Z |
+| critical | noe | dead | 17h 14m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 8h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T11:14:49.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T11:14:24.000Z |
 
 ## Freeze-window warnings
 - **critical** 00dfce8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-016 load offers row
