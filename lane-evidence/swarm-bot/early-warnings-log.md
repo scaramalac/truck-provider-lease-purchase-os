@@ -247,3 +247,25 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T06:39:44.293Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+
+## 2026-12-20T06:45:02.178Z
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-20T06:22:52.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-20T06:22:48.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-20T06:50:10.827Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-20T06:28:17.000Z; assignment: CI-truth corroboration
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-20T06:30:00.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-20T06:28:34.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T06:55:23.785Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-20T06:33:04.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-20T06:33:23.000Z; assignment: Traceability union repair plus architecture current-state documentation
