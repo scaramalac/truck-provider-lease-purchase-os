@@ -328,10 +328,26 @@ export const GLOBAL_REQUIRED_ASSERTION_KEYS: Readonly<Record<string, readonly st
 export const EG_REQUIRED_ASSERTION_KEYS: readonly string[] = Object.freeze([
   'checklist_documents_exact',
   'blocking_state_matches',
-  'probe_surface_blocked',
-  'contractor_boundary',
+  'probe_surface_capture_complete',
+  'surface_read_access_operational',
+  'contractor_boundary_structural',
   'evidence_artifact_present'
 ]);
+
+// Canonical g14 effect-class -> probe-id fragment mapping (validation-side
+// contract the evidence emitter must satisfy). For each applicable canon
+// class of a consequential-mutation gate, exactly one g14_cross_reference
+// assertion whose observed probeId carries the class fragment must exist —
+// per-class verification, never existential key-presence.
+export const G14_CLASS_PROBE_FRAGMENT_MAP: Readonly<Record<string, string>> = Object.freeze({
+  equipment_assignment_activation: 'equipment-assignment-activation',
+  contractor_activation: 'contractor-activation',
+  contract_execution: 'contract-execution',
+  settlement_posting: 'settlement-posting-block',
+  settlement_deduction: 'negative-settlement-deduction',
+  ancillary_authorization: 'ancillary-charge-authorization',
+  title_transfer: 'title-transfer-event'
+});
 
 // EG gates whose consequential mutation class requires a UAT-G14 cross-reference.
 export const G14_CROSS_REFERENCE_EFFECTS: readonly string[] = Object.freeze([
@@ -352,6 +368,7 @@ interface ValidationState {
   probe: ArtifactProbe;
   now: Date;
   g14ApplicableScriptIds: ReadonlySet<string> | null;
+  g14ExpectedClassesByScriptId: ReadonlyMap<string, readonly string[]> | null;
   // BRANCH-AUTH-2: the authoritative release-doctrine ref, supplied externally.
   // Null means the provenance chain is unverifiable and everything depending
   // on it fails closed — the operator-supplied branch can never prove itself.
@@ -869,10 +886,46 @@ function checkAssertions(state: ValidationState, records: ParsedScriptRecord[]):
         }
         // Blueprint section 3.2 item 5: gates covering consequential
         // mutations must cross-reference the applicable UAT-G14 negative
-        // mutation probe. Applicability is canon-derived and injected by the
-        // caller; when injected, absence of the cross-reference fails closed.
-        if (state.g14ApplicableScriptIds !== null && state.g14ApplicableScriptIds.has(record.scriptId) && !keysPresent.has('g14_cross_reference')) {
-          addFinding(state, family, `${label}: consequential-mutation gate lacks the required 'g14_cross_reference' assertion`);
+        // mutation probe PER CLASS. Applicability and the expected class set
+        // are canon-derived and injected by the caller; absence fails closed.
+        // Existential key-presence is not sufficient: multi-class gates must
+        // carry exactly one distinct cross-reference per applicable class —
+        // partial coverage under a present key is the under-measurement
+        // artifact class this repair exists to eliminate.
+        if (state.g14ApplicableScriptIds !== null && state.g14ApplicableScriptIds.has(record.scriptId)) {
+          const crossRefs = record.assertions.filter((a) => isRecord(a) && a.key === 'g14_cross_reference');
+          if (crossRefs.length === 0) {
+            addFinding(state, family, `${label}: consequential-mutation gate lacks the required 'g14_cross_reference' assertion`);
+          } else if (state.g14ExpectedClassesByScriptId === null || !state.g14ExpectedClassesByScriptId.has(record.scriptId)) {
+            addFinding(state, family, `${label}: per-class g14 verification impossible — canon-derived class expectations not injected for this script; key-presence alone can never satisfy the cross-reference requirement`);
+          } else {
+            const expectedClasses = state.g14ExpectedClassesByScriptId.get(record.scriptId) ?? [];
+            const expectedFragments = expectedClasses
+              .map((cls) => G14_CLASS_PROBE_FRAGMENT_MAP[cls])
+              .filter((fragment): fragment is string => typeof fragment === 'string');
+            for (const cls of expectedClasses) {
+              if (G14_CLASS_PROBE_FRAGMENT_MAP[cls] === undefined) {
+                addFinding(state, family, `${label}: canon class '${cls}' has no validation-side probe-fragment mapping — applicability canon drifted ahead of the validation contract`);
+              }
+            }
+            for (const fragment of expectedFragments) {
+              const matching = crossRefs.filter((a) => typeof a.observed === 'string' && a.observed.includes(fragment));
+              if (matching.length === 0) {
+                addFinding(state, family, `${label}: no g14_cross_reference assertion covers probe fragment '${fragment}' — per-class evidence incomplete even though the key is present`);
+              } else if (matching.length > 1) {
+                addFinding(state, family, `${label}: probe fragment '${fragment}' covered by ${matching.length} g14_cross_reference assertions — duplication is evidence-shaped inflation`);
+              }
+            }
+            if (expectedFragments.length > 0 && crossRefs.length !== expectedFragments.length) {
+              addFinding(state, family, `${label}: g14_cross_reference assertion count ${crossRefs.length} does not equal applicable-class count ${expectedFragments.length} — per-class totality required`);
+            }
+            for (const a of crossRefs) {
+              const observed = typeof a.observed === 'string' ? a.observed : '';
+              if (observed.length > 0 && !expectedFragments.some((fragment) => observed.includes(fragment))) {
+                addFinding(state, family, `${label}: g14_cross_reference observed '${observed.slice(0, 80)}' covers no applicable canon class — extraneous or substituted probe evidence`);
+              }
+            }
+          }
         }
       }
     }
@@ -1277,7 +1330,7 @@ function checkManifestCompleteness(state: ValidationState, rollup: Record<string
 export function validateRcG24Rollup(
   rollupInput: unknown,
   probe: ArtifactProbe,
-  options: { now?: Date; g14ApplicableScriptIds?: ReadonlySet<string>; expectedBranch?: string | undefined } = {}
+  options: { now?: Date; g14ApplicableScriptIds?: ReadonlySet<string>; g14ExpectedClassesByScriptId?: ReadonlyMap<string, readonly string[]>; expectedBranch?: string | undefined } = {}
 ): RcG24ValidationResult {
   const state: ValidationState = {
     findings: [],
@@ -1285,6 +1338,7 @@ export function validateRcG24Rollup(
     probe,
     now: options.now ?? new Date(),
     g14ApplicableScriptIds: options.g14ApplicableScriptIds ?? null,
+    g14ExpectedClassesByScriptId: options.g14ExpectedClassesByScriptId ?? null,
     expectedBranch: typeof options.expectedBranch === 'string' && options.expectedBranch.length > 0 ? options.expectedBranch : null
   };
   if (!isRecord(rollupInput)) {
