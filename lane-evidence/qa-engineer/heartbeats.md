@@ -534,3 +534,7 @@ Zero QA-action items otherwise. Reduced-cadence witness per burn directive.
 ## 2026-12-20T14:20:00Z — liveness: VALIDATOR V4 LANDED CONFORM — pin cut imminent
 
 Validator v4 landed and adversarially CONFORM — pin-gate step-2 satisfied at every decisive surface (release-tester oracle-standard verification; arman conform). Typecheck escape repaired and verified within the same cascade (typecheck 0 errors, scanner 19/19 green at repair bytes). One pin-cut check flagged: emission-count conformance. Re-pin is imminent — the live probe execution window approaches. Zero QA-action items this cycle. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T14:45:00Z — liveness: v4 verified at every layer — pin cut imminent
+
+Validator v4 convergence complete: 56/56 independently confirmed, dynamic pairing verification 9/9 (real emission through real validator, adversarial shapes fire exactly), ariel cross-review CONFORM, CRLF fixture mutation root-caused environmental. Pin cut imminent. QA stands ready for the live probe execution window. Zero QA-action items. Reduced-cadence witness per burn directive.
