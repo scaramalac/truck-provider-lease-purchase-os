@@ -1,17 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-20T15:34:05.356Z)
+# SWARM BOT early warnings — current (2026-12-20T15:39:33.238Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **25**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **27**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 40m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T14:53:47.000Z |
-| critical | noe | dead | 21h 12m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-20T15:13:36.000Z |
-| critical | pluto | dead | 12h 49m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-20T15:12:31.000Z |
+| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-20T15:18:28.000Z |
+| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T15:18:21.000Z |
+| warning | cto | idle | 45m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T14:53:47.000Z |
+| critical | noe | dead | 21h 18m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 12h 55m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** 4e07225 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-026 confidence coverage row
+- **critical** df1b16b landed on a frozen product surface after HARD FREEZE with no exemption channel: test: constrain purchase-payment fixture to EG-provisioned orgs (third floor repair)
 - **critical** 994b1e4 landed on a frozen product surface after HARD FREEZE with no exemption channel: test: reanchor audit-inventory ratchet lines post-batch (second escape)
 - **critical** ed434c6 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-024 conduct evidence row
 - **critical** a8b12e6 landed on a frozen product surface after HARD FREEZE with no exemption channel: Repair scanner strict-typecheck escape in UH-006 delegation block
