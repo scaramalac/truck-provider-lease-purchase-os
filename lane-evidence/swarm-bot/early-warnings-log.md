@@ -1403,3 +1403,17 @@
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-20T18:12:41.000Z; assignment: V5 conformance review
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-20T18:12:24.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T18:41:03.574Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-20T18:20:34.000Z; assignment: unknown
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-20T18:18:55.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T18:20:25.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-20T18:20:25.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-20T18:19:50.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-20T18:19:16.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-20T18:20:25.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-20T18:18:11.000Z; assignment: Security review/verdict relay
