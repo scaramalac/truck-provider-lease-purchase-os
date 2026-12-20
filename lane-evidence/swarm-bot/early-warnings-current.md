@@ -1,15 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T09:55:59.639Z)
+# SWARM BOT early warnings — current (2026-12-20T10:01:08.670Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T09:33:28.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-20T09:34:19.000Z |
-| critical | noe | dead | 15h 34m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 7h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-20T09:33:37.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-20T09:39:59.000Z |
+| critical | noe | dead | 15h 39m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 7h 16m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-20T09:40:03.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T09:40:34.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T09:40:09.000Z |
 
 ## Freeze-window warnings
 - **critical** 66a3909 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-012 telematics normalization row
