@@ -1666,3 +1666,7 @@
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-20T21:15:57.000Z; assignment: V5 conformance review
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T21:42:25.420Z
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-20T21:21:38.000Z; assignment: unknown

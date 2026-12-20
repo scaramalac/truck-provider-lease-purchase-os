@@ -1,16 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-20T21:37:11.735Z)
+# SWARM BOT early warnings — current (2026-12-20T21:42:25.420Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **32**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **33**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-20T21:15:57.000Z |
-| critical | pluto | dead | 18h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | security-reviewer | dead | 2h 39m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| critical | pluto | dead | 18h 58m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| critical | security-reviewer | dead | 2h 44m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-20T21:21:38.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** 511c6ea landed on a frozen product surface after HARD FREEZE with no exemption channel: Remove decorative script-level secretsScanPassed — field, schema literal, and consumption together
 - **critical** 6e13205 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-038 UAT expansion row
 - **critical** 37c31dc landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-036 export reporting row
 - **critical** b324ab4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into ci-doctor/work
