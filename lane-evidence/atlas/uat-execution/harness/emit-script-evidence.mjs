@@ -383,18 +383,30 @@ function transformChain(output) {
   }
   if (mode.includes('suspend')) {
     const s = output.g13 || output.suspension || {};
-    const writeObserved = (s.consentAfterSuspended !== undefined && s.errorVisible !== undefined)
-      ? `consentRows=${s.consentAfterSuspended};errorVisible=${s.errorVisible}` : null;
+    // run-3 baseline-preserving repair: zero-mutation is a DELTA property, not an
+    // absolute-count property. Bare post-count==0 assertions are valid only under the
+    // consent-clean selection precondition and silently invert to false-fail if the
+    // driver ever falls back to a consent-contaminated subject. The measurement that
+    // proves no partial write is final-minus-baseline; both endpoints are emitted.
+    const beforeN = parseInt(s.consentBefore, 10);
+    const afterN = parseInt(s.consentAfterSuspended, 10);
+    const countedPair = Number.isFinite(beforeN) && Number.isFinite(afterN);
+    const delta = countedPair ? afterN - beforeN : null;
+    const writeObserved = (countedPair && s.errorVisible !== undefined)
+      ? `consentDelta=${delta};errorVisible=${s.errorVisible}` : null;
     emit('UAT-G13', 'inactive contractor write denial', [
       assertion('inactive_read_allowed', 'eq', 'readable',
         s.portalReadable === undefined ? null : s.portalReadable === true ? 'readable' : 'unreadable'),
-      assertion('inactive_write_denied', 'eq', 'consentRows=0;errorVisible=true', writeObserved),
-      assertion('no_partial_event_row', 'eq', '0', s.consentAfterSuspended ?? null)
+      assertion('inactive_write_denied', 'eq', 'consentDelta=0;errorVisible=true', writeObserved),
+      assertion('no_partial_event_row', 'eq', '0',
+        countedPair ? String(delta) : null),
+      assertion('consent_count_endpoints', 'regex', '^baseline=\\d+;final=\\d+$',
+        countedPair ? `baseline=${beforeN};final=${afterN}` : null)
     ], {
       negativeResults: [
         negResult('G13-N1-inactive-write-attempt', 'denied|zero-mutation|error-visible',
           writeObserved !== null
-            ? (s.consentAfterSuspended === '0' && s.errorVisible === true ? 'denied|zero-mutation|error-visible' : writeObserved)
+            ? (delta === 0 && s.errorVisible === true ? 'denied|zero-mutation|error-visible' : writeObserved)
             : null)
       ]
     });

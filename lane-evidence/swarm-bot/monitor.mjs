@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
@@ -231,24 +231,28 @@ function hashMatches(sha, prefixes) {
   const lower = sha.toLowerCase();
   return prefixes.some((p) => lower.startsWith(p.toLowerCase()) || p.toLowerCase().startsWith(lower));
 }
-const commitFilesCache = new Map();
 function filesForCommit(sha) {
-  if (commitFilesCache.has(sha)) return commitFilesCache.get(sha);
-  const files = tryGit(['show', '--format=', '--name-only', sha], { timeout: 10000 }).split('\n').map((l) => l.trim()).filter(Boolean);
-  commitFilesCache.set(sha, files);
+  if (immutableCache.commitFiles[sha]) return immutableCache.commitFiles[sha];
+  const out = tryGitOrNull(['show', '--format=', '--name-only', sha], { timeout: 10000 });
+  if (out == null) return []; // failure is unknown, never negative knowledge — do not cache
+  const files = out.split('\n').map((l) => l.trim()).filter(Boolean);
+  immutableCache.commitFiles[sha] = files;
+  immutableCacheDirty = true;
   return files;
 }
-const mergeSideProductCommitsCache = new Map();
 function mergeSideProductCommits(commit) {
   if ((commit.parents ?? []).length < 2) return [];
-  if (mergeSideProductCommitsCache.has(commit.sha)) return mergeSideProductCommitsCache.get(commit.sha);
+  if (immutableCache.mergeSide[commit.sha]) return immutableCache.mergeSide[commit.sha];
   const firstParent = commit.parents[0];
-  const shas = tryGit(['log', '--no-merges', '--format=%H', `${firstParent}..${commit.sha}`], { timeout: 15000 }).split('\n').map((l) => l.trim()).filter(Boolean);
+  const out = tryGitOrNull(['log', '--no-merges', '--format=%H', `${firstParent}..${commit.sha}`], { timeout: 15000 });
+  if (out == null) return []; // failure is unknown — do not cache
+  const shas = out.split('\n').map((l) => l.trim()).filter(Boolean);
   const productTouching = shas.filter((sha) => {
     const files = filesForCommit(sha);
     return files.some((f) => /^(app|lib|db|tests|scripts)\//.test(f) || f.startsWith('.github/'));
   });
-  mergeSideProductCommitsCache.set(commit.sha, productTouching);
+  immutableCache.mergeSide[commit.sha] = productTouching;
+  immutableCacheDirty = true;
   return productTouching;
 }
 function readBatchAdjudications() {
@@ -301,6 +305,58 @@ function persistEvidenceAdjCache(validShas) {
     if (validShas.has(key.split(':')[0])) keep[key] = value;
   }
   try { writeFileSync(EVIDENCE_ADJ_CACHE_PATH, JSON.stringify(keep)); } catch { }
+}
+// Persistent immutable-identity cache: commit file lists, merge-side analyses, and blob
+// contents are immutable once keyed by SHA — caching them across scans is semantically exact.
+// Failure results (null from git contention timeouts) are NEVER cached, per the
+// negative-caching poison doctrine: only positive results persist.
+const IMMUTABLE_CACHE_PATH = join(STORAGE, 'immutable-cache.json');
+const immutableCache = (() => {
+  try {
+    const raw = JSON.parse(readFileSync(IMMUTABLE_CACHE_PATH, 'utf8'));
+    return { commitFiles: raw.commitFiles ?? {}, mergeSide: raw.mergeSide ?? {}, blobs: raw.blobs ?? {} };
+  } catch { return { commitFiles: {}, mergeSide: {}, blobs: {} }; }
+})();
+let immutableCacheDirty = false;
+function flushImmutableCache() {
+  if (!immutableCacheDirty) return;
+  try {
+    const tmp = `${IMMUTABLE_CACHE_PATH}.tmp`;
+    writeFileSync(tmp, JSON.stringify(immutableCache));
+    renameSync(tmp, IMMUTABLE_CACHE_PATH);
+    immutableCacheDirty = false;
+  } catch { }
+}
+// Batch content reader: one ls-tree for the whole directory, then gitShow only for blobs
+// not already in the persistent cache. Blob-sha keyed, so unchanged files cost zero spawns.
+function gitShowBatch(paths, ref = REF) {
+  const results = new Map();
+  if (!paths.length) return results;
+  const dirs = [...new Set(paths.map((p) => p.split('/').slice(0, -1).join('/')))];
+  const blobByPath = new Map();
+  for (const dir of dirs) {
+    const out = tryGit(['ls-tree', '-r', ref, '--', `${dir}/`], { timeout: 30000 });
+    for (const line of out.split('\n')) {
+      const m = line.match(/^\d+ blob ([0-9a-f]{40})\t(.+)$/);
+      if (m) blobByPath.set(m[2], m[1]);
+    }
+  }
+  const missing = [];
+  for (const path of paths) {
+    const blob = blobByPath.get(path);
+    if (blob && immutableCache.blobs[blob] !== undefined) {
+      results.set(path, immutableCache.blobs[blob]);
+    } else missing.push(path);
+  }
+  for (const path of missing) {
+    const content = gitShow(path, ref);
+    if (content != null) {
+      results.set(path, content);
+      const blob = blobByPath.get(path);
+      if (blob) { immutableCache.blobs[blob] = content; immutableCacheDirty = true; }
+    }
+  }
+  return results;
 }
 const docsDiffCache = new Map();
 function addedDocsDiffForCommit(commit) {
@@ -360,8 +416,9 @@ function parseFreezeWindow(commits24h) {
   };
   const evidenceAdjacentDocsAtMs = anchorOrConservative('lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md');
   const evidenceAdjacentAnyPathAtMs = anchorOrConservative('lane-evidence/cto/freeze-classifier-semantic-gap-ruling-2026-12-17.md');
+  const ctoContents = gitShowBatch(ctoFiles);
   for (const path of ctoFiles) {
-    const content = gitShow(path);
+    const content = ctoContents.get(path) ?? null;
     if (!content) continue;
     if (/ratified as exemption/i.test(content)) for (const m of content.matchAll(/\b[0-9a-f]{7,40}\b/gi)) ratified.add(m[0]);
     for (const line of content.split('\n')) {
@@ -781,6 +838,8 @@ function runCycle() {
     console.log(JSON.stringify({ generatedAt: result.report.generatedAt, lanes: result.report.summary, warnings: result.report.warnings.length, transitions: result.transitions.length, publish: result.publishResult.status, freeze: result.report.freezeWindow.status }));
   } catch (error) {
     console.error(JSON.stringify({ at: iso(Date.now()), scanError: error?.message ?? String(error) }));
+  } finally {
+    flushImmutableCache();
   }
 }
 const SCAN_CHILD_TIMEOUT_MS = Number(process.env.SWARM_SCAN_TIMEOUT_MS ?? 480000);
