@@ -269,3 +269,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T11:52Z — ASSEMBLY EXECUTION AUTHORIZED (b1a34215, preconditions verified satisfied, pr-shepherd directed now); anchor validity re-verified at current canon: scanner base file unchanged (69c0e48b both at precomp and now) — composition anchor 87b8ce74 holds; product-file anchors unaffected by intervening docs-only integration commits
   - assembled-bytes review executes on landing: hash-equivalence + file-surface totality + scanner execution + blob-only consumption, minutes-scale per pre-registration
+
+- 2026-12-20T12:25Z — BATCH ASSEMBLED-BYTES REVIEW **PASS** published: all 6 pre-registered elements green — file-surface totality exact (7 files, nothing else), Track A byte-perfect across all 6 product files vs pre-computed anchors, scanner composition hash EXACTLY the independently-reproduced 87b8ce74, execution-verified 19/19 clean + self-test all-mutations-detected, zero contamination
+  - cherry-pick fidelity byte-perfect — piecemeal staging reviews carry to assembled bytes machine-proven; heavy validation at c306d727 unblocked from ariel's seat pending arman's lane
