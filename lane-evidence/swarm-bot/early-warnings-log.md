@@ -1297,3 +1297,14 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-20T17:14:21.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-20T17:15:30.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T17:41:58.693Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-20T17:21:27.000Z; assignment: CI-truth corroboration
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-20T17:21:35.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-20T17:21:11.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-20T17:21:43.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-20T17:21:04.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-20T17:21:15.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
