@@ -4575,3 +4575,26 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-20T01:21:39.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-20T01:22:35.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-20T01:22:35.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T01:48:31.353Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-20T01:28:19.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T01:28:03.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-20T01:28:06.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-20T01:27:19.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-20T01:28:11.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T01:53:52.098Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-20T01:32:43.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-20T01:31:12.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
