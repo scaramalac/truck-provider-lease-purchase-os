@@ -254,13 +254,19 @@ function transformEgAll(output, ctx) {
       });
       if (hit) gateArtifacts.push(hit); else artifactGaps += 1;
     }
-    // contractor_boundary keyword assertion REMOVED (run-3 zero-keyword doctrine):
-    // the [Ss]ynthetic regex measured vocabulary, not boundary structure. Structural
-    // replacement — portal-row correspondence to DB-enumerated synthetic fixture ids —
-    // requires join-capture structural extension tracked as integration item EG-IW2;
-    // the measurement is absent meanwhile, never keyword-approximated. Absence is honest;
-    // the certification record must not claim boundary verification from this emission
-    // until EG-IW2 lands.
+    // contractor boundary — EG-IW2 structural replacement: portal-rendered document rows
+    // must correspond EXACTLY to the subject contractor's DB-enumerated non-internal
+    // document rows. Fixture-identity correspondence, never text matching. Count equality
+    // is necessary-but-not-sufficient boundary evidence — honestly labeled: it proves the
+    // portal renders exactly the contractor's own workflow documents in aggregate; it does
+    // not per-row prove identity correspondence (row-level structural identity would
+    // require product-surface markers, pin-tree mutation, deliberately deferred).
+    const joinAgreements = ctx.join && ctx.join['/portal/agreements'];
+    const joinDb = ctx.join && ctx.join.dbEnumerated;
+    const portalRows = joinAgreements && typeof joinAgreements.dataRowCount === 'number' ? joinAgreements.dataRowCount : null;
+    const dbRows = joinDb && typeof joinDb.nonInternalDocumentRows === 'number' ? joinDb.nonInternalDocumentRows : null;
+    const boundaryObserved = (portalRows !== null && dbRows !== null)
+      ? `portalRows=${portalRows};dbRows=${dbRows}` : null;
     // D1-adjudicated observed composition: disclosure count recorded as inert structural
     // fact; the load-bearing leg is dbBlockedRows alone (dynamic DB-side measurement).
     // A disclosure count of zero is corroborating evidence of disclosure absence — it does
@@ -271,6 +277,7 @@ function transformEgAll(output, ctx) {
       assertion('checklist_documents_exact', 'exact_set', meta.docs, visibleDocs),
       assertion('blocking_state_matches', 'regex', '^disclosurePills=(\\d+);dbBlockedRows=[1-9]\\d*$', blockingObserved),
       assertion('probe_surface_capture_complete', 'eq', 0, captureGaps),
+      assertion('contractor_boundary_structural', 'regex', '^portalRows=(\\d+);dbRows=\\1$', boundaryObserved),
       assertion('evidence_artifact_present', 'eq', 0, artifactGaps)
     ];
     const probeFragments = g14ProbeFragmentsForScript(scriptId, meta.effect);
