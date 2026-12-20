@@ -1332,3 +1332,11 @@
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-20T17:31:54.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-20T17:30:52.000Z; assignment: Security review/verdict relay
+
+## 2026-12-20T17:57:38.668Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-20T17:34:23.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
