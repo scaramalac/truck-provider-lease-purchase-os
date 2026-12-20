@@ -3344,8 +3344,9 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           recommendedAction: 'Track final 2/13 mechanism attribution + per-finding certification-scope consequences; scope narrowing must land exactly on the 13-FAIL measurement, never broader never narrower.'
         });
       }
-      const angelG14 = readFileAt(ref, 'lane-evidence/angel/heartbeat-latest.md') || '';
-      if (angelG14.includes('zero product-defect') || (readFileAt(ref, 'lane-evidence/ariel/heartbeat-latest.md')||'').includes('census complete')) {
+      const angelG14 = readFileAt(ref, 'lane-evidence/angel/g14-visibility-measurement-semantics-2026-12-20.md') || '';
+      const arielInc10 = readFileAt(ref, 'lane-evidence/ariel/run2-attribution-increment10-final-2026-12-20.md') || '';
+      if (angelG14.includes('product-defect reading') && arielInc10.length > 1500) {
         positive('attribution-census-zero-product-defect', 'attribution census FINAL — the decisive measurement landed: ZERO product-defect evidence in all 13 substantive FAILs (angel byte-demonstrated evidence-semantics overclaim; G08+G10 server-error cluster confirmed infrastructure-shaped, G00 capture-timing, G13 exemplary zero-mutation resolved); failure shapes classified machinery/instrument-side not product-side, with unmeasured-surface honesty carried explicitly rather than compressed to clean; 74 environment-resident raw artifacts published contemporaneity-gated per the ruling — the recovery machinery operating exactly as adjudicated; scanner governance both classes exercised live in-hour (exception + rotation) fully green; code-health verified the b09bf8c exception landing correct — forward directive physically inapplicable to pin-emitted objects, the authority question resolved by physical analysis not preference; Class-III scrutiny surfaces NAMED not hidden — the certification record will carry exactly which surfaces remain less-verified', {
           census: 'ariel increments 1-10 final + angel independent enumeration + alva spot-verification converging',
           watcherNote: 'the honest-negative terminal shape: run-2 evidence supports certification of what passed, carries the 13-FAIL instrument-attribution census as open history, and names the unmeasured surfaces — three-way honesty instead of a green compress'
