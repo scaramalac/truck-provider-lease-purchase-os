@@ -4553,3 +4553,13 @@
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-20T01:11:18.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-20T01:11:41.000Z; assignment: unknown
+
+## 2026-12-20T01:37:23.120Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-20T01:15:35.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-20T01:16:17.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-20T01:14:59.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
