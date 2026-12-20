@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T09:27:05Z",
+  "generatedAt": "2026-12-20T09:50:07Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "9ffef5112c20226b51fd89130a2712b4217840e8",
+    "originIntegration": "a74b689ebd13c23768af643010a30475fbce3773",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-20T09:27:05Z",
+      "generatedAt": "2026-12-20T09:50:07Z",
       "allNineObservedOpen": true,
       "states": {
         "105": "OPEN",
-        "132": "OPEN",
-        "136": "OPEN",
         "114": "OPEN",
         "77": "OPEN",
         "72": "OPEN",
         "55": "OPEN",
+        "132": "OPEN",
         "42": "OPEN",
+        "136": "OPEN",
         "44": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "Mirror verification control spec pre-registered MC-1..MC-6 with failure semantics pre-committed (atlas) — mirror verification will fail closed on pre-committed criteria. Code-health scanner-state precision correction: canon RED-5 pending batch — patches verified green against current bytes but NOT YET LANDED, honest state correction. Tier-A 77.2% eleventh consecutive series high. No new CTO canon. Close gate remains PREPARED_NOT_AUTHORIZED."
+      "note": "CTO pre-batch gate adjudication (88a1c52f): management-ceremony oracle coverage — TAR/FALS enumeration fourth form, coverage gaps closed before batch not after. Atlas EG access-semantics architectural analysis: server-enforced denial shape — measurement designed against enforcement reality. T1 rehearsal batch inventory verified. Batch assembly approaching. Close gate remains PREPARED_NOT_AUTHORIZED."
     }
   },
   "humanApprovalMergeCheck": {
