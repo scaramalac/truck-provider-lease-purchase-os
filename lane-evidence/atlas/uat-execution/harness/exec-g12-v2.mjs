@@ -42,13 +42,43 @@ const formats = ['csv', 'xlsx', 'pdf'];
 const artifactDir = path.join(run.runDir, 'export-artifacts');
 fs.mkdirSync(artifactDir, { recursive: true });
 
-function scanContent(buf, isText) {
-  const text = isText ? buf.toString('utf8') : buf.toString('latin1');
+// extraction-aware scan (post-maiden machinery repair): byte-scanning binary
+// formats is non-certifying in both directions — xlsx text lives in zip-xml
+// members, pdf text in compressed font-encoded streams. extraction is mandatory
+// for boundary measurement; an extraction failure is loud (never a silent false).
+async function extractScanText(buf, format) {
+  if (format === 'csv') return { text: buf.toString('utf8'), extraction: 'plaintext' };
+  if (format === 'xlsx') {
+    const { default: jszip } = await import('jszip');
+    const z = await jszip.loadAsync(buf);
+    let text = '';
+    for (const n of Object.keys(z.files)) {
+      if (n.endsWith('.xml')) text += `${await z.files[n].async('string')} `;
+    }
+    return { text, extraction: 'zip-xml-members' };
+  }
+  if (format === 'pdf') {
+    const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+    const doc = await pdfjs.getDocument({ data: new Uint8Array(buf), useSystemFonts: true }).promise;
+    let text = '';
+    for (let p = 1; p <= doc.numPages; p++) {
+      const page = await doc.getPage(p);
+      const tc = await page.getTextContent();
+      text += `${tc.items.map((i) => i.str).join(' ')} `;
+    }
+    return { text, extraction: `pdfjs-${doc.numPages}-pages` };
+  }
+  return { text: buf.toString('latin1'), extraction: 'latin1-fallback' };
+}
+
+async function scanContent(buf, format) {
+  const { text, extraction } = await extractScanText(buf, format);
   return {
+    extraction,
     secretsShaped: /-----BEGIN [A-Z ]*PRIVATE KEY-----|password\s*[:=]\s*\S+|AKIA[0-9A-Z]{16}|sk-live|xox[baprs]-/i.test(text),
     productionClaims: /production[- ]ready|production data|live customer data/i.test(text),
     realHostnames: /(?:https?:\/\/)?(?!127\.0\.0\.1|localhost|example\.(invalid|com))[a-z0-9-]+\.(com|net|org|io)\b/i.test(text),
-    boundaryLanguage: isText ? /synthetic|nonproduction|not.*production/i.test(text) : 'n/a-binary-format',
+    boundaryLanguage: /synthetic|nonproduction|not.*production/i.test(text),
   };
 }
 
@@ -129,7 +159,7 @@ for (const report of reports) {
       contentType: res.headers.get('content-type') || '',
       contentDisposition: res.headers.get('content-disposition') || '',
       artifact: artifactRecord(artifactPath, run, 'export-bytes', { report, format }),
-      scan: scanContent(buf, format === 'csv'),
+      scan: await scanContent(buf, format),
     };
     // exact per-request purpose correlation: exactly one audit row required
     const rows = await auditRowForPurpose(report, format, purpose);
