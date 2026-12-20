@@ -1,20 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-20T20:40:14.467Z)
+# SWARM BOT early warnings — current (2026-12-20T20:46:51.330Z)
 
-Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **35**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **34**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-20T20:20:03.000Z |
-| warning | cto | idle | 1h 20m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T19:19:57.000Z |
-| warning | data-analyst | idle | 24m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T20:15:53.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-20T20:20:11.000Z |
+| info | arsen | idle | 23m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T20:23:32.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-20T20:25:38.000Z |
+| warning | cto | idle | 1h 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T19:19:57.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T20:26:43.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 17h 55m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T20:16:38.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T20:20:03.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-20T20:18:29.000Z |
-| warning | security-reviewer | idle | 1h 42m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
-| warning | software-factory | idle | 24m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T20:15:17.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-20T20:25:46.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-20T20:23:54.000Z |
+| critical | pluto | dead | 18h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | security-reviewer | idle | 1h 48m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
@@ -52,4 +50,3 @@ Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **35**.
 - **critical** 7c6070a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-008 functional testing evidence
 - **critical** cf8f85c landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(cto)+scan: UH-008 precision repair — canonical freeze-journal input binding ruled outside scratch-fallback prohibition, class-wide, self-test non-vacuous
 - **critical** da10a2c landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-002 integration audit evidence
-- **critical** 74ab502 landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(cto): grandfather closed-run ci-gate-evidence.json exact object — byte-immutability of hash-referenced binding evidence dominates; scan unblocked
