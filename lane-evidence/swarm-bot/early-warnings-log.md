@@ -1382,3 +1382,12 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-20T18:02:31.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T18:29:34.150Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-20T18:08:05.000Z; assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-20T18:08:36.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-20T18:08:51.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-20T18:09:00.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-20T18:08:31.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-20T18:08:50.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
