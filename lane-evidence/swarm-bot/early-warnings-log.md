@@ -1560,3 +1560,13 @@
 ## 2026-12-20T20:34:41.347Z
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - WARNING: `metric` entered idle (was active), age 23m, last activity 2026-12-20T20:11:35.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-20T20:40:14.467Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-20T20:20:03.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 24m, last activity 2026-12-20T20:15:53.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-20T20:20:11.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-20T20:16:38.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-20T20:20:03.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-20T20:18:29.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-20T20:15:17.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
