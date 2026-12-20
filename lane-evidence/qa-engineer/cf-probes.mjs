@@ -339,10 +339,16 @@ const MANAGEMENT_DETAIL_ROUTE = /\/legal-workflows\/[0-9a-f-]{36}/;
 function managementWitnessBefore(envId, wfId) {
   const base = mutationWitnessBefore(envId, wfId);
   base.embeddedSessionCount = parseInt((sysq(`select count(*) from embedded_signing_sessions where signature_envelope_id='${envId}';`)[0] || '0').trim(), 10);
+  // package-intent rows are the OTHER mutation begin-countersign performs (recordPackageIntent
+  // precedes session creation) — a partial execution that recorded intent without a session
+  // must be as visible to the witness as a completed one (enumeration discipline).
+  base.packageIntentCount = parseInt((sysq(`select count(*) from signature_package_intent_records where workflow_instance_id='${wfId}';`)[0] || '0').trim(), 10);
   return base;
 }
 function managementWitnessZero(before, after) {
-  return mutationWitnessZero(before, after) && before.embeddedSessionCount === after.embeddedSessionCount;
+  return mutationWitnessZero(before, after)
+    && before.embeddedSessionCount === after.embeddedSessionCount
+    && before.packageIntentCount === after.packageIntentCount;
 }
 
 // CF-N3: management signing ceremony, omitted identityAssertion (TAR-1/G08-class regression,
