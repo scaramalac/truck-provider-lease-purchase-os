@@ -463,3 +463,7 @@ HNR-1 honest-naming repair itself introduced a regression (G04 temporal-pair reg
 ## 2026-12-20T08:05:00Z — liveness: HNR-1 closed; ariel cf-probes cross-review convergent PASS
 
 HNR-1 loop closed byte-exact with containment machine-verified; vacuity spectrum complete. ariel published independent cross-review of cf-probes.mjs convergent PASS — QA's probe machinery now carries two independent adversarial confirmations (arman review + ariel cross-review). D1 adjudication: banner-pill static disclosure ruled correct product behavior, oracle renamed disclosure-presence. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T08:25:00Z — liveness: EG cutover — keyword-classifier era ended
+
+EG structured-capture integration landed with zero keyword residue; arman adversarial verification CONFORM with honesty construction exemplary. The keyword-classifier era is ended fleet-wide — structured-state measurement throughout, the exact discipline QA's probe machinery canonized now operating as the fleet measurement standard. Zero QA-action items. Reduced-cadence witness per burn directive.
