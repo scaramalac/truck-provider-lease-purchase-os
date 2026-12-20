@@ -1210,3 +1210,10 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-20T16:23:31.000Z; assignment: unknown
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-20T16:49:02.215Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-20T16:28:04.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-20T16:27:08.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-20T16:27:36.000Z; assignment: Traceability union repair plus architecture current-state documentation
