@@ -1,13 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-20T18:24:24.545Z)
+# SWARM BOT early warnings — current (2026-12-20T18:47:01.217Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **32**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **32**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T17:53:08.000Z |
+| warning | dana | idle | 23m | silk-field | — | 2026-12-20T18:23:22.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 15h 40m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T18:02:31.000Z |
+| critical | pluto | dead | 16h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T18:23:12.000Z |
+| warning | security-reviewer | idle | 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:18:11.000Z |
+| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T18:25:55.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

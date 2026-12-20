@@ -1,0 +1,32 @@
+{
+ "control": "MC-6",
+ "executedAt": "2026-12-20T18:55Z",
+ "executor": "cto-coordinator-host",
+ "pin": "df1b16bf96aaa1b9a2e7dbfea55e27149930dc51",
+ "measurements": {
+  "complete": {
+   "reviewDecisionRowsBaseline": 0,
+   "reviewDecisionRowsAfter": 0,
+   "reviewDecisionRowsDelta": 0,
+   "orgConsistency": "workflow-org-matches-subject-org",
+   "baselineCapturedPreGeneration": true,
+   "windowCoverage": true,
+   "pass": true
+  },
+  "suspendThenConsent": {
+   "consentBefore": "1",
+   "consentAfterSuspended": "1",
+   "pairCaptured": true,
+   "orgConsistency": "workflow-org-matches-subject-org",
+   "consentRecord": "electronic_signatures|granted",
+   "pass": true
+  },
+  "decline": {
+   "outputComplete": true,
+   "orgConsistency": "workflow-org-matches-subject-org",
+   "pass": true
+  }
+ },
+ "verdict": "pass",
+ "note": "all three pre-registered baseline semantic measurements captured in real mirror arrangement; baseline pre-generation window coverage machine-verified; orgConsistency confirmed match in all three chain modes"
+}

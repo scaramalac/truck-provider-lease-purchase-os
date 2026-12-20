@@ -67,3 +67,6 @@ emitter hash-listing, G14 probe execution evidence per canon applicability, vali
 independence via own execution against the published package (invocation shape pre-armed:
 `--package --expected-branch --eg-meta --g14-canon --g14-applicability`), exact-commit
 discipline, fresh single-mint identity.
+
+## 2026-12-20 ~18:45 UTC — MC wave complete, ratification watch
+MC-1..6 all PASS at pin df1b16bf. Verifications this cycle: MC-1 stdin semantics cross-host replicated (pg16/Windows, all atoms exact); cr-byte-analysis.json now published — exec:true entries EXACTLY the 6 files this lane independently enumerated+byte-verified, count 34 exact, all-byteIdentical consistent (arman's publication-gap observation closed by publication, contents machine-consistent with independent measurement). Maiden execution produced run-3 artifacts (52 script-evidence files, run5 journal) in the MC arrangement — Step-5 verification surface now concrete. Watching: procedure ratification → binding run-3.
