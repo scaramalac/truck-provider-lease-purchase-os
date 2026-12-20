@@ -308,7 +308,7 @@ function transformChain(output) {
     emit('UAT-G04', 'package regeneration immutability', [
       assertion('immutable_package_identity_stable', 'eq', 'idempotent',
         g4.regenerationIdempotent === undefined ? null : g4.regenerationIdempotent === true ? 'idempotent' : 'divergent'),
-      assertion('no_duplicate_mutable_package_state', 'regex', '^totalRows=(\\d+);blockedRows=\\1$', countObserved)
+      assertion('no_duplicate_mutable_package_state', 'regex', '^before=(\\d+);after=\\1$', countObserved)
     ]);
     const g5 = output.g05 || {};
     const blockedRatio = pairRatio(g5.blockedAfterGeneration);
