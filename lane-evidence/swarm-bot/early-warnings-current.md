@@ -1,19 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-20T17:26:16.527Z)
+# SWARM BOT early warnings — current (2026-12-20T17:31:26.619Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **31**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **31**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T17:05:25.000Z |
-| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-20T17:04:31.000Z |
-| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T17:03:19.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-20T17:04:48.000Z |
-| critical | noe | dead | 23h 4m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 14h 41m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-20T17:05:41.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T17:05:19.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T17:11:17.000Z |
+| critical | noe | dead | 23h 9m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-20T17:10:39.000Z |
+| critical | pluto | dead | 14h 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T17:04:59.000Z |
 
 ## Freeze-window warnings
 - **critical** 8efa4c4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-030 scorecard UI row
