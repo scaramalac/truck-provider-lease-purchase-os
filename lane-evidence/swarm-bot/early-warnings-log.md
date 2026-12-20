@@ -1128,3 +1128,14 @@
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-20T15:39:01.000Z; assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-20T15:39:11.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T16:06:30.298Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-20T15:45:01.000Z; assignment: CI-truth corroboration
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-20T15:46:07.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-20T15:45:58.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-20T15:45:18.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-20T15:46:07.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
