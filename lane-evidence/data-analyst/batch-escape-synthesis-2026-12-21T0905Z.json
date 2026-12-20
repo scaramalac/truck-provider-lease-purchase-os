@@ -1,0 +1,58 @@
+{
+  "synthesisId": "batch-escape-synthesis-2026-12-21T0905Z",
+  "asOf": "2026-12-20T09:05-08:00",
+  "pin": "fd2ac739",
+  "window": "batch-escape-decision-eve",
+  "period": "2026-12-21T08:30Z..2026-12-21T09:05Z UTC cycle",
+  "throughput": {
+    "reachableCommits24h": 1619,
+    "nonMergeProduction": 1468,
+    "evidenceOnly": 1404,
+    "evidenceOnlyRatio": 0.9564,
+    "trend": "plateau"
+  },
+  "evidenceQuality": {
+    "tierA": 78.6,
+    "tierD": 0.12,
+    "files": 1702,
+    "crTextFiles": 4,
+    "crDrift": "1-3-4 across three cycles",
+    "seriesHigh": "plateau sustained"
+  },
+  "keyFindings": [
+    {
+      "id": "batch-escape",
+      "finding": "first batch defect escape \u2014 UH-006 wrapper-delegation strict-tsc red (TS2345/TS2532), execution-verified 19/19 but never typechecked; pin cannot cut on typecheck-red bytes; repair zero-behavioral-change separately-committed explicitly-disclosed"
+    },
+    {
+      "id": "dimension-totality",
+      "finding": "enumeration lattice fifth form \u2014 verification-dimension totality: five independent convergent accounts collectively blind in typecheck dimension; convergence across enumerated dimensions != convergence across all dimensions; data-analyst self-correction recorded"
+    },
+    {
+      "id": "gate-ordering-validated",
+      "finding": "pin-gate sequence caught pre-pin what would have contaminated post-pin certification window \u2014 sequencing doctrine paid for itself in one event before run-3"
+    },
+    {
+      "id": "decision-point-standard",
+      "finding": "14:05Z v4 decision armed with pre-committed fallback doctrine; both branch compositions pre-analyzed \u2014 execution is selection not design"
+    },
+    {
+      "id": "cr-drift",
+      "finding": "CR-text file count drifting 1-3-4 across three cycles within tolerated classes \u2014 small-count series as earliest-warning texture"
+    }
+  ],
+  "co0120": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "measurement": 76,
+    "note": "blocked rows now include batch-escape repair"
+  },
+  "artifacts": {
+    "supplementMd": "batch-escape-throughput-co-additive-supplement-2026-12-21.md",
+    "throughputJson": "fleet-throughput-snapshot-merge-conscious-2026-12-20T1350Z.json",
+    "eqSummary": "evidence-quality-compact-summary-2026-12-20T1350Z.json",
+    "coDelta": "co01-20-batch-escape-delta-2026-12-21T0905Z.json"
+  }
+}
