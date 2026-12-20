@@ -350,3 +350,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T21:50Z — decorative-4 removal verified scope-exact + coverage premise byte-verified sound (recursive scan genuine, fail-closed every step, validator consumption real — epistemically stronger post-removal); wave taxonomy five-forms-one-doctrine filed; T5 ancestry set updated with guard/composition/removal elements
 
 - 2026-12-20T22:12Z — pre-pin anchors COMPLETE: 9/9 T5 ancestry elements confirmed at tip ba54b98b (batch c306d727, v4 e640aa92, escape a8b12e6f, consolidation 4d5fb191, ratchet 994b1e43, ESN-1 guard 08979289, emission composition 8c191120+a02af485, decorative-4 removal 511c6ea5); drift candidate-to-tip isolated exactly to removal diff — atlas ruling confirmed: floor-green bytes ≠ composition bytes, re-execution at exact pin required; T5 verification instant-scale armed
+
+- 2026-12-20T22:32Z — T5 v2 SUCCESSOR PIN VERIFIED cc2577f8: ancestry 14/14 independent, drift totality exactly-3-files byte-exact, census 4/4 byte-exact raw-hash, floor-green evidence shape + 6-lane convergence, supersession correct — pin binding confirmed, binding run-3 proceeds
