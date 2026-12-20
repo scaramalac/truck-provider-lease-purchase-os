@@ -634,12 +634,26 @@ function transformG12(output) {
           evidenceByteLength: auditByteLength,
           rowCount: num(audit.rowCount)
         },
-        contentBoundary: {
-          syntheticWordingPresent: scan.boundaryLanguage === true,
-          productionApprovalClaimsPresent: scan.productionClaims === true,
-          publicArtifactFindings: scan.realHostnames === undefined ? null : (scan.realHostnames === false ? 0 : 1),
-          secretsScanPassed: scan.secretsShaped === undefined ? null : scan.secretsShaped === false
-        },
+        contentBoundary: (() => {
+          // ESN-1 emission-composition repair (arman binding shape): the driver-level
+          // extraction guard must compose into the emitted fields certification
+          // consumes — protection-without-consumption is the decorative-guard class.
+          // negative-direction assertions are non-certifying under vacuous extraction:
+          // null (honest non-certifying) for finding-surfaces, conjunctive false for
+          // the pass boolean. null-when-absent discipline preserved exactly.
+          const scanPresent = scan.secretsShaped !== undefined;
+          const extractionNonVacuous = scan.extractionNonVacuous === undefined ? null : scan.extractionNonVacuous === true;
+          const scanCertifying = extractionNonVacuous === true;
+          return {
+            extractionNonVacuous,
+            extractedTextLength: scan.extractedTextLength === undefined ? null : num(scan.extractedTextLength),
+            extractionFloor: scan.extractionFloor === undefined ? null : num(scan.extractionFloor),
+            syntheticWordingPresent: scan.boundaryLanguage === true,
+            productionApprovalClaimsPresent: scan.productionClaims === undefined ? null : (scanCertifying ? scan.productionClaims === true : null),
+            publicArtifactFindings: scan.realHostnames === undefined ? null : (scanCertifying ? (scan.realHostnames === false ? 0 : 1) : null),
+            secretsScanPassed: !scanPresent ? null : (scanCertifying && scan.secretsShaped === false)
+          };
+        })(),
         pass: c.status === 200 && c.hashBound === true && c.byteLengthBound === true
       };
       combinations.push(combination);

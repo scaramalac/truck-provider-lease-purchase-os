@@ -344,3 +344,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T21:05Z — ESN-1a decorative-guard followup filed: extractionNonVacuous/contentHygieneClean machine-verified ZERO consumption in emission/validator — FALS-B1a class third instance this wave; masking analysis honest (full-empty extraction red via positive-direction coupling in practice; PARTIAL extraction is the live residual); closure shape documented per-combination composition
   - ESN-1 full-empty self-correction recorded honestly: negative-direction reachability overstated in original note, corrected within the hour
+
+- 2026-12-20T21:30Z — fourth decorative-pass instance corroborated byte-exact (literal-type concealment novel: schema-level constant invisible to computed-field tracing); ESN-1a emission repair verified conform — scanCertifying fail-closed exactly per closure shape; syntheticOnly emission-absence loose end flagged for siblings adjudication; T5 ancestry set updated

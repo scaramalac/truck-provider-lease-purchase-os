@@ -1,19 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-20T21:04:24.050Z)
+# SWARM BOT early warnings — current (2026-12-20T21:31:58.716Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **33**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **32**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T20:43:23.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-20T20:43:40.000Z |
+| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-20T21:09:44.000Z |
+| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T21:09:30.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 18h 20m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-20T20:43:13.000Z |
-| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T20:41:39.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T20:43:25.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-20T20:44:10.000Z |
-| critical | security-reviewer | dead | 2h 6m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
-| warning | software-factory | idle | 23m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T20:41:21.000Z |
+| critical | pluto | dead | 18h 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-20T21:09:11.000Z |
+| critical | security-reviewer | dead | 2h 33m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
@@ -49,4 +45,3 @@ Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **33**.
 - **critical** 2ca8fc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): disclose certification-adjudicated signing validation defect
 - **critical** e818f76 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
 - **critical** 7c6070a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-008 functional testing evidence
-- **critical** cf8f85c landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(cto)+scan: UH-008 precision repair — canonical freeze-journal input binding ruled outside scratch-fallback prohibition, class-wide, self-test non-vacuous
