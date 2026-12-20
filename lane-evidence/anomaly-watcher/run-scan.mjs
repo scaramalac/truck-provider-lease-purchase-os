@@ -4193,13 +4193,17 @@ const tips = {
   main: git(['rev-parse', mainRef]).stdout.trim()
 };
 prepareTipReuse(tips);
+console.error('[phase] reuse', ((Date.now()-started)/1000).toFixed(1)+'s');
 const branchTips = scanBranchIntegrity(tips);
+console.error('[phase] branch-integrity', ((Date.now()-started)/1000).toFixed(1)+'s');
 const migration = {
   integration: scanMigrationSurface(tips.integration, 'integration'),
   main: scanMigrationSurface(tips.main, 'main')
 };
 const migrationDivergence = scanMigrationDivergence(tips.integration, tips.main);
+console.error('[phase] migration-divergence', ((Date.now()-started)/1000).toFixed(1)+'s');
 const freeze = scanFreezeWindow(tips.integration);
+console.error('[phase] freeze-window', ((Date.now()-started)/1000).toFixed(1)+'s');
 const financial = scanFinancialInvariants(tips.integration, {
   readFileAt,
   extractExportedFunction,
@@ -4213,6 +4217,7 @@ const financial = scanFinancialInvariants(tips.integration, {
 scanForbiddenPatterns(tips.integration);
 scanSecurityAdjudicationState(tips.integration);
 scanMergeShape(tips);
+console.error('[phase] merge-shape', ((Date.now()-started)/1000).toFixed(1)+'s');
 scanValidationState(tips.integration, {
   readFileAt,
   listFilesAt,
@@ -4225,8 +4230,11 @@ scanValidationState(tips.integration, {
   lastCommitTimeSeconds,
   gitGrepAt
 });
+console.error('[phase] pre-grandfathered', ((Date.now()-started)/1000).toFixed(1)+'s');
 scanGrandfatheredArtifacts(tips.integration);
+console.error('[phase] pre-harness-integrity', ((Date.now()-started)/1000).toFixed(1)+'s');
 scanLaneEvidenceHarnessIntegrity(tips.integration);
+console.error('[phase] pre-batch-candidate', ((Date.now()-started)/1000).toFixed(1)+'s');
 scanBatchCandidateState(tips.integration, {
   git,
   lines,
@@ -4249,6 +4257,7 @@ scanBatchCandidateState(tips.integration, {
   repo,
   findings
 });
+console.error('[phase] pre-binding-rc', ((Date.now()-started)/1000).toFixed(1)+'s');
 scanBindingRcState(tips.integration, {
   readFileAt,
   listFilesAt,
@@ -4336,6 +4345,7 @@ const slimPositives = positiveChecks.map((check) => {
   return { id: check.id, observedAt: check.observedAt, detailRef };
 });
 const slimRegister = { ...register, schema: 'anomaly-watcher-register/v2', schemaNote: 'v2 externalizes finding evidence/recommendedAction and positive-check detail into immutable content-addressed objects under evidence-objects/ (ci-doctor anomaly-register-oversize-growth-critical repair; the v1 cumulative shape was exception-ineligible by construction). Detail payloads exclude volatile recurrence fields so identical content dedupes to the same object across scans.', findings: slimFindings, positiveChecks: slimPositives };
+console.error('[phase] pre-register-write', ((Date.now()-started)/1000).toFixed(1)+'s');
 fs.writeFileSync(registerPath, `${JSON.stringify(slimRegister)}
 `);
 console.log(JSON.stringify({
