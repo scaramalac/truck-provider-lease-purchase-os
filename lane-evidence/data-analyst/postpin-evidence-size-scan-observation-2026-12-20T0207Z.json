@@ -1,0 +1,43 @@
+{
+  "schema": "data-analyst/postpin-evidence-size-scan-observation/v2",
+  "generatedAtUtc": "2026-12-20T0207Z",
+  "canonPin": "96dbda9f4f02efb912c43d2d2e300a53aaf4a41f",
+  "scanner": {
+    "path": "scripts/evidence-artifact-size-scan.ts",
+    "sha256AtPin": "e6e04ba6703e432ed03595637307a30bf8eb4ecfed83fd6051385dedf8bbfc18",
+    "policyLimitBytes": 500000,
+    "grandfatheredEntriesParsed": 7
+  },
+  "method": "exact-tree reproduction v2: grandfatheredArtifacts map PARSED FROM SCANNER BYTES AT PIN (per scan-reproduction-erratum-2026-12-19T1430Z); lane-evidence/ and docs/evidence/ prefixes; compressed/binary content-class exclusion; exact path+sha256 grandfathering",
+  "scannedFiles": 6576,
+  "findings": [
+    {
+      "file": "lane-evidence/security-reviewer/run2-freeze-package-9c1b812d/ci-gate-evidence.json",
+      "sizeBytes": 570849,
+      "sha256": "53cbea3781d070ee14ba88f65ff12c8de4f110f54042fb90982d2f3312b8376f",
+      "gitBlobSha1": "10096e6e7e561d4adaa9ead9a6cef4bf61c793e6",
+      "reason": "oversize-raw-evidence",
+      "contentClass": "text",
+      "grandfathered": false
+    },
+    {
+      "file": "lane-evidence/swarm-bot/early-warnings-log.md",
+      "sizeBytes": 515017,
+      "sha256": "4dbb670c84f97d117388b69dea2d0322bb569ab44411138f3bb9260afd0927d1",
+      "gitBlobSha1": "51322c13688e32a30a5a0c61ee792c03739c8622",
+      "reason": "oversize-raw-evidence",
+      "contentClass": "text",
+      "grandfathered": false
+    }
+  ],
+  "grandfatheredArtifactsVerifiedExact": [
+    "docs/evidence/gate-c-final-zero-count-scan.json",
+    "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+    "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.json",
+    "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.md",
+    "lane-evidence/release-tester/api-evidence/runs-branch-page1.json",
+    "lane-evidence/release-tester/api-evidence/runs-branch-page2.json",
+    "lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json"
+  ],
+  "interpretation": "v2 instrument: pin-exact exception semantics. Zero findings = scanner green reproduced independently."
+}
