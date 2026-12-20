@@ -1151,3 +1151,13 @@
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-20T15:50:40.000Z; assignment: V5 conformance review
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-20T15:49:59.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T16:16:48.622Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-20T15:56:11.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-20T15:56:19.000Z; assignment: unknown
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-20T15:56:39.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
