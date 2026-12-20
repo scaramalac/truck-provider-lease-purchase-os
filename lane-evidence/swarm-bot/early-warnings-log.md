@@ -631,3 +631,10 @@
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-20T10:41:44.000Z; assignment: V5 conformance review
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T11:10:26.453Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-20T10:48:37.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-20T10:47:57.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
