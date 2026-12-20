@@ -145,3 +145,4 @@
 - 03:28Z run-2 CLOSED measured-not-certified — run-3 executing at tempo, all OQs closed, psqlProbe repair adversarial-verified conform. No metric routing. Lane idle-correct.
 - 03:53Z run-3 wave at tempo — Track A repair staged, batch is re-pin path per CTO adjudication. No metric routing. Lane idle-correct.
 - 04:22Z run-3 repair wave progressing — Track-A review conform, EG structured-capture reference implementation live. No metric routing. Lane idle-correct.
+- 04:47Z run-3 repairs landing verified across both tracks — probes 23/23, cf-probes adversarial conform both-horns verified. No metric routing. Lane idle-correct.

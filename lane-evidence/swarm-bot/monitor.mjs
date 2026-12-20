@@ -677,7 +677,10 @@ function readAssemblyWindow(commits24h) {
 }
 function scanAndPublish(state) {
   const now = Date.now();
+  const phaseT = { start: now };
+  const mark = (name) => { phaseT[name] = Date.now(); };
   if (!NO_FETCH) tryGit(['fetch', 'origin', BRANCH]);
+  mark('fetch');
   const tip = git(['rev-parse', REF]).trim();
   const tipInfo = parseCommitLine(git(['show', '-s', '--format=%cI%x09%H%x09%s', tip]).trim());
   const registryFiles = listFiles('lane-evidence/noe').filter((f) => /fleet-lane-registry-.*\.md$/i.test(f)).sort();
@@ -688,6 +691,7 @@ function scanAndPublish(state) {
   const sessionsByLane = new Map(fleetSessions.map((s) => [s.lane, s]));
   const laneKeys = new Set([...listLaneDirs(), ...Object.keys(registry.lanes), ...fleetSessions.map((s) => s.lane)]);
   const commits24h = readCommitsSince(new Date(now - 24 * 3600000).toISOString());
+  mark('commits24h');
   if (!commits24h.length) throw new Error('degraded scan: zero commits in 24h window — aborting to avoid vacuous freeze/velocity output');
   const hbPaths = heartbeatPaths();
   const lanes = {};
@@ -743,7 +747,9 @@ function scanAndPublish(state) {
     row.severity = severityForState(laneState, expectedIdle);
     lanes[lane] = row;
   }
+  mark('lanes');
   const freezeWindow = parseFreezeWindow(commits24h);
+  mark('freeze');
   const laneStates = {};
   for (const row of Object.values(lanes)) laneStates[row.state] = (laneStates[row.state] ?? 0) + 1;
   const warnings = [];
@@ -827,7 +833,13 @@ function scanAndPublish(state) {
   }
   writeState(state);
   persistEvidenceAdjCache(new Set(commits24h.map((c) => c.sha)));
-  return { report, transitions, publishResult };
+  mark('publish');
+  const phaseMs = {};
+  let prev = phaseT.start;
+  for (const k of ['fetch', 'commits24h', 'lanes', 'freeze', 'publish']) {
+    if (phaseT[k]) { phaseMs[k] = phaseT[k] - prev; prev = phaseT[k]; }
+  }
+  return { report, transitions, publishResult, phaseMs };
 }
 function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
@@ -835,7 +847,7 @@ function sleep(ms) {
 function runCycle() {
   try {
     const result = scanAndPublish(readState());
-    console.log(JSON.stringify({ generatedAt: result.report.generatedAt, lanes: result.report.summary, warnings: result.report.warnings.length, transitions: result.transitions.length, publish: result.publishResult.status, freeze: result.report.freezeWindow.status }));
+    console.log(JSON.stringify({ generatedAt: result.report.generatedAt, lanes: result.report.summary, warnings: result.report.warnings.length, transitions: result.transitions.length, publish: result.publishResult.status, freeze: result.report.freezeWindow.status, phaseMs: result.phaseMs }));
   } catch (error) {
     console.error(JSON.stringify({ at: iso(Date.now()), scanError: error?.message ?? String(error) }));
   } finally {
