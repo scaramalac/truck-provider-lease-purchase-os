@@ -1,15 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T12:23:34.949Z)
+# SWARM BOT early warnings — current (2026-12-20T12:28:44.618Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **19**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **19**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | dana | idle | 21m | silk-field | — | 2026-12-20T12:02:33.000Z |
-| critical | noe | dead | 18h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 9h 39m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T12:02:50.000Z |
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T12:06:09.000Z |
+| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T12:07:15.000Z |
+| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T12:05:55.000Z |
+| critical | noe | dead | 18h 7m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 9h 44m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T12:06:05.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T12:02:38.000Z |
 
 ## Freeze-window warnings
 - **critical** c306d72 landed on a frozen product surface after HARD FREEZE with no exemption channel: Scanner repair batch: UH-006 wrapper-delegation + UH-019 structural-boundary
