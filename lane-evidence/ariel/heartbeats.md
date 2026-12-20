@@ -331,3 +331,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T19:15Z — maiden validation independent numericals published: extinction reproduced against raw artifact (0 g14-per-class findings vs 13/13 prior runs), zero-waived exact, G13 isolation exact, G12 family census consistent — the certification question has inverted correctly: small exact isolated findings replace structural noise for the first time in program history
   - three-item residual map: G13 driver residue (machinery), G12 correlation-header (the one genuine product/spec question), container-format scan defeat (machinery, detection-velocity measurably improved vs run-2)
+
+- 2026-12-20T19:55Z — x-request-id repair verification published: server-authoritative construction sound (same-variable threading, no second source), emitter honest both-directions exact, G12 surface fully covered via single dynamic route
+  - SCOPING PRECISION NOTE filed: recordExportEvidence has 5+ caller routes, only legal-workflows repaired — TAR-1-pattern at lower stakes; certification claims must scope to G12 surface or fast-follow enumeration; input to arman's pending adversarial review
+  - re-pin path armed: T5 re-execution with updated ancestry, extraction-scan convergence check, subject-distinctness arrangement implication absorbed
