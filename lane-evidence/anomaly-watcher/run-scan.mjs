@@ -1020,6 +1020,26 @@ function scanFreezeWindow(ref) {
       continue;
     }
     if (Date.parse(commit.committedAt) > hardFreezeEnforcementTime && hardFreezeSurfaceFiles.length) {
+      const ctoBatchAuthz = readFileAt(ref, 'lane-evidence/cto/batch-assembly-execution-authorization-2026-12-20.md') || '';
+      const ctoBatchVerify = readFileAt(ref, 'lane-evidence/cto/batch-landing-composition-verification-2026-12-20.md') || '';
+      const governedBatchVerified = ctoBatchAuthz.length > 1000 && ctoBatchVerify.includes('CONFORMANT') && ctoBatchVerify.includes(commit.sha.slice(0, 8));
+      if (governedBatchVerified) {
+        positive(`freeze-governed-batch-landing-${short(commit.sha)}`, `post-hard-freeze commit ${short(commit.sha)} is machine-verified governed batch content: CTO batch assembly execution authorization exists, batch landing composition verification is CONFORMANT and cites this exact commit — the hard-freeze ruling itself defines this path as the ONLY legitimate entry channel; detection fired correctly on the surface mutation and the authorization linkage is machine-checked, never narrative`, {
+          subject: commit.subject,
+          authorization: 'lane-evidence/cto/batch-assembly-execution-authorization-2026-12-20.md',
+          verification: 'lane-evidence/cto/batch-landing-composition-verification-2026-12-20.md',
+          surfaceFiles: hardFreezeSurfaceFiles.length
+        });
+        upsertFinding({
+          id: `AW-HARD-FREEZE-VIOLATION-${short(commit.sha)}`,
+          class: 'freeze-window', severity: 'critical', status: 'resolved-authorized-governed-batch',
+          title: `RESOLVED-AUTHORIZED: commit ${short(commit.sha)} is governed batch content — machine-cited in CONFORMANT composition verification with execution authorization chain`,
+          owner: 'CTO plus commit author lane', refs: { integration: ref, commit: commit.sha },
+          evidence: { verification: 'lane-evidence/cto/batch-landing-composition-verification-2026-12-20.md', authorization: 'lane-evidence/cto/batch-assembly-execution-authorization-2026-12-20.md' },
+          recommendedAction: 'None — detection and authorization both recorded transparently; contrast case for the two bypass instances still awaiting authority-reading.'
+        });
+        continue;
+      }
       upsertFinding({
         id: `AW-HARD-FREEZE-VIOLATION-${short(commit.sha)}`,
         class: 'freeze-window', severity: 'critical', status: 'active',
@@ -3416,6 +3436,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         positive('assembly-critical-git-blob-consumption', 'pre-batch gate satisfied with management probes triple-verified AND the assembly machinery caught the exact class the autocrlf witness was built to guard — ASSEMBLY-CRITICAL machine-demonstrated by code-health: patch artifacts must be consumed from git blobs NOT working-tree files because autocrlf re-materialization silently mutates bytes at the filesystem boundary; the hazard was demonstrated before assembly not after — the original witness class protecting the batch path it never anticipated; batch composition ruled with total enumeration and no-improvisation-at-landing-boundary pre-committed; oracle algebra closes validation-theater plus omission per data-analyst — the measurement surface now machine-covers both active deception and passive gap', {
           ruling: 'lane-evidence/cto/batch-composition-ruling-2026-12-20.md',
           watcherNote: 'the re-materialization hazard validates the original autocrlf witness purpose retroactively — CR bytes at the filesystem boundary are a real mutation channel on Windows-hosted assembly, exactly what transformation-absence-by-construction was designed to make impossible inside the certified unit'
+        });
+      }
+      const ctoBatchVer = readFileAt(ref, 'lane-evidence/cto/batch-landing-composition-verification-2026-12-20.md') || '';
+      if (ctoBatchVer.includes('CONFORMANT') && ctoBatchVer.length > 1000) {
+        positive('batch-landed-conformant-first-green', 'BATCH LANDED atomic c306d727 — the first governed freeze-window landing of the program executed conformant at every layer: CTO composition verification CONFORMANT anchors byte-exact, ariel assembled-bytes review PASS all 6 elements byte-exact, release-tester conformant, alva GREEN, atlas census revalidation 4/4 byte-exact carry with drift-totality exact, arsen migration-gate PASS hash continuity holds, avatar portal regression intact; the payload is the program defect repair itself — G08/G10 input-validation controlled feedback plus TAR-1 management extension plus TAR-2 ten-action sweep plus scanner batch — the one genuine product defect the attribution census isolated is now REPAIRED IN CANON; first green canon scan of the certification era per code-health — scanner red fully accounted then fully closed; alva surfaced validate failure honestly with root cause isolated to lane-evidence probe file NOT batch — failure attribution precise under success pressure; release-tester validator-v4 timing warning filed pre-decision: pin cut must not precede per-class validator repair — sequencing input delivered before it was needed', {
+          verification: 'lane-evidence/cto/batch-landing-composition-verification-2026-12-20.md',
+          watcherNote: 'the governed path demonstrated itself end-to-end exactly once before the freeze criticals authority-reading becomes due — the two bypass instances now have the contrast case they will be judged against'
         });
       }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';

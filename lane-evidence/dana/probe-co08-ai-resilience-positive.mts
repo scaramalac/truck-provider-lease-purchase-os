@@ -25,7 +25,7 @@ const throwsMatching = async (fn: () => unknown | Promise<unknown>, pattern: Reg
     return pattern.test(error instanceof Error ? error.message : String(error));
   }
 };
-const success = <T>(value: T) => ({ outcome: 'success' as const, synthetic: true as const, production: false as const, value });
+const success = <T,>(value: T) => ({ outcome: 'success' as const, synthetic: true as const, production: false as const, value });
 
 const store = new InMemoryIntegrationIdempotencyStore();
 let financialEventWrites = 0;
