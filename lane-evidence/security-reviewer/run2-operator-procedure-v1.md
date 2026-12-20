@@ -1,6 +1,17 @@
-# RUN-2 OPERATOR PROCEDURE v1.9 — binding RC execution at pin 4d5fb191 (Linux)
+# RUN-2 OPERATOR PROCEDURE v1.10 — binding RC execution at pin 4d5fb191 (Linux)
 
-**Status:** v1.9 — absorbs CTO pfm-self-drift-vacuity adjudication (2026-12-20) as versioned delta. Packaging-phase only.
+**Status:** v1.10 — absorbs CTO harness-scan pin-era findings adjudication (path B) + arman V19-F1. Packaging-phase only.
+- v1.10-D1 (scan oracle, V19-F1 closure): the expected-findings manifest and machine-matching step are carried HERE, machine-expressed, never prose. Manifest (exactly 4, per-file per-check, from the adjudication verbatim):
+  1. `UH-002|exec-chain-complete.mjs|legacy exec driver is neither canonical nor tombstoned`
+  2. `UH-002|exec-chain-decline.mjs|legacy exec driver is neither canonical nor tombstoned`
+  3. `UH-002|exec-chain-suspend-then-consent.mjs|legacy exec driver is neither canonical nor tombstoned`
+  4. `UH-008|harness2.mjs|scratch fallback path in runtime core` (cf8f85cb citation per adjudication)
+  Oracle tooling: scan-findings-oracle.mjs (canon-published lane-evidence/security-reviewer/scan-findings-oracle-2026-12-20.mjs, operator store copy hash-pinned) parses finding triples from the witness artifact verbatimOutputBounded and exact-set-matches fail-closed — ANY additional, missing, or mutated detail exits nonzero. Verified controls: live scanner output PASS (4/4 exact), injected extra finding FAIL rc=2, mutated detail FAIL rc=2.
+- v1.10-D2 (oracle step placement): immediately after the harness-scan witness executes — `node scan-findings-oracle.mjs <scan-artifact-path>` — nonzero exit stops packaging before any further step. Journal facts recorded: scanFindingsOracleResult, scanFindingsOracleMeasuredCounts. Certification language never compressed to "harness scan verified" — carries pin-era taxonomy disclosure per the adjudication.
+- v1.9 and prior history carried verbatim below.
+**v1.9 status (carried):** v1.9
+
+**Status (carried):** v1.9 — absorbs CTO pfm-self-drift-vacuity adjudication (2026-12-20) as versioned delta. Packaging-phase only.
 - v1.9-D1: produce-freeze-members.mjs self-exclusion repair — drift enumeration skips the producer's own harness-relative path (epistemic-boundary recognition, never weakening: self-verification vacuous in principle; external attestation strictly stronger). New overlay pin sha256 db5e62ae9348819af0f583962823c15d15f9ed8f0e319cce230cc7db31a950ed (supersedes 44883fa7, which superseded a7febe12 — byte-evolution chain disclosed per adjudication refinement 1). Verified controls: (i) producer running modified bytes never self-flags; (ii) non-self mutation refuses exact-doctrinal (exec-g11 contract/now divergence demonstrated); (iii) introduced-file reverse-check fires (pfm-test-diagnostic caught live); (iv) clean composition progresses through cleanliness/scans/drift to the emitter checkpoint.
 - v1.9-D2: packaging execution mechanics — the repaired canon member-producer bytes replace the overlay member file in the binding checkout at packaging time (post-execution, post-BC-verification; execution-time evidence byte-identical since the producer never executes in-run). Byte-evolution chain carried in certification record.
 - v1.8 and prior history carried verbatim below.
