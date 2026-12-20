@@ -1541,3 +1541,12 @@
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-20T19:57:44.000Z; assignment: unknown
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-20T19:57:39.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T20:23:32.890Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T20:02:54.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-20T20:02:51.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-20T20:03:19.000Z; assignment: unknown

@@ -1,17 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T20:18:23.690Z)
+# SWARM BOT early warnings — current (2026-12-20T20:23:32.890Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **35**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **35**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-20T19:57:43.000Z |
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T19:57:24.000Z |
-| warning | cto | idle | 58m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T19:19:57.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-20T19:57:44.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-20T20:02:54.000Z |
+| warning | cto | idle | 1h 3m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T19:19:57.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 17h 34m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T19:57:39.000Z |
-| warning | security-reviewer | idle | 1h 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-20T20:02:51.000Z |
+| critical | pluto | dead | 17h 39m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | security-reviewer | idle | 1h 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-20T20:03:19.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
