@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-20T15:55:55.650Z)
+# SWARM BOT early warnings — current (2026-12-20T16:01:21.194Z)
 
 Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **27**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T14:53:47.000Z |
-| critical | noe | dead | 21h 34m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-20T15:35:28.000Z |
-| critical | pluto | dead | 13h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| info | qa-engineer | idle | 23m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-20T15:31:58.000Z |
-| warning | security-reviewer | idle | 26m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T15:29:06.000Z |
+| warning | dana | idle | 22m | silk-field | — | 2026-12-20T15:38:47.000Z |
+| critical | noe | dead | 21h 39m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 13h 17m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T15:39:38.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-20T15:39:01.000Z |
+| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T15:39:11.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
