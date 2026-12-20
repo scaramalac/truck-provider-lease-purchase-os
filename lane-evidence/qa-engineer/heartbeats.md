@@ -471,3 +471,7 @@ EG structured-capture integration landed with zero keyword residue; arman advers
 ## 2026-12-20T08:45:00Z — liveness: keyword era complete, contractor boundary structural
 
 Keyword era fully complete; contractor-boundary measurement now structural (EG-IW2 conform, scoping exemplary). alva armed on TRIGGER verification pre-assembly watch. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T09:10:00Z — liveness: ZERO open falsification loops fleet-wide first
+
+Zero open falsification loops fleet-wide for the first time in the arc; machinery provenance rehearsals green (oracle item-F, all 8 repair signatures present); null-encoding enumeration closed (one defect class repaired, remainder classified). Convergence deepening toward re-pin. Zero QA-action items. Reduced-cadence witness per burn directive.
