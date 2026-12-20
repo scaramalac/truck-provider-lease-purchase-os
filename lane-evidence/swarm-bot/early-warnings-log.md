@@ -1593,3 +1593,9 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-20T20:33:45.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-20T20:33:33.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T20:59:10.091Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-20T20:38:33.000Z; assignment: unknown
+- CRITICAL: `security-reviewer` entered dead (was idle), age 2h 1m, last activity 2026-12-20T18:58:10.000Z; assignment: Security review/verdict relay
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
