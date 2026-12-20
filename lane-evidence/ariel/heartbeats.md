@@ -266,3 +266,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T11:30Z — CSV composition discrepancy resolved same-cycle: CTO erratum 8da6c9c1 corrects enumeration to 6 product files + 1 scanner file (CSV already canon-native) — exactly matching ariel's pre-computed anchor set; enumeration-totality doctrine applied to the batch enumeration itself, caught pre-assembly at zero cost
   - pre-assembly readiness anchors remain valid as-published; assembly watch armed — assembled-bytes review executes on landing per CTO item 3 (arman + one of ariel/angel)
+
+- 2026-12-20T11:52Z — ASSEMBLY EXECUTION AUTHORIZED (b1a34215, preconditions verified satisfied, pr-shepherd directed now); anchor validity re-verified at current canon: scanner base file unchanged (69c0e48b both at precomp and now) — composition anchor 87b8ce74 holds; product-file anchors unaffected by intervening docs-only integration commits
+  - assembled-bytes review executes on landing: hash-equivalence + file-surface totality + scanner execution + blob-only consumption, minutes-scale per pre-registration

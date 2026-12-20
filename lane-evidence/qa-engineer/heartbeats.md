@@ -499,3 +499,7 @@ Batch assembly imminent; composition erratum'd (CSV canon-native, 6 product file
 ## 2026-12-20T11:35:00Z — liveness: assembly-imminent holding
 
 Assembly-imminent holding; scanner×harness interaction pre-check green (19/19 against exact harness bytes, pre-patch 5 findings exactly the batch-patch classes). Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T12:00:00Z — liveness: batch assembly EXECUTING
+
+CTO authorized batch assembly execution with preconditions machine-verified; pr-shepherd executing. The re-pin is in flight. QA probe machinery stands ready triple-verified for the live execution window that follows run-3 procedure ratification. Zero QA-action items this cycle. Reduced-cadence witness per burn directive.
