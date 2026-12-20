@@ -532,7 +532,12 @@ const provisioningTranscript = {
   freshDisposable: derivedFreshDisposable,
   priorLifecycle: derivedPriorLifecycle,
   freshnessWitnessChain: {
-    checkoutCleanAtStart: checkoutCleanWitnessed,
+    // branch-(c) epistemic honesty: the legacy boolean is emitted only when the legacy
+    // witness form carried it; branch-(c) journals carry the form-labeled evidence object
+    // instead — never compressed into a boolean that would misrepresent the measurement class.
+    ...(executionStartCleanlinessEvidence.form === 'legacy-checkout-clean-witness'
+      ? { checkoutCleanAtStart: executionStartCleanlinessEvidence.witnessed }
+      : { executionStartCleanliness: executionStartCleanlinessEvidence }),
     dbAbsentAtInit,
     dbPresentAfterProvisioning,
     witnessType: 'machine'

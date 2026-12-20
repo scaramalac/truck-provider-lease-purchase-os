@@ -1,6 +1,11 @@
-# RUN-2 OPERATOR PROCEDURE v1.10 — binding RC execution at pin 4d5fb191 (Linux)
+# RUN-2 OPERATOR PROCEDURE v1.11 — binding RC execution at pin 4d5fb191 (Linux)
 
-**Status:** v1.10 — absorbs CTO harness-scan pin-era findings adjudication (path B) + arman V19-F1. Packaging-phase only.
+**Status:** v1.11 — completion repair of the v1.8/v1.9 commission discovered at first deep execution. Packaging-phase only.
+- v1.11-D1: produce-freeze-members.mjs freshnessWitnessChain output-shape repair — the v1.9 repair's variable scoping missed the member-output embedding site (line ~535, unreachable by pre-ratification positive controls since they refused at earlier checkpoints; cascade-masking class). Repaired honestly: legacy form emits checkoutCleanAtStart boolean as before; branch-(c) emits form-labeled executionStartCleanliness object — never compressed into a boolean misrepresenting the measurement class. Static verification: zero checkoutCleanWitnessed references outside the legacy branch. Positive control deep-progression: transcript capture, provisioning chain, validation layers all execute; remaining mirror-test failures are mirror-artifact absences (.git), not repair defects. New overlay pin sha256 f1cc8904408588f9400a99d1fe0985492242af0a2986d0db41d02bba178f26d4 (byte-evolution chain: a7febe12 → 44883fa7 → db5e62ae → f1cc8904 — every step adjudicated/reviewed/published).
+- v1.10 and prior history carried verbatim below.
+**v1.10 status (carried):** v1.10
+
+**Status (carried):** v1.10 — absorbs CTO harness-scan pin-era findings adjudication (path B) + arman V19-F1. Packaging-phase only.
 - v1.10-D1 (scan oracle, V19-F1 closure): the expected-findings manifest and machine-matching step are carried HERE, machine-expressed, never prose. Manifest (exactly 4, per-file per-check, from the adjudication verbatim):
   1. `UH-002|exec-chain-complete.mjs|legacy exec driver is neither canonical nor tombstoned`
   2. `UH-002|exec-chain-decline.mjs|legacy exec driver is neither canonical nor tombstoned`
