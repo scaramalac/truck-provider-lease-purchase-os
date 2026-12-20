@@ -653,3 +653,13 @@
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-20T11:25:57.847Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-20T11:03:14.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-20T11:05:22.000Z; assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T11:05:42.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-20T11:03:39.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-20T11:05:25.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-20T11:05:16.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-20T11:04:32.000Z; assignment: Security review/verdict relay
