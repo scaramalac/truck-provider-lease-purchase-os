@@ -8,6 +8,12 @@
 //    server-boundary proofs before any browser mutation, export probe, or committed SQL write
 //  - MFA ciphertext never appears on a command line; TOTP is computed in-process
 //  - no import-time configuration: utility imports never require browser-login secrets
+// Probe-authoring rules (run-3 instrument repair, ariel cross-review observations):
+//  - psqlProbe/psqlProbeAs execute via stdin pipeline: stdout-on-error may be PARTIAL
+//    (statements preceding the failure). Treat stdout on error paths as diagnostic-only;
+//    assertion extraction must prefer stderr.
+//  - transaction control must be explicit (begin/rollback) or single-statement:
+//    stdin-mode statements outside explicit transaction control commit individually.
 import { chromium } from 'playwright';
 import { execFileSync, execSync } from 'node:child_process';
 import crypto from 'node:crypto';
