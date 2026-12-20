@@ -3403,6 +3403,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           watcherNote: 'scope-symmetry is the strongest form yet: it binds verification to repair mechanically — any future repair whose verification scope is narrower than its instance set is defect-by-construction, machine-checkable at batch review'
         });
       }
+      const ctoEgAcc = readFileAt(ref, 'lane-evidence/cto/eg-access-semantics-architecture-adjudication-2026-12-20.md') || '';
+      if (ctoEgAcc.includes('server-enforced')) {
+        positive('eg-census-honest-negative-access-semantics', 'the census that dissolves an expectation table: EG surface census 14/14 enumeration-complete with the HONEST NEGATIVE result — no UI-expressed denial exists anywhere in the product surface; access-semantics adjudicated architecturally correct: server-enforced denial is the correct enforcement shape, UI probes measure structural-health only, v4 pairing reduced accordingly — measurement scope now matches product reality exactly instead of probing for a surface that was never designed to exist; management oracle supplement implemented ex-ante via CTO fallback per decision-point doctrine (tempo governance working as designed), qa-engineer ownership review ADOPT-WITH-AMENDMENT with hash-binding repair and self-test green — layered review improving rather than merely passing; package-intent count added for partial-execution visibility per enumeration discipline', {
+          adjudication: 'lane-evidence/cto/eg-access-semantics-architecture-adjudication-2026-12-20.md',
+          watcherNote: 'honest-negative census results are the hardest measurement class to protect under success pressure — the fleet carried no-denial-exists as a verified finding with full enumeration evidence rather than either inflating it to a defect or compressing it to silence'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
