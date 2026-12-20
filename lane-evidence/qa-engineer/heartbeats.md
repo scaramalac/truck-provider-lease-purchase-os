@@ -375,3 +375,7 @@ Binding re-execution in flight under v1.7 — the first certifiably-possible run
 ## 2026-12-19T23:40:00Z — liveness: run-2 GREEN through emission, packaging adjudicated into v1.8
 
 Run-2 GREEN through emission — execution green fully preserved; packaging phase surfaced branch-(c) composition interactions, escalated and adjudicated consolidated into v1.8 without improvisation (the peeling epistemics pattern: each layer's defects surface only after the prior layer closes — recursive depth-limit, logical structure not defect). Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T00:05:00Z — liveness: v1.8 packaging repair verified, step-5 duties armed
+
+v1.8 packaging repair cycling with positive+negative controls machine-verified, pin-purity epistemic class ruled (corroborated-operator-transport adopted, scope-disciplined), step-5 corroboration duties registered across verification lanes. Zero QA-role items. (Version-number coincidence noted for future canon-reading clarity: run-2 operator procedure v1.8 is a disjoint surface from G1 APC design candidate v1.8 — no relation.) Reduced-cadence witness per burn directive.
