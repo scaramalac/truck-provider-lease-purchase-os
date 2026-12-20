@@ -200,24 +200,45 @@ function transformEgAll(output, ctx) {
     if (!gate) {
       out.push([scriptId, baseEvidence(output, scriptId, 'execution_gate', `execution gate ${scriptId}`, [
         assertion('checklist_documents_exact', 'exact_set', meta.docs, null),
-        assertion('blocking_state_matches', 'regex', '^banner=true;dbBlockedRows=[1-9]\\d*$', null),
-        assertion('probe_surface_blocked', 'eq', 0, null),
-        assertion('contractor_boundary', 'regex', '[Ss]ynthetic', null),
+        assertion('blocking_state_matches', 'regex', '^disclosurePills=(\\d+);dbBlockedRows=[1-9]\\d*$', null),
+        assertion('probe_surface_capture_complete', 'eq', 0, null),
         assertion('evidence_artifact_present', 'eq', 0, null)
       ], {}, { disposition: 'NOT_RUN' })]);
       continue;
     }
     const visibleDocs = (gate.docs || []).filter((d) => d.visibleInWorkflow).map((d) => d.doc);
     const blockedRows = (gate.dbRows || []).filter((r) => String(r).split('|')[2] === 't');
-    const banner = gate.executionBlockedBanner === true;
+    // D1-adjudicated composition: disclosure-presence is corroborating-INERT, never
+    // load-bearing; non-vacuity comes exclusively from dbBlockedRows (dynamic DB-side
+    // measurement). The disclosure pill is static unconditional JSX by product design —
+    // its count is recorded as structural fact, never evaluated as state confirmation.
+    const disclosure = gate.executionBlockedDisclosure || {};
+    const disclosureCount = typeof disclosure.dangerTonePillCount === 'number' ? disclosure.dangerTonePillCount : null;
     // applicable probe surfaces are canon-fixed per gate (eg-meta probe column)
     const applicableSurfaces = String(meta.probe || '').split(',').map((s) => s.trim()).filter(Boolean);
     const probes = Array.isArray(gate.probes) ? gate.probes : [];
-    let probeViolations = 0;
+    // RUN-3 structural-capture consumption: surfaces now carry structure vectors, never
+    // keyword booleans. Measurement-integrity evaluation (captures complete, render-gated)
+    // is honestly assertable NOW; per-gate structural ACCESS semantics are adjudication-
+    // pending (escalated) — recorded as structure transcription, never compressed into
+    // invented thresholds.
+    let captureGaps = 0;
+    const surfaceStructures = [];
     for (const surface of applicableSurfaces) {
       const capture = probes.find((p) => p.surface === surface);
-      const blocked = capture ? capture.hasBlockedOrUnavailable === true : false;
-      if (!blocked) probeViolations += 1;
+      const structComplete = capture && typeof capture.operationalControlCount === 'number'
+        && capture.render && typeof capture.render === 'object';
+      if (!structComplete) captureGaps += 1;
+      surfaceStructures.push({
+        surface,
+        httpStatus: capture && capture.httpStatus !== undefined ? capture.httpStatus : null,
+        renderComplete: capture && capture.render ? capture.render.renderComplete === true : null,
+        operationalControlCount: capture && typeof capture.operationalControlCount === 'number' ? capture.operationalControlCount : null,
+        formCount: capture && typeof capture.formCount === 'number' ? capture.formCount : null,
+        dataRowCount: capture && typeof capture.dataRowCount === 'number' ? capture.dataRowCount : null,
+        errorRenderStructured: capture && capture.errorRenderStructured !== undefined ? capture.errorRenderStructured : null,
+        appShellPresent: capture && capture.appShellPresent !== undefined ? capture.appShellPresent : null
+      });
     }
     // gate-applicable artifact binding: each applicable surface must have a
     // hash-bound probe screenshot in the inventory; count surfaces lacking one.
@@ -233,16 +254,23 @@ function transformEgAll(output, ctx) {
       });
       if (hit) gateArtifacts.push(hit); else artifactGaps += 1;
     }
-    // contractor boundary: machine-captured portal excerpt text (join) — regex
-    // against the actual captured text; fail-closed null when uncaptured.
-    const joinAgreements = ctx.join && ctx.join['/portal/agreements'];
-    const excerpt = joinAgreements && typeof joinAgreements.excerpt === 'string' ? joinAgreements.excerpt : null;
-    const blockingObserved = `banner=${banner};dbBlockedRows=${blockedRows.length}`;
+    // contractor_boundary keyword assertion REMOVED (run-3 zero-keyword doctrine):
+    // the [Ss]ynthetic regex measured vocabulary, not boundary structure. Structural
+    // replacement — portal-row correspondence to DB-enumerated synthetic fixture ids —
+    // requires join-capture structural extension tracked as integration item EG-IW2;
+    // the measurement is absent meanwhile, never keyword-approximated. Absence is honest;
+    // the certification record must not claim boundary verification from this emission
+    // until EG-IW2 lands.
+    // D1-adjudicated observed composition: disclosure count recorded as inert structural
+    // fact; the load-bearing leg is dbBlockedRows alone (dynamic DB-side measurement).
+    // A disclosure count of zero is corroborating evidence of disclosure absence — it does
+    // not gate, and this composition can never certify blocking state from UI inference.
+    const blockingObserved = (disclosureCount !== null)
+      ? `disclosurePills=${disclosureCount};dbBlockedRows=${blockedRows.length}` : null;
     const assertions = [
       assertion('checklist_documents_exact', 'exact_set', meta.docs, visibleDocs),
-      assertion('blocking_state_matches', 'regex', '^banner=true;dbBlockedRows=[1-9]\\d*$', blockingObserved),
-      assertion('probe_surface_blocked', 'eq', 0, probeViolations),
-      assertion('contractor_boundary', 'regex', '[Ss]ynthetic', excerpt),
+      assertion('blocking_state_matches', 'regex', '^disclosurePills=(\\d+);dbBlockedRows=[1-9]\\d*$', blockingObserved),
+      assertion('probe_surface_capture_complete', 'eq', 0, captureGaps),
       assertion('evidence_artifact_present', 'eq', 0, artifactGaps)
     ];
     const probeFragments = g14ProbeFragmentsForScript(scriptId, meta.effect);
@@ -254,7 +282,10 @@ function transformEgAll(output, ctx) {
       assertions.push(assertion('g14_cross_reference', 'regex', '^G14-P\\d+-\\S+\\|rejected=true\\|exactError=true\\|absenceProof=true\\|absentGateControl=true\\|errorClass=ERROR:', g14Observed));
     }
     out.push([scriptId, baseEvidence(output, scriptId, 'execution_gate', `execution gate ${scriptId} ${meta.effect}`, assertions,
-      { workflowId: output.workflowId || '', orgId: output.orgId || '' },
+      { workflowId: output.workflowId || '', orgId: output.orgId || '',
+        surfaceStructures,
+        structuralAccessSemantics: 'adjudication-pending-structure-transcribed-never-invented-thresholds',
+        disclosureSemantics: 'D1-adjudicated-static-disclosure-presence-inert-corroborating' },
       { evidenceFiles: gateArtifacts.slice(0, 6).map((p) => `runs/${output.driver || 'exec-eg-all-v2'}/artifacts/${String(p).split('/').pop()}`) })]);
   }
   return out;
@@ -715,12 +746,12 @@ function selfTest() {
     scripts: {
       'EG-01': {
         docs: [{ doc: 'TP-LP-001', visibleInWorkflow: true }],
-        executionBlockedBanner: true,
+        executionBlockedDisclosure: { dangerTonePillCount: 1, captureClass: 'static-disclosure-presence-invariant-to-state', inert: true },
         dbRows: ['TP-LP-001|required|t|t|1'],
         probes: [
-          { surface: '/lease-agreements', hasBlockedOrUnavailable: true, hasSyntheticLanguage: true },
-          { surface: '/contractors', hasBlockedOrUnavailable: true, hasSyntheticLanguage: true },
-          { surface: '/equipment', hasBlockedOrUnavailable: true, hasSyntheticLanguage: true }
+          { surface: '/lease-agreements', httpStatus: 200, render: { renderComplete: true }, operationalControlCount: 24, formCount: 0, dataRowCount: 12, errorRenderStructured: false, appShellPresent: true },
+          { surface: '/contractors', httpStatus: 200, render: { renderComplete: true }, operationalControlCount: 31, formCount: 1, dataRowCount: 8, errorRenderStructured: false, appShellPresent: true },
+          { surface: '/equipment', httpStatus: 200, render: { renderComplete: true }, operationalControlCount: 19, formCount: 0, dataRowCount: 15, errorRenderStructured: false, appShellPresent: true }
         ]
       }
     }
@@ -754,12 +785,14 @@ function selfTest() {
   }
   check('control3-no-bare-true', !bareTrueFound);
 
-  // control 4: partial probe surface coverage cannot pass
+  // control 4: partial probe surface coverage cannot pass (renamed key, structural semantics:
+  // capture-completeness — the single present probe is keyword-shaped legacy, structurally
+  // incomplete, so all 3 applicable surfaces count as capture gaps)
   const egPartial = JSON.parse(JSON.stringify(egOutput));
   egPartial.scripts['EG-01'].probes = [{ surface: '/lease-agreements', hasBlockedOrUnavailable: true }];
   const partial = transformEgAll(egPartial, {});
-  const psurf = partial.find(([id]) => id === 'EG-01')[1].scriptEvidence.assertions.find((a) => a.key === 'probe_surface_blocked');
-  check('control4-partial-probe-no-pass', psurf.pass === false && psurf.observed === 2);
+  const psurf = partial.find(([id]) => id === 'EG-01')[1].scriptEvidence.assertions.find((a) => a.key === 'probe_surface_capture_complete');
+  check('control4-partial-probe-no-pass', psurf && psurf.pass === false && psurf.observed === 3);
 
   // control 5: null observed never claims pass=true (fail-closed recomputation)
   const gateMissing = noG14.find(([id]) => id === 'EG-02')[1];

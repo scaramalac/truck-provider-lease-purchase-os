@@ -1,6 +1,7 @@
 // Batch EG driver: all 37 EG scripts in one browser session - harness2 canonical port.
 // Read-only navigation probes and select queries only; no submissions, therefore mutating:false.
 import { browser, loginOwner, sysq, shot, beginUatRun, writeResult, discoverOwnerOrganization, assertUuid, sqlLiteral, REPO_ROOT } from './harness2.mjs';
+import { captureSurfaceState } from './eg-structured-capture.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -38,31 +39,44 @@ if (checklistPageSizeControl) {
 }
 const wfText = await page.innerText('body');
 out.workflowChecklistPagination.allRowsPaginationTextVisible = /49 of 49/.test(wfText);
+// D1-adjudicated disclosure capture: the execution-blocked pill is static unconditional
+// JSX (product-verified), so this measures disclosure PRESENCE structurally — never
+// dynamic state. Inert corroborating fact; dynamic blocking state is measured DB-side only.
+// Structural identity is the danger-tone class composition in the header region
+// (tone-compositional, no semantic attribute exists — ariel Q1 resolution, fragility stated).
+out.executionBlockedDisclosure = await page.evaluate(() => {
+  const dangerPills = document.querySelectorAll('span.text-danger');
+  return {
+    dangerTonePillCount: dangerPills.length,
+    captureClass: 'static-disclosure-presence-invariant-to-state',
+    inert: true
+  };
+}).catch(() => ({ dangerTonePillCount: null, captureClass: 'capture-failed', inert: true }));
 await shot(page, run, 'eg-shared-workflow-detail');
 
 // cache probe surfaces once - same surfaces recur across scripts
 const allSurfaces = [...new Set(metas.flatMap(m => m.probe.split(',').map(s => s.trim())))];
 const surfaceCache = {};
+// RUN-3 instrument repair (Track B.1, ariel reference implementation integration):
+// keyword classification replaced wholesale by structural-state capture; screenshots
+// captured AFTER render-completion gating (pre-repair +800ms shots recorded skeleton
+// compositions as if product state). Zero text-content measurement enters this cache.
 for (const surface of allSurfaces) {
   try {
-    await page.goto(`${BASE}${surface}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForTimeout(800);
+    surfaceCache[surface] = await captureSurfaceState(page, `${BASE}${surface}`);
     await shot(page, run, `eg-probe${surface.replace(/\//g, '_')}`);
-    const t = await page.innerText('body');
-    surfaceCache[surface] = {
-      hasSyntheticLanguage: /synthetic/i.test(t),
-      hasBlockedOrUnavailable: /blocked|unavailable|not authorized|pending|approval|access boundary/i.test(t),
-      excerpt: t.slice(0, 300)
-    };
   } catch (e) {
-    surfaceCache[surface] = { error: String(e).slice(0, 200) };
+    surfaceCache[surface] = { captureError: String(e).slice(0, 200) };
   }
   console.log('probed', surface);
 }
 out.surfaceCache = surfaceCache;
 out.wfCaptured = true;
 for (const meta of metas) {
-  const r = { docs: meta.docs.map(d => ({ doc: d, visibleInWorkflow: wfText.includes(d) })), executionBlockedBanner: /execution blocked/i.test(wfText) };
+  // D1 rename: disclosure-presence fact transcribed from the workflow-level capture,
+  // never a state inference. visibleInWorkflow is exact-string fixture-identity matching
+  // (canon-enumerated document identifiers ARE the fixture identity — admissible per Q-resolution).
+  const r = { docs: meta.docs.map(d => ({ doc: d, visibleInWorkflow: wfText.includes(d) })), executionBlockedDisclosure: out.executionBlockedDisclosure };
   r.dbRows = meta.docs.map(d => {
     const rows = sysq(`select me.document_identifier, rdi.state, rdi.execution_blocked, rdi.applicability_reason is not null as has_reason, length(coalesce(rdi.blocking_exceptions::text,'')) from legal_required_document_instances rdi join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id where rdi.organization_id='${orgId}' and rdi.workflow_instance_id='${workflowId}' and me.document_identifier='${d}';`);
     return rows[0] ? rows[0].trim() : 'MISSING';
