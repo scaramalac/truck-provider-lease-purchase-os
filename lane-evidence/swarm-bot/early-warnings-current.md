@@ -1,12 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-20T12:08:05.193Z)
+# SWARM BOT early warnings — current (2026-12-20T12:13:16.013Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **14**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-20T11:46:28.000Z |
-| critical | noe | dead | 17h 46m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 9h 23m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-20T11:52:43.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-20T11:52:36.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-20T11:52:25.000Z |
+| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T11:49:43.000Z |
+| critical | noe | dead | 17h 51m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 9h 28m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T11:52:20.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-20T11:52:44.000Z |
+| warning | security-reviewer | idle | 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T11:52:53.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
