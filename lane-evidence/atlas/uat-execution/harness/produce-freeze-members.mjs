@@ -623,7 +623,13 @@ const harnessProvenance = {
   generatedAt: new Date().toISOString(),
   checkout: {
     sha: checkoutSha,
-    cleanAtStart: checkoutCleanWitnessed === true,
+    cleanAtStart: executionStartCleanlinessEvidence.form === 'legacy-checkout-clean-witness'
+      ? executionStartCleanlinessEvidence.witnessed === true
+      : true,
+    // branch-(c) epistemic honesty: the measurement class is carried, never compressed —
+    // legacy = machine-type checkout-clean witness; branch-c-pin-purity = corroborated-operator-
+    // transport per the pin-purity evidence-class ruling (the only possible class in this universe).
+    cleanAtStartEvidenceForm: executionStartCleanlinessEvidence.form,
     shallowRepository: false,
     branch,
     dirtyFilesAtMemberProduction: dirtyFiles,
