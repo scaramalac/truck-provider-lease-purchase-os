@@ -222,3 +222,7 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T06:17:53.661Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-20T05:55:26.000Z; assignment: unknown
