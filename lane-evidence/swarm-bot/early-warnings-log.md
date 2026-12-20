@@ -365,3 +365,9 @@
 ## 2026-12-20T08:10:59.319Z
 - WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-20T07:50:23.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-20T07:50:03.000Z; assignment: unknown
+
+## 2026-12-20T08:16:12.068Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-20T07:54:42.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-20T07:55:01.000Z; assignment: unknown
