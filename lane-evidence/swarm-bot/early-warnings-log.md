@@ -461,3 +461,13 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-20T09:04:14.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-20T09:29:24.477Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-20T09:06:50.000Z; assignment: Merge-train regression watch
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-20T09:07:42.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-20T09:07:17.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-20T09:07:10.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
