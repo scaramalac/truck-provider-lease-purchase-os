@@ -1,21 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T21:10:40.195Z)
+# SWARM BOT early warnings — current (2026-12-20T21:15:57.074Z)
 
-Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **33**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **33**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T20:49:58.000Z |
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-20T20:48:42.000Z |
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T20:48:28.000Z |
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-20T20:50:06.000Z |
-| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-20T20:48:58.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T20:50:05.000Z |
+| warning | dana | idle | 23m | silk-field | — | 2026-12-20T20:52:23.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-20T20:49:08.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-20T20:49:59.000Z |
-| critical | pluto | dead | 18h 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | security-reviewer | dead | 2h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| critical | pluto | dead | 18h 31m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| critical | security-reviewer | dead | 2h 17m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-20T20:54:19.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T20:55:10.000Z |
 
 ## Freeze-window warnings
 - **critical** 6e13205 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-038 UAT expansion row
