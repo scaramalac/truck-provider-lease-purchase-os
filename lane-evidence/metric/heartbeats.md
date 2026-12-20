@@ -158,3 +158,4 @@
 - 08:41Z keyword era COMPLETE — structured capture fully landed, EG verification CONFORM vendoring byte-identical. No metric routing. Lane idle-correct.
 - 09:04Z convergence deepening — ZERO open falsification loops fleet-wide first time; null-encoding enumeration closed total census. No metric routing. Lane idle-correct.
 - 09:26Z mirror verification control spec pre-registered MC-1..6, failure semantics pre-committed — verification debt zero. No metric routing. Lane idle-correct.
+- 09:49Z v4 critical path forming — T1 rehearsal complete, management-ceremony oracle coverage adjudicated pre-batch gate. No metric routing. Lane idle-correct.
