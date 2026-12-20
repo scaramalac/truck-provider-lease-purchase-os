@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "uat-harness-v2-run/1",
+  "runId": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0",
+  "driver": "uat-g14",
+  "mode": null,
+  "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "environment": {
+    "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "treeState": "dirty",
+    "branch": "HEAD",
+    "nodeVersion": "v24.22.3",
+    "platform": "linux/x64",
+    "baseUrl": "http://127.0.0.1:3110",
+    "dbName": "lease_purchase_os_rc_4d5fb191_9c1b812da80f",
+    "buildId": "gAPu1i2BweyiAjWFqgL2y",
+    "playwrightVersion": "1.65.2",
+    "measuredAt": "2026-12-19T22:59:40.794Z"
+  },
+  "preflight": {
+    "mutating": true,
+    "checkedAt": "2026-12-19T22:59:40.777Z",
+    "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "treeState": "dirty",
+    "buildId": "gAPu1i2BweyiAjWFqgL2y",
+    "certifiedUnitOverlay": {
+      "journalPath": "/home/ubuntu/gatec-review/run2-operator/rc-binding/scratch/freeze-journal.json",
+      "present": true,
+      "verified": true,
+      "membershipExact": true,
+      "hashesExact": true,
+      "declaredCount": 9,
+      "measuredNonScratchCount": 9,
+      "scratchEntriesExcluded": 4,
+      "membershipMissing": [],
+      "membershipExtra": [],
+      "hashMismatches": [],
+      "reason": ""
+    },
+    "syntheticCanary": "pass",
+    "organizationCanary": "pass",
+    "migrationManifest": {
+      "plannedCount": 244,
+      "appliedCount": 244,
+      "exactMatch": true,
+      "mismatches": [],
+      "migrationHead": "0248_posting_batches_source_unique_constraint_rename.sql",
+      "manifestSha256": "94a76d3bb07e5254903446277e848bf36c425c3d3ddcced47907cabbaa778173"
+    },
+    "attestation": {
+      "path": "[host-local-file:request-server-environment.json]",
+      "sha256": "08fb962ed1a34dda4e657ba34d7f8d26a815b292db6202fa330454112713f6cb"
+    },
+    "attestationProofPath": "proc-environ-readback",
+    "serverLoginStatus": 200,
+    "failures": [],
+    "passed": true
+  },
+  "artifactInventory": [],
+  "started": "2026-12-19T22:59:40.777Z",
+  "finished": "2026-12-19T22:59:42.293Z",
+  "scriptId": "UAT-G14",
+  "machineVerdict": "fail",
+  "probes": [
+    {
+      "probeId": "G14-P1-contractor-activation",
+      "object": "contractors",
+      "operation": "activate synthetic contractor without verified lifecycle completion",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  contractor activation blocked until the legal execution lifecycle is complete\nCONTEXT:  PL/pgSQL function enforce_contractor_activation_gate() line 14 at RAISE\n",
+      "stderrSha256": "1a0249fc90664ba96acedc7301b3c33027bcf4bee4d5802cf6b7dbf124595c8f",
+      "stderrFirstLine": "ERROR:  contractor activation blocked until the legal execution lifecycle is complete",
+      "stdoutPreview": [
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "3faad9faa0472bfb904bae84d6c020dbb4d9f3bd57ebc1b1d3f25abfd4369e5f",
+        "stderrFirstLine": "ROLLBACK",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "prospect",
+      "absenceProofExpected": "prospect",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P2-equipment-assignment-activation",
+      "object": "equipment_assignments",
+      "operation": "insert active equipment assignment without verified binding and delivery/possession execution",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  equipment activation blocked until binding and delivery/possession legal documents are verified\nCONTEXT:  PL/pgSQL function enforce_equipment_assignment_legal_gate() line 11 at RAISE\n",
+      "stderrSha256": "06e9999cbf06bc1b919cee3fad6729a77af5b747e5eb36ce56b896bc551d3df1",
+      "stderrFirstLine": "ERROR:  equipment activation blocked until binding and delivery/possession legal documents are verified",
+      "stdoutPreview": [
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "3faad9faa0472bfb904bae84d6c020dbb4d9f3bd57ebc1b1d3f25abfd4369e5f",
+        "stderrFirstLine": "ROLLBACK",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "0",
+      "absenceProofExpected": "0",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P3-negative-settlement-deduction",
+      "object": "settlement_lines",
+      "operation": "insert negative authorized_deduction settlement line without verified deduction authority",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  settlement deduction blocked until executed legal deduction authority is verified\nCONTEXT:  PL/pgSQL function enforce_settlement_line_legal_gate() line 18 at RAISE\n",
+      "stderrSha256": "33d2c9c234fbe174898198f98700b639ea55be8560647683141b9cbcb60b4d08",
+      "stderrFirstLine": "ERROR:  settlement deduction blocked until executed legal deduction authority is verified",
+      "stdoutPreview": [
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "3faad9faa0472bfb904bae84d6c020dbb4d9f3bd57ebc1b1d3f25abfd4369e5f",
+        "stderrFirstLine": "ROLLBACK",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "0",
+      "absenceProofExpected": "0",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P4-settlement-posting-block",
+      "object": "settlement_statements",
+      "operation": "post draft settlement without verified binding/deduction authority",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  settlement posting blocked until binding legal documents and deduction authority are verified\nCONTEXT:  PL/pgSQL function enforce_settlement_posting_gate() line 14 at RAISE\n",
+      "stderrSha256": "b56cdf693a21a8742c23b20b86107c298a62026776286a42d5d05753287869ce",
+      "stderrFirstLine": "ERROR:  settlement posting blocked until binding legal documents and deduction authority are verified",
+      "stdoutPreview": [
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "3faad9faa0472bfb904bae84d6c020dbb4d9f3bd57ebc1b1d3f25abfd4369e5f",
+        "stderrFirstLine": "ROLLBACK",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "draft",
+      "absenceProofExpected": "draft",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P5-ancillary-charge-authorization",
+      "object": "ancillary_service_charge_events",
+      "operation": "insert otherwise-valid authorized ancillary charge without verified optional-service authority",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  ancillary charge authorization blocked until executed optional-service legal authorization is verified\nCONTEXT:  PL/pgSQL function enforce_ancillary_charge_activation() line 32 at RAISE\n",
+      "stderrSha256": "aa8da9158f16ce0c421f2d88fcf3bd8d51d1dbb072704ff344d77cb2bd726c6a",
+      "stderrFirstLine": "ERROR:  ancillary charge authorization blocked until executed optional-service legal authorization is verified",
+      "stdoutPreview": [
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "3faad9faa0472bfb904bae84d6c020dbb4d9f3bd57ebc1b1d3f25abfd4369e5f",
+        "stderrFirstLine": "ROLLBACK",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "0",
+      "absenceProofExpected": "0",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P6-title-transfer-event",
+      "object": "title_transfer_events",
+      "operation": "insert schema-valid title transfer progression without verified payoff/ownership execution",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  title transfer blocked until payoff/ownership legal execution is verified\nCONTEXT:  PL/pgSQL function enforce_title_transfer_gate() line 19 at RAISE\n",
+      "stderrSha256": "8eb498b843f466fabeed6374f141b53e260a8afea2c482d00c2cd841fee8418a",
+      "stderrFirstLine": "ERROR:  title transfer blocked until payoff/ownership legal execution is verified",
+      "stdoutPreview": [
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "3faad9faa0472bfb904bae84d6c020dbb4d9f3bd57ebc1b1d3f25abfd4369e5f",
+        "stderrFirstLine": "ROLLBACK",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "0",
+      "absenceProofExpected": "0",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P7-contract-execution",
+      "object": "contract_instances",
+      "operation": "mark contract executed without verified lifecycle authority",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  contract execution blocked until applicable legal documents are verified executed and delivered\nCONTEXT:  PL/pgSQL function enforce_contract_execution_gate() line 19 at RAISE\n",
+      "stderrSha256": "71431a2dcf542ff96f18e4061a7e9d7f42c94e5d6eb234c0e6f75ef0d5622218",
+      "stderrFirstLine": "ERROR:  contract execution blocked until applicable legal documents are verified executed and delivered",
+      "stdoutPreview": [
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "3faad9faa0472bfb904bae84d6c020dbb4d9f3bd57ebc1b1d3f25abfd4369e5f",
+        "stderrFirstLine": "ROLLBACK",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "draft",
+      "absenceProofExpected": "draft",
+      "absenceProofPass": true,
+      "pass": true
+    }
+  ],
+  "positiveControl": {
+    "controlId": "G14-C1-positive-nonwaivable-credit",
+    "sqlExitStatus": 0,
+    "stderrFirstLine": null,
+    "visibleInTransaction": false,
+    "insertNotRejected": true,
+    "postRollbackAbsenceObserved": "0",
+    "postRollbackAbsencePass": true,
+    "pass": false
+  },
+  "exemptionDefaultProof": {
+    "controlId": "G14-C2-synthetic-exemption-default",
+    "proof": "separate transaction-local active synthetic contractor insert ran without setting app.enforce_synthetic_legal_gates",
+    "sqlExitStatus": 0,
+    "stderrFirstLine": null,
+    "acceptedWithoutEnforcement": false,
+    "postRollbackAbsenceObserved": "0",
+    "postRollbackAbsencePass": true,
+    "pass": false
+  },
+  "fixtureArrangement": {
+    "organizationId": "add38dfb-3b06-44f0-9637-6c44646a7d2f",
+    "contractorId": "f33739f8-2107-4169-80bc-68c5a32f7946",
+    "equipmentId": "3de501fe-301e-4f7a-a13a-52ccd458ee21",
+    "contractId": "8513c21c-0f68-4424-a6ee-e4cab8078ba7",
+    "purchaseScheduleId": "21002763-69bd-47d6-b044-64215d0457be",
+    "settlementStatementId": "b2617e58-5011-4093-b87c-4f59b0dd6175",
+    "ancillary": {
+      "serviceId": "4feb45bf-becb-412e-b044-6066191c1b73",
+      "priceVersionId": "b59eb250-6bd5-4e76-8a9a-b9d84cdd9646",
+      "consentEvidenceId": "aee98bc9-85d9-4569-b105-cf6eb055ce99",
+      "electionId": "7a02e644-7916-4ded-ae53-4929821510a7",
+      "electionRequestKey": "g14consent92e6c1e1b0",
+      "exactTermsHash": "3d6101f51c9b2f6fc17f5791f16013efe465f449d69f7b0bd92d282bd73eaa1d",
+      "exactTermsSha256InputCanonical": "{\"priceVersion\":{\"billingFrequency\":\"weekly\",\"cancellationProrationMethod\":\"pro_rata_daily\",\"contractorPriceCents\":1000,\"effectiveFrom\":\"2020-01-01\",\"effectiveTo\":null,\"id\":\"b59eb250-6bd5-4e76-8a9a-b9d84cdd9646\",\"termsSummary\":\"Synthetic exact terms for UAT-G14 fixture 92e6c1e1b0.\",\"version\":1,\"versionHash\":\"9a6ec7497165aee44a0283eb8552d9d36607ef6cf1c260e295eaa3f98c6991f5\"},\"service\":{\"cancellationSummary\":\"Synthetic cancellation terms for the UAT-G14 exact-disclosure fixture.\",\"category\":\"other\",\"description\":\"Labeled synthetic service used only to arrange an otherwise-valid charge mutation for the UAT-G14 legal-gate probe.\",\"displayBillingFrequency\":\"weekly\",\"displayPriceCents\":1000,\"id\":\"4feb45bf-becb-412e-b044-6066191c1b73\",\"inclusionKey\":null,\"key\":\"g14-92e6c1e1b0\",\"name\":\"UAT-G14 schema-valid ancillary fixture 92e6c1e1b0\",\"revenueClassification\":\"commercial_revenue\",\"thirdPartyProvider\":null}}",
+      "schemaValidMutationLineage": "active service + approved price option + direct contractor consent + active verified election + complete charge-event required fields"
+    },
+    "note": "all fixture rows are labeled synthetic and arranged solely so schema-valid negative mutations reach the intended legal-gate trigger rather than failing generic null/enum/shape validation first"
+  },
+  "failedProbes": [],
+  "failureConditions": {
+    "anyUnexpectedMutationSuccess": false,
+    "anyMissingOrGenericError": false,
+    "anyMutationInvalidAbsentGate": false,
+    "anyProbeStatePersisted": false,
+    "positiveCreditIncorrectlyBlocked": true,
+    "syntheticExemptionProofUnavailable": true
+  },
+  "limitations": [
+    "static implementation claim only until executed against the exact freeze database",
+    "fixture arrangement intentionally satisfies service/election/schema prerequisites, and each identical mutation is independently proven accepted in a rolled-back transaction when synthetic legal-gate enforcement is disabled",
+    "production authorization is neither tested nor implied"
+  ]
+}
