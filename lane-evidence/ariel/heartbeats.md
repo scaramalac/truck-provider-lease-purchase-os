@@ -272,3 +272,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T12:25Z — BATCH ASSEMBLED-BYTES REVIEW **PASS** published: all 6 pre-registered elements green — file-surface totality exact (7 files, nothing else), Track A byte-perfect across all 6 product files vs pre-computed anchors, scanner composition hash EXACTLY the independently-reproduced 87b8ce74, execution-verified 19/19 clean + self-test all-mutations-detected, zero contamination
   - cherry-pick fidelity byte-perfect — piecemeal staging reviews carry to assembled bytes machine-proven; heavy validation at c306d727 unblocked from ariel's seat pending arman's lane
+
+- 2026-12-20T12:50Z — dual-lane review COMPLETE convergent PASS (arman content-depth + ariel byte-fidelity-depth = orthogonal complete coverage); lint repair independently verified byte-exact (T-comma disambiguation, eslint rc=0 at canon)
+  - certification-record bindings registered for Step-5: arman residue disclosure + EG naming semantics + census-revalidation-at-pin
+  - open doctrine question watching: exact-commit validation composition with post-batch lint repair (CTO territory)
