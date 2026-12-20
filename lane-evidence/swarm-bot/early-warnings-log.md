@@ -889,3 +889,17 @@
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-20T13:22:16.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T13:48:12.396Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-20T13:25:57.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-20T13:26:48.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-20T13:25:46.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-20T13:27:27.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-20T13:27:07.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-20T13:27:07.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-20T13:26:42.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
