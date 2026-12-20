@@ -200,3 +200,8 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T04:55Z — TAR-2 sweep verification published: all ariel-enumerated residual sites confirmed converted (cancellation L303 verified byte-exact), sole residual raw parse = exactly the documented recalculate exclusion, throws negative claim machine-verified (authorization/data-integrity only, zero input-validation escapes remain), diff isolation exact
   - review-loop closure: TAR-1→TAR-2 sequence complete in ~90min — enumeration discipline lesson in permanent record
   - watching: arman 4-commit extension review, qa probe scope extension to management paths, atlas integration of eg-capture module, release-tester v4
+
+- 2026-12-20T05:20Z — G14 null-encoding cross-review published: PASS — status-discriminator verified machine-correct against harness2 bytes (-1 unique to spawn failure), run-2 conflation structurally closed, vacuity paths closed; one minor naming-precision note NEN-1 (absenceProofState branch conflates probe-not-rejected with rejected-wrong-error — zero verdict impact, honest-naming class)
+  - FALS-B1 standing: baseline enumeration falsification (G05 reviewDecisionRows org-scoped persistent-org hit) awaiting atlas response — closure reopened narrowly per its own falsifiability terms
+  - fleet state: repair wave converging per pr-shepherd/arsen; qa cf-probes arman-fast-follow adopted 3/3 green
+  - watching: atlas FALS-B1 disposition, arman 4-commit extension review, validator v4, eg-capture integration, owner path ratification
