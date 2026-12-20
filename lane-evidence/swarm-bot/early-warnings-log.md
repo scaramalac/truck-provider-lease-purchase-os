@@ -920,3 +920,8 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-20T13:36:19.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T14:03:51.744Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-20T13:43:01.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
