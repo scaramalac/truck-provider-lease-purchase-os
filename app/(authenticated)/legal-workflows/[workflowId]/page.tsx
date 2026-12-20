@@ -23,6 +23,9 @@ function tone(status: string) {
 export default async function LegalWorkflowDetailPage({ params, searchParams }: { params: Promise<{ workflowId: string }>; searchParams: Promise<{ signing_error?: string }> }) {
   const [{ workflowId }, query] = await Promise.all([params, searchParams]);
   const signingErrorMessage = signingOperatorMessage(query.signing_error);
+  const intentInvalid = query.signing_error === 'signature-intent-required';
+  const inputInvalid = query.signing_error === 'signing-input-invalid';
+  const errorAssociation = signingErrorMessage ? 'signing-error-feedback' : undefined;
   const context = await requirePermission('legal.workflow.read');
   if (!isUuid(workflowId)) notFound();
   const canManage = context.permissions.has('legal.workflow.manage');
@@ -110,7 +113,7 @@ export default async function LegalWorkflowDetailPage({ params, searchParams }: 
       actions={<><Link href="/legal-workflows" className={secondaryButtonClass}><ArrowLeft className="h-4 w-4" />Command center</Link>{canManage ? <form action={recalculateLegalWorkflowAction}><input type="hidden" name="workflowInstanceId" value={workflow.id} /><input type="hidden" name="returnPath" value={`/legal-workflows/${workflow.id}`} /><button className={buttonClass} type="submit">Recalculate checklist</button></form> : null}</>}
     />
 
-    {signingErrorMessage ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{signingErrorMessage}</p> : null}
+    {signingErrorMessage ? <p id="signing-error-feedback" role="alert" aria-live="assertive" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{signingErrorMessage}</p> : null}
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-7">
       <MetricCard label="Required" value={data.counts.required} detail="mandatory applicable documents" tone="blue" icon={<FileText className="h-5 w-5" />} />
@@ -143,9 +146,9 @@ export default async function LegalWorkflowDetailPage({ params, searchParams }: 
           {carrierRecipient && carrierRecipient.status !== 'signed' ? <form action={beginManagementCountersignAction} className="mt-4 grid gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3">
             <input type="hidden" name="signatureEnvelopeRecipientId" value={carrierRecipient.id} />
             <input type="hidden" name="workflowInstanceId" value={workflow.id} />
-            <label className="grid gap-2 text-sm font-semibold">Type your legal name for carrier countersignature<input name="typedLegalName" required minLength={2} className="rounded-xl border border-border bg-background px-3 py-2" autoComplete="name" /></label>
-            <label className="flex items-start gap-3 text-sm leading-6"><input name="packageIntent" type="checkbox" required className="mt-1 h-4 w-4" />I have reviewed this exact package and affirmatively intend to countersign it.</label>
-            <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" />I affirm my identity and synthetic signatory authority.</label>
+            <label className="grid gap-2 text-sm font-semibold">Type your legal name for carrier countersignature<input name="typedLegalName" required minLength={2} className="rounded-xl border border-border bg-background px-3 py-2" autoComplete="name" aria-invalid={inputInvalid || undefined} aria-describedby={inputInvalid ? errorAssociation : undefined} /></label>
+            <label className="flex items-start gap-3 text-sm leading-6"><input name="packageIntent" type="checkbox" required className="mt-1 h-4 w-4" aria-invalid={intentInvalid || undefined} aria-describedby={intentInvalid ? errorAssociation : undefined} />I have reviewed this exact package and affirmatively intend to countersign it.</label>
+            <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" aria-invalid={intentInvalid || undefined} aria-describedby={intentInvalid ? errorAssociation : undefined} />I affirm my identity and synthetic signatory authority.</label>
             <div><button type="submit" className={buttonClass}>Begin carrier countersignature</button></div>
           </form> : null}
         </div>;
