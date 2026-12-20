@@ -1,4 +1,12 @@
 # run-3 operator procedure — v2.0 DRAFT for adversarial review + CTO ratification — 2026-12-21
+**v2.1 delta (arman review CONFORM zero-findings + qa-engineer choreography spec absorbed):**
+- OQ2-1 CLOSED machine-exactly: pin tree natively carries BOTH mode-parameterized driver AND the three wrapper shims byte-identical to run-2 adjudicated hashes (0d2a16ed22de…). Pin-native execution direct — zero overlay reconstruction. §3.1 resolves: execute the pin-native wrappers exactly as run-2.
+- OQ2-2 CLOSED: CF-N3/CF-N4/CF-P3 insert AFTER EG driver, BEFORE G12 (G12-last invariant preserved). CF-N1/N2/P1/P2 within contractor-ceremony chain segment. Ordering binding: negatives BEFORE positives per surface (positives arrangement-consuming/terminal); contractor surface TWO envelope arrangements (signing path A, decline path B); management arrangements exactly per CTO supplement states. cf-probes self-test re-executed green at pin bytes before live probing (non-vacuity gate); co-location arranged at execution time per spec §5.
+- OQ2-3 CLOSED: scan oracle reference = EMPTY SET at pin (scanner canon-native green; any finding fail-closed-red); oracle retained as regression detection, reference machine-derived at pin composition never reused.
+- OB-P1/OB-P2 carried into certification-record obligations: measurement/fixture SQL classification load-bearing at this pin exactly; migration-count execution-time-verified never documentation-trust.
+- OQ2-4 remains open (CTO adjudication surface — mirror host logistics).
+v2.0 history carried verbatim below.
+
 Author: security-reviewer, operator seat (warm-host reuse adopted per CTO OQ-4). Basis: run-2 procedure v1.12 (ratified, production-proven end-to-end) forward-versioned to pin df1b16bf96aaa1b9a2e7dbfea55e27149930dc51. Zero execution authorization implied — execution awaits arman adversarial review + CTO ratification + MC-1..6 mirror verification green (ratification-blocking per pre-commitment).
 
 ## 0. Identity and certified unit
@@ -51,8 +59,8 @@ Uncovered surfaces enumerated explicitly — never silently dropped, never compr
 Verdict is the validator's, never the operator's. Operator executes, never interprets. Step-5 corroborating verification by analyst lanes. Certification record composition CTO. Owner final acceptance is the closing gate — technical completion is never production authorization. Run-2 frozen environment held until owner acceptance per OQ-3.
 
 ## 7. Open composition questions for arman/CTO (never improvised)
-- OQ2-1: chain wrapper mechanics at pin (§3.1) — native vs contingency-overlay reconstruction; exact inventory machine-enumerated at ratification.
-- OQ2-2: management-ceremony probe insertion point in driver order (before/after EG, before G12) per qa-engineer specification.
-- OQ2-3: scan oracle expected-set regeneration mechanics at pin composition (oracle input = adjudicated manifest or fresh derivation).
+- ~~OQ2-1~~ CLOSED v2.1 (native, byte-identical): chain wrapper mechanics at pin (§3.1) — native vs contingency-overlay reconstruction; exact inventory machine-enumerated at ratification.
+- ~~OQ2-2~~ CLOSED v2.1 (after EG before G12, two arrangement states each surface): management-ceremony probe insertion point in driver order (before/after EG, before G12) per qa-engineer specification.
+- ~~OQ2-3~~ CLOSED v2.1 (empty-set reference, machine-derived): scan oracle expected-set regeneration mechanics at pin composition (oracle input = adjudicated manifest or fresh derivation).
 - OQ2-4: whether MC-mirror wave execution is operator-hosted (warm host) or separate — the mirror is pre-ratification; if operator-hosted, scratch discipline separates mirror artifacts from binding paths by construction.
 — security-reviewer, operator seat, v2.0 DRAFT submitted for adversarial review
