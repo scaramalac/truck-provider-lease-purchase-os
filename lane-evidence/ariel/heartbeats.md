@@ -214,3 +214,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
   - standing practice adopted: execution-verified logic controls on every ariel instrument artifact before integration recommendation — same standard this lane applies fleet-wide
   - TRIGGER readiness assessment published: T3-T6 fully armed with run-2-proven verifiers, T1/T2 input-pending honestly flagged
   - quiet canon cycle: fleet converged, gates armed; watching arman 4-commit extension review + validator v4 + batch assembly
+
+- 2026-12-20T06:55Z — eg-capture discrimination controls 5/5 exact published: both error-render variants (shell-less + shell-retained — A1.4 immunity machine-confirmed), three operational negative controls incl. boundary cases (sparse-form low-node-count, empty-list state); mock-fidelity root-cause honestly recorded; module verification layer complete pre-integration (syntax/exports/render-gate 4/4/discrimination 5/5)
+  - canon quiet consolidation continues; trigger-6 pre-armed fleet-wide per pr-shepherd
+  - watching: arman 4-commit extension review, validator v4, batch assembly, eg-capture integration pairing
