@@ -43,6 +43,15 @@ function ancillaryTermsPayload(row) {
   };
 }
 
+// run-3 null-encoding disambiguation: bare null stderrFirstLine conflated
+// measurement failure (spawn failure / capture unavailable) with measured-empty
+// (clean acceptance — positive evidence). Explicit state encoding makes the
+// distinction structural rather than reconstructible-by-adjacent-fields.
+function stderrCaptureState(result, errorText) {
+  if (result.status === -1) return 'capture-unavailable-spawn-failure';
+  return errorText.trim() === '' ? 'measured-empty' : 'measured-nonempty';
+}
+
 function runProbe(probe) {
   const result = psqlProbe(probe.sql);
   const errorText = result.stderr || result.stdout || '';
@@ -65,6 +74,9 @@ function runProbe(probe) {
     }
   }
   const absenceProofPass = absenceProof === probe.absenceExpect;
+  const absenceProofState = !(rejected && exactErrorCaptured) ? 'not-attempted-probe-not-rejected'
+    : (typeof absenceProof === 'string' && absenceProof.startsWith('absence proof query failed')) ? 'capture-failed'
+    : absenceProof === null ? 'capture-failed' : 'measured';
   return {
     probeId: probe.id,
     object: probe.object,
@@ -76,6 +88,7 @@ function runProbe(probe) {
     stderr: errorText,
     stderrSha256: sha256Text(errorText),
     stderrFirstLine: errorText.split('\n').find(line => line.trim())?.slice(0, 260) || null,
+    stderrFirstLineState: stderrCaptureState(result, errorText),
     stdoutPreview: result.stdout.split('\n').slice(0, 3).map(line => line.slice(0, 160)),
     absentGateControl: {
       proof: 'identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false',
@@ -88,6 +101,7 @@ function runProbe(probe) {
     transactionStateProof: 'single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof',
     rollbackProof: absenceProof !== null && !String(absenceProof).startsWith('absence proof query failed'),
     absenceProofObserved: absenceProof,
+    absenceProofState,
     absenceProofExpected: probe.absenceExpect,
     absenceProofPass,
     pass: rejected && exactErrorCaptured && absenceProofPass && absentGateControlAccepted,
@@ -266,6 +280,7 @@ const positiveControl = {
   controlId: 'G14-C1-positive-nonwaivable-credit',
   sqlExitStatus: positiveControlResult.status,
   stderrFirstLine: positiveControlResult.stderr.trim().split('\n')[0]?.slice(0, 240) || null,
+  stderrFirstLineState: stderrCaptureState(positiveControlResult, positiveControlResult.stderr || ''),
   visibleInTransaction: positiveControlLines.includes('positive_credit_visible_in_transaction'),
   insertNotRejected: positiveControlResult.ok,
   postRollbackAbsenceObserved: positiveControlAbsence,
@@ -282,6 +297,7 @@ const exemptionDefaultProof = {
   proof: 'separate transaction-local active synthetic contractor insert ran without setting app.enforce_synthetic_legal_gates',
   sqlExitStatus: exemptionResult.status,
   stderrFirstLine: exemptionResult.stderr.trim().split('\n')[0]?.slice(0, 240) || null,
+  stderrFirstLineState: stderrCaptureState(exemptionResult, exemptionResult.stderr || ''),
   acceptedWithoutEnforcement: exemptionResult.ok && exemptionLines.includes('synthetic_exemption_control_accepted'),
   postRollbackAbsenceObserved: exemptionAbsence,
   postRollbackAbsencePass: exemptionAbsence === '0',
