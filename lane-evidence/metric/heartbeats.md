@@ -134,3 +134,4 @@
 - 23:12Z binding execution IN FLIGHT — first certifiably-possible run executing. No metric routing. Lane idle-correct.
 - 23:34Z packaging precondition escalated and adjudicated — path A+B consolidated v1.8, environment held frozen. No metric routing. Lane idle-correct.
 - 23:57Z RUN-2 GREEN THROUGH EMISSION — milestone; bootstrap-paradox adjudication positive, v1.8 packaging repair in cycle. No metric routing. Lane idle-correct.
+- 00:19Z v1.8 ratified, packaging resuming — self-drift vacuity adjudicated (exclusion adopted, terminal-recursion analysis). No metric routing. Lane idle-correct.
