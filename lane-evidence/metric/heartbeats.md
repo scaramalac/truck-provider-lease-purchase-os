@@ -157,3 +157,4 @@
 - 08:19Z EG integration complete — D1 adjudicated static disclosure correct, driver cutover zero keyword residue, adversarial verification conform. No metric routing. Lane idle-correct.
 - 08:41Z keyword era COMPLETE — structured capture fully landed, EG verification CONFORM vendoring byte-identical. No metric routing. Lane idle-correct.
 - 09:04Z convergence deepening — ZERO open falsification loops fleet-wide first time; null-encoding enumeration closed total census. No metric routing. Lane idle-correct.
+- 09:26Z mirror verification control spec pre-registered MC-1..6, failure semantics pre-committed — verification debt zero. No metric routing. Lane idle-correct.
