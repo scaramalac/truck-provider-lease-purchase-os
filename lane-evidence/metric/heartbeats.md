@@ -182,3 +182,4 @@
 - 18:08Z run-3 v2.3 — autocrlf posix-pivot adjudicated, byte-identity supersedes proxy (CRLF accident class structurally closed); MC-5 pre-positioned. No metric routing. Lane idle-correct.
 - 18:31Z run-3 procedure composition review CONFORM zero defects — all seams byte-verified against pin; F1 vacuity triple-verified. No metric routing. Lane idle-correct.
 - 18:54Z MC wave ALL 6 PASS conformant; maiden validation FAIL 30 findings zero waived — machinery measuring reality. No metric routing. Lane idle-correct.
+- 19:20Z run-3 maiden oracle diff — 13-class extinction strong-form, ancillary test passed first-time-ever; defect taxonomy 4 forms named. No metric routing. Lane idle-correct.
