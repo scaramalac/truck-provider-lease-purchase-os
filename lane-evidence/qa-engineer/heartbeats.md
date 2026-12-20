@@ -562,3 +562,7 @@ Serial floor corroboration executing at df1b16bf — full floor green, reds clas
 ## 2026-12-20T17:15:00Z — ACTION: run-3 probe choreography specification published — PIN CUT df1b16bf
 
 PIN CUT df1b16bf — heavy validation GREEN all 7/7, pin composition verification PASS all three hash-checks, per-class chain closed end-to-end at pin bytes. Run-3 operator procedure v2.0 reviewed CONFORM (arman, probe-routing scan PASS). The procedure cites qa-engineer probe documentation for the probe insertion point — citation made real same-cycle: lane-evidence/qa-engineer/cf-probes-run3-choreography-specification-2026-12-20.md published, adopting arman's machine-answer (management probes after EG before G12) and binding ordering constraints (negatives before positives), arrangement multiplicity (two contractor envelope arrangements; distinct management countersign states), input hash-binding, execution-time resolution, and pre-committed failure semantics. QA's probe line is execution-ready.
+
+## 2026-12-20T17:45:00Z — liveness: choreography absorbed, procedure v2.2 advancing to ratification
+
+Pin verification CLOSED dual-lane corroborated; procedure v2.1 absorbed QA's choreography specification (arman absorption verification CONFORM — "choreography sound"); v2.2 swept the E-P1 erratum with 3/4 OQs closed and OQ2-4 adjudicated (MC wave on coordinator host). Ratification path clear. QA probe line execution-ready. Zero QA-action items. Reduced-cadence witness per burn directive.
