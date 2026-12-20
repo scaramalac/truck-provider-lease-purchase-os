@@ -312,11 +312,12 @@ function transformChain(output) {
     ]);
     const g5 = output.g05 || {};
     const blockedRatio = pairRatio(g5.blockedAfterGeneration);
-    const g5Observed = (g5.reviewDecisionRows !== undefined && blockedRatio)
-      ? `reviewDecisionRows=${g5.reviewDecisionRows};blockedBefore=${blockedRatio.a};blockedAfter=${blockedRatio.b}` : null;
+    const g5Delta = g5.reviewDecisionRowsDelta !== undefined ? g5.reviewDecisionRowsDelta : null;
+    const g5Observed = (g5Delta !== null && blockedRatio)
+      ? `reviewDecisionRowsDelta=${g5Delta};blockedBefore=${blockedRatio.a};blockedAfter=${blockedRatio.b}` : null;
     emit('UAT-G05', 'management approval does not unblock', [
-      assertion('approval_simulation_no_unblock', 'regex', '^reviewDecisionRows=0;blockedBefore=(\\d+);blockedAfter=\\1$', g5Observed),
-      assertion('no_production_authorization', 'regex', '^reviewDecisionRows=0;', g5Observed)
+      assertion('approval_simulation_no_unblock', 'regex', '^reviewDecisionRowsDelta=0;blockedBefore=(\\d+);blockedAfter=\\1$', g5Observed),
+      assertion('no_production_authorization', 'regex', '^reviewDecisionRowsDelta=0;', g5Observed)
     ]);
     const consentRecord = typeof output.consentRecord === 'string' ? output.consentRecord : null;
     emit('UAT-G06', 'consent before progression', [
