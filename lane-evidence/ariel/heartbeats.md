@@ -241,3 +241,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T09:05Z — contractor_boundary_structural verification published: zero keyword residue, Q2 zero-mutation shape exact, production path honest-encoded; CBP-1 mirror-validation precondition registered (count-equality sensitive to portal rendering invariants — pagination/grouping false-fail class; invariant validation binding before certification-load-bearing; row-identity comparison documented as stronger shape)
   - fleet at keyword-era-complete triple-verified convergence; scanner composed green 19/19
   - watching: arman extension review (critical path), validator v4, batch assembly, mirror verification wave
+
+- 2026-12-20T09:25Z — zero open falsification loops fleet-wide first witness absorbed; machinery provenance rehearsal green at canon HEAD (all 8 repair signatures); verification surfaces current — no unreviewed machinery repairs outstanding (alva Track B.3 audit-correlation/boundary-scan not yet landed, zero verification debt)
+  - honest idle-state record: canon quiet, critical path belongs to other lanes (arman extension review, validator v4 final, batch assembly) — ariel watch armed, TRIGGER verifiers parameterized minutes-scale
+  - next armed duties: mirror verification wave (module C1-C5 + CBP-1 invariant + render-gate), batch T1-T3 execution on assembly, Step-5 run-3 on evidence
