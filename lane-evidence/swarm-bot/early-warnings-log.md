@@ -29,3 +29,20 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T02:53:23.641Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-20T03:04:09.311Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-20T02:42:29.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-20T02:42:29.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-20T02:42:26.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-20T02:42:31.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T03:11:16.877Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-20T02:49:34.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `pluto` entered idle (was active), age 26m, last activity 2026-12-20T02:44:19.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
