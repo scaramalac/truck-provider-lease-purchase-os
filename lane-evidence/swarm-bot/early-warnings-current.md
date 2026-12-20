@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-20T01:03:22.433Z)
+# SWARM BOT early warnings — current (2026-12-20T01:08:41.247Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T00:41:02.000Z |
-| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-20T00:41:54.000Z |
-| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-20T00:42:49.000Z |
-| critical | noe | dead | 6h 41m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 4h 6m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T00:40:27.000Z |
-| critical | transport-primary | dead | 16h 23m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| critical | noe | dead | 6h 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-20T00:48:10.000Z |
+| critical | pluto | dead | 4h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T00:47:39.000Z |
+| critical | transport-primary | dead | 16h 29m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 7c6070a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-008 functional testing evidence
