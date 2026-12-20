@@ -1177,3 +1177,14 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T16:32:37.359Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-20T16:09:39.000Z; assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-20T16:10:08.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-20T16:10:25.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-20T16:11:40.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-20T16:09:46.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 23m, last activity 2026-12-20T16:09:24.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-20T16:09:48.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
