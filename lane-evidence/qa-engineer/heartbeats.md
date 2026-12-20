@@ -546,3 +546,7 @@ Heavy validation executing at exact commit; coordinator host environment-blocked
 ## 2026-12-20T15:32:00Z — liveness: second escape unified — coverage-gap root; validation in progress
 
 Second escape caught and unified: both batch escapes share CI-coverage-gap structural root; ratchet reanchor byte-verified zero-product-diff; pin candidate pre-verified (ancestry green, transitivity byte-exact). Heavy validation in progress at 9f9123dc. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T15:55:00Z — liveness: third floor repair — validation discriminating pre-pin
+
+Third escape caught and repaired (fixture incoherence, coverage-gap doctrine third-instance confirmation, darkness-duration quantitative doctrine). Heavy validation is discriminating pre-pin — catching real defects is the anti-theater evidence the run exists to produce. Zero QA-action items. Reduced-cadence witness per burn directive.
