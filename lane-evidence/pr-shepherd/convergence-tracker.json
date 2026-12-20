@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T01:21:21Z",
+  "generatedAt": "2026-12-20T01:45:18Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "220705bf51e3c73d01b437461f9cc07bcf7ae448",
+    "originIntegration": "81bbb4d783a430ab7eb98a9722aba6b0862bc4df",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-20T01:21:21Z",
+      "generatedAt": "2026-12-20T01:45:18Z",
       "allNineObservedOpen": true,
       "states": {
         "136": "OPEN",
+        "132": "OPEN",
+        "114": "OPEN",
         "77": "OPEN",
         "72": "OPEN",
         "105": "OPEN",
-        "132": "OPEN",
-        "114": "OPEN",
         "42": "OPEN",
-        "55": "OPEN",
-        "44": "OPEN"
+        "44": "OPEN",
+        "55": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "v1.12 provenance completion: FULL POSITIVE CONTROL GREEN end-to-end — 6/6 members atomically published in complete mirror, terminal cascade conforming. Ariel pin-coherence finding (table/array stale, fail-closed direction) caught+fixed same-cycle (v1.12-D3, pins to b52e71ab); alva final pin canon-exact, Step-5 surface final form. Packaging in terminal cascade. Close gate remains PREPARED_NOT_AUTHORIZED."
+      "note": "v1.11+v1.12 RATIFIED consolidated (b31cd090) — arman NO-DEFECT PASS terminal byte-chain conform, member production authorized at b52e71ab, full remaining packaging sequence open, Step-5 imminent. CTO packaging-language precision directive (246a6289): mirror-vs-binding completion compression corrected class-wide — success-pressure terminal hazard named even at the brink of completion. Close gate remains PREPARED_NOT_AUTHORIZED."
     }
   },
   "humanApprovalMergeCheck": {
