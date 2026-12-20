@@ -38,6 +38,14 @@ out.subjectConsentCleanAtSelection = consentCount(subject.id) === 0;
 const nameRow = sysq(`select legal_name from contractors where id='${subject.id}';`)[0] || '';
 subject.legalName = nameRow.trim();
 assertUuid(subject.id, 'subject contractorId');
+// FALS-B1 repair: approval-row measurement is delta-form, never absolute — the organization
+// is persistent across runs in the mirror, so an absolute-zero count false-fails correct
+// product behavior permanently after any row is ever written by any run. Measurement intent
+// is run-local: rows added during THIS run's generation/regeneration/decision activity must
+// be zero. Baseline captured here — BEFORE any of this run's generation activity — derived
+// from the subject contractor's organization so the window covers initial generation too.
+const subjectOrgId = (sysq(`select organization_id::text from contractors where id=${sqlLiteral(subject.id)};`)[0] || '').trim();
+const approvalRowsBaseline = parseInt(sysq(`select count(*) from legal_document_approvals where organization_id=${sqlLiteral(subjectOrgId)};`)[0] || '0', 10);
 out.subject = { contractorId: subject.id, email: subject.email, legalName: subject.legalName, selectionBasis: out.subjectSelectionBasis };
 console.log('subject contractor:', subject.legalName, subject.id);
 
@@ -145,7 +153,10 @@ out.g04.regenerationIdempotent = countAfter === countBefore;
 out.g04.regenerationCounts = { before: countBefore, after: countAfter };
 out.g04.regenerationResponseExcerpt = (await page.innerText('body')).slice(0, 400);
 out.g05 = {};
-out.g05.reviewDecisionRows = sysq(`select count(*) from legal_document_approvals where organization_id=${sqlLiteral((sysq('select organization_id::text from legal_workflow_instances where id=' + sqlLiteral(out.workflowId) + ' limit 1;')[0] || '').trim())};`)[0] || '0';
+out.g05.reviewDecisionRowsBaseline = approvalRowsBaseline;
+out.g05.orgConsistency = out.orgId === subjectOrgId ? 'workflow-org-matches-subject-org' : 'MISMATCH-window-invalid';
+out.g05.reviewDecisionRowsAfter = parseInt(sysq(`select count(*) from legal_document_approvals where organization_id=${sqlLiteral(subjectOrgId)};`)[0] || '0', 10);
+out.g05.reviewDecisionRowsDelta = out.g05.reviewDecisionRowsAfter - approvalRowsBaseline;
 out.g05.blockedAfterGeneration = sysq(`select count(*), count(*) filter (where execution_blocked) from legal_required_document_instances where workflow_instance_id=${sqlLiteral(out.workflowId)};`)[0];
 out.g05.blockersIntactPostGeneration = out.g04.blockedAtGeneration === out.g05.blockedAfterGeneration;
 writeResult(run, { ...out, partial: true }, 'partial');
