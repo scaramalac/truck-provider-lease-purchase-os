@@ -286,3 +286,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T13:58Z — scanner typecheck escape independently machine-confirmed: exact TS2345/TS2532 reproduced with exact extracted pattern + exact project strict flags; batch-introduced in UH-006 block, runtime-sound but validate-blocking
   - HONEST SELF-ACCOUNTING: escape passed all three reviews + execution chain — none compiled anything; procedure upgrade adopted: typecheck-floor element joins assembled-bytes review for TS-carrying machinery (execution-green and compile-green are distinct floors, never substituting)
   - positive structural reading: pin-gate ordering caught it pre-pin, hours not days — doctrine worked because gate ordering held
+
+- 2026-12-20T14:40Z — validator-v4 cross-review CONFORM published: key migration byte-exact vs verified atlas index, per-class logic adversarially probed clean (no vacuous-pass path), scanner escape repair verified compile+runtime green
+  - 3 local test failures ROOT-CAUSED machine-exact: autocrlf provenance-hash contamination (artifact embeds blob-sha cef6bc66, working-tree derives 6a159880 — 310 CR bytes) — FOURTH surface of CR hazard family; environment-induced not implementation defect; CI unaffected
+  - pin-gate step-2 GREEN from ariel's seat — three independent lanes orthogonal depths

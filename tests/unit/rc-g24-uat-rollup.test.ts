@@ -150,7 +150,7 @@ function scriptRecordFixture(
 ): Record<string, unknown> {
   const requiredKeys = family === 'global'
     ? (GLOBAL_REQUIRED_ASSERTION_KEYS[scriptId] ?? ['generic_assertion'])
-    : ['checklist_documents_exact', 'blocking_state_matches', 'probe_surface_blocked', 'contractor_boundary', 'evidence_artifact_present'];
+    : ['checklist_documents_exact', 'blocking_state_matches', 'probe_surface_capture_complete', 'surface_read_access_operational', 'contractor_boundary_structural', 'evidence_artifact_present'];
   return {
     scriptId,
     family,
@@ -250,20 +250,35 @@ function buildValidFixture(): FixturePackage {
   // loaded from the committed deterministic artifact, never hand-maintained.
   const applicabilityArtifact = JSON.parse(
     readFileSync(path.join(__dirname, '..', 'fixtures', 'certification', 'g14-applicability.json'), 'utf8')
-  ) as { g14ApplicableScriptIds: string[] };
+  ) as { g14ApplicableScriptIds: string[]; perEgMapping: { id: string; g14Classes: string[] }[] };
   const g14Applicable = new Set(applicabilityArtifact.g14ApplicableScriptIds);
+  const G14_FRAGMENTS: Record<string, string> = {
+    equipment_assignment_activation: 'equipment-assignment-activation',
+    contractor_activation: 'contractor-activation',
+    contract_execution: 'contract-execution',
+    settlement_posting: 'settlement-posting-block',
+    settlement_deduction: 'negative-settlement-deduction',
+    ancillary_authorization: 'ancillary-charge-authorization',
+    title_transfer: 'title-transfer-event'
+  };
+  const classesByScript = new Map(applicabilityArtifact.perEgMapping.map((entry) => [entry.id, entry.g14Classes]));
   const scriptRecords = EXPECTED_SCRIPT_IDS.map((scriptId) => {
     const family = scriptId.startsWith('UAT-') ? 'global' as const : 'execution_gate' as const;
     const record = scriptRecordFixture(scriptId, family, scriptEvidenceRef);
     if (family === 'execution_gate' && g14Applicable.has(scriptId)) {
-      (record.assertions as Array<Record<string, unknown>>).push({
-        key: 'g14_cross_reference',
-        comparator: 'contains',
-        expected: 'UAT-G14',
-        observed: `cross-references UAT-G14 consequential mutation probe for ${scriptId}`,
-        pass: true,
-        evidenceRef: null
-      });
+      const classes = classesByScript.get(scriptId) ?? [];
+      for (const cls of classes) {
+        const fragment = G14_FRAGMENTS[cls];
+        if (!fragment) continue;
+        (record.assertions as Array<Record<string, unknown>>).push({
+          key: 'g14_cross_reference',
+          comparator: 'regex',
+          expected: '^G14-P\\d+-\\S+\\|rejected=true\\|exactError=true\\|absenceProof=true\\|absentGateControl=true\\|errorClass=ERROR:',
+          observed: `G14-P1-${fragment}|rejected=true|exactError=true|absenceProof=true|absentGateControl=true|errorClass=ERROR: synthetic probe failure`,
+          pass: true,
+          evidenceRef: null
+        });
+      }
     }
     return record;
   });
@@ -1114,12 +1129,65 @@ describe('rc-g24 rollup validation — artifact integrity', () => {
         (assertion) => assertion.key !== 'g14_cross_reference'
       );
     });
-    const result = validate(stripped, { g14ApplicableScriptIds: applicable });
+    const expectedClasses = new Map<string, readonly string[]>([['EG-01', ['contract_execution', 'equipment_assignment_activation']]]);
+    const result = validate(stripped, { g14ApplicableScriptIds: applicable, g14ExpectedClassesByScriptId: expectedClasses });
     expect(result.verdict).toBe('fail');
     expect(result.findings.some((finding) => finding.detail.includes('g14_cross_reference'))).toBe(true);
 
-    // the unmodified fixture carries the cross-reference and passes
-    expect(validate(fixture, { g14ApplicableScriptIds: applicable }).verdict).toBe('pass');
+    // applicability injected without class expectations fails closed —
+    // key-presence alone can never satisfy the cross-reference requirement
+    expect(validate(fixture, { g14ApplicableScriptIds: applicable }).verdict).toBe('fail');
+
+    // the unmodified fixture carries per-class cross-references and passes
+    // when both applicability and class expectations are injected
+    expect(validate(fixture, { g14ApplicableScriptIds: applicable, g14ExpectedClassesByScriptId: expectedClasses }).verdict).toBe('pass');
+  });
+
+  it('validator-v4 per-class verification discriminates partial coverage, duplication, and extraneous probes', () => {
+    const fixture = buildValidFixture();
+    const applicable = new Set(['EG-01']);
+    const expectedClasses = new Map<string, readonly string[]>([['EG-01', ['contract_execution', 'equipment_assignment_activation']]]);
+
+    // partial coverage: only one of the two applicable classes cross-referenced
+    const partial = mutate(fixture, (rollup) => {
+      const records = rollup.scriptRecords as Array<Record<string, unknown>>;
+      const target = records.find((record) => record.scriptId === 'EG-01')!;
+      const assertions = target.assertions as Array<Record<string, unknown>>;
+      const crossRefs = assertions.filter((a) => a.key === 'g14_cross_reference');
+      target.assertions = assertions.filter((a) => a !== crossRefs[0]);
+    });
+    const partialResult = validate(partial, { g14ApplicableScriptIds: applicable, g14ExpectedClassesByScriptId: expectedClasses });
+    expect(partialResult.verdict).toBe('fail');
+    expect(partialResult.findings.some((finding) => finding.detail.includes('per-class evidence incomplete') || finding.detail.includes('per-class totality'))).toBe(true);
+
+    // duplication: same fragment covered twice inflates evidence shape
+    const duplicated = mutate(fixture, (rollup) => {
+      const records = rollup.scriptRecords as Array<Record<string, unknown>>;
+      const target = records.find((record) => record.scriptId === 'EG-01')!;
+      const assertions = target.assertions as Array<Record<string, unknown>>;
+      const first = assertions.find((a) => a.key === 'g14_cross_reference');
+      assertions.push({ ...first });
+    });
+    const dupResult = validate(duplicated, { g14ApplicableScriptIds: applicable, g14ExpectedClassesByScriptId: expectedClasses });
+    expect(dupResult.verdict).toBe('fail');
+    expect(dupResult.findings.some((finding) => finding.detail.includes('duplication') || finding.detail.includes('per-class totality'))).toBe(true);
+
+    // extraneous: a cross-reference covering no applicable canon class is substituted evidence
+    const extraneous = mutate(fixture, (rollup) => {
+      const records = rollup.scriptRecords as Array<Record<string, unknown>>;
+      const target = records.find((record) => record.scriptId === 'EG-01')!;
+      (target.assertions as Array<Record<string, unknown>>).push({
+        key: 'g14_cross_reference',
+        comparator: 'regex',
+        expected: '^G14-P\\d+-\\S+\\|rejected=true',
+        observed: 'G14-P9-title-transfer-event|rejected=true|exactError=true|absenceProof=true|absentGateControl=true|errorClass=ERROR: x',
+        pass: true,
+        evidenceRef: null
+      });
+    });
+    const extResult = validate(extraneous, { g14ApplicableScriptIds: applicable, g14ExpectedClassesByScriptId: expectedClasses });
+    expect(extResult.verdict).toBe('fail');
+    expect(extResult.findings.some((finding) => finding.detail.includes('no applicable canon class') || finding.detail.includes('per-class totality'))).toBe(true);
   });
 });
 

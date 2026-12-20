@@ -72,7 +72,7 @@ function parseArgs(argv: string[]): Args {
 // from the canonical eg-meta bytes and the effect-class canon, and requires
 // byte-exact equality with the committed artifact. Absent, malformed, stale,
 // hash-mismatched, or inconsistent input refuses validation entirely.
-function loadG14Applicability(args: Args): Set<string> {
+function loadG14Applicability(args: Args): { applicable: Set<string>; expectedClasses: Map<string, readonly string[]> } {
   const fail = (reason: string): never => {
     console.error(`g14 applicability input refuses validation: ${reason}`);
     process.exit(2);
@@ -102,7 +102,14 @@ function loadG14Applicability(args: Args): Set<string> {
     fail('applicability artifact is not byte-exact with a fresh derivation from the canonical eg-meta/canon bytes — stale, drifted, or substituted input');
   }
   const ids = (rederived.g14ApplicableScriptIds as string[] | undefined) ?? [];
-  return new Set(ids);
+  const expectedClasses = new Map<string, readonly string[]>();
+  const perEg = (rederived.perEgMapping as { id?: unknown; g14Classes?: unknown }[] | undefined) ?? [];
+  for (const entry of perEg) {
+    if (typeof entry.id === 'string' && Array.isArray(entry.g14Classes)) {
+      expectedClasses.set(entry.id, entry.g14Classes.filter((c): c is string => typeof c === 'string'));
+    }
+  }
+  return { applicable: new Set(ids), expectedClasses };
 }
 
 function sha256File(filePath: string): string {
@@ -144,9 +151,10 @@ function main(): void {
     process.exit(2);
   }
 
-  const g14ApplicableScriptIds = loadG14Applicability(args);
+  const g14Applicability = loadG14Applicability(args);
+  const g14ApplicableScriptIds = g14Applicability.applicable;
   const probe = filesystemProbe(args.packageDir);
-  const result = validateRcG24Rollup(rollup, probe, { expectedBranch: args.expectedBranch, g14ApplicableScriptIds });
+  const result = validateRcG24Rollup(rollup, probe, { expectedBranch: args.expectedBranch, g14ApplicableScriptIds, g14ExpectedClassesByScriptId: g14Applicability.expectedClasses });
 
   // Validator self-provenance: implementation file hashes pinned in the
   // validation artifact so the validating code itself is hash-bound.
