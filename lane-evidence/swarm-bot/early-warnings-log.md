@@ -4630,3 +4630,7 @@
 
 ## 2026-12-20T02:21:38.876Z
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T02:26:57.663Z
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-20T02:06:50.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-20T02:06:31.000Z; assignment: unknown

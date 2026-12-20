@@ -1,12 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-20T02:21:38.876Z)
+# SWARM BOT early warnings — current (2026-12-20T02:26:57.663Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 8h | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 5h 24m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| critical | transport-primary | dead | 17h 42m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-20T02:06:50.000Z |
+| critical | noe | dead | 8h 5m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-20T02:06:31.000Z |
+| critical | pluto | dead | 5h 30m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| critical | transport-primary | dead | 17h 47m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** b09bf8c landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(ci-doctor) + scanner: run-2 ci-gate exact-object exception per standing pre-adjudication
