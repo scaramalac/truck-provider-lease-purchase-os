@@ -821,3 +821,9 @@
 - WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-20T12:35:34.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-20T13:01:12.928Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-20T12:39:30.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-20T12:39:55.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-20T12:40:32.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
