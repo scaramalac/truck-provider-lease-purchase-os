@@ -152,6 +152,26 @@ function main() {
   fs.mkdirSync(args.outDir, { recursive: true });
   const staging = path.join(args.outDir, `.staging-${crypto.randomUUID()}`);
   fs.mkdirSync(staging, { recursive: true });
+  // subject-distinctness verification (atlas selection-policy ruling (c) 2026-12-20):
+  // the three chain modes share the arrangement database; cross-mode subject collision
+  // means consent contamination propagates silently. emergent exclusion under serial
+  // doctrine is correct-by-construction — this check converts the emergent property
+  // into a machine-verified one, fail-closed at emission rather than post-hoc.
+  {
+    const chainSubjects = {};
+    for (const mode of ['chain-fresh-complete', 'chain-fresh-decline', 'chain-fresh-suspend-then-consent']) {
+      const output = JSON.parse(fs.readFileSync(selected[mode], 'utf8'));
+      const id = output && output.subject && output.subject.contractorId;
+      if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/i.test(id)) {
+        refuse(`chain mode '${mode}' output lacks a machine-readable subject.contractorId — distinctness cannot be verified; emission fails closed`);
+      }
+      chainSubjects[mode] = id.toLowerCase();
+    }
+    const ids = Object.values(chainSubjects);
+    if (new Set(ids).size !== ids.length) {
+      refuse(`chain-mode subject collision across shared arrangement: ${JSON.stringify(chainSubjects)} — consent contamination propagates across modes; the arrangement is invalid for certification, never annotate past it`);
+    }
+  }
   const jobs = [
     ['chain-fresh-complete', []],
     ['chain-fresh-decline', []],
