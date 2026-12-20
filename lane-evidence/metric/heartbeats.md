@@ -141,3 +141,4 @@
 - 01:51Z run-2 packaging COMPLETE in production — validator fail 56 findings escalated; CTO commissioned measurement-before-attribution disposition, two-horn doctrine pre-positioned. No metric routing. Lane idle-correct.
 - 02:14Z attribution measurement progressing — two-horn census 52/4, 11/13 Class-D mechanisms exact, validator fail-56 zero-waivable honest-negative terminal artifact. No metric routing. Lane idle-correct.
 - 02:41Z attribution executing — step-5 85/85, scanner fully green both classes exercised live, post-cert fronts opening (jurisdiction-migration read-only commission). No metric routing. Lane idle-correct.
+- 03:04Z RUN-2 ATTRIBUTION FINAL — 56→13→1: ONE honest product defect isolated, G14 vacuity byte-confirmed instrument defect, run-3 commissioned (repair+repin+run3 at owner gate). Instrument vindicated end-to-end. No metric routing. Lane idle-correct.
