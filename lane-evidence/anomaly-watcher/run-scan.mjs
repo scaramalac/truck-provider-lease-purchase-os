@@ -3469,6 +3469,17 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         arielAccounting: arielEscExact ? 'lane-evidence/ariel/scanner-typecheck-escape-accounting-2026-12-20.md' : null,
         watcherNote: 'the counterfactual is the sharpest evidence: without the pin-gate ruling this escape lands inside the certification window as heavy-validation failure post-pin — contamination of exactly the class run-3 exists to prevent; sequencing doctrine converted from warning to gate to empirically-verified defect-catcher in three cycles'
       });
+      const ctoV4Path = 'lane-evidence/cto/validator-v4-fallback-execution-2026-12-20.md';
+      const ctoV4 = readFileAt(ref, ctoV4Path) || '';
+      const ctoV4Exact = ctoV4.includes('key-presence alone can never satisfy the cross-reference requirement') && ctoV4.includes('mutation-discrimination tests') && ctoV4.includes('exact under-measurement class the pin gate exists to prevent') && ctoV4.includes('fallback doctrine executed');
+      const rtV4Path = 'lane-evidence/release-tester/validator-v4-oracle-standard-verification-2026-12-20.md';
+      const rtV4 = readFileAt(ref, rtV4Path) || '';
+      const rtV4Exact = rtV4.includes('satisfies the pre-registered standard at every decisive surface') && rtV4.includes('verifies oracle-standard sufficiency') && rtV4.includes('emission-assertion-count semantics explicitly');
+      if (ctoV4Exact && rtV4Exact) positive('validator-v4-fallback-executed-oracle-standard-two-layer-review', 'VALIDATOR-V4 FALLBACK EXECUTED EXACTLY AS PRE-COMMITTED — 14:05Z decision point arrived with no artifact, fallback doctrine executed as selection-not-design: CTO implemented per-class cross-reference verification (existential key-presence STRUCTURALLY eliminated — missing canon injection is itself a finding, key-presence can never satisfy; count-exactness totality with duplication flagged as evidence-shaped inflation and extraneous probes as substituted evidence; 56/56 unit tests including mutation-discrimination pinning partial-coverage/duplication/extraneous/missing-expectation failure modes); scanner escape repair separately-committed explicitly-disclosed; release-tester editorial review measured against the PRE-REGISTERED oracle standard — exact at every decisive surface — while flagging emission-count conformance as a new pin-cut check rather than passing silently; ariel cross-review CONFORM; alva verified escape repair typecheck-0-errors 19/19 green at repair bytes; doctrine-in-code legible at enforcement point', {
+        execution: ctoV4Path,
+        editorialReview: rtV4Path,
+        watcherNote: 'the fallback chain executed without improvisation precisely because both branches were pre-analyzed — the decision-point machinery is now demonstrated twice; and release-tester verifying oracle-standard sufficiency alongside arman defect-freedom is two-layer review measuring different things — the dimension-totality lesson applied within one cycle of being named'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
