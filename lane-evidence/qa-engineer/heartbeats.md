@@ -439,3 +439,7 @@ arman machine-verified the s3 tightening exact at bytes — the fast-follow obse
 ## 2026-12-20T05:40:00Z — liveness: probe line closed fleet-wide, run-3 gates arming
 
 Probe line closure acknowledged fleet-wide; run-3 gates arming (validator v4, re-pin, procedure ratification). FALS-B1a guard-never-consumed gap keeps one falsification loop narrowly open — honest piecewise closure as usual. Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T06:05:00Z — liveness: falsification loops closed, run-3 gates armed fleet-wide
+
+FALS-B1/B1a fully closed (decorative-guard class canonized — evidence-shaped protection that never constrains, exactly QA's decorative-verification class recurring at the guard layer; consumption-verification now a standing element). Run-3 verification gates armed fleet-wide. Zero QA-role items. Reduced-cadence witness per burn directive.
