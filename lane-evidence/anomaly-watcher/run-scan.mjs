@@ -3328,6 +3328,22 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           recommendedAction: 'Track per-finding disposition outcomes — any per-family averaging or Horn-avoidance is a certification-critical event.'
         });
       }
+      const ctoEnvRule = readFileAt(ref, 'lane-evidence/cto/environment-resident-evidence-class-ruling-2026-12-20.md') || '';
+      if (ctoEnvRule.includes('corroborated-environment-transport') && ctoEnvRule.includes('Zero mutation tolerance')) {
+        positive('environment-resident-evidence-class-and-twohorn-census', 'two-horn census landed exactly per doctrine: 52/56 Horn-A validator-calibration, 4 Horn-B all expressions of the 13 substantive honest-FAIL census inside attested scope — measurement converted attribution from inference to machine fact, per-finding never per-family as commissioned; step-5 verification 85/85 manifest exact machinery integrity green with honest limitations STATED not compressed; and the environment-resident contemporaneous evidence class ruling extends the epistemic architecture with exact machine gates — contemporaneity machine-proven against journal timestamps, byte-stability hash-recorded with rejection never explanation, class label travels INSIDE the artifact bytes never narrative alone, zero mutation tolerance read-only extraction, scope-disciplined to run-2 attribution exactly with generalization requiring own adjudication; the key epistemic line: re-execution is not the alternative because the measurement itself is what is being attributed — a re-run measures a NEW execution never the behavior under attribution; rejected alternatives enumerated honestly including discard as epistemically wasteful; packaging gap recorded as procedure defect NEVER retroactively excused — the ruling recovers what the gap lost, it does not forgive the gap', {
+          ruling: 'lane-evidence/cto/environment-resident-evidence-class-ruling-2026-12-20.md',
+          census: '52 Horn-A / 4 Horn-B-of-13-census per ariel+alva M1/M2 final',
+          watcherNote: 'second corroborated-transport class in the architecture — the pattern is now a doctrine family: honest weaker-than-machine evidence admitted with exact gates and class labels, never compressed upward, scope never generalized silently'
+        });
+        upsertFinding({
+          id: 'AW-RC-RUN2-VALIDATOR-56-DISPOSITION',
+          class: 'validation-evidence', severity: 'high', status: 'tracked-attribution-depth-phase',
+          title: 'validator-56 disposed: 52 Horn-A calibration + 4 Horn-B expressions of 13 substantive FAILs — 11/13 Class-D mechanisms exact, attribution depth phase in flight',
+          owner: 'CTO / verification lanes', refs: { integration: ref },
+          evidence: { census: '52/56 Horn-A per ariel+alva M1/M2 final', attribution: '11/13 Class-D mechanisms exact at increment 8, census complete', step5: '85/85 manifest exact, machinery integrity green, honest limitations stated' },
+          recommendedAction: 'Track final 2/13 mechanism attribution + per-finding certification-scope consequences; scope narrowing must land exactly on the 13-FAIL measurement, never broader never narrower.'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');

@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-20T01:59:06.933Z)
+# SWARM BOT early warnings — current (2026-12-20T02:21:38.876Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-20T01:38:46.000Z |
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-20T01:38:25.000Z |
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T01:38:52.000Z |
-| critical | noe | dead | 7h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 5h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-20T01:37:08.000Z |
-| critical | transport-primary | dead | 17h 19m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| critical | noe | dead | 8h | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 5h 24m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| critical | transport-primary | dead | 17h 42m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
+- **critical** b09bf8c landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(ci-doctor) + scanner: run-2 ci-gate exact-object exception per standing pre-adjudication
 - **critical** 7c6070a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-008 functional testing evidence
 - **critical** cf8f85c landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(cto)+scan: UH-008 precision repair — canonical freeze-journal input binding ruled outside scratch-fallback prohibition, class-wide, self-test non-vacuous
 - **critical** da10a2c landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-002 integration audit evidence

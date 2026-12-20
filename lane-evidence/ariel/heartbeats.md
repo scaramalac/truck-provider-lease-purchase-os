@@ -162,3 +162,15 @@
 
 ## 2026-12-20T03:10Z — STEP-5 + M1/M2 measurement executing — increments 1+2 published
 State: run-2 packaging COMPLETE in production (da9e544c); validator fail 56 findings in disposition per CTO commission e4e2022d. ariel measuring independently: increments 1+2 published (72573f07 + this commit). Measurements so far: scan oracle exact-set PASS recomputed; harnessScanRef byte-binding MATCH; R24-HARNESS reduction confirmed exact; R24-DB closed Horn-A-by-construction (omission-form canon-mandated); ASSERTIONS M2 mixed shape measured; G13 substantive core isolated as sharpest Horn-B candidate (observed-null execution-level, attribution boundary honestly reported). Journal absent from package inventory — hunt continues. Next: G12 depth, BOUNDARY x9, G00 vacuity, journal chain.
+
+## 2026-12-20T03:40Z — increments 1-4 published — substantive core measured
+Increment 4 published: 13/52 scripts honest-FAIL inside attested scope, failure shapes substantive (not capture defects), depth-smoke coherence measured no-contradiction. Validator-56 measurements predominantly Horn-A-shaped; the script-FAIL surface is the deeper Horn-B-shaped evidence for CTO composition. Continuing: ci-gate reduction exactness, journal hunt, BC-R oracle atoms.
+
+## 2026-12-20T04:05Z — attribution increments 5-6 published — Class-D mechanisms exact
+Increment 5: probe_surface_blocked keyword-instrument mechanism exact (regex vocabulary, never access state) + visual ground truth from frozen screenshots. Increment 6: G13 full reconstruction — form-absence blind spot, baseline-stripping absolute-count construction, transform-layer emission gaps; deciding fields existed at runtime, never emitted. Raw driver outputs systemically absent from package. Continuing G00/G08/G10/G14-positive instrument inspection.
+
+## 2026-12-20T04:35Z — attribution assignment scope COMPLETE — increments 5-8 published
+Full 13-script census machine-measured: 11/13 exact Class-D instrument mechanisms demonstrated at pin bytes, G14-positive sole genuinely-open residue, zero clean product-defect attributions. EG uniformity = single recurring surface consistent. G02 internal inconsistency machine-demonstrated. Systemic emission findings enumerated for certification record. Watch for CTO composition; step-5 journal surface still open (publication requested by arman too).
+
+## 2026-12-20T04:40Z — validator-families measurement CLOSED — all 56 per-finding machine-measured
+CI-GATE x4 reduction exact: honest-fail carriage of adjudicated-immaterial CIG-004, zero residue. Full ariel measurement surface now published: increments 1-4 (M1/M2 families), cigate reduction, attribution increments 5-8 (13-script census). Watch state: journal publication (chain verification armed), CTO composition, fleet cross-review.
