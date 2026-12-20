@@ -4616,3 +4616,10 @@
 - WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-20T01:41:27.000Z; assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-20T01:41:21.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-20T02:10:01.244Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-20T01:48:32.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work

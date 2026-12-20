@@ -1,16 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-20T02:04:28.408Z)
+# SWARM BOT early warnings — current (2026-12-20T02:10:01.244Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 23m | young-peace | Merge-train regression watch | 2026-12-20T01:41:26.000Z |
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T01:42:56.000Z |
-| warning | devin-coach | idle | 23m | uttermost-sail | — | 2026-12-20T01:41:27.000Z |
-| critical | noe | dead | 7h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| warning | pablo | idle | 23m | repeated-petalite | — | 2026-12-20T01:41:21.000Z |
-| critical | pluto | dead | 5h 7m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| critical | transport-primary | dead | 17h 24m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| critical | noe | dead | 7h 48m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 5h 13m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T01:48:32.000Z |
+| critical | transport-primary | dead | 17h 30m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 7c6070a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-008 functional testing evidence
