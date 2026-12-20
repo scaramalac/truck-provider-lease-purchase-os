@@ -4410,3 +4410,12 @@
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-19T23:39:51.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-19T23:39:57.000Z; assignment: V5 conformance review
+
+## 2026-12-20T00:05:53.794Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-19T23:44:20.000Z; assignment: Merge-train regression watch
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-19T23:44:26.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-19T23:44:18.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-19T23:45:03.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-19T23:45:41.000Z; assignment: Traceability union repair plus architecture current-state documentation
