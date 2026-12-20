@@ -186,3 +186,4 @@
 - 19:49Z G12 Path A product repair LANDED — re-pin path ahead; extraction scan repair verified non-vacuous. No metric routing. Lane idle-correct.
 - 20:11Z Path A quadruple-verified, re-pin STAGED — repair over relaxation doctrine encoded. No metric routing. Lane idle-correct.
 - 20:35Z re-pin staged holding — Path A perf audit neutral, fifth vacuity layer positive. No metric routing. Lane idle-correct.
+- 20:57Z ESN-1 vacuity asymmetry caught pre-binding, guard LANDED — re-pin holding with latin1-fallback finding registered. No metric routing. Lane idle-correct.
