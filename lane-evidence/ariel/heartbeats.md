@@ -196,3 +196,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
   - CROSS-REVIEWS LANDED: atlas G13 baseline transform NO-DEFECT PASS — 4/4 controls independently re-executed exact incl. contaminated-baseline discriminating case + fail-closed canon dependency verified adversarially; Track-A repair review published — 7 verified-sound surfaces + TAR-1 coverage gap finding (management completion path carries identical unrepaired escape mechanism, CTO adjudication requested); ARIA supplement verified — diff isolation exact, describedby referential integrity sound
   - arman convergence on psqlProbe stdin repair (both lanes CONFORM independently)
   - watching: arman aggregation of Track-A review, atlas integration of eg-capture module, release-tester validator v4, owner path ratification
+
+- 2026-12-20T04:55Z — TAR-2 sweep verification published: all ariel-enumerated residual sites confirmed converted (cancellation L303 verified byte-exact), sole residual raw parse = exactly the documented recalculate exclusion, throws negative claim machine-verified (authorization/data-integrity only, zero input-validation escapes remain), diff isolation exact
+  - review-loop closure: TAR-1→TAR-2 sequence complete in ~90min — enumeration discipline lesson in permanent record
+  - watching: arman 4-commit extension review, qa probe scope extension to management paths, atlas integration of eg-capture module, release-tester v4
