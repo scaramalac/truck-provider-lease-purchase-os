@@ -646,3 +646,10 @@
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-20T10:53:33.000Z; assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-20T10:54:18.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-20T11:20:48.127Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-20T11:00:42.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
