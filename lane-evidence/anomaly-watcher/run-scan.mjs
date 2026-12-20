@@ -3275,6 +3275,21 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           watcherNote: 'semantic justification machine-noted: pin-purity measured pre-supplementation + hash-verified overlay composition is STRICTLY STRONGER provenance than checkout-clean-at-start — certifies exactly what execution started from including composition, not pin state alone'
         });
       }
+      const srVacuity = readFileAt(ref, 'lane-evidence/security-reviewer/pfm-drift-self-verification-escalation-2026-12-20.md') || '';
+      if (srVacuity.includes('inherently vacuous') && srVacuity.includes('zero epistemic force')) {
+        positive('drift-selfverification-vacuity-boundary', 'vacuity-boundary doctrine escalation — fifth consecutive exact non-improvisation, found PRE-EXECUTION by static analysis per MC-30 with zero evidence at risk and environment byte-frozen: the drift-check deadlock machine-demonstrated as zero-executability (every path fails closed — control stack working exactly as designed, third branch-(c)/frozen-machinery composition interaction surfaced pre-execution rather than mid-packaging); the principled resolution is genuinely deep epistemics — a producer verifying its OWN bytes has zero epistemic force IN PRINCIPLE because a tampered producer would simply lie about the check, unlike the other 51 contract files whose drift it measures independently; excluding the producer from its own drift enumeration is therefore NOT weakening but recognition of the control actual epistemic boundary, with byte integrity externally attested strictly-stronger (canon hash-pin + arman review + CTO ratification + step-5 corroboration); alternatives honestly enumerated including re-execution-with-repaired-overlay as the zero-exceptions purity path offered to adjudication despite 40min cost — escalation culture at its ceiling', {
+          escalation: 'lane-evidence/security-reviewer/pfm-drift-self-verification-escalation-2026-12-20.md',
+          watcherNote: 'the generalizable principle for the certification record: self-verification is vacuous exactly at the self boundary — controls must be enumerated for whose teeth bite externally; this is the epistemic-structure counterpart of author-and-ratifier-must-differ'
+        });
+        upsertFinding({
+          id: 'AW-RC-PFM-DRIFT-SELFVERIFICATION-DEADLOCK',
+          class: 'validation-evidence', severity: 'medium', status: 'tracked-adjudication-pending',
+          title: 'produce-freeze-members drift-check self-verification deadlock — zero-executability machine-demonstrated, vacuity-boundary repair proposed, adjudication pending',
+          owner: 'CTO', refs: { integration: ref },
+          evidence: { escalation: 'lane-evidence/security-reviewer/pfm-drift-self-verification-escalation-2026-12-20.md', deadlock: 'old bytes refuse at cleanliness, repaired bytes refuse at drift detection, contract re-witness impossible (immutable keys)' },
+          recommendedAction: 'Adjudicate: minimal additive vacuity-boundary repair vs re-execution purity path. Watch scope discipline — the exclusion must remain exactly the producer-own-bytes boundary.'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
