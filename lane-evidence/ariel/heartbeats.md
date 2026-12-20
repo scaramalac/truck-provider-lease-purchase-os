@@ -227,3 +227,8 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T07:45Z — HNR-1 closure verified byte-exact (surgical single-line revert, correct renames intact, loop closed in ~20min pre-assembly); cf-probes implementation cross-review CONVERGENT PASS — NIC self-tests independently re-executed 3/3 green, MutationObserver render-gating noted as strictly stronger than ariel polling construction (honest convergence record), CFM-1 marginal precision note filed
   - machinery verification surfaces all current: G13 transform / null-encoding / FALS-B1 chain / HNR-1 / cf-probes — every machinery repair this wave carries ariel independent verification
   - watching: arman 4-commit extension review (critical path), validator v4, batch assembly trigger
+
+- 2026-12-20T08:20Z — D1 adjudication absorbed (disclosure-presence rename, composition-load-bearing rule — verification duty assigned to ariel when rename lands); EG integration Q1/Q2 resolved machine-exact ahead of integration session: banner is tone-compositional span with zero semantic identity (inert-capture shape documented consistent with D1 item 3), data-testid absent product-wide in portal surface — zero-mutation DB-structure path resolved for IW-1
+  - integration design corroborated: coupling inventory complete (4 artifacts exact), visibleInWorkflow exact-identity admissibility concurred, hard-cutover correct
+  - overnight canon absorbed: vacuity spectrum complete, HNR-1 closure converged fleet-wide
+  - watching: atlas integration construction + D1 rename (verification duties armed), arman extension review, validator v4, batch assembly

@@ -459,3 +459,7 @@ Consolidation continues at gate-readiness; EG integration design in pre-bytes. Z
 ## 2026-12-20T07:45:00Z — liveness: HNR-1 regression caught+reverted pre-assembly
 
 HNR-1 honest-naming repair itself introduced a regression (G04 temporal-pair regex over-broad); caught and reverted pre-assembly — adversarial chain operating on the repair wave itself. Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T08:05:00Z — liveness: HNR-1 closed; ariel cf-probes cross-review convergent PASS
+
+HNR-1 loop closed byte-exact with containment machine-verified; vacuity spectrum complete. ariel published independent cross-review of cf-probes.mjs convergent PASS — QA's probe machinery now carries two independent adversarial confirmations (arman review + ariel cross-review). D1 adjudication: banner-pill static disclosure ruled correct product behavior, oracle renamed disclosure-presence. Zero QA-action items. Reduced-cadence witness per burn directive.
