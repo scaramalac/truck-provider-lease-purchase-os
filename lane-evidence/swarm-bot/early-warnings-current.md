@@ -1,15 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T01:37:23.120Z)
+# SWARM BOT early warnings — current (2026-12-20T01:59:06.933Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-20T01:15:35.000Z |
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T01:16:17.000Z |
-| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T01:14:59.000Z |
-| critical | noe | dead | 7h 15m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 4h 40m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
-| critical | transport-primary | dead | 16h 57m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-20T01:38:46.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-20T01:38:25.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T01:38:52.000Z |
+| critical | noe | dead | 7h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 5h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-19T20:56:50.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-20T01:37:08.000Z |
+| critical | transport-primary | dead | 17h 19m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 7c6070a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-008 functional testing evidence

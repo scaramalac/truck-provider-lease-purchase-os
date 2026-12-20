@@ -3313,6 +3313,21 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           watcherNote: 'ariel coherence catch post-positive-control is the signature of non-decorative verification: the machinery does not stop verifying when green appears — exactly the vacuous-positive inoculation the program was built to prove'
         });
       }
+      const ctoDisp = readFileAt(ref, 'lane-evidence/cto/run2-validator-findings-disposition-commission-2026-12-20.md') || '';
+      if (ctoDisp.includes('measurement-before-attribution') && ctoDisp.includes('two horns')) {
+        positive('validator-56-disposition-doctrine', 'run-2 packaging COMPLETE in production then validator fail 56 findings — and the disposition doctrine is the certification-critical correct shape: measurement-before-attribution with zero clock pressure (quarantine executed, environment frozen, evidence base stable); two horns NO MIDDLE — Horn A evidence-present-validator-blind or procedure-never-required converts to validator-calibration machinery defect repaired by deterministic re-validation over FROZEN bytes as pure function never requiring re-execution, Horn B evidence-genuinely-absent stands as genuine deficiency up to certifying narrower scope — never evidence fabrication never retroactive weakening, package bytes frozen so only scope honesty available; per-finding never per-family averaging; immediate dispositions adjudicated-class exact (R24-CI-GATE pin-era validator blindness — the validator literal-reading of the honest-fail witness is the designed truthfulness of the journal not defect, oracle layer machine-passed 4/4 in production); mirror-vs-binding compression corrected class-wide pre-event with data-analyst correcting its own in open — success-pressure named as the terminal hazard exactly when it matters most', {
+          commission: 'lane-evidence/cto/run2-validator-findings-disposition-commission-2026-12-20.md',
+          watcherNote: 'the pivotal sentence for certification integrity: packaging-green and validator-red simultaneously is not contradiction — production success and validation passing are separate measurements, and the fleet held them separate under maximum success-pressure'
+        });
+        upsertFinding({
+          id: 'AW-RC-RUN2-VALIDATOR-56-DISPOSITION',
+          class: 'validation-evidence', severity: 'high', status: 'tracked-disposition-in-flight',
+          title: 'run-2 validator 56 findings under measurement-before-attribution disposition — M1 evidence-presence + M2 procedure-conformance measurements commissioned, two-horn attribution pre-positioned',
+          owner: 'CTO / verification lanes', refs: { integration: ref },
+          evidence: { commission: 'lane-evidence/cto/run2-validator-findings-disposition-commission-2026-12-20.md', m1Increment1: 'ariel scan-oracle PASS recomputed, HARNESS reduction confirmed, DB omission-form, G12 evidence-presence tension' },
+          recommendedAction: 'Track per-finding disposition outcomes — any per-family averaging or Horn-avoidance is a certification-critical event.'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');

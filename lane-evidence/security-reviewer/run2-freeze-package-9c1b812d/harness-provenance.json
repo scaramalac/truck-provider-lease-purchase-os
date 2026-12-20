@@ -1,0 +1,146 @@
+{
+ "schema": "uat-harness-v2-provenance/1",
+ "generatedAt": "2026-12-20T01:47:20.370Z",
+ "checkout": {
+  "sha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "cleanAtStart": true,
+  "cleanAtStartEvidenceForm": "branch-c-pin-purity",
+  "shallowRepository": false,
+  "branch": "HEAD",
+  "dirtyFilesAtMemberProduction": [
+   "M lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs",
+   " M lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs",
+   " M lane-evidence/atlas/uat-execution/harness/harness2.mjs",
+   " M lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs",
+   "?? lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs",
+   "?? lane-evidence/atlas/uat-execution/harness/exec-chain-complete.mjs",
+   "?? lane-evidence/atlas/uat-execution/harness/exec-chain-decline.mjs",
+   "?? lane-evidence/atlas/uat-execution/harness/exec-chain-suspend-then-consent.mjs",
+   "?? lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs",
+   "?? scratch/"
+  ],
+  "autocrlfInput": false,
+  "autocrlfObserved": {
+   "configValue": "input",
+   "scannedTextFiles": 3232,
+   "crContaminatedFiles": [
+    "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+    "docs/rc-g24-rollup-validation.md",
+    "lane-evidence/arsen/rc-g24-rollup-validator-implementation-2026-12-16.md",
+    "lane-evidence/ci-doctor/staging-v2-gatec-canonical-windows-rerun-2026-12-18.json",
+    "lane-evidence/ci-doctor/staging-v2-gatec-canonical-windows-rerun-2026-12-18.md",
+    "lane-evidence/ci-doctor/staging-v2-rt-cure-pack-machine-review-2026-12-18.json",
+    "lane-evidence/ci-doctor/staging-v2-rt-cure-pack-machine-review-2026-12-18.md",
+    "lane-evidence/code-health/migration-eol-v2-review-2026-12-17.md",
+    "lane-evidence/code-health/qa-migration-eol-hardening-review-2026-12-17.md",
+    "lane-evidence/code-health/qa-migration-eol-review-amendment-2026-12-17.md",
+    "lane-evidence/noe/synthetic-email-universal-sweep-v2-2026-12-17.patch",
+    "lib/export-governance.ts",
+    "lib/integrations/eld-gps-reference-mapping.ts",
+    "tests/unit/accounting-journal-export-reconciliation.test.ts",
+    "tests/unit/eld-gps-reconciliation-edge-cases.test.ts",
+    "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+    "tests/unit/settlement-floor-lifecycle-repair-db.test.ts"
+   ]
+  }
+ },
+ "files": {
+  "coreHarness": {
+   "path": "lane-evidence/atlas/uat-execution/harness/harness2.mjs",
+   "sha256": "1140549b07c34a5847991f5de0de1552487264f1cf1f4a541d2c03bb052fde3c"
+  },
+  "drivers": [
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/exec-chain-complete.mjs",
+    "sha256": "0d2a16ed22deac6bf5ef4892f7ec91406686d7e1b1ca3a4642ede8a44c3db07e",
+    "role": "enrollment-lifecycle-driver"
+   },
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/exec-chain-decline.mjs",
+    "sha256": "8e21d13e8817fd26a4d00b8de1b34aeab4ad523f5810bea15bb92b53fc11cf84",
+    "role": "enrollment-lifecycle-driver"
+   },
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/exec-chain-suspend-then-consent.mjs",
+    "sha256": "6f79d647a3c98d6876a4b04b365d2d09dbd55b8ca88614a972df823ae9ad65e5",
+    "role": "enrollment-lifecycle-driver"
+   },
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/exec-eg-all-v2.mjs",
+    "sha256": "3a36f7cfd991361d387b80d725b897a79be76b0e06c598915c4fb5b5a77198c5",
+    "role": "execution-gate-lifecycle-driver"
+   },
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/exec-eg-contractor-probes.mjs",
+    "sha256": "8c127b291c9404797574a0bf065fee8cb71d09cd4369969179ec7d6d4dc543e1",
+    "role": "contractor-boundary-probes"
+   },
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/exec-g00-g03.mjs",
+    "sha256": "5a5e013c4d6cbdadfb9ca248c89ce7294c8a449db2d87ffef311c56345e64280",
+    "role": "database-uat-driver"
+   },
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/exec-g11.mjs",
+    "sha256": "3aca0c98dbb8cf113d635beb3436c3ebfafd064648223a8eb5202a282a60ce20",
+    "role": "database-uat-driver"
+   },
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/exec-g12-v2.mjs",
+    "sha256": "43d39be08d381302caa217ccb4be6b146fc2d51b7ce1a0ef73dc212aee4f9466",
+    "role": "controlled-export-driver"
+   },
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/exec-g14-v2.mjs",
+    "sha256": "cd1685472a188e3f29cbcb31ca4f9085bf30c6b18327283396fb48a33d861d3a",
+    "role": "legal-mutation-gate-probes"
+   }
+  ],
+  "emitters": [
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/emit-freeze-script-evidence.mjs",
+    "sha256": "20545060672d6ae4e46ecb500267c341e2c3499fa9c20b4ebca2a8f245a9ccaa"
+   },
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/emit-script-evidence.mjs",
+    "sha256": "52646db80cde50d574a3b8734c3d2aa4acfa66484338936b2e156067ab0b96b9"
+   }
+  ],
+  "canonInputs": [
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/eg-meta.json",
+    "sha256": "cef6bc660d57fcc42270cd22c966b98464dccd1cfdf1bb51e368c2680778ce5d"
+   },
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/eg-sections.json",
+    "sha256": "2037f21933ee1bf5c85767ba321f08afd8979f4f84c8e022a1596690736e7ebc"
+   },
+   {
+    "path": "lane-evidence/atlas/uat-execution/harness/synthetic-evidence.pdf",
+    "sha256": "95ec25375ba033fa1a9bd4e48a16d85bfdb128be53eec6f16520d3167a0ba839"
+   }
+  ],
+  "uatContract": {
+   "path": "docs/phase11-execution-gate-uat-scripts.md",
+   "sha256": "c7931d0d8e74af81894b37018ed27cf9aa09b42bb5f3836b847a368f8e93e010"
+  },
+  "driftVerifiedCleanAtMemberProduction": true
+ },
+ "scans": {
+  "result": "fail",
+  "v1ImportCount": 0,
+  "forbiddenLiteralCount": 0,
+  "harnessScanRef": {
+   "path": "harness-scan-evidence.json",
+   "sha256": "8d469733adf64d95fab185533d575213322ffdb376404305c62034d36c64df5c",
+   "byteLength": 1114,
+   "contentType": "application/json"
+  }
+ },
+ "toolProvenance": {
+  "psql": {
+   "path": "/usr/bin/psql",
+   "sha256": "0f8fd8b0ff7d8a6e14d1eb02945d95cf6b54ca5a5cac2c96d8db8c31b51abebf"
+  }
+ }
+}
