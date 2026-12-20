@@ -101,3 +101,11 @@
 ## 2026-12-20T05:02:18.907Z
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-20T04:41:06.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-20T05:09:37.743Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-20T04:47:59.000Z; assignment: unknown
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `cto` entered idle (was active), age 26m, last activity 2026-12-20T04:42:38.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-20T04:48:25.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 24m, last activity 2026-12-20T04:44:48.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-20T04:48:39.000Z; assignment: V5 conformance review
