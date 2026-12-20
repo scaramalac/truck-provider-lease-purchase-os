@@ -128,7 +128,7 @@ export default async function LegalWorkflowDetailPage({ params, searchParams }: 
     <Card title="Synthetic signature package" subtitle="Creates a nonbinding embedded-signing simulation from generated transaction-specific artifacts. This acknowledgement is not legal approval, not production execution and not provider sandbox evidence.">
       {canManageSignatures ? <form action={prepareSyntheticSigningPackageAction} className="grid gap-3">
         <input type="hidden" name="workflowInstanceId" value={workflow.id} />
-        <label className="flex items-start gap-3 text-sm leading-6"><input name="syntheticReadinessAcknowledgment" type="checkbox" required className="mt-1 h-4 w-4" />I acknowledge this is only synthetic lifecycle validation; it does not approve template language, legal effectiveness, production signing or provider activation.</label>
+        <label className="flex items-start gap-3 text-sm leading-6"><input name="syntheticReadinessAcknowledgment" type="checkbox" required className="mt-1 h-4 w-4"  aria-invalid={intentInvalid || undefined} aria-describedby={intentInvalid ? errorAssociation : undefined} />I acknowledge this is only synthetic lifecycle validation; it does not approve template language, legal effectiveness, production signing or provider activation.</label>
         <div><button type="submit" className={buttonClass}>Prepare synthetic signing package</button></div>
       </form> : <p className="text-sm text-muted">You do not have permission to prepare signing packages.</p>}
       {data.signaturePackages.length > 0 ? <div className="mt-4 grid gap-3">{data.signaturePackages.map((signaturePackage) => {
