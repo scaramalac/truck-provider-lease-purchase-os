@@ -15,6 +15,14 @@ import os from 'node:os';
 const harnessDir = 'lane-evidence/atlas/uat-execution/harness';
 const canonicalDrivers = [
   'exec-chain-fresh.mjs',
+  // v1.7 certified-unit mode-named wrapper shims: thin mode-injection wrappers over
+  // exec-chain-fresh (process.argv mode push + import), created per CTO consolidated
+  // adjudication Part 2 for driver-complete key mode-distinctness. Live certification
+  // machinery, not legacy drivers — canonical by taxonomy, verified shape-safe:
+  // they carry no logic beyond mode injection (UH-002 wrapper taxonomy repair).
+  'exec-chain-complete.mjs',
+  'exec-chain-decline.mjs',
+  'exec-chain-suspend-then-consent.mjs',
   'exec-g12-v2.mjs',
   'exec-eg-all-v2.mjs',
   'exec-g00-g03.mjs',
