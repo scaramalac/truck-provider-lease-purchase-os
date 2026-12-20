@@ -68,13 +68,31 @@ async function extractScanText(buf, format) {
     }
     return { text, extraction: `pdfjs-${doc.numPages}-pages` };
   }
-  return { text: buf.toString('latin1'), extraction: 'latin1-fallback' };
+  // ESN-1 guard requirement 5: unknown format is an arrangement defect, never a
+  // degraded scan — the latin1 byte-scan fallback is exactly the non-certifying
+  // scan the extraction repair exists to kill. fail closed, loudly.
+  throw new Error(`ESN-1: unknown export format ${format} — no extraction path, refusing degraded scan`);
 }
+
+// ESN-1 extraction non-vacuity floors — derivation method per atlas adjudication:
+// conservative fraction (~10%) of observed minimum legitimate extraction yields
+// measured against maiden run artifacts on the coordinator host 2026-12-20:
+//   csv  observed min 10682 chars -> floor 1000
+//   xlsx observed min 35049 chars -> floor 3500
+//   pdf  observed min  8459 chars -> floor  800
+// the floor distinguishes vacuous/partial extraction from legitimate small
+// exports; partial extraction (truncated yield) is the residual exposure the
+// positive-direction boundary assertion cannot catch.
+const EXTRACTION_FLOORS = { csv: 1000, xlsx: 3500, pdf: 800 };
 
 async function scanContent(buf, format) {
   const { text, extraction } = await extractScanText(buf, format);
+  const extractedTextLength = text.length;
   return {
     extraction,
+    extractedTextLength,
+    extractionFloor: EXTRACTION_FLOORS[format],
+    extractionNonVacuous: extractedTextLength >= EXTRACTION_FLOORS[format],
     secretsShaped: /-----BEGIN [A-Z ]*PRIVATE KEY-----|password\s*[:=]\s*\S+|AKIA[0-9A-Z]{16}|sk-live|xox[baprs]-/i.test(text),
     productionClaims: /production[- ]ready|production data|live customer data/i.test(text),
     realHostnames: /(?:https?:\/\/)?(?!127\.0\.0\.1|localhost|example\.(invalid|com))[a-z0-9-]+\.(com|net|org|io)\b/i.test(text),
@@ -248,7 +266,7 @@ out.rollup = {
   hashBoundCount: comboValues.filter(c => c.hashBound).length,
   byteLengthBoundCount: comboValues.filter(c => c.byteLengthBound).length,
   exactlyOneAuditRowEach: comboValues.every(c => c.auditRowCount === 1),
-  contentHygieneClean: comboValues.every(c => !c.scan.secretsShaped && !c.scan.productionClaims && !c.scan.realHostnames),
+  contentHygieneClean: comboValues.every(c => c.scan.extractionNonVacuous === true && !c.scan.secretsShaped && !c.scan.productionClaims && !c.scan.realHostnames),
   unauthenticatedPass: out.negativeProbes.unauthenticated.pass === true,
   rateRejectionPass: out.negativeProbes.rateRejection.pass === true,
   requestIdUuidShapeAll: comboValues.every(c => c.requestIdUuidShape === true),
