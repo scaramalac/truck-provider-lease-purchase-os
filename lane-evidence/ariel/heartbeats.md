@@ -279,3 +279,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T13:10Z — pin-gate ruling absorbed: pin held on validator-v4 per-class repair + dual review; ariel assigned cross-review — PRE-ARMED by byte-verifying atlas's schema-input index 8/8 anchors exact + removed-keys grep-zero + fallback uniformity confirmed
   - v4 review pre-positioned to minutes-scale: expectation-table correspondence vs verified index + per-class depth + frozen-bytes comparison + fixture-control execution
+
+- 2026-12-20T13:35Z — T5/T6 readiness update published: pin-gate-era ancestry checklist (v4 repair becomes required pin ancestry element — absence is halting defect verifiable in one merge-base); emitter-lineage blob anchors pre-computed incl autocrlf blob-vs-worktree distinction; rc-g24 pre-v4 baseline captured for diff-verification
+  - triple-verification convergence witness: ariel/angel/arman orthogonal-depth PASSes, zero contradiction; T4 heavy validation still owed, doctrine ruling pending
