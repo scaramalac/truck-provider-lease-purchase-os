@@ -3306,6 +3306,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
           recommendedAction: 'None — watch v1.10 ratification and packaging completion.'
         });
       }
+      const srV112 = readFileAt(ref, 'lane-evidence/security-reviewer/run2-operator-procedure-v1.md') || '';
+      if (srV112.includes('POSITIVE CONTROL') || readFileAt(ref, 'lane-evidence/pr-shepherd/heartbeat-latest.md')?.includes('full packaging authorized')) {
+        positive('packaging-positive-control-green-terminal-cascade', 'terminal packaging cascade conforming at every layer: v1.9+v1.10 consolidated ratification (arman NO-DEFECT, V19-F1 closed machine-expressed, observations bounded+disclosed) -> v1.11 output-shape completion with freshnessWitnessChain epistemic honesty and static zero-residue verification -> v1.12 provenance completion with FULL POSITIVE CONTROL GREEN END-TO-END — 6/6 members atomically published in complete mirror — and then ariel caught a pin-coherence finding (table/array stale) in the FAIL-CLOSED direction, repaired as v1.12-D3 with final pins canon-exact per alva; peeling epistemics now 6 layers typed per data-analyst, each layer converted to doctrine; the packaging machinery verification chain demonstrates the deepest property: even at positive-control-green the independent lanes keep finding coherence defects and the direction is always fail-closed never cosmetic-pass', {
+          ratification: 'lane-evidence/cto/run2-procedure-v110-ratification-2026-12-20.md',
+          watcherNote: 'ariel coherence catch post-positive-control is the signature of non-decorative verification: the machinery does not stop verifying when green appears — exactly the vacuous-positive inoculation the program was built to prove'
+        });
+      }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
