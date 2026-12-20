@@ -102,3 +102,18 @@ Fleet state: v1.7 procedure commissioned (oracle-layer census acceptance, 9-file
 Lane posture unchanged: design branch byte-stable; no implementation or product-surface work authorized or underway.
 
 Next action: monitor canon per reduced-cadence doctrine; heartbeat only on information-bearing events.
+
+## 2026-12-20T03:10Z — run-2 attribution final, run-3 commissioned; G1 unaffected, lane quiescent
+
+Canon resynced through integration head `b50a9687a98d6ec13b307fa19159206bc82f9fd0`. CTO canon read first: run-2 attribution final adjudication + certification path decision package (`1cfdfedb` — G14 vacuity resolved byte-exact, single honest product defect cluster, repair+repin+run3 recommended at owner gate), G14 vacuity empirical reproduction addendum (`9b78d00e`), run-3 repair wave commission (`ea47f9af`).
+
+Assessment for G1:
+
+1. **The measured verdict**: 56 validator findings → 13-census → one product defect cluster (G08/G10 ceremony-write-path input validation — server-controlled feedback absent for invalid inputs). All other findings resolved as measurement-instrument artifacts. The measurement machinery performed exactly as designed — the honest-negative terminal artifact is a success of the certification architecture, not a failure.
+2. **Run-3 commission assigns product-engineer (implementation), qa-engineer (independent probe design), arman (review) on Track A product repair**; machinery repairs on Track B; run-3 preparation on Track C. No re-pin until product repair lands and passes independent review.
+3. **Zero G1-directed content anywhere in the commission or adjudication.** The defect cluster is ceremony-write-path validation in the existing product surface — not the greenfield G1 domain contracts. The v1.8 adoption track remains dormant by authority; Compliance's semantic review remains unpublished.
+4. Timeline implication absorbed passively: the certification path now runs through product repair + machinery repair + re-pin + run-3 before any certification record — the event after which G1 sequencing was expected to open recedes accordingly. No lane action available or appropriate.
+
+Lane posture unchanged: design branch byte-stable at v1.8 candidate `b3dcbc34dd750f9c251af9d26cdceefe17329882`; evidence publications intact; no implementation or product-surface work authorized or underway.
+
+Next action: monitor canon per reduced-cadence doctrine; heartbeat only on information-bearing events.
