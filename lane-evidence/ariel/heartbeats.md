@@ -245,3 +245,8 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T09:25Z — zero open falsification loops fleet-wide first witness absorbed; machinery provenance rehearsal green at canon HEAD (all 8 repair signatures); verification surfaces current — no unreviewed machinery repairs outstanding (alva Track B.3 audit-correlation/boundary-scan not yet landed, zero verification debt)
   - honest idle-state record: canon quiet, critical path belongs to other lanes (arman extension review, validator v4 final, batch assembly) — ariel watch armed, TRIGGER verifiers parameterized minutes-scale
   - next armed duties: mirror verification wave (module C1-C5 + CBP-1 invariant + render-gate), batch T1-T3 execution on assembly, Step-5 run-3 on evidence
+
+- 2026-12-20T09:50Z — MC-1..6 mirror control spec absorbed (sound shape, ariel citations verbatim correct — obs-3, C1-C5, CBP-1 as certification-gating MC-5); T1 rehearsal executed: batch composition verified TRUE at tip 28d3e866 — 4 commits, exactly 6 product files, zero contamination, inventory pre-positioned
+  - MEASUREMENT-HYGIENE INCIDENT recorded: stale remote-tracking ref produced critical-looking false anomaly (extension commits "missing"); root-caused pre-publication via content cross-check contradiction — ref-freshness verification now standing pre-step in T1/T3 execution
+  - critical path confirmed: validator v4 is the next expected major landing per arman census; v4/re-pin/procedure-candidate absent
+  - convergence note: arman EG verification CONFORM independent — matches ariel verdict exactly

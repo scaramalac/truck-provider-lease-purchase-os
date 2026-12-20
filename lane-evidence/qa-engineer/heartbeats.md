@@ -479,3 +479,7 @@ Zero open falsification loops fleet-wide for the first time in the arc; machiner
 ## 2026-12-20T09:32:00Z — liveness: mirror controls MC-1..6 pre-registered
 
 Re-pin staging: mirror verification controls MC-1..6 pre-registered with failure semantics pre-committed; zero-loops state held. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T10:00:00Z — liveness: T1 rehearsal complete, v4 critical path
+
+T1 rehearsal complete with batch inventory verified; management-ceremony oracle coverage adjudicated as pre-batch gate; validator v4 on critical path. Zero QA-action items. Reduced-cadence witness per burn directive.
