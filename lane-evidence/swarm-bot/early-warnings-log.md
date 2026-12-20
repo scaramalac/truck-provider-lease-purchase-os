@@ -998,3 +998,8 @@
 ## 2026-12-20T14:46:07.144Z
 - WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-20T14:25:08.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-20T14:51:23.178Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-20T14:30:57.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
