@@ -1,21 +1,24 @@
-# SWARM BOT early warnings — current (2026-12-20T12:13:16.013Z)
+# SWARM BOT early warnings — current (2026-12-20T12:18:25.690Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **14**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **19**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-20T11:52:43.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-20T11:52:36.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-20T11:52:25.000Z |
-| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T11:49:43.000Z |
-| critical | noe | dead | 17h 51m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 9h 28m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T11:52:20.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-20T11:52:44.000Z |
-| warning | security-reviewer | idle | 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T11:52:53.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T11:56:05.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-20T11:57:26.000Z |
+| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T11:57:17.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-20T11:55:54.000Z |
+| critical | noe | dead | 17h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 9h 34m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | security-reviewer | idle | 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T11:52:53.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** c306d72 landed on a frozen product surface after HARD FREEZE with no exemption channel: Scanner repair batch: UH-006 wrapper-delegation + UH-019 structural-boundary
+- **critical** d91864b landed on a frozen product surface after HARD FREEZE with no exemption channel: Complete mechanism sweep of ceremony validation defect class (TAR-2)
+- **critical** d29b95e landed on a frozen product surface after HARD FREEZE with no exemption channel: Extend ceremony validation repair to management countersigning paths (TAR-1)
+- **critical** 56b751f landed on a frozen product surface after HARD FREEZE with no exemption channel: Add accessible field-associated structure to ceremony validation feedback
+- **critical** fe27a45 landed on a frozen product surface after HARD FREEZE with no exemption channel: Repair esign ceremony input-validation controlled feedback (run-2 G08/G10 defect cluster)
 - **critical** 00dfce8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-016 load offers row
 - **critical** 66a3909 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-012 telematics normalization row
 - **critical** f662963 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
