@@ -83,3 +83,7 @@ Machine-executed per the contingency; full record in `dead-code-crdc019r-validat
 ## RE-PIN RE-BASELINE COMPLETE — pin `df1b16bf` — 2026-12-20T17:35Z
 
 Full record: `dead-code-repin-rebaseline-2026-12-20.md`. Machine-verified: gate-1 blob equality 23/24 unchanged; the one mutation (`lib/rc-g24-uat-rollup.ts`) already covered by CR-DC-019R whose validation base is byte-identical to the pin blob. Composition validation at exact pin bytes: tsc 0 empty, ESLint 0 empty, apply/reverse roundtrip LF-exact. **All 15 candidates re-established pin-exact; tranche consumption-ready.** Provenance note: this manifest's filename dates from the old-pin era; content is re-baselined against `df1b16bf` as of this entry.
+
+## RE-PIN-2 RE-BASELINE COMPLETE — successor pin `cc2577f8` — 2026-12-20T22:50Z
+
+Full record: `dead-code-repin2-rebaseline-2026-12-20.md`. Gate-1: 23/24 target blobs unchanged pin1→pin2; sole mutation again `lib/rc-g24-uat-rollup.ts` (decorative-4 removal). Composition validation freshly executed at exact pin2 bytes: apply-checks PASS both patches, tsc 0 empty, ESLint 0 empty. Index-line cosmetic staleness disclosed (v4-era blob hashes in CR-DC-019R; hunk region untouched, zero semantic impact). **All 15 candidates re-established pin-exact at `cc2577f8`; tranche consumption-ready.**
