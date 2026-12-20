@@ -4485,3 +4485,12 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-20T00:57:05.984Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-20T00:36:15.000Z; assignment: CI-truth corroboration
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-20T00:34:56.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-20T00:34:16.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-20T00:36:00.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-20T00:34:55.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-20T00:34:59.000Z; assignment: Traceability union repair plus architecture current-state documentation
