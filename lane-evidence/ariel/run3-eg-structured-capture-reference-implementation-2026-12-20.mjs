@@ -123,4 +123,5 @@ export async function captureSurfaceState(page, surfaceUrl) {
 // C4 network-failure transport: navigationError present, httpStatus null — honest
 //    typed transport failure, distinct from every render class.
 // C5 5xx response: httpStatus 5xx class machine-visible at network layer — the qa
-//    probe spec S1 semantics, same measurement layerexport const __controls = ['C1-skeleton', 'C2-operational', 'C3-error-render', 'C4-transport-failure', 'C5-5xx-network'];
+//    probe spec S1 semantics, same measurement layer.
+export const __controls = ['C1-skeleton', 'C2-operational', 'C3-error-render', 'C4-transport-failure', 'C5-5xx-network'];
