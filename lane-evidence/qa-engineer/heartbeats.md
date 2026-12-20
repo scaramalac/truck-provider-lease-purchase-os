@@ -542,3 +542,7 @@ Validator v4 convergence complete: 56/56 independently confirmed, dynamic pairin
 ## 2026-12-20T15:05:00Z — liveness: heavy validation executing — pre-pin run in flight
 
 Heavy validation executing at exact commit; coordinator host environment-blocked honestly redirected (viktor primary, decision point 15:30Z); pin-selection readiness armed with green-acceptance floor pre-committed and ancestry pre-computed all-green; transitivity byte-verified. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T15:32:00Z — liveness: second escape unified — coverage-gap root; validation in progress
+
+Second escape caught and unified: both batch escapes share CI-coverage-gap structural root; ratchet reanchor byte-verified zero-product-diff; pin candidate pre-verified (ancestry green, transitivity byte-exact). Heavy validation in progress at 9f9123dc. Zero QA-action items. Reduced-cadence witness per burn directive.
