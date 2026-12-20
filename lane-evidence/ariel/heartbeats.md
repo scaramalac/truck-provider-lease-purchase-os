@@ -338,3 +338,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T20:15Z — scoping convergence confirmed: arman's adversarial review CONFORM with mandatory disclosure binding — 14-route residual (15 machine-enumerated call sites total, deeper than ariel's 5-caller census) must be named post-certification hardening never compressed to "export correlation repaired" — subsumes ariel's scoping precision note exactly; independent convergence on the same binding without coordination
   - re-pin staged: T5 re-execution armed with updated ancestry (7c144ac8 required element); acceptance floor pre-committed by atlas; watch on re-pin ceremony
+
+- 2026-12-20T20:40Z — ESN-1 precision note filed: extraction-scan vacuity asymmetry machine-traced — boundary-presence fails closed correctly, but secrets/production-claims/real-hostnames negative assertions pass vacuously on empty extraction (container-defeat class subtler-path re-entry); bounded honest: no present-evidence contamination (alva verified non-vacuous extraction on maiden bytes), forward robustness exposure; repair shape documented, machinery-owner territory
+  - method lesson: assertion directions must be enumerated before concluding fail-closure — positive and negative assertions have opposite vacuity directions
