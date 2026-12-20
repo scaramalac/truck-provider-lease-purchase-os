@@ -808,3 +808,11 @@
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-20T12:23:09.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T12:50:53.495Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-20T12:29:05.000Z; assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-20T12:29:45.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
