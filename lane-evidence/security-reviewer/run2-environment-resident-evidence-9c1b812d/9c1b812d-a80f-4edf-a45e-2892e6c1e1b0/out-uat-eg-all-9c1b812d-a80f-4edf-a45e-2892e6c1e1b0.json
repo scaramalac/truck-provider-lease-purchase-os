@@ -1,0 +1,1198 @@
+{
+  "schemaVersion": "uat-harness-v2-run/1",
+  "runId": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0",
+  "driver": "uat-eg-all",
+  "mode": null,
+  "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "environment": {
+    "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "treeState": "dirty",
+    "branch": "HEAD",
+    "nodeVersion": "v24.22.3",
+    "platform": "linux/x64",
+    "baseUrl": "http://127.0.0.1:3110",
+    "dbName": "lease_purchase_os_rc_4d5fb191_9c1b812da80f",
+    "buildId": "gAPu1i2BweyiAjWFqgL2y",
+    "playwrightVersion": "1.65.2",
+    "measuredAt": "2026-12-19T22:59:42.753Z"
+  },
+  "preflight": {
+    "mutating": false,
+    "checkedAt": "2026-12-19T22:59:42.735Z",
+    "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "treeState": "dirty",
+    "buildId": "gAPu1i2BweyiAjWFqgL2y",
+    "syntheticCanary": "pass",
+    "organizationCanary": "pass",
+    "migrationManifest": {
+      "plannedCount": 244,
+      "appliedCount": 244,
+      "exactMatch": true,
+      "mismatches": [],
+      "migrationHead": "0248_posting_batches_source_unique_constraint_rename.sql",
+      "manifestSha256": "94a76d3bb07e5254903446277e848bf36c425c3d3ddcced47907cabbaa778173"
+    },
+    "failures": [],
+    "passed": true
+  },
+  "artifactInventory": [
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-shared-workflow-detail.png",
+      "sha256": "e5471b04c9e5708e48ceccb7d02c289a80321b4814ca3638f133df90711a8096",
+      "byteLength": 2251261,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_lease-agreements.png",
+      "sha256": "1998cb02fa7534ff4f4985dfe7aa95a78571bd3d4f6aefe2920f759dfe8205d6",
+      "byteLength": 508402,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_contractors.png",
+      "sha256": "1b3ee275b6b65d2730632a6fafdf86f6ec0d20cc7b582b8788732091133f7279",
+      "byteLength": 1350599,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_equipment.png",
+      "sha256": "cc51ec49d3230c3250ab2f2fb0a02e01e0ec4f66be2617bbfa59fbc4539a04c2",
+      "byteLength": 1435821,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_settlements.png",
+      "sha256": "0bdbd9101a9be5c3c2d977c680e7450c103729d9e3c3c2b0734fbc7db378e9bd",
+      "byteLength": 1478053,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_legal-workflows.png",
+      "sha256": "eacb4d627601e0869da19a76745ee817c12049499e4f746c58c70ead59ef7589",
+      "byteLength": 587176,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_equipment-financing.png",
+      "sha256": "264346aed40a570865b75d64e8f2bcfabfecdeb147294b45d19d62f01fdbb486",
+      "byteLength": 731126,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_ownership-progress.png",
+      "sha256": "70652e21be81ae3325e263eb979a3c520c6172aa9f7e8447c3a86b5f84b63507",
+      "byteLength": 654702,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_escrow-reserves.png",
+      "sha256": "af29c6730bb19cca2424ed3d9f63a5a98fefd50b3ce7b209d273254a9fbfa709",
+      "byteLength": 457292,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_compliance.png",
+      "sha256": "e04a42c1523b107ad002c66f92be25516b2998b848fa755cf3c065c728a10870",
+      "byteLength": 1810173,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_ancillary-revenue.png",
+      "sha256": "65ec770618b34196bbff2ed0951f57f05bba1da354401608b268c50a9c73edd3",
+      "byteLength": 2337815,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_disputes.png",
+      "sha256": "91f7be8c78f551ad31906de1ac6b838c9d5ca8ffc32406ffdc3f9176872c02cf",
+      "byteLength": 172003,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_administration.png",
+      "sha256": "e7db1f1c3b92ed26cd005f489b4a6aa54ea81b572769f2707da52fdffa4449e1",
+      "byteLength": 374527,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_legal-documents.png",
+      "sha256": "0aea70c1dfc845b799a3bdb6ee7a9c9a135e304c1099a6e0ffd2c87ddd7f3a9a",
+      "byteLength": 1593053,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_portal.png",
+      "sha256": "558149fe7e541185dff0518414db8a54e48d150227ca7a6de7f15b5b9ac208de",
+      "byteLength": 89045,
+      "kind": "screenshot",
+      "driver": "uat-eg-all"
+    }
+  ],
+  "started": "2026-12-19T22:59:42.999Z",
+  "finished": "2026-12-19T23:00:18.813Z",
+  "scripts": {
+    "EG-01": {
+      "docs": [
+        {
+          "doc": "TP-LP-001",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-001|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/contractors",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": false
+        },
+        {
+          "surface": "/equipment",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-02": {
+      "docs": [
+        {
+          "doc": "TP-LP-006",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-006|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/settlements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-03": {
+      "docs": [
+        {
+          "doc": "TP-LP-021",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-022",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-021|required|t|t|237",
+        "TP-LP-022|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-04": {
+      "docs": [
+        {
+          "doc": "TP-LP-030",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-030|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/settlements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-05": {
+      "docs": [
+        {
+          "doc": "TP-LP-027",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-027|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/contractors",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": false
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-06": {
+      "docs": [
+        {
+          "doc": "TP-LP-031",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-031|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-07": {
+      "docs": [
+        {
+          "doc": "TP-LP-002",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-002|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/equipment",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-08": {
+      "docs": [
+        {
+          "doc": "TP-LP-003",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-005",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-042",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-003|not_applicable|t|t|237",
+        "TP-LP-005|required|t|t|237",
+        "TP-LP-042|required|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/equipment-financing",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/equipment",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-09": {
+      "docs": [
+        {
+          "doc": "TP-LP-032",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-039",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-040",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-032|required|t|t|237",
+        "TP-LP-039|required|t|t|117",
+        "TP-LP-040|required|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/equipment-financing",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-10": {
+      "docs": [
+        {
+          "doc": "TP-LP-041",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-041|required|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/equipment-financing",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/ownership-progress",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-11": {
+      "docs": [
+        {
+          "doc": "TP-LP-038",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-038|required|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/equipment-financing",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/ownership-progress",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-12": {
+      "docs": [
+        {
+          "doc": "TP-LP-024",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-024|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/equipment-financing",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-13": {
+      "docs": [
+        {
+          "doc": "TP-LP-028",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-048",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-028|required|t|t|237",
+        "TP-LP-048|required|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/equipment-financing",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-14": {
+      "docs": [
+        {
+          "doc": "TP-LP-004",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-004|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/ownership-progress",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-15": {
+      "docs": [
+        {
+          "doc": "TP-LP-026",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-026|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-16": {
+      "docs": [
+        {
+          "doc": "TP-LP-007",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-007|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/settlements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-17": {
+      "docs": [
+        {
+          "doc": "TP-LP-008",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-043",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-008|required|t|t|237",
+        "TP-LP-043|required|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/escrow-reserves",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/settlements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-18": {
+      "docs": [
+        {
+          "doc": "TP-LP-009",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-009|not_applicable|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/escrow-reserves",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/settlements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-19": {
+      "docs": [
+        {
+          "doc": "TP-LP-010",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-010|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/escrow-reserves",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/settlements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-20": {
+      "docs": [
+        {
+          "doc": "TP-LP-011",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-011|required|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/compliance",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/contractors",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": false
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-21": {
+      "docs": [
+        {
+          "doc": "TP-LP-012",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-012|not_applicable|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/ancillary-revenue",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/settlements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-22": {
+      "docs": [
+        {
+          "doc": "TP-LP-036",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-036|required|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/ancillary-revenue",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-23": {
+      "docs": [
+        {
+          "doc": "TP-LP-037",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-037|required|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/ancillary-revenue",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-24": {
+      "docs": [
+        {
+          "doc": "TP-LP-033",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-033|required|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/ancillary-revenue",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-25": {
+      "docs": [
+        {
+          "doc": "TP-LP-034",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-034|not_applicable|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/ancillary-revenue",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/compliance",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-26": {
+      "docs": [
+        {
+          "doc": "TP-LP-013",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-046",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-013|required|t|t|237",
+        "TP-LP-046|not_yet_applicable|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/equipment",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/lease-agreements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-27": {
+      "docs": [
+        {
+          "doc": "TP-LP-014",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-015",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-014|not_yet_applicable|t|t|237",
+        "TP-LP-015|not_yet_applicable|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/equipment",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-28": {
+      "docs": [
+        {
+          "doc": "TP-LP-044",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-044|not_yet_applicable|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/equipment",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/compliance",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-29": {
+      "docs": [
+        {
+          "doc": "TP-LP-016",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-016|not_yet_applicable|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/settlements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/disputes",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": false
+        }
+      ]
+    },
+    "EG-30": {
+      "docs": [
+        {
+          "doc": "TP-LP-017",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-017|not_yet_applicable|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/contractors",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": false
+        },
+        {
+          "surface": "/ownership-progress",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-31": {
+      "docs": [
+        {
+          "doc": "TP-LP-018",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-018|not_yet_applicable|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/equipment",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/ownership-progress",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-32": {
+      "docs": [
+        {
+          "doc": "TP-LP-019",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-019|not_yet_applicable|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/settlements",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/ownership-progress",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-33": {
+      "docs": [
+        {
+          "doc": "TP-LP-020",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-020|not_yet_applicable|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/ownership-progress",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-34": {
+      "docs": [
+        {
+          "doc": "TP-LP-025",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-045",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-025|not_applicable|t|t|237",
+        "TP-LP-045|not_applicable|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/administration",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": false
+        },
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-35": {
+      "docs": [
+        {
+          "doc": "TP-LP-029",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-049",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-029|not_applicable|t|t|237",
+        "TP-LP-049|not_applicable|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/legal-documents",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-36": {
+      "docs": [
+        {
+          "doc": "TP-LP-023",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-023|not_yet_applicable|t|t|237"
+      ],
+      "probes": [
+        {
+          "surface": "/disputes",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": false
+        },
+        {
+          "surface": "/portal",
+          "hasSyntheticLanguage": false,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    },
+    "EG-37": {
+      "docs": [
+        {
+          "doc": "TP-LP-035",
+          "visibleInWorkflow": true
+        },
+        {
+          "doc": "TP-LP-047",
+          "visibleInWorkflow": true
+        }
+      ],
+      "executionBlockedBanner": true,
+      "dbRows": [
+        "TP-LP-035|not_applicable|t|t|117",
+        "TP-LP-047|not_applicable|t|t|117"
+      ],
+      "probes": [
+        {
+          "surface": "/legal-workflows",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        },
+        {
+          "surface": "/legal-documents",
+          "hasSyntheticLanguage": true,
+          "hasBlockedOrUnavailable": true
+        }
+      ]
+    }
+  },
+  "orgId": "add38dfb-3b06-44f0-9637-6c44646a7d2f",
+  "workflowId": "0873a211-2ade-4907-889e-a7d51711ec88",
+  "workflowSelectionBasis": "most-complete-required-document-checklist",
+  "workflowChecklistPagination": {
+    "controlPresent": true,
+    "selected50": true,
+    "allRowsPaginationTextVisible": true
+  },
+  "surfaceCache": {
+    "/lease-agreements": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": true,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nLegal Workflows\nExecutive Dashboard\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEquipment\nOwne"
+    },
+    "/contractors": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": false,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nLease Agreements\nLegal Workflows\nExecutive Dashboard\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readine"
+    },
+    "/equipment": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": true,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nContractors\nLease Agreements\nLegal Workflows\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEquip"
+    },
+    "/settlements": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": true,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nEquipment\nContractors\nLease Agreements\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEquipment\nO"
+    },
+    "/legal-workflows": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": true,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nSettlements\nEquipment\nContractors\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEquipment\nOwners"
+    },
+    "/equipment-financing": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": true,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nLegal Workflows\nSettlements\nEquipment\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEquipment\nOw"
+    },
+    "/ownership-progress": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": true,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nEquipment Financing\nLegal Workflows\nSettlements\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEq"
+    },
+    "/escrow-reserves": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": true,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nOwnership Progress\nEquipment Financing\nLegal Workflows\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readi"
+    },
+    "/compliance": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": true,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nEscrow and Reserves\nOwnership Progress\nEquipment Financing\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations R"
+    },
+    "/ancillary-revenue": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": true,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nCompliance\nEscrow and Reserves\nOwnership Progress\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\n"
+    },
+    "/disputes": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": false,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nAncillary Revenue\nCompliance\nEscrow and Reserves\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nE"
+    },
+    "/administration": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": false,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nDisputes\nAncillary Revenue\nCompliance\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEquipment\nOw"
+    },
+    "/legal-documents": {
+      "hasSyntheticLanguage": true,
+      "hasBlockedOrUnavailable": true,
+      "excerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nAdministration\nDisputes\nAncillary Revenue\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEquipmen"
+    },
+    "/portal": {
+      "hasSyntheticLanguage": false,
+      "hasBlockedOrUnavailable": true,
+      "excerpt": "Secure contractor portal\nContractor Portal\n\nOnly records owned by the authenticated contractor are shown. Management profitability, other contractors, internal legal analysis, and privileged workflows are excluded.\n\nOrganization\nSign out\nAccess boundary\nManagement session\n\nYou are signed in with a m"
+    }
+  },
+  "wfCaptured": true
+}

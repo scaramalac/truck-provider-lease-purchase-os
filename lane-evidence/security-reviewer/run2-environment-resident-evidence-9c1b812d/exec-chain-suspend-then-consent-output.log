@@ -1,0 +1,15 @@
+beginUatRun preflight passed; mode suspend-then-consent
+subject contractor: Synthetic Contractor 1 LLC d1075b2b-118f-4be0-8c96-3d9311e0fc62
+draft select: ok:Synthetic Contractor 1 LLC (active)
+fresh contract instance: 175a17bf-0aa9-4233-b8f9-da49d8851eb5
+inputs saved rows: 1
+generated docs: 28 workflow: 15bcb5f5-0916-4da4-9c00-fcf5187b5094
+G13 probes done: {"fixtureArrangement":"direct-sql-contractor-suspension-not-application-behavior","consentBefore":"1","statusDuringTest":"suspended","portalReadable":true,"consentFormPresent":false,"consentAfterSuspended":"1","restorationError":null,"restorationSqlObject":"contractors.status direct fixture arrangement reversal","statusRestored":"active","restored":true}
+consent: electronic_signatures|granted
+envelope: 230e4fc5-3e61-47d3-a4d1-b4dc22272ac4 ["230e4fc5-3e61-47d3-a4d1-b4dc22272ac4|created"]
+envelope docs: 23 internal-only rows: 0
+contractor recipient: 6daa9581-6da4-4aa0-9450-de44019a1596
+at ceremony, mode: suspend-then-consent
+omitted-checkbox probe: {"crash":true,"validationVisible":false,"recipientStatusAfter":"invited","recipientStatusBefore":"invited","signatureEventRows":"3"}
+signing result: {"formPresent":true,"afterUrl":"http://127.0.0.1:3110/portal/agreements","contractorStatus":"signed","envelopeStatus":"partially_signed","recipientsFinal":["contractor|signed","carrier|signed"],"certHashPresent":"f","blockedAfter":"49|49","executedDocs":"23","carrierStatus":"signed","envelopeStatusFinal":"completed"}
+CHAIN-DONE mode=suspend-then-consent output=out-uat-chain-fresh-suspend-then-consent-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0.json sha256=8976117695f5e1ae

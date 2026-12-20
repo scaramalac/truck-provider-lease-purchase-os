@@ -1,0 +1,15 @@
+ordering constraint: 17 in-window exports, headroom 43 >= 12 - proceeding
+inventory.csv: 200 54739b hashBound=true rows=1
+inventory.xlsx: 200 8296b hashBound=true rows=1
+inventory.pdf: 200 25810b hashBound=true rows=1
+dependency_matrix.csv: 200 10682b hashBound=true rows=1
+dependency_matrix.xlsx: 200 4220b hashBound=true rows=1
+dependency_matrix.pdf: 200 22655b hashBound=true rows=1
+readiness.csv: 200 326440b hashBound=true rows=1
+readiness.xlsx: 200 44758b hashBound=true rows=1
+readiness.pdf: 200 24069b hashBound=true rows=1
+audit.csv: 200 51048b hashBound=true rows=1
+audit.xlsx: 200 8965b hashBound=true rows=1
+audit.pdf: 200 27356b hashBound=true rows=1
+rate rejection: status=429 auditRows=0 pass=true
+G12-DONE {"output":"out-uat-g12-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0.json","sha256":"09b0d659f008f118","rollup":{"combosTotal":12,"statusAll200":true,"nonzeroBytes":true,"hashBoundCount":12,"byteLengthBoundCount":12,"exactlyOneAuditRowEach":true,"contentHygieneClean":true,"unauthenticatedPass":true,"rateRejectionPass":true,"requestIdUuidShapeAll":true,"responseCorrelationRecorded":true,"negativeBodiesNotArtifactShaped":true,"appendOnlyProbeEnforced":true,"artifactPathsPackageRelative":true}}
