@@ -319,3 +319,9 @@
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-20T07:08:54.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-20T07:34:31.641Z
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-20T07:13:36.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-20T07:13:21.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-20T07:13:44.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
