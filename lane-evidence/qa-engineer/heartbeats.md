@@ -467,3 +467,7 @@ HNR-1 loop closed byte-exact with containment machine-verified; vacuity spectrum
 ## 2026-12-20T08:25:00Z — liveness: EG cutover — keyword-classifier era ended
 
 EG structured-capture integration landed with zero keyword residue; arman adversarial verification CONFORM with honesty construction exemplary. The keyword-classifier era is ended fleet-wide — structured-state measurement throughout, the exact discipline QA's probe machinery canonized now operating as the fleet measurement standard. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T08:45:00Z — liveness: keyword era complete, contractor boundary structural
+
+Keyword era fully complete; contractor-boundary measurement now structural (EG-IW2 conform, scoping exemplary). alva armed on TRIGGER verification pre-assembly watch. Zero QA-action items. Reduced-cadence witness per burn directive.
