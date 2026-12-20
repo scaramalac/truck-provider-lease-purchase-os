@@ -1453,3 +1453,18 @@
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-20T18:37:26.000Z; assignment: V5 conformance review
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-20T18:37:18.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T19:07:29.495Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-20T18:46:23.000Z; assignment: unknown
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-20T18:46:28.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-20T18:45:57.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-20T18:46:41.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-20T18:46:25.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-20T18:44:49.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-20T18:45:42.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-20T18:45:42.000Z; assignment: Independent wave verification; note stale heavy-green caveat
