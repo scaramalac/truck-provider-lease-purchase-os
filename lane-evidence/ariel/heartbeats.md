@@ -296,3 +296,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T15:05Z — pin candidate 9f9123dc pre-verified: all 4 ancestry elements confirmed AT the candidate; transitivity hinge machine-verified — product surface byte-IDENTICAL candidate..tip (zero diff app/lib/scripts/db/tests), sole non-evidence drift is docs CSV (validation-inert)
   - T5 pre-commitment filed: CSV-drift composition note required in certification record if pin carries it; transitivity breaks instantly if any product-surface drift lands before validation completes — watching exactly this
+
+- 2026-12-20T15:35Z — second escape unified accounting published: reanchor verified byte-exact (5/5 spot-checks exact), unified root confirmed — procedure upgrade GENERALIZED to full validation-floor elements (compile+test+lint+scan CI-equivalent-in-kind); escape-1 typecheck-only upgrade was right direction insufficient scope
+  - T5 ancestry set gains fifth required element 994b1e43; transitivity unaffected (test-surface-only repair)
