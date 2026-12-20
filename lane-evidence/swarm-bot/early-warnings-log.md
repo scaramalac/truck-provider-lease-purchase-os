@@ -361,3 +361,7 @@
 - RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-20T08:10:59.319Z
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-20T07:50:23.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-20T07:50:03.000Z; assignment: unknown
