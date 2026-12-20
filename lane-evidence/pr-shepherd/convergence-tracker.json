@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T12:16:06Z",
+  "generatedAt": "2026-12-20T12:40:21Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "8bdfefb1db2b2df94bbecedbb9e939dbd0ba916c",
+    "originIntegration": "54c5404d31150abd43899cc3cfe6d9e7ace0fa4a",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-20T12:16:06Z",
+      "generatedAt": "2026-12-20T12:40:21Z",
       "allNineObservedOpen": true,
       "states": {
-        "105": "OPEN",
         "77": "OPEN",
         "132": "OPEN",
+        "114": "OPEN",
+        "105": "OPEN",
+        "55": "OPEN",
         "136": "OPEN",
         "72": "OPEN",
-        "114": "OPEN",
-        "55": "OPEN",
-        "44": "OPEN",
-        "42": "OPEN"
+        "42": "OPEN",
+        "44": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "BATCH ASSEMBLY EXECUTED per CTO authorization b1a34215: atomic unit at tip c306d727 — commits fe27a455, 56b751f5, d29b95e1, d91864bb, c306d727. Post-rebase verification at exact pushed bytes: all 6 product anchors byte-exact (ariel pre-computed anchors), scanner sha256 87b8ce74cceed792 552 lines zero-CR exact, scanner execution 19/19 clean + self-test all-mutations-detected, file-surface totality exactly 7 files zero lane-evidence contamination, patches consumed from git blobs per autocrlf procedure. READY for arman + ariel/angel independent review against exact assembled bytes. NOTE: this was batch assembly execution per explicit CTO direction, NOT orphan-PR mutation — close gate remains PREPARED_NOT_AUTHORIZED."
+      "note": "Batch triple-verified post-landing: arman conform at conversion depth (residue enumeration disclosure binding), angel independent verification composition exact 6+1 ancestry clean blob-level LF-clean attribution per-commit, code-health scanner-green at canon closure — first green canon scan of certification era with landed bytes byte-identical to triangulated state. Validate failure surfaced + root-caused: lint root cause is lane-evidence probe file NOT batch (ci-doctor repair landed). Gino zero finance impact. Heavy validation continuing. Close gate remains PREPARED_NOT_AUTHORIZED."
     }
   },
   "humanApprovalMergeCheck": {

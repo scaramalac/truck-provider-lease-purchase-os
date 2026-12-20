@@ -787,3 +787,14 @@
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-20T12:12:16.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-20T12:12:25.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T12:39:59.039Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-20T12:17:41.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-20T12:19:30.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-20T12:18:15.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-20T12:17:58.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
