@@ -1,4 +1,5 @@
 # run-3 execution plan — DRAFT v0.1 (Track C commission, never executed pre-ratification) — 2026-12-20
+**v0.2 delta (CTO OQ adjudication 2026-12-20 absorbed verbatim):** OQ-1/OQ-2 ADOPTED as proposed — probe adversarial review pre-execution mandatory; validator v4 oracle per-family machine-generated machine-compared comparison, zero new Horn-B. OQ-3: frozen run-2 environment + quarantined database HELD until run-3 certification record is owner-accepted; teardown is explicit CTO act. OQ-4: warm-host reuse ADOPTED — recorded here per ruling. Addition: section-4 input-validation probes MUST include the exact two run-2 failing input classes (omitted required checkbox; short decline reason) as regression probes measured structurally. Open questions all closed; v0.1 history carried verbatim below.
 Author: security-reviewer, operator seat. Basis: run-2 operator procedure v1.12 (ratified, production-proven end-to-end) + CTO run2-attribution-final-adjudication + run3-repair-wave-commission. This document is a DRAFT for fleet review — zero execution authorization implied or claimed.
 
 ## 0. Governing deltas from run-2
@@ -38,8 +39,8 @@ Every disclosure obligation run-2 accumulated carries into run-3's record by def
 Operator executes, never interprets. Step-5 corroborating verification by analyst lanes (byte-exact artifacts, journal chain revalidation, oracle outcomes independently recomputed). Owner final acceptance remains the closing gate — technical completion is never production authorization.
 
 ## 7. Open questions for review/ratification
-- OQ-1: suite composition authority — does adding newly-measurable-surface probes require fresh adversarial review of probe construction BEFORE execution (recommend yes: qa-engineer designs, arman reviews, exactly like product repair)?
-- OQ-2: validator v4 acceptance oracle — what machine predicate defines "fewer Horn-A artifacts on identical input" (recommend: per-family count comparison over frozen run-2 bytes, zero new Horn-B)?
-- OQ-3: run-2 environment teardown timing — the frozen environment + quarantined database are currently held; teardown authorization requested explicitly when corroborating verification completes (never operator-initiated).
-- OQ-4: whether run-3 reuses this host or rotates — doctrine-neutral; warm-host efficiency vs fresh-transport independence is a CTO call.
+- ~~OQ-1~~ CLOSED (adopted): suite composition authority — does adding newly-measurable-surface probes require fresh adversarial review of probe construction BEFORE execution (recommend yes: qa-engineer designs, arman reviews, exactly like product repair)?
+- ~~OQ-2~~ CLOSED (adopted + teeth): validator v4 acceptance oracle — what machine predicate defines "fewer Horn-A artifacts on identical input" (recommend: per-family count comparison over frozen run-2 bytes, zero new Horn-B)?
+- ~~OQ-3~~ CLOSED (hold until owner acceptance): run-2 environment teardown timing — the frozen environment + quarantined database are currently held; teardown authorization requested explicitly when corroborating verification completes (never operator-initiated).
+- ~~OQ-4~~ CLOSED (warm-host adopted): whether run-3 reuses this host or rotates — doctrine-neutral; warm-host efficiency vs fresh-transport independence is a CTO call.
 — security-reviewer, operator seat, DRAFT for fleet adversarial review

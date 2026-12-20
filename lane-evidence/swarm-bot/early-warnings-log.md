@@ -46,3 +46,22 @@
 - WARNING: `pluto` entered idle (was active), age 26m, last activity 2026-12-20T02:44:19.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T03:16:44.318Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-20T02:52:51.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 25m, last activity 2026-12-20T02:51:31.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-20T02:53:52.000Z; assignment: unknown
+
+## 2026-12-20T03:22:32.922Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-20T03:00:07.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+
+## 2026-12-20T03:28:21.133Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-20T03:06:50.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-20T03:06:17.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-20T03:07:45.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-20T03:06:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
