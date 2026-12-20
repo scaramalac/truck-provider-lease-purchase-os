@@ -1,0 +1,484 @@
+{
+ "schema": "freeze-execution-journal/2",
+ "pin": "df1b16bf96aaa1b9a2e7dbfea55e27149930dc51",
+ "dbName": "lease_purchase_os_rc_df1b16bf_96bcd15b13e8",
+ "runUuid": "96bcd15b-13e8-42db-a27f-0f48132ffe52",
+ "createdAt": "2026-12-20T17:52:22.754Z",
+ "syntheticDevelopmentEvidenceOnly": true,
+ "entries": [
+  {
+   "seq": 1,
+   "key": "harnessContract",
+   "value": {
+    "fileCount": 55,
+    "files": {
+     "lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs": {
+      "sha256": "95f379c45db3c5a1c212b15e9e64a739eec80f1363ce47772d0ac61ec0bc7431",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/eg-structured-capture.mjs": {
+      "sha256": "5c731a4af40a4491ed41def46198f596c8ab574869c8ae73a2380848ccdcd627",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs": {
+      "sha256": "bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/emit-evidence.mjs": {
+      "sha256": "c24ad496e9231e69ce3ec09d95cc0f1beb070f61b79b429e510dc1a148855e26",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/emit-freeze-script-evidence.mjs": {
+      "sha256": "20545060672d6ae4e46ecb500267c341e2c3499fa9c20b4ebca2a8f245a9ccaa",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/emit-script-evidence.mjs": {
+      "sha256": "f97a3dc853218ddd01bc8a28a7bd911d71912cd76b74a431566edbf378efb187",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch1.mjs": {
+      "sha256": "6e59e9acee7e92c985f444e3693e60bf4ed2912955db8afc85f65e5a9a16f3c4",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch2.mjs": {
+      "sha256": "8b40460efaf9768ec3ca04c8a58ae0205f18e9878ac9f820d200f53864efdc17",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch2b.mjs": {
+      "sha256": "03b12654bd66b8fe08ec9e4b7ea90dcde678f8e746478fb3fc14f01809ad6788",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch2c.mjs": {
+      "sha256": "f36cbbd2a8f85b78a75d8a84f10e3606f71b051183e00dc14b679b652e152692",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch3.mjs": {
+      "sha256": "43867662454b8f89b2f5c6ae411964622764f2ef0bd4d1fc2c53182154da459e",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch3b.mjs": {
+      "sha256": "a09276a6c7ed5e4c24b9764935ff103e4fbda79c2414643e0f989fa28c10cad1",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch3c.mjs": {
+      "sha256": "ed90c8531bb5a753fdc5db600049fcadcd5b728df4bb0c9ca2a0c5f239ba76d9",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch3d.mjs": {
+      "sha256": "3bb02a3a13a2e1911aac12241b9656d627cd97321f88317a2570d7377c11c2d1",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch4.mjs": {
+      "sha256": "62d12f46c8b0a35d77d5dd2bcdc512e523cc359e1d098744c4104a8990add97d",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch5.mjs": {
+      "sha256": "faae978eae2d25a01b97e281396ea27ff030d348df18bb249174c6cedfb24f92",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch5b.mjs": {
+      "sha256": "8b14b88a37cba2723f05b8b17238c7e29f749c1d2af4c8fbe666dae1ee0301ab",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch5c.mjs": {
+      "sha256": "97d24405c1df82ceb29157f89681f9731346a266f49f8df0aeee1161a767afa2",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch5d.mjs": {
+      "sha256": "76eb65f9eaa858a206917a3838ab9c7c6593210682d43be5dac57b8296105714",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch5e.mjs": {
+      "sha256": "3505cf665aa44d1462c9bef0b9124f587644ac3193799fb4c20094631e2ea6fb",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-chain-complete.mjs": {
+      "sha256": "0d2a16ed22deac6bf5ef4892f7ec91406686d7e1b1ca3a4642ede8a44c3db07e",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-chain-decline.mjs": {
+      "sha256": "8e21d13e8817fd26a4d00b8de1b34aeab4ad523f5810bea15bb92b53fc11cf84",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-chain-fresh.mjs": {
+      "sha256": "152445b483461690e9c7912bc72f8cf7e1615c63d572f628eb2a2753d9894986",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-chain-suspend-then-consent.mjs": {
+      "sha256": "6f79d647a3c98d6876a4b04b365d2d09dbd55b8ca88614a972df823ae9ad65e5",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-eg-all-v2.mjs": {
+      "sha256": "0331e69d3eb9dd5259fd9a0d6b6f1f5964b628878f2a49b5bf8ff49eb6417c68",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-eg-all.mjs": {
+      "sha256": "d509f6003c82cb98ea84454928876d808fb1d7dc0eb00d64493119c1224298d6",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-eg-contractor-probes.mjs": {
+      "sha256": "a747c8d208a41eb34a543a4c7885963ea3cc95809ddc68ab49f7217a70f4149d",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g00-g03.mjs": {
+      "sha256": "5a5e013c4d6cbdadfb9ca248c89ce7294c8a449db2d87ffef311c56345e64280",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g04.mjs": {
+      "sha256": "eb845bce872410a89dbaf81352f362b594a9caf52f4681526dece2b1aea85b81",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g04b.mjs": {
+      "sha256": "956e2628debfb348d2082d8c56d6284090081078e94640d526eb75932ed33e97",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g05.mjs": {
+      "sha256": "b362104ad5b77c99f5b7023bd0c5a9ab160911c18a50b102c3b0dc8b9fe47bbe",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g11-resume.mjs": {
+      "sha256": "35e7f9d17938a014b26dfd0f6015f0d076a4d7509d6df84f52e6219b3fa1056a",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g11.mjs": {
+      "sha256": "3aca0c98dbb8cf113d635beb3436c3ebfafd064648223a8eb5202a282a60ce20",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g12-rerun.mjs": {
+      "sha256": "4dfda27a32c0f3679b44eeff9a657762a9042e831da333ac4ac03e35897b9230",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g12-v2.mjs": {
+      "sha256": "43d39be08d381302caa217ccb4be6b146fc2d51b7ce1a0ef73dc212aee4f9466",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g12.mjs": {
+      "sha256": "b1fa263dbc3755599b18eedf07635f39071af19fad25adaa7f664d0c1e59a8a1",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g13.mjs": {
+      "sha256": "29d0bf012d3741f430f646b7eeaa7db47c968d6003a12b0113ade2a9ce4db529",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g14-v2.mjs": {
+      "sha256": "d357f129d02d34b639fb2144cb308ba0eeb93f7e0b5ac923bfcc75a1851b0587",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs": {
+      "sha256": "cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs": {
+      "sha256": "496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/gen-eg-inputs.mjs": {
+      "sha256": "b746b056a66fdeaf51e1ec2d6b904b9e44f1da862694cf5e9d13b25e6041566a",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/gen-freeze-env.sh": {
+      "sha256": "191733a1e520353766eca5087124437efcc5d4edae82e99b9cca88d22bc5628a",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/gen-synthetic-evidence-pdf.mjs": {
+      "sha256": "383e47ff7f075dd6878958cbefe1fca4176294603d220f8e2166b0da16062db7",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/harness.mjs": {
+      "sha256": "962a895014ecee285cd3852c0f018a9c57baf97784d68104767e30f6c2e789a2",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/harness2.mjs": {
+      "sha256": "6428778e3e2d02fd74d900e51e5793e9c08b36978133ac40d7f60247100336e5",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-containment.mjs": {
+      "sha256": "812c7a2ec5890e5def337aca4736319ce480033e52555096c9df3bf109f9895d",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-emission.mjs": {
+      "sha256": "608618a4b83fdae92361e33cba74ac215334754c8df41de6e55fdd215b1964df",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs": {
+      "sha256": "c4da123de97a20f2128f05def5a1a0f1047891e489592ad86c38247988683962",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-env-gen.sh": {
+      "sha256": "1875d1d4f635f0ab20bbd992650369b9134e7f92a56f6748fb1dcf0a9c79006e",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs": {
+      "sha256": "ca3364a610cd586d6978e3d738cc408ed80744cedb0318a0e2c7f4dea8785c4c",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-rc-dbname.mjs": {
+      "sha256": "cac64851f93f5091f1b4bf5478ce4461572411184a7f85bcd87ad9a0a046cfde",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-server-launcher.mjs": {
+      "sha256": "11f3d378e70127a7e8d117cecaaee73d0c6c45daeb05093c83016e912b240772",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs": {
+      "sha256": "b52e71ab472dcd6bdade7d28a50261682e89efedc93f5c42751067b087a70d26",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/run-end-to-end-fixture-proof.mjs": {
+      "sha256": "160e9c98f58ff2e240a98a1b78841a1ab2efb3ed207acf80cf10ded07f67cabe",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/scan-package-boundary.mjs": {
+      "sha256": "2b16ebae8e531d17e0eab089ef72ce7931be11f04057fb6d65c7f26a5bb18d1b",
+      "provenance": "pin-tree-exact"
+     }
+    },
+    "divergentFromPin": [],
+    "gitExecutable": {
+     "path": "/usr/bin/git",
+     "sha256": "d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"
+    },
+    "repoIdentity": {
+     "gitDirResolved": "/tmp/hv-bind/.git"
+    }
+   },
+   "recordedAt": "2026-12-20T17:52:22.964Z",
+   "prevEntryHash": "17cd03858b32a0a708e320556aacb60573e97969a68f11f65d870527cefc70f7",
+   "witness": {
+    "type": "machine",
+    "kind": "harness-contract",
+    "command": "sha256 of every harness file + git show <pin>:<path> provenance classification",
+    "observed": {
+     "fileCount": 55,
+     "divergentCount": 0
+    }
+   },
+   "entryHash": "08359ddfa43f9098d48dcd70b5f0e0cec159b2b120f6c8eb9ebf79f80e5c99d8"
+  },
+  {
+   "seq": 2,
+   "key": "autocrlfInputVerified",
+   "value": false,
+   "recordedAt": "2026-12-20T17:52:23.246Z",
+   "prevEntryHash": "08359ddfa43f9098d48dcd70b5f0e0cec159b2b120f6c8eb9ebf79f80e5c99d8",
+   "witness": {
+    "type": "machine",
+    "kind": "autocrlf-input",
+    "command": "git config core.autocrlf + tracked-file CR-byte scan",
+    "observed": {
+     "configValue": "input",
+     "configScope": "local-explicit",
+     "platform": "linux",
+     "trackedFileCount": 8814,
+     "scannedTextFiles": 7484,
+     "binarySkipped": 342,
+     "crContaminatedFiles": [
+      "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+      "docs/rc-g24-rollup-validation.md",
+      "lane-evidence/alva/heartbeats.md",
+      "lane-evidence/arsen/rc-g24-rollup-validator-implementation-2026-12-16.md",
+      "lane-evidence/ci-doctor/ci-validation-next-batch-queue-gatec-v8-addendum-2026-12-19.md",
+      "lane-evidence/ci-doctor/cigate-evidence-compact-schema-v3-specification-2026-12-18.json",
+      "lane-evidence/ci-doctor/evidence-artifact-size-scan-landed-merge-validation-2026-12-18.json",
+      "lane-evidence/ci-doctor/evidence-artifact-size-scan-landed-merge-validation-2026-12-18.md",
+      "lane-evidence/ci-doctor/staging-v2-gatec-canonical-windows-rerun-2026-12-18.json",
+      "lane-evidence/ci-doctor/staging-v2-gatec-canonical-windows-rerun-2026-12-18.md",
+      "lane-evidence/ci-doctor/staging-v2-rt-cure-pack-machine-review-2026-12-18.json",
+      "lane-evidence/ci-doctor/staging-v2-rt-cure-pack-machine-review-2026-12-18.md",
+      "lane-evidence/code-health/escape-anatomy-coverage-gap-unification-2026-12-20.md",
+      "lane-evidence/code-health/gate-c-triple-typecheck-sweep-2026-12-20.md",
+      "lane-evidence/code-health/migration-eol-v2-review-2026-12-17.md",
+      "lane-evidence/code-health/qa-migration-eol-hardening-review-2026-12-17.md",
+      "lane-evidence/code-health/qa-migration-eol-review-amendment-2026-12-17.md",
+      "lane-evidence/code-health/typecheck-repair-corroboration-2026-12-20.md",
+      "lane-evidence/latency-optimizer/heartbeats.md",
+      "lane-evidence/noe/synthetic-email-universal-sweep-v2-2026-12-17.patch"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "/tmp/hv-bind/.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "/usr/lib/postgresql/14/bin:/opt/.devin/package/custom_binaries:/home/ubuntu/.local/bin:/opt/.devin/package/custom_binaries:/home/ubuntu/.local/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/ubuntu/.cargo/bin:/home/ubuntu/.pyenv/shims:/home/ubuntu/.pyenv/bin:/home/ubuntu/.nvm/versions/node/v24.22.3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "/usr/bin/git",
+      "sha256": "d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"
+     }
+    }
+   },
+   "entryHash": "e594dc147261cd4555c053afd205137b7c6b9519de9551246d134d89950781c1"
+  },
+  {
+   "seq": 3,
+   "key": "checkoutCleanAtStart",
+   "value": true,
+   "recordedAt": "2026-12-20T17:52:23.422Z",
+   "prevEntryHash": "e594dc147261cd4555c053afd205137b7c6b9519de9551246d134d89950781c1",
+   "witness": {
+    "type": "machine",
+    "kind": "checkout-clean",
+    "command": "git status --porcelain --untracked-files=all (explicit measurement env) + exact dotenv-loadable absence enumeration + pin-bound HEAD + whitelist-bounded residue",
+    "observed": {
+     "dirtyFileCount": 0,
+     "headSha": "df1b16bf96aaa1b9a2e7dbfea55e27149930dc51",
+     "dirtyFiles": [],
+     "headBindsToPin": true,
+     "journalPin": "df1b16bf96aaa1b9a2e7dbfea55e27149930dc51",
+     "dotenvLoadableResidue": [],
+     "ignoredResidueInventoryCount": 18288,
+     "nonWhitelistedResidueCount": 0,
+     "nonWhitelistedResidue": [],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "/tmp/hv-bind/.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "/usr/lib/postgresql/14/bin:/opt/.devin/package/custom_binaries:/home/ubuntu/.local/bin:/opt/.devin/package/custom_binaries:/home/ubuntu/.local/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/ubuntu/.cargo/bin:/home/ubuntu/.pyenv/shims:/home/ubuntu/.pyenv/bin:/home/ubuntu/.nvm/versions/node/v24.22.3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "/usr/bin/git",
+      "sha256": "d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"
+     }
+    }
+   },
+   "entryHash": "7c2994bf9763d4d5d0f1c61e14945e6e9075f693fc8beddd4e05b6fb34e1dba0"
+  },
+  {
+   "seq": 4,
+   "key": "dbAbsentAtInit",
+   "value": true,
+   "recordedAt": "2026-12-20T17:52:23.496Z",
+   "prevEntryHash": "7c2994bf9763d4d5d0f1c61e14945e6e9075f693fc8beddd4e05b6fb34e1dba0",
+   "witness": {
+    "type": "machine",
+    "kind": "db-absent",
+    "command": "pg_database existence query for lease_purchase_os_rc_df1b16bf_96bcd15b13e8",
+    "observed": {
+     "databaseExists": false,
+     "witnessExpectation": "db-absent"
+    }
+   },
+   "entryHash": "0efb620093d5647394071db8c557411130413c34e8b50206fbf4f12ca8ac90ce"
+  },
+  {
+   "seq": 5,
+   "key": "startedAt",
+   "value": "2026-12-20T17:52:23.549Z",
+   "recordedAt": "2026-12-20T17:52:23.549Z",
+   "prevEntryHash": "0efb620093d5647394071db8c557411130413c34e8b50206fbf4f12ca8ac90ce",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "727f308d6dd7e11292adb4808e689adf4459adb213085093b880f61d115bea50"
+  },
+  {
+   "seq": 6,
+   "key": "migrationStartedAt",
+   "value": "2026-12-20T17:52:23.653Z",
+   "recordedAt": "2026-12-20T17:52:23.654Z",
+   "prevEntryHash": "727f308d6dd7e11292adb4808e689adf4459adb213085093b880f61d115bea50",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "2018cc53f8dc65c7e00de588d0bcd91c5dc9bc297bac910195872e33f7e835f4"
+  },
+  {
+   "seq": 7,
+   "key": "migrationFinishedAt",
+   "value": "2026-12-20T17:52:29.241Z",
+   "recordedAt": "2026-12-20T17:52:29.242Z",
+   "prevEntryHash": "2018cc53f8dc65c7e00de588d0bcd91c5dc9bc297bac910195872e33f7e835f4",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "4a5329fe5e6d6d9287e1c492e6cf194f6f65e15ab910265a6e5ed236d55185a2"
+  },
+  {
+   "seq": 8,
+   "key": "migrationCommandFamily",
+   "value": "db:migrate",
+   "recordedAt": "2026-12-20T17:52:29.288Z",
+   "prevEntryHash": "4a5329fe5e6d6d9287e1c492e6cf194f6f65e15ab910265a6e5ed236d55185a2",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "operator-entered — admissible only for non-certification facts"
+   },
+   "entryHash": "31ecb23006a3f267b306c631e731af1d5d6d005f13b1a9592b7e3771672d8a04"
+  },
+  {
+   "seq": 9,
+   "key": "seedFinishedAt",
+   "value": "2026-12-20T17:55:28.450Z",
+   "recordedAt": "2026-12-20T17:55:28.450Z",
+   "prevEntryHash": "31ecb23006a3f267b306c631e731af1d5d6d005f13b1a9592b7e3771672d8a04",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "95b853be356800112a5b24eb612c736059f9999288745ab93833d7fb9d96fcd3"
+  },
+  {
+   "seq": 10,
+   "key": "seedCommandFamily",
+   "value": "db:seed",
+   "recordedAt": "2026-12-20T17:55:28.499Z",
+   "prevEntryHash": "95b853be356800112a5b24eb612c736059f9999288745ab93833d7fb9d96fcd3",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "operator-entered — admissible only for non-certification facts"
+   },
+   "entryHash": "30510458a929f248bf1e0bb88ebe1352eaead2d048cb2caa004cfbe38c6efd2a"
+  },
+  {
+   "seq": 11,
+   "key": "dbPresentAfterProvisioning",
+   "value": true,
+   "recordedAt": "2026-12-20T17:55:28.579Z",
+   "prevEntryHash": "30510458a929f248bf1e0bb88ebe1352eaead2d048cb2caa004cfbe38c6efd2a",
+   "witness": {
+    "type": "machine",
+    "kind": "db-present",
+    "command": "pg_database existence query for lease_purchase_os_rc_df1b16bf_96bcd15b13e8",
+    "observed": {
+     "databaseExists": true,
+     "witnessExpectation": "db-present"
+    }
+   },
+   "entryHash": "0ad1c60abaeadd217a0204a93f1e88ee17d316f12c60e780fab68ccc01ed3875"
+  },
+  {
+   "seq": 12,
+   "key": "serverAppEnv",
+   "value": "test",
+   "recordedAt": "2026-12-20T17:56:48.011Z",
+   "prevEntryHash": "0ad1c60abaeadd217a0204a93f1e88ee17d316f12c60e780fab68ccc01ed3875",
+   "witness": {
+    "type": "machine",
+    "kind": "server-app-env",
+    "command": "launcher-attestation constructor measurement, pin-bound",
+    "observed": {
+     "APP_ENV": "test",
+     "source": "launcher spawnEnvironmentEvidence.nonSecretOperationalParameters — constructed by the server parent, never the operator shell",
+     "launcherArtifactSha256": "a98b27611ed0f874d4be1becdc5fefd728bb28ec1c3d35bc6bd0f068b247f09a",
+     "launcherCommitSha": "df1b16bf96aaa1b9a2e7dbfea55e27149930dc51"
+    }
+   },
+   "entryHash": "91e0cccffd3f9496e83f891fc4ee9fb2ecbfc6fb9bdf2f6e8a7c5de10d34531c"
+  }
+ ]
+}

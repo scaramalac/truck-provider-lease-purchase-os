@@ -1,0 +1,50 @@
+{
+ "control": "MC-3",
+ "executedAt": "2026-12-20T18:02:19.802Z",
+ "pin": "df1b16bf96aaa1b9a2e7dbfea55e27149930dc51",
+ "executor": "cto-coordinator-host",
+ "results": {
+  "C1_skeleton": {
+   "gateResult": {
+    "renderComplete": false,
+    "terminalNodeCount": 42,
+    "stabilized": false
+   },
+   "elapsedMs": 6083,
+   "pass": true,
+   "basis": "gate never declared completion at skeleton composition — measurement never taken at skeleton"
+  },
+  "C2_operational": {
+   "errorRenderStructured": false,
+   "httpStatus": 200,
+   "formCount": 1,
+   "operationalControlCount": 4,
+   "dataRowCount": 1,
+   "pass": true
+  },
+  "C3_errorRender": {
+   "shellLess": {
+    "errorRenderStructured": true,
+    "formCount": 0,
+    "operationalControlCount": 1
+   },
+   "shellRetained": {
+    "errorRenderStructured": true,
+    "formCount": 0,
+    "operationalControlCount": 1
+   },
+   "pass": true
+  },
+  "C4_transportFailure": {
+   "navigationError": "Error: page.goto: net::ERR_UNSAFE_PORT at http://127.0.0.1:9/\nCall log:\n  - navigating to \"http://127.0.0.1:9/\", waiting until \"domcontentloaded\"\n",
+   "httpStatus": null,
+   "pass": true
+  },
+  "C5_5xx": {
+   "httpStatus": 500,
+   "navigationError": null,
+   "pass": true
+  }
+ },
+ "verdict": "pass"
+}
