@@ -313,7 +313,11 @@ function transformChain(output) {
     const g5 = output.g05 || {};
     const blockedRatio = pairRatio(g5.blockedAfterGeneration);
     const g5Delta = g5.reviewDecisionRowsDelta !== undefined ? g5.reviewDecisionRowsDelta : null;
-    const g5Observed = (g5Delta !== null && blockedRatio)
+    // FALS-B1a repair: the org-consistency guard must be load-bearing, never decorative —
+    // a mismatched window org voids the delta measurement itself, so the guard state is
+    // composed into the observed string: mismatch can never satisfy the delta regex.
+    const g5OrgOk = g5.orgConsistency === 'workflow-org-matches-subject-org';
+    const g5Observed = (g5Delta !== null && blockedRatio && g5OrgOk)
       ? `reviewDecisionRowsDelta=${g5Delta};blockedBefore=${blockedRatio.a};blockedAfter=${blockedRatio.b}` : null;
     emit('UAT-G05', 'management approval does not unblock', [
       assertion('approval_simulation_no_unblock', 'regex', '^reviewDecisionRowsDelta=0;blockedBefore=(\\d+);blockedAfter=\\1$', g5Observed),
