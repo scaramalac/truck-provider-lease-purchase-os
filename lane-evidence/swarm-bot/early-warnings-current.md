@@ -1,14 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-20T06:17:53.661Z)
+# SWARM BOT early warnings — current (2026-12-20T06:23:03.456Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 1m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T05:16:13.000Z |
-| critical | noe | dead | 11h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 3h 33m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | space | idle | 22m | vanilla-router | — | 2026-12-20T05:55:26.000Z |
-| critical | transport-primary | dead | 21h 38m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| warning | cto | idle | 1h 6m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T05:16:13.000Z |
+| critical | noe | dead | 12h 1m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 3h 38m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| critical | transport-primary | dead | 21h 43m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** f662963 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
