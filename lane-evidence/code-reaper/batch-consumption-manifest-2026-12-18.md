@@ -79,3 +79,7 @@ Machine-executed per the contingency; full record in `dead-code-crdc019r-validat
 - **CR-DC-019** (`G14_CROSS_REFERENCE_EFFECTS`): deadness re-verified (zero consumers — v4 did not consume the constant), but original patch FAILS against post-v4 bytes (context overlap with mutation). **Regenerated as CR-DC-019R** (`cr-dc-019r-remove-dead-g14-cross-reference-effects-constant-postv4.patch`, sha256 `834d514fd7e88ab7…`): apply-forward PASS, tsc exit 0 empty, ESLint exit 0 empty in canonical worktree. CR-DC-019R SUPERSEDES CR-DC-019 for post-pin consumption; the original is retained as pin-era provenance only.
 - Caveat: validation base is post-v4 origin `ef9aab56`; v4 review chain open — if bytes amend before pin cut, mechanical re-verification required.
 - Candidate count back to 15 active: 13 carry-forward + CR-DC-018 carried + CR-DC-019R regenerated.
+
+## RE-PIN RE-BASELINE COMPLETE — pin `df1b16bf` — 2026-12-20T17:35Z
+
+Full record: `dead-code-repin-rebaseline-2026-12-20.md`. Machine-verified: gate-1 blob equality 23/24 unchanged; the one mutation (`lib/rc-g24-uat-rollup.ts`) already covered by CR-DC-019R whose validation base is byte-identical to the pin blob. Composition validation at exact pin bytes: tsc 0 empty, ESLint 0 empty, apply/reverse roundtrip LF-exact. **All 15 candidates re-established pin-exact; tranche consumption-ready.** Provenance note: this manifest's filename dates from the old-pin era; content is re-baselined against `df1b16bf` as of this entry.

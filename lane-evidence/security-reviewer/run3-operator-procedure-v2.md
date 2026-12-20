@@ -5,7 +5,9 @@
 - OQ2-3 CLOSED: scan oracle reference = EMPTY SET at pin (scanner canon-native green; any finding fail-closed-red); oracle retained as regression detection, reference machine-derived at pin composition never reused.
 - OB-P1/OB-P2 carried into certification-record obligations: measurement/fixture SQL classification load-bearing at this pin exactly; migration-count execution-time-verified never documentation-trust.
 - OQ2-4 remains open (CTO adjudication surface — mirror host logistics).
-v2.0 history carried verbatim below.
+**v2.2 delta (arman E-P1 erratum swept):** §3.1 stale conditional removed — the resolution is authoritative in-body: execute the pin-native wrappers exactly as run-2 (byte-identical canonized shims). v2.1/v2.0 history carried verbatim below.
+
+(prior) v2.0 history carried verbatim below.
 
 Author: security-reviewer, operator seat (warm-host reuse adopted per CTO OQ-4). Basis: run-2 procedure v1.12 (ratified, production-proven end-to-end) forward-versioned to pin df1b16bf96aaa1b9a2e7dbfea55e27149930dc51. Zero execution authorization implied — execution awaits arman adversarial review + CTO ratification + MC-1..6 mirror verification green (ratification-blocking per pre-commitment).
 
@@ -30,7 +32,7 @@ Author: security-reviewer, operator seat (warm-host reuse adopted per CTO OQ-4).
 - Server launch via freeze-server-launcher + attestation; emission machinery witnesses as in run-2.
 
 ## 3. Driver execution sequence (composition deltas per atlas briefing absorbed)
-1. Chain wrappers via mode-named shims — UNLESS the pin tree now carries the wrapper-equivalents natively (composition question for review: run-2's wrappers were overlay shims executing pin drivers with mode flags; if pin harness2/driver emission is unchanged, the same wrapper arrangement reconstructs as contingency-overlay members at pin-native bytes — exact mechanics resolved at procedure finalization, machine-enumerated never narrative).
+1. Chain wrappers via the pin-native mode-named shims — exec-chain-complete.mjs / exec-chain-decline.mjs / exec-chain-suspend-then-consent.mjs canonized into the pin byte-identical to the run-2 adjudicated shims (0d2a16ed22de…). Pin-native execution direct; drivers execute the WRAPPERS, never exec-chain-fresh directly — naturally-distinct journal keys, zero frozen-byte mutation, exactly as run-2.
 2. **Management-ceremony probes IN SEQUENCE** (oracle + cf-probes extensions) — batch-blocking gates per coverage adjudication; omission is enumeration-completeness violation. Exact insertion point per qa-engineer probe documentation.
 3. **Regression probes mandatory** (OQ-addendum): the EXACT two run-2 failing input classes — omitted required checkbox; short decline reason — exercised as controlled-feedback STRUCTURAL measurements (DOM state/response semantics, never keyword). Both must produce controlled feedback; unhandled-error observation = product-regression finding, run stops fail-closed for escalation.
 4. EG driver: render-stability gating — runtime materially longer (~5-15 min budgeted; stability constant never tuned down under tempo pressure); post-gate screenshots; surfaceStructures vectors in evidence.
