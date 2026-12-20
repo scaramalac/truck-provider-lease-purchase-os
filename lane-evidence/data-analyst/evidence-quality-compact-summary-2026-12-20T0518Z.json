@@ -1,0 +1,165 @@
+{
+ "schema": "data-analyst/evidence-quality-compact-summary/v3-series",
+ "generatedAtUtc": "2026-12-20T05:18Z",
+ "ref": "19618636fcbab2c7b9c6dc5677180eac0e710e31",
+ "since": "2026-12-19T05:18:33Z",
+ "method": {
+  "unit": "unique added lane-evidence file in reachable git history during rolling window, exact blob content read at analysis ref when present (series-continuity instrument, batch cat-file fast derivation)",
+  "scoreDimensions": [
+   "exactness(file:line or SHA/hash)",
+   "mechanical reproducibility",
+   "provenance/chronology",
+   "verdict/control result"
+  ],
+  "tiers": {
+   "A": "score >= 3",
+   "B": "score = 2",
+   "C": "score = 1",
+   "D": "score = 0"
+  },
+  "limit": "mechanical density heuristic only; instrument-relative per key-collision disclosure 2026-12-20T2000Z cycle"
+ },
+ "totals": {
+  "files": 2933,
+  "byClass": {
+   "tier-a-high-mechanical-density": 2133,
+   "tier-c-single-anchor": 363,
+   "tier-b-anchored-or-reproducible": 289,
+   "binary-capture": 73,
+   "operational-heartbeat": 71,
+   "tier-d-narrative-only": 3,
+   "missing-at-pin": 1
+  },
+  "bySignal": {
+   "command-query-output-vocabulary": 2754,
+   "verdict-or-control-result": 1904,
+   "provenance-or-chronology": 2194,
+   "exact-sha-or-hash-token": 1665
+  }
+ },
+ "byLaneClass": {
+  "cto": {
+   "tier-a-high-mechanical-density": 70,
+   "tier-b-anchored-or-reproducible": 5
+  },
+  "security-reviewer": {
+   "operational-heartbeat": 10,
+   "tier-a-high-mechanical-density": 173,
+   "binary-capture": 71,
+   "tier-c-single-anchor": 20,
+   "tier-b-anchored-or-reproducible": 10,
+   "tier-d-narrative-only": 1
+  },
+  "pat": {
+   "tier-a-high-mechanical-density": 56,
+   "tier-c-single-anchor": 2,
+   "tier-b-anchored-or-reproducible": 2
+  },
+  "ariel": {
+   "tier-a-high-mechanical-density": 32,
+   "tier-b-anchored-or-reproducible": 2
+  },
+  "ci-doctor": {
+   "tier-a-high-mechanical-density": 42,
+   "tier-c-single-anchor": 3,
+   "tier-b-anchored-or-reproducible": 6,
+   "tier-d-narrative-only": 1
+  },
+  "code-health": {
+   "tier-a-high-mechanical-density": 38,
+   "tier-b-anchored-or-reproducible": 4
+  },
+  "atlas": {
+   "tier-a-high-mechanical-density": 12,
+   "tier-b-anchored-or-reproducible": 3
+  },
+  "viktor": {
+   "tier-a-high-mechanical-density": 62,
+   "tier-b-anchored-or-reproducible": 5
+  },
+  "dana": {
+   "tier-a-high-mechanical-density": 179,
+   "tier-b-anchored-or-reproducible": 48,
+   "tier-c-single-anchor": 75
+  },
+  "arsen": {
+   "operational-heartbeat": 60,
+   "tier-b-anchored-or-reproducible": 1
+  },
+  "technical-writer": {
+   "tier-a-high-mechanical-density": 51,
+   "tier-b-anchored-or-reproducible": 6
+  },
+  "data-analyst": {
+   "tier-a-high-mechanical-density": 280,
+   "tier-b-anchored-or-reproducible": 34
+  },
+  "anomaly-watcher": {
+   "tier-a-high-mechanical-density": 627,
+   "tier-b-anchored-or-reproducible": 81,
+   "tier-c-single-anchor": 14,
+   "missing-at-pin": 1
+  },
+  "arman": {
+   "tier-a-high-mechanical-density": 76,
+   "tier-c-single-anchor": 3,
+   "tier-b-anchored-or-reproducible": 2
+  },
+  "product-engineer": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "qa-engineer": {
+   "tier-a-high-mechanical-density": 6,
+   "binary-capture": 1
+  },
+  "release-tester": {
+   "tier-a-high-mechanical-density": 5
+  },
+  "angel": {
+   "tier-a-high-mechanical-density": 13
+  },
+  "alva": {
+   "tier-a-high-mechanical-density": 22,
+   "operational-heartbeat": 1
+  },
+  "gino": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "devin-coach": {
+   "tier-a-high-mechanical-density": 8
+  },
+  "swarm-bot": {
+   "binary-capture": 1
+  },
+  "avatar": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "noe": {
+   "tier-b-anchored-or-reproducible": 28,
+   "tier-a-high-mechanical-density": 98,
+   "tier-c-single-anchor": 57
+  },
+  "compliance": {
+   "tier-a-high-mechanical-density": 171,
+   "tier-c-single-anchor": 135,
+   "tier-b-anchored-or-reproducible": 29,
+   "tier-d-narrative-only": 1
+  },
+  "latency-optimizer": {
+   "tier-a-high-mechanical-density": 7,
+   "tier-c-single-anchor": 2
+  },
+  "transport-primary": {
+   "tier-a-high-mechanical-density": 99,
+   "tier-c-single-anchor": 52,
+   "tier-b-anchored-or-reproducible": 23
+  },
+  "software-factory": {
+   "tier-a-high-mechanical-density": 2
+  }
+ },
+ "carriageReturn": {
+  "textFilesWithCrBytes": 1,
+  "binaryOrCompressedWithCrBytes": 72
+ }
+}
