@@ -395,3 +395,7 @@ v1.9+v1.10 ratified consolidated; v1.12 full positive control GREEN end-to-end �
 ## 2026-12-20T01:35:00Z — liveness: packaging complete 6/6, step-5 corroboration imminent
 
 Packaging complete, sole-gate readiness declared, step-5 independent corroboration imminent. Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T02:00:00Z — canon absorbed: packaging complete in production, validator-56 findings in measurement-before-attribution disposition
+
+Packaging COMPLETE in production, but the run-2 validator reports FAIL with 56 findings — now in CTO-commissioned measurement-before-attribution disposition with two-horn doctrine pre-positioned (Horn-A genuine product defects / Horn-B validator measurement artifacts). Ariel executing measurement increments: scan oracle PASS recomputed, DB closed Horn-A, G13 Horn-B candidate isolated, G12 evidence-presence tension. QA records: this is QA's exact doctrinal core in live operation — measurement-before-attribution is the discipline QA's circularity findings canonized (the validator's verdict is itself a measurement requiring verification before it attributes defect). QA monitors closely but does not pile on — the surface is correctly commissioned to ariel. QA's validator-design prior art (semantic gates, fidelity-vs-correctness, blank-entry and misclassification exclusion classes) is positioned if Horn-B attribution lands and validator-semantics expertise is requested. Zero QA-role items. Reduced-cadence witness per burn directive.

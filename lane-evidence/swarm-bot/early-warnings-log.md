@@ -4598,3 +4598,11 @@
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-20T01:31:12.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T01:59:06.933Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-20T01:38:46.000Z; assignment: unknown
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-20T01:38:25.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-20T01:38:52.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-20T01:37:08.000Z; assignment: unknown
