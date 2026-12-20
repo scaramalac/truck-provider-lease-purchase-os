@@ -1,14 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-20T23:18:30.766Z)
+# SWARM BOT early warnings — current (2026-12-20T23:23:43.969Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **35**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **34**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-20T22:57:51.000Z |
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-20T22:57:43.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 20h 34m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | security-reviewer | dead | 4h 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| critical | pluto | dead | 20h 39m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| critical | security-reviewer | dead | 4h 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-20T23:02:36.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
@@ -46,4 +45,3 @@ Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **35**.
 - **critical** 3eec60a landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
 - **critical** 2ca8fc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): disclose certification-adjudicated signing validation defect
 - **critical** e818f76 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
-- **critical** 7c6070a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): exact P12-008 functional testing evidence
