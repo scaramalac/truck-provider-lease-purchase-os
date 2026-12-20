@@ -259,3 +259,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T10:45Z — cf-probes management extensions cross-review CONVERGENT PASS: self-tests re-executed green + 5 independent negative controls (NIC-M1..M5) executed against byte-exact witness functions — partial-execution visibility machine-real; all 3 management probes correctly wire management witnesses; fail-fast arrangement error correct
   - EG access-semantics adjudication absorbed — measurement target architecturally absent from UI by correct product design; carriage-requirement framing superseded; census-revalidation-at-pin added to Step-5 checklist
   - gate item (a) oracle extension still open — release-tester v4 management supplement pending
+
+- 2026-12-20T11:05Z — batch composition ruling absorbed; pre-assembly review readiness ARMED with pre-computed anchors: 6 product-file blob hashes at staging tip + scanner composition independently reproduced (sha256 87b8ce74..., both patches apply clean from blob extraction, CR counts 0/0)
+  - COMPOSITION DISCREPANCY flagged pre-assembly: ruling enumerates traceability-CSV honest-status corrections, machine-verified ZERO CSV involvement in the 4 staging commits — erratum-or-missing-content must resolve before assembly per landing-boundary discipline
+  - autocrlf patch-consumption rule adopted: all artifact consumption via git blobs never working-tree
