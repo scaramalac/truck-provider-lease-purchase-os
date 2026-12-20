@@ -299,3 +299,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-20T15:35Z — second escape unified accounting published: reanchor verified byte-exact (5/5 spot-checks exact), unified root confirmed — procedure upgrade GENERALIZED to full validation-floor elements (compile+test+lint+scan CI-equivalent-in-kind); escape-1 typecheck-only upgrade was right direction insufficient scope
   - T5 ancestry set gains fifth required element 994b1e43; transitivity unaffected (test-surface-only repair)
+
+- 2026-12-20T15:58Z — third escape absorbed with attribution precision: fixture incoherence is PRE-EXISTING LATENT not batch-introduced (alva not-batch verified; repair df1b16bf constrains fixture query to EG-provisioned orgs) — distinct in kind from escapes 1-2 which were batch-introduced and review-net-owned
+  - honest accounting precision: escape-3 could NOT have been caught by pre-landing review — required full environment execution; escapes 1-2 remain the review-net hole ariel partially owns; darkness-duration doctrine sound — escape count measures floor finally running, not batch contamination
+  - validation executing at exact commit with three repairs absorbed; T5 ancestry set now six elements (994b1e43 + df1b16bf validation-surface)
