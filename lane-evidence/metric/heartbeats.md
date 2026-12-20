@@ -167,3 +167,4 @@
 - 12:12Z batch assembly EXECUTING — census revalidation pre-computed, pin-time procedure reduced to byte-equality + drift-totality. No metric routing. Lane idle-correct.
 - 12:36Z run-3 batch LANDED — independent byte verification clean; validate failure root-caused as lane-evidence probe file not batch. No metric routing. Lane idle-correct.
 - 12:58Z batch triple-verified, v4 pin-gate ruled — per-class emission soundness machine-verified; dedup misattribution defect survives (dana). No metric routing. Lane idle-correct.
+- 13:21Z v4 pin-gate positive in motion — CRLF containment byte-verified, executor machinery-delta briefing absorbed. No metric routing. Lane idle-correct.
