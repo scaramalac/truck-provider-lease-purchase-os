@@ -4494,3 +4494,15 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-20T00:36:00.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-20T00:34:55.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-20T00:34:59.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T01:03:22.433Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-20T00:41:02.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-20T00:41:54.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-20T00:42:49.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-20T00:40:27.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
