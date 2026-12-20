@@ -428,3 +428,11 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-20T08:42:10.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-20T08:41:58.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-20T08:42:11.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T09:08:38.052Z
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-20T08:47:36.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-20T08:47:50.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-20T08:48:17.000Z; assignment: unknown
