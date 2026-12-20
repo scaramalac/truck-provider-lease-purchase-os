@@ -1391,3 +1391,15 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-20T18:08:31.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-20T18:08:50.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-20T18:34:43.302Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-20T18:12:57.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-20T18:12:23.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-20T18:12:41.000Z; assignment: V5 conformance review
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-20T18:12:24.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first

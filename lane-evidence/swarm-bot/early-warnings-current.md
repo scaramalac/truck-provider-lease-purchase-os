@@ -1,18 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T18:29:34.150Z)
+# SWARM BOT early warnings — current (2026-12-20T18:34:43.302Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **32**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **32**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-20T18:08:05.000Z |
-| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-20T18:08:36.000Z |
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T18:08:51.000Z |
-| warning | cto | idle | 36m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T17:53:08.000Z |
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-20T18:09:00.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-20T18:08:31.000Z |
+| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-20T18:12:57.000Z |
+| warning | avatar | idle | 22m | young-peace | Merge-train regression watch | 2026-12-20T18:12:23.000Z |
+| warning | cto | idle | 41m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T17:53:08.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 15h 45m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T18:08:50.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-20T18:12:41.000Z |
+| critical | pluto | dead | 15h 50m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-20T18:12:24.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
