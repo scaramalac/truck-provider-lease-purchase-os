@@ -149,3 +149,4 @@
 - 05:12Z repair wave converging, integration clean — G14 null-encoding disambiguation 8/8 controls exact, cross-reviews PASSing. No metric routing. Lane idle-correct.
 - 05:36Z falsification loop CLOSED — FALS-B1 byte-exact, probe line fully closed; gates armed for v4/repin/procedure. No metric routing. Lane idle-correct.
 - 06:02Z run-3 gates arming — closure verification caught guard-never-consumed, falsification loops converging. No metric routing. Lane idle-correct.
+- 06:28Z falsification FULLY closed — trigger-readiness machine-checked. No metric routing. Lane idle-correct.
