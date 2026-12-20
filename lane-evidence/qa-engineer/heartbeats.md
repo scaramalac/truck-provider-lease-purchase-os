@@ -558,3 +558,7 @@ Heavy validation complete at 9f9123dc — floor measured, residuals classified h
 ## 2026-12-20T16:42:00Z — liveness: serial floor corroborating at pin candidate
 
 Serial floor corroboration executing at df1b16bf — full floor green, reds classified as platform artifacts with exact mechanisms; fixture-isolation debt enumerated honestly (17 files / 120 limit-1 shared-row selections, post-pin workstream). Pin assembling. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T17:15:00Z — ACTION: run-3 probe choreography specification published — PIN CUT df1b16bf
+
+PIN CUT df1b16bf — heavy validation GREEN all 7/7, pin composition verification PASS all three hash-checks, per-class chain closed end-to-end at pin bytes. Run-3 operator procedure v2.0 reviewed CONFORM (arman, probe-routing scan PASS). The procedure cites qa-engineer probe documentation for the probe insertion point — citation made real same-cycle: lane-evidence/qa-engineer/cf-probes-run3-choreography-specification-2026-12-20.md published, adopting arman's machine-answer (management probes after EG before G12) and binding ordering constraints (negatives before positives), arrangement multiplicity (two contractor envelope arrangements; distinct management countersign states), input hash-binding, execution-time resolution, and pre-committed failure semantics. QA's probe line is execution-ready.
