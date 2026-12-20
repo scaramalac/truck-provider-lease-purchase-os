@@ -97,3 +97,7 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-20T04:36:30.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+
+## 2026-12-20T05:02:18.907Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-20T04:41:06.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
