@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-20T13:32:31.008Z)
+# SWARM BOT early warnings — current (2026-12-20T13:37:52.079Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **20**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **20**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-20T13:10:38.000Z |
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-20T13:12:03.000Z |
-| critical | noe | dead | 19h 11m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 10h 48m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-20T13:16:34.000Z |
+| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T13:15:50.000Z |
+| critical | noe | dead | 19h 16m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-20T13:15:27.000Z |
+| critical | pluto | dead | 10h 53m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T13:16:05.000Z |
+| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-20T13:16:37.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-20T13:12:16.000Z |
 
 ## Freeze-window warnings
 - **critical** 23a3725 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-020 obligation analytics row
