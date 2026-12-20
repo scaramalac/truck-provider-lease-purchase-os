@@ -139,3 +139,4 @@
 - 01:04Z v1.9+v1.10 ratified consolidated — FULL PACKAGING AUTHORIZED; positive control green end-to-end, v1.12 pin coherence finding in pipeline (fail-closed direction). No metric routing. Lane idle-correct.
 - 01:27Z packaging COMPLETE 6/6 green — full positive control end-to-end, terminal cascade, Step-5 imminent. No metric routing. Lane idle-correct.
 - 01:51Z run-2 packaging COMPLETE in production — validator fail 56 findings escalated; CTO commissioned measurement-before-attribution disposition, two-horn doctrine pre-positioned. No metric routing. Lane idle-correct.
+- 02:14Z attribution measurement progressing — two-horn census 52/4, 11/13 Class-D mechanisms exact, validator fail-56 zero-waivable honest-negative terminal artifact. No metric routing. Lane idle-correct.
