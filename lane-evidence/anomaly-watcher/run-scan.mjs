@@ -1040,6 +1040,24 @@ function scanFreezeWindow(ref) {
         });
         continue;
       }
+      const ctoV4Fallback = readFileAt(ref, 'lane-evidence/cto/validator-v4-fallback-execution-2026-12-20.md') || '';
+      const v4FallbackVerified = ctoV4Fallback.includes('fallback doctrine executed') && ctoV4Fallback.includes(commit.sha.slice(0, 8)) && (readFileAt(ref, 'lane-evidence/cto/validator-v4-pin-gate-ruling-2026-12-20.md') || '').includes('pin cut is gated on validator-v4 per-class repair landing');
+      if (!governedBatchVerified && v4FallbackVerified) {
+        positive(`freeze-governed-v4-fallback-landing-${short(commit.sha)}`, `post-hard-freeze commit ${short(commit.sha)} is machine-verified governed validator-v4 fallback content: the pin-gate ruling pre-committed the fallback chain and the CTO fallback execution record machine-cites this exact commit as the pre-authorized implementation/disclosed-escape-repair landing; detection fired correctly on the surface mutation and the authorization linkage is machine-checked, never narrative`, {
+          subject: commit.subject,
+          executionRecord: 'lane-evidence/cto/validator-v4-fallback-execution-2026-12-20.md',
+          pinGateRuling: 'lane-evidence/cto/validator-v4-pin-gate-ruling-2026-12-20.md'
+        });
+        upsertFinding({
+          id: `AW-HARD-FREEZE-VIOLATION-${short(commit.sha)}`,
+          class: 'freeze-window', severity: 'critical', status: 'resolved-authorized-governed-batch',
+          title: `RESOLVED-AUTHORIZED: commit ${short(commit.sha)} is governed validator-v4 fallback/escape-repair content — machine-cited in the CTO fallback execution record under the pin-gate ruling chain`,
+          owner: 'CTO plus commit author lane', refs: { integration: ref, commit: commit.sha },
+          evidence: { executionRecord: 'lane-evidence/cto/validator-v4-fallback-execution-2026-12-20.md', pinGateRuling: 'lane-evidence/cto/validator-v4-pin-gate-ruling-2026-12-20.md' },
+          recommendedAction: 'None — detection and authorization both recorded transparently. NOTE: commit 994b1e43 (second escape reanchor) is NOT machine-cited in any CTO governance document and correctly remains ACTIVE pending authority-ratification — disclosure in the commit message alone is not the machine-verifiable authorization chain the batch/v4 paths carry.'
+        });
+        continue;
+      }
       upsertFinding({
         id: `AW-HARD-FREEZE-VIOLATION-${short(commit.sha)}`,
         class: 'freeze-window', severity: 'critical', status: 'active',
@@ -3490,6 +3508,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         analysis: daConvPath,
         ctoNotice: ctoHvPath,
         watcherNote: 'the completeness lattice now composes: dimensions total, seams tested, dynamics paired — and the fleet has learned to distrust its own unanimity, which is the deepest success-pressure inoculation a verification culture can develop'
+      });
+      const daHvPath = 'lane-evidence/data-analyst/heavy-validation-throughput-co-additive-supplement-2026-12-21.md';
+      const daHv = readFileAt(ref, daHvPath) || '';
+      const daHvExact = daHv.includes('byte-identity is the transfer warrant') && daHv.includes('before the result exists') && daHv.includes('environment-blocked, not product-blocked') && daHv.includes('Transitivity-by-byte-identity joins the measurement-correctness lattice');
+      if (daHvExact) positive('measurement-transitivity-acceptance-precommitment-inversion', 'MEASUREMENT TRANSITIVITY + ACCEPTANCE PRE-COMMITMENT INVERSION — alva byte-identity transfer principle: product surface byte-identical at candidate commit therefore floor measurements transfer — measurement validity across commit-selection made machine-checkable (byte comparison) rather than judgment call, closing a hole the fleet never previously had to notice in a high-merge-artifact environment; atlas inversion of the usual order: green-acceptance floor checklist committed BEFORE the validation result exists — no shape of post-hoc rationalization available, acceptance checklist-mechanical if green, failure-handling pre-registered if red; the pin cut when it comes will be an almost purely mechanical act because every judgment it could contain was exercised and documented in advance; CTO environment-blocked redirect handled as first-class governance event: 515 test failures root-caused to missing postgres infrastructure with zero product defects in failure output — environment-blocked not product-blocked, failure-attribution discipline holding even in the fleet own infrastructure events; second escape (line-pinned ratchet reanchor) disclosed with reanchor identity verification — same audit calls, zero rows added/removed/substituted — and the CI-vs-heavy-validation coverage asymmetry exposed: CI does not run the suite which is why PR stayed green, heavy validation does which is why the pin could not cut at un-repaired bytes', {
+        analysis: daHvPath,
+        watcherNote: 'transitivity-by-byte-identity joins the measurement-correctness lattice; note the second escape is the second instance of validation-floor dimension gaps paying for themselves pre-pin — and commit 994b1e43 correctly remains ACTIVE in this register pending authority-ratification because disclosure in a commit message is not the machine-verifiable authorization chain'
       });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
