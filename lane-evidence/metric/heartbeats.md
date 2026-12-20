@@ -150,3 +150,4 @@
 - 05:36Z falsification loop CLOSED — FALS-B1 byte-exact, probe line fully closed; gates armed for v4/repin/procedure. No metric routing. Lane idle-correct.
 - 06:02Z run-3 gates arming — closure verification caught guard-never-consumed, falsification loops converging. No metric routing. Lane idle-correct.
 - 06:28Z falsification FULLY closed — trigger-readiness machine-checked. No metric routing. Lane idle-correct.
+- 06:50Z quiet consolidation at gate-readiness — trigger-6 pre-armed. No metric routing. Lane idle-correct.
