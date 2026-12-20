@@ -3,6 +3,7 @@
 **Status:** v1.12 — final completion of the certified-unit-aware member-producer repair; FULL POSITIVE CONTROL green end-to-end.
 - v1.12-D1: provenance-output completion — harnessProvenance.checkout.cleanAtStart repaired with honest form-labeling (boolean preserved for downstream contract; cleanAtStartEvidenceForm carries the measurement class — legacy machine-witness vs branch-c-pin-purity corroborated-operator-transport per the evidence-class ruling). ERRATUM on v1.11-D1's "zero residue" claim: a third reference existed at line 626, truncated out of my grep verification (head-truncation lesson, cascade-masking class again — caught by the full positive control, exactly what controls are for). New overlay pin sha256 b52e71ab472dcd6bdade7d28a50261682e89efedc93f5c42751067b087a70d26 (chain: a7febe12 → 44883fa7 → db5e62ae → f1cc8904 → b52e71ab).
 - v1.12-D2: **FULL POSITIVE CONTROL machine-verified in complete mirror** (.git unshallowed, db/ present): member production executes END-TO-END against run-2's real journal — "all 6 members published atomically": provisioning-transcript, migration-db-rows, seed-summary, harness-provenance, environment-attestation, ci-gate-evidence. Every validation layer green: branch-(c) cleanliness acceptance, scans corroboration, drift control incl. self-exclusion, emitter verification, transcript capture, seed contract, provenance. Also discovered: harness provenance requires non-shallow repository — rc-binding unshallowed (git-infrastructure-only mutation, zero working-tree/evidence contact, BC oracle unaffected).
+- v1.12-D3 (ariel coherence finding absorbed): table/array pins corrected to b52e71ab — the delta text was correct but the declarative surfaces lagged (fail-closed direction, caught pre-execution by fleet coherence watch).
 - v1.11 and prior history carried verbatim below.
 **v1.11 status (carried):** v1.11
 
@@ -190,7 +191,7 @@ nothing else. Declared explicitly, hash-pinned (sha256 machine-copied from canon
 | lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs | 496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161 |
 | lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs | bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75 |
 | lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs | 95f379c45db3c5a1c212b15e9e64a739eec80f1363ce47772d0ac61ec0bc7431 |
-| lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs | db5e62ae9348819af0f583962823c15d15f9ed8f0e319cce230cc7db31a950ed |
+| lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs | b52e71ab472dcd6bdade7d28a50261682e89efedc93f5c42751067b087a70d26 |
 
 Supplementation construction — canon BLOB bytes, never working-tree files; every member
 hash-verified against the pin above fail-closed BEFORE the harness contract witness:
@@ -207,7 +208,7 @@ declare -A OVERLAY=(
   [$H/freeze-server-launcher.mjs]=496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161
   [$H/emit-environment-attestation.mjs]=bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75
   [$H/assemble-freeze-package.mjs]=95f379c45db3c5a1c212b15e9e64a739eec80f1363ce47772d0ac61ec0bc7431
-  [$H/produce-freeze-members.mjs]=db5e62ae9348819af0f583962823c15d15f9ed8f0e319cce230cc7db31a950ed
+  [$H/produce-freeze-members.mjs]=b52e71ab472dcd6bdade7d28a50261682e89efedc93f5c42751067b087a70d26
 )
 # BC-R3: overlay paths machine-checked disjoint from whitelisted residue trees before acceptance —
 # whitelist is node_modules/ .next/ scratch/; every overlay path lives under lane-evidence/ — assert:
