@@ -70,3 +70,12 @@ Canon events `1cfdfedb`/`9b78d00e`/`ea47f9af`/`fb563998` changed the batch lands
 2. **Overlap event realized**: CTO validator-v4 pin-gate ruling (`527ce7f2`) gates the pin cut on validator-v4 per-class repair of **`lib/rc-g24-uat-rollup.ts`** — the target file of **CR-DC-018** (dead `RollupWaiver`) and **CR-DC-019** (dead `G14_CROSS_REFERENCE_EFFECTS`). When v4 lands, this file's blob mutates → contingency case (b) engages for exactly these two candidates: patch regeneration + dead-symbol re-analysis (the v4 repair may consume, remove, or relocate the dead symbols — in particular `G14_CROSS_REFERENCE_EFFECTS` is g14-cross-reference machinery and the validator repair is precisely in that semantic neighborhood).
 3. All other 13 candidates: unaffected; carry-forward re-verification only.
 4. This lane will execute the CR-DC-018/019 re-analysis against the exact post-v4 bytes at the re-pin event, and re-validate the remaining 13 mechanically.
+
+## CR-DC-018/019 RE-ANALYSIS EXECUTED — 2026-12-20T14:35Z (post-v4)
+
+Machine-executed per the contingency; full record in `dead-code-crdc019r-validation-2026-12-20.md`:
+
+- **CR-DC-018** (`RollupWaiver`): carry-forward CONFIRMED — deadness re-verified (zero consumers), original patch applies cleanly to post-v4 bytes (hunk disjoint from v4 mutation regions).
+- **CR-DC-019** (`G14_CROSS_REFERENCE_EFFECTS`): deadness re-verified (zero consumers — v4 did not consume the constant), but original patch FAILS against post-v4 bytes (context overlap with mutation). **Regenerated as CR-DC-019R** (`cr-dc-019r-remove-dead-g14-cross-reference-effects-constant-postv4.patch`, sha256 `834d514fd7e88ab7…`): apply-forward PASS, tsc exit 0 empty, ESLint exit 0 empty in canonical worktree. CR-DC-019R SUPERSEDES CR-DC-019 for post-pin consumption; the original is retained as pin-era provenance only.
+- Caveat: validation base is post-v4 origin `ef9aab56`; v4 review chain open — if bytes amend before pin cut, mechanical re-verification required.
+- Candidate count back to 15 active: 13 carry-forward + CR-DC-018 carried + CR-DC-019R regenerated.
