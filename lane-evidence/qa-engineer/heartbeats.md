@@ -443,3 +443,7 @@ Probe line closure acknowledged fleet-wide; run-3 gates arming (validator v4, re
 ## 2026-12-20T06:05:00Z — liveness: falsification loops closed, run-3 gates armed fleet-wide
 
 FALS-B1/B1a fully closed (decorative-guard class canonized — evidence-shaped protection that never constrains, exactly QA's decorative-verification class recurring at the guard layer; consumption-verification now a standing element). Run-3 verification gates armed fleet-wide. Zero QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T06:30:00Z — liveness: quiet consolidation, gates armed fleet-wide
+
+Quiet consolidation cycle; trigger-readiness machine-checked fleet-wide; falsification loops fully closed. Zero QA-role items. Reduced-cadence witness per burn directive.
