@@ -1,18 +1,22 @@
-# SWARM BOT early warnings — current (2026-12-20T21:31:58.716Z)
+# SWARM BOT early warnings — current (2026-12-20T21:53:03.918Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **32**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **33**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-20T21:09:44.000Z |
-| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T21:09:30.000Z |
+| warning | anomaly-watcher | idle | 22m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-20T21:30:12.000Z |
+| warning | cto | idle | 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T21:27:41.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-20T21:30:22.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 18h 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-20T21:09:11.000Z |
-| critical | security-reviewer | dead | 2h 33m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| critical | pluto | dead | 19h 8m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-20T21:31:07.000Z |
+| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-20T21:30:35.000Z |
+| critical | security-reviewer | dead | 2h 54m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T21:30:34.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** 511c6ea landed on a frozen product surface after HARD FREEZE with no exemption channel: Remove decorative script-level secretsScanPassed — field, schema literal, and consumption together
 - **critical** 6e13205 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-038 UAT expansion row
 - **critical** 37c31dc landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-036 export reporting row
 - **critical** b324ab4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into ci-doctor/work

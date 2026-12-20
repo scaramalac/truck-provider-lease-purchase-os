@@ -1660,3 +1660,28 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-20T21:09:11.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-20T21:37:11.735Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-20T21:15:57.000Z; assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T21:42:25.420Z
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-20T21:21:38.000Z; assignment: unknown
+
+## 2026-12-20T21:47:36.472Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-20T21:26:45.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-20T21:26:33.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-20T21:53:03.918Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-20T21:30:12.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `cto` entered idle (was active), age 25m, last activity 2026-12-20T21:27:41.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-20T21:30:22.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-20T21:31:07.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-20T21:30:35.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-20T21:30:34.000Z; assignment: G1 hybrid-operating-model domain contracts, design first

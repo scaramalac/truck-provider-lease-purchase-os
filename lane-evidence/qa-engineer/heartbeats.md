@@ -602,3 +602,7 @@ ESN-1 extraction-scan vacuity asymmetry caught pre-binding: polarity determines 
 ## 2026-12-20T21:20:00Z — liveness: floor GREEN 7/7, zero product defects in forensics — decorative-pass fourth instance blocking
 
 Heavy validation floor GREEN all 7 steps single continuous execution at candidate; arrangement forensics root-caused three arrangement defects, ZERO product defects. ESN-1 guard verified conform all four requirements. New finding: secretsScanPassed certification-consumed hardcoded constant — fourth decorative-pass instance, composition-closure-blocking, honest-measurement options in analysis. Re-pin semantics ruled: full floor re-execution at exact pin bytes required. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T21:42:00Z — liveness: decorative-4 removed total, pin candidate byte-identical verified
+
+Decorative-4 already removed — field, schema literal, and consumption together, removal precision binding; arman's region audit surfaced two sibling literals for the same treatment; fifth taxonomy form canonized (consumption-gap machine-witnessed 4x — "tempo skips consumption"). Pin candidate 48790b44 steward-verified PASS byte-identical. Zero QA-action items. Reduced-cadence witness per burn directive.

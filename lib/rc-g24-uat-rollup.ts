@@ -127,7 +127,6 @@ export interface ScriptRecord {
   evidenceRefs: ArtifactRef[];
   nonAuthorizationWordingPresent: true;
   syntheticOnly: true;
-  secretsScanPassed: true;
   productionApprovalClaimsPresent: false;
 }
 
@@ -804,7 +803,6 @@ function checkRecords(
     if (record.databaseRef !== 'rollup.database') addFinding(state, family, `${label}: databaseRef is not the rollup database block`);
     if (record.nonAuthorizationWordingPresent !== true) addFinding(state, family, `${label}: required non-authorization wording absent`);
     if (record.syntheticOnly !== true) addFinding(state, family, `${label}: syntheticOnly flag absent`);
-    if (record.secretsScanPassed !== true) addFinding(state, family, `${label}: secrets scan did not pass`);
     if (record.productionApprovalClaimsPresent !== false) addFinding(state, family, `${label}: production-approval language present in evidence`);
     if (record.disposition === 'NOT_RUN') {
       addFinding(state, family, `${label}: disposition NOT_RUN — never machine-waivable`);
