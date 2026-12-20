@@ -1,0 +1,153 @@
+{
+ "schema": "data-analyst/evidence-quality-compact-summary/v3-series",
+ "generatedAtUtc": "2026-12-20T08:35Z",
+ "ref": "9da5e4050fa402ccf2fc72b2f70162b6fb3692ae",
+ "since": "2026-12-19T08:35:35Z",
+ "method": {
+  "unit": "unique added lane-evidence file in reachable git history during rolling window, exact blob content read at analysis ref when present (series-continuity instrument, batch cat-file fast derivation)",
+  "scoreDimensions": [
+   "exactness(file:line or SHA/hash)",
+   "mechanical reproducibility",
+   "provenance/chronology",
+   "verdict/control result"
+  ],
+  "tiers": {
+   "A": "score >= 3",
+   "B": "score = 2",
+   "C": "score = 1",
+   "D": "score = 0"
+  },
+  "limit": "mechanical density heuristic only; instrument-relative per key-collision disclosure 2026-12-20T2000Z cycle"
+ },
+ "totals": {
+  "files": 1923,
+  "byClass": {
+   "tier-a-high-mechanical-density": 1472,
+   "tier-b-anchored-or-reproducible": 167,
+   "tier-c-single-anchor": 124,
+   "operational-heartbeat": 85,
+   "binary-capture": 73,
+   "tier-d-narrative-only": 1,
+   "missing-at-pin": 1
+  },
+  "bySignal": {
+   "command-query-output-vocabulary": 1732,
+   "verdict-or-control-result": 1288,
+   "provenance-or-chronology": 1507,
+   "exact-sha-or-hash-token": 1084
+  }
+ },
+ "byLaneClass": {
+  "dana": {
+   "tier-a-high-mechanical-density": 124,
+   "tier-b-anchored-or-reproducible": 31,
+   "tier-c-single-anchor": 25
+  },
+  "ariel": {
+   "tier-a-high-mechanical-density": 37,
+   "tier-b-anchored-or-reproducible": 4
+  },
+  "technical-writer": {
+   "tier-b-anchored-or-reproducible": 13,
+   "tier-a-high-mechanical-density": 46
+  },
+  "viktor": {
+   "tier-a-high-mechanical-density": 50,
+   "tier-c-single-anchor": 1,
+   "tier-b-anchored-or-reproducible": 9
+  },
+  "alva": {
+   "operational-heartbeat": 3,
+   "tier-a-high-mechanical-density": 14
+  },
+  "security-reviewer": {
+   "operational-heartbeat": 20,
+   "tier-a-high-mechanical-density": 173,
+   "binary-capture": 71,
+   "tier-c-single-anchor": 20,
+   "tier-b-anchored-or-reproducible": 10,
+   "tier-d-narrative-only": 1
+  },
+  "arsen": {
+   "operational-heartbeat": 62
+  },
+  "anomaly-watcher": {
+   "tier-a-high-mechanical-density": 387,
+   "tier-b-anchored-or-reproducible": 28,
+   "tier-c-single-anchor": 2,
+   "missing-at-pin": 1
+  },
+  "pat": {
+   "tier-a-high-mechanical-density": 54,
+   "tier-b-anchored-or-reproducible": 3,
+   "tier-c-single-anchor": 2
+  },
+  "code-health": {
+   "tier-a-high-mechanical-density": 34,
+   "tier-b-anchored-or-reproducible": 4
+  },
+  "arman": {
+   "tier-a-high-mechanical-density": 41
+  },
+  "atlas": {
+   "tier-a-high-mechanical-density": 17,
+   "tier-b-anchored-or-reproducible": 3
+  },
+  "data-analyst": {
+   "tier-a-high-mechanical-density": 300,
+   "tier-b-anchored-or-reproducible": 35
+  },
+  "cto": {
+   "tier-a-high-mechanical-density": 52,
+   "tier-b-anchored-or-reproducible": 5
+  },
+  "ci-doctor": {
+   "tier-a-high-mechanical-density": 15
+  },
+  "product-engineer": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "qa-engineer": {
+   "tier-a-high-mechanical-density": 3,
+   "binary-capture": 1
+  },
+  "release-tester": {
+   "tier-a-high-mechanical-density": 5
+  },
+  "angel": {
+   "tier-a-high-mechanical-density": 7
+  },
+  "gino": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "devin-coach": {
+   "tier-a-high-mechanical-density": 5
+  },
+  "swarm-bot": {
+   "binary-capture": 1
+  },
+  "avatar": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "noe": {
+   "tier-b-anchored-or-reproducible": 1,
+   "tier-a-high-mechanical-density": 1
+  },
+  "compliance": {
+   "tier-a-high-mechanical-density": 92,
+   "tier-c-single-anchor": 70,
+   "tier-b-anchored-or-reproducible": 21
+  },
+  "latency-optimizer": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "transport-primary": {
+   "tier-a-high-mechanical-density": 9,
+   "tier-c-single-anchor": 4
+  }
+ },
+ "carriageReturn": {
+  "textFilesWithCrBytes": 0,
+  "binaryOrCompressedWithCrBytes": 72
+ }
+}

@@ -1,0 +1,45 @@
+diff --git a/scripts/uat-harness-scan.ts b/scripts/uat-harness-scan.ts
+index e8264e3..ede58de 100644
+--- a/scripts/uat-harness-scan.ts
++++ b/scripts/uat-harness-scan.ts
+@@ -351,11 +351,20 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] }
+   // access boundary is not an operational authorization surface merely because it lacks the
+   // generic blocked/unavailable wording used on management screens.
+   checksRun.push('UH-019');
+-  for (const file of ['exec-eg-all-v2.mjs', 'exec-eg-contractor-probes.mjs']) {
+-    const text = read(file);
+-    if (!/blocked\|unavailable\|not authorized\|pending\|approval\|access boundary/.test(text)) {
+-      fail('UH-019', file, 'surface classification does not recognize contractor-portal access-boundary language');
+-    }
++  // Post keyword-era migration (D1-adjudicated, EG-IW2 conform-verified): the contractor-portal
++  // access boundary is negative boundary evidence carried by structural-correspondence machinery,
++  // never keyword classification. Enforcement follows the semantic's actual locations:
++  // the probes driver must emit the self-describing query-shape-replication measurementBasis, and
++  // the emission transformer must carry the contractor_boundary_structural assertion.
++  // exec-eg-all-v2 is intentionally absent here: post-cutover it is a pure structural-capture
++  // orchestrator with zero boundary semantics of its own.
++  const probesText = read('exec-eg-contractor-probes.mjs');
++  if (!probesText.includes("measurementBasis: 'exact-portal-query-shape-replication'")) {
++    fail('UH-019', 'exec-eg-contractor-probes.mjs', 'contractor boundary measurement is not the structural query-shape-replication correspondence');
++  }
++  const emitTextUh019 = read('emit-script-evidence.mjs');
++  if (!emitTextUh019.includes("assertion('contractor_boundary_structural'")) {
++    fail('UH-019', 'emit-script-evidence.mjs', 'emission does not carry the contractor_boundary_structural assertion');
+   }
+ 
+   return { findings, checksRun };
+@@ -481,10 +490,10 @@ function selfTest(): boolean {
+       name: 'portal access-boundary classification removed',
+       expectId: 'UH-019',
+       mutate: (dir) => {
+-        for (const file of ['exec-eg-all-v2.mjs', 'exec-eg-contractor-probes.mjs']) {
+-          const p = path.join(dir, file);
+-          fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/\|access boundary/g, ''));
+-        }
++        const pp = path.join(dir, 'exec-eg-contractor-probes.mjs');
++        fs.writeFileSync(pp, fs.readFileSync(pp, 'utf8').replace(/measurementBasis: 'exact-portal-query-shape-replication'/g, ''));
++        const pe = path.join(dir, 'emit-script-evidence.mjs');
++        fs.writeFileSync(pe, fs.readFileSync(pe, 'utf8').replace(/assertion\('contractor_boundary_structural'/g, ''));
+       },
+     },
+   ];

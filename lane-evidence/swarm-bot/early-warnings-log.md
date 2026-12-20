@@ -390,3 +390,29 @@
 ## 2026-12-20T08:32:09.067Z
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-20T08:10:23.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-20T08:12:00.000Z; assignment: unknown
+
+## 2026-12-20T08:37:27.800Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-20T08:42:37.393Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-20T08:21:55.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-20T08:20:50.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T08:22:16.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-20T08:22:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- CRITICAL: `transport-primary` entered no-signal (was dead), age 3d, last activity never observed; assignment: unknown
+
+## 2026-12-20T08:47:46.353Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-20T08:25:36.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-20T08:26:35.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-20T08:53:01.156Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-20T08:32:46.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-20T08:32:30.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-20T08:32:30.000Z; assignment: Independent wave verification; note stale heavy-green caveat
