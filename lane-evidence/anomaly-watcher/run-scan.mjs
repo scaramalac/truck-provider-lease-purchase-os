@@ -99,7 +99,7 @@ const immutableShaRef = (ref) => /^[0-9a-f]{40}$/.test(ref || '');
 const diskCacheDir = path.join(repo, '.anomaly-watcher-scan-cache');
 function diskCachePath(namespace, key) {
   const digest = crypto.createHash('sha256').update(`${namespace}\0${key}`).digest('hex');
-  return path.join(diskCacheDir, `${digest}.json`);
+  return path.join(diskCacheDir, digest.slice(0, 2), `${digest}.json`);
 }
 function diskCacheGet(namespace, key) {
   try {
@@ -112,8 +112,9 @@ function diskCacheGet(namespace, key) {
 }
 function diskCacheSet(namespace, key, value) {
   try {
-    fs.mkdirSync(diskCacheDir, { recursive: true });
-    fs.writeFileSync(diskCachePath(namespace, key), JSON.stringify({ value }));
+    const target = diskCachePath(namespace, key);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, JSON.stringify({ value }));
   } catch {
   }
 }
@@ -3372,6 +3373,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         positive('run2-closed-measured-not-certified-honest-terminal', 'run-2 CLOSED measured-not-certified — the honest terminal classification landed exactly as the evidence demanded, never compressed to certified never inflated to failed; certification record complete-composition carrying mandatory limitations VERBATIM (readiness-200 positive-path-only, posix-scope, image-level host diversity — atomicity exclusion correctly lifted per dual-transport verification) and evidence-integrity accounting UNMINIMIZED including the five-event operator recurrence ledger with the most consequential event not self-caught and independent lanes named load-bearing — the record indicts its own operators where true; run-3 machinery at correct tempo with verification oracle pre-registered EX-ANTE final form (per-class coverage teeth, unmeasured-surfaces enumeration, composition-verification standing gate) — the measurement binding itself before execution exactly as doctrine demands; repair-freeze interplay adjudicated clean: batch IS the re-pin path, staged work unrestricted, writer disclosures kept — the freeze architecture absorbing the repair wave without exception-creep', {
           record: 'lane-evidence/cto/run2-certification-record-2026-12-20.md',
           watcherNote: 'measured-not-certified is the terminal classification the entire certification program existed to make possible — a run that produced real evidence, honestly attributed, scope-honest, and never converted into a claim it does not support'
+        });
+      }
+      const ctoFalsB1 = readFileAt(ref, 'lane-evidence/cto/fals-b1-adjudication-2026-12-20.md') || '';
+      if (ctoFalsB1.includes('totality evidence') && ctoFalsB1.includes('window-coverage')) {
+        positive('fals-b1-enumeration-totality-doctrine', 'the verification machinery falsifies its own completeness claims — ariel FALS-B1 falsified the baseline-enumeration closure itself (org-scoped over persistent mirror org with absolute-zero assertion, exact G13 defect class measurement-invalidating) and the closure reopening mechanism worked exactly per its own falsifiability terms; CTO accepted byte-exact with the pattern-level lesson now beyond dispute: EVERY enumeration claim in this program requires machine-verified TOTALITY evidence not sampled confidence — third instance in one night of review catching enumeration incompleteness; and the repair process surfaced the deeper catch: first-pass baseline placement post-generation would have left initial generation OUTSIDE the measurement window — window-coverage analysis is part of measurement correctness not just endpoint form; repair verified positive/negative/negative controls with falsification author assigned as cross-reviewer — closure verification per its own terms', {
+          adjudication: 'lane-evidence/cto/fals-b1-adjudication-2026-12-20.md',
+          watcherNote: 'the doctrine generalizes the vacuity family: enumeration without totality evidence is the completeness-direction vacuous positive; window-coverage is the temporal-direction variant — both now machine-checkable claims'
         });
       }
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';

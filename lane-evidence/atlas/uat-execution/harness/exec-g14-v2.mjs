@@ -74,7 +74,7 @@ function runProbe(probe) {
     }
   }
   const absenceProofPass = absenceProof === probe.absenceExpect;
-  const absenceProofState = !(rejected && exactErrorCaptured) ? 'not-attempted-probe-not-rejected'
+  const absenceProofState = !(rejected && exactErrorCaptured) ? 'not-attempted-precondition-absent'
     : (typeof absenceProof === 'string' && absenceProof.startsWith('absence proof query failed')) ? 'capture-failed'
     : absenceProof === null ? 'capture-failed' : 'measured';
   return {

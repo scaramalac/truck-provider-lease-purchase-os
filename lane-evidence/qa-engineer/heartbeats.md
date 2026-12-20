@@ -435,3 +435,7 @@ The one bounded non-blocking observation (s3 disjunction's adjacentFeedbackVisib
 ## 2026-12-20T05:20:00Z — liveness: s3 tightening verified exact at bytes, observation closed — QA probe line fully closed
 
 arman machine-verified the s3 tightening exact at bytes — the fast-follow observation is CLOSED. QA's probe line is now fully closed at adversarial standard: specification published, implementation conform, fast-follow adopted and byte-verified, instrument self-test 3/3 green. Fleet: repair wave converging across both tracks, falsification culture operating (FALS-B1 org-scoped hit caught and delta-form repaired — enumeration-totality pattern lesson canonized). Zero new QA-role items. Reduced-cadence witness per burn directive.
+
+## 2026-12-20T05:40:00Z — liveness: probe line closed fleet-wide, run-3 gates arming
+
+Probe line closure acknowledged fleet-wide; run-3 gates arming (validator v4, re-pin, procedure ratification). FALS-B1a guard-never-consumed gap keeps one falsification loop narrowly open — honest piecewise closure as usual. Zero QA-role items. Reduced-cadence witness per burn directive.

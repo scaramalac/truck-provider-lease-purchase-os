@@ -1,14 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-20T05:22:29.709Z)
+# SWARM BOT early warnings — current (2026-12-20T05:44:18.129Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **14**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T05:00:33.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-20T05:01:27.000Z |
-| critical | noe | dead | 11h | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 2h 38m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | transport-primary | dead | 20h 42m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T05:23:21.000Z |
+| warning | cto | idle | 28m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T05:16:13.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-20T05:23:48.000Z |
+| critical | noe | dead | 11h 22m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| critical | pluto | dead | 2h 59m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-20T05:22:50.000Z |
+| critical | transport-primary | dead | 21h 4m | cloud/evidence-only | — | 2026-12-19T08:39:32.000Z |
 
 ## Freeze-window warnings
 - **critical** f662963 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
@@ -24,4 +26,3 @@ Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **14**.
 - **critical** 7b7b6fd landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair P12-001 consolidated RTM stale status
 - **critical** 9e6149d landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair real sandbox adapter row dedup
 - **critical** f901574 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into ci-doctor/work
-- **critical** 1492b73 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct legal reports/exports semantics
