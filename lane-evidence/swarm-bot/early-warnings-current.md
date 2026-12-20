@@ -1,19 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-20T15:17:38.779Z)
+# SWARM BOT early warnings — current (2026-12-20T15:22:57.896Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **25**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **25**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-20T14:56:08.000Z |
-| warning | anomaly-watcher | idle | 23m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-20T14:54:22.000Z |
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T14:56:51.000Z |
-| warning | compliance | idle | 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T14:54:32.000Z |
-| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T14:53:47.000Z |
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-20T14:57:08.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-20T14:56:36.000Z |
-| critical | noe | dead | 20h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
-| critical | pluto | dead | 12h 33m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-20T14:56:51.000Z |
+| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-20T15:00:09.000Z |
+| warning | avatar | idle | 22m | young-peace | Merge-train regression watch | 2026-12-20T15:00:31.000Z |
+| warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T14:53:47.000Z |
+| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-20T15:02:31.000Z |
+| critical | noe | dead | 21h 1m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-19T18:21:31.000Z |
+| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-20T15:01:12.000Z |
+| critical | pluto | dead | 12h 38m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-20T15:00:46.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
