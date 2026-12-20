@@ -1749,3 +1749,12 @@
 
 ## 2026-12-20T22:36:41.105Z
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+
+## 2026-12-20T22:41:50.021Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-20T22:21:08.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-20T22:21:36.000Z; assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-20T22:21:26.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-20T22:18:22.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-20T22:19:28.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-20T22:21:47.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-20T22:21:00.000Z; assignment: unknown
