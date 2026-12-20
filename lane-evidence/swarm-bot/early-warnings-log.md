@@ -1087,3 +1087,11 @@
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-20T15:18:21.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-20T15:44:43.832Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-20T15:24:23.000Z; assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-20T15:21:40.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 23m, last activity 2026-12-20T15:21:43.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-20T15:21:17.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
