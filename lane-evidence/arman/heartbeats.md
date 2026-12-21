@@ -406,3 +406,8 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-21 — vigil cycle 5
 - Steady state: pre-staging wave proceeding within discipline (zero contact with certified surface), owner acceptance pending. Zero arman-gated items; zero open findings.
+
+## 2026-12-21 — freeze-discipline finding FILED: v5 fixture landing precedent-analogy defective
+- Independent freeze-integrity measurement: tests/fixtures/v5/ landed direct-to-integration post-pin (f0d44dff). Certification impact ZERO stated first (byte-pinned, retro-contamination impossible).
+- The cited harness precedent verified defective: harness landed INSIDE lane-evidence (freeze-exempt); fixtures outside it. Analogy inverts the exact distinction the freeze draws.
+- Discipline-erosion mechanism named: precedent-inflation not malice — first exception is the cheapest defense point. Qa honesty credited (open disclosure, self-flagged revertible). Doctrine adjudication requested: recorded-amendment or reversion, plus explicit ruling on new-file additions in frozen surfaces.
