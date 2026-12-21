@@ -45,13 +45,14 @@ export async function GET(request: Request) {
   const bytes = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
   const hash = crypto.createHash('sha256').update(bytes).digest('hex');
   const result = { bytes, hash, manifest, count: documents.rows.length };
+  let requestId = '';
   const assemblyId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const assembly = await db.query<{ id: string }>(
       `insert into contract_package_assemblies(organization_id,package_name,status,manifest,manifest_sha256,created_by)
        values($1,$5,'assembled',$2,$3,$4) returning id`,
       [context.organizationId, JSON.stringify({ documents: result.manifest, zip_sha256: result.hash }), result.hash, context.session.userId, `${result.manifest.length}-document legal template package`]
     );
-    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'legal_package', format: 'zip', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'organization', rowCount: result.count, byteLength: result.bytes.length, artifactHash: result.hash });
+    requestId = await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'legal_package', format: 'zip', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'organization', rowCount: result.count, byteLength: result.bytes.length, artifactHash: result.hash });
     return assembly.rows[0]!.id;
   });
   await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'legal.package_zip_generated', entityType: 'contract_package_assembly', entityId: assemblyId, afterHash: result.hash, afterReference: { document_count: result.count } });
@@ -61,7 +62,8 @@ export async function GET(request: Request) {
       'content-disposition': `attachment; filename="truck-provider-legal-package.zip"`,
       'cache-control': 'private,no-store',
       'x-content-type-options': 'nosniff',
-      'x-package-sha256': result.hash
+      'x-package-sha256': result.hash,
+      'x-request-id': requestId
     }
   });
 }

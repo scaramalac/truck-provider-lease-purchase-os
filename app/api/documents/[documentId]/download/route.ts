@@ -23,8 +23,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ docu
   // content fingerprint of the streamed bytes.
   const guard = await enforceControlledExportGuard({ organizationId: document.organization_id, actorUserId: session.userId, actorType: document.actor_type, grain: 'record', rowCount: 1 });
   if (!guard.allowed) return new NextResponse(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
+  let requestId = '';
   await withDbContext({ actorType: document.actor_type, organizationId: document.organization_id, ...(document.actor_type === 'contractor' && document.contractor_id ? { contractorId: document.contractor_id } : {}) }, async (db) => {
-    await recordExportEvidence(db, { organizationId: document.organization_id, actorUserId: session.userId, actorType: document.actor_type, ...(document.contractor_id ? { contractorId: document.contractor_id } : {}), artifact: 'document_download', format: document.content_type?.split('/')[1] ?? 'bin', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose'), document.actor_type === 'contractor' ? 'contractor_self_service' : 'management_review'), grain: 'record', rowCount: 1, artifactHash: document.sha256 });
+    requestId = await recordExportEvidence(db, { organizationId: document.organization_id, actorUserId: session.userId, actorType: document.actor_type, ...(document.contractor_id ? { contractorId: document.contractor_id } : {}), artifact: 'document_download', format: document.content_type?.split('/')[1] ?? 'bin', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose'), document.actor_type === 'contractor' ? 'contractor_self_service' : 'management_review'), grain: 'record', rowCount: 1, artifactHash: document.sha256 });
   });
   await auditLog({ organizationId: document.organization_id, contractorId: document.contractor_id, actorUserId: session.userId, actorType: document.actor_type, action: 'document.downloaded', entityType: 'document_object', entityId: document.id, afterHash: document.sha256 });
   const fallbackFilename = document.original_filename.replace(/[^ -~]/g, '_').replace(/["\\]/g, '_') || 'document';
@@ -34,7 +35,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ docu
       'content-type': document.content_type,
       'content-disposition': `attachment; filename="${fallbackFilename}"; filename*=UTF-8''${encodedFilename}`,
       'cache-control': 'private,no-store',
-      'x-content-type-options': 'nosniff'
+      'x-content-type-options': 'nosniff',
+      'x-request-id': requestId
     }
   });
 }

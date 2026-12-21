@@ -35,8 +35,8 @@ export async function GET(request: Request) {
   const header = 'event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,previous_chain_hash,chain_hash\n';
   const body = rows.rows.map((row) => [row.event_time,row.actor_type,row.action,row.entity_type,row.entity_id,row.approval_reference,row.application_version,row.business_config_version_id,row.contract_instance_id,row.request_id,row.previous_chain_hash,row.chain_hash].map(csvEscape).join(',')).join('\n');
   const content = header + body + '\n';
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await recordExportEvidence(db, { organizationId: context.organizationId!, actorUserId: session.userId, artifact: 'audit_evidence', format: 'csv', purpose: exportPurpose(url.searchParams.get('purpose')), grain: 'organization', rowCount: rows.rows.length, byteLength: Buffer.byteLength(content, 'utf8'), artifactHash: fingerprintExportContent(content) });
+  const requestId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    return recordExportEvidence(db, { organizationId: context.organizationId!, actorUserId: session.userId, artifact: 'audit_evidence', format: 'csv', purpose: exportPurpose(url.searchParams.get('purpose')), grain: 'organization', rowCount: rows.rows.length, byteLength: Buffer.byteLength(content, 'utf8'), artifactHash: fingerprintExportContent(content) });
   });
-  return new NextResponse(content, { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="audit-evidence.csv"', 'cache-control': 'private,no-store' } });
+  return new NextResponse(content, { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="audit-evidence.csv"', 'cache-control': 'private,no-store', 'x-request-id': requestId } });
 }

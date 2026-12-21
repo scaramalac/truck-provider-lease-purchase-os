@@ -88,15 +88,16 @@ export async function POST(request: Request) {
     }
     doc.end();
   });
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'finance_profitability_scenario', format: 'pdf', purpose: exportPurpose(body.purpose), grain: 'record', rowCount: 1, byteLength: pdf.byteLength, artifactHash: fingerprintExportContent(pdf) });
+  const requestId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    return recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'finance_profitability_scenario', format: 'pdf', purpose: exportPurpose(body.purpose), grain: 'record', rowCount: 1, byteLength: pdf.byteLength, artifactHash: fingerprintExportContent(pdf) });
   });
   return new Response(new Uint8Array(pdf), {
     headers: {
       'content-type': 'application/pdf',
       'content-disposition': 'attachment; filename="synthetic-profitability-scenario.pdf"',
       'cache-control': 'private,no-store',
-      'x-content-type-options': 'nosniff'
+      'x-content-type-options': 'nosniff',
+      'x-request-id': requestId
     }
   });
 }

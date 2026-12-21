@@ -38,8 +38,8 @@ export async function GET(request: Request) {
     return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   }
   const body = rowsToCsv(rows);
-  await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
-    await recordExportEvidence(db, {
+  const requestId = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
+    return recordExportEvidence(db, {
       organizationId: context.organizationId,
       actorUserId: context.session.userId,
       actorType: 'contractor',
@@ -53,5 +53,5 @@ export async function GET(request: Request) {
       artifactHash: fingerprintExportContent(body)
     });
   });
-  return new Response(body, { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="synthetic-contractor-account-statement.csv"', 'cache-control': 'private,no-store', 'x-content-type-options': 'nosniff' } });
+  return new Response(body, { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="synthetic-contractor-account-statement.csv"', 'cache-control': 'private,no-store', 'x-content-type-options': 'nosniff', 'x-request-id': requestId } });
 }
