@@ -475,3 +475,8 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-22 — 14-route convergent closure; quiet round
 - Alva + release-tester independent PASS reviews convergent with this lane's CONFORM — correct verification division (alva ordering/scoping census, release-tester server-authoritative shape, arman typing-chain/diff-isolation). Ledger element 1 fully discharged multi-lane. Zero open findings; watch continues.
+
+## 2026-12-22 — post-merge gate step-1 independently verified: ZERO DRIFT to main
+- Byte-provenance machine-recomputed: both diffs 0 lines — merged main byte-identical to certified lineage, merge introduced zero drift.
+- Deviation disclosures scrutiny: all three converge environment TOWARD CI reference — evidence-preserving class never convenience; timeout handling honest (serial reproduction reported separately, pre-registered debt class).
+- Boundary stated: steps 2-4 execution replication belongs to capacity lanes + CI witness.
