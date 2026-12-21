@@ -646,3 +646,7 @@ arman's v2.4 verification caught D12-C1: CF/regression probe ordering enumeratio
 ## 2026-12-21T01:50:00Z — liveness: D12-C1 repair CONFORM — v2.4 conversion-ready
 
 arman confirmed D12-C1 repair CONFORM; v2.4 conversion-ready all-checklist-PASS with four-layer ex-ante complete. Outage hold continues — wait used productively (test isolation repair plan, arrangement-omission sixth taxonomy witness). Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-21T02:12:00Z — liveness: wait-used holding stable
+
+Wait-used holding stable; REQ evidence queue opened; isolation repair pre-executing; v2.4 conversion-ready. Zero QA-action items. Reduced-cadence witness per burn directive.
