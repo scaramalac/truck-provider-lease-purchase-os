@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
-import { firstContractor, firstOrganization, suffix } from './helpers';
+import { createIsolatedContractorRecord, firstOrganization, suffix } from './helpers';
+
+async function isolatedContractorId(organizationId: string, tag: string) {
+  return systemDb(async (db) => (await createIsolatedContractorRecord(db, organizationId, tag, { label: 'lifecycle controls' })).id);
+}
 
 describe('synthetic lifecycle database controls', () => {
   it('allows clearly synthetic active purchase schedules while production activation remains counsel-gated', async () => {
     const organizationId = await firstOrganization();
-    const contractorId = await firstContractor(organizationId);
     const tag = suffix();
+    const contractorId = await isolatedContractorId(organizationId, `lifecycle-control-${tag}`);
     await systemDb(async (db) => {
       const config = await db.query<{ id: string }>(`select id from business_config_versions where organization_id=$1 limit 1`, [organizationId]);
       const equipment = await db.query<{ id: string }>(`insert into equipment_units(organization_id,unit_type,unit_number,model_year,synthetic) values($1,'tractor',$2,2022,true) returning id`, [organizationId, `PSYN-${tag}`]);
@@ -22,8 +26,8 @@ describe('synthetic lifecycle database controls', () => {
 
   it('blocks non-synthetic active purchase schedules without counsel-approved characterization', async () => {
     const organizationId = await firstOrganization();
-    const contractorId = await firstContractor(organizationId);
     const tag = suffix();
+    const contractorId = await isolatedContractorId(organizationId, `lifecycle-control-${tag}`);
     await systemDb(async (db) => {
       const config = await db.query<{ id: string }>(`select id from business_config_versions where organization_id=$1 limit 1`, [organizationId]);
       const equipment = await db.query<{ id: string }>(`insert into equipment_units(organization_id,unit_type,unit_number,model_year,synthetic) values($1,'tractor',$2,2022,true) returning id`, [organizationId, `PPROD-${tag}`]);

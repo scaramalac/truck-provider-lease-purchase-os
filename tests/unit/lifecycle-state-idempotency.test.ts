@@ -8,7 +8,7 @@ import { recordDocumentUpload } from '@/lib/documents/upload';
 import { submitLaunchGateApprovalAction } from '@/lib/actions/launch-gates';
 import { recordTitleTransferEventAction, reviewContractorApplicationAction, submitContractorApplicationAction } from '@/lib/actions/lifecycle';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { createIsolatedEquipmentUnit, createMinimalContractFixture, firstOrganization, firstUser, hash64, suffix } from './helpers';
 
 const sessionState = vi.hoisted(() => ({ token: null as string | null }));
 
@@ -248,22 +248,12 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
     const organizationId = await firstOrganization();
     const fixture = await migrationFixtureDb(async (db) => {
       const actor = await createSessionUser(db, { organizationId, tag, label: 'title', permissions: ['title.manage'] });
-      const sourceContract = await db.query<{ id: string }>(`select id from contract_instances where organization_id=$1 order by created_at limit 1`, [organizationId]);
-      if (!sourceContract.rows[0]) throw new Error('seed contract fixture required');
-      const contract = await db.query<{ id: string }>(
-        `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id)
-         select organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id
-           from contract_instances
-          where organization_id=$1 and id=$2
-         returning id`,
-        [organizationId, sourceContract.rows[0]!.id]
-      );
-      const equipment = await db.query<{ id: string }>(`select id from equipment_units where organization_id=$1 order by created_at limit 1`, [organizationId]);
-      if (!equipment.rows[0]) throw new Error('seed equipment fixture required');
+      const contractFixture = await createMinimalContractFixture(db, organizationId, `title-transfer-${tag}`, { label: 'title transfer fixture', includeTransactionInput: false });
+      const equipment = await createIsolatedEquipmentUnit(db, organizationId, `title-transfer-${tag}`, 'tractor');
       const schedule = await db.query<{ id: string; title_transfer_status: string }>(
         `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,weekly_payment_cents,term_weeks,status)
          values($1,$2,$3,1000000,10000,52,'active') returning id,title_transfer_status`,
-        [organizationId, contract.rows[0]!.id, equipment.rows[0]!.id]
+        [organizationId, contractFixture.contractInstanceId, equipment.id]
       );
       return { actor, purchaseScheduleId: schedule.rows[0]!.id };
     });

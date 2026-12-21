@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { syncLegalWorkflowChecklist, syncLegalWorkflowChecklistFromAuthoritativeFacts, upsertLegalWorkflowFoundation } from '@/lib/legal-workflow/persistence';
 import type { LegalTransactionFacts } from '@/lib/legal-workflow/rules-engine';
-import { firstOrganization } from './helpers';
+import { createMinimalContractFixture, firstOrganization, suffix } from './helpers';
 
 const manifestDocumentCount = (JSON.parse(fs.readFileSync('legal-package/phase11-legal-document-manifest.json', 'utf8')) as { documents: unknown[] }).documents.length;
 const internalOnlyDocumentCount = (JSON.parse(fs.readFileSync('legal-package/phase11-legal-document-manifest.json', 'utf8')) as { documents: { requiredStatus: string }[] }).documents.filter((document) => document.requiredStatus === 'internal_only').length;
@@ -27,11 +27,10 @@ const facts: LegalTransactionFacts = {
   triggerEvents: []
 };
 
-async function firstContractor(organizationId: string) {
+async function createPrivateContractFixture(organizationId: string) {
   return systemDb(async (db) => {
-    const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organizationId]);
-    const contract = await db.query<{ id: string }>(`select id from contract_instances where organization_id=$1 and contractor_id=$2 order by created_at limit 1`, [organizationId, contractor.rows[0]!.id]);
-    return { contractorId: contractor.rows[0]!.id, contractInstanceId: contract.rows[0]?.id ?? null };
+    const fixture = await createMinimalContractFixture(db, organizationId, `legal-workflow-${suffix()}`, { label: 'legal workflow persistence' });
+    return { contractorId: fixture.contractorId, contractInstanceId: fixture.contractInstanceId };
   });
 }
 
@@ -55,7 +54,7 @@ describe('Phase 11 legal workflow persistence', () => {
 
   it('persists deterministic contractor-specific checklists with not-applicable reasons and blockers', async () => {
     const organizationId = await firstOrganization();
-    const { contractorId, contractInstanceId } = await firstContractor(organizationId);
+    const { contractorId, contractInstanceId } = await createPrivateContractFixture(organizationId);
     const result = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
     expect(result.upsertedDocuments).toBe(manifestDocumentCount);
     expect(result.resolution.workflowBlockers).toHaveLength(5);
@@ -90,7 +89,7 @@ describe('Phase 11 legal workflow persistence', () => {
 
   it('re-resolves rather than mutating legal templates when authoritative facts change', async () => {
     const organizationId = await firstOrganization();
-    const { contractorId, contractInstanceId } = await firstContractor(organizationId);
+    const { contractorId, contractInstanceId } = await createPrivateContractFixture(organizationId);
     const initial = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
     const changed = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts: { ...facts, programCode: 'A_OWNER' } }));
     expect(changed.resolution.resolutionHash).not.toBe(initial.resolution.resolutionHash);
@@ -107,7 +106,7 @@ describe('Phase 11 legal workflow persistence', () => {
 
   it('derives transaction facts with provenance instead of trusting caller-supplied facts', async () => {
     const organizationId = await firstOrganization();
-    const { contractorId, contractInstanceId } = await firstContractor(organizationId);
+    const { contractorId, contractInstanceId } = await createPrivateContractFixture(organizationId);
     const result = await systemDb(async (db) => syncLegalWorkflowChecklistFromAuthoritativeFacts(db, { organizationId, contractorId, contractInstanceId }));
     expect(result.derived.provenance.length).toBeGreaterThan(0);
     const persisted = await systemDb(async (db) => db.query<{ provenance_count: string; missing_count: string }>(
@@ -120,7 +119,7 @@ describe('Phase 11 legal workflow persistence', () => {
 
   it('preserves lifecycle execution state when deterministic facts are re-resolved', async () => {
     const organizationId = await firstOrganization();
-    const { contractorId, contractInstanceId } = await firstContractor(organizationId);
+    const { contractorId, contractInstanceId } = await createPrivateContractFixture(organizationId);
     const workflow = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
     const document = await systemDb(async (db) => db.query<{ id: string }>(
       `select rdi.id from legal_required_document_instances rdi join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
@@ -135,7 +134,7 @@ describe('Phase 11 legal workflow persistence', () => {
 
   it('blocks production signature requests and nonbinding-false executed artifacts at the database layer', async () => {
     const organizationId = await firstOrganization();
-    const { contractorId, contractInstanceId } = await firstContractor(organizationId);
+    const { contractorId, contractInstanceId } = await createPrivateContractFixture(organizationId);
     const workflow = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
     await expect(systemDb(async (db) => db.query(
       `insert into signature_requests(organization_id,workflow_instance_id,request_type,idempotency_key) values($1,$2,'production',$3)`,
@@ -152,7 +151,7 @@ describe('Phase 11 legal workflow persistence', () => {
 
   it('prevents contractor database-context mutation of authoritative checklist state', async () => {
     const organizationId = await firstOrganization();
-    const { contractorId, contractInstanceId } = await firstContractor(organizationId);
+    const { contractorId, contractInstanceId } = await createPrivateContractFixture(organizationId);
     const workflow = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
     const before = await systemDb(async (db) => db.query<{ state: string }>(`select state from legal_required_document_instances where organization_id=$1 and workflow_instance_id=$2 limit 1`, [organizationId, workflow.workflowInstanceId]));
     await expect(withDbContext({ organizationId, contractorId, actorType: 'contractor' }, async (db) => {

@@ -311,7 +311,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createSessionUser',
     bodySha256: '1d4cef274f11e136a67ab6157280b5b3f3d8b2e0f1ff8247fadb6cc811351272',
     approvedCallSites: [
-      { line: 99, enclosingFunction: null }
+      { line: 105, enclosingFunction: null }
     ],
     securityParameters: {
       permissionLiterals: [
@@ -332,9 +332,9 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'rob-validation-guards.createSessionUser',
     file: 'tests/unit/rob-validation-guards.test.ts',
     functionName: 'createSessionUser',
-    bodySha256: 'c9c40563f8c355748d4e55eef9fe365830c8fa0c5dcc49e046ba3d9ba638e074',
+    bodySha256: 'c99027d6e549b4e4dfd32f724f670a14339f9b5469784e7a01ff3f1e16b3c562',
     approvedCallSites: [
-      { line: 76, enclosingFunction: null }
+      { line: 82, enclosingFunction: null }
     ],
     securityParameters: {
       permissionLiterals: [

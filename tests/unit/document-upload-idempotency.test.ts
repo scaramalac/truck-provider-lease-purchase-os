@@ -5,6 +5,7 @@ import { systemDb } from '../../lib/db';
 import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { processDocumentUpload, recordDocumentUpload, type DocumentUploadRecordInput } from '../../lib/documents/upload';
 import { deleteUncommittedDocumentObject, readDocumentBytes, storeDocumentBytes } from '../../lib/storage';
+import { createIsolatedContractorRecord, createIsolatedUser, suffix } from './helpers';
 
 function hash64(value: string) {
   return value.padEnd(64, '0').slice(0, 64).replace(/[^0-9a-f]/g, 'a');
@@ -13,9 +14,10 @@ function hash64(value: string) {
 async function uploadFixture() {
   return migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-    const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
-    const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organization.rows[0]!.id]);
-    return { organizationId: organization.rows[0]!.id, userId: user.rows[0]!.id, contractorId: contractor.rows[0]!.id };
+    const tag = `document-upload-${suffix()}`;
+    const userId = await createIsolatedUser(db, `${tag}-user`, 'document uploader');
+    const contractor = await createIsolatedContractorRecord(db, organization.rows[0]!.id, `${tag}-contractor`, { label: 'document upload owner' });
+    return { organizationId: organization.rows[0]!.id, userId, contractorId: contractor.id };
   });
 }
 

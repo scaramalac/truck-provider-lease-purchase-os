@@ -7,7 +7,7 @@ import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { createNonproductionSignatureEnvelope } from '@/lib/legal-workflow/signature-service';
 import { beginContractorEmbeddedSigning, completeContractorEmbeddedSigning, declineContractorEmbeddedSigning, recordContractorElectronicConsent } from '@/lib/legal-workflow/contractor-signing';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
-import { firstOrganization } from './helpers';
+import { createIsolatedContractorRecord, firstOrganization, suffix } from './helpers';
 import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
 type ContractorContext = { organizationId: string; contractorId: string; userId: string };
@@ -401,14 +401,10 @@ describe('contractor signing database write isolation', () => {
   it('rejects cross-contractor, cross-tenant, wrong-user, wrong-name, and noncontractor completion attempts without consuming the session', async () => {
     const organizationId = await firstOrganization();
     const fixture = await createContractorEnvelopeFixture(organizationId, 'adversarial-signer@example.invalid');
-    const otherContractor = await systemDb(async (db) => db.query<{ id: string }>(
-      `select id from contractors where organization_id=$1 and id<>$2 order by created_at limit 1`,
-      [organizationId, fixture.context.contractorId]
-    ));
-    expect(otherContractor.rows[0]).toBeTruthy();
+    const otherContractorId = await systemDb(async (db) => (await createIsolatedContractorRecord(db, organizationId, `signing-negative-${suffix()}`, { label: 'signing negative control' })).id);
 
-    const otherUserId = await createContractorPortalUser(organizationId, otherContractor.rows[0]!.id);
-    await expect(contractorDb({ ...fixture.context, contractorId: otherContractor.rows[0]!.id, userId: otherUserId }, async (db) => beginContractorEmbeddedSigning(db, {
+    const otherUserId = await createContractorPortalUser(organizationId, otherContractorId);
+    await expect(contractorDb({ ...fixture.context, contractorId: otherContractorId, userId: otherUserId }, async (db) => beginContractorEmbeddedSigning(db, {
       signatureEnvelopeRecipientId: fixture.recipientId,
       typedLegalName: fixture.typedLegalName,
       affirmativePackageIntent: true,

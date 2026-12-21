@@ -1,9 +1,15 @@
 import '../load-env-helper';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { firstOrganization } from './helpers';
+import {
+  createIsolatedContractorRecord,
+  createIsolatedDocumentObject,
+  createIsolatedEscrowAccount,
+  createIsolatedGovernanceControl,
+  firstOrganization
+} from './helpers';
 import {
   recordTaxComplianceFilingAction,
   upsertMaintenanceServiceOrderAction
@@ -93,24 +99,20 @@ async function createSessionUser(db: PoolClient, permissions: string[]) {
 }
 
 describe('validation guards — hardening (adversarial crafted inputs)', () => {
-  it('fixture setup', async () => {
+  beforeAll(async () => {
     organizationId = await firstOrganization();
     const token = await migrationFixtureDb(async (db) => {
       const sessionToken = await createSessionUser(db, PERMISSIONS);
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 order by created_at limit 1`, [organizationId]);
       legalEntityId = entity.rows[0]!.id;
-      const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organizationId]);
-      contractorId = contractor.rows[0]!.id;
-      const doc = await db.query<{ id: string }>(`select id from document_objects where organization_id=$1 order by created_at limit 1`, [organizationId]);
-      documentObjectId = doc.rows[0]!.id;
-      const control = await db.query<{ id: string }>(`select id from governance_controls where organization_id=$1 order by created_at limit 1`, [organizationId]);
-      governanceControlId = control.rows[0]!.id;
-      const account = await db.query<{ id: string }>(`select id from escrow_accounts where organization_id=$1 limit 1`, [organizationId]);
-      escrowAccountId = account.rows[0]!.id;
+      const contractor = await createIsolatedContractorRecord(db, organizationId, `validation-hardening-${tag}`, { label: 'validation hardening' });
+      contractorId = contractor.id;
+      documentObjectId = await createIsolatedDocumentObject(db, organizationId, contractorId, `validation-hardening-${tag}`);
+      governanceControlId = await createIsolatedGovernanceControl(db, organizationId, `validation-hardening-${tag}`);
+      escrowAccountId = await createIsolatedEscrowAccount(db, organizationId, contractorId);
       return sessionToken;
     });
     sessionState.token = token;
-    expect(legalEntityId && documentObjectId && governanceControlId && escrowAccountId && contractorId).toBeTruthy();
   });
 
   it.each([['0x10'], ['0b11'], ['0o17'], ['1e+9'], ['Infinity'], ['9999999999'], ['10000']])(

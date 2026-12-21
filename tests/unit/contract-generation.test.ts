@@ -11,6 +11,8 @@ import { selectApplicableContractDocuments } from '@/lib/contracts/document-sele
 const inventoryDocumentCount = (JSON.parse(fs.readFileSync('legal-package/document-inventory.json', 'utf8')) as unknown[]).length;
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import { compareAllRenditions, verifyZipArtifacts, validateApprovalExecutionStatusManifest } from '@/lib/legal-parity';
+import type { PoolClient } from 'pg';
+import { createIsolatedContractorRecord, createIsolatedEquipmentUnit, suffix } from './helpers';
 
 function basePayload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
   return {
@@ -84,6 +86,15 @@ function basePayload(overrides: Partial<ContractTransactionPayload> = {}): Contr
   };
 }
 
+async function createGenerationRows(db: PoolClient, organizationId: string, tag: string) {
+  const unique = `${tag}-${suffix()}`;
+  return {
+    contractor: { rows: [await createIsolatedContractorRecord(db, organizationId, `${unique}-contractor`, { label: 'contract generation' })] },
+    tractor: { rows: [await createIsolatedEquipmentUnit(db, organizationId, `${unique}-tractor`, 'tractor')] },
+    trailer: { rows: [await createIsolatedEquipmentUnit(db, organizationId, `${unique}-trailer`, 'trailer')] }
+  };
+}
+
 describe('transaction-specific contract generation', () => {
   it('validates required structured fields, approved economics, dependencies, and integer-cent inputs', () => {
     expect(validateContractTransactionPayload(basePayload())).toEqual([]);
@@ -128,10 +139,8 @@ describe('transaction-specific contract generation', () => {
     const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     const generatedResult = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
+      const { contractor, tractor, trailer } = await createGenerationRows(db, org.rows[0]!.id, 'contract-generation-main');
       const program = await db.query<{ id: string; code: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string }>(`select id,code,contractor_percent::text,gross_pool_percent::text,weekly_trailer_rent_cents,config_version_id from program_options where organization_id=$1 and code='B_STANDARD' limit 1`, [org.rows[0]!.id]);
-      const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
-      const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       expect(contractor.rows[0]).toBeTruthy();
       expect(program.rows[0]).toBeTruthy();
       expect(tractor.rows[0]).toBeTruthy();
@@ -260,9 +269,7 @@ describe('transaction-specific contract generation', () => {
     const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     const fixture = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
-      const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
-      const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
+      const { contractor, tractor, trailer } = await createGenerationRows(db, org.rows[0]!.id, 'contract-generation-concurrency');
       const program = await db.query<{ id: string; code: string; label: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string; config_version: string; config_hash: string }>(
         `select po.id,po.code,po.label,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,bcv.id config_version_id,bcv.version config_version,bcv.config_hash
            from program_options po join business_config_versions bcv on bcv.id=po.config_version_id and bcv.organization_id=po.organization_id
@@ -357,9 +364,7 @@ describe('transaction-specific contract generation', () => {
     const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
-      const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
-      const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
+      const { contractor, tractor, trailer } = await createGenerationRows(db, org.rows[0]!.id, 'contract-generation-representative');
       const programs = await db.query<{ id: string; code: 'A_OWNER'|'B_STANDARD'|'C_NEWER'|'D_INCLUSIVE'; label: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string; config_version: string; config_hash: string }>(
         `select po.id,po.code,po.label,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,bcv.id config_version_id,bcv.version config_version,bcv.config_hash
            from program_options po join business_config_versions bcv on bcv.id=po.config_version_id and bcv.organization_id=po.organization_id
