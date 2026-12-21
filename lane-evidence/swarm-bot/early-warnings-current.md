@@ -1,17 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-21T01:10:51.663Z)
+# SWARM BOT early warnings — current (2026-12-21T01:18:05.294Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **38**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **38**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T00:50:44.000Z |
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T00:50:20.000Z |
-| warning | compliance | idle | 27m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T00:43:46.000Z |
-| warning | cto | idle | 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T00:43:05.000Z |
 | critical | noe | dead | 3d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 28m | repeated-petalite | — | 2026-12-21T00:42:13.000Z |
-| critical | pluto | dead | 22h 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | security-reviewer | dead | 6h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-21T00:55:12.000Z |
+| critical | pluto | dead | 22h 33m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| critical | security-reviewer | dead | 6h 19m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
