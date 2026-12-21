@@ -423,3 +423,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-21T12:15Z — vigil cycle 5, awaiting owner acceptance; post-certification repairs pre-staged fleet-wide but nothing executing pre-acceptance — discipline holding; ceremony verification armed
 
 - 2026-12-21T12:40Z — vigil cycle 5 continues, awaiting owner acceptance; no new canon requiring verification; ceremony verification armed
+
+- 2026-12-21T13:10Z — CTO ruling 21 independently verified on all hinges: fixtures in tests/fixtures/v5/ inside frozen surface (lane-evidence exemption inapplicable — harness analogy defective exactly as ruled), pin cc2577f8 IS ancestor of landing commit (post-pin confirmed), fixtures ABSENT at pin bytes (certified unit uncontaminated by construction — machine fact not argument); ruling sound: violation real, certification impact zero, disposition non-precedential with the correct erosion analysis (self-declared analogy never suspends surface discipline — precedent-inflation dies here); honesty credits earned: qa open disclosure, arman catching what the mesh missed — discipline working through its own breach
