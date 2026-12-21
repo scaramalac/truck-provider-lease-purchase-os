@@ -1,20 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-21T06:59:28.360Z)
+# SWARM BOT early warnings — current (2026-12-21T07:04:42.210Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **35**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **36**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T06:36:30.000Z |
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T06:36:44.000Z |
-| critical | noe | dead | 5h 39m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 5h 24m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| warning | release-tester | idle | 23m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-21T06:36:14.000Z |
-| critical | security-reviewer | dead | 2h 16m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
-| warning | space | idle | 24m | vanilla-router | — | 2026-12-21T06:34:59.000Z |
-| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T06:37:08.000Z |
+| warning | anomaly-watcher | idle | 22m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-21T06:42:24.000Z |
+| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-21T06:43:34.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-21T06:43:23.000Z |
+| critical | noe | dead | 5h 45m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 5h 29m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T06:43:29.000Z |
+| critical | security-reviewer | dead | 2h 21m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-21T06:43:41.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** d3101eb landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-013 polymorphic cross-tenant row
 - **critical** fc77be1 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-012 integration idempotency row
 - **critical** 742d7ab landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-004 stack row
 - **critical** aeaa2e8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-001 and open REQ evidence queue
