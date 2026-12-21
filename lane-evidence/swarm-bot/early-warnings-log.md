@@ -1934,3 +1934,12 @@
 
 ## 2026-12-21T00:32:34.643Z
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+
+## 2026-12-21T00:37:44.178Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-21T00:16:29.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-21T00:15:12.000Z; assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-21T00:15:44.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-21T00:15:19.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-21T00:15:13.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-21T00:15:16.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
