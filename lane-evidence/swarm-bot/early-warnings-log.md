@@ -3743,3 +3743,21 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-21T22:48:39.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pat` entered idle (was active), age 25m, last activity 2026-12-21T22:44:55.000Z; assignment: V5 conformance review
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-21T22:46:41.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-21T23:19:18.493Z
+- WARNING: `angel` entered idle (was active), age 27m, last activity 2026-12-21T22:52:13.000Z; assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-21T22:57:24.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-21T22:58:01.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-21T22:57:24.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-21T22:57:24.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-21T22:57:54.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-21T22:57:24.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 26m, last activity 2026-12-21T22:52:27.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-21T22:57:24.000Z; assignment: Independent wave verification; note stale heavy-green caveat
