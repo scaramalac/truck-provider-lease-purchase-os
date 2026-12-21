@@ -3490,3 +3490,14 @@
 - WARNING: `software-factory` entered idle (was active), age 26m, last activity 2026-12-21T16:34:19.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T17:14:10.119Z
+- WARNING: `atlas` entered idle (was active), age 30m, last activity 2026-12-21T16:43:31.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 26m, last activity 2026-12-21T16:47:23.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first

@@ -444,3 +444,7 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Relaxation-class scrutiny applied maximally, burden met: genus reclassification real not convenience; fail-closed 4MB backstop wired (negative control in-diff); scope confined to evidence prefixes; honest in-band evasion-surface disclosure exemplary — post-certification bar set.
 - Integration witness INDEPENDENTLY machine-verified: validate SUCCESS on repair commit — BOTH red-by-construction steps green, heavy chain executed. First validate:success of the era: terminal-baseline starvation ended forward, doctrinal item 5 resolved to branch (a) in practice.
 - Residual carried: renamed-evasion surface — active-sweep strengthening registered as suggestion.
+
+## 2026-12-21 — post-acceptance wave steady
+- Item-1 closure convergent: ariel relaxation-correct verification + this lane's PASS constitute the two required independent reviews — landing requirements discharged. Orphan-close executed (fleet-hygiene, certification-adjacent zero). First green heavy validation post-crossing confirms the repair's forward effect.
+- Watch posture: oracle-wiring staged-review evidence (qa) — two-PASS-review gate applies; this lane armed as potential reviewer when canon-adjudication requests. Zero open findings.
