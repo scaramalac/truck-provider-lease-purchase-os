@@ -3651,3 +3651,9 @@
 - WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-21T19:30:38.000Z; assignment: CI-truth corroboration
 - WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-21T19:29:11.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+
+## 2026-12-21T21:04:51.088Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-21T20:43:46.000Z; assignment: unknown
+- RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
