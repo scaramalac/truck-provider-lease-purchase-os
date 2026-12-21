@@ -3280,3 +3280,8 @@
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-21T14:29:40.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-21T14:55:48.654Z
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-21T14:33:26.000Z; assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-21T14:33:21.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`

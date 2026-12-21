@@ -1,17 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-21T14:50:39.859Z)
+# SWARM BOT early warnings — current (2026-12-21T14:55:48.654Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **38**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **38**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 49m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
-| critical | noe | dead | 13h 31m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 13h 15m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-21T14:29:40.000Z |
-| critical | security-reviewer | dead | 10h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | cto | idle | 1h 55m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
+| critical | noe | dead | 13h 36m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-21T14:33:26.000Z |
+| critical | pluto | dead | 13h 20m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T14:33:21.000Z |
+| critical | security-reviewer | dead | 10h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** e88d81a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-033 TOTP org accessibility row
 - **critical** 8d0988b landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into qa-f2-seed-expansion
 - **critical** 82e3a3f landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-030 real PostgreSQL validation row
 - **critical** c94a374 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-029 environment separation row
@@ -49,4 +51,3 @@ Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **38**.
 - **critical** 4e07225 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-026 confidence coverage row
 - **critical** df1b16b landed on a frozen product surface after HARD FREEZE with no exemption channel: test: constrain purchase-payment fixture to EG-provisioned orgs (third floor repair)
 - **critical** 994b1e4 landed on a frozen product surface after HARD FREEZE with no exemption channel: test: reanchor audit-inventory ratchet lines post-batch (second escape)
-- **critical** ed434c6 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-024 conduct evidence row
