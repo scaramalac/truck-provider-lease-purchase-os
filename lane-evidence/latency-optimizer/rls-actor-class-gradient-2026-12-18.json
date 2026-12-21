@@ -1,0 +1,56 @@
+{
+  "artifact": "rls-actor-class-gradient-2026-12-18",
+  "generatedAt": "2026-12-18T16:30:00Z",
+  "lane": "latency-optimizer",
+  "environment": {
+    "database": "lpos_latency_settlement_scratch",
+    "controlledScan": "org-wide count over performance_metric_observations contractor-subject slice (7,920 rows)",
+    "contractorId": "efbe2e83-8abb-4d0c-8f53-d21e676b0974"
+  },
+  "gradient": {
+    "system": {
+      "medianMs": 402.3,
+      "medianHits": 7937,
+      "hitsPerRow": 1.0
+    },
+    "management": {
+      "medianMs": 889.0,
+      "medianHits": 15857,
+      "hitsPerRow": 2.0
+    },
+    "contractor": {
+      "medianMs": 2102.8,
+      "medianHits": 23777,
+      "hitsPerRow": 3.0
+    }
+  },
+  "gradientRatio": "7937 : 15857 : 23777 = exactly 1.00 : 2.00 : 3.00 \u2014 one buffer hit per row per disjunct-position probe of runtime_actor_role_policy",
+  "portal": {
+    "csvSettlements": {
+      "medianMs": 0.1,
+      "medianHits": 2
+    },
+    "csvEscrow": {
+      "medianMs": 21.7,
+      "medianHits": 116
+    },
+    "perfHistory": {
+      "medianMs": 0.1,
+      "medianHits": 2
+    },
+    "perfCoaching": {
+      "medianMs": 0.1,
+      "medianHits": 2
+    },
+    "perfProtected": {
+      "medianMs": 0.1,
+      "medianHits": 1
+    }
+  },
+  "verdicts": {
+    "mechanism": "confirmed exactly: per-row cost = disjunct position x ~1 hit/row probe + context overhead",
+    "benefitScalingLaw": "pilot benefit = rows scanned x disjunct position x per-probe cost; management 2x, contractor 3x, system 1x",
+    "portalHealth": "no gaps; portal cheap because queries are contractor-selective \u2014 RLS cost scales with rows scanned not rows returned",
+    "hazard": "any future non-selective contractor-facing query pays the steepest rate in the system; pilot is the mitigation, not indexes"
+  }
+}

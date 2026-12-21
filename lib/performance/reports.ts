@@ -2,7 +2,7 @@ import PDFDocument from 'pdfkit';
 import JSZip from 'jszip';
 import { pdfBoldFont, pdfRegularFont } from '@/lib/pdf-fonts';
 import { formatCents } from '@/lib/lifecycle';
-import { csvEscape, xmlSpreadsheetText } from '@/lib/finance/exporters';
+import { csvEscape, spreadsheetColumnName, xmlSpreadsheetText } from '@/lib/finance/exporters';
 import type { PerformanceProfitabilityRow } from '@/lib/performance/financial-correlation';
 
 export function performanceRowsToCsv(rows: PerformanceProfitabilityRow[]) {
@@ -13,27 +13,12 @@ export function performanceRowsToCsv(rows: PerformanceProfitabilityRow[]) {
   return `${header}\n${body}${body ? '\n' : ''}`;
 }
 
-function xml(value: unknown) {
-  return xmlSpreadsheetText(value);
-}
-
-function columnName(index: number) {
-  let value = index + 1;
-  let output = '';
-  while (value > 0) {
-    const remainder = (value - 1) % 26;
-    output = String.fromCharCode(65 + remainder) + output;
-    value = Math.floor((value - 1) / 26);
-  }
-  return output;
-}
-
 export async function performanceRowsToXlsx(rows: PerformanceProfitabilityRow[]) {
   const headers = ['Contractor','Period end','Rolling average score','Periods included','Grade','Rating status','Coverage %','Safety score','Productivity score','Compliance score','Violation count','Loaded RPM','Gross freight cents','Net settlement cents','Repair cost cents','Overdue cents','Title transfers','Boundary'];
   const matrix = [headers, ...rows.map((row) => [row.legalName,row.periodEnd,row.finalScore ?? '',row.periodsIncluded,row.grade ?? '',row.ratingStatus,row.coveragePercent,row.safetyScore ?? '',row.productivityScore ?? '',row.complianceScore ?? '',row.violationCount,row.loadedRpm ?? '',row.grossLinehaulCents,row.netSettlementCents,row.repairCostCents,row.overdueCents,row.titleTransfers,'synthetic association only; no automated adverse action'])];
   const sheetRows = matrix.map((row, rowIndex) => `<row r="${rowIndex + 1}">${row.map((value, cellIndex) => {
-    const reference = `${columnName(cellIndex)}${rowIndex + 1}`;
-    return typeof value === 'number' && Number.isFinite(value) ? `<c r="${reference}"><v>${value}</v></c>` : `<c r="${reference}" t="inlineStr"><is><t>${xml(value)}</t></is></c>`;
+    const reference = `${spreadsheetColumnName(cellIndex)}${rowIndex + 1}`;
+    return typeof value === 'number' && Number.isFinite(value) ? `<c r="${reference}"><v>${value}</v></c>` : `<c r="${reference}" t="inlineStr"><is><t>${xmlSpreadsheetText(value)}</t></is></c>`;
   }).join('')}</row>`).join('');
   const zip = new JSZip();
   zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`);

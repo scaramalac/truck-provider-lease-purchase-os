@@ -1,0 +1,78 @@
+{
+ "artifactType": "server-launcher-attestation",
+ "schemaVersion": 1,
+ "syntheticDevelopmentEvidenceOnly": true,
+ "productionAuthorization": false,
+ "generatedAt": "2026-12-18T11:51:41.717Z",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "server": {
+  "pid": 20764,
+  "host": "127.0.0.1",
+  "port": 3110,
+  "baseUrl": "http://127.0.0.1:3110",
+  "spawnedAt": "2026-12-18T11:51:31.717Z",
+  "commandLine": "node next start -p 3110 -H 127.0.0.1",
+  "readinessStatusAtLaunch": 200,
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "serverLogPath": "forged-log.log"
+ },
+ "spawnEnvironmentEvidence": {
+  "constructionMethod": "forged for adversarial validation",
+  "controlledKeysPresentInParentEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledKeysPresentInSpawnEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledAbsenceByConstruction": true,
+  "operatorSetEnvKeys": [],
+  "operatorSetEnvValuesRedacted": true
+ },
+ "negativeStartupProbes": {
+  "executedAt": "2026-12-18T11:50:31.717Z",
+  "executor": "forged adversarial matrix",
+  "exitCode": 0,
+  "probes": [
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   }
+  ],
+  "outputTail": "forged but schema-valid matrix",
+  "allPassed": true
+ },
+ "toolProvenance": {
+  "git": {
+   "path": "C:/Program Files/Git/cmd/git.exe",
+   "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+  },
+  "node": "C:\\Program Files\\nodejs\\node.exe",
+  "nodeVersion": "v24.15.0"
+ }
+}

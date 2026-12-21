@@ -1,0 +1,834 @@
+{
+  "schema": "product-evidence-dependency-scan/v19",
+  "scanRoot": "C:\\Users\\scara\\lane-work\\ci-doctor",
+  "sourceFilesScanned": 471,
+  "nonCodeFilesScanned": 27,
+  "filesScanned": 498,
+  "findingCount": 119,
+  "findings": [
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/assemble-rc-g24-uat-rollup.mjs",
+      "line": 74,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/assemble-rc-g24-uat-rollup.mjs",
+      "line": 95,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/assemble-rc-g24-uat-rollup.mjs",
+      "line": 99,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/assemble-rc-g24-uat-rollup.mjs",
+      "line": 101,
+      "message": "readdirSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/assemble-rc-g24-uat-rollup.mjs",
+      "line": 112,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/assemble-rc-g24-uat-rollup.mjs",
+      "line": 125,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/assemble-rc-g24-uat-rollup.mjs",
+      "line": 161,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/assemble-rc-g24-uat-rollup.mjs",
+      "line": 171,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/evidence-artifact-size-scan.ts",
+      "line": 107,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/evidence-artifact-size-scan.ts",
+      "line": 116,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/gate-c-evidence-scan.ts",
+      "line": 117,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/gate-c-evidence-scan.ts",
+      "line": 118,
+      "message": "readdirSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/gate-c-evidence-scan.ts",
+      "line": 1586,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/gate-c-parameter-matrix-scan.ts",
+      "line": 346,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/gate-c-parameter-matrix-scan.ts",
+      "line": 349,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/gate-c-reanchor.ts",
+      "line": 131,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/generate-gate-c-scan-artifact.ts",
+      "line": 30,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/generate-gate-c-scan-artifact.ts",
+      "line": 31,
+      "message": "readdirSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/generate-gate-c-scan-artifact.ts",
+      "line": 43,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/generate-gate-c-scan-artifact.ts",
+      "line": 52,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/generate-gate-c-scan-artifact.ts",
+      "line": 70,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/generate-gate-c-scan-artifact.ts",
+      "line": 123,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/generate-gate-c-scan-artifact.ts",
+      "line": 191,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/generate-gate-c-scan-artifact.ts",
+      "line": 224,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/generate-gate-c-scan-artifact.ts",
+      "line": 239,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/generate-gate-c-scan-artifact.ts",
+      "line": 249,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/host-absolute-path-scan.ts",
+      "line": 135,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/host-absolute-path-scan.ts",
+      "line": 141,
+      "message": "readFile receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/integrated-validation-collect.ts",
+      "line": 86,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/integrated-validation-collect.ts",
+      "line": 206,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/integrated-validation-collect.ts",
+      "line": 222,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/integrated-validation-collect.ts",
+      "line": 222,
+      "message": "readdirSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/integrated-validation-collect.ts",
+      "line": 297,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/integrated-validation-collect.ts",
+      "line": 328,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/release-candidate-audit.ts",
+      "line": 78,
+      "message": "spawnSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/release-candidate-audit.ts",
+      "line": 93,
+      "message": "readdir receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/release-candidate-audit.ts",
+      "line": 276,
+      "message": "readFile receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/release-candidate-audit.ts",
+      "line": 369,
+      "message": "readFile receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/release-candidate-audit.ts",
+      "line": 425,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/release-candidate-audit.ts",
+      "line": 426,
+      "message": "readFile receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/release-candidate-audit.ts",
+      "line": 475,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/release-candidate-audit.ts",
+      "line": 733,
+      "message": "readFile receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/run-runtime-conformance-scratch.ts",
+      "line": 57,
+      "message": "readdirSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/run-runtime-conformance-scratch.ts",
+      "line": 113,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/run-runtime-conformance-scratch.ts",
+      "line": 195,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/run-runtime-conformance-scratch.ts",
+      "line": 205,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/scrub-inventory-scan.ts",
+      "line": 612,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/scrub-inventory-scan.ts",
+      "line": 614,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/scrub-inventory-scan.ts",
+      "line": 623,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/scrub-inventory-scan.ts",
+      "line": 626,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/scrub-inventory-scan.ts",
+      "line": 862,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/scrub-inventory-scan.ts",
+      "line": 867,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/scrub-inventory-scan.ts",
+      "line": 877,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/scrub-inventory-scan.ts",
+      "line": 894,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/scrub-inventory-scan.ts",
+      "line": 963,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/scrub-inventory-scan.ts",
+      "line": 1028,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/secret-scan.ts",
+      "line": 19,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/uat-harness-scan.ts",
+      "line": 39,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/uat-harness-scan.ts",
+      "line": 40,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/uat-harness-scan.ts",
+      "line": 44,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/uat-harness-scan.ts",
+      "line": 400,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-gate-c-scan.ts",
+      "line": 58,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-integrated-validation-pack.ts",
+      "line": 46,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-integrated-validation-pack.ts",
+      "line": 67,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-legal-package.ts",
+      "line": 49,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-legal-package.ts",
+      "line": 50,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-legal-package.ts",
+      "line": 51,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-legal-package.ts",
+      "line": 51,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-legal-package.ts",
+      "line": 52,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-legal-package.ts",
+      "line": 52,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-phase12-ci-gate-evidence.ts",
+      "line": 64,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-phase12-ci-gate-evidence.ts",
+      "line": 338,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-rc-g24-uat-rollup.ts",
+      "line": 60,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-rc-g24-uat-rollup.ts",
+      "line": 73,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-rc-g24-uat-rollup.ts",
+      "line": 75,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-rc-g24-uat-rollup.ts",
+      "line": 86,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-rc-g24-uat-rollup.ts",
+      "line": 92,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validate-rc-g24-uat-rollup.ts",
+      "line": 123,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validation-witness.mjs",
+      "line": 44,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validation-witness.mjs",
+      "line": 55,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validation-witness.mjs",
+      "line": 61,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validation-witness.mjs",
+      "line": 80,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validation-witness.mjs",
+      "line": 95,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validation-witness.mjs",
+      "line": 95,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validation-witness.mjs",
+      "line": 101,
+      "message": "execFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validation-witness.mjs",
+      "line": 115,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "scripts/validation-witness.mjs",
+      "line": 219,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/e2e/legal-documents.spec.ts",
+      "line": 174,
+      "message": "readFile receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/e2e/profitability.spec.ts",
+      "line": 88,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/e2e/profitability.spec.ts",
+      "line": 104,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/helpers/v5-golden-fixtures.ts",
+      "line": 172,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/helpers/v5-golden-fixtures.ts",
+      "line": 177,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/helpers/v5-golden-fixtures.ts",
+      "line": 204,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/helpers/v5-golden-fixtures.ts",
+      "line": 205,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/helpers/v5-golden-fixtures.ts",
+      "line": 276,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/helpers/v5-golden-fixtures.ts",
+      "line": 277,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/audit-fallback-exception.test.ts",
+      "line": 36,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/cut-audit-scoped-conformance.test.ts",
+      "line": 25,
+      "message": "readdirSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/cut-audit-scoped-conformance.test.ts",
+      "line": 64,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/cut-call-path-inventory.test.ts",
+      "line": 36,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/export-governance-wiring.test.ts",
+      "line": 35,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/export-governance-wiring.test.ts",
+      "line": 47,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/gate-c-parameter-matrix.test.ts",
+      "line": 17,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/legal-parity.test.ts",
+      "line": 37,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/legal-parity.test.ts",
+      "line": 38,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/migration-list-sync.test.ts",
+      "line": 24,
+      "message": "spawnSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/migration-list-sync.test.ts",
+      "line": 37,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/migration-list-sync.test.ts",
+      "line": 56,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/migration-list-sync.test.ts",
+      "line": 70,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/migration-prokind-scan.test.ts",
+      "line": 18,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/nonproduction-fixture-db.test.ts",
+      "line": 18,
+      "message": "existsSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/nonproduction-fixture-db.test.ts",
+      "line": 20,
+      "message": "readdirSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/nonproduction-fixture-db.test.ts",
+      "line": 73,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/phase13-operational-readiness.test.ts",
+      "line": 11,
+      "message": "spawnSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/request-system-credential-inventory.test.ts",
+      "line": 47,
+      "message": "readdirSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/request-system-credential-inventory.test.ts",
+      "line": 108,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/request-system-credential-inventory.test.ts",
+      "line": 129,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/runtime-conformance-harness.test.ts",
+      "line": 101,
+      "message": "readdirSync receives an input outside the bounded validation evidence-input grammar"
+    },
+    {
+      "kind": "evidence-opaque-input",
+      "file": "tests/unit/runtime-conformance-harness.test.ts",
+      "line": 102,
+      "message": "readFileSync receives an input outside the bounded validation evidence-input grammar"
+    }
+  ],
+  "allowlistedCertificationConsumers": [
+    {
+      "file": "scripts/evidence-artifact-size-scan.ts",
+      "justification": "certification evidence scanner intentionally consumes lane-evidence artifacts as explicit external evidence inputs",
+      "opaqueInputAllowanceCount": 0,
+      "reviewedSha256": null
+    },
+    {
+      "file": "scripts/uat-harness-scan.ts",
+      "justification": "certification evidence scanner intentionally consumes Atlas harness artifacts as explicit external evidence inputs",
+      "opaqueInputAllowanceCount": 0,
+      "reviewedSha256": null
+    },
+    {
+      "file": "scripts/daily-report.mjs",
+      "justification": "fleet reporting tool intentionally reads lane-evidence as its declared input domain; excluded from product-only main certification surface or requires externalization before convergence",
+      "opaqueInputAllowanceCount": 0,
+      "reviewedSha256": null
+    },
+    {
+      "file": "scripts/ci-heavy-gate.py",
+      "justification": "validation orchestrator classifies lane-evidence pathnames to skip evidence-only heavy validation but does not consume artifact contents",
+      "opaqueInputAllowanceCount": 0,
+      "reviewedSha256": null
+    },
+    {
+      "file": ".github/workflows/evidence-scan.yml",
+      "justification": "evidence-scan workflow trigger/orchestration only; does not consume lane-evidence artifact contents",
+      "opaqueInputAllowanceCount": 0,
+      "reviewedSha256": null
+    },
+    {
+      "file": "scripts/assemble-rc-g24-uat-rollup.mjs",
+      "justification": "certification packaging tool intentionally consumes an explicitly supplied freeze-package evidence directory and recomputes/hash-binds artifact members",
+      "opaqueInputAllowanceCount": 8,
+      "reviewedSha256": "26e680dd34d1200e74214a1f277c6501c347441120a71922dd328aad925ce5fc"
+    },
+    {
+      "file": "scripts/scrub-inventory-scan.ts",
+      "justification": "certification inventory scanner intentionally enumerates repository/evidence artifacts as its declared scan input domain",
+      "opaqueInputAllowanceCount": 3,
+      "reviewedSha256": "95ebefa1bb95cbb81fde716bb5bf1ef6fda719893ffcf355bdb14623e9b38e54"
+    },
+    {
+      "file": "scripts/integrated-validation-collect.ts",
+      "justification": "integrated-validation collector intentionally consumes externally supplied authority/matrix certification inputs; final use still requires independent trust-root/hash binding",
+      "opaqueInputAllowanceCount": 7,
+      "reviewedSha256": "c12565d745a29808eb4a9b173b56cf189f5453a9940d2230352fa033380e5401"
+    },
+    {
+      "file": "scripts/validate-rc-g24-uat-rollup.ts",
+      "justification": "rollup validator intentionally consumes an explicitly supplied certification evidence package and recomputes artifact hashes",
+      "opaqueInputAllowanceCount": 4,
+      "reviewedSha256": "93e938f4428ba51e5ebc4b0a9ff5b24654dfbe90e0afabd65bc21c3bc5e023ba"
+    },
+    {
+      "file": "scripts/run-runtime-conformance-scratch.ts",
+      "justification": "runtime-conformance validator consumes an externally supplied migration path only when paired with required exact sha256 pinning",
+      "opaqueInputAllowanceCount": 4,
+      "reviewedSha256": "654c5adcc782228438c4438e54e9158f1fdf41f2b5a71cd4bd9daa4222531e1f"
+    },
+    {
+      "file": "scripts/validate-integrated-validation-pack.ts",
+      "justification": "integrated-validation evaluator intentionally consumes explicitly supplied pack/artifact-root certification inputs and recomputes artifact hashes",
+      "opaqueInputAllowanceCount": 2,
+      "reviewedSha256": "6a5735e3d198266c873dfad3b721786617cdfc212ba28dea397f562d905288ea"
+    },
+    {
+      "file": "scripts/validate-gate-c-scan.ts",
+      "justification": "Gate-C validator intentionally consumes an explicitly supplied scan artifact as certification input",
+      "opaqueInputAllowanceCount": 1,
+      "reviewedSha256": "d0decca26809a391050bc281d0e6a30731951acd690eefad03b8be7392b347f9"
+    },
+    {
+      "file": "scripts/validate-phase12-ci-gate-evidence.ts",
+      "justification": "Phase-12 CI evidence validator intentionally consumes externally supplied CI/evidence metadata as certification input",
+      "opaqueInputAllowanceCount": 1,
+      "reviewedSha256": "87e9c1427d985832bac8d1e6ac2b6a30ff8357c4582db8716866d6a003cf1e7a"
+    },
+    {
+      "file": "tests/helpers/v5-golden-fixtures.ts",
+      "justification": "V5 golden-fixture loader intentionally supports externally supplied certification fixture inputs and emits sha256/byteLength evidence; final validation must pin those exact artifact hashes",
+      "opaqueInputAllowanceCount": 2,
+      "reviewedSha256": "34691e8c7913addda79b175f8a8aa6982a7c3a6a1034e528306d0a25dfa45724"
+    },
+    {
+      "file": "scripts/evidence-dependency-scan.ts",
+      "justification": "product/evidence dependency scanner intentionally scans caller-selected repository trees as its declared validation input domain",
+      "opaqueInputAllowanceCount": 8,
+      "reviewedSha256": null
+    },
+    {
+      "file": "scripts/gate-c-evidence-scan.ts",
+      "justification": "Gate-C scanner intentionally scans caller-selected repository/evidence surfaces as its declared validation input domain",
+      "opaqueInputAllowanceCount": 3,
+      "reviewedSha256": "6a096e0701f136248e3fa58c4fb4d21c98ed030c32a776226f806ca056bda671"
+    },
+    {
+      "file": "scripts/gate-c-parameter-matrix-scan.ts",
+      "justification": "Gate-C parameter-matrix scanner intentionally scans caller-selected repository/evidence surfaces as its declared validation input domain",
+      "opaqueInputAllowanceCount": 2,
+      "reviewedSha256": "ab0ad841f27ad162124fc7e2dab269d92e01520528324b4f708a9c714ddcdbb1"
+    },
+    {
+      "file": "tsconfig.json",
+      "justification": "TypeScript configuration excludes lane-evidence from compilation inputs; pathname classification only, not artifact-content consumption",
+      "opaqueInputAllowanceCount": 0,
+      "reviewedSha256": null
+    }
+  ]
+}

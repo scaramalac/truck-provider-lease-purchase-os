@@ -1,0 +1,78 @@
+diff --git a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+index 5a5fd1b0e3fc634f06f5562778d4e54582da253d..f853ab330f2f71674e073fbb24a2dceace085ab8 100644
+--- a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
++++ b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+@@ -714,10 +714,10 @@
+   return args;
+ }
+ 
+-control('FM-C36', 'producer refuses legacy v2.1 CI-gate input and publishes no partial member directory', () => {
+-  const f = path.join(scratch, 'c36.json');
+-  buildWitnessedJournal(f, PIN_A);
+-  const out = path.join(scratch, 'c36-out');
++control('FM-C47', 'producer refuses legacy v2.1 CI-gate input and publishes no partial member directory', () => {
++  const f = path.join(scratch, 'c47.json');
++  buildWitnessedJournal(f, PIN_A);
++  const out = path.join(scratch, 'c47-out');
+   const args = replaceCiGate(producerArgs(f, out), JSON.stringify({ schema: 'phase12-ci-gate-evidence/v2.1', rcCommitSha: PIN_A }, null, 1));
+   const r = run(PRODUCER, args);
+   assert(r.status !== 0, 'legacy v2.1 ci-gate input accepted for a new freeze package');
+@@ -725,10 +725,10 @@
+   assert(!fs.existsSync(out), 'partial output directory exists after schema refusal');
+ });
+ 
+-control('FM-C37', 'producer refuses non-canonical CI-gate bytes — parse-then-reserialize mutation closed', () => {
+-  const f = path.join(scratch, 'c37.json');
+-  buildWitnessedJournal(f, PIN_A);
+-  const out = path.join(scratch, 'c37-out');
++control('FM-C48', 'producer refuses non-canonical CI-gate bytes — parse-then-reserialize mutation closed', () => {
++  const f = path.join(scratch, 'c48.json');
++  buildWitnessedJournal(f, PIN_A);
++  const out = path.join(scratch, 'c48-out');
+   const mutated = `${JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_A, chainEvidence: [] }, null, 2)}\n`;
+   const args = replaceCiGate(producerArgs(f, out), mutated);
+   const r = run(PRODUCER, args);
+@@ -737,10 +737,10 @@
+   assert(!fs.existsSync(out), 'partial output directory exists after canonicality refusal');
+ });
+ 
+-control('FM-C38', 'producer refuses over-policy CI-gate input before publication with byte/limit/schema/pin detail', () => {
+-  const f = path.join(scratch, 'c38.json');
+-  buildWitnessedJournal(f, PIN_A);
+-  const out = path.join(scratch, 'c38-out');
++control('FM-C49', 'producer refuses over-policy CI-gate input before publication with byte/limit/schema/pin detail', () => {
++  const f = path.join(scratch, 'c49.json');
++  buildWitnessedJournal(f, PIN_A);
++  const out = path.join(scratch, 'c49-out');
+   const oversize = JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_A, pad: 'x'.repeat(500000) }, null, 1);
+   const args = replaceCiGate(producerArgs(f, out), oversize);
+   const r = run(PRODUCER, args);
+@@ -750,10 +750,10 @@
+   assert(!fs.existsSync(out), 'partial output directory exists after size refusal');
+ });
+ 
+-control('FM-C39', 'producer requires exact CI-gate pin binding — missing or wrong rcCommitSha refuses', () => {
+-  const f = path.join(scratch, 'c39.json');
+-  buildWitnessedJournal(f, PIN_A);
+-  const out = path.join(scratch, 'c39-out');
++control('FM-C50', 'producer requires exact CI-gate pin binding — missing or wrong rcCommitSha refuses', () => {
++  const f = path.join(scratch, 'c50.json');
++  buildWitnessedJournal(f, PIN_A);
++  const out = path.join(scratch, 'c50-out');
+   const args = replaceCiGate(producerArgs(f, out), JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_B }, null, 1));
+   const r = run(PRODUCER, args);
+   assert(r.status !== 0, 'cross-pin ci-gate evidence accepted');
+@@ -922,6 +922,13 @@
+   assert(fs.readdirSync(out).filter((name) => name.endsWith('.json')).length === 6, 'six-member output incomplete after success');
+ });
+ 
++control('FM-C51', 'control identifiers are unique — cross-repair control-number collisions fail closed', () => {
++  const src = fs.readFileSync(path.join(HARNESS, 'positive-controls-journal-producer.mjs'), 'utf8');
++  const ids = [...src.matchAll(/control\('(FM-C\d+)'/g)].map((match) => match[1]);
++  const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
++  assert(duplicates.length === 0, `duplicate positive-control ids: ${duplicates.join(', ')}`);
++});
++
+ 
+ const passed = results.filter((r) => r.pass).length;
+ console.log(`\n${passed}/${results.length} controls pass`);

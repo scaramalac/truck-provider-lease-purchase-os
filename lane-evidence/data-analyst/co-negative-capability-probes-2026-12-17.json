@@ -1,0 +1,64 @@
+{
+  "generatedAtUtc": "2026-12-17T18:25:12.035517Z",
+  "integrationSha": "ed1dd866ebd132f65fb4efd34ca77eb871244402",
+  "scope": "product runtime paths lib/, app/, db/ at exact committed ref; string-negative probes only, not proof of absence",
+  "probes": {
+    "recipe_or_autonomy_runtime": {
+      "patterns": [
+        "\\b(recipe registry|recipe_id|autonomy|kill switch|transactional outbox|execution attempt)\\b"
+      ],
+      "filesScanned": 433,
+      "matchCount": 0,
+      "matches": []
+    },
+    "payroll_or_wage_model": {
+      "patterns": [
+        "\\b(payroll|wage|wages|salary)\\b",
+        "(?<![A-Za-z0-9_-])W-2(?![A-Za-z0-9-])"
+      ],
+      "filesScanned": 433,
+      "matchCount": 0,
+      "matches": []
+    },
+    "digital_twin_or_opportunity_engine": {
+      "patterns": [
+        "\\b(digital twin|opportunity engine|portfolio optimization)\\b"
+      ],
+      "filesScanned": 433,
+      "matchCount": 0,
+      "matches": []
+    },
+    "marketplace_or_entitlement": {
+      "patterns": [
+        "\\b(marketplace|entitlement|subscription tier|usage metering)\\b"
+      ],
+      "filesScanned": 433,
+      "matchCount": 0,
+      "matches": []
+    },
+    "outcome_or_customer_value_ledger": {
+      "patterns": [
+        "\\b(outcome ledger|customer value|value ledger|causal attribution)\\b"
+      ],
+      "filesScanned": 433,
+      "matchCount": 0,
+      "matches": []
+    },
+    "source_authority_matrix": {
+      "patterns": [
+        "\\b(source authority|source_authority)\\b"
+      ],
+      "filesScanned": 433,
+      "matchCount": 0,
+      "matches": []
+    },
+    "canonical_data_fabric": {
+      "patterns": [
+        "\\b(data fabric|canonical record|ingestion time|valid time)\\b"
+      ],
+      "filesScanned": 433,
+      "matchCount": 0,
+      "matches": []
+    }
+  }
+}

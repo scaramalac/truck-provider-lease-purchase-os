@@ -1,0 +1,173 @@
+diff --git a/lib/migration-manifest.ts b/lib/migration-manifest.ts
+index 6f1ef8e6..e9a18968 100644
+--- a/lib/migration-manifest.ts
++++ b/lib/migration-manifest.ts
+@@ -28,6 +28,14 @@ export function sha256Text(value: string) {
+   return createHash('sha256').update(value).digest('hex');
+ }
+ 
++export function canonicalizeMigrationSql(value: string) {
++  return value.replace(/\r\n/g, '\n');
++}
++
++export function sha256MigrationSql(value: string) {
++  return sha256Text(canonicalizeMigrationSql(value));
++}
++
+ export type MigrationExecutionComparison = {
+   missingAppliedMigrations: string[];
+   unexpectedAppliedMigrations: string[];
+@@ -58,7 +66,7 @@ export function buildMigrationManifest(files: MigrationFileInput[], commitSha: s
+         numericPrefix: match ? Number(match[1]) : null,
+         numericPrefixText: match?.[1] ?? null,
+         nonstandard: !match || Boolean(match[2]),
+-        sha256: sha256Text(file.contents)
++        sha256: sha256MigrationSql(file.contents)
+       };
+     });
+   const hazards = analyzeMigrationFilenames(files.map((file) => file.filename));
+diff --git a/scripts/migrate.ts b/scripts/migrate.ts
+index 37ebd3ad..ea4b61ea 100755
+--- a/scripts/migrate.ts
++++ b/scripts/migrate.ts
+@@ -4,6 +4,7 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import { pathToFileURL } from 'node:url';
+ import { Pool, type PoolClient } from 'pg';
++import { canonicalizeMigrationSql } from '@/lib/migration-manifest';
+ import { requireMigrationDatabaseUrl } from './migration-database-url';
+ 
+ export { requireMigrationDatabaseUrl } from './migration-database-url';
+@@ -147,7 +148,7 @@ async function validateAppliedMigrations(client: PoolClient, migrationDir: strin
+       continue;
+     }
+ 
+-    const sql = fs.readFileSync(path.join(migrationDir, migration.filename), 'utf8');
++    const sql = canonicalizeMigrationSql(fs.readFileSync(path.join(migrationDir, migration.filename), 'utf8'));
+     if (sha256(sql) !== migration.sha256) {
+       errors.push(`${migration.filename} is recorded as applied with a different SHA-256 hash; applied migrations are immutable`);
+     }
+@@ -184,7 +185,7 @@ async function executeMigrationPlan(client: PoolClient, migrationDir: string, pl
+   const applied: string[] = [];
+ 
+   for (const migration of pending) {
+-    const sql = fs.readFileSync(path.join(migrationDir, migration.filename), 'utf8');
++    const sql = canonicalizeMigrationSql(fs.readFileSync(path.join(migrationDir, migration.filename), 'utf8'));
+     console.log(`applying ${migration.filename}`);
+     await client.query(sql);
+     await client.query('insert into schema_migrations(filename,sha256) values($1,$2)', [migration.filename, sha256(sql)]);
+diff --git a/scripts/sync-migration-list.mjs b/scripts/sync-migration-list.mjs
+index 6fc8ea1c..5c0638d1 100644
+--- a/scripts/sync-migration-list.mjs
++++ b/scripts/sync-migration-list.mjs
+@@ -34,6 +34,10 @@ function sha256(value) {
+   return createHash('sha256').update(value).digest('hex');
+ }
+ 
++function canonicalizeMigrationSql(value) {
++  return value.replace(/\r\n/g, '\n');
++}
++
+ function parseArgs(argv) {
+   const result = { check: false, manifest: undefined };
+   for (let index = 0; index < argv.length; index += 1) {
+@@ -106,7 +110,7 @@ function buildManifest(planned) {
+       filename: migration.filename,
+       numericIdentifier: migration.identifier,
+       legacyZSuffix: migration.legacyZSuffix,
+-      sha256: sha256(contents)
++      sha256: sha256(canonicalizeMigrationSql(contents))
+     };
+   });
+   const canonical = JSON.stringify({ schemaVersion: 'migration-list-sync/v1', ordering: 'numeric-then-documented-legacy-z', entries });
+diff --git a/tests/unit/migration-list-sync.test.ts b/tests/unit/migration-list-sync.test.ts
+index 3563fe7c..aff97bb5 100644
+--- a/tests/unit/migration-list-sync.test.ts
++++ b/tests/unit/migration-list-sync.test.ts
+@@ -41,6 +41,21 @@ describe('migration-list sync governance utility', () => {
+     expect(manifest.entries.map((entry: { filename: string }) => entry.filename)).toEqual(['0001_first.sql', '0002_second.sql']);
+   });
+ 
++  it('canonicalizes CRLF migration bytes before hashing machine manifests', () => {
++    const lines = ['select 1;', 'select 2;'];
++    const lfRoot = fixtureRoot({ '0001_first.sql': lines.join('\n') });
++    const crlfRoot = fixtureRoot({ '0001_first.sql': lines.join('\r\n') });
++    const lfManifestPath = path.join(lfRoot, 'manifest.json');
++    const crlfManifestPath = path.join(crlfRoot, 'manifest.json');
++
++    expect(runSync(lfRoot, ['--manifest', lfManifestPath]).status).toBe(0);
++    expect(runSync(crlfRoot, ['--manifest', crlfManifestPath]).status).toBe(0);
++    const lfManifest = JSON.parse(fs.readFileSync(lfManifestPath, 'utf8'));
++    const crlfManifest = JSON.parse(fs.readFileSync(crlfManifestPath, 'utf8'));
++    expect(crlfManifest.entries).toEqual(lfManifest.entries);
++    expect(crlfManifest.canonicalSha256).toBe(lfManifest.canonicalSha256);
++  });
++
+   it('fails closed in check mode when a handwritten static expectation is present', () => {
+     const root = fixtureRoot(
+       { '0001_first.sql': 'select 1;' },
+diff --git a/tests/unit/migration-runner.test.ts b/tests/unit/migration-runner.test.ts
+index 7ce080f0..4f9ef180 100644
+--- a/tests/unit/migration-runner.test.ts
++++ b/tests/unit/migration-runner.test.ts
+@@ -1,5 +1,5 @@
+ import '../load-env-helper';
+-import { randomBytes } from 'node:crypto';
++import { createHash, randomBytes } from 'node:crypto';
+ import fs from 'node:fs';
+ import os from 'node:os';
+ import path from 'node:path';
+@@ -180,6 +180,29 @@ describe('migration execution governance', () => {
+     expect(rows.map((row) => row.filename)).toEqual(['0001_immutable.sql']);
+   });
+ 
++  it('records and revalidates canonical LF hashes for CRLF migration worktree bytes', async () => {
++    const database = await createFreshDatabase();
++    const lines = [
++      'create table crlf_canonical_evidence(id integer);',
++      'insert into crlf_canonical_evidence(id) values (1);'
++    ];
++    const dir = fixtureDirectory({
++      '0001_crlf_canonical.sql': lines.join('\r\n')
++    });
++
++    const firstRun = await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
++    expect(firstRun.applied).toEqual(['0001_crlf_canonical.sql']);
++    const migrations = await databaseRows<{ filename: string; sha256: string }>(database.connectionString, 'select filename, sha256 from schema_migrations');
++    expect(migrations).toEqual([{
++      filename: '0001_crlf_canonical.sql',
++      sha256: createHash('sha256').update(lines.join('\n')).digest('hex')
++    }]);
++
++    const secondRun = await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
++    expect(secondRun.applied).toEqual([]);
++    expect(secondRun.alreadyApplied).toEqual(['0001_crlf_canonical.sql']);
++  });
++
+   it('fails closed when a recorded applied migration file is missing', async () => {
+     const database = await createFreshDatabase();
+     const dir = fixtureDirectory({
+diff --git a/tests/unit/phase12-traceability.test.ts b/tests/unit/phase12-traceability.test.ts
+index a27587f7..363771c8 100644
+--- a/tests/unit/phase12-traceability.test.ts
++++ b/tests/unit/phase12-traceability.test.ts
+@@ -175,6 +175,19 @@ describe('Phase 12 consolidated requirements traceability', () => {
+     expect(buildMigrationManifest(files, 'def456').canonicalSha256).not.toBe(first.canonicalSha256);
+   });
+ 
++  it('canonicalizes CRLF migration SQL before manifest hashing', () => {
++    const lines = ['select 1;', 'select 2;'];
++    const lfFiles = [
++      { filename: '0002_second.sql', contents: 'select 2;' },
++      { filename: '0001_foundation.sql', contents: lines.join('\n') }
++    ];
++    const crlfFiles = [
++      { filename: '0002_second.sql', contents: 'select 2;' },
++      { filename: '0001_foundation.sql', contents: lines.join('\r\n') }
++    ];
++    expect(buildMigrationManifest(crlfFiles, 'abc123')).toEqual(buildMigrationManifest(lfFiles, 'abc123'));
++  });
++
+   it('detects missing, unexpected and hash-mismatched applied migrations', () => {
+     const comparison = compareMigrationManifestEntries(
+       [

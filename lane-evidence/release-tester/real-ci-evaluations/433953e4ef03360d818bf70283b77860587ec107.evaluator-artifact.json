@@ -1,0 +1,37 @@
+{
+  "schema": "phase12-ci-gate-evidence/v1",
+  "evaluatedAt": "2026-12-16T04:57:26.593Z",
+  "syntheticDevelopmentEvidenceOnly": true,
+  "productionAuthorization": false,
+  "repo": "scaramalac/truck-provider-lease-purchase-os",
+  "rcCommitSha": "433953e4ef03360d818bf70283b77860587ec107",
+  "rcCommitIsEmpty": false,
+  "verdict": "fail",
+  "mechanism": null,
+  "qualifyingRunIds": [],
+  "checks": [
+    {
+      "id": "CIG-001",
+      "status": "fail",
+      "detail": "commit 433953e4ef03360d818bf70283b77860587ec107 has no completed successful ci run executing the validate job — heavy-validation evidence missing or incomplete"
+    },
+    {
+      "id": "CIG-004",
+      "status": "pass",
+      "detail": "no heavy-skipping green runs in the verified coverage chain"
+    }
+  ],
+  "runEvidence": [
+    {
+      "runId": 49676407835,
+      "runAttempt": 1,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "validateJobExecuted": true,
+      "validateJobConclusion": "skipped",
+      "changesGateRunHeavy": true
+    }
+  ],
+  "chainEvidence": []
+}

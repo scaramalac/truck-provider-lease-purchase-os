@@ -1,0 +1,577 @@
+{
+  "generatedUtc": "2026-12-18T11:42:15.913Z",
+  "gitHead": "9f33988644d0bc6a0a15d9705686eb0a2b15ab66",
+  "limitation": "static literal/co-occurrence scan only; zero-hit vocabulary is an evidence gap, not proof that no differently named capability exists; docs hits are design/plan evidence, not executed implementation evidence; DB/live/browser behavior not executed",
+  "scanned": {
+    "implementationFileCount": 687,
+    "docsFileCount": 93
+  },
+  "co08AcceptanceNeedleHitCounts": {
+    "implementation": {
+      "observable ingestion freshness": 0,
+      "ingestion freshness": 0,
+      "failed reconciliation jobs": 0,
+      "queue lag": 0,
+      "repeat-safe reprocessing": 0,
+      "financial calculation version provenance": 0,
+      "cost budgets": 0,
+      "tenant-scoped ai quotas": 0,
+      "tenant-scoped ai": 0,
+      "ai quota exceeded": 0,
+      "unbounded spend": 0,
+      "calculation snapshot recovery": 0,
+      "audit continuity": 0,
+      "ai executive advisory": 0,
+      "executive advisory department": 0,
+      "vector retrieval": 0,
+      "ai retrieval cannot cross": 0,
+      "two tenants with same load number": 0,
+      "feature flag off denies transaction route": 0,
+      "tenant deletion and provider revoke": 0,
+      "commercial intelligence-only customer": 0,
+      "commercial capability/entitlement matrix": 0,
+      "cross-company ip register": 0
+    },
+    "docs": {
+      "observable ingestion freshness": 0,
+      "ingestion freshness": 0,
+      "failed reconciliation jobs": 0,
+      "queue lag": 0,
+      "repeat-safe reprocessing": 0,
+      "financial calculation version provenance": 0,
+      "cost budgets": 0,
+      "tenant-scoped ai quotas": 0,
+      "tenant-scoped ai": 0,
+      "ai quota exceeded": 0,
+      "unbounded spend": 0,
+      "calculation snapshot recovery": 0,
+      "audit continuity": 0,
+      "ai executive advisory": 0,
+      "executive advisory department": 0,
+      "vector retrieval": 0,
+      "ai retrieval cannot cross": 0,
+      "two tenants with same load number": 0,
+      "feature flag off denies transaction route": 0,
+      "tenant deletion and provider revoke": 0,
+      "commercial intelligence-only customer": 0,
+      "commercial capability/entitlement matrix": 0,
+      "cross-company ip register": 0
+    }
+  },
+  "co08AcceptanceNeedleHitFiles": {
+    "implementation": {
+      "observable ingestion freshness": [],
+      "ingestion freshness": [],
+      "failed reconciliation jobs": [],
+      "queue lag": [],
+      "repeat-safe reprocessing": [],
+      "financial calculation version provenance": [],
+      "cost budgets": [],
+      "tenant-scoped ai quotas": [],
+      "tenant-scoped ai": [],
+      "ai quota exceeded": [],
+      "unbounded spend": [],
+      "calculation snapshot recovery": [],
+      "audit continuity": [],
+      "ai executive advisory": [],
+      "executive advisory department": [],
+      "vector retrieval": [],
+      "ai retrieval cannot cross": [],
+      "two tenants with same load number": [],
+      "feature flag off denies transaction route": [],
+      "tenant deletion and provider revoke": [],
+      "commercial intelligence-only customer": [],
+      "commercial capability/entitlement matrix": [],
+      "cross-company ip register": []
+    },
+    "docs": {
+      "observable ingestion freshness": [],
+      "ingestion freshness": [],
+      "failed reconciliation jobs": [],
+      "queue lag": [],
+      "repeat-safe reprocessing": [],
+      "financial calculation version provenance": [],
+      "cost budgets": [],
+      "tenant-scoped ai quotas": [],
+      "tenant-scoped ai": [],
+      "ai quota exceeded": [],
+      "unbounded spend": [],
+      "calculation snapshot recovery": [],
+      "audit continuity": [],
+      "ai executive advisory": [],
+      "executive advisory department": [],
+      "vector retrieval": [],
+      "ai retrieval cannot cross": [],
+      "two tenants with same load number": [],
+      "feature flag off denies transaction route": [],
+      "tenant deletion and provider revoke": [],
+      "commercial intelligence-only customer": [],
+      "commercial capability/entitlement matrix": [],
+      "cross-company ip register": []
+    }
+  },
+  "cooccurrenceFiles": {
+    "implementation": {
+      "analyticsFreshnessQueueImplementation": [],
+      "failedReconciliationJobObservabilityImplementation": [],
+      "aiCostBudgetImplementation": [],
+      "aiTenantQuotaImplementation": [],
+      "llmVectorRetrievalImplementation": [],
+      "calculationSnapshotRecoveryImplementation": [
+        "app/(authenticated)/uat/page.tsx",
+        "db/migrations/0098_performance_intelligence_foundation.sql",
+        "scripts/seed.ts",
+        "scripts/simulate-lifecycle.ts"
+      ],
+      "integrationRepeatSafeImplementation": [
+        "lib/integrations/idempotency.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
+      "calculationProvenanceImplementation": [
+        "lib/performance/calculation-service.ts"
+      ],
+      "restoreImplementation": [
+        "scripts/backup-restore-test.ts",
+        "scripts/gate-c-evidence-registry.ts"
+      ]
+    },
+    "docs": {
+      "analyticsFreshnessQueuePlan": [
+        "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"
+      ],
+      "failedReconciliationJobObservabilityPlan": [
+        "docs/phase13-production-infrastructure-spec.md",
+        "docs/phase16-pilot-operations-plan.md"
+      ],
+      "restoreRpoRtoPlan": [
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "docs/phase13-production-infrastructure-spec.md",
+        "docs/phase17-launch-spec.md",
+        "docs/phase18-bi-saas-architecture-spec.md",
+        "docs/phase19-extreme-qa-plan.md"
+      ],
+      "loggingScrubPlan": [
+        "docs/phase13-production-infrastructure-spec.md"
+      ],
+      "aiCostBudgetPlan": [],
+      "aiTenantQuotaPlan": [],
+      "llmVectorRetrievalPlan": []
+    }
+  },
+  "expectedSurfaces": {
+    "repeatSafeIntegrationAdjacent": [
+      {
+        "file": "lib/integrations/idempotency.ts",
+        "exists": true,
+        "sha256": "2ba6d4a376198fa0b721be26f5e596eafc5f47e2383611664739067d694584c5",
+        "bytes": 3108,
+        "hits": {
+          "executeIdempotentIntegrationOperation": [
+            53
+          ],
+          "runExclusive": [
+            10,
+            18,
+            34,
+            62
+          ],
+          "integration idempotency key conflict": [
+            65
+          ],
+          "replayed": [
+            59,
+            66,
+            72
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/retry-executor.ts",
+        "exists": true,
+        "sha256": "38d166befcc7affa15b57f7457e3179ecaa21196e7bb481a3821354976a515c9",
+        "bytes": 1236,
+        "hits": {
+          "executeIntegrationOperationWithRetry": [
+            8
+          ],
+          "retryAfterMs": [
+            18
+          ],
+          "maxDelayMs": [
+            19
+          ],
+          "shouldRetryIntegrationResult": [
+            2,
+            17
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/retry.ts",
+        "exists": true,
+        "sha256": "a5f86b13b88a926bf6767199e04150265bdd048636b18b82bc7bcfab6ed38786",
+        "bytes": 922,
+        "hits": {
+          "syntheticIntegrationRetryPolicy": [
+            10,
+            22
+          ],
+          "integrationRetryDelayMs": [
+            17
+          ],
+          "shouldRetryIntegrationResult": [
+            22
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integration-contract-runner.test.ts",
+        "exists": true,
+        "sha256": "5fc082f65d0d71fc947eb5220e66e66323d6249b73a98f14face08159a904e40",
+        "bytes": 4020,
+        "hits": {
+          "executeIntegrationOperationWithRetry": [
+            5,
+            32,
+            48
+          ],
+          "retries retryable operation results with capped application-owned delays": [
+            29
+          ],
+          "does not retry permanent operation failures": [
+            46
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "calculationProvenanceAndAnalyticsAdjacent": [
+      {
+        "file": "lib/performance/scoring.ts",
+        "exists": true,
+        "sha256": "f8a322f6afc8f3c1d51b661e04f9cdda7300339754f68945cf512682efb40241",
+        "bytes": 19564,
+        "hits": {
+          "stableCalculationHash": [
+            343
+          ],
+          "missing data is never treated as zero": [
+            336
+          ],
+          "validateDefaultPolicy": [
+            354
+          ],
+          "calculateComposite": [
+            281
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/performance/calculation-service.ts",
+        "exists": true,
+        "sha256": "7e01aa1d4663cb362cd43f3fb54163427774570ab8a08fe0764f87b7c003f98f",
+        "bytes": 23159,
+        "hits": {
+          "calculationHash": [
+            8,
+            350,
+            393
+          ],
+          "policyVersionId": [
+            50,
+            351,
+            446
+          ],
+          "snapshotsAlreadyExisting": [
+            54,
+            293,
+            399,
+            446
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/performance/analytics.ts",
+        "exists": true,
+        "sha256": "240c8a0d19c495b3e179e6aac21e5ad982b8be6f0101252a6ec7cd046e542557",
+        "bytes": 3195,
+        "hits": {
+          "pearsonCorrelation": [
+            15
+          ],
+          "insufficient comparable data": [
+            34
+          ],
+          "estimatePerformanceBenefit": [
+            40
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/performance-scoring.test.ts",
+        "exists": true,
+        "sha256": "d37e52706b2874ee2d3d264474a1ef31937f2c5a511ace38a4c87a1453e1fc5e",
+        "bytes": 15169,
+        "hits": {
+          "produces deterministic calculation hashes independent of object key order": [
+            160
+          ],
+          "marks substantial missing data provisional or insufficient": [
+            126
+          ],
+          "withholds missing, disputed, under-investigation and insufficient-exposure metrics": [
+            113
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/performance-analytics.test.ts",
+        "exists": true,
+        "sha256": "d63339a3b1538c7050f141b71f2df2ad90357ca9720ccbf1a3243f533a711714",
+        "bytes": 3073,
+        "hits": {
+          "calculates deterministic Pearson correlations and insufficient-data states": [
+            10
+          ],
+          "keeps forecast benefit components separate from actual profit": [
+            30
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0098_performance_intelligence_foundation.sql",
+        "exists": true,
+        "sha256": "17833801fae35911e064aae60cfec3ecc519c12082922725e0b010dc954d5ad4",
+        "bytes": 49411,
+        "hits": {
+          "calculation_hash text not null": [
+            560
+          ],
+          "policy_version_id": [
+            84,
+            99,
+            100,
+            545,
+            566,
+            568
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "boundedExportAdjacent": [
+      {
+        "file": "lib/export-governance.ts",
+        "exists": true,
+        "sha256": "e06a09773ca970ef744932cc76932104565f3f005faf581658e75f35cb029374",
+        "bytes": 5361,
+        "hits": {
+          "controlledExportRateLimits": [
+            32,
+            84,
+            101
+          ],
+          "controlledExportScopeCaps": [
+            40,
+            64
+          ],
+          "rate_limited": [
+            58,
+            88
+          ],
+          "scope_exceeded": [
+            58,
+            74,
+            79
+          ],
+          "grain_forbidden": [
+            58,
+            68
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/export-governance.test.ts",
+        "exists": true,
+        "sha256": "ea9f59194e0e89a07c64c7913a85978a0f21674ad82e76b77f0a8585f43dc13c",
+        "bytes": 4153,
+        "hits": {
+          "rate limits bind at the role threshold with exact boundaries": [
+            39
+          ],
+          "row scope caps bind per role and grain with exact boundaries": [
+            26
+          ],
+          "non-integer or negative row counts fail closed": [
+            54
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "restoreResilienceAdjacent": [
+      {
+        "file": "scripts/backup-restore-test.ts",
+        "exists": true,
+        "sha256": "391745fa66192f6e5033d75584408ed0271329991e6570ac43c7d0078e750e12",
+        "bytes": 11920,
+        "hits": {
+          "backup restore test refuses a non-local database host": [
+            20
+          ],
+          "backup restore test refuses production mode": [
+            23
+          ],
+          "database table fingerprints differ after temporary-database restoration": [
+            158
+          ],
+          "cross-referential coherence verified last": [
+            211
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/BACKUP_RESTORE.md",
+        "exists": true,
+        "sha256": "d6f80961c5277dc585ec324117491c4c5fd25d0490713231690e5dbb80b183aa",
+        "bytes": 3892,
+        "hits": {
+          "Database verification first": [
+            23
+          ],
+          "Cross-referential coherence last": [
+            15,
+            25
+          ],
+          "not a substitute for production point-in-time recovery": [
+            32
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/phase13-production-infrastructure-spec.md",
+        "exists": true,
+        "sha256": "5d923b745d0e089048542c308bb689d16026ff1dbc2f7f2a8d54949e1e0c8611",
+        "bytes": 25469,
+        "hits": {
+          "sensitive-data scrubbing": [
+            46
+          ],
+          "monthly estimate versus approved ceiling": [
+            217
+          ],
+          "RTO/RPO are demonstrated only by restore drills, not by vendor feature claims": [
+            264
+          ],
+          "no row payloads, credentials, document contents, bank details, MFA material": [
+            162
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "tenantSecurityOverlapAdjacent": [
+      {
+        "file": "docs/phase18-bi-saas-architecture-spec.md",
+        "exists": true,
+        "sha256": "d886f68b1f67cd69cda282a6033d952ce1e344092a45d1c673e256952d237bd9",
+        "bytes": 17786,
+        "hits": {
+          "single-carrier in operation": [
+            113
+          ],
+          "no cross-tenant aggregate table may exist in the single-carrier phase": [
+            96
+          ],
+          "tenant-isolation adversarial suite": [
+            117
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/phase19-extreme-qa-plan.md",
+        "exists": true,
+        "sha256": "dc3935fbefa1444266d183fece29fd15e9d53d4c91cdf243e331a9fc7efa3868",
+        "bytes": 21304,
+        "hits": {
+          "Cross-organization reads": [
+            32
+          ],
+          "Cross-organization writes": [
+            33
+          ],
+          "RLS bypass probing": [
+            34
+          ],
+          "synthetic-data-only environments": [
+            92
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/auth/session.ts",
+        "exists": true,
+        "sha256": "c38986f059a1485456d15b7b26ef0074eb1a7655a86d42936378591b2d3b7d56",
+        "bytes": 5639,
+        "hits": {
+          "auth_select_session_organization($1,$2)": [
+            93
+          ],
+          "auth_session_access_context($1,$2)": [
+            123
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0230_auth_control_plane_forced_rls.sql",
+        "exists": true,
+        "sha256": "a5d55a48e67d2bb30af5d80975d0c1c6a7362725465a6c38a57e52269e01e6f2",
+        "bytes": 11640,
+        "hits": {
+          "force row level security": [
+            74
+          ],
+          "migration_owner_control_plane": [
+            75,
+            77,
+            112,
+            144
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "summary": {
+    "implementationAcceptanceLiteralTotalHits": 0,
+    "docsAcceptanceLiteralTotalHits": 0,
+    "missingExpectedSurfaceNeedleCount": 0,
+    "missingExpectedSurfaceNeedles": [],
+    "implementationAnalyticsFreshnessQueueCooccurrenceCount": 0,
+    "implementationFailedReconciliationJobObservabilityCooccurrenceCount": 0,
+    "implementationAiCostBudgetCooccurrenceCount": 0,
+    "implementationAiTenantQuotaCooccurrenceCount": 0,
+    "implementationLlmVectorRetrievalCooccurrenceCount": 0,
+    "implementationIntegrationRepeatSafeCooccurrenceCount": 3,
+    "implementationCalculationProvenanceCooccurrenceCount": 1,
+    "implementationRestoreCooccurrenceCount": 2,
+    "docsRestoreRpoRtoPlanCount": 5,
+    "docsLoggingScrubPlanCount": 1
+  }
+}

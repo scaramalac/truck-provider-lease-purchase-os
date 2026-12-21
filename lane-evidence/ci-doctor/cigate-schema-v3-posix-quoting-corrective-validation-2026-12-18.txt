@@ -1,0 +1,118 @@
+CI Doctor — schema v3 posix quoting corrective validation transcript
+Generated: 2026-12-18T16:35Z host: Windows lane host (development-admissible, non-certifying under CTO Linux pivot)
+Canon position for patch mechanics: origin/devin/phase11-ancillary-election-consent f66387ac (full hash recorded in lane evidence commit ancestry)
+Behavioral validation base: 10297bda74006c73d362debf50e1e467dae9bae8; machine diff shows zero drift in every schema-v3 target file between 10297bda and f66387ac, so the behavioral evidence remains exact for current-canon target bytes.
+Validation composition: cigate-evidence-schema-v3-implementation-v1.patch dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20, then cigate-schema-v3-postreview-hardening-v1.patch 6b20eafa2b70e7b4b52c5632386d9b1366b68d948c32a497d1367feb85c9823d, then cigate-schema-v3-posix-quoting-corrective-v1.patch 47ef492c660197b9725d6528c86bc83d0e93f1a34da16ae88a3506603274eb31.
+
+== defect and corrective scope ==
+Pre-corrective hardening blob e4ed68c0fd0f95acacb3e8d2bd45f8308e0da818 contains a posixShellQuote replacement string whose backslash is consumed by JavaScript string escaping. It therefore emits shell text with consecutive apostrophes rather than the required quote/backslash/quote/quote sequence for an embedded apostrophe. Corrective postimage e1ffbe8821e45eb7f8421f06f5185d988139fc4c changes exactly one implementation line and adds FM-C46. Blob-to-blob diff: 9 insertions, 1 deletion.
+
+== sequential patch mechanics at current canon ==
+Using a temporary git index rooted at current canon, LF-safe canon-blob patch bytes:
+  implementation v1 apply --cached => exit 0
+  hardening v1 apply --cached => exit 0
+  posix quoting corrective v1 apply --cached => exit 0
+Post-composition blob identities exactly match the validation tree:
+  9a34b58d6129d2d142c851c5692016f41016806d lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs
+  e1ffbe8821e45eb7f8421f06f5185d988139fc4c lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+  b82d45774f3e48c2c3dd5a2c453e21a8b2d3e850 lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs
+  e266b22dcea08c1c520391b134fe0a94ff322023 lib/phase12-ci-gate-evidence.ts
+  fae089cb7c3e9ab24f8a16a027f796f612eae751 lib/rc-g24-uat-rollup.ts
+  c7a0c3d6c9bc88de725cab8f1fef061314077b68 scripts/assemble-rc-g24-uat-rollup.mjs
+  a861e95a41d08918e809694c5922b9fdd2d8a584 scripts/validate-phase12-ci-gate-evidence.ts
+  d6da16fb025a014feadfeca7d582cd5904b457c6 tests/unit/phase12-ci-gate-evidence.test.ts
+  07c2ef2dd3c1f0e8019269e04d22c637c4238c9f tests/unit/rc-g24-uat-rollup.test.ts
+Patch file bytes: 1,491; sha256 47ef492c660197b9725d6528c86bc83d0e93f1a34da16ae88a3506603274eb31; CR 0; NUL 0; LF 28.
+
+== application-procedure note ==
+A direct Windows working-tree git apply --check can fail even when canon-index application succeeds because the checkout was materialized with CRLF conversion. This matches code-health's independent procedural discovery. Reviewers should extract canon blob bytes and use the conversion mode appropriate to their checkout; canon-index application is the authoritative mechanical probe here.
+
+== focused unit suites ==
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/ci-doctor-v3-rebase
+
+
+ Test Files  2 passed (2)
+      Tests  100 passed (100)
+   Start at  08:18:24
+   Duration  4.44s (tests 87%, transform 10%, import 2%, worker 1%)
+
+
+== tsc --noEmit --pretty false ==
+exit 0; output above empty means zero diagnostics
+
+== eslint focused files ==
+exit 0; output above empty means zero diagnostics
+
+== harness positive controls ==
+PASS FM-C1: journal refuses operator entry of certification-shaping keys
+PASS FM-C2: journal refuses re-entry of an immutable key — facts never edited
+PASS FM-C3: journal refuses overwrite of an existing journal file at init
+PASS FM-C4: journal verify detects retroactive entry mutation (hash chain break)
+PASS FM-C5: journal refuses malformed RFC3339 timestamps
+PASS FM-C6: producer refuses when journal pin does not match --pin (FM-R1)
+PASS FM-C7: producer refuses v1 flat journals — schema gate
+PASS FM-C8: producer refuses mutated journal (hash chain verified before use)
+PASS FM-C9: producer refuses missing machine witnesses for certification facts (FM-R2)
+PASS FM-C10: producer refuses a non-empty output directory — never overwrites or merges (FM-R3/R4)
+PASS FM-C11: producer refuses when psql executable is not explicitly configured (FM-R5)
+PASS FM-C12: journal refuses operator entry of scans.* — certification-forgery channel closed (FM-V1)
+PASS FM-C13: journal refuses prototype-pollution key segments unconditionally (FM-V2)
+PASS FM-C14: producer refuses scans entries that are not machine-witnessed (FM-V1 producer gate)
+PASS FM-C15: producer refuses prototype-pollution keys even in chain-valid hand-crafted journals (FM-V2 defense in depth)
+PASS FM-C16: producer refuses checkout-clean witness bound to a different commit (FM-V3)
+PASS FM-C17: producer refuses fabrication-class timestamps — predating journal creation (FM-V4)
+PASS FM-C18: producer refuses fabrication-class future timestamps (FM-V4)
+PASS FM-C19: producer refuses scalar/artifact divergence — hash-equal but meaning-divergent (OBS-1)
+PASS FM-C20: producer refuses checkout witness with MISSING headSha — presence mandatory (CI-FM-1)
+PASS FM-C21: producer detects createdAt header mutation — genesis-bound chain (CI-FM-2)
+PASS FM-C22: producer refuses when scan artifact is unresolvable — corroboration mandatory (CI-FM-3)
+PASS FM-C23: producer refuses non-canonical db name — pin+execution composition mandatory (TRIGGER 6.1)
+PASS FM-C24: producer refuses db name binding the wrong pin — cross-pin substitution impossible
+PASS FM-C25: producer refuses db runtag not derived from journal runUuid — execution identity binding (CI-CN-2)
+PASS FM-C26: producer refuses journal missing runUuid — single execution identity mandatory
+PASS FM-C27: producer refuses journal with no machine-witnessed harnessContract — unpinned evidence code fail-closed
+PASS FM-C28: producer refuses mid-run harness mutation — contract hash mismatch fails closed
+PASS FM-C29: producer refuses mid-run harness introduction — unpinned new file fails closed
+PASS FM-C30: producer refuses when no driver completions are machine-witnessed
+PASS FM-C31: producer refuses when no emitter uses are machine-witnessed
+PASS FM-C32: producer refuses journal missing the autocrlf machine witness — pin restriction is mandatory
+PASS FM-C33: CTO-A3: producer refuses journal recording both quarantine and destruction timestamp — contradictory lifecycle
+PASS FM-C34: CTO-A3: producer refuses destruction-path disposal missing the destruction timestamp — incomplete evidence
+PASS FM-C35: CTO-A3: valid quarantine journal passes disposal validation — omission-form construction carries no null path
+PASS FM-C36: producer refuses legacy v2.1 CI-gate input and publishes no partial member directory
+PASS FM-C37: producer refuses non-canonical CI-gate bytes — parse-then-reserialize mutation closed
+PASS FM-C38: producer refuses over-policy CI-gate input before publication with byte/limit/schema/pin detail
+PASS FM-C39: producer requires exact CI-gate pin binding — missing or wrong rcCommitSha refuses
+PASS FM-C40: producer emission path byte-copies ci-gate input rather than parse-then-reserializing it
+PASS FM-C46: posix shell quoting preserves apostrophe-containing fixture paths
+PASS FM-C42: producer refuses a one-byte post-collection canonicality mutation — trailing newline fails closed
+PASS FM-C43: CI-gate budget constants agree across evaluator, scanner policy, and member producer
+PASS FM-C44: producer refuses v3-labeled cumulativeDiffFiles inflation before publication
+PASS FM-C45: producer refuses type-confused v3 chain scalar provenance before publication
+PASS FM-C41: full producer success byte-copies exact CI-gate input into the six-member output
+
+46/46 controls pass
+
+== node syntax checks ==
+node --check lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs: exit 0
+node --check lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs: exit 0
+node --check lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs: exit 0
+node --check scripts/assemble-rc-g24-uat-rollup.mjs: exit 0
+
+== posix shell semantics probe ==
+The corrected posixShellQuote output for a path containing both an apostrophe and a space was inserted into the same /bin/sh cat command shape used by the posix fake-psql shim. MSYS /bin/sh resolved the apostrophe-containing path as one argument and output rows-ok with empty stderr. Boundary: this is shell-semantics development evidence only, not Linux execvp/shebang certification evidence. Live Linux execution remains mandatory before reliance.
+
+== exact size/scanner rehearsal for the composed v3 machinery ==
+strict v3 run-1-shaped member bytes: 352,889
+strict v3 run-1-shaped member sha256: d1a072326abc80cb1c498b99c32284d5c66b04e6b65ebc2d0dec62c433e8f7dc
+policy headroom: 147,111 bytes
+trailing newline: false
+scratch scanner positive control:
+  exit 0
+  stdout: evidence-artifact size scan passed: 0 oversize evidence artifact(s) inspected, 1 tracked files enumerated
+  stderr: empty
+oversize negative control:
+  mutated bytes: 500,001
+  exit 1
+  stderr: evidence-artifact size scan failed: lane-evidence/scratch-v3-package/ci-gate-evidence.json: oversize-raw-evidence: 500001 bytes sha256=ae9fefc21c7c51f2592a8147fefda6ed804cdebae4dff3d29fcc45b759e35636

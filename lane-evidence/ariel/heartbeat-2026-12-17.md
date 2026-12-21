@@ -1,0 +1,9 @@
+# [ARIEL] Heartbeat — 2026-12-17
+
+- 2026-12-17T15:29Z — identity confirmed: Ariel, post-batch verification surge capacity lane.
+  - Repository/branch confirmed: `scaramalac/truck-provider-lease-purchase-os`, `devin/phase11-ancillary-election-consent`, sync HEAD `475addac347831bc0d463e1a2ac53d9b2331d8f5` at lane initialization.
+  - CTO canon read in full from `lane-evidence/cto/` (55 files), including binding rulings: hard-freeze-treadmill, scanner-boundary-and-freeze-scope, migration-lf-doctrine, reviewer-claim-mechanism-canon, settlement-isolation-disposition, rt-g24v-01-disposition, freeze-classifier-semantic-gap, scanner-v21-capability-containment, binding-rc-blocker-adjudication, heavy-validation-placement, polling-cadence, re-pin-and-freeze, revert-forward-enforcement, convergence-execution-runbook, and main-surface-doctrine.
+  - Angel batch-landing→binding-run protocol read: `lane-evidence/angel/batch-landing-verification-protocol-2026-12-17.md` plus convergence/protocol-adoption notes. TRIGGER 1-6 obligations understood; no PASS claimed for anything not executed.
+  - CLAIM `ariel-trigger-prestage-2026-12-17`: Ariel claims pre-staging/readiness work for the post-batch verification surge protocol (not an independent patch review). Scope: protocol indexing, environment inventory, reproduction-command preparation, and readiness gaps in `lane-evidence/ariel/` only. Claim timestamp 2026-12-17T15:29Z; expires 2026-12-17T16:29Z unless renewed.
+  - Freeze posture: no writes outside `lane-evidence/ariel/`; no product-surface mutation; no binding-run substitution; heavy validation is cloud-execution unless coordinator routes otherwise.
+  - Reproduction: clone at `C:\Users\scara\lane-work\ariel`; verify branch/head with `git branch --show-current && git rev-parse HEAD`; canon inventory with `ls lane-evidence/cto/*.md | wc -l`.

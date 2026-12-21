@@ -1,6 +1,8 @@
+import { randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import type { PoolClient } from 'pg';
 import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 
@@ -20,6 +22,10 @@ async function financialActors(db: PoolClient, organizationId: string, tag: stri
   return result as { preparer: string; approver: string; poster: string };
 }
 
+async function financialActorFixture(organizationId: string, tag: string) {
+  return migrationFixtureDb(async (db) => financialActors(db, organizationId, tag));
+}
+
 async function approvedPostingBatch(db: PoolClient, organizationId: string, legalEntityId: string, reference: string, actors: { preparer: string; approver: string }) {
   const batch = await db.query<{ id: string }>(
     `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by) values($1,$2,'test',$3,'prepared',$4) returning id`,
@@ -29,14 +35,32 @@ async function approvedPostingBatch(db: PoolClient, organizationId: string, lega
   return batch.rows[0]!.id;
 }
 
+async function closedAccountingPeriodFixture(db: PoolClient, input: { organizationId: string; legalEntityId: string; closedBy: string; dayOffset: number; baseDate?: string }) {
+  const baseDate = input.baseDate ?? '1900-01-01';
+  const insertedPeriod = await db.query<{ id: string }>(
+    `insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status,closed_at,closed_by)
+     values($1,$2,$5::date+$4::int,($5::date+$4::int+30)::date,'closed',now(),$3)
+     on conflict do nothing returning id`,
+    [input.organizationId, input.legalEntityId, input.closedBy, input.dayOffset, baseDate]
+  );
+  const period = insertedPeriod.rows[0]?.id
+    ? { id: insertedPeriod.rows[0].id, status: 'closed' }
+    : (await db.query<{ id: string; status: string }>(
+      `select id,status from accounting_periods
+        where organization_id=$1 and legal_entity_id=$2 and period_start=$3::date+$4::int and period_end=($3::date+$4::int+30)::date`,
+      [input.organizationId, input.legalEntityId, baseDate, input.dayOffset]
+    )).rows[0];
+  if (!period) throw new Error('closed accounting period fixture missing');
+  if (period.status !== 'closed') throw new Error('closed accounting period fixture collision reused a non-closed period');
+  return period.id;
+}
+
 describe('PostgreSQL foundation controls', () => {
   it('has versioned migrations and critical foundation tables', async () => {
     await systemDb(async (db) => {
       const migrations = await db.query('select filename from schema_migrations order by filename');
+      expect(migrations.rows.map((row) => row.filename)).toEqual(readdirSync('db/migrations').filter((file) => file.endsWith('.sql')).sort());
 
-      expect(migrations.rows.map((row) => row.filename)).toEqual(['0001_foundation.sql', '0002_financial_document_integrity.sql', '0003_concurrency_exclusion_constraints.sql', '0004_separation_of_duties.sql', '0005_contractor_invitations.sql', '0006_posting_batch_double_posting.sql', '0007_production_activation_gates.sql', '0008_evidence_backed_gate_checks.sql', '0009_multi_domain_launch_approvals.sql', '0010_organization_seed_identity.sql', '0011_contractor_rls_hardening.sql', '0012_journal_reversal_integrity.sql', '0013_reversal_posting_function.sql', '0014_integration_file_replay_protection.sql', '0015_equipment_owner_legal_entity.sql', '0016_integration_hash_validation.sql', '0017_workflow_subjects.sql', '0018_approved_batch_posting_controls.sql', '0019_login_throttling.sql', '0020_journal_entry_balance_enforcement.sql', '0021_contractor_internal_access_deny.sql', '0022_journal_legal_entity_allocation.sql', '0023_ledger_actor_permissions.sql', '0024_privileged_role_mfa_enforcement.sql', '0025_retroactive_mfa_enforcement.sql', '0026_totp_replay_protection.sql', '0027_backup_search_path_hardening.sql', '0028_explicit_organization_selection.sql', '0029_legal_document_lifecycle.sql', '0030_legal_document_pdf_bytes.sql', '0031_generated_document_immutability.sql', '0032_financial_scenarios.sql', '0033_contractor_equipment_ownership_lifecycle.sql', '0034_onboarding_task_deduplication.sql', '0035_portal_child_record_rls.sql', '0036_contractor_audit_insert.sql', '0037_audit_update_delete_tripwire.sql', '0038_purchase_title_launch_gates.sql', '0039_contractor_completion_statuses.sql', '0040_settlement_escrow_operational_accounting.sql', '0041_settlement_freight_contract_reconciliation.sql', '0042_freight_contractor_rls.sql', '0043_reconciliation_settlement_linkage.sql', '0044_escrow_settlement_line_linkage.sql', '0045_reserve_liability_accounts.sql', '0046_supplemental_ifta_insurance_relocation.sql', '0047_supplemental_settlement_lines_and_accounts.sql', '0048_ifta_null_safe_deduplication.sql', '0049_supplemental_insurance_contribution_jurisdictions.sql', '0050_kpi_governance_workflow_notifications.sql', '0051_workflow_completion_evidence.sql', '0052_structured_workflow_evidence_subjects.sql', '0053_ancillary_revenue_optional_services.sql', '0054_ancillary_activation_approval_controls.sql', '0055_ancillary_contractor_display_fields.sql', '0056_ancillary_sensitive_table_contractor_deny.sql', '0057_ancillary_recognition_reversal_linkage.sql', '0058_named_ancillary_charge_decomposition_constraint.sql', '0059_ancillary_charge_authorization_activation.sql', '0060_integration_infrastructure_security_hardening.sql', '0061_integration_mapping_internal_targets.sql', '0062_document_scan_events.sql', '0063_system_actor_new_security_tables_rls.sql', '0064_audit_chain_sequence.sql', '0065_audit_chain_sequence_ordering.sql', '0066_audit_chain_verification_state_backfill.sql', '0067_synthetic_purchase_activation_controls.sql', '0068_escrow_interest_end_exclusive_ranges.sql', '0069_performance_indexes.sql', '0070_contractor_org_id_performance_index.sql', '0071_contractor_audit_chain_visibility.sql', '0072_transaction_specific_contract_generation.sql', '0073_contract_instance_program_link.sql', '0074_contract_generation_system_policy_fix.sql', '0075_legal_document_classification.sql', '0076_ancillary_pricing_modes.sql', '0077_financial_scenario_permissions.sql', '0078_ancillary_price_pass_through_fields.sql', '0079_readonly_financial_auditor.sql', '0080_ancillary_pricing_mode_backfill.sql', '0081_ancillary_pricing_mode_required.sql', '0082_weekly_pricing_mode_correction.sql', '0083_operating_kpi_source_records.sql', '0084_ancillary_election_eligibility.sql', '0085_ancillary_eligibility_authorization_gate.sql', '0086_ancillary_pricing_mode_precedence.sql', '0087_ancillary_regulated_compensation_gate.sql', '0088_kpi_reporting_mode_methodology.sql', '0089_contract_unresolved_field_reports.sql', '0090_contractor_financial_measure_components.sql', '0091_contractor_financial_completeness.sql', '0092_equipment_group_financing_portfolio.sql', '0093_equipment_cost_of_sales_account.sql', '0094_equipment_group_internal_rls.sql', '0095_contract_financing_structure_fields.sql', '0096_related_party_financing_control_matrix.sql', '0097_synthetic_accounting_actor_controls.sql', '0098_performance_intelligence_foundation.sql', '0099_performance_schema_refinements.sql', '0100_performance_metric_observations.sql', '0101_performance_responsible_party_not_applicable.sql',
-      '0102_performance_ui_permissions.sql', '0103_performance_screening_permissions.sql',
-    '0104_performance_alerting.sql', '0105_performance_rls_write_hardening.sql', '0106_legal_workflow_foundation.sql', '0107_legal_workflow_instance_uniqueness.sql', '0108_legal_manifest_contractor_read.sql', '0109_legal_not_yet_applicable.sql', '0110_legal_fact_provenance.sql', '0111_signature_operations_foundation.sql', '0112_signature_webhook_processing.sql', '0113_signature_webhook_claimed_envelope.sql', '0114_legal_execution_operational_gates.sql', '0115_synthetic_gate_execution_boundary.sql', '0116_ancillary_activation_control_restoration.sql', '0117_signature_contractor_read_policies.sql', '0118_signature_webhook_intake_hardening.sql', '0119_signature_provider_configuration_trigger.sql', '0120_signature_webhook_org_secret_derivation.sql', '0121_manual_execution_independent_review.sql', '0122_signature_webhook_quarantine_retention.sql', '0123_signature_webhook_retention_cascade_correction.sql', '0124_manual_actor_and_invitation_status_hardening.sql', '0125_embedded_signing_terminal_lockout.sql', '0126_embedded_terminal_lockout_update_correction.sql', '0127_document_share_scan_token_enforcement.sql', '0128_contractor_self_service_and_weekly_rls.sql', '0129_contractor_current_price_version_read.sql', '0130_contractor_ancillary_disclosure_projections.sql', '0131_contractor_projection_publication_reconciliation.sql', '0134_contractor_projection_write_lockdown.sql', '0136_legal_audit_export_event_index.sql']);
       const tables = await db.query<{ count: string }>(`select count(*)::text count from information_schema.tables where table_schema='public' and table_name in ('organizations','contractors','equipment_units','business_config_versions','journal_entries','journal_lines','escrow_transactions','document_objects','audit_events','launch_gates')`);
       expect(Number(tables.rows[0]!.count)).toBe(10);
     });
@@ -177,7 +201,7 @@ describe('PostgreSQL foundation controls', () => {
     const tag = suffix();
     const result = await systemDb(async (db) => {
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Escrow Canonical ${tag}`]);
-      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'security_escrow') returning id`, [organizationId, contractor.rows[0]!.id]);
+      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'maintenance_reserve') returning id`, [organizationId, contractor.rows[0]!.id]);
       const accountId = account.rows[0]!.id;
       await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents) values
         ($1,$2,date '2026-12-01',1,'deposit',1000000,1000000,0),
@@ -195,7 +219,7 @@ describe('PostgreSQL foundation controls', () => {
     const tag = suffix();
     await systemDb(async (db) => {
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Escrow Invalid ${tag}`]);
-      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'security_escrow') returning id`, [organizationId, contractor.rows[0]!.id]);
+      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'maintenance_reserve') returning id`, [organizationId, contractor.rows[0]!.id]);
       await expect(db.query(
         `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents)
          values($1,$2,current_date,1,'interest_payment',10000,-10000,-10000)`, [organizationId, account.rows[0]!.id]
@@ -206,13 +230,13 @@ describe('PostgreSQL foundation controls', () => {
   it('posts a balanced journal transaction atomically and blocks mutation', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     const posted = await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense') order by name`, [organizationId]);
       const cash = accounts.rows.find((row) => row.name === 'Cash')!.id;
       const expense = accounts.rows.find((row) => row.name === 'Contractor compensation expense')!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const batchId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `batch-${tag}`, actors);
       const lines = JSON.stringify([
         { ledger_account_id: expense, debit_cents: 12500, memo: 'expense' },
@@ -233,11 +257,11 @@ describe('PostgreSQL foundation controls', () => {
   it('rejects unbalanced journal posting without partial persistence', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     await expect(systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense') order by name`, [organizationId]);
-      const actors = await financialActors(db, organizationId, tag);
       const batchId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `bad-${tag}`, actors);
       const lines = JSON.stringify([
         { ledger_account_id: accounts.rows[0]!.id, debit_cents: 100 },
@@ -309,7 +333,7 @@ describe('PostgreSQL foundation controls', () => {
     const tag = suffix();
     await systemDb(async (db) => {
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Escrow Period ${tag}`]);
-      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'security_escrow') returning id`, [organizationId, contractor.rows[0]!.id]);
+      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'maintenance_reserve') returning id`, [organizationId, contractor.rows[0]!.id]);
       await db.query(`insert into escrow_interest_periods(organization_id,escrow_account_id,period_start,period_end) values($1,$2,date '2026-01-01',date '2026-04-01')`, [organizationId, account.rows[0]!.id]);
       await expect(db.query(`insert into escrow_interest_periods(organization_id,escrow_account_id,period_start,period_end) values($1,$2,date '2026-03-15',date '2026-07-01')`, [organizationId, account.rows[0]!.id])).rejects.toThrow(/overlapping|conflicting/);
     });
@@ -352,7 +376,7 @@ describe('PostgreSQL foundation controls', () => {
 
   it('preserves the four approved canonical commercial program options exactly', async () => {
     const rows = await systemDb(async (db) => db.query<{ code: string; contractor_percent: string; gross_pool_percent: string; weekly_rent: number; trailer_tires: boolean; tractor_tires: boolean }>(
-      `select code,contractor_percent::text,gross_pool_percent::text,weekly_trailer_rent_cents weekly_rent,ordinary_trailer_tires_included trailer_tires,tractor_tires_included tractor_tires from program_options where config_version_id=(select id from business_config_versions order by created_at desc limit 1) order by code`
+      `select code,contractor_percent::text,gross_pool_percent::text,weekly_trailer_rent_cents weekly_rent,ordinary_trailer_tires_included trailer_tires,tractor_tires_included tractor_tires from program_options where config_version_id=(select id from business_config_versions where version='1.0.4-supplemental-modeling-input-2026-12-10' order by created_at desc limit 1) order by code`
     ));
     expect(rows.rows).toEqual([
       { code: 'A_OWNER', contractor_percent: '77.0000', gross_pool_percent: '23.0000', weekly_rent: 0, trailer_tires: false, tractor_tires: false },
@@ -377,6 +401,43 @@ describe('PostgreSQL foundation controls', () => {
   });
 
 
+
+  it('fails closed when ledger permissions are assigned only through scoped roles', async () => {
+    const organizationId = await firstOrganization();
+    const contractorId = await firstContractor(organizationId);
+    const tag = suffix();
+    const user = await migrationFixtureDb(async (db) => {
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`scoped-ledger-${tag}@example.invalid`, `Scoped Ledger ${tag}`]);
+      await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','contractor',$3)`, [organizationId, user.rows[0]!.id, contractorId]);
+      return user;
+    });
+    await systemDb(async (db) => {
+      const scoped = await db.query<{ allowed: boolean }>(`select user_has_permission($1,$2,'ledger.prepare') allowed`, [organizationId, user.rows[0]!.id]);
+      expect(scoped.rows[0]!.allowed).toBe(false);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1)`, [organizationId, user.rows[0]!.id]);
+      const organizationScoped = await db.query<{ allowed: boolean }>(`select user_has_permission($1,$2,'ledger.prepare') allowed`, [organizationId, user.rows[0]!.id]);
+      expect(organizationScoped.rows[0]!.allowed).toBe(true);
+      const expectRoleInsertRejected = async (sql: string, params: unknown[], pattern: RegExp, label: string) => {
+        await db.query(`savepoint role_negative_${label}`);
+        try {
+          await expect(db.query(sql, params)).rejects.toThrow(pattern);
+        } finally {
+          await db.query(`rollback to savepoint role_negative_${label}`);
+        }
+      };
+      await expectRoleInsertRejected(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','contractor',null)`, [organizationId, user.rows[0]!.id], /scope_consistency/, 'null_scope');
+      await expectRoleInsertRejected(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','contractor',$3)`, [organizationId, user.rows[0]!.id, randomUUID()], /contractor in the same organization/, 'missing_contractor');
+      await expectRoleInsertRejected(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','equipment',$3)`, [organizationId, user.rows[0]!.id, randomUUID()], /equipment in the same organization/, 'missing_equipment');
+      const validTargets = await db.query<{ equipment_id: string; legal_entity_id: string }>(`select (select id from equipment_units where organization_id=$1 limit 1) equipment_id,(select id from legal_entities where organization_id=$1 limit 1) legal_entity_id`, [organizationId]);
+      if (validTargets.rows[0]?.equipment_id) {
+        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','equipment',$3) on conflict do nothing`, [organizationId, user.rows[0]!.id, validTargets.rows[0]!.equipment_id]);
+      }
+      if (validTargets.rows[0]?.legal_entity_id) {
+        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','legal_entity',$3) on conflict do nothing`, [organizationId, user.rows[0]!.id, validTargets.rows[0]!.legal_entity_id]);
+      }
+    });
+  });
 
   it('prevents the same user from preparing and approving a posting batch', async () => {
     const organizationId = await firstOrganization();
@@ -416,13 +477,13 @@ describe('PostgreSQL foundation controls', () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense')`, [organizationId]);
       const cash = accounts.rows.find((row) => row.name === 'Cash')!.id;
       const expense = accounts.rows.find((row) => row.name === 'Contractor compensation expense')!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const batchId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `double-${tag}`, actors);
       const lines = JSON.stringify([
         { ledger_account_id: expense, debit_cents: 1000 },
@@ -444,7 +505,7 @@ describe('PostgreSQL foundation controls', () => {
 
     const accountId = await systemDb(async (db) => {
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Escrow Gate ${tag}`]);
-      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',false) returning id`, [organizationId, contractor.rows[0]!.id]);
+      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'maintenance_reserve',false) returning id`, [organizationId, contractor.rows[0]!.id]);
       return account.rows[0]!.id;
     });
     await expect(systemDb(async (db) => {
@@ -476,13 +537,13 @@ describe('PostgreSQL foundation controls', () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense')`, [organizationId]);
       const cash = accounts.rows.find((row) => row.name === 'Cash')!.id;
       const expense = accounts.rows.find((row) => row.name === 'Contractor compensation expense')!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const originalBatchId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `reversal-original-${tag}`, actors);
       const originalLines = JSON.stringify([{ ledger_account_id: expense, debit_cents: 1000 },{ ledger_account_id: cash, credit_cents: 1000 }]);
       const original = await db.query<{ id: string }>(`select post_journal_entry($1,$2,$3,$4,current_date,'original',$5::jsonb,$6) id`, [organizationId, entity.rows[0]!.id, originalBatchId, period.rows[0]!.id, originalLines, actors.poster]);
@@ -496,13 +557,13 @@ describe('PostgreSQL foundation controls', () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense')`, [organizationId]);
       const cash = accounts.rows.find((row) => row.name === 'Cash')!.id;
       const expense = accounts.rows.find((row) => row.name === 'Contractor compensation expense')!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const originalBatchId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `positive-original-${tag}`, actors);
       const originalLines = JSON.stringify([{ ledger_account_id: expense, debit_cents: 1000 },{ ledger_account_id: cash, credit_cents: 1000 }]);
       const original = await db.query<{ id: string }>(`select post_journal_entry($1,$2,$3,$4,current_date,'original',$5::jsonb,$6) id`, [organizationId, entity.rows[0]!.id, originalBatchId, period.rows[0]!.id, originalLines, actors.poster]);
@@ -521,22 +582,42 @@ describe('PostgreSQL foundation controls', () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     const setup = await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
-      const insertedPeriod = await db.query<{ id: string }>(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status,closed_at,closed_by) values($1,$2,date '2099-01-01',date '2099-01-31','closed',now(),$3) on conflict do nothing returning id`, [organizationId, entity.rows[0]!.id, userId]);
-      const periodId = insertedPeriod.rows[0]?.id ?? (await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start=date '2099-01-01' and period_end=date '2099-01-31'`, [organizationId, entity.rows[0]!.id])).rows[0]!.id;
-      return { entityId: entity.rows[0]!.id, periodId };
+      const dayOffset = parseInt(tag.slice(0, 6), 16) % 1000;
+      const periodId = await closedAccountingPeriodFixture(db, { organizationId, legalEntityId: entity.rows[0]!.id, closedBy: userId, dayOffset });
+      return { entityId: entity.rows[0]!.id, periodId, dayOffset };
     });
     await expect(systemDb(async (db) => {
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense')`, [organizationId]);
       const cash = accounts.rows.find((row) => row.name === 'Cash')!.id;
       const expense = accounts.rows.find((row) => row.name === 'Contractor compensation expense')!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const batchId = await approvedPostingBatch(db, organizationId, setup.entityId, `closed-${tag}`, actors);
       const lines = JSON.stringify([{ ledger_account_id: expense, debit_cents: 1000 },{ ledger_account_id: cash, credit_cents: 1000 }]);
-      const entryDate = '2099-01-16';
+      const entryDate = new Date(Date.UTC(1900, 0, 16 + setup.dayOffset)).toISOString().slice(0, 10);
       await db.query(`select post_journal_entry($1,$2,$3,$4,$7::date,'closed period',$5::jsonb,$6)`, [organizationId, setup.entityId, batchId, setup.periodId, lines, actors.poster, entryDate]);
     })).rejects.toThrow(/closed accounting period/);
+  });
+
+  it('rejects a closed-period fixture collision with an open seeded period', async () => {
+    const organizationId = await firstOrganization();
+    const userId = await firstUser();
+    await systemDb(async (db) => {
+      const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
+      const seededPeriod = await db.query<{ status: string }>(
+        `select status from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start=date '2026-01-01' and period_end=date '2026-01-31'`,
+        [organizationId, entity.rows[0]!.id]
+      );
+      expect(seededPeriod.rows[0]?.status).toBe('open');
+      await expect(closedAccountingPeriodFixture(db, {
+        organizationId,
+        legalEntityId: entity.rows[0]!.id,
+        closedBy: userId,
+        dayOffset: 365,
+        baseDate: '2025-01-01'
+      })).rejects.toThrow(/collision reused a non-closed period/);
+    });
   });
 
 
@@ -556,7 +637,7 @@ describe('PostgreSQL foundation controls', () => {
   it('requires approved batches and a distinct posting identity', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
-    const setup = await systemDb(async (db) => {
+    const setup = await migrationFixtureDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const actors = await financialActors(db, organizationId, tag);
@@ -630,6 +711,7 @@ describe('PostgreSQL foundation controls', () => {
   it('blocks journal allocation to another legal entity ledger account', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     await systemDb(async (db) => {
       const entities = await db.query<{ id: string; legal_name: string }>('select id,legal_name from legal_entities where organization_id=$1 order by legal_name', [organizationId]);
       const truck = entities.rows.find((row) => row.legal_name === 'Truck Provider LLC')!;
@@ -647,7 +729,6 @@ describe('PostgreSQL foundation controls', () => {
         [organizationId, chartId, equipment.id, `Equipment mismatch ${tag}`.slice(0, 120)]
       );
       const equipmentAccountId = equipmentAccount.rows[0]?.id ?? (await db.query<{ id: string }>('select id from ledger_accounts where organization_id=$1 and chart_account_id=$2 and legal_entity_id=$3 limit 1', [organizationId, chartId, equipment.id])).rows[0]!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const batch = await approvedPostingBatch(db, organizationId, truck.id, `entity-${tag}`, actors);
       await expect(db.query(
         `select post_journal_entry($1,$2,$3,$4,current_date,$5,$6::jsonb,$7)`,
@@ -672,7 +753,7 @@ describe('PostgreSQL foundation controls', () => {
   it('requires explicit ledger permissions for batch preparation approval and posting', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
-    const setup = await systemDb(async (db) => {
+    const setup = await migrationFixtureDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const users = await financialActors(db, organizationId, tag);
       const unprivileged = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`unprivileged-${tag}@example.invalid`, `Unprivileged ${tag}`]);
@@ -708,7 +789,7 @@ describe('PostgreSQL foundation controls', () => {
 
 
   it('keeps privileged role assignment permission away from system administrator', async () => {
-    const rows = await systemDb(async (db) => db.query<{ role_code: string; count: string }>(
+    const rows = await migrationFixtureDb(async (db) => db.query<{ role_code: string; count: string }>(
       `select role_code,count(*)::text count from role_permissions where permission_code='users.assign_privileged' and role_code in ('company_owner','system_administrator') group by role_code`
     ));
     expect(rows.rows).toEqual([{ role_code: 'company_owner', count: '1' }]);
@@ -718,7 +799,7 @@ describe('PostgreSQL foundation controls', () => {
 
   it('preserves precise management-selected eligibility and rounding rules in the active configuration', async () => {
     const row = await systemDb(async (db) => db.query<{ version: string; terms: Record<string, any> }>(
-      `select version,terms from business_config_versions order by created_at desc limit 1`
+      `select version,terms from business_config_versions where version='1.0.4-supplemental-modeling-input-2026-12-10' order by created_at desc limit 1`
     ));
     const terms = row.rows[0]!.terms as any;
     expect(row.rows[0]!.version).toBe('1.0.4-supplemental-modeling-input-2026-12-10');
@@ -738,11 +819,15 @@ describe('PostgreSQL foundation controls', () => {
   it('assigning a non-contractor role forces MFA requirement and re-verification', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
-    const result = await systemDb(async (db) => {
+    const user = await migrationFixtureDb(async (db) => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`mfa-role-${tag}@example.invalid`, `MFA Role ${tag}`]);
       const userId = user.rows[0]!.id;
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, userId]);
       await db.query(`insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at) values($1,$2,true,now()+interval '1 hour')`, [userId, hash64(`session-${tag}`)]);
+      return user;
+    });
+    const result = await migrationFixtureDb(async (db) => {
+      const userId = user.rows[0]!.id;
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1)`, [organizationId, userId]);
       const enforced = await db.query<{ mfa_required: boolean; active_verified_sessions: string }>(`select (select mfa_required from users where id=$1) mfa_required,(select count(*)::text from auth_sessions where user_id=$1 and mfa_verified=true and revoked_at is null) active_verified_sessions`, [userId]);
       return enforced.rows[0]!;

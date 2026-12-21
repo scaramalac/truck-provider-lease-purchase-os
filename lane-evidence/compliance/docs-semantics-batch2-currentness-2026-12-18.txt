@@ -1,0 +1,102 @@
+# Compliance documentation-semantics batch-2 canon-review currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: b773c632b36c06094c69d5efe104a605aafaee48
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s e8f014e911f61801e288b2bb0cc610eb8ac144de
+e8f014e911f61801e288b2bb0cc610eb8ac144de
+cf5a3f321bab023394e4f159023f51da1684f2d6
+docs(technical-writer): correct contractor signing wizard semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r e8f014e911f61801e288b2bb0cc610eb8ac144de
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/contractor-signing-wizard-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s bd05c967a778b96de0d73d6a6ede8e2badc2aad6
+bd05c967a778b96de0d73d6a6ede8e2badc2aad6
+625529362dc68d01ee35e3aa328eb4dd6f2c1c1a
+lane-evidence(technical-writer): correct cycle23 canon timing
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r bd05c967a778b96de0d73d6a6ede8e2badc2aad6
+M	lane-evidence/technical-writer/contractor-signing-wizard-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 091a00da19cdecde37145dd84f8d678048c2ae6a
+091a00da19cdecde37145dd84f8d678048c2ae6a
+1511f2986ab609cf4f282875fb8cb8a76bdb7b99
+docs(technical-writer): correct signature field mapping semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r 091a00da19cdecde37145dd84f8d678048c2ae6a
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/signature-field-mapping-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 2eb598d6032ef95d2ba52c3f8918963613869d1e
+2eb598d6032ef95d2ba52c3f8918963613869d1e
+60d83badac30b79986f4cb67dd5a55cd90101bfe
+docs(technical-writer): correct legal command center semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r 2eb598d6032ef95d2ba52c3f8918963613869d1e
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/legal-command-center-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s a672118e789ad11fcd91c06d13d040f5821317d4
+a672118e789ad11fcd91c06d13d040f5821317d4
+f8da7d3ba483accaaffa881de6a19438a5c1ade4
+docs(technical-writer): correct lifecycle exception semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r a672118e789ad11fcd91c06d13d040f5821317d4
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/declined-incomplete-corrected-request-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 7c1769e45cfb5efdc2541be6195b3458a2ea5e45
+7c1769e45cfb5efdc2541be6195b3458a2ea5e45
+f98f1c6604565d7b8bb93c8a88994ac40446547f
+docs(technical-writer): correct notification/reminder semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r 7c1769e45cfb5efdc2541be6195b3458a2ea5e45
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/notifications-reminders-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## compact canon probe
+$ python lane-evidence/compliance/probe-docs-semantics-batch2-review.py
+technical-writer documentation semantics batch-2 compact canon probe
+reviewed_head=b773c632b36c06094c69d5efe104a605aafaee48
+checks_passed=143/143
+# exit_code=0
+
+## phase12 static validation at reviewed-head working tree
+$ npx tsx scripts/validate-phase12-traceability.ts
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+# exit_code=0
+
+## structural validator
+$ python lane-evidence/compliance/validate-docs-semantics-batch2-review.py
+validation ok: docs-semantics-batch2-review errors=0 required_needles=88
+# exit_code=0

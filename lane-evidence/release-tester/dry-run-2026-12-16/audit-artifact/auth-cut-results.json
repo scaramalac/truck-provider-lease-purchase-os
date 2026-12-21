@@ -1,0 +1,94 @@
+{
+  "artifactType": "auth-cut-validation",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16T17:49:35.702Z",
+  "syntheticOnly": true,
+  "productionAuthorization": false,
+  "command": "npm run test:cut-auth",
+  "exitCode": 0,
+  "success": true,
+  "counts": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "testResults": [
+    {
+      "file": "tests/contracts/auth-cut-conformance.test.ts",
+      "status": "passed",
+      "durationMs": 4963.612548828125,
+      "assertions": [
+        {
+          "ancestorTitles": [
+            "AUTH-A contract-first CUT consumer conformance"
+          ],
+          "fullName": "AUTH-A contract-first CUT consumer conformance begins password login with generic failures and no secret output",
+          "title": "begins password login with generic failures and no secret output",
+          "status": "passed",
+          "durationMs": 1501.8356360000002,
+          "failureMessageCount": 0
+        },
+        {
+          "ancestorTitles": [
+            "AUTH-A contract-first CUT consumer conformance"
+          ],
+          "fullName": "AUTH-A contract-first CUT consumer conformance completes login once and returns a non-secret session/access summary",
+          "title": "completes login once and returns a non-secret session/access summary",
+          "status": "passed",
+          "durationMs": 505.0123370000001,
+          "failureMessageCount": 0
+        },
+        {
+          "ancestorTitles": [
+            "AUTH-A contract-first CUT consumer conformance"
+          ],
+          "fullName": "AUTH-A contract-first CUT consumer conformance resolves, throttles touch, and revokes only the presented session",
+          "title": "resolves, throttles touch, and revokes only the presented session",
+          "status": "passed",
+          "durationMs": 785.672759,
+          "failureMessageCount": 0
+        },
+        {
+          "ancestorTitles": [
+            "AUTH-A contract-first CUT consumer conformance"
+          ],
+          "fullName": "AUTH-A contract-first CUT consumer conformance lists, selects, and returns access context only for session-bound organizations",
+          "title": "lists, selects, and returns access context only for session-bound organizations",
+          "status": "passed",
+          "durationMs": 326.35470799999985,
+          "failureMessageCount": 0
+        },
+        {
+          "ancestorTitles": [
+            "AUTH-A contract-first CUT consumer conformance"
+          ],
+          "fullName": "AUTH-A contract-first CUT consumer conformance reads, replaces, and monotonically confirms opaque MFA enrollment only for the session user",
+          "title": "reads, replaces, and monotonically confirms opaque MFA enrollment only for the session user",
+          "status": "passed",
+          "durationMs": 1506.0908399999998,
+          "failureMessageCount": 0
+        },
+        {
+          "ancestorTitles": [
+            "AUTH-A contract-first CUT consumer conformance"
+          ],
+          "fullName": "AUTH-A contract-first CUT consumer conformance claims a contractor invitation exactly once and activates membership, role, and contractor mapping atomically",
+          "title": "claims a contractor invitation exactly once and activates membership, role, and contractor mapping atomically",
+          "status": "passed",
+          "durationMs": 63.571147999999994,
+          "failureMessageCount": 0
+        },
+        {
+          "ancestorTitles": [
+            "AUTH-A contract-first CUT consumer conformance"
+          ],
+          "fullName": "AUTH-A contract-first CUT consumer conformance claims a password reset exactly once and revokes existing sessions atomically",
+          "title": "claims a password reset exactly once and revokes existing sessions atomically",
+          "status": "passed",
+          "durationMs": 273.61242800000036,
+          "failureMessageCount": 0
+        }
+      ]
+    }
+  ]
+}

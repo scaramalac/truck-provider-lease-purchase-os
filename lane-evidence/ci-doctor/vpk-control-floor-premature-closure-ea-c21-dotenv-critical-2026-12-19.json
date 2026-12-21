@@ -1,0 +1,62 @@
+{
+  "schema": "ci-doctor/control-floor-critical-input/v1",
+  "dateUtc": "2026-12-19T06:45Z",
+  "lane": "ci-doctor",
+  "verdictInput": "CONTROL_FLOOR_NOT_CLOSED",
+  "proceduralPrematureClosure": {
+    "ctoSecondRepinCommit": "bb24e28d3c474a52cfa48833f3c9c2f16978ab9e",
+    "ctoSecondRepinCommitDateUtc": "2026-12-19T06:33:37Z",
+    "secondRepinControlSha256": "7044e1f3111753fecca8a9a1993176f9769b0766bc114d2ebdfc6dda3f72a104",
+    "noeSupplementalStartUtc": "2026-12-19T06:33:34Z",
+    "noeRecordedOracleSha256Prefix": "26f796385ec4",
+    "noeResult": "exit 1; emitter 31/32; EA-C21 readiness failure",
+    "primaryResult": "exit 0; emitter 32/32 on second re-pin",
+    "bothTransportSecondRepinGreenExists": false
+  },
+  "eaC21StructuralDefect": {
+    "manualSpawnOmitsKeys": [
+      "DATABASE_URL",
+      "DATABASE_URL_ANONYMOUS",
+      "DATABASE_URL_CONTRACTOR",
+      "DATABASE_URL_MANAGEMENT",
+      "AUTH_SECRET"
+    ],
+    "applicationRequiresAtLeast": ["DATABASE_URL", "AUTH_SECRET"],
+    "missingKeyPriorEvidence": {
+      "serverLog": "lane-evidence/transport-primary/vpk-v1-ephemeral-recovery/vpk10-server.log",
+      "attestation": "lane-evidence/transport-primary/vpk-v1-ephemeral-recovery/vpk10-attestation.json",
+      "readinessStatus": 500
+    },
+    "v3SixKeyRunShapeReadiness": 200,
+    "manualSpawnBypassesFreezeServerLauncher": true,
+    "manualSpawnBypassesDotenvResidueGate": true,
+    "artifactIsHandBuiltLauncherShapedFixture": true
+  },
+  "dotenvContamination": {
+    "nextProductionInvoke": "@next/env.loadEnvConfig(this.dir, dev=false)",
+    "installedNextServerLoadEnvConfigLine": 615,
+    "pinGitignoreIgnores": [".env", ".env.*"],
+    "primaryExecutionRoot": "/home/ubuntu/repos/truck-provider-lease-purchase-os",
+    "primaryDotenvInventoryPublished": false,
+    "emitterProcEnvironSeesPostExecDotenvMutation": false,
+    "primaryGreenEnvironmentallyExplained": false
+  },
+  "noSummaryReproduction": {
+    "localPlatform": "win32",
+    "condition": ".next/BUILD_ID absent",
+    "childExitStatus": 1,
+    "rawStdoutBytes": 0,
+    "rawStderrBytes": 743,
+    "wrapperProjection": "FAIL emitter: rc=1 no summary floor=32 ::",
+    "firstError": "ENOENT: no such file or directory, open '.next/BUILD_ID'"
+  },
+  "requiredActions": [
+    "void or suspend the control-floor closure claim",
+    "treat primary EA-C21 green as non-certifying until dotenv state is machine-inventoried and architecture repaired",
+    "repair EA-C21 to use the real freeze-server-launcher positive path with explicit synthetic six-key values in a dotenv-free exact-pin checkout",
+    "preserve EA-C21 server.log as an artifact",
+    "surface raw child stderr on vpk-07 early exits",
+    "re-execute vpk-07 on both transports only after oracle repair and re-pin"
+  ],
+  "measuredSurfaceDefectClaimed": false
+}

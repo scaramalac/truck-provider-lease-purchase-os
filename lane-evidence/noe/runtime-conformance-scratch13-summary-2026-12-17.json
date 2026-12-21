@@ -1,0 +1,55 @@
+{
+  "artifactType": "external-runtime-conformance-scratch-run",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T20:14:23.882Z",
+  "runId": "noe13patch",
+  "verdict": "pass",
+  "executionVerdict": "pass",
+  "scratch": {
+    "positiveDatabase": "lpos_conformance_scratch_pos_noe13patch",
+    "negativeDatabase": "lpos_conformance_scratch_neg_noe13patch",
+    "templateCopyBefore0230": true,
+    "droppedAfterRun": true,
+    "integrationBranchContact": false
+  },
+  "migration0230": {
+    "pathBasename": "0230_auth_control_plane_forced_rls.sql",
+    "sha256": "a5d55a48e67d2bb30af5d80975d0c1c6a7362725465a6c38a57e52269e01e6f2",
+    "appliedOnlyToPositiveScratch": true,
+    "excludedFromBaseMigrationRun": true,
+    "baseMigrationFileCount": 243
+  },
+  "positive": {
+    "verdict": "pass",
+    "failureCount": 0,
+    "artifactPath": "/tmp/batchpreflight3/.runtime-conformance/noe13patch/positive-runtime-conformance.json"
+  },
+  "negativeControl": {
+    "harnessVerdict": "fail",
+    "sensitivityProven": true,
+    "failureCount": 50,
+    "artifactPath": "/tmp/batchpreflight3/.runtime-conformance/noe13patch/negative-control-no-forced-rls.json"
+  },
+  "cleanupProof": {
+    "required": true,
+    "retainedByRequest": false,
+    "entries": [
+      {
+        "databaseName": "lpos_conformance_scratch_pos_noe13patch",
+        "cleanupError": null,
+        "verificationError": null,
+        "presentAfterCleanup": false,
+        "absentAfterCleanup": true
+      },
+      {
+        "databaseName": "lpos_conformance_scratch_neg_noe13patch",
+        "cleanupError": null,
+        "verificationError": null,
+        "presentAfterCleanup": false,
+        "absentAfterCleanup": true
+      }
+    ],
+    "allCreatedDatabasesAbsent": true
+  },
+  "secretsPolicy": "no database URLs, passwords, session tokens, challenge tokens, or credential values are recorded"
+}

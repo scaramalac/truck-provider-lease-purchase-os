@@ -1,0 +1,95 @@
+{
+  "schema": "data-analyst/co01-20-satisfaction-delta/v5",
+  "generatedAtUtc": "2026-12-18T16:05Z",
+  "measurementCanonPin": "34a57a87a934ee8fc26e0ff5454b87bd4c195d1a",
+  "authority": "evidence-analysis baseline only; not certification adjudication",
+  "classCounts": {
+    "satisfied": 0,
+    "verified-gap": 9,
+    "current-horizon-inapplicable": 1,
+    "blocked": 10
+  },
+  "rows": {
+    "CO01": {
+      "class": "verified-gap",
+      "delta": "unchanged"
+    },
+    "CO02": {
+      "class": "verified-gap",
+      "delta": "unchanged"
+    },
+    "CO03": {
+      "class": "verified-gap",
+      "delta": "unchanged"
+    },
+    "CO04": {
+      "class": "verified-gap",
+      "delta": "unchanged"
+    },
+    "CO05": {
+      "class": "current-horizon-inapplicable",
+      "delta": "unchanged"
+    },
+    "CO06": {
+      "class": "verified-gap",
+      "delta": "unchanged"
+    },
+    "CO07": {
+      "class": "verified-gap",
+      "delta": "unchanged"
+    },
+    "CO08": {
+      "class": "verified-gap",
+      "delta": "unchanged"
+    },
+    "CO09": {
+      "class": "verified-gap",
+      "delta": "unchanged"
+    },
+    "CO10": {
+      "class": "verified-gap",
+      "delta": "unchanged"
+    },
+    "CO11": {
+      "class": "blocked",
+      "delta": "unchanged after Dana FAIL verdict"
+    },
+    "CO12": {
+      "class": "blocked",
+      "delta": "unchanged"
+    },
+    "CO13": {
+      "class": "blocked",
+      "delta": "unchanged"
+    },
+    "CO14": {
+      "class": "blocked",
+      "delta": "unchanged"
+    },
+    "CO15": {
+      "class": "blocked",
+      "delta": "deepened by Dana dedicated verification FAIL: canonical baseline-consolidation execution, independent three-model/worker fixtures, hybrid authority implementation absent \u2014 positives are continuity evidence only (legacy 77/77/77/70 preservation, pin-to-head zero product diffs, migration artifact consistency); class unchanged"
+    },
+    "CO16": {
+      "class": "blocked",
+      "delta": "unchanged"
+    },
+    "CO17": {
+      "class": "blocked",
+      "delta": "unchanged"
+    },
+    "CO18": {
+      "class": "blocked",
+      "delta": "unchanged"
+    },
+    "CO19": {
+      "class": "blocked",
+      "delta": "unchanged"
+    },
+    "CO20": {
+      "class": "blocked",
+      "delta": "refined: the posix repair iteration demonstrates the adversarial machinery catching defects at fixture level pre-reliance (PX-F1-R1 permission-dependent ambiguity, PX-F4 inverse-direction case contamination); verification-cycle execution-access is a new structural blocker; honest-FAIL run-1 remains the only completed binding execution; class unchanged"
+    }
+  },
+  "matrixStabilityNote": "no CO classification has ever changed since baseline compilation; Dana has now deepened CO08/CO09/CO10/CO11/CO12/CO13/CO14/CO15/CO19 with dedicated verification tranches \u2014 all FAIL-or-incomplete on canonical surfaces with narrow adjacent positives, the defining evidence shape of the blocked rows"
+}

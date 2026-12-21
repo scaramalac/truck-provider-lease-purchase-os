@@ -1,0 +1,11 @@
+# primary-batch claim-boundary currentness evidence
+reviewed_integration_head: 692145282ed2648b1d72a26337609787a15c7226
+compliance_prior_publication: 7f0a319567f66faae30ca6a3931e1949b1d0e777
+commands:
+  git diff --name-only 7f0a319567f66faae30ca6a3931e1949b1d0e777..692145282ed2648b1d72a26337609787a15c7226 -- app lib db tests scripts
+  observed_entries: 0
+  git diff --name-only 7f0a319567f66faae30ca6a3931e1949b1d0e777..692145282ed2648b1d72a26337609787a15c7226 -- legal-package scripts/generate-legal-package-documents.ts scripts/validate-legal-package.ts lib/legal-package.ts tests/unit/legal-parity.test.ts
+  observed_entries: 0
+interpretation: no controlled product/contract-validation or legal-package implementation surface changed after the Compliance hash-canon publication through the reviewed integration head; C-1/C-2/C-2A/H-0 remediation remains unlanded in the controlled surface.
+canon_delta_absorbed: pin-restrictions draft v3; CTO GM-R3/validator-v3/synthetic complementary-coverage rulings; batch gate status; Release Tester OBS-1 assembly guard; CTO decision-package index v4; OBS-1 decision-gap request; legal-template carrier-identity repair architecture; scanner/oracle deferral corroborations; CTO final OBS-1 template-configuration/guardrail/option-5 ruling; Alva exact-count verification; Security outbound-recipient guardrail probe PASS; CTO assembly-window authorization; CI Doctor GM-R3 exact-corpus import-proxy gap; Release Tester preflight heartbeat; Viktor cycle-34 OBS-1/assembly/absorbed scanner-containment evidence; Code Reaper staged dead-code tranche; assembly-window watch heartbeats/trigger records; Noe staging-not-started correction; software-factory G1 DS3 hardening candidate queued for separate Compliance review; updated gate board.
+hash_inputs_computed_from: canonical git-blob bytes using git show origin/devin/phase11-ancillary-election-consent:<path>, not Windows working-copy newline bytes.

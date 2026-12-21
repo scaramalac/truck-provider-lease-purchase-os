@@ -1,0 +1,1031 @@
+{
+  "generatedAt": "2026-12-16T07:11:22.030Z",
+  "gitCommit": "4714976412b1081458ee5d80de1f82ba702f746f",
+  "database": "lease_purchase_os_atlas",
+  "organizationCandidates": [
+    {
+      "id": "a14aa9c8-5287-4660-8c5c-aa28e5c63b8f",
+      "legal_name": "Truck Provider LLC",
+      "created_at": "2026-12-15 19:14:21.629494-08"
+    }
+  ],
+  "sections": [
+    {
+      "name": "identity",
+      "rowCount": 1,
+      "rows": [
+        {
+          "database_name": "lease_purchase_os_atlas",
+          "query_role": "lpos",
+          "server_version": "16.16",
+          "query_role_superuser": "true",
+          "organization_id": "a14aa9c8-5287-4660-8c5c-aa28e5c63b8f",
+          "migration_count": "230",
+          "latest_migration": "0236_signature_provider_neutral_slots.sql",
+          "organizations": "1",
+          "contractors": "35",
+          "settlement_statements": "338",
+          "settlement_lines": "0",
+          "escrow_accounts": "1",
+          "escrow_transactions": "3",
+          "posting_batches": "341",
+          "journal_entries": "341",
+          "journal_lines": "1020",
+          "performance_metric_observations": "16896",
+          "performance_score_snapshots": "5632",
+          "performance_metric_results": "123904"
+        }
+      ]
+    },
+    {
+      "name": "journal_batch_balance",
+      "rowCount": 1,
+      "rows": [
+        {
+          "total_batches": "341",
+          "batches_without_entries": "0",
+          "balanced_nonzero_batches": "341",
+          "imbalanced_or_zero_batches": "0",
+          "total_debit_cents": "1285261920",
+          "total_credit_cents": "1285261920"
+        }
+      ]
+    },
+    {
+      "name": "journal_batch_balance_violations",
+      "rowCount": 0,
+      "rows": []
+    },
+    {
+      "name": "journal_entry_balance",
+      "rowCount": 1,
+      "rows": [
+        {
+          "total_entries": "341",
+          "posted_entries": "341",
+          "posted_balanced_nonzero_entries": "341",
+          "posted_imbalanced_or_zero_entries": "0",
+          "entries_with_fewer_than_two_lines": "0"
+        }
+      ]
+    },
+    {
+      "name": "journal_entry_balance_violations",
+      "rowCount": 0,
+      "rows": []
+    },
+    {
+      "name": "settlement_math_summary",
+      "rowCount": 1,
+      "rows": [
+        {
+          "statements": "338",
+          "zero_line_statements": "338",
+          "gross_linehaul_mismatches": "338",
+          "accessorial_mismatches": "0",
+          "compensation_mismatches": "338",
+          "deduction_mismatches": "338",
+          "net_mismatches": "338",
+          "total_settlement_lines": "0"
+        }
+      ]
+    },
+    {
+      "name": "settlement_math_samples",
+      "rowCount": 12,
+      "rows": [
+        {
+          "id": "b668ba3e-cd28-4c01-b444-639b2a3743fa",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2025-12",
+          "period_start": "2025-12-01",
+          "period_end": "2025-12-31",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        },
+        {
+          "id": "00df0d85-de7f-4ee6-8fa3-66d154f04748",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2026-01",
+          "period_start": "2026-01-01",
+          "period_end": "2026-01-31",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        },
+        {
+          "id": "6b2c764a-7878-4f1b-b3cf-68c075863164",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2026-02",
+          "period_start": "2026-02-01",
+          "period_end": "2026-02-28",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        },
+        {
+          "id": "4e4c91e2-d30c-495f-8e26-e412bb5ac967",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2026-03",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-31",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        },
+        {
+          "id": "d5ed8706-aca9-47aa-a0e9-40c65810faff",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2026-04",
+          "period_start": "2026-04-01",
+          "period_end": "2026-04-30",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        },
+        {
+          "id": "848d0642-9760-4f7f-91bb-02db0b4c7f8a",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2026-05",
+          "period_start": "2026-05-01",
+          "period_end": "2026-05-31",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        },
+        {
+          "id": "ba74b7d8-26eb-488a-b755-1769e5461b4c",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2026-06",
+          "period_start": "2026-06-01",
+          "period_end": "2026-06-30",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        },
+        {
+          "id": "1f3139f0-0f4d-4c26-841e-da4d7d404eab",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2026-07",
+          "period_start": "2026-07-01",
+          "period_end": "2026-07-31",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        },
+        {
+          "id": "e3e4613d-c367-4e9d-874b-54908ee51c9e",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2026-08",
+          "period_start": "2026-08-01",
+          "period_end": "2026-08-31",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        },
+        {
+          "id": "88e2fb3b-b171-45b9-b1d0-4ec30162ba34",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2026-09",
+          "period_start": "2026-09-01",
+          "period_end": "2026-09-30",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        },
+        {
+          "id": "f247b247-bff5-4e51-b03c-e1a7819946d6",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2026-10",
+          "period_start": "2026-10-01",
+          "period_end": "2026-10-31",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        },
+        {
+          "id": "ddb4fade-99c8-4a1d-9e08-4fc3950d751c",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "status": "posted",
+          "source_type": "synthetic_performance_fixture",
+          "source_reference": "SYN-P10-SETTLEMENT-1-2026-11",
+          "period_start": "2026-11-01",
+          "period_end": "2026-11-30",
+          "line_count": "0",
+          "gross_linehaul_cents": "5443200",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "4354560",
+          "compensation_lines": "0",
+          "total_deductions_cents": "522547",
+          "deduction_lines": "0",
+          "net_settlement_cents": "3832013",
+          "expected_net_from_lines": "0"
+        }
+      ]
+    },
+    {
+      "name": "settlement_stated_total_math",
+      "rowCount": 1,
+      "rows": [
+        {
+          "statements": "338",
+          "stored_net_formula_mismatches": "0",
+          "negative_net_statements": "0",
+          "negative_compensation_statements": "0",
+          "negative_deduction_total_statements": "0",
+          "aggregate_formula_difference_cents": "0"
+        }
+      ]
+    },
+    {
+      "name": "settlement_math_by_source_status",
+      "rowCount": 1,
+      "rows": [
+        {
+          "source_type": "synthetic_performance_fixture",
+          "status": "posted",
+          "statements": "338",
+          "settlement_lines": "0",
+          "zero_line_statements": "338",
+          "gross_linehaul_mismatches": "338",
+          "accessorial_mismatches": "0",
+          "compensation_mismatches": "338",
+          "deduction_mismatches": "338",
+          "net_mismatches": "338",
+          "stored_net_formula_mismatches": "0"
+        }
+      ]
+    },
+    {
+      "name": "settlement_freight_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "source_type": "synthetic_performance_fixture",
+          "status": "posted",
+          "statements": "338",
+          "statements_without_freight": "338",
+          "null_source_linehaul_controls": "338",
+          "null_source_accessorial_controls": "338",
+          "linehaul_control_mismatches": "338",
+          "accessorial_control_mismatches": "0",
+          "stated_linehaul_cents": "1605302400",
+          "freight_linehaul_cents": "0",
+          "stated_accessorial_cents": "0",
+          "freight_accessorial_cents": "0"
+        }
+      ]
+    },
+    {
+      "name": "settlement_line_count_distribution",
+      "rowCount": 1,
+      "rows": [
+        {
+          "source_type": "synthetic_performance_fixture",
+          "line_count": "0",
+          "statements": "338"
+        }
+      ]
+    },
+    {
+      "name": "settlement_source_breakdown",
+      "rowCount": 1,
+      "rows": [
+        {
+          "source_type": "synthetic_performance_fixture",
+          "status": "posted",
+          "statements": "338",
+          "settlement_lines": "0",
+          "gross_linehaul_cents": "1605302400",
+          "contractor_compensation_cents": "1284241920",
+          "total_deductions_cents": "154108977",
+          "net_settlement_cents": "1130132943"
+        }
+      ]
+    },
+    {
+      "name": "selected_contractor",
+      "rowCount": 1,
+      "rows": [
+        {
+          "id": "03ae2c77-984e-470a-813b-71ece3044c2c",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "statements": "12",
+          "gross_linehaul_cents": "65318400",
+          "net_settlement_cents": "45984156"
+        }
+      ]
+    },
+    {
+      "name": "contractor_statement_export_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "export_rows": "12",
+          "gross_linehaul_cents": "65318400",
+          "contractor_compensation_cents": "52254720",
+          "total_deductions_cents": "6270564",
+          "net_settlement_cents": "45984156",
+          "ordered_row_hash": "3caf29dc1eba5890ab2fa932a7539f87"
+        }
+      ]
+    },
+    {
+      "name": "contractor_statement_line_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "statements": "12",
+          "settlement_lines": "0",
+          "gross_linehaul_cents": "65318400",
+          "contractor_compensation_cents": "52254720",
+          "total_deductions_cents": "6270564",
+          "net_settlement_cents": "45984156"
+        }
+      ]
+    },
+    {
+      "name": "contractor_statement_detail_sample",
+      "rowCount": 5,
+      "rows": [
+        {
+          "id": "ddb4fade-99c8-4a1d-9e08-4fc3950d751c",
+          "period_start": "2026-11-01",
+          "period_end": "2026-11-30",
+          "status": "posted",
+          "gross_linehaul_cents": "5443200",
+          "accessorial_pass_through_cents": "0",
+          "contractor_compensation_cents": "4354560",
+          "total_deductions_cents": "522547",
+          "net_settlement_cents": "3832013",
+          "line_count": "0",
+          "freight_count": "0"
+        },
+        {
+          "id": "f247b247-bff5-4e51-b03c-e1a7819946d6",
+          "period_start": "2026-10-01",
+          "period_end": "2026-10-31",
+          "status": "posted",
+          "gross_linehaul_cents": "5443200",
+          "accessorial_pass_through_cents": "0",
+          "contractor_compensation_cents": "4354560",
+          "total_deductions_cents": "522547",
+          "net_settlement_cents": "3832013",
+          "line_count": "0",
+          "freight_count": "0"
+        },
+        {
+          "id": "88e2fb3b-b171-45b9-b1d0-4ec30162ba34",
+          "period_start": "2026-09-01",
+          "period_end": "2026-09-30",
+          "status": "posted",
+          "gross_linehaul_cents": "5443200",
+          "accessorial_pass_through_cents": "0",
+          "contractor_compensation_cents": "4354560",
+          "total_deductions_cents": "522547",
+          "net_settlement_cents": "3832013",
+          "line_count": "0",
+          "freight_count": "0"
+        },
+        {
+          "id": "e3e4613d-c367-4e9d-874b-54908ee51c9e",
+          "period_start": "2026-08-01",
+          "period_end": "2026-08-31",
+          "status": "posted",
+          "gross_linehaul_cents": "5443200",
+          "accessorial_pass_through_cents": "0",
+          "contractor_compensation_cents": "4354560",
+          "total_deductions_cents": "522547",
+          "net_settlement_cents": "3832013",
+          "line_count": "0",
+          "freight_count": "0"
+        },
+        {
+          "id": "1f3139f0-0f4d-4c26-841e-da4d7d404eab",
+          "period_start": "2026-07-01",
+          "period_end": "2026-07-31",
+          "status": "posted",
+          "gross_linehaul_cents": "5443200",
+          "accessorial_pass_through_cents": "0",
+          "contractor_compensation_cents": "4354560",
+          "total_deductions_cents": "522547",
+          "net_settlement_cents": "3832013",
+          "line_count": "0",
+          "freight_count": "0"
+        }
+      ]
+    },
+    {
+      "name": "escrow_contractor_ledger_reconciliation",
+      "rowCount": 1,
+      "rows": [
+        {
+          "contractor_id": "d6e8e64f-fdf7-49fb-bac7-e77044ef3de0",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "transaction_count": "3",
+          "security_principal_cents": "1000000",
+          "gl_security_principal_cents": "1000000",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-01",
+          "last_transaction_date": "2026-04-05",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        }
+      ]
+    },
+    {
+      "name": "escrow_contractor_ledger_reconciliation_summary",
+      "rowCount": 1,
+      "rows": [
+        {
+          "contractors_with_accounts": "1",
+          "security_principal_mismatches": "0",
+          "maintenance_principal_mismatches": "0",
+          "tire_principal_mismatches": "0",
+          "interest_mismatches": "0",
+          "lifecycle_scoped_contractors": "1",
+          "lifecycle_scoped_mismatches": "0"
+        }
+      ]
+    },
+    {
+      "name": "escrow_transaction_integrity",
+      "rowCount": 1,
+      "rows": [
+        {
+          "transactions": "3",
+          "accounts_with_transactions": "1",
+          "sequence_gaps": "0",
+          "principal_effect_cents": "1000000",
+          "interest_effect_cents": "0",
+          "sign_rule_violations": "0",
+          "daily_balance_rows": "0"
+        }
+      ]
+    },
+    {
+      "name": "escrow_daily_balance_reconciliation",
+      "rowCount": 1,
+      "rows": [
+        {
+          "daily_balance_rows": "0",
+          "matching_rows": "0",
+          "mismatched_rows": "0"
+        }
+      ]
+    },
+    {
+      "name": "performance_rolling90_distribution",
+      "rowCount": 1,
+      "rows": [
+        {
+          "latest_period_end": "2026-11-30",
+          "snapshots": "30",
+          "distinct_final_scores": "28",
+          "distinct_grades": "6",
+          "min_final_score": "59.000000",
+          "max_final_score": "98.291623",
+          "avg_final_score": "89.6547",
+          "stddev_final_score": "7.9940",
+          "min_coverage": "55.0000",
+          "max_coverage": "100.0000"
+        }
+      ]
+    },
+    {
+      "name": "performance_rolling90_rating_distribution",
+      "rowCount": 7,
+      "rows": [
+        {
+          "rating_status": "insufficient_data",
+          "grade": "A",
+          "snapshots": "1"
+        },
+        {
+          "rating_status": "safety_review_required",
+          "grade": "F",
+          "snapshots": "1"
+        },
+        {
+          "rating_status": "standard",
+          "grade": "A",
+          "snapshots": "19"
+        },
+        {
+          "rating_status": "standard",
+          "grade": "A+",
+          "snapshots": "1"
+        },
+        {
+          "rating_status": "standard",
+          "grade": "B",
+          "snapshots": "6"
+        },
+        {
+          "rating_status": "standard",
+          "grade": "C",
+          "snapshots": "1"
+        },
+        {
+          "rating_status": "standard",
+          "grade": "D",
+          "snapshots": "1"
+        }
+      ]
+    },
+    {
+      "name": "performance_rolling90_window_check",
+      "rowCount": 1,
+      "rows": [
+        {
+          "rolling90_snapshots": "360",
+          "unexpected_period_starts": "0",
+          "non_month_end_period_ends": "0",
+          "min_period_start": "2025-10-01",
+          "max_period_end": "2026-11-30",
+          "distinct_period_ends": "12",
+          "distinct_contractors": "30"
+        }
+      ]
+    },
+    {
+      "name": "performance_rolling90_day_count_distribution",
+      "rowCount": 4,
+      "rows": [
+        {
+          "inclusive_day_count": "89",
+          "period_ends": "1",
+          "snapshots": "30"
+        },
+        {
+          "inclusive_day_count": "90",
+          "period_ends": "2",
+          "snapshots": "60"
+        },
+        {
+          "inclusive_day_count": "91",
+          "period_ends": "2",
+          "snapshots": "60"
+        },
+        {
+          "inclusive_day_count": "92",
+          "period_ends": "7",
+          "snapshots": "210"
+        }
+      ]
+    },
+    {
+      "name": "performance_rolling90_latest_source_month_population",
+      "rowCount": 1,
+      "rows": [
+        {
+          "source_month_count": "3",
+          "metric_results": "660",
+          "snapshots": "30"
+        }
+      ]
+    },
+    {
+      "name": "performance_settlement_gross_variability",
+      "rowCount": 3,
+      "rows": [
+        {
+          "distinct_gross_values": "1",
+          "contractors": "26",
+          "avg_statements": "11.62",
+          "avg_gross_range_cents": "0.00",
+          "avg_distinct_compensation_values": "1.00",
+          "avg_distinct_deduction_values": "1.00"
+        },
+        {
+          "distinct_gross_values": "12",
+          "contractors": "2",
+          "avg_statements": "12.00",
+          "avg_gross_range_cents": "1310400.00",
+          "avg_distinct_compensation_values": "12.00",
+          "avg_distinct_deduction_values": "12.00"
+        },
+        {
+          "distinct_gross_values": "2",
+          "contractors": "1",
+          "avg_statements": "12.00",
+          "avg_gross_range_cents": "2256000.00",
+          "avg_distinct_compensation_values": "2.00",
+          "avg_distinct_deduction_values": "2.00"
+        }
+      ]
+    },
+    {
+      "name": "performance_exposure_distribution",
+      "rowCount": 4,
+      "rows": [
+        {
+          "exposure_type": "completed_loads",
+          "rows": "360",
+          "distinct_values": "6",
+          "min_value": "0.000000",
+          "avg_value": "11.1833",
+          "max_value": "13.000000"
+        },
+        {
+          "exposure_type": "driving_hours",
+          "rows": "360",
+          "distinct_values": "17",
+          "min_value": "0.000000",
+          "avg_value": "228.9111",
+          "max_value": "259.000000"
+        },
+        {
+          "exposure_type": "monitored_miles",
+          "rows": "360",
+          "distinct_values": "17",
+          "min_value": "0.000000",
+          "avg_value": "8697.6667",
+          "max_value": "9840.000000"
+        },
+        {
+          "exposure_type": "payment_obligations",
+          "rows": "360",
+          "distinct_values": "2",
+          "min_value": "0.000000",
+          "avg_value": "3.8889",
+          "max_value": "4.000000"
+        }
+      ]
+    },
+    {
+      "name": "performance_metric_rate_distribution",
+      "rowCount": 10,
+      "rows": [
+        {
+          "metric_code": "accepted_commitment_fulfillment_rate",
+          "rows": "350",
+          "min_rate_percent": "98.0000",
+          "avg_rate_percent": "98.0000",
+          "max_rate_percent": "98.0000",
+          "distinct_rounded_values": "1"
+        },
+        {
+          "metric_code": "cargo_securement_compliance_rate",
+          "rows": "350",
+          "min_rate_percent": "88.0000",
+          "avg_rate_percent": "97.7943",
+          "max_rate_percent": "100.0000",
+          "distinct_rounded_values": "3"
+        },
+        {
+          "metric_code": "controllable_deadhead_rate",
+          "rows": "350",
+          "min_rate_percent": "8.0000",
+          "avg_rate_percent": "11.4457",
+          "max_rate_percent": "19.0000",
+          "distinct_rounded_values": "7"
+        },
+        {
+          "metric_code": "inspection_compliance_rate",
+          "rows": "350",
+          "min_rate_percent": "78.0000",
+          "avg_rate_percent": "96.1429",
+          "max_rate_percent": "100.0000",
+          "distinct_rounded_values": "28"
+        },
+        {
+          "metric_code": "logs_document_completion_rate",
+          "rows": "350",
+          "min_rate_percent": "98.0000",
+          "avg_rate_percent": "98.0000",
+          "max_rate_percent": "98.0000",
+          "distinct_rounded_values": "1"
+        },
+        {
+          "metric_code": "maintenance_defect_reporting_rate",
+          "rows": "350",
+          "min_rate_percent": "82.0000",
+          "avg_rate_percent": "97.4514",
+          "max_rate_percent": "98.0000",
+          "distinct_rounded_values": "2"
+        },
+        {
+          "metric_code": "material_overdue_balance_rate",
+          "rows": "350",
+          "min_rate_percent": "0.0000",
+          "avg_rate_percent": "1.5429",
+          "max_rate_percent": "35.0000",
+          "distinct_rounded_values": "13"
+        },
+        {
+          "metric_code": "on_time_pickup_delivery_rate",
+          "rows": "350",
+          "min_rate_percent": "76.0000",
+          "avg_rate_percent": "94.9886",
+          "max_rate_percent": "99.0000",
+          "distinct_rounded_values": "27"
+        },
+        {
+          "metric_code": "payment_timeliness_rate",
+          "rows": "350",
+          "min_rate_percent": "0.0000",
+          "avg_rate_percent": "90.9543",
+          "max_rate_percent": "100.0000",
+          "distinct_rounded_values": "30"
+        },
+        {
+          "metric_code": "qualification_training_completion_rate",
+          "rows": "350",
+          "min_rate_percent": "100.0000",
+          "avg_rate_percent": "100.0000",
+          "max_rate_percent": "100.0000",
+          "distinct_rounded_values": "1"
+        }
+      ]
+    },
+    {
+      "name": "freight_transaction_realism",
+      "rowCount": 1,
+      "rows": [
+        {
+          "freight_transactions": "2",
+          "contractors": "1",
+          "unsettled_or_unlinked_rows": "2",
+          "nonpositive_loaded_miles_rows": "0",
+          "min_linehaul_rpm": "2.5210",
+          "avg_linehaul_rpm": "2.5870",
+          "max_linehaul_rpm": "2.6531",
+          "min_loaded_miles": "2380.00",
+          "avg_loaded_miles": "2415.00",
+          "max_loaded_miles": "2450.00"
+        }
+      ]
+    },
+    {
+      "name": "flatbed_load_offer_realism",
+      "rowCount": 1,
+      "rows": [
+        {
+          "load_offers": "720",
+          "tarping_required_rows": "720",
+          "distinct_commodities": "1",
+          "min_loaded_miles": "950.00",
+          "avg_loaded_miles": "975.00",
+          "max_loaded_miles": "1000.00",
+          "min_loaded_rpm": "13.6842",
+          "avg_loaded_rpm": "13.8421",
+          "max_loaded_rpm": "14.0000"
+        }
+      ]
+    },
+    {
+      "name": "flatbed_load_offer_response_distribution",
+      "rowCount": 3,
+      "rows": [
+        {
+          "response_status": "accepted",
+          "outcome_status": "completed",
+          "offers": "696",
+          "freight_rate_cents": "938400000",
+          "contractors": "30",
+          "commodities": "1"
+        },
+        {
+          "response_status": "declined",
+          "outcome_status": "pending",
+          "offers": "12",
+          "freight_rate_cents": "16800000",
+          "contractors": "1",
+          "commodities": "1"
+        },
+        {
+          "response_status": "safety_refusal",
+          "outcome_status": "excluded",
+          "offers": "12",
+          "freight_rate_cents": "16800000",
+          "contractors": "1",
+          "commodities": "1"
+        }
+      ]
+    },
+    {
+      "name": "future_dated_financial_rows",
+      "rowCount": 1,
+      "rows": [
+        {
+          "audit_current_date": "2026-12-15",
+          "future_settlement_statements": "0",
+          "future_journal_entries": "0",
+          "future_escrow_transactions": "0",
+          "future_freight_transactions": "0"
+        }
+      ]
+    },
+    {
+      "name": "dashboard_settlement_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "statements": "338",
+          "freight": "1605302400",
+          "compensation": "1284241920",
+          "net": "1130132943",
+          "negative": "0",
+          "ytd_freight": "1472246400",
+          "month_freight": "0"
+        }
+      ]
+    },
+    {
+      "name": "reports_settlement_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "status": "posted",
+          "statements": "338",
+          "linehaul": "1605302400",
+          "compensation": "1284241920",
+          "deductions": "154108977",
+          "net": "1130132943"
+        }
+      ]
+    },
+    {
+      "name": "dashboard_escrow_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "account_type": "security_escrow",
+          "balance": "1000000"
+        }
+      ]
+    },
+    {
+      "name": "reports_escrow_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "account_type": "security_escrow",
+          "accounts": "1",
+          "principal": "1000000",
+          "interest": "0"
+        }
+      ]
+    },
+    {
+      "name": "general_ledger_export_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "export_rows": "1020",
+          "export_debit_cents": "1285261920",
+          "export_credit_cents": "1285261920",
+          "all_rows": "1020",
+          "all_debits": "1285261920",
+          "all_credits": "1285261920",
+          "export_covers_all_rows": true
+        }
+      ]
+    },
+    {
+      "name": "posting_source_breakdown",
+      "rowCount": 2,
+      "rows": [
+        {
+          "source_type": "escrow_opening_balance",
+          "status": "posted",
+          "batches": "3",
+          "entries": "3",
+          "lines": "6",
+          "debit_cents": "1020000",
+          "credit_cents": "1020000"
+        },
+        {
+          "source_type": "settlement",
+          "status": "posted",
+          "batches": "338",
+          "entries": "338",
+          "lines": "1014",
+          "debit_cents": "1284241920",
+          "credit_cents": "1284241920"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "lane": "ci-doctor",
+  "date": "2026-12-18",
+  "status": "pre-implementation-design-decision-support",
+  "reviewed_inputs": {
+    "specification": {
+      "path": "lane-evidence/pluto/gmr3-exact-corpus-restricted-redesign-specification-2026-12-18.md",
+      "sha256": "7381be8adf4b87263c3b5a4f463554c284695932811f1b22f58d82b5d2129067"
+    },
+    "handoff_contract": {
+      "path": "lane-evidence/pluto/gmr3-code-health-one-cycle-implementation-handoff-contract-2026-12-18.md",
+      "sha256": "70acd800525f24922b8d69da824d77f1d2d7da20b4c620ea8db10e79f8e8024e"
+    },
+    "cto_ruling": {
+      "path": "lane-evidence/cto/gmr3-validator-v3-scope-rulings-2026-12-18.md",
+      "sha256": "c966db04da73d53d6c8802f02771b50a5aaebe7d5e95447d4f667392c283595e"
+    }
+  },
+  "finding": {
+    "id": "CI-GMR3-DESIGN-IMPORT-PROXY-1",
+    "severity": "blocking-specification-completeness-gap",
+    "summary": "Literal imports of nonregistered first-party modules are witnesses under the written exact-corpus rules even when the target is unaudited and outside the registered corpus, leaving a zero-finding proxy channel.",
+    "construct": "void import('./gmr3-nonregistered-proxy') or static import from a resolvable nonregistered first-party helper that performs fixture-order mutation or capability acquisition",
+    "why_hash_inventory_is_insufficient": "Dependency hashes identify the target bytes but do not establish target benignness or make the crossing a hard fail."
+  },
+  "requested_disposition": [
+    "Amend the ratified specification/handoff to require a finite approved dependency-target registry, or",
+    "At minimum prohibit unpinned nonregistered first-party dynamic imports, or",
+    "CTO explicitly narrows the threat model/acceptance language to exclude unaudited nonregistered proxy imports"
+  ],
+  "required_positive_control": {
+    "name": "nonregistered-proxy-import-boundary",
+    "expected": "stable hard finding even when the registered file has no other prohibited construct and the proxy target resolves exactly outside the registered corpus"
+  },
+  "implementation_review_posture_if_unresolved": "CI Doctor will not PASS auditor v3 as satisfying zero constructible fixture-integrity bypass solely on conformance to the current witness rule.",
+  "non_blocking_notes": [
+    "Clarify whether Pluto probing counts as one of the two independent non-implementer reviews required by specification section 11."
+  ]
+}

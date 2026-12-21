@@ -1,0 +1,426 @@
+{
+  "generatedUtc": "2026-12-18T05:55:17.957Z",
+  "gitHead": "ee8d42a9c31b80aa6b88bf36b4ddce9dda452469",
+  "limitation": "static implementing-surface inventory only; presence is not runtime proof and absence in this scan is not proof no adjacent capability exists",
+  "groups": {
+    "purchaseReversalIntegrity": [
+      {
+        "file": "db/migrations/0139_purchase_payment_idempotency.sql",
+        "exists": true,
+        "sha256": "24ebacdccd6351150f7fb2a5bdd8572572dcbeeb47f77d813c0e89831158ed8c",
+        "bytes": 7101,
+        "hits": {
+          "Purchase payments are append-only financial evidence": [
+            1
+          ],
+          "purchase_payment_events_idempotency_or_source": [
+            114,
+            117
+          ],
+          "purchase_payment_events_idempotency_key_idx": [
+            134
+          ],
+          "purchase_payment_events_source_reference_idx": [
+            138
+          ],
+          "financial_migration_evidence_append_only": [
+            30,
+            31
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0234_purchase_settlement_payment_linkage.sql",
+        "exists": true,
+        "sha256": "03e340d3063cd894425fcf4e596c900108f7185c57a442e9df5aed58a23d64f2",
+        "bytes": 38156,
+        "hits": {
+          "payment_event_type in ('payment','reversal')": [
+            75
+          ],
+          "purchase_payment_events_one_reversal_per_original": [
+            141
+          ],
+          "purchase payment reversal cannot reverse another reversal": [
+            163
+          ],
+          "purchase payment reversal must exactly mirror the original payment evidence and lineage": [
+            172
+          ],
+          "settlement-funded purchase payment must originate from a tractor-payment settlement line": [
+            185
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/lifecycle/purchase-payment-allocation.ts",
+        "exists": true,
+        "sha256": "4cbd8681efb8ebe290de3f993c872ef0735420b31dfacab2b3d0d0069bfe4c1c",
+        "bytes": 16310,
+        "hits": {
+          "reversePurchasePaymentApplications": [
+            286
+          ],
+          "purchase payment reversal requires original installment applications": [
+            309
+          ],
+          "direction: -1": [
+            326
+          ],
+          "restoredStatus": [
+            151,
+            183,
+            314,
+            327
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/actions/settlements.ts",
+        "exists": true,
+        "sha256": "1f286e36c501f1e98f62453e40f909c9f8cfba59301d6132d9909a07cb2cd990",
+        "bytes": 119358,
+        "hits": {
+          "reverseSettlementAction": [
+            713
+          ],
+          "settlement_reversal": [
+            784,
+            938
+          ],
+          "payment-reversal-": [
+            853
+          ],
+          "reversePurchasePaymentApplications": [
+            13,
+            856
+          ],
+          "postEquipmentFinancingPaymentReversalJournal": [
+            14,
+            866
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "ownershipCharacterization": [
+      {
+        "file": "db/migrations/0038_purchase_title_launch_gates.sql",
+        "exists": true,
+        "sha256": "0dc6b79aef5031feb235ac96a2d7a7958cb03c0ca46d6fdfd2d452433260c68f",
+        "bytes": 1927,
+        "hits": {
+          "purchase schedule activation blocked: transaction characterization requires counsel approval": [
+            15
+          ],
+          "title-transfer workflow blocked": [
+            37
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0067_synthetic_purchase_activation_controls.sql",
+        "exists": true,
+        "sha256": "fb12cdb0daa335a4f5e7f4dca15450b41f614420486d0cad06f0529040f37464",
+        "bytes": 1026,
+        "hits": {
+          "transaction characterization requires counsel approval": [
+            14
+          ],
+          "true_lease_approved": [
+            13
+          ],
+          "purchase_option_lease_approved": [
+            13
+          ],
+          "secured_financing_approved": [
+            13
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/lifecycle.ts",
+        "exists": true,
+        "sha256": "aac42a107de4d26ca2f8038c397b1c93372e31446440f85fea6c502629864a15",
+        "bytes": 5414,
+        "hits": {
+          "Payment progress is contractual progress only": [
+            72
+          ],
+          "not vested ownership equity": [
+            72
+          ],
+          "allocateLevelPayment": [
+            76
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/contracts/field-dictionary.ts",
+        "exists": true,
+        "sha256": "ee98a6342eed0809922880ee51000a3345b19c9a5ae722463dd606e458cd5ab5",
+        "bytes": 27574,
+        "hits": {
+          "financingChargeCents must reconcile exactly": [
+            228
+          ],
+          "paymentContinuationIndependentOfCarrier must be preserved where legally feasible": [
+            225
+          ],
+          "Equipment Group LLC must not be represented as independent": [
+            218
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "stressAndMissingDataBoundary": [
+      {
+        "file": "lib/performance/scoring.ts",
+        "exists": true,
+        "sha256": "f8a322f6afc8f3c1d51b661e04f9cdda7300339754f68945cf512682efb40241",
+        "bytes": 19564,
+        "hits": {
+          "missing data is never treated as zero violations or perfect performance": [
+            336
+          ],
+          "must not be the sole basis for termination, repossession, compensation withholding, financing repricing or other adverse action": [
+            337
+          ],
+          "insufficient_data": [
+            102,
+            108,
+            277,
+            303,
+            309,
+            310
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/performance/reports.ts",
+        "exists": true,
+        "sha256": "4566614bd6f88db6ce2d5247593748e79ebc22a64f08b212a4f8a0f10aa78c9c",
+        "bytes": 7457,
+        "hits": {
+          "not FMCSA/CSA/SMS/government/insurance ratings": [
+            46
+          ],
+          "termination, repossession, compensation withholding": [
+            46
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "capitalFormation": [
+      {
+        "file": "db/migrations/0092_equipment_group_financing_portfolio.sql",
+        "exists": true,
+        "sha256": "2326745cebcb1160ac39c245534cb4393fe9ab4e20ed62a14bce17b2d41530f9",
+        "bytes": 12591,
+        "hits": {
+          "equipment_market_valuations": [
+            3,
+            42,
+            162
+          ],
+          "equipment_acquisition_records": [
+            20,
+            61,
+            124,
+            162,
+            198
+          ],
+          "total_landed_cost_cents = auction_purchase_price_cents + auction_buyer_fees_cents + transportation_cents + inspection_certification_cents + reconditioning_repairs_cents + taxes_title_cents + inventory_holding_cents + depreciation_before_placement_cents": [
+            44
+          ],
+          "financing_disclosure_status": [
+            51
+          ],
+          "related_party_disclosure_required": [
+            53
+          ],
+          "equipment_financing_portfolio_snapshots": [
+            129,
+            163,
+            200
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/finance/equipment-group.ts",
+        "exists": true,
+        "sha256": "f6d7e54bd17c5f54d81b1ae7e50c1377bbd7782c254b3e379ffb9bbb99273936",
+        "bytes": 42947,
+        "hits": {
+          "FIXED_PROGRAM_MARKUP_RATE": [
+            50,
+            72
+          ],
+          "documented market valuation evidence": [
+            88
+          ],
+          "Principal repayment is never profit": [
+            253
+          ],
+          "NPV and IRR are calculated": [
+            717
+          ],
+          "IRR is null when no mathematically supported sign-changing solution exists": [
+            717
+          ],
+          "Contractor escrow and refundable maintenance reserves are never available": [
+            715
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "duplicateOverlapAndRelatedParty": [
+      {
+        "file": "db/migrations/0001_foundation.sql",
+        "exists": true,
+        "sha256": "a9125a3bbaa091dfcc4d717ca283ffc9bacb42cdf2279efa133d70bf44d486e1",
+        "bytes": 50244,
+        "hits": {
+          "vin text": [
+            342
+          ],
+          "unique (organization_id, vin)": [
+            351
+          ],
+          "prevent_equipment_assignment_overlap": [
+            375,
+            395,
+            397
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0003_concurrency_exclusion_constraints.sql",
+        "exists": true,
+        "sha256": "4dc851d2e67297553160245e973a0304416873a7d95578b035686e4e5d48bd64",
+        "bytes": 1258,
+        "hits": {
+          "no_overlapping_equipment_assignments": [
+            7
+          ],
+          "exclude using gist": [
+            8,
+            19,
+            30
+          ],
+          "equipment_unit_id with =": [
+            10
+          ],
+          "active_range with &&": [
+            11
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0053_ancillary_revenue_optional_services.sql",
+        "exists": true,
+        "sha256": "80a626358dbb3fa906b622a84c3bde5bc9249815feac7c544a3f778a759126e6",
+        "bytes": 27285,
+        "hits": {
+          "invoice_number text not null": [
+            104,
+            321
+          ],
+          "unique (organization_id, invoice_number)": [
+            133,
+            336
+          ],
+          "no_overlapping_rental_equipment_assignments": [
+            220
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0096_related_party_financing_control_matrix.sql",
+        "exists": true,
+        "sha256": "d637c905f9d24fba306e024fd90d89fbe24e4a3435adf07af7bd7d6424a78b15",
+        "bytes": 2252,
+        "hits": {
+          "conflict_related_party_unblock_requires_evidence": [
+            22,
+            25
+          ],
+          "approved_with_controls": [
+            18,
+            28
+          ],
+          "common_ownership is not null": [
+            32
+          ],
+          "decision_independence is not null": [
+            38
+          ],
+          "Equipment Group independence must never be inferred": [
+            42
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/actions/governance.ts",
+        "exists": true,
+        "sha256": "63395a8586318c17325e4d8fa7d0d2c71f9540dc600026aa8bb410eff5af4d90",
+        "bytes": 24058,
+        "hits": {
+          "related-party-control": [
+            234,
+            244,
+            245,
+            246,
+            247,
+            267,
+            271,
+            275
+          ],
+          "conflict_related_party_unblock_requires_evidence": [
+            271
+          ],
+          "counselReviewStatus": [
+            239,
+            245,
+            265,
+            268
+          ],
+          "executionBlocking": [
+            242,
+            265,
+            268
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "crossChecks": {
+    "acquisitionInvoiceSurface": {
+      "invoiceNeedleOccurrencesInEquipmentAcquisitionMigration": 0,
+      "exactDuplicateAcquisitionInvoiceControlFound": false,
+      "note": "equipment acquisition migration has no invoice field/unique invoice control in the scanned bytes; ancillary invoice uniqueness is adjacent but not exact acquisition-invoice evidence"
+    }
+  },
+  "summary": {
+    "totalMissingFiles": 0,
+    "totalMissingNeedles": 0,
+    "surfaceScanPass": true,
+    "exactDuplicateAcquisitionInvoiceControlPresent": false
+  }
+}

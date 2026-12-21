@@ -1,0 +1,76 @@
+{
+ "startedAt": "2026-12-17T06:34:07.021Z",
+ "steps": [
+  {
+   "name": "fixture-normalization",
+   "ok": true,
+   "detail": "9 driver outputs normalized to shared runId 1572a328-da00-4104-8b3e-4bfc8a02ba5c"
+  },
+  {
+   "name": "fixture-output-root",
+   "ok": true,
+   "detail": "74 artifact basenames, exactly-once-per-name doctrine; g12 exports run-attributed from C:\\Users\\scara\\lane-work\\uat-output\\2026-12-16-1652-d78c4fe0\\export-artifacts"
+  },
+  {
+   "name": "emission",
+   "ok": true,
+   "detail": "52 script-evidence files emitted"
+  },
+  {
+   "name": "negative-matrix-aggregation",
+   "ok": true,
+   "detail": "negative-matrix written: 13 probes (13 pass/0 fail) to C:\\Users\\scara\\lane-work\\atlas\\scratch\\e2e-fixture-proof\\se\\se-negativematrix-1572a328-da00-4104-8b3e-4bfc8a02ba5c.json"
+  },
+  {
+   "name": "packaging",
+   "ok": true,
+   "detail": "package assembled at C:\\Users\\scara\\lane-work\\atlas\\scratch\\e2e-fixture-proof\\pkg"
+  },
+  {
+   "name": "boundary-scan",
+   "ok": true,
+   "detail": "scan reports + boundary machine block written"
+  },
+  {
+   "name": "rollup-assembly",
+   "ok": true,
+   "detail": "rollup.json assembled"
+  },
+  {
+   "name": "validation",
+   "ok": true,
+   "detail": "verdict=fail (fixture MUST fail: rehearsal-pinned commits + fixture members); passing families: R24-SCHEMA, R24-INVENTORY, R24-NEGATIVES, R24-BOUNDARY, R24-WAIVERS, R24-MANIFEST"
+  }
+ ],
+ "controls": [
+  {
+   "id": "E2E-P1-R24-SCHEMA",
+   "ok": true,
+   "detail": "R24-SCHEMA status=pass"
+  },
+  {
+   "id": "E2E-P1-R24-MANIFEST",
+   "ok": true,
+   "detail": "R24-MANIFEST status=pass"
+  },
+  {
+   "id": "E2E-P1-R24-NEGATIVES",
+   "ok": true,
+   "detail": "R24-NEGATIVES status=pass"
+  },
+  {
+   "id": "E2E-P1-R24-BOUNDARY",
+   "ok": true,
+   "detail": "R24-BOUNDARY status=pass"
+  },
+  {
+   "id": "E2E-N1-tamper-fails-closed",
+   "ok": true,
+   "detail": "tampered uat-eg-all/artifacts/eg-probe_administration.png: findings naming it baseline=0 tampered=2 — script 'EG-34' evidenceRefs[1]: sha256 mismatch for 'runs/uat-eg-all/artifacts/eg-probe_administration.png' (r"
+  }
+ ],
+ "finishedAt": "2026-12-17T06:35:07.439Z",
+ "runId": "1572a328-da00-4104-8b3e-4bfc8a02ba5c",
+ "proofRevision": "81d256370d4ba0725ab74fa20ab9f56a3955a2f3",
+ "fixtureDoctrine": "machinery proof only — rehearsal-pinned driver outputs, FIXTURE member stubs, never binding evidence"
+}

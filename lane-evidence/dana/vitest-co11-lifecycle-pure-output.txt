@@ -1,0 +1,20 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ✓ tests/unit/lifecycle.test.ts > ownership and lifecycle calculations > allocates level installments exactly without cumulative rounding drift 6ms
+ ✓ tests/unit/lifecycle.test.ts > ownership and lifecycle calculations > rejects internally inconsistent level payment schedules 2ms
+ ✓ tests/unit/lifecycle.test.ts > ownership and lifecycle calculations > computes remaining purchase balances without calling progress vested equity 1ms
+ ✓ tests/unit/lifecycle.test.ts > ownership and lifecycle calculations > excludes voided installments from remaining contractual obligations 0ms
+ ✓ tests/unit/lifecycle.test.ts > ownership and lifecycle calculations > locks newer-trailer eligibility to the contract effective year and condition 1ms
+ ↓ tests/unit/lifecycle.test.ts > lifecycle schema controls > has lifecycle tables and contractor-scoped RLS enabled
+ ↓ tests/unit/lifecycle.test.ts > lifecycle schema controls > blocks purchase activation without counsel-approved transaction characterization
+ ↓ tests/unit/lifecycle.test.ts > lifecycle schema controls > blocks non-synthetic title-transfer events without launch-gate approval
+ ↓ tests/unit/lifecycle.test.ts > lifecycle schema controls > allows contractor-owned audit evidence inserts without exposing internal audit reads
+ ↓ tests/unit/lifecycle.test.ts > lifecycle schema controls > enforces contractor-scoped equipment and purchase child record visibility
+ ↓ tests/unit/lifecycle.test.ts > lifecycle schema controls > prevents duplicate onboarding task types for the same application
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 6 skipped (11)
+   Start at  06:38:32
+   Duration  2.06s (import 67%, transform 30%, worker 1%, tests 1%)
+

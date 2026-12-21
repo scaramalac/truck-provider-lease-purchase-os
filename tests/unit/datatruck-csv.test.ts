@@ -1,5 +1,7 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { controlTotals, parseCsv, validateDatatruckCsvRows } from '@/lib/integrations/csv';
+import { controlTotals, parseCsv, sha256Text, validateDatatruckCsvRows } from '@/lib/integrations/csv';
 
 describe('Datatruck CSV adapter foundation', () => {
   it('parses quoted commas and escaped quotes', () => {
@@ -42,6 +44,35 @@ describe('Datatruck CSV adapter foundation', () => {
     expect(rows[0]?.errors.join(' ')).toMatch(/accessorial_cents/);
     expect(rows[0]?.errors.join(' ')).toMatch(/loaded_miles/);
     expect(rows[1]?.errors.join(' ')).toMatch(/email/);
+  });
+
+
+  it('keeps the governed lifecycle fixture private, hash-pinned, synthetic, and valid', () => {
+    const directory = path.resolve('scripts/fixtures');
+    const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'synthetic-datatruck-lifecycle.manifest.json'), 'utf8')) as { sha256: string; syntheticOnly: boolean };
+    const fixture = fs.readFileSync(path.join(directory, 'synthetic-datatruck-lifecycle.csv'), 'utf8');
+    expect(manifest.syntheticOnly).toBe(true);
+    expect(sha256Text(fixture.replace(/\r\n/g, '\n'))).toBe(manifest.sha256);
+    expect(fs.existsSync(path.resolve('public/uat/synthetic-datatruck-lifecycle.csv'))).toBe(false);
+    const rows = validateDatatruckCsvRows(parseCsv(fixture));
+    expect(rows.every((row) => row.errors.length === 0)).toBe(true);
+    expect(rows.filter((row) => row.row.entity_type === 'delivery_document')).toHaveLength(3);
+  });
+
+
+  it('requires in-file delivery evidence lineage for freight rows', () => {
+    const rows = validateDatatruckCsvRows([
+      { entity_type: 'freight_transaction', external_record_id: 'f-1', transaction_date: '2026-12-11', gross_amount_cents: '100', contractor_external_record_id: 'c-1' },
+      { entity_type: 'delivery_document', external_record_id: 'd-1', freight_external_record_id: 'missing-freight', document_type: 'proof_of_delivery' }
+    ]);
+    expect(rows[0]?.errors.join(' ')).toMatch(/delivery_document: required/);
+    expect(rows[1]?.errors.join(' ')).toMatch(/must reference a freight_transaction/);
+  });
+
+
+  it('fails settlement-line rows closed until settlement import processing exists', () => {
+    const rows = validateDatatruckCsvRows([{ entity_type: 'settlement_line', external_record_id: 's-1', settlement_external_record_id: 'stmt-1', line_type: 'linehaul', amount_cents: '100' }]);
+    expect(rows[0]?.errors.join(' ')).toMatch(/not implemented/);
   });
 
 });

@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-19T11:36:36.112Z",
+  "probe": "workflow-state-machine-delta-positive",
+  "groups": [
+    {
+      "name": "matrixCsvSynchronization",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "artifactInventoryFacts",
+      "pass": true,
+      "controls": 2
+    },
+    {
+      "name": "hardeningMigrationEnumeration",
+      "pass": true,
+      "controls": 7
+    },
+    {
+      "name": "lifecycleOperationsSurface",
+      "pass": true,
+      "controls": 6
+    },
+    {
+      "name": "testInventoryExact",
+      "pass": true,
+      "controls": 11
+    },
+    {
+      "name": "negativeSpaceHonesty",
+      "pass": true,
+      "controls": 3
+    }
+  ],
+  "controlCounts": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0
+  },
+  "failedControls": [],
+  "details": {
+    "persistCount": 8,
+    "lifecycleCount": 8,
+    "tableCount": 12
+  },
+  "overallPass": true
+}

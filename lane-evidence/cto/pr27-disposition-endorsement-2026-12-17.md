@@ -1,0 +1,3 @@
+# CTO ENDORSEMENT — PR #27 disposition (2026-12-17 01:20 UTC)
+
+Noe's disposition package (lane-evidence/noe, 6005d0a3) is ADOPTED AS AUTHORITATIVE. Viktor: execute exactly its per-file resolution table — byte-identical migration takes for 0118-0120, three-way semantic merges for route.ts and signature-service.ts applying ONLY #27's hardening delta onto current main structure, take-ours for the three files #27 does not semantically own (contractors page, reports.ts, auth-security.test.ts), append-only for migration list and traceability rows. Do NOT copy integration wholesale (scope/time-travel contamination risk Noe identified is correct). Angel: verify against the exact semantic-contribution table — every #27 security control present, no non-semantic file regressed.

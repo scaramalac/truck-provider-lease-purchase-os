@@ -2,9 +2,9 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
 import { createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent, createEmbeddedSigningSession, completeSyntheticEmbeddedSession, reconcileSignatureEnvelope } from '@/lib/legal-workflow/signature-service';
-import { createSignatureProviderAdapter } from '@/lib/legal-workflow/signature-provider';
+import { createSignatureProviderAdapter, sha256Hex } from '@/lib/legal-workflow/signature-provider';
 import { firstOrganization } from './helpers';
-import { createGeneratedSignatureFixture } from './legal-signature-fixture';
+import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
 async function recipientSigner(db: Parameters<Parameters<typeof systemDb>[0]>[0], organizationId: string, envelopeId: string, role: string) {
   const result = await db.query<{ id: string; signatory_id: string }>(
@@ -17,8 +17,8 @@ async function recipientSigner(db: Parameters<Parameters<typeof systemDb>[0]>[0]
 describe('Phase 11 synthetic signing lifecycle', () => {
   it('requires package intent before embedded access and creates validated nonbinding execution/delivery evidence only after all recipients sign', async () => {
     const organizationId = await firstOrganization();
+    const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
     await systemDb(async (db) => {
-      const fixture = await createGeneratedSignatureFixture(db, organizationId);
       await recordAffirmativeElectronicConsent(db, {
         organizationId,
         contractorId: fixture.contractor_id,
@@ -62,7 +62,9 @@ describe('Phase 11 synthetic signing lifecycle', () => {
           identityAssertion: true,
           intentTextVersion: 'synthetic-package-intent-v1',
           authenticationMethod: actorType === 'contractor' ? 'contractor_portal_authenticated_session' : 'management_authenticated_session',
-          actorType
+          actorType,
+          ipAddress: '203.0.113.10',
+          userAgent: `vitest-${role}-signing-agent`
         });
         const session = await createEmbeddedSigningSession(db, {
           organizationId,
@@ -87,7 +89,9 @@ describe('Phase 11 synthetic signing lifecycle', () => {
           affirmativeSignatureIntent: true,
           identityAssertion: true,
           contractorId: role === 'contractor' ? fixture.contractor_id : null,
-          actorType
+          actorType,
+          ipAddress: '203.0.113.10',
+          userAgent: `vitest-${role}-signing-agent`
         });
         expect(completion.completed).toBe(role === 'carrier');
       }
@@ -106,6 +110,15 @@ describe('Phase 11 synthetic signing lifecycle', () => {
         [organizationId,envelope.signatureEnvelopeId,fixture.required_document_instance_id]
       );
       expect(evidence.rows[0]).toMatchObject({ envelope_status: 'completed', executed: '1', validated: '1', delivered: '2', document_state: 'executed_copy_delivered', sessions: '2' });
+      const captureEvidence = await db.query<{ intent_ip_present: boolean; intent_agent_hash: string | null; session_ip_present: boolean; session_agent_hash: string | null }>(
+        `select
+          (select (evidence->'capture'->>'ipAddressPresent')::boolean from signature_package_intent_records where organization_id=$1 and signature_request_id=$3 and evidence->'capture'->>'userAgentHash'=$4 limit 1) intent_ip_present,
+          (select evidence->'capture'->>'userAgentHash' from signature_package_intent_records where organization_id=$1 and signature_request_id=$3 and evidence->'capture'->>'userAgentHash'=$4 limit 1) intent_agent_hash,
+          (select (evidence->'capture'->>'ipAddressPresent')::boolean from embedded_signing_sessions where organization_id=$1 and signature_envelope_id=$2 and evidence->'capture'->>'userAgentHash'=$4 limit 1) session_ip_present,
+          (select evidence->'capture'->>'userAgentHash' from embedded_signing_sessions where organization_id=$1 and signature_envelope_id=$2 and evidence->'capture'->>'userAgentHash'=$4 limit 1) session_agent_hash`,
+        [organizationId,envelope.signatureEnvelopeId,envelope.signatureRequestId,sha256Hex('vitest-contractor-signing-agent')]
+      );
+      expect(captureEvidence.rows[0]).toEqual({ intent_ip_present: true, intent_agent_hash: sha256Hex('vitest-contractor-signing-agent'), session_ip_present: true, session_agent_hash: sha256Hex('vitest-contractor-signing-agent') });
       const providerArtifacts = await createSignatureProviderAdapter('synthetic').retrieveSignedDocuments(envelope.providerEnvelope.providerEnvelopeId);
       expect(providerArtifacts).toHaveLength(1);
       expect(providerArtifacts[0]!.sha256).toMatch(/^[0-9a-f]{64}$/);

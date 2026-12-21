@@ -1,6 +1,9 @@
 import type { PoolClient } from 'pg';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
+import { systemDb } from '@/lib/db';
+import { createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent } from '@/lib/legal-workflow/signature-service';
 
 export function signatureFixturePayload(input: {
   contractorLegalName: string;
@@ -26,7 +29,7 @@ export function signatureFixturePayload(input: {
     contractorStatus: 'active',
     carrierLegalName: 'Truck Provider LLC',
     carrierAddress: '601 N East St, Gardner, IL 60424',
-    carrierEmail: 'info@truckprovider.com',
+    carrierEmail: 'synthetic.owner@example.invalid',
     carrierUsdot: 'SYNTHETIC-USDOT-000',
     carrierMc: 'SYNTHETIC-MC-000',
     lessorLegalName: 'Synthetic Independent Equipment Lessor LLC',
@@ -89,7 +92,26 @@ export function signatureFixturePayload(input: {
   };
 }
 
+export const migrationOwnerFixtureLane: unique symbol = Symbol('migration-owner-fixture-lane');
+export type MigrationOwnerFixtureClient = PoolClient & { readonly [migrationOwnerFixtureLane]: true };
+
+export function asMigrationOwnerFixtureClient(db: PoolClient): MigrationOwnerFixtureClient {
+  return db as MigrationOwnerFixtureClient;
+}
+
+export async function createGeneratedSignatureFixtureInMigrationLane(organizationId: string, options: { contractorEmail?: string } = {}) {
+  return migrationFixtureDb(async (db) => createGeneratedSignatureFixtureWithMigrationOwner(asMigrationOwnerFixtureClient(db), organizationId, options));
+}
+
+export async function createGeneratedSignatureFixtureWithMigrationOwner(db: MigrationOwnerFixtureClient, organizationId: string, options: { contractorEmail?: string } = {}) {
+  return createGeneratedSignatureFixtureWithClient(db, organizationId, options);
+}
+
 export async function createGeneratedSignatureFixture(db: PoolClient, organizationId: string, options: { contractorEmail?: string } = {}) {
+  return createGeneratedSignatureFixtureWithClient(db, organizationId, options);
+}
+
+async function createGeneratedSignatureFixtureWithClient(db: PoolClient, organizationId: string, options: { contractorEmail?: string } = {}) {
   const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
   const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by case when email=$2 then 0 else 1 end,created_at limit 1`, [organizationId, options.contractorEmail ?? null]);
   const program = await db.query<{ id: string; code: 'B_STANDARD'; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string; config_version: string; config_hash: string }>(
@@ -134,4 +156,32 @@ export async function createGeneratedSignatureFixture(db: PoolClient, organizati
   if (!fixture.rows[0]) throw new Error('generated package did not link TP-LP-001 to the legal workflow');
   await db.query(`update legal_required_document_instances set generated_document_id=$1,state='ready_for_signature' where organization_id=$2 and id=$3`, [fixture.rows[0].generated_document_id, organizationId, fixture.rows[0].required_document_instance_id]);
   return fixture.rows[0];
+}
+
+// Webhook tests must target a dedicated envelope they created themselves.
+// Selecting the newest org-wide synthetic envelope is a cross-file race: parallel
+// test files can terminalize each other's in-flight envelopes through webhook ingestion.
+export async function createDedicatedWebhookTargetEnvelope(organizationId: string) {
+  const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
+  await systemDb(async (db) => recordAffirmativeElectronicConsent(db, {
+    organizationId,
+    contractorId: fixture.contractor_id,
+    consentDocumentVersion: 'synthetic-consent-v1',
+    typedLegalName: 'Synthetic Contractor Signer',
+    affirmativeConsent: true,
+    affirmativeIntent: true,
+    identityAssertion: true,
+    userAgent: 'vitest-webhook-target-fixture'
+  }));
+  const created = await systemDb(async (db) => createNonproductionSignatureEnvelope(db, {
+    organizationId,
+    workflowInstanceId: fixture.workflow_instance_id,
+    requestType: 'synthetic_preview',
+    provider: 'synthetic',
+    signingMode: 'embedded',
+    documentInstanceIds: [fixture.required_document_instance_id],
+    recipients: [{ key: 'contractor', role: 'contractor', fullName: 'Synthetic Contractor Signer', email: 'webhook-target@example.invalid', signingOrder: 1, authenticationLevel: 'enhanced' as const }],
+    fields: [{ documentKey: fixture.required_document_instance_id, recipientKey: 'contractor', fieldType: 'signature' as const, pageNumber: 1, xPosition: 72, yPosition: 72, width: 144, height: 36, required: true }]
+  }));
+  return { signatureEnvelopeId: created.signatureEnvelopeId, providerEnvelopeId: created.providerEnvelope.providerEnvelopeId };
 }

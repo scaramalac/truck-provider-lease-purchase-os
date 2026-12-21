@@ -1,0 +1,226 @@
+[
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\escrow.ts",
+    "line": 199,
+    "loopLine": 198,
+    "loopText": "for (const row of daily) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\escrow.ts",
+    "line": 570,
+    "loopLine": 569,
+    "loopText": "for (const posting of paidPosting.rows) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\legal-workflow.ts",
+    "line": 115,
+    "loopLine": 114,
+    "loopText": "for (const document of documents.rows) {",
+    "text": "await db.query(`update legal_required_document_instances set state='ready_for_si"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\lifecycle.ts",
+    "line": 121,
+    "loopLine": 120,
+    "loopText": "for (const [type, title] of tasks) {",
+    "text": "await db.query(`insert into contractor_onboarding_tasks(organization_id,contract"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\lifecycle.ts",
+    "line": 252,
+    "loopLine": 246,
+    "loopText": "for (const key of ['mileage','costCents','valuationCents','c",
+    "text": "await db.query(`insert into equipment_history_events(organization_id,equipment_u"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\lifecycle.ts",
+    "line": 253,
+    "loopLine": 246,
+    "loopText": "for (const key of ['mileage','costCents','valuationCents','c",
+    "text": "if (parsed.mileage !== undefined || parsed.conditionStatus) await db.query(`upda"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\lifecycle.ts",
+    "line": 306,
+    "loopLine": 305,
+    "loopText": "for (const row of allocation) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 275,
+    "loopLine": 274,
+    "loopText": "for (const installment of tractorInstallments) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 303,
+    "loopLine": 302,
+    "loopText": "for (const deferral of calculated.deferralsCreated) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 349,
+    "loopLine": 344,
+    "loopText": "for (const exitSchedule of exitSchedules.rows) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 933,
+    "loopLine": 907,
+    "loopText": "for (const recognition of recognitionGroups.values()) {",
+    "text": "await db.query(`update journal_entries set status='reversed' where id=$1 and org"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 936,
+    "loopLine": 935,
+    "loopText": "for (const chargeCycle of recognition.chargeCycles) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 1024,
+    "loopLine": 1023,
+    "loopText": "for (const recoupment of floorRecoupments.rows) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 1054,
+    "loopLine": 1047,
+    "loopText": "for (const deferral of originatedFloorDeferrals.rows) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 1070,
+    "loopLine": 1066,
+    "loopText": "for (const contribution of reserveContributions.rows) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 1107,
+    "loopLine": 1106,
+    "loopText": "for (const recoupment of recoupments.rows) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 1138,
+    "loopLine": 1130,
+    "loopText": "for (const deferral of originatedDeferrals.rows) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 1474,
+    "loopLine": 1449,
+    "loopText": "for (const group of ancillaryGroups.rows) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\actions\\settlements.ts",
+    "line": 1490,
+    "loopLine": 1449,
+    "loopText": "for (const group of ancillaryGroups.rows) {",
+    "text": "await db.query(`update ancillary_service_charge_events set journal_entry_id=coal"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\contracts\\generation.ts",
+    "line": 274,
+    "loopLine": 273,
+    "loopText": "for (const document of generated) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\contracts\\generation.ts",
+    "line": 302,
+    "loopLine": 290,
+    "loopText": "for (const document of generated) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\integrations\\datatruck-import.ts",
+    "line": 111,
+    "loopLine": 109,
+    "loopText": "for (const entry of invalidCount ? [] : annotated) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\legal-package.ts",
+    "line": 122,
+    "loopLine": 89,
+    "loopText": "for (const entry of inventory) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\legal-package.ts",
+    "line": 157,
+    "loopLine": 154,
+    "loopText": "for (const dependency of dependencies) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\legal-package.ts",
+    "line": 169,
+    "loopLine": 167,
+    "loopText": "for (const decision of decisions) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\legal-workflow\\lifecycle-operations.ts",
+    "line": 144,
+    "loopLine": 132,
+    "loopText": "for (const [envelopeId, sessionIds] of envelopes) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\legal-workflow\\lifecycle-operations.ts",
+    "line": 234,
+    "loopLine": 233,
+    "loopText": "for (const delivery of [{ recipientType: 'contractor', recip",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\legal-workflow\\persistence.ts",
+    "line": 110,
+    "loopLine": 108,
+    "loopText": "for (const dependency of document.dependencies) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\legal-workflow\\persistence.ts",
+    "line": 155,
+    "loopLine": 154,
+    "loopText": "for (const stage of manifest.lifecycleStages) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\legal-workflow\\persistence.ts",
+    "line": 168,
+    "loopLine": 164,
+    "loopText": "for (const item of resolution.documents) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\legal-workflow\\signature-service.ts",
+    "line": 214,
+    "loopLine": 210,
+    "loopText": "for (const field of input.fields) {",
+    "text": "await db.query("
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\lib\\legal-workflow\\signature-service.ts",
+    "line": 414,
+    "loopLine": 410,
+    "loopText": "for (const delivery of [",
+    "text": "await db.query("
+  }
+]

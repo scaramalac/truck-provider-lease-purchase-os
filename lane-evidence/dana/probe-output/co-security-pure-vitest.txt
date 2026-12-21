@@ -1,0 +1,20 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ✓ tests/unit/document-security.test.ts > document malware-scanning interface > marks ordinary validated documents clean through the local development scanner 34ms
+ ✓ tests/unit/document-security.test.ts > document malware-scanning interface > quarantine-classifies executable signatures and active PDF content 3ms
+ ✓ tests/unit/document-security.test.ts > legal artifact response boundaries > marks legal HTML, DOCX, PDF, redline, and package artifacts private/no-store 58ms
+ ✓ tests/unit/document-security.test.ts > legal artifact response boundaries > serves authorized document downloads directly without bearer-token redirects 34ms
+ ✓ tests/unit/document-security.test.ts > legal artifact response boundaries > constrains redline slugs and resolved paths before reading comparison files 16ms
+ ✓ tests/unit/audit-evidence-read-inventory.test.ts > audit evidence read inventory > machine-enumerates exactly the individually registered runtime audit_events reads 14650ms
+ ✓ tests/unit/audit-evidence-read-inventory.test.ts > audit evidence read inventory > registers every read as sensitive non-credential management evidence metadata with exact shape and lane evidence 44ms
+ ✓ tests/unit/audit-evidence-read-inventory.test.ts > audit evidence read inventory > ratchets explicit organization scoping in every runtime audit_events read rather than relying on RLS 7162ms
+ ✓ tests/unit/audit-evidence-read-inventory.test.ts > audit evidence read inventory > detects read SQL that would fail the explicit organization-scoping ratchet 10ms
+ ✓ tests/unit/audit-evidence-read-inventory.test.ts > audit evidence read inventory > keeps the UAT audit count organization-scoped with the page management organization 10ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  11:25:01
+   Duration  45.23s (tests 76%, import 12%, transform 11%, worker 1%)
+
+exit:0

@@ -9,6 +9,8 @@ export async function updateManagementDecisionAction(formData: FormData) {
   const decisionId = String(formData.get('decisionId') ?? '');
   const status = String(formData.get('status') ?? '');
   const resolutionText = String(formData.get('resolutionText') ?? '').trim();
+  const expectedRowVersion = Number(String(formData.get('expectedRowVersion') ?? ''));
+  if (!Number.isInteger(expectedRowVersion) || expectedRowVersion < 1) redirect('/administration/decisions?error=invalid-decision-version');
   if (!decisionId || !status || !resolutionText) redirect('/administration/decisions?error=missing');
   if (!['management_selected','pending_counsel','pending_accounting','resolved','deferred','not_applicable'].includes(status)) redirect('/administration/decisions?error=invalid');
   const context = await requireManagementContext('decisions.manage');
@@ -27,12 +29,13 @@ export async function updateManagementDecisionAction(formData: FormData) {
       return { error: 'legal-resolution-requires-counsel-evidence' as const };
     }
     const resolved = status === 'resolved' || status === 'not_applicable';
-    await db.query(
+    const updated = await db.query(
       `update management_decisions
           set status=$1,resolution_text=$2,resolved_by=$3,resolved_at=$4,updated_at=now()
-        where organization_id=$5 and id=$6`,
-      [status, resolved ? resolutionText : null, resolved ? context.session.userId : null, resolved ? new Date() : null, context.organizationId, row.id]
+        where organization_id=$5 and id=$6 and row_version=$7 returning id`,
+      [status, resolved ? resolutionText : null, resolved ? context.session.userId : null, resolved ? new Date() : null, context.organizationId, row.id, expectedRowVersion]
     );
+    if (!updated.rows[0]) return { error: 'stale-or-missing-decision' as const };
     await db.query(
       `insert into management_decision_events(organization_id,management_decision_id,actor_user_id,event_type,before_status,after_status,notes)
        values($1,$2,$3,'status_update',$4,$5,$6)`,

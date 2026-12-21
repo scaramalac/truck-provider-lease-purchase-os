@@ -1,0 +1,58 @@
+{
+  "schema": "ci-doctor/cigate-schema-v3-posix-quoting-corrective/v1",
+  "generatedAt": "2026-12-18T16:35:00Z",
+  "author": "ci-doctor",
+  "status": "unlanded-dependent-patch-candidate-ready-for-independent-prelanding-review",
+  "canonMechanicsPosition": "f66387ac6013269c7538cc3b16f34d8c2f85f798",
+  "behavioralValidationBase": "10297bda74006c73d362debf50e1e467dae9bae8",
+  "targetFileDriftBetweenBases": "zero in every schema-v3 target file",
+  "dependsOn": [
+    {
+      "path": "lane-evidence/ci-doctor/cigate-evidence-schema-v3-implementation-v1.patch",
+      "sha256": "dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20"
+    },
+    {
+      "path": "lane-evidence/ci-doctor/cigate-schema-v3-postreview-hardening-v1.patch",
+      "sha256": "6b20eafa2b70e7b4b52c5632386d9b1366b68d948c32a497d1367feb85c9823d"
+    }
+  ],
+  "patch": {
+    "path": "lane-evidence/ci-doctor/cigate-schema-v3-posix-quoting-corrective-v1.patch",
+    "sha256": "47ef492c660197b9725d6528c86bc83d0e93f1a34da16ae88a3506603274eb31",
+    "bytes": 1491,
+    "crBytes": 0,
+    "nulBytes": 0,
+    "lfCount": 28,
+    "sequentialApply": "implementation v1 exit 0; hardening v1 exit 0; corrective v1 exit 0 in temporary canon index"
+  },
+  "correctiveDelta": {
+    "preimageBlob": "e4ed68c0fd0f95acacb3e8d2bd45f8308e0da818",
+    "postimageBlob": "e1ffbe8821e45eb7f8421f06f5185d988139fc4c",
+    "insertions": 9,
+    "deletions": 1,
+    "surface": "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs only"
+  },
+  "validation": {
+    "focusedVitest": "100/100 pass",
+    "typecheck": "tsc --noEmit --pretty false exit 0",
+    "eslint": "focused changed-file eslint exit 0",
+    "harnessPositiveControls": "46/46 pass",
+    "fmC46": "posix shell quoting oracle passes",
+    "posixShellProbe": "MSYS /bin/sh resolved apostrophe-plus-space path as one argument and emitted rows-ok; not Linux certification evidence",
+    "strictV3Run1ShapedMember": {
+      "bytes": 352889,
+      "sha256": "d1a072326abc80cb1c498b99c32284d5c66b04e6b65ebc2d0dec62c433e8f7dc",
+      "scannerExit": 0
+    },
+    "oversizeNegativeControl": "500001 bytes exits 1 as oversize-raw-evidence"
+  },
+  "reviewCreditBoundary": "prior implementation/hardening reviews do not transfer as PASS on post-corrective exact bytes; fresh independent non-author review required",
+  "boundaries": [
+    "unlanded evidence-only patch candidate",
+    "does not clear immutable run-1 oversize artifact",
+    "does not decide gzip compaction versus exact-object exception",
+    "does not implement or decide CIG-004 semantics",
+    "does not unblock run-2 or certify anything",
+    "Linux smoke execution required before binding reliance under CTO host pivot"
+  ]
+}

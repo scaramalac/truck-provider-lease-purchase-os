@@ -1,0 +1,564 @@
+diff --git a/scripts/validate-v5-reference-fixtures.ts b/scripts/validate-v5-reference-fixtures.ts
+index cf66ea10..6bf67b44 100644
+--- a/scripts/validate-v5-reference-fixtures.ts
++++ b/scripts/validate-v5-reference-fixtures.ts
+@@ -1,18 +1,56 @@
+ import path from 'node:path';
+ import {
++  assertV5OraclePinning,
+   loadV4GoldenFixtureSpec,
++  loadV5OracleManifest,
+   loadV5ReferenceFixtures,
++  resolveV5OracleManifestPath,
+   V4_GOLDEN_SPEC_ENV,
+   V4_GOLDEN_SPEC_ITEM_COUNT,
++  V5_ORACLE_MANIFEST_ENV,
++  V5_ORACLE_MANIFEST_VERSION_ENV,
+   V5_REFERENCE_CASE_IDS,
+-  V5_REFERENCE_FIXTURE_ENV
++  V5_REFERENCE_FIXTURE_ENV,
++  V5_REQUIRE_ORACLE_MANIFEST_ENV
+ } from '../tests/helpers/v5-golden-fixtures';
+ 
+ try {
+   const reference = loadV5ReferenceFixtures();
+   const goldenSpec = loadV4GoldenFixtureSpec();
++  const requireOracleManifest = /^(1|true|yes)$/i.test(process.env[V5_REQUIRE_ORACLE_MANIFEST_ENV] ?? '');
++  const expectedManifestVersion = process.env[V5_ORACLE_MANIFEST_VERSION_ENV]?.trim() || undefined;
++  const oracleManifestResolution = resolveV5OracleManifestPath();
++  let oracleManifest: Record<string, unknown>;
++  if (!oracleManifestResolution) {
++    if (requireOracleManifest) throw new Error(`${V5_ORACLE_MANIFEST_ENV} is required but no approved oracle manifest source is present`);
++    oracleManifest = { status: 'not-configured', enforcement: 'disabled-unless-present', bindingUseApproved: false };
++  } else {
++    const loadedManifest = loadV5OracleManifest();
++    if (requireOracleManifest && !expectedManifestVersion) {
++      throw new Error(`${V5_ORACLE_MANIFEST_VERSION_ENV} is required when ${V5_REQUIRE_ORACLE_MANIFEST_ENV} is enabled`);
++    }
++    assertV5OraclePinning({
++      referenceFixtures: reference,
++      goldenFixtureSpec: goldenSpec,
++      manifest: loadedManifest.manifest,
++      expectedManifestVersion
++    });
++    oracleManifest = {
++      status: 'pinned',
++      enforcement: requireOracleManifest ? 'required' : 'if-present',
++      bindingUseApproved: requireOracleManifest,
++      sourceKind: loadedManifest.source,
++      sourceFile: path.basename(loadedManifest.fixturePath),
++      sha256: loadedManifest.sha256,
++      byteLength: loadedManifest.byteLength,
++      manifestId: loadedManifest.manifest.manifestId,
++      manifestVersion: loadedManifest.manifest.manifestVersion,
++      versionPinned: Boolean(expectedManifestVersion)
++    };
++  }
+   console.log(JSON.stringify({
+     status: 'valid',
++    oracleManifest,
+     referenceFixtures: {
+       sourceKind: reference.source,
+       sourceFile: path.basename(reference.fixturePath),
+@@ -38,6 +76,7 @@ try {
+   console.error(JSON.stringify({
+     status: 'invalid-or-missing',
+     requiredEnvironmentVariables: [V5_REFERENCE_FIXTURE_ENV, V4_GOLDEN_SPEC_ENV],
++    optionalOracleManifestEnvironmentVariables: [V5_ORACLE_MANIFEST_ENV, V5_ORACLE_MANIFEST_VERSION_ENV, V5_REQUIRE_ORACLE_MANIFEST_ENV],
+     error: error instanceof Error ? error.message : String(error)
+   }, null, 2));
+   process.exitCode = 1;
+diff --git a/tests/helpers/v5-golden-fixtures.ts b/tests/helpers/v5-golden-fixtures.ts
+index aaa112c2..5d574f3d 100644
+--- a/tests/helpers/v5-golden-fixtures.ts
++++ b/tests/helpers/v5-golden-fixtures.ts
+@@ -31,6 +31,42 @@ export const V4_GOLDEN_SPEC_REPO_CANDIDATES = [
+ ] as const;
+ export const V4_GOLDEN_SPEC_ITEM_COUNT = 12;
+ 
++export const V5_ORACLE_MANIFEST_ENV = 'V5_ORACLE_MANIFEST_PATH';
++export const V5_ORACLE_MANIFEST_VERSION_ENV = 'V5_ORACLE_MANIFEST_VERSION';
++export const V5_REQUIRE_ORACLE_MANIFEST_ENV = 'V5_REQUIRE_ORACLE_MANIFEST';
++export const V5_ORACLE_MANIFEST_REPO_CANDIDATES = [
++  'tests/fixtures/v5/oracle-manifest.json',
++  'tests/fixtures/oracle-manifest.json'
++] as const;
++export const V5_REFERENCE_ORACLE_DOCUMENT_ID = 'v5.reference-test-fixtures';
++export const V4_GOLDEN_SPEC_ORACLE_DOCUMENT_ID = 'v4.golden-fixture-spec';
++
++export const V5_MONEY_EXPECTATION_KEYS = Object.freeze([
++  'annual_usd',
++  'monthly_usd',
++  'addon_mrr',
++  'blended_monthly',
++  'combined_annualized',
++  'core_arr',
++  'core_mrr',
++  'gmv',
++  'share_before_adjustments',
++  'annualized_if_sustained',
++  'capacity_value_not_necessarily_cash',
++  'gross_economic_benefit',
++  'net_economic_benefit',
++  'net_contribution',
++  'cash_collection',
++  'new_revenue',
++  'gross_wages',
++  'labor_cost',
++  'modeled_profit',
++  'carrier_contribution',
++  'carrier_retention',
++  'owner_gross'
++] as const);
++const V5_MONEY_EXPECTATION_KEY_SET: ReadonlySet<string> = new Set(V5_MONEY_EXPECTATION_KEYS);
++
+ export type V5ReferenceFixtureCaseId = (typeof V5_REFERENCE_CASE_IDS)[number];
+ 
+ export type GoldenFixtureCase = {
+@@ -56,6 +92,46 @@ export type V5ReferenceFixtureResolution = GoldenFixtureSourceResolution;
+ 
+ export type V5ReferenceFixtureLoadOptions = { fixturePath?: string; env?: NodeJS.ProcessEnv; root?: string };
+ 
++export type ExactUsdCents = Readonly<{ unit: 'usd_cents'; cents: number }>;
++
++export type V5OracleSupersededDocument = {
++  version: string;
++  sha256: string;
++};
++
++export type V5OracleDocumentPin = {
++  documentId: string;
++  fileName: string;
++  version: string;
++  sha256: string;
++  byteLength: number;
++  approvalOwner: string;
++  approvalDate: string;
++  supersedes: V5OracleSupersededDocument[];
++};
++
++export type V5OracleManifest = {
++  schemaVersion: 'v5-oracle-manifest/v1';
++  manifestId: string;
++  manifestVersion: string;
++  approvalStatus: 'approved';
++  documents: V5OracleDocumentPin[];
++};
++
++export type LoadedV5OracleManifest = {
++  manifest: V5OracleManifest;
++  fixturePath: string;
++  source: 'environment' | 'repository' | 'explicit';
++  sha256: string;
++  byteLength: number;
++};
++
++export type OraclePinWitness = {
++  fixturePath: string;
++  sha256: string;
++  byteLength: number;
++};
++
+ export type LoadedV5ReferenceFixtures = {
+   fixture: V5ReferenceFixtureFile;
+   fixturePath: string;
+@@ -123,7 +199,7 @@ export function canonicalGoldenExpectation(fixtureCase: GoldenFixtureCase): Reco
+ }
+ 
+ export function canonicalV5Expectation(fixtureCase: GoldenFixtureCase): Record<string, unknown> {
+-  return canonicalGoldenExpectation(fixtureCase);
++  return canonicalizeV5MoneyExpectations(canonicalGoldenExpectation(fixtureCase), fixtureCase.id);
+ }
+ 
+ function parseCase(value: unknown, index: number, sourceLabel: string): V5ReferenceFixtureCase {
+@@ -285,6 +361,137 @@ export function loadV4GoldenFixtureSpec(options: V5ReferenceFixtureLoadOptions =
+   };
+ }
+ 
++export function resolveV5OracleManifestPath(options: { env?: NodeJS.ProcessEnv; root?: string } = {}): V5ReferenceFixtureResolution | null {
++  return resolveFixturePath(V5_ORACLE_MANIFEST_ENV, V5_ORACLE_MANIFEST_REPO_CANDIDATES, options);
++}
++
++function requireManifestString(document: Record<string, unknown>, key: string, sourceLabel: string): string {
++  const value = document[key];
++  if (typeof value !== 'string' || !value.trim()) failValidation(sourceLabel, `${key} must be a non-empty string`);
++  return value.trim();
++}
++
++function requireManifestSha256(value: unknown, key: string, sourceLabel: string): string {
++  if (typeof value !== 'string' || !/^[0-9a-f]{64}$/.test(value)) failValidation(sourceLabel, `${key} must be a lowercase sha256 hex digest`);
++  return value;
++}
++
++function parseOracleDocumentPin(value: unknown, index: number, sourceLabel: string): V5OracleDocumentPin {
++  if (!isRecord(value)) failValidation(sourceLabel, `document pin ${index + 1} must be an object`);
++  const byteLength = value['byteLength'];
++  if (typeof byteLength !== 'number' || !Number.isSafeInteger(byteLength) || byteLength < 0) failValidation(sourceLabel, `document pin ${index + 1} byteLength must be a non-negative safe integer`);
++  const approvalDate = requireManifestString(value, 'approvalDate', sourceLabel);
++  if (!/^\d{4}-\d{2}-\d{2}$/.test(approvalDate)) failValidation(sourceLabel, `document pin ${index + 1} approvalDate must use YYYY-MM-DD`);
++  const fileName = requireManifestString(value, 'fileName', sourceLabel);
++  if (!/^[A-Za-z0-9._-]+$/.test(fileName)) failValidation(sourceLabel, `document pin ${index + 1} fileName must be a plain file name`);
++  const supersedesValue = value['supersedes'];
++  if (!Array.isArray(supersedesValue)) failValidation(sourceLabel, `document pin ${index + 1} supersedes must be an array`);
++  const supersedes = supersedesValue.map((entry, supersededIndex) => {
++    if (!isRecord(entry)) failValidation(sourceLabel, `document pin ${index + 1} superseded entry ${supersededIndex + 1} must be an object`);
++    const version = entry['version'];
++    if (typeof version !== 'string' || !version.trim()) failValidation(sourceLabel, `document pin ${index + 1} superseded entry ${supersededIndex + 1} version must be non-empty`);
++    return {
++      version: version.trim(),
++      sha256: requireManifestSha256(entry['sha256'], `superseded entry ${supersededIndex + 1} sha256`, sourceLabel)
++    };
++  });
++  return {
++    documentId: requireManifestString(value, 'documentId', sourceLabel),
++    fileName,
++    version: requireManifestString(value, 'version', sourceLabel),
++    sha256: requireManifestSha256(value['sha256'], 'sha256', sourceLabel),
++    byteLength,
++    approvalOwner: requireManifestString(value, 'approvalOwner', sourceLabel),
++    approvalDate,
++    supersedes
++  };
++}
++
++export function parseV5OracleManifest(document: unknown, sourceLabel = 'v5 oracle manifest'): V5OracleManifest {
++  if (!isRecord(document)) failValidation(sourceLabel, 'top-level document must be an object');
++  if (document['schemaVersion'] !== 'v5-oracle-manifest/v1') failValidation(sourceLabel, 'schemaVersion must be v5-oracle-manifest/v1');
++  if (document['approvalStatus'] !== 'approved') failValidation(sourceLabel, 'approvalStatus must be approved');
++  if (!Array.isArray(document['documents'])) failValidation(sourceLabel, 'documents must be an array');
++  const documents = document['documents'].map((value, index) => parseOracleDocumentPin(value, index, sourceLabel));
++  const seen = new Set<string>();
++  for (const pin of documents) {
++    if (seen.has(pin.documentId)) failValidation(sourceLabel, `duplicate oracle document id ${pin.documentId}`);
++    seen.add(pin.documentId);
++  }
++  const requiredIds = [V5_REFERENCE_ORACLE_DOCUMENT_ID, V4_GOLDEN_SPEC_ORACLE_DOCUMENT_ID];
++  const missing = requiredIds.filter((id) => !seen.has(id));
++  const extras = documents.map((pin) => pin.documentId).filter((id) => !requiredIds.includes(id));
++  if (missing.length || extras.length) {
++    failValidation(sourceLabel, `oracle document coverage mismatch; missing=[${missing.join(',')}] extras=[${extras.join(',')}]`);
++  }
++  return {
++    schemaVersion: 'v5-oracle-manifest/v1',
++    manifestId: requireManifestString(document, 'manifestId', sourceLabel),
++    manifestVersion: requireManifestString(document, 'manifestVersion', sourceLabel),
++    approvalStatus: 'approved',
++    documents
++  };
++}
++
++export function loadV5OracleManifest(options: V5ReferenceFixtureLoadOptions = {}): LoadedV5OracleManifest {
++  let fixturePath: string;
++  let source: LoadedV5OracleManifest['source'];
++  if (options.fixturePath) {
++    fixturePath = path.resolve(options.root ?? process.cwd(), options.fixturePath);
++    source = 'explicit';
++  } else {
++    const resolution = resolveV5OracleManifestPath(options);
++    if (!resolution) {
++      throw new Error(`V5 oracle manifest is not present; set ${V5_ORACLE_MANIFEST_ENV} or place the approved manifest in a canonical repository location`);
++    }
++    fixturePath = resolution.fixturePath;
++    source = resolution.source;
++  }
++  if (!fs.existsSync(fixturePath)) throw new Error('V5 oracle manifest file does not exist');
++  const raw = fs.readFileSync(fixturePath, 'utf8');
++  let document: unknown;
++  try {
++    document = JSON.parse(raw);
++  } catch (error) {
++    throw new Error(`V5 oracle manifest JSON is not parseable: ${error instanceof Error ? error.message : String(error)}`);
++  }
++  return {
++    manifest: parseV5OracleManifest(document, path.basename(fixturePath)),
++    fixturePath,
++    source,
++    sha256: crypto.createHash('sha256').update(raw, 'utf8').digest('hex'),
++    byteLength: Buffer.byteLength(raw, 'utf8')
++  };
++}
++
++export function assertOracleDocumentPin(witness: OraclePinWitness, pin: V5OracleDocumentPin, label: string) {
++  if (path.basename(witness.fixturePath) !== pin.fileName) {
++    throw new Error(`${label}: approved oracle fileName mismatch for ${pin.documentId}`);
++  }
++  if (witness.sha256 !== pin.sha256) {
++    throw new Error(`${label}: approved oracle sha256 mismatch for ${pin.documentId}`);
++  }
++  if (witness.byteLength !== pin.byteLength) {
++    throw new Error(`${label}: approved oracle byteLength mismatch for ${pin.documentId}`);
++  }
++}
++
++export function assertV5OraclePinning(input: {
++  referenceFixtures: OraclePinWitness;
++  goldenFixtureSpec: OraclePinWitness;
++  manifest: V5OracleManifest;
++  expectedManifestVersion?: string | undefined;
++}, label = 'v5 oracle pinning') {
++  if (input.expectedManifestVersion && input.manifest.manifestVersion !== input.expectedManifestVersion) {
++    throw new Error(`${label}: approved oracle manifest version mismatch`);
++  }
++  const referencePin = input.manifest.documents.find((pin) => pin.documentId === V5_REFERENCE_ORACLE_DOCUMENT_ID);
++  const goldenPin = input.manifest.documents.find((pin) => pin.documentId === V4_GOLDEN_SPEC_ORACLE_DOCUMENT_ID);
++  if (!referencePin || !goldenPin) throw new Error(`${label}: approved oracle manifest is missing required document pins`);
++  assertOracleDocumentPin(input.referenceFixtures, referencePin, label);
++  assertOracleDocumentPin(input.goldenFixtureSpec, goldenPin, label);
++}
++
+ export function projectV5ExpectedFields(actual: unknown, expected: Record<string, unknown>, label = 'v5 golden fixture actual result'): Record<string, unknown> {
+   if (!isRecord(actual)) throw new Error(`${label} must be an object before expected-field projection`);
+   return Object.fromEntries(Object.keys(expected).map((key) => [key, actual[key]]));
+@@ -298,6 +505,54 @@ export function requireIntegerCentAmount(value: unknown, label: string): number
+   return numeric;
+ }
+ 
++function parseExactUsdDecimalToCents(value: unknown, label: string): number {
++  let text: string;
++  if (typeof value === 'number') {
++    if (!Number.isFinite(value)) throw new Error(`${label} must be a finite USD decimal amount`);
++    text = String(value);
++  } else if (typeof value === 'string') {
++    text = value.trim();
++  } else {
++    throw new Error(`${label} must be a USD decimal amount`);
++  }
++  const match = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(text);
++  if (!match) throw new Error(`${label} must be a USD decimal amount with at most two fractional digits`);
++  const major = Number(match[2]);
++  const fraction = match[3] ? Number(match[3].padEnd(2, '0')) : 0;
++  const cents = (match[1] === '-' ? -1 : 1) * (major * 100 + fraction);
++  if (!Number.isSafeInteger(cents)) throw new Error(`${label} must convert to a safe integer cent amount`);
++  return cents;
++}
++
++export function exactUsdCents(cents: unknown, label = 'usd amount'): ExactUsdCents {
++  return Object.freeze({ unit: 'usd_cents', cents: requireIntegerCentAmount(cents, label) });
++}
++
++export function exactUsdFromDecimalAmount(value: unknown, label: string): ExactUsdCents {
++  return exactUsdCents(parseExactUsdDecimalToCents(value, label), label);
++}
++
++export function isExactUsdCents(value: unknown): value is ExactUsdCents {
++  return isRecord(value) && value['unit'] === 'usd_cents' && typeof value['cents'] === 'number' && Number.isSafeInteger(value['cents']);
++}
++
++function canonicalizeV5MoneyExpectations(expectation: Record<string, unknown>, label: string): Record<string, unknown> {
++  return Object.fromEntries(Object.entries(expectation).map(([key, value]) => [
++    key,
++    V5_MONEY_EXPECTATION_KEY_SET.has(key) ? exactUsdFromDecimalAmount(value, `${label} ${key}`) : value
++  ]));
++}
++
++export function assertV5ExactMoneyActual(actual: unknown, expected: Record<string, unknown>, label = 'v5 golden fixture actual result') {
++  if (!isRecord(actual)) throw new Error(`${label} must be an object before exact money validation`);
++  for (const key of Object.keys(expected)) {
++    if (!V5_MONEY_EXPECTATION_KEY_SET.has(key)) continue;
++    if (!isExactUsdCents(actual[key])) {
++      throw new Error(`${label} ${key} must be an exact usd_cents integer-cent object; unitless numbers and floating-point approximations are prohibited`);
++    }
++  }
++}
++
+ export function assertExactIntegerCents(actual: unknown, expected: unknown, label: string) {
+   const actualCents = requireIntegerCentAmount(actual, `${label} actual`);
+   const expectedCents = requireIntegerCentAmount(expected, `${label} expected`);
+@@ -306,11 +561,15 @@ export function assertExactIntegerCents(actual: unknown, expected: unknown, labe
+ 
+ export async function runGoldenFixtureCases<TCase extends GoldenFixtureCase>(
+   fixture: GoldenFixtureFile<TCase>,
+-  handlers: Partial<Record<TCase['id'], GoldenFixtureHandler<TCase>>>
++  handlers: Partial<Record<TCase['id'], GoldenFixtureHandler<TCase>>>,
++  options: {
++    canonicalExpectation?: (fixtureCase: TCase) => Record<string, unknown>;
++    validateActual?: (actual: unknown, expected: Record<string, unknown>, fixtureCase: TCase) => void;
++  } = {}
+ ): Promise<GoldenFixtureResult[]> {
+   const results: GoldenFixtureResult[] = [];
+   for (const fixtureCase of fixture.cases) {
+-    const expected = canonicalGoldenExpectation(fixtureCase);
++    const expected = (options.canonicalExpectation ?? canonicalGoldenExpectation)(fixtureCase);
+     const handler = (handlers as Partial<Record<string, GoldenFixtureHandler<TCase>>>)[fixtureCase.id];
+     if (!handler) {
+       results.push({ caseId: fixtureCase.id, status: 'missing-handler', expected });
+@@ -318,6 +577,7 @@ export async function runGoldenFixtureCases<TCase extends GoldenFixtureCase>(
+     }
+     try {
+       const actual = await handler(fixtureCase);
++      options.validateActual?.(actual, expected, fixtureCase);
+       results.push({
+         caseId: fixtureCase.id,
+         status: isDeepStrictEqual(actual, expected) ? 'passed' : 'failed',
+@@ -340,7 +600,10 @@ export function runV5GoldenFixtureCases(
+   fixture: V5ReferenceFixtureFile,
+   handlers: V5GoldenFixtureHandlers
+ ): Promise<V5GoldenFixtureResult[]> {
+-  return runGoldenFixtureCases(fixture, handlers);
++  return runGoldenFixtureCases(fixture, handlers, {
++    canonicalExpectation: canonicalV5Expectation,
++    validateActual: (actual, expected) => assertV5ExactMoneyActual(actual, expected)
++  });
+ }
+ 
+ export function summarizeGoldenFixtureResults(results: GoldenFixtureResult[]) {
+diff --git a/tests/unit/v5-golden-fixture-harness.test.ts b/tests/unit/v5-golden-fixture-harness.test.ts
+index 84d70b26..9c6f43b8 100644
+--- a/tests/unit/v5-golden-fixture-harness.test.ts
++++ b/tests/unit/v5-golden-fixture-harness.test.ts
+@@ -4,20 +4,29 @@ import path from 'node:path';
+ import { describe, expect, it } from 'vitest';
+ import {
+   assertExactIntegerCents,
++  assertV5OraclePinning,
+   canonicalV5Expectation,
++  exactUsdCents,
+   executeV5GoldenFixtures,
+   loadV4GoldenFixtureSpec,
++  loadV5OracleManifest,
+   loadV5ReferenceFixtures,
+   parseV4GoldenFixtureSpec,
++  parseV5OracleManifest,
+   parseV5ReferenceFixtureDocument,
+   projectV5ExpectedFields,
+   resolveV5ReferenceFixturePath,
+   runGoldenFixtureCases,
+   runV5GoldenFixtureCases,
+   summarizeV5GoldenFixtureResults,
++  V4_GOLDEN_SPEC_ORACLE_DOCUMENT_ID,
+   V5_REFERENCE_CASE_IDS,
+   V5_REFERENCE_FIXTURE_ENV,
++  V5_REFERENCE_ORACLE_DOCUMENT_ID,
++  type LoadedV4GoldenFixtureSpec,
++  type LoadedV5ReferenceFixtures,
+   type V5GoldenFixtureHandler,
++  type V5OracleManifest,
+   type V5ReferenceFixtureFile
+ } from '../helpers/v5-golden-fixtures';
+ 
+@@ -69,6 +78,41 @@ function writeFixture(document: unknown) {
+   return writeNamedFixture('08_Reference_Test_Fixtures.json', `${JSON.stringify(document, null, 2)}\n`);
+ }
+ 
++function selfTestOracleManifest(reference: LoadedV5ReferenceFixtures, goldenSpec: LoadedV4GoldenFixtureSpec): V5OracleManifest {
++  const pin = (documentId: string, fileName: string, witness: { sha256: string; byteLength: number }, supersedes: Array<{ version: string; sha256: string }> = []) => ({
++    documentId,
++    fileName,
++    version: '2026-12-17.qa-selftest',
++    sha256: witness.sha256,
++    byteLength: witness.byteLength,
++    approvalOwner: 'synthetic qa harness self-test approver',
++    approvalDate: '2026-12-17',
++    supersedes
++  });
++  return {
++    schemaVersion: 'v5-oracle-manifest/v1',
++    manifestId: 'synthetic-qa-oracle-manifest-self-test',
++    manifestVersion: '2026-12-17.qa-selftest',
++    approvalStatus: 'approved',
++    documents: [
++      pin(V5_REFERENCE_ORACLE_DOCUMENT_ID, '08_Reference_Test_Fixtures.json', reference, [
++        { version: '2026-12-16.qa-selftest-superseded', sha256: '0'.repeat(64) }
++      ]),
++      pin(V4_GOLDEN_SPEC_ORACLE_DOCUMENT_ID, '07_Golden_Fixtures.md', goldenSpec)
++    ]
++  };
++}
++
++function writeSelfTestOracleSources() {
++  const fixturePath = writeFixture(selfTestFixtureDocument());
++  const goldenSpecPath = writeNamedFixture('07_Golden_Fixtures.md', selfTestGoldenSpecMarkdown());
++  const reference = loadV5ReferenceFixtures({ fixturePath });
++  const goldenSpec = loadV4GoldenFixtureSpec({ fixturePath: goldenSpecPath });
++  const manifest = selfTestOracleManifest(reference, goldenSpec);
++  const manifestPath = writeNamedFixture('oracle-manifest.json', `${JSON.stringify(manifest, null, 2)}\n`);
++  return { reference, goldenSpec, manifest, manifestPath };
++}
++
+ describe('v5 golden fixture harness', () => {
+   it('loads a synthetic reference fixture file, pins exact V5-F01..F12 coverage, and records source identity', () => {
+     const fixturePath = writeFixture(selfTestFixtureDocument());
+@@ -190,6 +234,83 @@ describe('v5 golden fixture harness', () => {
+     expect(() => assertExactIntegerCents(Number.MAX_SAFE_INTEGER + 1, Number.MAX_SAFE_INTEGER + 1, 'synthetic unsafe amount')).toThrow('safe integer cent amount');
+   });
+ 
++  it('canonicalizes oracle money fields into tagged exact cents and rejects fractional precision beyond cents', () => {
++    const fixtureCase = {
++      id: 'V5-F01' as const,
++      description: 'money-unit canonicalization control',
++      inputs: {},
++      expected_monthly_usd: 1234.56,
++      expected: { blended_monthly: '0.30', marketplace: 4 }
++    };
++
++    const canonical = canonicalV5Expectation(fixtureCase);
++    expect(canonical['monthly_usd']).toEqual({ unit: 'usd_cents', cents: 123456 });
++    expect(canonical['blended_monthly']).toEqual({ unit: 'usd_cents', cents: 30 });
++    expect(canonical['marketplace']).toBe(4);
++    expect(() => canonicalV5Expectation({
++      id: 'V5-F01',
++      description: 'fractional money rejection control',
++      inputs: {},
++      expected: { gross_wages: 0.1 + 0.2 }
++    })).toThrow('at most two fractional digits');
++  });
++
++  it('requires adapters to return exact tagged integer-cent money objects rather than unitless floats', async () => {
++    const document = selfTestFixtureDocument();
++    for (const fixtureCase of document.cases) fixtureCase['expected'] = { gross_wages: 1000.25 };
++    const fixture = parseV5ReferenceFixtureDocument(document, 'exact money runner control');
++
++    const rawHandlers = Object.fromEntries(V5_REFERENCE_CASE_IDS.map((id) => [id, () => ({ gross_wages: 1000.25 })]));
++    const rawResults = await runV5GoldenFixtureCases(fixture, rawHandlers);
++    expect(rawResults.every((result) => result.status === 'handler-error')).toBe(true);
++    expect(rawResults[0]?.error).toContain('exact usd_cents integer-cent object');
++
++    const exactHandlers = Object.fromEntries(V5_REFERENCE_CASE_IDS.map((id) => [id, () => ({ gross_wages: exactUsdCents(100025) })]));
++    const exactResults = await runV5GoldenFixtureCases(fixture, exactHandlers);
++    expect(exactResults.map((result) => result.status)).toEqual(Array(12).fill('passed'));
++  });
++
++  it('pins oracle documents through an approved manifest with hash, byte-length, version, and supersession metadata', () => {
++    const { reference, goldenSpec, manifest, manifestPath } = writeSelfTestOracleSources();
++    const loadedManifest = loadV5OracleManifest({ fixturePath: manifestPath });
++
++    expect(loadedManifest.manifest).toEqual(manifest);
++    expect(loadedManifest.manifest.documents[0]?.supersedes).toHaveLength(1);
++    expect(() => assertV5OraclePinning({
++      referenceFixtures: reference,
++      goldenFixtureSpec: goldenSpec,
++      manifest: loadedManifest.manifest,
++      expectedManifestVersion: '2026-12-17.qa-selftest'
++    })).not.toThrow();
++  });
++
++  it('fails closed on oracle-pin digest, byte-length, version, coverage, and approval-metadata mismatches', () => {
++    const { reference, goldenSpec, manifest } = writeSelfTestOracleSources();
++
++    const wrongDigest = structuredClone(manifest);
++    wrongDigest.documents[0]!.sha256 = '0'.repeat(64);
++    expect(() => assertV5OraclePinning({ referenceFixtures: reference, goldenFixtureSpec: goldenSpec, manifest: wrongDigest })).toThrow('sha256 mismatch');
++
++    const wrongLength = structuredClone(manifest);
++    wrongLength.documents[0]!.byteLength += 1;
++    expect(() => assertV5OraclePinning({ referenceFixtures: reference, goldenFixtureSpec: goldenSpec, manifest: wrongLength })).toThrow('byteLength mismatch');
++
++    expect(() => assertV5OraclePinning({
++      referenceFixtures: reference,
++      goldenFixtureSpec: goldenSpec,
++      manifest,
++      expectedManifestVersion: '1999-01-01.wrong'
++    })).toThrow('manifest version mismatch');
++
++    const missingDocument = structuredClone(manifest);
++    missingDocument.documents = missingDocument.documents.slice(1);
++    expect(() => parseV5OracleManifest(missingDocument, 'oracle coverage control')).toThrow('missing=[v5.reference-test-fixtures]');
++
++    const missingApproval = structuredClone(manifest) as unknown as Record<string, unknown>;
++    (missingApproval['documents'] as Array<Record<string, unknown>>)[0]!['approvalOwner'] = '';
++    expect(() => parseV5OracleManifest(missingApproval, 'oracle approval control')).toThrow('approvalOwner must be a non-empty string');
++  });
++
+   it('resolves repository fixture candidates and fails closed for a missing explicit environment path', () => {
+     const root = mkdtempSync(path.join(tmpdir(), 'v5-golden-resolution-'));
+     const repositoryFixture = path.join(root, 'tests', 'fixtures', 'v5', '08_Reference_Test_Fixtures.json');

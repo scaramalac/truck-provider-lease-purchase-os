@@ -1,0 +1,907 @@
+{
+  "generatedUtc": "2026-12-18T08:47:39.526Z",
+  "gitHead": "de4917f98613e47e9207f95493a4f2c4d03e19ab",
+  "limitation": "static exact/co-occurrence scan only; exact zero-hit vocabulary is an evidence gap, not proof that no differently named capability exists; docs hits are design/plan evidence, not executed implementation evidence; DB/live/restore/pilot behavior not executed",
+  "scanned": {
+    "productFileCount": 680,
+    "docsFileCount": 93
+  },
+  "canonicalNeedleHitCounts": {
+    "product": {
+      "duplicated load/payment": 0,
+      "duplicate load/payment": 0,
+      "late adjustment": 0,
+      "reserve variance": 0,
+      "cross-tenant cache": 0,
+      "cross-tenant queue": 0,
+      "missing cost": 0,
+      "unauthorized action": 0,
+      "requirements→fixtures→command→SHA→result→reviewer": 0,
+      "ingestion freshness": 0,
+      "failed reconciliation jobs": 0,
+      "queue lag": 0,
+      "repeat-safe reprocessing": 0,
+      "financial calculation version provenance": 0,
+      "tenant-scoped AI quotas": 0,
+      "AI quota exceeded": 0,
+      "immutable balances": 0,
+      "evidence hashes": 1,
+      "RPO/RTO": 0,
+      "bounded error": 0,
+      "unbilled detention": 0,
+      "disputed contractor deduction": 0,
+      "unresolved reserve variance": 0,
+      "unsafe load recommendation": 0,
+      "affiliated partner proposal": 0,
+      "unsupported provider": 0,
+      "truth exceptions": 0,
+      "validating load contribution": 0,
+      "assigning actions": 0,
+      "recording outcomes": 0,
+      "baseline windows": 0,
+      "eligible loads": 0,
+      "data coverage": 4,
+      "shadow calculations": 0,
+      "independent accounting": 0,
+      "carrier contribution": 2,
+      "contractor net before tax": 0,
+      "comparison populations": 0,
+      "affiliated reference evidence": 0,
+      "external validation": 0,
+      "negative contractor outcome": 0,
+      "stop/rollback trigger": 0,
+      "identical loaded miles": 0,
+      "threat model": 2,
+      "cross-tenant APIs": 0,
+      "cross-tenant jobs": 0,
+      "vector retrieval": 0,
+      "privilege escalation": 0,
+      "audit tamper": 0,
+      "duplicate posting": 1,
+      "malicious source content": 0,
+      "approval bypass": 0,
+      "secret leakage": 0,
+      "missing data results unavailable": 0,
+      "outcome ledger": 0,
+      "customer value ledger": 0,
+      "shadow settlement": 0,
+      "subscription cost": 0,
+      "causal attribution": 0,
+      "overlap prevention": 1
+    },
+    "docs": {
+      "duplicated load/payment": 0,
+      "duplicate load/payment": 0,
+      "late adjustment": 0,
+      "reserve variance": 0,
+      "cross-tenant cache": 0,
+      "cross-tenant queue": 0,
+      "missing cost": 1,
+      "unauthorized action": 0,
+      "requirements→fixtures→command→SHA→result→reviewer": 0,
+      "ingestion freshness": 0,
+      "failed reconciliation jobs": 0,
+      "queue lag": 0,
+      "repeat-safe reprocessing": 0,
+      "financial calculation version provenance": 0,
+      "tenant-scoped AI quotas": 0,
+      "AI quota exceeded": 0,
+      "immutable balances": 0,
+      "evidence hashes": 2,
+      "RPO/RTO": 2,
+      "bounded error": 0,
+      "unbilled detention": 0,
+      "disputed contractor deduction": 0,
+      "unresolved reserve variance": 0,
+      "unsafe load recommendation": 0,
+      "affiliated partner proposal": 0,
+      "unsupported provider": 0,
+      "truth exceptions": 0,
+      "validating load contribution": 0,
+      "assigning actions": 0,
+      "recording outcomes": 0,
+      "baseline windows": 0,
+      "eligible loads": 0,
+      "data coverage": 1,
+      "shadow calculations": 0,
+      "independent accounting": 2,
+      "carrier contribution": 1,
+      "contractor net before tax": 0,
+      "comparison populations": 0,
+      "affiliated reference evidence": 0,
+      "external validation": 0,
+      "negative contractor outcome": 0,
+      "stop/rollback trigger": 0,
+      "identical loaded miles": 0,
+      "threat model": 2,
+      "cross-tenant APIs": 0,
+      "cross-tenant jobs": 0,
+      "vector retrieval": 0,
+      "privilege escalation": 0,
+      "audit tamper": 1,
+      "duplicate posting": 2,
+      "malicious source content": 0,
+      "approval bypass": 0,
+      "secret leakage": 1,
+      "missing data results unavailable": 0,
+      "outcome ledger": 0,
+      "customer value ledger": 0,
+      "shadow settlement": 0,
+      "subscription cost": 0,
+      "causal attribution": 0,
+      "overlap prevention": 1
+    }
+  },
+  "canonicalNeedleHitFiles": {
+    "product": {
+      "duplicated load/payment": [],
+      "duplicate load/payment": [],
+      "late adjustment": [],
+      "reserve variance": [],
+      "cross-tenant cache": [],
+      "cross-tenant queue": [],
+      "missing cost": [],
+      "unauthorized action": [],
+      "requirements→fixtures→command→SHA→result→reviewer": [],
+      "ingestion freshness": [],
+      "failed reconciliation jobs": [],
+      "queue lag": [],
+      "repeat-safe reprocessing": [],
+      "financial calculation version provenance": [],
+      "tenant-scoped AI quotas": [],
+      "AI quota exceeded": [],
+      "immutable balances": [],
+      "evidence hashes": [
+        "db/migrations/0226_scoped_audit_native_fields.sql"
+      ],
+      "RPO/RTO": [],
+      "bounded error": [],
+      "unbilled detention": [],
+      "disputed contractor deduction": [],
+      "unresolved reserve variance": [],
+      "unsafe load recommendation": [],
+      "affiliated partner proposal": [],
+      "unsupported provider": [],
+      "truth exceptions": [],
+      "validating load contribution": [],
+      "assigning actions": [],
+      "recording outcomes": [],
+      "baseline windows": [],
+      "eligible loads": [],
+      "data coverage": [
+        "app/(authenticated)/performance/page.tsx",
+        "app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx",
+        "app/portal/performance/page.tsx",
+        "scripts/performance-seed.ts"
+      ],
+      "shadow calculations": [],
+      "independent accounting": [],
+      "carrier contribution": [
+        "app/(authenticated)/performance/analytics/page.tsx",
+        "app/api/finance/profitability-pdf/route.ts"
+      ],
+      "contractor net before tax": [],
+      "comparison populations": [],
+      "affiliated reference evidence": [],
+      "external validation": [],
+      "negative contractor outcome": [],
+      "stop/rollback trigger": [],
+      "identical loaded miles": [],
+      "threat model": [
+        "lib/integrated-validation-gate.ts",
+        "lib/integrated-validation-manifest.ts"
+      ],
+      "cross-tenant APIs": [],
+      "cross-tenant jobs": [],
+      "vector retrieval": [],
+      "privilege escalation": [],
+      "audit tamper": [],
+      "duplicate posting": [
+        "tests/unit/settlement-tractor-payment-linkage.test.ts"
+      ],
+      "malicious source content": [],
+      "approval bypass": [],
+      "secret leakage": [],
+      "missing data results unavailable": [],
+      "outcome ledger": [],
+      "customer value ledger": [],
+      "shadow settlement": [],
+      "subscription cost": [],
+      "causal attribution": [],
+      "overlap prevention": [
+        "db/migrations/0003_concurrency_exclusion_constraints.sql"
+      ]
+    },
+    "docs": {
+      "duplicated load/payment": [],
+      "duplicate load/payment": [],
+      "late adjustment": [],
+      "reserve variance": [],
+      "cross-tenant cache": [],
+      "cross-tenant queue": [],
+      "missing cost": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "unauthorized action": [],
+      "requirements→fixtures→command→SHA→result→reviewer": [],
+      "ingestion freshness": [],
+      "failed reconciliation jobs": [],
+      "queue lag": [],
+      "repeat-safe reprocessing": [],
+      "financial calculation version provenance": [],
+      "tenant-scoped AI quotas": [],
+      "AI quota exceeded": [],
+      "immutable balances": [],
+      "evidence hashes": [
+        "docs/PHASE13_STAGING_DEPLOYMENT.md",
+        "docs/phase11-execution-gate-uat-scripts.md"
+      ],
+      "RPO/RTO": [
+        "docs/phase18-bi-saas-architecture-spec.md",
+        "docs/phase19-extreme-qa-plan.md"
+      ],
+      "bounded error": [],
+      "unbilled detention": [],
+      "disputed contractor deduction": [],
+      "unresolved reserve variance": [],
+      "unsafe load recommendation": [],
+      "affiliated partner proposal": [],
+      "unsupported provider": [],
+      "truth exceptions": [],
+      "validating load contribution": [],
+      "assigning actions": [],
+      "recording outcomes": [],
+      "baseline windows": [],
+      "eligible loads": [],
+      "data coverage": [
+        "docs/PHASE10_ALGORITHM_LIMITATIONS_CALIBRATION.md"
+      ],
+      "shadow calculations": [],
+      "independent accounting": [
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "docs/REQUIREMENTS_TRACEABILITY.md"
+      ],
+      "carrier contribution": [
+        "docs/PHASE10_UI_VALIDATION.md"
+      ],
+      "contractor net before tax": [],
+      "comparison populations": [],
+      "affiliated reference evidence": [],
+      "external validation": [],
+      "negative contractor outcome": [],
+      "stop/rollback trigger": [],
+      "identical loaded miles": [],
+      "threat model": [
+        "docs/PHASE13_SIGNATURE_WEBHOOK_CONTROL_PLANE.md",
+        "docs/phase18-bi-saas-architecture-spec.md"
+      ],
+      "cross-tenant APIs": [],
+      "cross-tenant jobs": [],
+      "vector retrieval": [],
+      "privilege escalation": [],
+      "audit tamper": [
+        "docs/INTEGRATION_SECURITY_INFRASTRUCTURE.md"
+      ],
+      "duplicate posting": [
+        "docs/phase13-production-infrastructure-spec.md",
+        "docs/phase19-extreme-qa-plan.md"
+      ],
+      "malicious source content": [],
+      "approval bypass": [],
+      "secret leakage": [
+        "docs/phase12-rc-validation-plan.md"
+      ],
+      "missing data results unavailable": [],
+      "outcome ledger": [],
+      "customer value ledger": [],
+      "shadow settlement": [],
+      "subscription cost": [],
+      "causal attribution": [],
+      "overlap prevention": [
+        "docs/ANCILLARY_OPTIONAL_SERVICES.md"
+      ]
+    }
+  },
+  "cooccurrenceFiles": {
+    "product": {
+      "outcomeLedgerImplementation": [],
+      "pilotOutcomeEvidence": [],
+      "analyticsResilienceImplementation": [],
+      "sopTabletopEvidence": [],
+      "unifiedAuditFixtureMatrix": []
+    },
+    "docs": {
+      "outcomeLedgerDesign": [],
+      "pilotOutcomePlan": [
+        "docs/PHASE10_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"
+      ],
+      "analyticsResiliencePlan": [],
+      "sopTabletopPlan": [],
+      "unifiedAuditFixtureMatrixPlan": []
+    }
+  },
+  "expectedAdjacentSurfaces": {
+    "pilotOperationsAndRollback": [
+      {
+        "file": "lib/operations/business-systems.ts",
+        "exists": true,
+        "sha256": "25a3cca281cc552ea44510ed8609e0a37c813c69223fa9caf7cdfdfa34f5f4d7",
+        "bytes": 20912,
+        "hits": {
+          "acceptanceFrameworkItems": [
+            12
+          ],
+          "evaluateOperationalReadiness": [
+            171
+          ],
+          "syntheticPilotWaves": [
+            214,
+            273
+          ],
+          "pilotStopWorkCriteria": [
+            192,
+            287
+          ],
+          "No pilot activation": [
+            106
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/operations/pilot-operations.ts",
+        "exists": true,
+        "sha256": "6ac7b051468df45301a75762f63e8b7cfbf193930e3ef3cab96ba0e1d349d492",
+        "bytes": 27174,
+        "hits": {
+          "dailyPilotControlDefinitions": [
+            16,
+            143,
+            186
+          ],
+          "weeklyPilotControlDefinitions": [
+            75,
+            144,
+            199
+          ],
+          "transitionPilotControl": [
+            263
+          ],
+          "pilotExceptionTaxonomy": [
+            357,
+            375,
+            388,
+            402,
+            419,
+            442,
+            448,
+            530
+          ],
+          "evaluateMandatoryStopWork": [
+            439,
+            508
+          ],
+          "evaluateWavePromotionEligibility": [
+            497
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/operations/pilot-rollout.ts",
+        "exists": true,
+        "sha256": "5ac3d15794eb2299edf436d36311d0a2fb62862aa3eff4bb8ae6a77e2d92aea5",
+        "bytes": 12158,
+        "hits": {
+          "rollbackEvidenceRequirements": [
+            29,
+            200,
+            267
+          ],
+          "evaluateSyntheticRollbackDrill": [
+            266
+          ],
+          "rollback-financial-position-reconciliation-snapshot": [
+            33,
+            116
+          ],
+          "not pilot authorization": [
+            10
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/operations-business-systems.test.ts",
+        "exists": true,
+        "sha256": "2420364662cc2ba9d1b22d106179f7e1e3b6e6e5a81f60963709bd80d0a1e207",
+        "bytes": 10089,
+        "hits": {
+          "management acceptance framework": [
+            33
+          ],
+          "operational readiness workflow": [
+            47
+          ],
+          "synthetic pilot workflow": [
+            72
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/operations-pilot-operations.test.ts",
+        "exists": true,
+        "sha256": "66fca94fba1e3845dc2b3eb44f58a91fcdd97efa5776e873ffe199cb76f26d70",
+        "bytes": 16490,
+        "hits": {
+          "blocks execution during stop-work": [
+            146
+          ],
+          "wave promotion eligibility": [
+            223
+          ],
+          "mandatory stop-work": [
+            204,
+            252,
+            257
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/operations-pilot-rollout.test.ts",
+        "exists": true,
+        "sha256": "a8a9a7945fcd07e3332b889921ae1ed630dc21f5a68d1729c3bedf020ea99eff",
+        "bytes": 7301,
+        "hits": {
+          "synthetic rollback drill evaluation": [
+            108
+          ],
+          "requires every rollback action before completion": [
+            109
+          ],
+          "active mandatory stop-work criteria require a pause or stop decision": [
+            129
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "pilotAndSopDocs": [
+      {
+        "file": "docs/CONTROLLED_PILOT_PLAN.md",
+        "exists": true,
+        "sha256": "d5d4d7c3925c6bfc540ec39884fa097d02f54836c83d22369102dd2aabcbba86",
+        "bytes": 6815,
+        "hits": {
+          "Non-negotiable entry criteria": [
+            9
+          ],
+          "Pilot population and phasing": [
+            23
+          ],
+          "Weekly operating rhythm": [
+            34
+          ],
+          "Stop-work criteria": [
+            79
+          ],
+          "Pilot exit review": [
+            94
+          ],
+          "Evidence retention": [
+            107
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/phase16-pilot-operations-plan.md",
+        "exists": true,
+        "sha256": "a3462c7f06f3935fe8ffc6ebe576428b937dcf1180d88af544dbf0b11f9bd0e5",
+        "bytes": 24727,
+        "hits": {
+          "Cohort diversity requirements": [
+            44
+          ],
+          "Rollback triggers and procedures": [
+            130
+          ],
+          "Weekly operations review cadence": [
+            177
+          ],
+          "Success and halt metrics": [
+            224
+          ],
+          "Evidence preservation for first live settlements": [
+            261
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/settlement-processing-sop.md",
+        "exists": true,
+        "sha256": "4e2117835c7c74eac137085dfbe8f1ec63660dccb5b6735a170648e8cbdfeab0",
+        "bytes": 16017,
+        "hits": {
+          "Settlement Processing SOP": [
+            1
+          ],
+          "Boundary: this SOP documents the implemented synthetic system": [
+            5
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/runbooks/dispute-handling.md",
+        "exists": true,
+        "sha256": "685ad4a154f9801f3f0a4780d38bf5cf287d2cf4f8f69c0e4a9e1ac3d3b397d5",
+        "bytes": 7250,
+        "hits": {
+          "dispute": [
+            1,
+            4,
+            5,
+            9,
+            10,
+            11,
+            13,
+            14
+          ],
+          "resolution_proposed": [
+            60,
+            73
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/runbooks/settlement-operations.md",
+        "exists": true,
+        "sha256": "4b6a8b40c8cf9422ab304f68853ef19e8b1c47f25133b326f85856c130abee44",
+        "bytes": 11960,
+        "hits": {
+          "settlement": [
+            1,
+            4,
+            5,
+            9,
+            13,
+            14,
+            16,
+            22
+          ],
+          "reconciliation": [
+            58,
+            63,
+            65,
+            67,
+            68,
+            71,
+            84,
+            149
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "releaseAuditAndValidation": [
+      {
+        "file": "docs/PHASE12_RELEASE_AUDIT.md",
+        "exists": true,
+        "sha256": "6d1c41e060ab8bf7158c1a2e16e3b6cf86b6dfef3434ce9c7a3f157c914fa11b",
+        "bytes": 10499,
+        "hits": {
+          "tamper-evident GitHub Actions artifact": [
+            13
+          ],
+          "exact run, attempt and checkout SHA": [
+            13
+          ],
+          "independent integrated evidence on the exact final release-candidate commit": [
+            101
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrated-validation-collector.ts",
+        "exists": true,
+        "sha256": "a8ee280090e6d6228e38c5b64446ba0e15fc8a81be872c58fa8b7456a92c1817",
+        "bytes": 18989,
+        "hits": {
+          "exactCandidateOnly": [
+            7
+          ],
+          "hostTimeoutRule": [
+            10,
+            267
+          ],
+          "executor-not-implemented": [
+            85,
+            261
+          ],
+          "never pass, never fail": [
+            12
+          ],
+          "artifact-path uniqueness": [
+            322
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrated-validation-gate.ts",
+        "exists": true,
+        "sha256": "74144f1c85f23a873add32f157c9e12f4cd501cfc95bf62e6b757d0ee889722a",
+        "bytes": 35582,
+        "hits": {
+          "evaluateIntegratedValidationPack": [
+            140
+          ],
+          "IV-NONVACUITY": [
+            18,
+            374,
+            483,
+            488,
+            504,
+            507,
+            513,
+            519
+          ],
+          "transaction isolation/rollback semantics": [
+            513
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integrated-validation-collector.test.ts",
+        "exists": true,
+        "sha256": "4fd427525336ea318bae485e4f5caae8fb8ba9447aa6ddd24df4533cbaaff70a",
+        "bytes": 20050,
+        "hits": {
+          "probes without executors emit explicit inconclusive": [
+            195
+          ],
+          "never fabricated pass": [
+            195
+          ],
+          "hash-bound witness artifacts": [
+            219
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integrated-validation-gate.test.ts",
+        "exists": true,
+        "sha256": "f5ee2dbc004f57ebd7d85ff854b3a442bc013f16cc214a75b8983a766c28aacb",
+        "bytes": 30073,
+        "hits": {
+          "positive control: fully valid pack evaluates pass": [
+            128
+          ],
+          "wrong candidate SHA fails closed": [
+            135
+          ],
+          "artifact hash mismatch fails closed": [
+            192,
+            535
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "resilienceMonitoringAndRestore": [
+      {
+        "file": "docs/PHASE13_SECRETS_MONITORING_COST.md",
+        "exists": true,
+        "sha256": "376e86faa30d2c3730a30e2ecdc268e2be1922fc7f14a0867f46c206f36ae78d",
+        "bytes": 4476,
+        "hits": {
+          "monitoring design": [
+            21
+          ],
+          "Cost model": [
+            1,
+            37
+          ],
+          "monthly spend versus approved ceiling": [
+            33
+          ],
+          "no row contents or personal data": [
+            29
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/phase13-production-infrastructure-spec.md",
+        "exists": true,
+        "sha256": "5d923b745d0e089048542c308bb689d16026ff1dbc2f7f2a8d54949e1e0c8611",
+        "bytes": 25469,
+        "hits": {
+          "backup": [
+            17,
+            26,
+            27,
+            34,
+            42,
+            44,
+            47,
+            66
+          ],
+          "restore": [
+            19,
+            26,
+            27,
+            47,
+            79,
+            89,
+            92,
+            94
+          ],
+          "monitoring": [
+            10,
+            28,
+            83,
+            163,
+            189,
+            292,
+            307
+          ],
+          "settlement integrity": [
+            213
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "scripts/backup-restore-test.ts",
+        "exists": true,
+        "sha256": "391745fa66192f6e5033d75584408ed0271329991e6570ac43c7d0078e750e12",
+        "bytes": 11920,
+        "hits": {
+          "refuses a non-local database host": [
+            20
+          ],
+          "refuses production mode": [
+            23
+          ],
+          "pg_restore": [
+            143
+          ],
+          "restored": [
+            120,
+            140,
+            149,
+            151,
+            152,
+            153,
+            161,
+            162
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/BACKUP_RESTORE.md",
+        "exists": true,
+        "sha256": "d6f80961c5277dc585ec324117491c4c5fd25d0490713231690e5dbb80b183aa",
+        "bytes": 3892,
+        "hits": {
+          "restore": [
+            3,
+            12,
+            13,
+            15,
+            19,
+            23,
+            25,
+            26
+          ],
+          "verification": [
+            13,
+            17,
+            19,
+            21,
+            23,
+            24,
+            26
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "securityQuality": [
+      {
+        "file": "docs/phase19-extreme-qa-plan.md",
+        "exists": true,
+        "sha256": "dc3935fbefa1444266d183fece29fd15e9d53d4c91cdf243e331a9fc7efa3868",
+        "bytes": 21304,
+        "hits": {
+          "Tenant-isolation adversarial testing": [
+            30
+          ],
+          "Financial-invariant adversarial testing": [
+            37
+          ],
+          "Penetration-test scope": [
+            15,
+            71
+          ],
+          "Chaos and failure-injection scenarios": [
+            98
+          ],
+          "Audit-chain tamper-evidence verification drills": [
+            117
+          ],
+          "Entry criteria": [
+            6,
+            154
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/SECURITY_ASSESSMENT.md",
+        "exists": true,
+        "sha256": "c67228bdc5c8bd18f32cfd903007cff0bdf2f4b4fffa836025fcecd2eeb292b9",
+        "bytes": 5503,
+        "hits": {
+          "Implemented and verified controls": [
+            5
+          ],
+          "Important limits": [
+            23
+          ],
+          "Production security requirements before pilot": [
+            38
+          ],
+          "not a production security certification": [
+            3
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/INTEGRATION_SECURITY_INFRASTRUCTURE.md",
+        "exists": true,
+        "sha256": "f1c8aa6115fd2732a6523f1767216f615fb547e06a9ae4eb8c91e45bcb823fdc",
+        "bytes": 5514,
+        "hits": {
+          "Raw credential values are rejected": [
+            39
+          ],
+          "production_writeback_enabled = false": [
+            19
+          ],
+          "Audit tamper evidence": [
+            81
+          ],
+          "not independent immutable storage": [
+            83
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "summary": {
+    "productCanonicalNeedleTotalHits": 11,
+    "docsCanonicalNeedleTotalHits": 16,
+    "missingExpectedSurfaceNeedleCount": 0,
+    "missingExpectedSurfaceNeedles": [],
+    "productOutcomeCooccurrenceCount": 0,
+    "productPilotOutcomeCooccurrenceCount": 0,
+    "productAnalyticsResilienceCooccurrenceCount": 0,
+    "docsOutcomeCooccurrenceCount": 0,
+    "docsPilotOutcomeCooccurrenceCount": 2,
+    "docsAnalyticsResilienceCooccurrenceCount": 0
+  }
+}

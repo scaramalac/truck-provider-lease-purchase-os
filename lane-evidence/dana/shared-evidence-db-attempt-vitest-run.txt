@@ -1,0 +1,844 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ❯ tests/unit/evidence-approval-primitives.test.ts (8 tests | 8 failed) 17ms
+   ❯ typed evidence and approval primitives (8)
+     × creates document-backed typed evidence and returns the original outcome for exact retry 8ms
+     × rejects changed input for a reused evidence key without a second row 1ms
+     × enforces document hash, scan state, typed metadata, and append-only evidence at the database layer 1ms
+     × enforces approval lifecycle ordering, actor independence, high-impact evidence, correction lineage, and idempotent retry 1ms
+     × treats approval keys as operation-scoped across lifecycle stages and permits non-circular evidence verification 1ms
+     × accepts contractor-authored evidence only from the bound active contractor user context 1ms
+     × isolates contractor evidence reads and writes across contractors 1ms
+     × binds management evidence and approval attribution to the authenticated database actor context 1ms
+ ❯ tests/unit/ancillary-database-controls.test.ts (13 tests | 13 failed) 34ms
+   ❯ ancillary database controls (13)
+     × prevents duplicate active service elections and duplicate active inclusion keys 15ms
+     × requires exact typed consent evidence and freezes election consent lineage 4ms
+     × does not allow unverified management-registered consent to satisfy an election 1ms
+     × accepts management-registered consent only after the verified approval-event chain exists 1ms
+     × revalidates service legality on activation and blocks contractor-directed initial active elections 1ms
+     × allows post-invoice correction workflows while blocking new authorization for closed elections 1ms
+     × blocks charge creation and advancement for quarantined consent lineage 1ms
+     × requires legal evidence and management approval before service activation 1ms
+     × enforces pass-through plus commercial decomposition does not exceed contractor charge 1ms
+     × prevents direct authorization of charges for inactive or unapproved services 1ms
+     × prevents overlapping active rental assignments for the same inventory item 1ms
+     × prevents duplicate tax filings using null-safe dedupe keys 3ms
+     × denies contractors direct access to internal ancillary cost, margin and compensation tables 1ms
+ ❯ tests/unit/correction-action-permission-boundary.test.ts (3 tests | 3 failed) 17ms
+   ❯ correction approval action permission boundaries (3)
+     × rejects missing stage permissions before pass-through evidence, approval, or artifact mutation 13ms
+     × rejects missing stage permissions before classification confirmation evidence, approval, or artifact mutation 1ms
+     × preserves separation-of-duties after real permission resolution succeeds 1ms
+ ❯ tests/unit/ancillary-settlement-cycle.test.ts (3 tests | 3 failed) 17ms
+   ❯ ancillary charge settlement ledger cycles (3)
+     × preserves first-link immutability through settle, exact reversal, reopening, and re-settlement 13ms
+     × requires management-confirmed classification before legacy pass-through correction artifacts 1ms
+     × enforces append-only linkage rows, target validation, and management-only visibility 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 27 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > prevents duplicate active service elections and duplicate active inclusion keys
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:47:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > requires exact typed consent evidence and freezes election consent lineage
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:73:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > does not allow unverified management-registered consent to satisfy an election
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:128:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > accepts management-registered consent only after the verified approval-event chain exists
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:142:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > revalidates service legality on activation and blocks contractor-directed initial active elections
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:221:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > allows post-invoice correction workflows while blocking new authorization for closed elections
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:356:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > blocks charge creation and advancement for quarantined consent lineage
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:466:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > requires legal evidence and management approval before service activation
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:482:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > enforces pass-through plus commercial decomposition does not exceed contractor charge
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:488:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > prevents direct authorization of charges for inactive or unapproved services
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:503:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > prevents overlapping active rental assignments for the same inventory item
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:515:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > prevents duplicate tax filings using null-safe dedupe keys
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:524:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/27]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > denies contractors direct access to internal ancillary cost, margin and compensation tables
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-database-controls.test.ts:534:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/27]⎯
+
+ FAIL  tests/unit/ancillary-settlement-cycle.test.ts > ancillary charge settlement ledger cycles > preserves first-link immutability through settle, exact reversal, reopening, and re-settlement
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-settlement-cycle.test.ts:63:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/27]⎯
+
+ FAIL  tests/unit/ancillary-settlement-cycle.test.ts > ancillary charge settlement ledger cycles > requires management-confirmed classification before legacy pass-through correction artifacts
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-settlement-cycle.test.ts:340:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/27]⎯
+
+ FAIL  tests/unit/ancillary-settlement-cycle.test.ts > ancillary charge settlement ledger cycles > enforces append-only linkage rows, target validation, and management-only visibility
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-settlement-cycle.test.ts:462:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/27]⎯
+
+ FAIL  tests/unit/correction-action-permission-boundary.test.ts > correction approval action permission boundaries > rejects missing stage permissions before pass-through evidence, approval, or artifact mutation
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createPassThroughFixture tests/unit/correction-action-permission-boundary.test.ts:76:32
+ ❯ tests/unit/correction-action-permission-boundary.test.ts:150:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/27]⎯
+
+ FAIL  tests/unit/correction-action-permission-boundary.test.ts > correction approval action permission boundaries > rejects missing stage permissions before classification confirmation evidence, approval, or artifact mutation
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createPassThroughFixture tests/unit/correction-action-permission-boundary.test.ts:76:32
+ ❯ tests/unit/correction-action-permission-boundary.test.ts:189:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/27]⎯
+
+ FAIL  tests/unit/correction-action-permission-boundary.test.ts > correction approval action permission boundaries > preserves separation-of-duties after real permission resolution succeeds
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createPassThroughFixture tests/unit/correction-action-permission-boundary.test.ts:76:32
+ ❯ tests/unit/correction-action-permission-boundary.test.ts:224:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/27]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > creates document-backed typed evidence and returns the original outcome for exact retry
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:75:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/27]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > rejects changed input for a reused evidence key without a second row
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:94:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/27]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > enforces document hash, scan state, typed metadata, and append-only evidence at the database layer
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:109:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/27]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > enforces approval lifecycle ordering, actor independence, high-impact evidence, correction lineage, and idempotent retry
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:146:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/27]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > treats approval keys as operation-scoped across lifecycle stages and permits non-circular evidence verification
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:222:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/27]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > accepts contractor-authored evidence only from the bound active contractor user context
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:287:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/27]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > isolates contractor evidence reads and writes across contractors
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:327:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/27]⎯
+
+ FAIL  tests/unit/evidence-approval-primitives.test.ts > typed evidence and approval primitives > binds management evidence and approval attribution to the authenticated database actor context
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ fixture tests/unit/evidence-approval-primitives.test.ts:13:10
+ ❯ tests/unit/evidence-approval-primitives.test.ts:376:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/27]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  27 failed (27)
+   Start at  23:32:01
+   Duration  978ms (import 73%, transform 22%, tests 4%, worker 2%)
+

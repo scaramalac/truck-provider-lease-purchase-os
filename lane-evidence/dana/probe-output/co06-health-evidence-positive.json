@@ -1,0 +1,83 @@
+{
+  "generatedUtc": "2026-12-18T09:25:26.582Z",
+  "gitHead": "400bfb2a157ba8d2c0b5a7b5055c241a070762f9",
+  "scope": "pure synthetic CO06-adjacent performance/evidence primitives; no DB-backed KPI, UI/browser/API equality, tenant-negative, restore, analytics/AI quota, or executive intercompany consolidation behavior certified",
+  "positiveControls": {
+    "deterministicPolicyAndComposite": {
+      "defaultPolicyValid": true,
+      "weightsSum100": true,
+      "metricCount22": true,
+      "regressionAExact": true,
+      "regressionBCeilingExact": true,
+      "prohibitedUseDisclosed": true,
+      "pass": true
+    },
+    "missingDataCoverageAndSafetyControls": {
+      "reducedCoverageDoesNotMaskSafetyCeiling": true,
+      "lowCoverageWithoutCeilingInsufficient": true,
+      "provisionalCoverageDisclosed": true,
+      "pass": true
+    },
+    "exposureNormalizationAndWithholding": {
+      "exposureRateExact": true,
+      "doubledExposureSameScore": true,
+      "missingDisputedInvestigationInsufficientWithheld": true,
+      "noMissingAsZeroOrPerfect": true,
+      "pass": true
+    },
+    "protectedFairnessControls": {
+      "protectedAvailabilityExcluded": true,
+      "nonAttributableDowntimeExcluded": true,
+      "unsafeLoadRefusalProtected": true,
+      "ordinaryDeclineNotApplicable": true,
+      "unresolvedEquipmentAllegationExcluded": true,
+      "telematicsOutageMissingNotClean": true,
+      "cleanInspectionDoesNotClearCriticalGate": true,
+      "pass": true
+    },
+    "evidenceDeterminismAndScenarioBoundary": {
+      "stableHashKeyOrderIndependent": true,
+      "scenarioArithmeticExact": true,
+      "scenarioShapeDoesNotClaimActualOrRealizedProfit": true,
+      "pass": true
+    }
+  },
+  "observations": {
+    "canonicalBusinessHealthReferenceOracle": {
+      "weights": {
+        "financial": 25,
+        "fleet": 15,
+        "safety": 20,
+        "contractor": 10,
+        "equipment": 10,
+        "freight": 10,
+        "data": 5,
+        "growth": 5
+      },
+      "scores": {
+        "financial": 70,
+        "fleet": 75,
+        "safety": 60,
+        "contractor": 72,
+        "equipment": 85,
+        "freight": 80,
+        "data": 80,
+        "growth": 70
+      },
+      "weighted": 71.95
+    },
+    "canonicalOracleBoundary": "The 71.95 weighted result is a Dana reference calculation from the CO06 acceptance example only. It is not product implementation evidence unless a product surface implements the canonical business-health weights and score contract.",
+    "absentCanonObjects": [
+      "canonical business health index weight catalog",
+      "intercompany elimination executive consolidation acceptance",
+      "revenue-stage/recognized-versus-cash KPI bridge",
+      "missing fuel/labor incomplete net-margin state",
+      "export/API/UI equality proof",
+      "stale source lag display proof",
+      "evidence drawer as a unified component",
+      "analytics freshness/queue/provenance/AI quota controls",
+      "tabletop SOP execution evidence"
+    ]
+  },
+  "pass": true
+}

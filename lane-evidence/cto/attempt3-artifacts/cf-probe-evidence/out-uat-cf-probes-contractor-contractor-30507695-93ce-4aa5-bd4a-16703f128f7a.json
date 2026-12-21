@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "uat-harness-v2-run/1",
+  "runId": "30507695-93ce-4aa5-bd4a-16703f128f7a",
+  "driver": "uat-cf-probes-contractor",
+  "mode": "contractor",
+  "commitSha": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+  "environment": {
+    "commit": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+    "treeState": "dirty",
+    "branch": "HEAD",
+    "nodeVersion": "v24.22.3",
+    "platform": "linux/x64",
+    "baseUrl": "http://127.0.0.1:3110",
+    "dbName": "lease_purchase_os_rc_cc2577f8_3050769593ce",
+    "buildId": "_zsHIb2nmQcjXUDWqFCAT",
+    "playwrightVersion": "1.65.2",
+    "measuredAt": "2026-12-21T07:13:34.906Z"
+  },
+  "preflight": {
+    "mutating": true,
+    "checkedAt": "2026-12-21T07:13:34.872Z",
+    "commit": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+    "treeState": "dirty",
+    "buildId": "_zsHIb2nmQcjXUDWqFCAT",
+    "certifiedUnitOverlay": {
+      "journalPath": "/home/ubuntu/hv-run6/bind/scratch/freeze-journal.json",
+      "present": true,
+      "verified": true,
+      "membershipExact": true,
+      "hashesExact": true,
+      "declaredCount": 2,
+      "measuredNonScratchCount": 2,
+      "scratchEntriesExcluded": 150,
+      "membershipMissing": [],
+      "membershipExtra": [],
+      "hashMismatches": [],
+      "reason": ""
+    },
+    "syntheticCanary": "pass",
+    "organizationCanary": "pass",
+    "migrationManifest": {
+      "plannedCount": 244,
+      "appliedCount": 244,
+      "exactMatch": true,
+      "mismatches": [],
+      "migrationHead": "0248_posting_batches_source_unique_constraint_rename.sql",
+      "manifestSha256": "94a76d3bb07e5254903446277e848bf36c425c3d3ddcced47907cabbaa778173"
+    },
+    "attestation": {
+      "path": ".deployment-attestation/request-server-environment.json",
+      "sha256": "f936086d76285bee2513b542013734d750bf76f2841e4b50ab580a9cd325c0b1"
+    },
+    "attestationProofPath": "proc-environ-readback",
+    "serverLoginStatus": 200,
+    "failures": [],
+    "passed": true
+  },
+  "artifactInventory": [
+    {
+      "artifactPath": "30507695-93ce-4aa5-bd4a-16703f128f7a/cf-n1-post-submit.png",
+      "sha256": "9a2a5b4cd486d670efacd3398fb7e3f33a0d2cd219e3a3868a4507627d53a46e",
+      "byteLength": 519705,
+      "kind": "screenshot",
+      "driver": "uat-cf-probes-contractor"
+    },
+    {
+      "artifactPath": "30507695-93ce-4aa5-bd4a-16703f128f7a/cf-p1-post-submit.png",
+      "sha256": "dee70674b1d5f283a2e66ee1e5eff762dcbadbdc45fe9eb6f56c0a211d810e27",
+      "byteLength": 830301,
+      "kind": "screenshot",
+      "driver": "uat-cf-probes-contractor"
+    },
+    {
+      "artifactPath": "30507695-93ce-4aa5-bd4a-16703f128f7a/cf-n2-post-submit.png",
+      "sha256": "a43e59c2fbc6be20709983d48dcbbadc01c44221e67979a73cbf442272cc9e60",
+      "byteLength": 516689,
+      "kind": "screenshot",
+      "driver": "uat-cf-probes-contractor"
+    },
+    {
+      "artifactPath": "30507695-93ce-4aa5-bd4a-16703f128f7a/cf-p2-post-submit.png",
+      "sha256": "bee82f47a8295578a2f780bc034667dc936ef71b210a3df5d2bd7c714452b993",
+      "byteLength": 813809,
+      "kind": "screenshot",
+      "driver": "uat-cf-probes-contractor"
+    }
+  ],
+  "started": "2026-12-21T07:13:35.080Z",
+  "finished": "2026-12-21T07:15:31.805Z",
+  "surface": "contractor",
+  "probes": {
+    "CF-N1": {
+      "pass": true,
+      "sVector": {
+        "s1": true,
+        "s2": true,
+        "s3": true,
+        "s4": true,
+        "s5": true
+      }
+    },
+    "CF-P1": {
+      "pass": true,
+      "sVector": {
+        "s1": true,
+        "s2": true,
+        "s3": true,
+        "s4": true,
+        "s5": true
+      }
+    },
+    "CF-N2": {
+      "pass": true,
+      "sVector": {
+        "s1": true,
+        "s2": true,
+        "s3": true,
+        "s4": true,
+        "s5": true
+      }
+    },
+    "CF-P2": {
+      "pass": true,
+      "sVector": {
+        "s1": true,
+        "s2": true,
+        "s3": true,
+        "s4": true,
+        "s5": true
+      }
+    }
+  },
+  "arrangementA": {
+    "envelopeId": "64e07c66-211d-496f-bbec-b5166d5eea53",
+    "workflowInstanceId": "2cd85d56-0e12-4e6c-ad33-c7e6f677607e",
+    "subject": "69a95c6a-aacc-4990-b6b4-4ca7e3713b9a",
+    "contractorLegalName": "Synthetic Contractor 4 LLC"
+  },
+  "arrangementB": {
+    "envelopeId": "3a9db857-6c84-4d2b-be3c-ed86feb2cd1b",
+    "workflowInstanceId": "50ab5565-b4a8-4771-b496-6c5b5fcb544e",
+    "subject": "12aeb616-3068-47c9-9331-b3b7e504940b"
+  },
+  "contractorClusterPass": true
+}

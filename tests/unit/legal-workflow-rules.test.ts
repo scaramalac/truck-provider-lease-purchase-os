@@ -80,6 +80,9 @@ describe('Phase 11 deterministic legal rules engine', () => {
   it('keeps internal policies internal and incident/exit forms event-driven', () => {
     const resolution = resolveLegalChecklist(manifest, completeFacts);
     expect(item(resolution, 'TP-LP-025').requiredStatus).toBe('internal_only');
+    expect(item(resolution, 'TP-LP-035').requiredStatus).toBe('not_applicable');
+    expect(item(resolution, 'TP-LP-035').applicabilityReason).toContain('NOT USED');
+    expect(item(resolution, 'TP-LP-047').requiredStatus).toBe('not_applicable');
     expect(item(resolution, 'TP-LP-016').requiredStatus).toBe('not_yet_applicable');
     expect(item(resolution, 'TP-LP-017').requiredStatus).toBe('not_yet_applicable');
 
@@ -128,6 +131,12 @@ describe('Phase 11 deterministic legal rules engine', () => {
     expect(second.resolutionHash).toBe(first.resolutionHash);
     const changed = resolveLegalChecklist(manifest, { ...completeFacts, programCode: 'D_INCLUSIVE' });
     expect(changed.resolutionHash).not.toBe(first.resolutionHash);
+  });
+
+  it('keeps Indiana relocation governance not-applicable even when a legacy trigger is supplied', () => {
+    const resolution = resolveLegalChecklist(manifest, { ...completeFacts, triggerEvents: ['indiana_relocation_review'] });
+    expect(item(resolution, 'TP-LP-035').requiredStatus).toBe('not_applicable');
+    expect(item(resolution, 'TP-LP-047').requiredStatus).toBe('not_applicable');
   });
 
   it('directly evaluates missing contractor type as awaiting information', () => {

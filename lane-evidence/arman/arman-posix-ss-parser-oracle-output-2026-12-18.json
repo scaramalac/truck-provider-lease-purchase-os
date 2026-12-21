@@ -1,0 +1,87 @@
+{
+ "artifactType": "arman-posix-ss-parser-oracle-result",
+ "generatedAt": "2026-12-18T14:32:38.783Z",
+ "total": 13,
+ "passed": 13,
+ "failed": 0,
+ "results": [
+  {
+   "name": "ipv4 exact single owner",
+   "result": "PASS",
+   "status": "exact-single-owner",
+   "pid": 1234
+  },
+  {
+   "name": "same port on non-recorded loopback alias does not match",
+   "result": "PASS",
+   "status": "no-exact-listener",
+   "pid": null
+  },
+  {
+   "name": "ipv4 wildcard does not satisfy exact loopback tuple",
+   "result": "PASS",
+   "status": "no-exact-listener",
+   "pid": null
+  },
+  {
+   "name": "star wildcard does not satisfy exact loopback tuple",
+   "result": "PASS",
+   "status": "no-exact-listener",
+   "pid": null
+  },
+  {
+   "name": "ipv6 bracketed loopback exact single owner",
+   "result": "PASS",
+   "status": "exact-single-owner",
+   "pid": 1234
+  },
+  {
+   "name": "ipv6 unbracketed loopback exact single owner",
+   "result": "PASS",
+   "status": "exact-single-owner",
+   "pid": 1234
+  },
+  {
+   "name": "ipv6 wildcard does not satisfy exact loopback tuple",
+   "result": "PASS",
+   "status": "no-exact-listener",
+   "pid": null
+  },
+  {
+   "name": "cross-family same-port row ignored",
+   "result": "PASS",
+   "status": "no-exact-listener",
+   "pid": null
+  },
+  {
+   "name": "two exact rows same pid collapse to one owner",
+   "result": "PASS",
+   "status": "exact-single-owner",
+   "pid": 1234
+  },
+  {
+   "name": "shared socket across distinct pids is ambiguous and refuses",
+   "result": "PASS",
+   "status": "ambiguous-multiple-pids",
+   "pid": null
+  },
+  {
+   "name": "two distinct exact-row owners are ambiguous and refuse",
+   "result": "PASS",
+   "status": "ambiguous-multiple-pids",
+   "pid": null
+  },
+  {
+   "name": "exact listener without visible pid refuses pid-unreadable",
+   "result": "PASS",
+   "status": "pid-unreadable",
+   "pid": null
+  },
+  {
+   "name": "netid-prefixed rows parse local address correctly",
+   "result": "PASS",
+   "status": "exact-single-owner",
+   "pid": 1234
+  }
+ ]
+}

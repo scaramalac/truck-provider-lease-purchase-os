@@ -1,0 +1,30 @@
+probe_started=2026-12-18T20:07:21Z
+repo_head=5a16bfe86dd6a940e254670513057917e0ad2b95
+executed_generator_sha256=191733a1e520353766eca5087124437efcc5d4edae82e99b9cca88d22bc5628a
+long_identity=dev=1076666541 ino=281474979933647
+short_identity=dev=1076666541 ino=281474979933647
+generator_rc=0
+generator_stderr=
+FAIL generator containment gate — 8.3 alias inside-repo output root accepted
+bash_sourced_UAT_OUTPUT_DIR=/c/Users/scara/LANE-W~1/arman/scratch/cicn-shortname-inside/freeze-rc-01234567-aaaa1111bbbb/driver-outputs
+--- native node conversion/identity introspection ---
+{
+  "outputReceivedByNode": "C:/Users/scara/LANE-W~1/arman/scratch/cicn-shortname-inside/freeze-rc-01234567-aaaa1111bbbb/driver-outputs",
+  "outputResolvedByNode": "C:\\Users\\scara\\LANE-W~1\\arman\\scratch\\cicn-shortname-inside\\freeze-rc-01234567-aaaa1111bbbb\\driver-outputs",
+  "aliasRootReceivedByNode": "C:/Users/scara/LANE-W~1/arman",
+  "aliasRootResolvedByNode": "C:\\Users\\scara\\LANE-W~1\\arman",
+  "aliasRepoFileVisibleToNode": true
+}
+--- harness2 real preflight using sourced generated env ---
+beginUatRun preflight FAILED - refusing to proceed:
+ - UAT_RC_SHA 0123456789abcdef0123456789abcdef01234567 != HEAD 5a16bfe86dd6a940e254670513057917e0ad2b95
+ - working tree is not clean - RC evidence requires exact committed state
+ - .next/BUILD_ID missing - no build provenance
+ - synthetic canary query failed: spawnSync psql ENOENT
+ - organization canary failed: spawnSync psql ENOENT
+ - migration manifest verification failed: spawnSync psql ENOENT
+ - request-server attestation unreadable/invalid: ENOENT: no such file or directory, open 'C:\Users\scara\lane-work\arman\.deployment-attestation\request-server-environment.json'
+FAIL end-to-end short-name containment — generated alias env reaches native Node harness2 with NO outside-repository refusal
+probe_finished=2026-12-18T20:08:21Z
+0/2 probes pass
+scratch_preserved_for_forensics=/tmp/tmp.8VdiBNlE4P

@@ -1,0 +1,32 @@
+{
+ "control": "MC-2",
+ "executedAt": "2026-12-20T18:05Z",
+ "executor": "cto-coordinator-host",
+ "pin": "df1b16bf96aaa1b9a2e7dbfea55e27149930dc51",
+ "verdict": "pass",
+ "evidence": {
+  "positiveControl": {
+   "controlId": "G14-C1-positive-nonwaivable-credit",
+   "sqlExitStatus": 0,
+   "stderrFirstLine": null,
+   "stderrFirstLineState": "measured-empty",
+   "visibleInTransaction": true,
+   "insertNotRejected": true,
+   "postRollbackAbsenceObserved": "0",
+   "postRollbackAbsencePass": true,
+   "pass": true
+  },
+  "machineVerdict": "pass",
+  "probeCount": 7,
+  "failedProbes": [],
+  "artifactSha256": "69f4b8a59b66009da155629c380843aab0e8e3c713f6647fb98f42ad233f8cdf",
+  "artifactPath": "/tmp/hv-mc-output/freeze-rc-df1b16bf-96bcd15b13e8/driver-outputs/96bcd15b-13e8-42db-a27f-0f48132ffe52/out-uat-g14-96bcd15b-13e8-42db-a27f-0f48132ffe52.json"
+ },
+ "derivationChain": "visibleInTransaction is machine-computed as captured-stdout lines containing exact marker positive_credit_visible_in_transaction (exec-g14-v2.mjs L283-289); pass requires insertNotRejected AND visibleInTransaction AND postRollbackAbsencePass \u2014 computed-never-asserted. the marker appearing in captured stdin-pipeline stdout is the ONLY path to pass; the run-1 stdout-swallowing defect class would make pass structurally impossible.",
+ "specConformance": "pre-registered requirement: marker MUST appear in measurement pipeline \u2014 verified by derivation, not decoration. artifact does not embed raw stdout (artifact-shape note for atlas ratification review, non-blocking: the derivation is machine-recomputed from capture, stronger than embedded-text).",
+ "syntheticExemptionControl": "acceptedWithoutEnforcement true + postRollbackAbsencePass true \u2014 G14-C2 green",
+ "arrangementNotes": [
+  "zero-supplementation arrangement: journal relocated outside canon scratch path (harness2 treats journal-present-without-overlay-manifest as fail-closed \u2014 supplementation-era assumption; MC-wave arrangement finding for atlas)",
+  "operator-shell hygiene enforced via env -i measurement shells"
+ ]
+}

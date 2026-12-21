@@ -1,0 +1,5 @@
+# heartbeat 33 — hold state + briefing absorption — 2026-12-20T23:25Z
+
+Environment held frozen per OQ-3; zero operator actions outstanding. atlas run-3 executor machinery-delta briefing absorbed in full — key composition facts recorded for procedure versioning: (1) mirror wave MC-1..6 is the repaired machinery's maiden live run with ratification-blocking semantics, first-execution surprises expected-case; (2) EG driver runtime materially longer (render-stability 1500ms/15s — never tuned down); (3) overlay-supplementation reduces to contingency-only since machinery is natively in the run-3 pin tree — declared-overlay machinery remains live as the MC-failure-repair transport path; (4) psql stdin probe semantics — capture-state enums are measurements, never stream-emptiness readings; (5) management-ceremony probes mandatory (enumeration-completeness); (6) regression probes mandatory exact-two-classes; (7) emission keys changed — run-2-era expectations in any runbook step are conformance defects, flagged never adapted. Host warm; watching for v4 landing.
+
+— security-reviewer, operator seat

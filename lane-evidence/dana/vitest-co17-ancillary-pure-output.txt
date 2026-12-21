@@ -1,0 +1,35 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ✓ tests/unit/rob-ancillary-default-exclude.test.ts > ancillary absent-status conservative default > derives pending for absent legalApprovalStatus even with zero compensation/referral economics 13ms
+ ✓ tests/unit/rob-ancillary-default-exclude.test.ts > ancillary absent-status conservative default > keeps absent-status services out of every portfolio headline total 4ms
+ ✓ tests/unit/rob-ancillary-default-exclude.test.ts > ancillary absent-status conservative default > excludes absent-status rows from entityCatalogAmounts headline earnings 2ms
+ ✓ tests/unit/rob-ancillary-default-exclude.test.ts > ancillary absent-status conservative default > still honors an explicit not_required status 1ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > excludes pending and rejected service economics from every portfolio headline total 15ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > keeps non-approved opportunity in the unapproved bucket instead of the headline 2ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > classifies legacy-modeled services into explicit legacy buckets without double-counting them 2ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > marks includedInModel false for pending and rejected services 1ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > excludes non-approved services from entityCatalogAmounts headline earnings 3ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > does not raise program profitability for pending-approval catalog services 16ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > preserves per-service economics even when excluded from headline totals 1ms
+ ✓ tests/unit/ancillary-catalog-scenario.test.ts > ancillary catalog scenario transformation boundaries > maps a fully populated catalog row to the exact scenario input object 14ms
+ ✓ tests/unit/ancillary-catalog-scenario.test.ts > ancillary catalog scenario transformation boundaries > normalizes responsible entities with exact precedence, fallback, sanitization, and truncation 3ms
+ ✓ tests/unit/ancillary-catalog-scenario.test.ts > ancillary catalog scenario transformation boundaries > maps event frequency boundaries exactly and keeps unknown frequencies as twelve-event pass-throughs 3ms
+ ✓ tests/unit/ancillary-catalog-scenario.test.ts > ancillary catalog scenario transformation boundaries > uses exact category participation defaults and treats explicit zero or non-numeric input as missing 1ms
+ ✓ tests/unit/ancillary-catalog-scenario.test.ts > ancillary catalog scenario transformation boundaries > coerces null, zero, numeric-string, and invalid numeric fields exactly 5ms
+ ✓ tests/unit/ancillary-catalog-scenario.test.ts > ancillary catalog scenario transformation boundaries > pins exact percentage markup precedence including empty, null, and invalid sentinels 1ms
+ ✓ tests/unit/ancillary-catalog-scenario.test.ts > ancillary catalog scenario transformation boundaries > pins the exact legal-status whitelist and pricing-mode property presence boundary 4ms
+ ✓ tests/unit/ancillary-catalog-scenario.test.ts > ancillary catalog scenario transformation boundaries > pins exact legacy-key membership and prefix boundaries 1ms
+ ✓ tests/unit/ancillary-catalog-scenario.test.ts > ancillary catalog scenario transformation boundaries > uses fleet size one by default, preserves row order, and does not mutate input rows 6ms
+ ✓ tests/unit/ancillary-terms.test.ts > ancillary affirmative-consent terms payload and disclosure hash > maps database rows into camelCase source fields with exact string coercion and strict null preservation 15ms
+ ✓ tests/unit/ancillary-terms.test.ts > ancillary affirmative-consent terms payload and disclosure hash > builds the exact nested payload, canonical JSON, and disclosure hash golden values 16ms
+ ✓ tests/unit/ancillary-terms.test.ts > ancillary affirmative-consent terms payload and disclosure hash > is stable when source object properties are inserted in the opposite order 5ms
+ ✓ tests/unit/ancillary-terms.test.ts > ancillary affirmative-consent terms payload and disclosure hash > pins numeric coercion precision, leading-zero loss, empty-string zero, and non-finite canonical null behavior 2ms
+ ✓ tests/unit/ancillary-terms.test.ts > ancillary affirmative-consent terms payload and disclosure hash > pins strict null handling and the runtime undefined-to-string fallback in database conversion 2ms
+ ✓ tests/unit/ancillary-terms.test.ts > ancillary affirmative-consent terms payload and disclosure hash > detects exact single-field mutations through golden disclosure hashes 10ms
+
+ Test Files  4 passed (4)
+      Tests  26 passed (26)
+   Start at  08:53:47
+   Duration  3.42s (transform 60%, import 21%, tests 11%, worker 8%)
+

@@ -69,6 +69,38 @@ describe('performance scoring deterministic policy', () => {
     expect(result.explanation.safetyCeilingApplied).toBe(true);
   });
 
+  it('does not let reduced coverage mask an active safety ceiling', () => {
+    const result = calculateComposite({
+      categories: [
+        category('safety', 95),
+        category('compliance', 95),
+        category('reliability', 95),
+        category('equipment', null, 'missing_source_data'),
+        category('productivity', 95),
+        category('financial', null, 'missing_source_data'),
+        category('conduct', null, 'missing_source_data')
+      ],
+      activeSafetyCeiling: 39
+    });
+    expect(result.coveragePercent).toBe(80);
+    expect(result.finalScore).toBe(39);
+    expect(result.ratingStatus).toBe('safety_review_required');
+    const insufficientCoverage = calculateComposite({
+      categories: [
+        category('safety', 95),
+        category('compliance', null, 'missing_source_data'),
+        category('reliability', null, 'missing_source_data'),
+        category('equipment', null, 'missing_source_data'),
+        category('productivity', null, 'missing_source_data'),
+        category('financial', null, 'missing_source_data'),
+        category('conduct', null, 'missing_source_data')
+      ],
+      activeSafetyCeiling: 39
+    });
+    expect(insufficientCoverage.coveragePercent).toBe(35);
+    expect(insufficientCoverage.ratingStatus).toBe('safety_review_required');
+  });
+
   it('calculates adverse metric rates by exposure rather than raw counts', () => {
     const roadside = calculateMetric(definition('roadside_violations_weighted'), { numerator: 5, denominator: 5000 });
     expect(roadside.observedValue).toBe(1);

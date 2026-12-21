@@ -1,0 +1,15 @@
+PASS L10-0 VPK_REPO HEAD equals VPK_PIN — head=4d5fb1912322
+PASS L10-1 launcher emits rc=0 with real server — rc=0 :: phase 3: spawning binding server on 127.0.0.1:41100 | binding server live: pid 22381 port 41100 readiness 200; launcher attestation at /tmp/vpk10-qm8KXO/launcher.json | controlled absence by construct
+PASS L10-2 artifact records nonSecretOperationalParameters.APP_ENV=test — {"APP_ENV":"test","allowlistRationale":"APP_ENV only — certification-relevant operational mode, not a credential; no other operator values recorded"}
+PASS L10-3 controlledAbsenceByConstruction true
+PASS L10-4 negativeStartupProbes schema: allPassed && exitCode=0 && probes>0 && guard-evidence/no-leak per probe — allPassed=true exitCode=0 count=4
+PASS L10-5 toolProvenance carries git (+ getconf on posix)
+PASS L10-5b launcher readinessStatusAtLaunch === 200 (run-2 semantic) — readiness=200
+PASS L10-6 emitter emits rc=0 on genuine server — rc=0 :: environment attestation emitted: /tmp/vpk10-qm8KXO/attestation.json — readiness 200, negative-probes true, server pid 22381 socket-owner 22381 started 2026-12-19T06:19:31.696Z
+PASS L10-7 emitted artifact records exactPidEquality / socket ownership
+PASS L10-7b emitted readinessStatus === 200 (run-2 semantic) — readiness=200
+PASS L10-8 posix: exec-env corroboration fields present (NODE_ENV production + non-secret match)
+PASS L10-9 posix: toolProvenance.getconf CLK_TCK measured — {"git":{"path":"/usr/bin/git","sha256":"d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"},"processInspection":{"path":"/usr/bin/ss","sha256":"a6a9249ec45d1b80117665bf0fc86d75e6c1e843c
+PASS L10-10 artifacts published to VPK_ARTIFACT_DIR — /home/ubuntu/transport/vpk-artifacts-v3
+VPK-10: 13 pass, 0 fail
+VPK-10 artifacts at /home/ubuntu/transport/vpk-artifacts-v3

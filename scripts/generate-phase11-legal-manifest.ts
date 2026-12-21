@@ -210,8 +210,8 @@ const documentRules: Record<string, DocumentRule> = {
     signatureRequirement: 'conditional', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'supplemental_insurance_activation'
   },
   'TP-LP-035': {
-    signingStage: 'internal_governance', deliveryStage: 'internal_governance_records', requiredStatus: 'internal_only', applicabilityRule: rule('internal_indiana_relocation_governance', 'Internal Indiana relocation governance checklist only; not a contractor signature document.', { contractorTypes: [], triggerEvent: 'indiana_relocation_review' }),
-    signatureRequirement: 'not_applicable', electronicSignatureEligibility: 'not_applicable_internal_only', executionBlockingEffect: 'indiana_relocation_activation'
+    signingStage: 'internal_governance', deliveryStage: 'internal_governance_records', requiredStatus: 'internal_only', applicabilityRule: rule('internal_indiana_relocation_governance', 'NOT USED — internal Indiana relocation governance checklist retained only as inactive controlled machinery because Illinois is permanent; not a contractor signature document.', { contractorTypes: [] }),
+    signatureRequirement: 'not_applicable', electronicSignatureEligibility: 'not_applicable_internal_only', executionBlockingEffect: 'none_not_used'
   },
   'TP-LP-036': {
     signingStage: 'program_selection_preliminary_approval', deliveryStage: 'pre_execution_delivery', requiredStatus: 'mandatory', applicabilityRule: rule('optional_services_disclosure_required', 'Optional-service pricing/cancellation disclosure must be presented before any optional service election; it does not require selecting optional services.'),
@@ -236,6 +236,38 @@ const documentRules: Record<string, DocumentRule> = {
   'TP-LP-041': {
     signingStage: 'binding_agreement_execution', deliveryStage: 'post_execution_delivery', requiredStatus: 'conditional', applicabilityRule: rule('equipment_financing_default_procedure_required', 'Applies when financed equipment terms require default, cure, repossession and disposition procedures.', { equipmentOwnershipStructures: equipmentFinanced }),
     signatureRequirement: 'required', electronicSignatureEligibility: 'restricted_pending_counsel', executionBlockingEffect: 'equipment_financing_execution_and_activation'
+  },
+  'TP-LP-042': {
+    signingStage: 'binding_agreement_execution', deliveryStage: 'post_execution_delivery', requiredStatus: 'conditional', applicabilityRule: rule('equipment_transaction_present', 'Applies when an equipment transaction is present and startup payment deferral may take effect through the written deferral confirmation signed by an independent equipment lessor or financing provider that has not signed the controlling agreement.', { equipmentOwnershipStructures: equipmentFinanced }),
+    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'financing_activation_equipment_delivery_and_activation'
+  },
+  'TP-LP-043': {
+    signingStage: 'binding_agreement_execution', deliveryStage: 'post_execution_delivery', requiredStatus: 'conditional', applicabilityRule: rule('maintenance_reserve_required', 'Applies when the approved transaction includes a maintenance reserve obligation.', { equipmentOwnershipStructures: equipmentFinanced }),
+    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'maintenance_reserve_deduction_authorization'
+  },
+  'TP-LP-044': {
+    signingStage: 'equipment_delivery_possession', deliveryStage: 'equipment_delivery_records', requiredStatus: 'conditional', applicabilityRule: rule('maintenance_reserve_required', 'Applies when program equipment in service under a maintenance reserve obligation undergoes the at-least-every-30-days preventive-maintenance compliance inspection.', { equipmentOwnershipStructures: equipmentFinanced, triggerEvent: 'periodic_pm_inspection' }),
+    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'maintenance_compliance_evidence'
+  },
+  'TP-LP-045': {
+    signingStage: 'internal_governance', deliveryStage: 'internal_governance_records', requiredStatus: 'internal_only', applicabilityRule: rule('internal_launch_control', 'Internal vendor-arrangement documentation only; not presented to contractors for signature.', { contractorTypes: [], triggerEvent: 'launch_review' }),
+    signatureRequirement: 'not_applicable', electronicSignatureEligibility: 'not_applicable_internal_only', executionBlockingEffect: 'production_launch_authorization'
+  },
+  'TP-LP-046': {
+    signingStage: 'equipment_delivery_possession', deliveryStage: 'equipment_delivery_records', requiredStatus: 'conditional', applicabilityRule: rule('trailer_program_or_interchange_selected', 'Applies when trailer possession transfers to the contractor under a rental/bundled trailer program or trailer interchange arrangement.', { programCodes: ['B_STANDARD', 'C_NEWER', 'D_INCLUSIVE'], triggerEvent: 'equipment_delivery' }),
+    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'trailer_assignment_and_activation'
+  },
+  'TP-LP-047': {
+    signingStage: 'internal_governance', deliveryStage: 'internal_governance_records', requiredStatus: 'internal_only', applicabilityRule: rule('internal_indiana_relocation_governance', 'NOT USED — internal Indiana relocation evidence artifacts retained only as inactive controlled machinery because Illinois is permanent; not a contractor signature document.', { contractorTypes: [] }),
+    signatureRequirement: 'not_applicable', electronicSignatureEligibility: 'not_applicable_internal_only', executionBlockingEffect: 'none_not_used'
+  },
+  'TP-LP-048': {
+    signingStage: 'precontract_disclosures_review', deliveryStage: 'pre_execution_delivery', requiredStatus: 'conditional', applicabilityRule: rule('related_party_disclosure_attachment_required', 'Applies when equipment financing terms require the completed related-party ownership/control/conflict matrix attached before execution.', { equipmentOwnershipStructures: equipmentFinanced }),
+    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'financing_approval_and_activation'
+  },
+  'TP-LP-049': {
+    signingStage: 'internal_governance', deliveryStage: 'internal_governance_records', requiredStatus: 'internal_only', applicabilityRule: rule('internal_control_inventory', 'Internal-only control inventory feeding the counsel independence-review matrix; never contractor-facing.', { contractorTypes: [], triggerEvent: 'launch_review' }),
+    signatureRequirement: 'not_applicable', electronicSignatureEligibility: 'not_applicable_internal_only', executionBlockingEffect: 'internal_policy_governance'
   }
 };
 
@@ -274,7 +306,7 @@ const missingWorkflowDocumentTypes = [
     lifecycleStage: 'application_initial_disclosures',
     status: 'missing_from_current_inventory',
     blockingEffect: 'personal_information_collection_and_screening_blocked_until_created_and_approved',
-    reason: 'No dedicated privacy/information-collection disclosure is present in the current 41-document inventory.'
+    reason: 'No dedicated privacy/information-collection disclosure is present in the current controlled inventory.'
   },
   {
     gapId: 'GAP-ECOMM-001',
@@ -364,7 +396,7 @@ function enrichmentFor(document: InventoryDocument) {
     electronicSignatureEligibility: base.electronicSignatureEligibility,
     electronicSignatureRestrictions: base.electronicSignatureEligibility === 'provisional_eligible_pending_counsel' ? [] : ['do not execute electronically until counsel/agency/provider eligibility is approved'],
     requiredSupportingDocumentation: supportingDocumentsFor(document),
-    applicableJurisdictions: document.document_id === 'TP-LP-035' ? ['Indiana'] : ['Illinois', 'Indiana pending effective-dated relocation analysis'],
+    applicableJurisdictions: ['TP-LP-035','TP-LP-047'].includes(document.document_id) ? ['Indiana — NOT USED; Illinois permanent'] : ['Illinois'],
     applicableLegalEntities: [...new Set(signatoriesFor(document.parties).map((signatory) => signatory.role))],
     earliestExecutionEvent: base.signingStage,
     legalDeadline: 'pending counsel-approved deadline matrix',

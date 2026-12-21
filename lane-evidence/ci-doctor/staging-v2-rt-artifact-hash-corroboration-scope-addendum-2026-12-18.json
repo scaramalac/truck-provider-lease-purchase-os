@@ -1,0 +1,21 @@
+{
+  "artifact": "staging-v2-rt-artifact-hash-corroboration-scope-addendum/v1",
+  "author": "ci-doctor",
+  "generatedAtUtc": "2026-12-18T08:00:09Z",
+  "canonAtPublication": "525968afc07b5d4e08d028799f24ffc7d51d64c4",
+  "correctsArtifact": "lane-evidence/ci-doctor/staging-v2-release-tester-machine-artifact-hash-corroboration-2026-12-18.md",
+  "correctingEvidence": "lane-evidence/ci-doctor/staging-v2-gatec-rt-crlf-input-mismatch-2026-12-18.md",
+  "scopeCorrection": "4c7f6b2a proves host artifact existence and top-level commit/tree pinning only; it does not prove canonical LF scanner/copy input bytes or exact-byte section-5 validity",
+  "reason": "subsequent comparison proved RT scanner hashes exactly match CRLF-mutated copies and 469/474 rows differ from Pluto canonical-LF report",
+  "permittedUses": [
+    "host artifact existence/hash evidence",
+    "Windows autocrlf hazard evidence",
+    "comparison input for exact-byte rerun"
+  ],
+  "prohibitedUse": "must not be relied on as exact-canonical-byte Gate-C section-5 validation evidence",
+  "nonAuthorizations": [
+    "not a composed-tree verdict",
+    "not landing authorization",
+    "no staging mutation"
+  ]
+}

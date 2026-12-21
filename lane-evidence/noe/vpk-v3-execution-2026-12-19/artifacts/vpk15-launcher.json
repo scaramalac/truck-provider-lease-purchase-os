@@ -1,0 +1,119 @@
+{
+ "artifactType": "server-launcher-attestation",
+ "schemaVersion": 1,
+ "syntheticDevelopmentEvidenceOnly": true,
+ "productionAuthorization": false,
+ "generatedAt": "2026-12-19T06:19:20.895Z",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "server": {
+  "pid": 22086,
+  "host": "127.0.0.1",
+  "port": 41100,
+  "baseUrl": "http://127.0.0.1:41100",
+  "spawnedAt": "2026-12-19T06:19:20.338Z",
+  "commandLine": "/home/ubuntu/.nvm/versions/node/v24.22.3/bin/node /home/ubuntu/transport/repo/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 41100",
+  "readinessStatusAtLaunch": 500,
+  "buildId": "HYgEZMNvpKIGVwBMIlao8",
+  "serverLogPath": "server.log"
+ },
+ "spawnEnvironmentEvidence": {
+  "constructionMethod": "key-by-key explicit construction in launcher — never inherited wholesale",
+  "controlledKeysPresentInParentEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledKeysPresentInSpawnEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledAbsenceByConstruction": true,
+  "operatorSetEnvKeys": [
+   "APP_ENV",
+   "AUTH_SECRET",
+   "DATABASE_URL",
+   "DATABASE_URL_ANONYMOUS",
+   "DATABASE_URL_CONTRACTOR",
+   "DATABASE_URL_MANAGEMENT"
+  ],
+  "operatorSetEnvValuesRedacted": true,
+  "nonSecretOperationalParameters": {
+   "APP_ENV": "production",
+   "allowlistRationale": "APP_ENV only — certification-relevant operational mode, not a credential; no other operator values recorded"
+  },
+  "note": "controlled credential absence is construction-direct evidence for THIS server process — the launcher is its parent and built its environment"
+ },
+ "negativeStartupProbes": {
+  "executedAt": "2026-12-19T06:19:20.336Z",
+  "executor": "scripts/check-request-server-env.ts via node tsx (pin-tree product probe)",
+  "exitCode": 0,
+  "probes": [
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false,
+    "exitedBeforeProbeStop": false
+   },
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false,
+    "exitedBeforeProbeStop": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false,
+    "exitedBeforeProbeStop": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false,
+    "exitedBeforeProbeStop": false
+   }
+  ],
+  "outputTail": "{\n  \"ok\": true,\n  \"probes\": [\n    {\n      \"key\": \"DATABASE_URL_SYSTEM\",\n      \"valueKind\": \"nonempty\",\n      \"sawGuardEvidence\": true,\n      \"sawReadiness\": false,\n      \"leakedSecret\": false,\n      \"exitedBeforeProbeStop\": false\n    },\n    {\n      \"key\": \"DATABASE_URL_SYSTEM\",\n      \"valueKind\": \"empty\",\n      \"sawGuardEvidence\": true,\n      \"sawReadiness\": false,\n      \"leakedSecret\": false,\n      \"exitedBeforeProbeStop\": false\n    },\n    {\n      \"key\": \"MIGRATION_DATABASE_URL\",\n      \"valueKind\": \"nonempty\",\n      \"sawGuardEvidence\": true,\n      \"sawReadiness\": false,\n      \"leakedSecret\": false,\n      \"exitedBeforeProbeStop\": false\n    },\n    {\n      \"key\": \"MIGRATION_DATABASE_URL\",\n      \"valueKind\": \"empty\",\n      \"sawGuardEvidence\": true,\n      \"sawReadiness\": false,\n      \"leakedSecret\": false,\n      \"exitedBeforeProbeStop\": false\n    }\n  ]\n}\n",
+  "allPassed": true
+ },
+ "dotenvLoadableAbsenceVerified": {
+  "checkedSet": [
+   ".env",
+   ".env.local",
+   ".env.production",
+   ".env.production.local",
+   ".env.development",
+   ".env.development.local",
+   ".env.test",
+   ".env.test.local"
+  ],
+  "preconditionMeasurement": {
+   "measuredAt": "2026-12-19T06:19:09.974Z",
+   "residueFound": [],
+   "residueEvidence": {}
+  },
+  "immediatePreSpawnMeasurement": {
+   "measuredAt": "2026-12-19T06:19:20.336Z",
+   "residueFound": [],
+   "residueEvidence": {}
+  },
+  "absentAtImmediatePreSpawnMeasurement": true,
+  "semantics": "absence measured at the recorded pre-spawn timestamp — never an at-spawn or at-startup claim. the residual window between measurement and execve is inherent to pre-measurement; the benign-accident class (pre-existing residue) is fully closed because residue cannot appear within that window without operator action",
+  "mechanism": "Next production startup statically dotenv-loads the project root after spawn — absence of the exact loadable set closes the framework-level reintroduction path that spawn-env construction alone cannot cover (WIT-F3)"
+ },
+ "toolProvenance": {
+  "git": {
+   "path": "/usr/bin/git",
+   "sha256": "d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"
+  },
+  "node": "/home/ubuntu/.nvm/versions/node/v24.22.3/bin/node",
+  "nodeVersion": "v24.22.3"
+ }
+}

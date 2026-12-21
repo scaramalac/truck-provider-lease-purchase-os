@@ -1,0 +1,23 @@
+{
+  "claim_verified": true,
+  "base_commit": "929258872e5490c130c2ad678c12f5427cefd10a",
+  "operations": "op0 byte restore + patches 1-13 in manifest order; op14 excluded",
+  "method": "real git worktree at locked base; binary-safe object restore; hash-verified patch files; git apply in order; git add -A; git write-tree",
+  "gatec": {
+    "byte_count": 4558301,
+    "sha256": "dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5"
+  },
+  "all_13_patch_sha256_matched_manifest": true,
+  "tree": "46765b20378cf3fcbaf4fb3ab54df736eaf2ca1b",
+  "cached_changed_file_count": 64,
+  "git_diff_cached_check_exit": 0,
+  "focused_suite": {
+    "command": "npx vitest run tests/unit/nonproduction-fixture-db.test.ts tests/unit/gate-c-parameter-matrix.test.ts tests/unit/rc-g24-uat-rollup.test.ts tests/unit/gate-c-scan-validation.test.ts",
+    "exit": 0,
+    "test_files_passed": 4,
+    "tests_passed": 102,
+    "tests_total": 102,
+    "scope_limit": "scratch recomposition evidence only; not official Release Tester output and not exact staged-commit validation"
+  },
+  "no_staging_branch_write": true
+}

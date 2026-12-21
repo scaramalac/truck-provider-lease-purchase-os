@@ -1,0 +1,75 @@
+{
+  "schema": "ci-doctor/evidence-artifact-cigate-gzip-compaction/v1",
+  "generatedAtUtc": "2026-12-18T15:37:00Z",
+  "lane": "ci-doctor",
+  "canonAtPublication": "a6210fa3334b07c3220aee8c17044399e5fe6aef",
+  "status": "exact-patch-candidate-unlanded-cto-governance-decision-input",
+  "patch": {
+    "path": "lane-evidence/ci-doctor/evidence-artifact-cigate-gzip-compaction-v1.patch",
+    "sha256": "23e076435475bb567cd3fafbadef0c5cdef1cb34d7df13fd2d4a104f4c30d674",
+    "byteLength": 167886,
+    "crCount": 0,
+    "nulCount": 0,
+    "lfCount": 2516,
+    "format": "git binary patch with full object IDs"
+  },
+  "transformation": {
+    "removed": {
+      "path": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+      "byteLength": 570849,
+      "sha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+      "gitBlobSha1": "5405097a9f196936fdc5ef1429ee633db0c8e585"
+    },
+    "addedCompressed": {
+      "path": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json.gz",
+      "byteLength": 55569,
+      "sha256": "4b4e6b122c0a5f9a8d31900ca2adbbdeb30e6a4cc09ae8f6d7c2ab0c1a7f338b",
+      "postimageGitBlobSha1": "bbe7a01640b99b1e91a31acc830e5532ea62d7a0"
+    },
+    "addedProvenance": {
+      "path": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.compaction-provenance.json",
+      "byteLength": 2373,
+      "sha256": "fa7310ae3efec2d410112bf68d4ceb1f1ee883f1e2232fc5f1920383a2494b86",
+      "postimageGitBlobSha1": "e217c4854d81ab36da9a83615402dc6afa576197"
+    }
+  },
+  "validation": {
+    "primaryBase": "8610d963360ed9dc881265f748ffaa50d54a3eb7",
+    "probeCommit": "f8015ea3b7608082a59831294698aac3cb2fb7dd",
+    "applyPass": true,
+    "reverseApplyCheckPass": true,
+    "roundtripByteExact": true,
+    "roundtripMatchesRollupBindings": true,
+    "historyObjectByteExact": true,
+    "scanner": {
+      "exitCode": 0,
+      "elapsedMs": 411075,
+      "oversizeArtifactsInspected": 81,
+      "trackedFilesEnumerated": 4657,
+      "stderrBytes": 0
+    },
+    "earlierScannerAt74e43700": {
+      "exitCode": 0,
+      "elapsedMs": 310158,
+      "oversizeArtifactsInspected": 81,
+      "trackedFilesEnumerated": 4653,
+      "stderrBytes": 0
+    },
+    "transcript": "lane-evidence/ci-doctor/evidence-artifact-cigate-gzip-compaction-validation-2026-12-18.txt"
+  },
+  "governance": {
+    "policyAlignedAlternativeToExactObjectException": true,
+    "exactObjectExceptionPatchSha256": "a3933ec1dfb42dc5db6bfed97cfda9521630a56a6acc6e465033146a66ade8d2",
+    "mutuallyExclusiveWithExactObjectException": true,
+    "cohesionCost": "historical rollup still references the uncompressed member; current-tree direct resolution requires reconstruction from gzip or git history",
+    "recommendation": "prefer compaction if no-post-policy-exception doctrine is controlling; choose exception only if current-tree package cohesion is controlling"
+  },
+  "boundaries": {
+    "evidenceStorageShapeOnly": true,
+    "doesNotAlterRun1FailVerdict": true,
+    "doesNotCertifyRun2": true,
+    "doesNotAuthorizeExecution": true,
+    "doesNotResolveSchemaV3Adoption": true,
+    "schemaV3GenerationTimeCritical": true
+  }
+}

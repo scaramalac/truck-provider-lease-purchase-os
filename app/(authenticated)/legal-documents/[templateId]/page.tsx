@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireManagementContext } from '@/lib/auth/guard';
+import { getSessionTokenHash } from '@/lib/auth/session';
+import { identityFullNameMap, listIdentityUserProjection } from '@/lib/auth/identity-projection';
 import { withDbContext } from '@/lib/db';
 import { Card, DataTable, Pill, inputClass, buttonClass, MetricCard, PageHeader, secondaryButtonClass } from '@/components/ui/primitives';
 import { FileCheck2, FileWarning, FolderGit2, GitCompareArrows } from 'lucide-react';
@@ -13,6 +15,7 @@ export default async function LegalDocumentDetailPage({ params, searchParams }: 
   const { templateId } = await params;
   const query = await searchParams;
   const context = await requireManagementContext('documents.read');
+  const sessionTokenHash = await getSessionTokenHash();
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const template = await db.query(
       `select t.id,t.document_identifier,t.slug,t.title,t.category,t.purpose,t.execution_scope,t.parties,t.status,t.source_hash,
@@ -34,10 +37,25 @@ export default async function LegalDocumentDetailPage({ params, searchParams }: 
       `select t.document_identifier,t.title,t.id template_id from legal_document_dependencies d join legal_document_templates t on t.id=d.template_id and t.organization_id=d.organization_id where d.organization_id=$1 and d.depends_on_template_id=$2 order by t.document_identifier`,
       [context.organizationId, templateId]
     );
-    const approvals = await db.query(
-      `select a.id,a.approval_type,a.status,a.decision_text,a.decided_at,u.full_name from legal_document_approvals a left join users u on u.id=a.approver_user_id where a.organization_id=$1 and a.template_id=$2 order by a.created_at desc`,
+    const approvalRows = await db.query<{ id: string; approval_type: string; status: string; decision_text: string; decided_at: Date | null; approver_user_id: string | null }>(
+      `select a.id,a.approval_type,a.status,a.decision_text,a.decided_at,a.approver_user_id from legal_document_approvals a where a.organization_id=$1 and a.template_id=$2 order by a.created_at desc`,
       [context.organizationId, templateId]
     );
+    const approvalActorIds = [...new Set(approvalRows.rows.map((row) => row.approver_user_id).filter((id): id is string => Boolean(id)))];
+    const approvalActors = await listIdentityUserProjection(db, {
+      sessionTokenHash,
+      organizationId: context.organizationId,
+      userIds: approvalActorIds,
+      activeMembersOnly: false,
+      activeUsersOnly: false
+    });
+    const approvalActorNames = identityFullNameMap(approvalActors);
+    const approvals = {
+      rows: approvalRows.rows.map(({ approver_user_id: approverUserId, ...row }) => ({
+        ...row,
+        full_name: approverUserId ? approvalActorNames.get(approverUserId) ?? null : null
+      }))
+    };
     const decisions = await db.query(
       `select decision_identifier,description,category,status,execution_blocking,responsible_approver,required_evidence from management_decisions where organization_id=$1 and document_identifier=$2 order by decision_identifier limit 100`,
       [context.organizationId, template.rows[0].document_identifier]

@@ -1,0 +1,467 @@
+# Hybrid Operating Model Domain Dimension Contract
+
+**Status:** G1 design contract, v0.1 — architecture review draft.
+**Date:** 2026-12-17 UTC
+**Lane:** software-factory / domain architecture
+**Binding posture:** design-only. This document authorizes no schema migration, production activation, contract execution, payroll or settlement posting, money movement, worker classification, employment decision, or live external adapter write.
+
+## 0. Purpose and source posture
+
+HaulStrata V5 requires one canonical domain model that can represent a mixed carrier population without collapsing legally and financially distinct facts into a single “contractor type.” This contract defines the canonical dimensions, logical entities, invariants, source-authority rules, and engine-facing interfaces for:
+
+- lease-purchase (LP) arrangements;
+- managed owner-operator arrangements;
+- company-fleet arrangements;
+- W-2 worker engagements;
+- observed-1099 worker engagements, including high-risk company-truck observed-1099 arrangements.
+
+The V5/V4 source documents are confidential host-local planning material and are not reproduced here. This document uses only the architecture-level consequences needed for implementation. Fixture values remain host-local and are referenced by fixture identifiers only.
+
+Current repository constraints incorporated by reference:
+
+- `docs/ARCHITECTURE.md` — existing modular monolith, tenant/RLS, audit, ledger, settlement, escrow, integration boundaries;
+- `docs/SETTLEMENT_ESCROW.md` — restricted LP settlement/escrow accounting controls;
+- `docs/LIFECYCLE_MODULES.md` — contractor, equipment, ownership, and portal lifecycle boundaries;
+- `docs/future-strata-core-readiness-register.md` — separation doctrine and no-premature-abstraction rule;
+- `lane-evidence/compliance/contract-generation-remediation-spec-2026-12-16.md` — C-1/C-2/C-2A/H-0 contract-generation canon;
+- `lane-evidence/avatar/portal-surface-verification-and-g1-inventory.md` — portal coupling inventory.
+
+## 1. Canonical interpretation
+
+### 1.1 Operating model is not worker classification
+
+The three operating-model families are:
+
+1. `lease_purchase` — the preserved internal LP program family;
+2. `managed_owner_operator` — owner-operator businesses managed under documented carrier/equipment arrangements;
+3. `company_fleet` — carrier-controlled fleet work using employee payroll or another observed engagement arrangement. This is the machine value for the V5 “carrier fleet” concept; the user-facing label may remain “company fleet.”
+
+`w2`, `observed_1099`, and `unknown` are **observed worker-relationship evidence states**, not operating models and not legal classification conclusions. They cut across the operating models. For example:
+
+- an LP contractor business may use its own employee driver;
+- a managed owner-operator may personally drive or engage additional drivers;
+- a company-fleet worker may be observed as W-2;
+- a company-truck worker may be observed as 1099, which is analytically visible but high-risk and blocked for new activation pending qualified review.
+
+### 1.2 Dimensions are independent
+
+The following dimensions must be stored and resolved independently. No dimension may be inferred solely from another:
+
+| Dimension | Canonical meaning |
+|---|---|
+| Operating model | LP, managed owner-operator, or company-fleet business arrangement family |
+| Worker relationship evidence | observed W-2, observed 1099, unknown, or not applicable at the worker-engagement level |
+| Classification review | separate qualified-review status, scope, artifact, and expiry |
+| Compensation method | percent of defined gross, CPM, hourly, salary, fixed load, hybrid, unknown, or not applicable |
+| Compensation/pay channel | contractor settlement, payroll, other external channel, mixed/unresolved, or not applicable |
+| Asset ownership/control | title owner, possession/control party, lessee, lienholder, lessor, and effective assignment |
+| Operating authority | carrier authority, contractor authority, third-party authority, unknown, or not applicable |
+| Payer/employing or contracting entity | legal entity actually paying or engaging the worker/business |
+| Jurisdiction | work jurisdiction and governing-law jurisdiction as separate facts |
+| Time | effective/valid time, source event time, ingestion/observation time, correction lineage |
+
+A tax form is evidence of what was observed or reported. It is never proof of legal classification. Compensation percentage is a pay-method fact, not a worker-status fact. Asset ownership is an equipment fact, not a worker-status fact.
+
+## 2. Non-negotiable canon
+
+1. **Preserve LP exactly.** Existing legacy LP percentage-program configurations, signed terms, settlement/escrow/title controls, and historical fixture behavior are not rewritten by this contract.
+2. **No global 1099 default.** Existing LP rows must not be blanket-backfilled as observed-1099 or classified contractor arrangements without row-level evidence.
+3. **W-2 percentage pay is wages.** It must never be calculated, posted, labeled, or deducted through contractor settlement machinery.
+4. **Observed 1099 is not authorization.** Company-truck observed-1099 arrangements may be imported/analyzed with explicit warning, but new activation is blocked pending qualified review.
+5. **No automated classification or employment decision.** Classification review is a separate evidence artifact with scope, reviewer authority, date, and expiry.
+6. **Managed owner-operator commercial terms remain configurable proposals** until separately approved. Design must not hard-code unapproved term rates as approved canon.
+7. **No finance-engine fork.** Existing finance/settlement/escrow internals remain the authoritative restricted LP implementation. Hybrid analytics and payroll/labor-cost reconciliation use interfaces around them, never parallel ledger/posting engines.
+8. **Historical reporting remains stable.** Effective-dated corrections create lineage; they do not rewrite signed or posted history.
+9. **Missing data is unknown, not zero.** Financial completeness must fail closed when material compensation, payroll, settlement, fuel, or cost coverage is absent.
+10. **Cross-tenant identity is never shared.** Identical external IDs in different tenants remain separate canonical records.
+
+## 3. Canonical logical entities
+
+These are logical contracts, not a mandate to rewrite existing tables. Physical implementation may adapt existing `contractors`, `performance_drivers`, `equipment_units`, `legal_entities`, and integration mapping tables where doing so preserves tenant-aware foreign keys and audit/RLS controls.
+
+Shared reference shapes used below:
+
+```ts
+interface SourceObjectRef {
+  sourceSystem: string;
+  sourceObjectType: string;
+  sourceObjectId: string;
+  sourceRevision: string;
+  payloadHash: string | null;
+  sourceEventAt: string | null;
+  ingestedAt: string;
+}
+
+interface VersionedTermsRef {
+  termsArtifactId: string;
+  termsVersion: string;
+  termsHash: string;
+  approvalStatus: string;
+}
+
+interface JurisdictionRef {
+  workJurisdiction: string | null;
+  governingLawJurisdiction: string | null;
+  evidenceRefs: SourceObjectRef[];
+}
+```
+
+### 3.1 Canonical object identity and precision
+
+Internal canonical IDs are tenant-scoped opaque IDs. External provider IDs remain source metadata, never primary identity. At minimum the data fabric must distinguish tenant, legal entity, party, worker engagement, operating arrangement, asset arrangement, equipment unit, load, trip, settlement/payroll record, payment/collection, source batch, source row, and correction lineage. A source-key map is required for every externally sourced object: `(organization_id, source_system, source_object_type, external_object_id, source_revision)`. Replay of the same key updates/reconciles the same canonical object; it never creates duplicate economic effects.
+
+Money uses integer minor units plus explicit currency. Rates, mileage, hours, and quantities carry explicit units and precision. Monetary calculation interfaces use integer cents or exact rational arithmetic with documented rounding at defined boundaries; binary floating-point money is non-canonical.
+
+### 3.2 Party
+
+A `Party` is any person, business, legal entity, or external organization participating in a dimensioned arrangement.
+
+```ts
+type PartyType =
+  | 'carrier_legal_entity'
+  | 'equipment_owner_legal_entity'
+  | 'contractor_business'
+  | 'worker_person'
+  | 'external_provider'
+  | 'unknown_or_unresolved';
+
+interface PartyRef {
+  partyId: string;
+  organizationId: string;
+  partyType: PartyType;
+  displayName: string;
+  sourceIdentity?: SourceObjectRef;
+}
+```
+
+Existing rows may be adapted as follows: `legal_entities` for carrier/equipment-owner entities, `contractors` for contractor businesses, `performance_drivers` for human drivers where appropriate, and integration source rows for external parties. Adaptation must not treat a contractor business and a human driver as interchangeable.
+
+### 3.3 Operating arrangement
+
+An `OperatingArrangement` is the effective-dated business arrangement between the carrier and the subject party that performs or supplies transportation capacity. It is the primary carrier-facing hybrid-model object.
+
+```ts
+type OperatingModel =
+  | 'lease_purchase'
+  | 'managed_owner_operator'
+  | 'company_fleet';
+
+type ArrangementStatus =
+  | 'draft'
+  | 'synthetic_active'
+  | 'observed_external'
+  | 'suspended'
+  | 'terminated'
+  | 'blocked_pending_review';
+
+type CompensationChannel =
+  | 'contractor_settlement'
+  | 'payroll'
+  | 'external_or_other'
+  | 'mixed_unresolved'
+  | 'not_applicable'
+  | 'unknown';
+
+interface OperatingArrangement {
+  arrangementId: string;
+  organizationId: string;
+  carrierLegalEntityId: string;
+  subjectPartyId: string;
+  operatingModel: OperatingModel;
+  status: ArrangementStatus;
+  compensationChannel: CompensationChannel;
+  operatingAuthorityPartyId: string | null;
+  payerLegalEntityId: string | null;
+  effectiveFrom: string;
+  effectiveTo: string | null;
+  sourceRefs: SourceObjectRef[];
+  reviewArtifactIds: string[];
+}
+```
+
+Rules:
+
+- LP arrangements require a contractor-business subject and a versioned LP program enrollment.
+- Managed owner-operator arrangements require documented equipment/carrier arrangement evidence before activation.
+- Company-fleet arrangements may cover W-2 payroll workers and observed external engagements, but company-truck observed-1099 remains blocked for new activation.
+- `compensationChannel='payroll'` is forbidden for contractor settlement postings; `compensationChannel='contractor_settlement'` is forbidden for W-2 wage payment.
+
+### 3.4 Worker engagement
+
+A `WorkerEngagement` is the effective-dated relationship between a human worker and the party engaging that worker. It is distinct from the carrier’s arrangement with a contractor business.
+
+```ts
+type ObservedWorkerRelationship =
+  | 'w2'
+  | 'observed_1099'
+  | 'unknown'
+  | 'not_applicable';
+
+type ClassificationReviewStatus =
+  | 'unreviewed'
+  | 'pending_review'
+  | 'approved_within_scope'
+  | 'rejected'
+  | 'expired'
+  | 'not_applicable';
+
+type CompensationMethod =
+  | 'percent_defined_gross'
+  | 'cpm'
+  | 'hourly'
+  | 'salary'
+  | 'fixed_load'
+  | 'hybrid'
+  | 'unknown'
+  | 'not_applicable';
+
+interface WorkerEngagement {
+  workerEngagementId: string;
+  organizationId: string;
+  workerPartyId: string;
+  engagingPartyId: string;
+  relatedOperatingArrangementId: string | null;
+  observedRelationship: ObservedWorkerRelationship;
+  classificationReview: {
+    status: ClassificationReviewStatus;
+    reviewArtifactId: string | null;
+    scope: string | null;
+    reviewedAt: string | null;
+    validThrough: string | null;
+  };
+  compensationMethod: CompensationMethod;
+  compensationVersionRef: VersionedTermsRef | null;
+  payerLegalEntityId: string | null;
+  workJurisdiction: JurisdictionRef | null;
+  effectiveFrom: string;
+  effectiveTo: string | null;
+  sourceRefs: SourceObjectRef[];
+}
+```
+
+Rules:
+
+- A contractor’s employee driver is not a carrier employee merely because the driver operates in the carrier’s network.
+- W-2 percent pay remains wage compensation even when calculated from load revenue.
+- `observed_1099` requires explicit high-risk review treatment when the worker uses carrier-controlled equipment or lacks independent business evidence.
+- `unknown` blocks activation and material financial completeness; it does not block read-only analytical ingestion when labeled incomplete.
+
+### 3.5 Asset arrangement
+
+An `AssetArrangement` is the effective-dated equipment ownership/control/use arrangement. It is independent of worker status.
+
+```ts
+type EquipmentUseModel =
+  | 'carrier_lp_equipment'
+  | 'owner_operator_owned_or_leased'
+  | 'company_fleet_equipment'
+  | 'third_party_or_other'
+  | 'unknown';
+
+interface AssetArrangement {
+  assetArrangementId: string;
+  organizationId: string;
+  equipmentUnitId: string;
+  equipmentUseModel: EquipmentUseModel;
+  titleOwnerPartyId: string | null;
+  possessionControlPartyId: string | null;
+  lesseePartyId: string | null;
+  lessorPartyId: string | null;
+  lienholderPartyId: string | null;
+  relatedOperatingArrangementId: string | null;
+  operatingAuthorityPartyId: string | null;
+  effectiveFrom: string;
+  effectiveTo: string | null;
+  sourceRefs: SourceObjectRef[];
+}
+```
+
+Rules:
+
+- Title owner, possession/control party, lessee, lienholder, and lessor are separate facts.
+- Equipment ownership never determines worker classification.
+- Existing overlap protection for equipment assignments must be preserved. New arrangement overlaps are allowed only when they represent distinct, explicitly labeled layers; ambiguous overlapping control is unresolved.
+
+### 3.6 Program enrollment
+
+A `ProgramEnrollment` connects an operating arrangement to versioned commercial/program terms.
+
+```ts
+type ProgramFamily =
+  | 'legacy_lp_program'
+  | 'managed_owner_operator_terms'
+  | 'company_fleet_pay_plan'
+  | 'observed_only_unapproved';
+
+interface ProgramEnrollment {
+  programEnrollmentId: string;
+  organizationId: string;
+  operatingArrangementId: string;
+  programFamily: ProgramFamily;
+  legacyProgramKey?: 'A_OWNER' | 'B_STANDARD' | 'C_NEWER' | 'D_INCLUSIVE';
+  termsVersionRef: VersionedTermsRef;
+  approvalStatus: 'draft' | 'approved_for_synthetic_modeling' | 'approved_within_scope' | 'blocked_pending_review' | 'rejected';
+  effectiveFrom: string;
+  effectiveTo: string | null;
+}
+```
+
+Rules:
+
+- Existing LP `program_options` remain the authority for legacy LP program keys. No new global enum replaces them.
+- Managed owner-operator term percentages are configurable proposed terms only; approval status must not imply commercial authorization.
+- A company-fleet pay plan is employment/payroll documentation when the worker is W-2, not a contractor settlement program.
+
+### 3.7 Dimension snapshot
+
+Consumers never reconstruct hybrid-model facts ad hoc. They resolve an immutable or reproducibly derivable dimension snapshot at a valid time.
+
+```ts
+interface DimensionSnapshot {
+  dimensionSnapshotId: string;
+  organizationId: string;
+  validAt: string;
+  observedAt: string;
+  operatingArrangement: OperatingArrangement | null;
+  workerEngagement: WorkerEngagement | null;
+  assetArrangement: AssetArrangement | null;
+  programEnrollment: ProgramEnrollment | null;
+  completeness: 'complete' | 'materially_incomplete' | 'conflicted' | 'blocked';
+  unresolvedDimensions: string[];
+  conflictReasons: string[];
+  sourceLineage: SourceObjectRef[];
+}
+```
+
+Every financial, analytics, opportunity, control, outcome, or AI consumer must either receive a `complete` snapshot or carry forward the explicit incomplete/conflicted/blocked state. Consumers must not silently default missing dimensions.
+
+## 4. Time, correction, and identity contract
+
+1. **Valid time** answers “when was this arrangement true operationally?”
+2. **Observation/ingestion time** answers “when did HaulStrata learn this?”
+3. **Source event time** answers “when did the source system record or emit the event?”
+4. Corrections create new source revisions and derived snapshot lineage; they never mutate the prior observation.
+5. A late correction may change current understanding while preserving historical reports as originally observed. Restatement, when authorized, is a separate versioned projection.
+6. Duplicate imports must deduplicate by tenant/source/entity/external ID/revision/payload hash and must not duplicate income, cost, or outcome value.
+7. Ambiguous VIN, driver, worker, contractor, payer, or legal-entity mappings remain unresolved. They must not be joined by name similarity alone.
+
+## 5. Source-authority matrix
+
+| Dimension/fact | Authoritative source class | HaulStrata role | Prohibited derivation |
+|---|---|---|---|
+| Legal worker classification | Qualified review artifact scoped to facts/jurisdiction | Store status, scope, evidence reference, expiry | Inferring from tax form, compensation, asset ownership, or software default |
+| Observed W-2/1099 evidence | Payroll/tax/contract/source documents | Import as observed evidence with source lineage | Treating observed evidence as legal approval |
+| Compensation method and version | Executed agreement, pay plan, payroll record, or approved terms version | Resolve effective version at valid time | Inferring from amount shape or current UI selection |
+| Payer/employing entity | Payroll register, settlement/payment source, contract, legal-entity registry | Store legal-entity reference and evidence | Assuming carrier is employer because carrier dispatches freight |
+| Asset title/lien/lease facts | Title, lease, finance, UCC, equipment documents | Store independent party refs and effective dates | Treating possession/control as ownership |
+| Operating authority | Authority/credentials evidence and contract scope | Record which party authority applies | Assuming carrier authority for every arrangement |
+| Program terms | Immutable business configuration and signed historical terms | Resolve exact version | Replacing historical terms with current defaults |
+| Work jurisdiction | Dispatch/time/payroll/source evidence by work period | Store period-scoped jurisdiction facts | Using worker domicile or carrier domicile alone |
+| Optional services/elections | Exact affirmative signed election/version/hash lineage required by contract canon | Consume consent-bound evidence | Management checkbox/default/pre-marked election |
+| Financial truth | Source TMS/accounting/payroll/settlement/GL evidence, reconciled | Reconcile, classify missing/conflict, calculate bounded analytics | Filling missing costs with zero or treating AR collection as new revenue |
+
+## 6. Arrangement decision table
+
+| Arrangement shape | Required canonical treatment | Activation posture |
+|---|---|---|
+| Legacy LP contractor business | `operatingModel=lease_purchase`; LP program enrollment; contractor settlement channel where lawful under signed terms; worker engagements resolved separately | Existing restricted synthetic/internal controls only; production remains gated |
+| Managed owner-operator who personally drives | `operatingModel=managed_owner_operator`; business arrangement with owner-operator party; worker engagement may exist between the person and the owner-operator business or be documented according to facts | Design/analytics only until terms and legal review are approved |
+| Managed owner-operator with employee driver | Carrier arrangement remains with owner-operator business; driver engagement belongs to the contractor business unless evidence establishes otherwise | No carrier employment inference |
+| Company-fleet W-2 driver | `observedRelationship=w2`; payroll channel; compensation method may be percent/CPM/hourly/salary/hybrid; asset arrangement is company fleet | No contractor settlement or LP deduction treatment |
+| Company-truck observed-1099 driver | `observedRelationship=observed_1099`; company-fleet/high-risk flag; classification review pending/unresolved | Read-only analysis allowed; new activation blocked pending qualified review |
+| Unknown worker engagement | `observedRelationship=unknown`; completeness materially incomplete | Activation and definitive margin blocked |
+
+## 7. Engine-facing interface contracts
+
+### 7.1 Canonical domain service catalog
+
+G1 exposes a small catalog of governed domain services. These are interface boundaries inside the modular monolith, not new deployable services and not a duplicate automation runtime.
+
+| Logical service | Canonical responsibility | G1 write posture |
+|---|---|---|
+| `PartyDirectory` | Resolve tenant-scoped party identity and existing-row/external-source links without merging ambiguous identities | Governed import/mapping only |
+| `OperatingArrangementRegistry` | Resolve effective-dated LP/managed-OO/company-fleet arrangements and status | Governed import/mapping only |
+| `WorkerEngagementRegister` | Resolve worker/engaging-party observed relationship, compensation method/version, payer, jurisdiction, and review linkage | Governed import/mapping only |
+| `AssetArrangementRegistry` | Resolve effective-dated equipment ownership/control/lease/lien/authority facts | Governed import/mapping only |
+| `ProgramTermsCatalog` | Resolve exact versioned program/pay terms, including legacy LP program references and approval state | Existing configuration/version workflows |
+| `ClassificationReviewRegister` | Return current classification-review artifact status, scope, expiry, and evidence without deciding classification | Qualified-review artifact registration only |
+| `DimensionSnapshotResolver` | Compose arrangement, engagement, asset, program, completeness, conflict, and lineage into one reproducible snapshot | Read-only derivation/projection |
+| `SourceAuthorityRegistry` | Declare which source class is authoritative for each fact and reject prohibited derivations | Versioned architecture/configuration |
+
+Consumers use these services rather than querying arrangement tables ad hoc. Write-side automation, if ever approved, must use the separate V5 execution/approval runtime and cannot bypass these contracts.
+
+### 7.2 Connect/Data Fabric
+
+Inputs must emit dimensioned source envelopes with tenant, source, external ID, revision, payload hash, valid/source/observed times, entity kind, and unresolved identity state. Payroll, TMS, settlement, accounting, fuel, ELD, and maintenance adapters map into the same envelope contract even when their physical imports differ.
+
+### 7.3 Truth/Financial Intelligence
+
+Financial resolution requires a dimension snapshot at transaction valid time. The resolver returns one of `complete`, `materially_incomplete`, `conflicted`, or `blocked`; it never fabricates a default. W-2 labor cost uses payroll/wage interfaces. LP settlement uses the existing restricted settlement engine. Managed owner-operator economics use versioned approved terms. These paths reconcile analytically without posting through each other.
+
+### 7.4 Opportunity/Portfolio
+
+Opportunities segment and deduplicate by dimension snapshot. Overlap keys must include stable benefit/opportunity IDs, not just worker or equipment IDs, because the same dollar can be visible through multiple arrangements.
+
+### 7.5 Control/Risk
+
+Control decisions must evaluate classification review, activation blocking, source freshness, tenant authority, and high-risk observed-1099 state before recommendations. L4 automation never overrides these gates.
+
+### 7.6 Outcome/Value Ledger
+
+Baseline and outcome comparisons must either compare like-for-like dimension snapshots or disclose mix/structure change as a separate explanatory factor. Modeled, observed, attributable, and realized values remain distinct.
+
+### 7.7 Decision/AI
+
+AI and dashboards must label operating model, observed worker relationship, review status, compensation method, asset arrangement, payer, jurisdiction, and data completeness separately. AI may summarize unresolved states but may not propose classification, employment, payroll, settlement, or legal activation decisions as autonomous actions.
+
+## 8. Compatibility and gap assessment
+
+Current-state facts that this contract must accommodate without rewrite:
+
+1. `contractors` currently anchors the LP contractor-business lifecycle and portal identity.
+2. `performance_drivers` represents human drivers, but its current `driver_type` vocabulary mixes role, asset arrangement, and program participation; it is not a classification field.
+3. `program_options` represents the legacy LP program configurations and must remain authoritative for those programs.
+4. `contract_instances.transaction_type` and the legal manifest currently serve the LP document family. `lib/legal-workflow/fact-derivation.ts` currently starts from an independent-contractor population assumption; hybrid integration must replace that assumption only through the compliance-controlled remediation path, not by weakening C-1/C-2/C-2A/H-0.
+5. `settlement_statements` and `settlement_lines` are contractor-settlement artifacts. They must not become W-2 payroll records.
+6. `equipment_units` and `equipment_assignments` already preserve equipment identity and assignment history, but title owner, possession/control, lessee, lienholder, lessor, and authority require independent dimension treatment.
+7. Integration import rows already carry tenant/source/revision/hash identity and can be extended to payroll/accounting source classes without creating a second data fabric.
+8. Portal economics are currently LP/OO-coupled; hybrid presentation must branch explicitly by dimension snapshot rather than overloading LP labels.
+
+## 9. Validation contract
+
+The G1 implementation is not acceptable unless all of the following are true:
+
+1. Legacy LP fixtures and scenario outputs remain unchanged on old inputs.
+2. W-2 percentage, CPM, hourly, salary, fixed, and hybrid pay are represented as wage/payroll facts and never as contractor settlement facts.
+3. Managed owner-operator calculations use approved versioned terms and distinguish carrier retention, service cost, pass-throughs, contractor residual, and missing-cost incompleteness.
+4. Company-truck observed-1099 imports are visible as high-risk analytical rows and are blocked from activation.
+5. A contractor’s employee driver is not classified as a carrier employee by default.
+6. An effective-dated arrangement change affects only transactions in the new valid period unless an authorized correction/restatement lineage says otherwise.
+7. Duplicate source replay does not duplicate canonical facts or financial outcomes.
+8. Ambiguous worker/VIN/party mapping stays unresolved and visible.
+9. Two tenants with identical external IDs produce independent canonical records.
+10. Missing payroll, settlement, fuel, maintenance, or compensation coverage produces materially incomplete financial truth, not definitive margin.
+11. Cross-surface outputs use the same dimension snapshot and financial definitions.
+12. No settlement/escrow finance-engine internals, signed documents, production activation gates, or historical fixture semantics are modified.
+
+## 10. Explicit non-goals for G1
+
+- No payroll execution or payroll-system replacement.
+- No settlement/escrow posting changes.
+- No contract generation or signature activation.
+- No worker classification decision engine.
+- No live external write-back.
+- No blanket migration of existing LP contractors into a new legal status.
+- No rewrites of working LP workflows merely to satisfy abstraction purity.
+
+## 11. Open architecture decisions requiring explicit disposition
+
+Before implementation, the CTO/migration steward must disposition:
+
+1. whether physical identity uses a lightweight `domain_parties` supertype with typed links to existing rows, or narrower adapter tables around `contractors`/`performance_drivers`;
+2. whether dimension snapshots are persisted immutable projections, deterministic database views, or a hybrid of both;
+3. which source systems are authoritative for initial synthetic payroll/pay-plan fixtures;
+4. exact activation-block vocabulary shared with launch gates and recipe policy controls;
+5. migration numbering/order after the current freeze, assigned only by the migration steward.
+
+These open decisions do not weaken the dimension-independence canon in this document.

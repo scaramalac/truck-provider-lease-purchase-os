@@ -2,6 +2,7 @@ import '../load-env-helper';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { validateFinancialScenarioPayload } from '@/lib/finance/scenario-validation';
 import { permitRegressionInput } from '@/lib/finance/ancillary';
 import { saveFinancialScenarioRecord } from '@/lib/finance/scenario-store';
@@ -11,7 +12,7 @@ const validPayload = {
   scenarioType: 'custom' as const,
   inputs: {
     annual_freight_revenue_per_truck: 500000,
-    indiana_relocation_scenario_enabled: 1,
+    indiana_relocation_scenario_enabled: 0,
     ancillary_service_catalog: [permitRegressionInput(1, 1)],
     separately_modeled_cost_entity_allocations: { equipment_recovery_remarketing_cost_annual: 'equipment_owner' as const }
   },
@@ -19,7 +20,7 @@ const validPayload = {
 };
 
 describe('financial scenario server validation and permission separation', () => {
-  it('accepts complete ancillary catalog, entity allocation, and Indiana assumptions', () => {
+  it('accepts complete ancillary catalog, entity allocation, and dormant Indiana assumptions', () => {
     expect(() => validateFinancialScenarioPayload(validPayload)).not.toThrow();
   });
 
@@ -38,7 +39,7 @@ describe('financial scenario server validation and permission separation', () =>
   });
 
   it('separates profitability read permission from scenario create/update/approval/archive/delete permissions', async () => {
-    await systemDb(async (db) => {
+    await migrationFixtureDb(async (db) => {
       const rows = await db.query<{ role_code: string; permission_code: string }>(`select role_code,permission_code from role_permissions where permission_code like 'finance.%'`);
       const byRole = new Map<string, Set<string>>();
       for (const row of rows.rows) byRole.set(row.role_code, new Set([...(byRole.get(row.role_code) ?? []), row.permission_code]));
@@ -66,7 +67,7 @@ describe('financial scenario server validation and permission separation', () =>
 
   it('serializes concurrent scenario version creation while preserving every historical version', async () => {
     const organizationId = (await systemDb(async (db) => db.query<{ id: string }>(`select id from organizations order by created_at asc limit 1`))).rows[0]!.id;
-    const userId = (await systemDb(async (db) => db.query<{ id: string }>(`select id from users where status='active' order by created_at asc limit 1`))).rows[0]!.id;
+    const userId = (await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users where status='active' order by created_at asc limit 1`))).rows[0]!.id;
     const name = `concurrency-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const permissions = new Set(['finance.scenario.create', 'finance.scenario.update']);
     const first = structuredClone(validPayload);
@@ -95,6 +96,12 @@ describe('financial scenario server validation and permission separation', () =>
     expect(permissionMigration).toContain("'financial_controller'");
     const auditorMigration = readFileSync('db/migrations/0079_readonly_financial_auditor.sql', 'utf8');
     expect(auditorMigration.indexOf('insert into permissions')).toBeLessThan(auditorMigration.indexOf('insert into role_permissions'));
+  });
+
+  it('rejects any enabled Indiana relocation scenario because Illinois is permanent', () => {
+    const payload = structuredClone(validPayload);
+    payload.inputs.indiana_relocation_scenario_enabled = 1;
+    expect(() => validateFinancialScenarioPayload(payload)).toThrow(/Indiana relocation is not used/);
   });
 
 });

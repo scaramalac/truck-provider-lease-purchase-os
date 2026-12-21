@@ -1,0 +1,137 @@
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > enforces execute-only boundaries for internal and cross-lane functions
+AssertionError: expected [Function] to throw error including 'permission denied for function auth_pâ€¦' but got '[\n  {\n    "expected": "string",\n  â€¦'
+
+- Expected
++ Received
+
+- permission denied for function auth_password_matches
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ â�¯ tests/unit/auth-control-plane-foundation.test.ts:427:6
+    425|     await expect(
+    426|       anonymous(`select public.auth_password_matches('x','y')`),
+    427|     ).rejects.toThrow("permission denied for function auth_password_maâ€¦
+       |      ^
+    428|     await expect(
+    429|       anonymous(`select public.auth_session_user_id($1)`, [
+
+âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯[13/82]âŽ¯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > enforces production isolation through an opaque anonymous-attestation function
+AssertionError: expected '[\n  {\n    "expected": "string",\n  â€¦' to contain 'production authentication isolation câ€¦'
+
+- Expected
++ Received
+
+- production authentication isolation check failed
++ [
++   {
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > enforces production isolation through an opaque anonymous-attestation function
+AssertionError: expected '[\n  {\n    "expected": "string",\n  â€¦' to contain 'production authentication isolation câ€¦'
+
+- Expected
++ Received
+
+- production authentication isolation check failed
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ â�¯ tests/unit/auth-control-plane-foundation.test.ts:487:36
+    485|     );
+    486|     expect(seededFailure).toBeInstanceOf(Error);
+    487|     expect(seededFailure!.message).toContain(
+       |                                    ^
+    488|       "production authentication isolation check failed",
+    489|     );
+
+âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯[14/82]âŽ¯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > replaces and confirms opaque MFA packages monotonically without database-verified TOTP claims
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ â�¯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration â€¦
+       |           ^
+      5|   }
+      6|   return url;
+
+ FAIL  tests/unit/contractor-signing-isolation.test.ts > contractor signing database write isolation > denies direct contractor inserts into unrelated financial and legal evidence tables
+AssertionError: ancillary_charge_correction_artifacts direct insert: expected [Function] to throw error matching /permission denied/i but got '[\n  {\n    "expected": "string",\n  â€¦'
+
+- Expected:
+/permission denied/i
+
++ Received:
+"[
+  {
+    \"expected\": \"string\",
+    \"code\": \"invalid_type\",
+    \"path\": [
+      \"DATABASE_URL\"
+    ],
+    \"message\": \"Invalid input: expected string, received undefined\"
+  },
+  {
+    \"expected\": \"string\",
+    \"code\": \"invalid_type\",
+    \"path\": [
+      \"AUTH_SECRET\"
+    ],
+    \"message\": \"Invalid input: expected string, received undefined\"
+  }
+]"
+
+ â�¯ tests/unit/contractor-signing-isolation.test.ts:302:40
+    300|       await expect(contractorDb(context, async (db) => db.query(
+    301|         `insert into ${tableName} select * from ${tableName} limit 0`
+    302|       )), `${tableName} direct insert`).rejects.toThrow(/permission deâ€¦
+       |                                        ^
+    303|     }
+    304|     for (const tableName of legitimateContractorInsertTables) {
+
+âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯[32/82]âŽ¯
+
+ FAIL  tests/unit/contractor-signing-isolation.test.ts > contractor signing database write isolation > completes a contractor signing package through contractor-scoped controlled functions and freezes completion evidence
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"

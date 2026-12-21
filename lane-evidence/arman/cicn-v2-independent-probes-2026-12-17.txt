@@ -1,0 +1,11 @@
+PASS adversarial metachar path round-trips byte-exactly with zero execution
+PASS single-mint identity composition present in generated env (uuid -> db runtag -> output runtag)
+PASS journal header carries the same runUuid/pin/db identity (single-mint trace anchor)
+PASS POSIX inside-repo output root refuses
+PASS Windows drive-letter inside-repo output root refuses
+PASS relative output root canonicalized before emission
+PASS live driver canonical-name acceptance (no shape rejection)
+PASS valid legacy-shape control contrast has no db validation rejection
+
+8/8 probes pass
+scratch=/tmp/tmp.yVTbVfaK3q

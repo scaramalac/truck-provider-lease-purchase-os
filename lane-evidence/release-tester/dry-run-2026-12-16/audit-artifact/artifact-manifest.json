@@ -1,0 +1,148 @@
+{
+  "generatedAt": "2026-12-16T18:02:28.921Z",
+  "gitCommit": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b",
+  "ci": {
+    "repository": "scaramalac/truck-provider-lease-purchase-os",
+    "checkoutSha": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b",
+    "ref": "refs/heads/devin/phase11-ancillary-election-consent",
+    "workflow": "ci",
+    "job": "validate",
+    "runId": "49861986625",
+    "runNumber": "1793",
+    "runAttempt": "1",
+    "eventName": "push",
+    "actor": "devin-ai-integration[bot]",
+    "runUrl": "https://github.com/scaramalac/truck-provider-lease-purchase-os/actions/runs/49861986625/attempts/1",
+    "stepOutcomes": {
+      "68c64f2a02d5406595eb289f98a3fc83": "success",
+      "checkout": "success",
+      "setup_node": "success",
+      "npm_ci": "success",
+      "npm_audit": "success",
+      "secret_scan": "success",
+      "host_absolute_path_scan": "success",
+      "evidence_artifact_size_scan": "success",
+      "ci_concurrency_scan": "success",
+      "uat_harness_scan": "success",
+      "create_ci_database_roles": "success",
+      "configure_ci_environment": "success",
+      "provision_runtime_actor_roles": "success",
+      "database_migrations": "success",
+      "migration_repeatability": "success",
+      "database_seed": "success",
+      "freeze_seed_readiness": "success",
+      "backup_restore_verification": "success",
+      "backup_restore_evidence_upload": "success",
+      "align_runtime_database_access": "success",
+      "verify_runtime_role_topology": "success",
+      "verify_actor_runtime_privileges": "success",
+      "runtime_conformance_scratch": "success",
+      "gate_c_scan": "success",
+      "lint": "success",
+      "public_export": "success",
+      "typecheck": "success",
+      "legal_validation": "success",
+      "phase12_validation": "success",
+      "unit_tests": "success",
+      "cut_auth_suite": "success",
+      "build": "success",
+      "frontend_performance": "success",
+      "request_server_environment_probe": "success",
+      "request_server_environment_attestation": "success",
+      "request_server_environment_attestation_upload": "success",
+      "playwright_install": "success",
+      "e2e_tests": "success",
+      "playwright_failure_diagnostics_upload": "skipped",
+      "lifecycle_simulation": "success",
+      "synthetic_lifecycle_evidence_upload": "success",
+      "performance_smoke": "success",
+      "performance_smoke_evidence_upload": "success",
+      "audit_chain": "success",
+      "integration_contracts": "success",
+      "workflow_step_outcomes_capture": "success"
+    }
+  },
+  "artifactSetSha256": "08da497a2c278cc5d73e85fd03ec61cf46e3597c95b2ca6bdf810e3f0c9f65ba",
+  "artifacts": [
+    {
+      "path": "phase12-release-candidate-audit.json",
+      "sizeBytes": 23785,
+      "sha256": "20776f04d5ad4e38ca10eed40fcc6c9df10826830f7d2645dd9505df65739c78"
+    },
+    {
+      "path": "phase12-release-candidate-audit.md",
+      "sizeBytes": 15353,
+      "sha256": "ad3ba3093c9a5ba568c615f93a6e9115d789b91261a717d250accc0d873ded9e"
+    },
+    {
+      "path": "migration-manifest.json",
+      "sizeBytes": 66563,
+      "sha256": "c808847f969e8cc59381576acd278784b8d20bedaafdea1bb6fadd9d167677d3"
+    },
+    {
+      "path": "functional-route-coverage.json",
+      "sizeBytes": 37038,
+      "sha256": "de47686afeb8526afa1ce7b2a8a6eb2981da8989f93223a60fa8c321ef8b2795"
+    },
+    {
+      "path": "workflow-step-outcomes.json",
+      "sizeBytes": 5912,
+      "sha256": "edd5da837639d4b3acdc8c0cc04a838ead12100c47a10b3a36720682ec838410"
+    },
+    {
+      "path": "auth-cut-results.json",
+      "sizeBytes": 3913,
+      "sha256": "fa0992d70a14da8fe77ad56714201bd19a4656aaf673d3394a4c63621d4fdf4d"
+    },
+    {
+      "path": "integration-contracts.json",
+      "sizeBytes": 7618,
+      "sha256": "fadc5cc7466848e27932c1871b656f19074d473468c2a4322339b857083c95b9"
+    },
+    {
+      "path": "request-server-environment.json",
+      "sizeBytes": 2663,
+      "sha256": "79dd1536cc4bd28b4eb9bbb25eb31c4727a59ee7a545900cf447e28c6f05ce63"
+    },
+    {
+      "path": "synthetic-lifecycle-evidence.json",
+      "sizeBytes": 23800,
+      "sha256": "6688a887d7bf6073ec624ee187436bac0d77c70ab7a6c5e331f84ae389de4bdd"
+    },
+    {
+      "path": "performance-smoke.json",
+      "sizeBytes": 4084,
+      "sha256": "45db3214cd5629ae032673d62332602f76908d2f8ad1b66017810d354ef31a17"
+    },
+    {
+      "path": "runtime-conformance-scratch-run-summary.json",
+      "sizeBytes": 1996,
+      "sha256": "7f9ec8c408617c1b6ff35e8998c12a8ff7da3ba18979953b3e355865738a90fd"
+    },
+    {
+      "path": "runtime-conformance-positive.json",
+      "sizeBytes": 25136,
+      "sha256": "d038c6a6c90ef545fda8d26607eb7eb2828524cacf7b14030be00f70e373ded9"
+    },
+    {
+      "path": "runtime-conformance-negative-control.json",
+      "sizeBytes": 25643,
+      "sha256": "dbcbe8d65caba3fdcbcc90f7f94a653d6ccff3633682852dbf1bf9365be6b356"
+    },
+    {
+      "path": "gate-c-report.json",
+      "sizeBytes": 5783194,
+      "sha256": "72cf84dcc4bb2d0396b2b09ac5400cc45e2abee80985c95180c5c9eb1d6126de"
+    },
+    {
+      "path": "gate-c-summary.json",
+      "sizeBytes": 337,
+      "sha256": "ab184b38ade12f7e343ce416c3dc4f2951f191bbc12a35ef45ad6e1e90d14154"
+    },
+    {
+      "path": "frontend-performance.json",
+      "sizeBytes": 17456,
+      "sha256": "dc1a0ba11edfbd4ae0eb69121be27126743f484d993e07043af11ab694dc1dc6"
+    }
+  ]
+}

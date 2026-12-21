@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "uat-harness-v2-run/1",
+  "runId": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0",
+  "driver": "uat-chain-fresh",
+  "mode": "suspend-then-consent",
+  "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "environment": {
+    "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "treeState": "dirty",
+    "branch": "HEAD",
+    "nodeVersion": "v24.22.3",
+    "platform": "linux/x64",
+    "baseUrl": "http://127.0.0.1:3110",
+    "dbName": "lease_purchase_os_rc_4d5fb191_9c1b812da80f",
+    "buildId": "gAPu1i2BweyiAjWFqgL2y",
+    "playwrightVersion": "1.65.2",
+    "measuredAt": "2026-12-19T22:56:11.530Z"
+  },
+  "preflight": {
+    "mutating": true,
+    "checkedAt": "2026-12-19T22:56:11.510Z",
+    "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "treeState": "dirty",
+    "buildId": "gAPu1i2BweyiAjWFqgL2y",
+    "certifiedUnitOverlay": {
+      "journalPath": "/home/ubuntu/gatec-review/run2-operator/rc-binding/scratch/freeze-journal.json",
+      "present": true,
+      "verified": true,
+      "membershipExact": true,
+      "hashesExact": true,
+      "declaredCount": 9,
+      "measuredNonScratchCount": 9,
+      "scratchEntriesExcluded": 4,
+      "membershipMissing": [],
+      "membershipExtra": [],
+      "hashMismatches": [],
+      "reason": ""
+    },
+    "syntheticCanary": "pass",
+    "organizationCanary": "pass",
+    "migrationManifest": {
+      "plannedCount": 244,
+      "appliedCount": 244,
+      "exactMatch": true,
+      "mismatches": [],
+      "migrationHead": "0248_posting_batches_source_unique_constraint_rename.sql",
+      "manifestSha256": "94a76d3bb07e5254903446277e848bf36c425c3d3ddcced47907cabbaa778173"
+    },
+    "attestation": {
+      "path": "[host-local-file:request-server-environment.json]",
+      "sha256": "08fb962ed1a34dda4e657ba34d7f8d26a815b292db6202fa330454112713f6cb"
+    },
+    "attestationProofPath": "proc-environ-readback",
+    "serverLoginStatus": 200,
+    "failures": [],
+    "passed": true
+  },
+  "artifactInventory": [
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-01-prepare-page.png",
+      "sha256": "4974f2e4613820206c14325a67642f57f3a3f590f6ddd1a0b00be8ab1e5a101b",
+      "byteLength": 678587,
+      "kind": "screenshot",
+      "driver": "uat-chain-fresh"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-g13-01-suspended-portal.png",
+      "sha256": "e58eb264db5ac2bfe7e1dfd1ad35a628c62b4be069fd3db3417c10a3de86e27b",
+      "byteLength": 848034,
+      "kind": "screenshot",
+      "driver": "uat-chain-fresh"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-02-portal-with-package.png",
+      "sha256": "a4bec0ec5654dfffed077f593087ba549341e4b8f8f84d3722a521cb1a5cde5b",
+      "byteLength": 882487,
+      "kind": "screenshot",
+      "driver": "uat-chain-fresh"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-03-ceremony.png",
+      "sha256": "6e4f04169a2afc3128130c0620db9328b7d591da78464d1f31f90db84366248d",
+      "byteLength": 509899,
+      "kind": "screenshot",
+      "driver": "uat-chain-fresh"
+    }
+  ],
+  "started": "2026-12-19T22:56:11.770Z",
+  "finished": "2026-12-19T22:57:46.604Z",
+  "subjectSelectionBasis": "explicitly-env-pinned-contractor",
+  "subjectConsentCleanAtSelection": false,
+  "subject": {
+    "contractorId": "d1075b2b-118f-4be0-8c96-3d9311e0fc62",
+    "email": "synthetic.contractor1@example.invalid",
+    "legalName": "Synthetic Contractor 1 LLC",
+    "selectionBasis": "explicitly-env-pinned-contractor"
+  },
+  "draftSelection": "ok:Synthetic Contractor 1 LLC (active)",
+  "contractInstanceId": "175a17bf-0aa9-4233-b8f9-da49d8851eb5",
+  "inputsSaved": "1",
+  "generatedCount": "28",
+  "workflowId": "15bcb5f5-0916-4da4-9c00-fcf5187b5094",
+  "orgId": "add38dfb-3b06-44f0-9637-6c44646a7d2f",
+  "ownerUserId": "f294ea44-f90d-4cb7-b4d4-d6a6621e498e",
+  "g04": {
+    "hashCoverage": "28|28",
+    "blockedAtGeneration": "49|49",
+    "regenerationIdempotent": true,
+    "regenerationCounts": {
+      "before": 28,
+      "after": 28
+    },
+    "regenerationResponseExcerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nLease Agreements\nExecutive Dashboard\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEquipment\nOwnership Progress\nLease Agreements\nDisputes\nFINANCIAL MANAGEMENT\nSettlements\nEscrow and Reserves\nEquip"
+  },
+  "g05": {
+    "reviewDecisionRows": "0",
+    "blockedAfterGeneration": "49|49",
+    "blockersIntactPostGeneration": true
+  },
+  "g13": {
+    "fixtureArrangement": "direct-sql-contractor-suspension-not-application-behavior",
+    "consentBefore": "1",
+    "statusDuringTest": "suspended",
+    "portalReadable": true,
+    "consentFormPresent": false,
+    "consentAfterSuspended": "1",
+    "restorationError": null,
+    "restorationSqlObject": "contractors.status direct fixture arrangement reversal",
+    "statusRestored": "active",
+    "restored": true
+  },
+  "g06negative": {},
+  "consentFormPresent": false,
+  "consentRecord": "electronic_signatures|granted",
+  "prepFormPresent": true,
+  "envelopeRows": [
+    "230e4fc5-3e61-47d3-a4d1-b4dc22272ac4|created"
+  ],
+  "envelopeId": "230e4fc5-3e61-47d3-a4d1-b4dc22272ac4",
+  "envelopeDocumentCount": "23",
+  "internalOnlyEnvelopeRows": "0",
+  "internalOnlyAbsent": true,
+  "envelopeDocumentTypes": [
+    "conditionally_required|14",
+    "required|9"
+  ],
+  "contractorRecipientId": "6daa9581-6da4-4aa0-9450-de44019a1596",
+  "intentFormPresent": true,
+  "afterIntentUrl": "http://127.0.0.1:3110/portal/agreements/sign/fd888218-8e4f-492c-add3-59e5ff8e53ca",
+  "contractorSessionId": "fd888218-8e4f-492c-add3-59e5ff8e53ca",
+  "partial": true
+}

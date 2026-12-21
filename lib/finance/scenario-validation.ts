@@ -54,6 +54,7 @@ export function validateFinancialScenarioPayload(input: ScenarioInput) {
     if (key.endsWith('_percent') && Number(value) > 100) throw new Error(`${key} cannot exceed 100%`);
   }
   if (inputs.indiana_relocation_scenario_enabled !== undefined && ![0, 1].includes(Number(inputs.indiana_relocation_scenario_enabled))) throw new Error('Indiana relocation scenario enabled flag must be 0 or 1');
+  if (Number(inputs.indiana_relocation_scenario_enabled ?? 0) === 1) throw new Error('Indiana relocation is not used because Illinois is permanent; scenario enabled flag must be 0');
   if (inputs.equipment_group_enabled !== undefined && ![0, 1].includes(Number(inputs.equipment_group_enabled))) throw new Error('Equipment Group enabled flag must be 0 or 1');
   if (inputs.equipment_financing_enabled !== undefined && ![0, 1].includes(Number(inputs.equipment_financing_enabled))) throw new Error('Equipment financing enabled flag must be 0 or 1');
   validateEquipmentGroupAssumptions({ ...DEFAULT_FINANCIAL_INPUTS, ...inputs });

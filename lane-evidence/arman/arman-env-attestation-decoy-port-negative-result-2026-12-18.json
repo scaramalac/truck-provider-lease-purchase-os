@@ -1,0 +1,10 @@
+{
+  "artifactType": "arman-env-attestation-decoy-port-negative-probe",
+  "generatedAt": "2026-12-18T10:48:47.642Z",
+  "decoyPid": 26840,
+  "decoyCommandShape": "\"node\" -e setInterval(...) <pinned-repo>/node_modules/next/dist/bin/next start -p 3110 -H 127.0.0.1",
+  "emitterExit": 1,
+  "stderr": "environment-attestation emitter refused: server pid 26840 does not own a loopback listener on 127.0.0.1:3110 — readiness alone is not server identity evidence",
+  "outputExists": false,
+  "ownershipRefusalObserved": true
+}

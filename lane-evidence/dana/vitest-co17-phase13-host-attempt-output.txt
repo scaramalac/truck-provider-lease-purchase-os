@@ -1,0 +1,285 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > passes the repository operational readiness policy 251ms
+   → expected 9009 to be +0 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > accepts quoted monitoring alert names 285ms
+   → expected 9009 to be +0 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when a required alert name is renamed with an unseparated hash suffix 313ms
+   → expected 9009 to be 1 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when severity is not a YAML mapping value 285ms
+   → expected 9009 to be 1 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when a monitoring alert sensitive-data boundary is commented out 267ms
+   → expected 9009 to be 1 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when staging cost ceiling uses a near-match numeric value 236ms
+   → expected 9009 to be 1 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when synthetic_data_only is disabled behind a preserving comment 275ms
+   → expected 9009 to be 1 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when the staging smoke runtime grant command is commented out 252ms
+   → expected 9009 to be 1 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when a shell control operator comments out the smoke grant command 223ms
+   → expected 9009 to be 1 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when the runtime role topology check is commented out of staging smoke 249ms
+   → expected 9009 to be 1 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when request-server environment attestation is commented out of staging smoke 232ms
+   → expected 9009 to be 1 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when schema migration privileges are only present in a SQL comment 239ms
+   → expected 9009 to be 1 // Object.is equality
+ × tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when the grant script bypasses registry-backed alignment with direct broad execute grants 268ms
+   → expected 9009 to be 1 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > passes the repository operational readiness policy
+AssertionError: expected 9009 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:41:27
+     39|   it('passes the repository operational readiness policy', () => {
+     40|     const result = runValidator(repoRoot);
+     41|     expect(result.status).toBe(0);
+       |                           ^
+     42|     expect(result.stdout).toContain('operational readiness validation …
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > accepts quoted monitoring alert names
+AssertionError: expected 9009 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:53:27
+     51|     );
+     52|     const result = runValidator(root);
+     53|     expect(result.status).toBe(0);
+       |                           ^
+     54|     expect(result.stdout).toContain('operational readiness validation …
+     55|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when a required alert name is renamed with an unseparated hash suffix
+AssertionError: expected 9009 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:65:27
+     63|     );
+     64|     const result = runValidator(root);
+     65|     expect(result.status).toBe(1);
+       |                           ^
+     66|     expect(result.stderr).toContain('missing required monitoring alert…
+     67|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when severity is not a YAML mapping value
+AssertionError: expected 9009 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:74:27
+     72|     writeFileSync(alertsPath, readFileSync(alertsPath, 'utf8').replace…
+     73|     const result = runValidator(root);
+     74|     expect(result.status).toBe(1);
+       |                           ^
+     75|     expect(result.stderr).toContain('lacks a severity label');
+     76|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when a monitoring alert sensitive-data boundary is commented out
+AssertionError: expected 9009 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:83:27
+     81|     writeFileSync(alertsPath, readFileSync(alertsPath, 'utf8').replace…
+     82|     const result = runValidator(root);
+     83|     expect(result.status).toBe(1);
+       |                           ^
+     84|     expect(result.stderr).toContain('sensitive-data boundary');
+     85|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when staging cost ceiling uses a near-match numeric value
+AssertionError: expected 9009 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:98:27
+     96|     );
+     97|     const result = runValidator(root);
+     98|     expect(result.status).toBe(1);
+       |                           ^
+     99|     expect(result.stderr).toContain('cost ceiling drifted');
+    100|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when synthetic_data_only is disabled behind a preserving comment
+AssertionError: expected 9009 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:113:27
+    111|     );
+    112|     const result = runValidator(root);
+    113|     expect(result.status).toBe(1);
+       |                           ^
+    114|     expect(result.stderr).toContain('synthetic-data-only');
+    115|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when the staging smoke runtime grant command is commented out
+AssertionError: expected 9009 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:128:27
+    126|     );
+    127|     const result = runValidator(root);
+    128|     expect(result.status).toBe(1);
+       |                           ^
+    129|     expect(result.stderr).toContain('deploy/scripts/staging-smoke.sh m…
+    130|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when a shell control operator comments out the smoke grant command
+AssertionError: expected 9009 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:143:27
+    141|     );
+    142|     const result = runValidator(root);
+    143|     expect(result.status).toBe(1);
+       |                           ^
+    144|     expect(result.stderr).toContain('deploy/scripts/staging-smoke.sh m…
+    145|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when the runtime role topology check is commented out of staging smoke
+AssertionError: expected 9009 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:158:27
+    156|     );
+    157|     const result = runValidator(root);
+    158|     expect(result.status).toBe(1);
+       |                           ^
+    159|     expect(result.stderr).toContain('deploy/scripts/staging-smoke.sh m…
+    160|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when request-server environment attestation is commented out of staging smoke
+AssertionError: expected 9009 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:173:27
+    171|     );
+    172|     const result = runValidator(root);
+    173|     expect(result.status).toBe(1);
+       |                           ^
+    174|     expect(result.stderr).toContain('deploy/scripts/staging-smoke.sh m…
+    175|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when schema migration privileges are only present in a SQL comment
+AssertionError: expected 9009 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:188:27
+    186|     );
+    187|     const result = runValidator(root);
+    188|     expect(result.status).toBe(1);
+       |                           ^
+    189|     expect(result.stderr).toContain('missing required migration contro…
+    190|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  tests/unit/phase13-operational-readiness.test.ts > Phase 13 operational readiness validator > fails when the grant script bypasses registry-backed alignment with direct broad execute grants
+AssertionError: expected 9009 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 9009
+
+ ❯ tests/unit/phase13-operational-readiness.test.ts:200:27
+    198|     );
+    199|     const result = runValidator(root);
+    200|     expect(result.status).toBe(1);
+       |                           ^
+    201|     expect(result.stderr).toContain('obsolete direct privilege control…
+    202|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed (13)
+   Start at  08:57:31
+   Duration  3.87s (tests 98%, import 1%)
+

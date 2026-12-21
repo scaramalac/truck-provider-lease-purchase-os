@@ -1,0 +1,21 @@
+{
+ "mode": "creation-before-claimed-spawn",
+ "pin": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "port": 3110,
+ "actualSocketOwnerPid": 20764,
+ "recordedPid": 20764,
+ "processCreatedAtObserved": "2026-12-18T09:33:48.4450679Z",
+ "artifactSpawnedAt": "2026-12-18T09:38:48.445Z",
+ "artifactProbesExecutedAt": "2026-12-18T09:37:48.445Z",
+ "actualMinusClaimedSpawnMs": -300000,
+ "liveCommandLine": "\"node\"   \"C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\.bin\\\\..\\next\\dist\\bin\\next\" start -p 3110 -H 127.0.0.1",
+ "emitterPath": "C:\\Users\\scara\\lane-work\\rc-binding-repo\\lane-evidence\\atlas\\uat-execution\\harness-v6-arman\\emit-environment-attestation.mjs",
+ "emitterSha256": "0ddb275fd61051dc608f48fc8cf821950e7da8e1d853b694348c25b921fd8532",
+ "forgedLauncherSha256": "956cd83a935bf1ad4dd0d6c39470ac5b2cd28eebc6630231acd4753461dbcbc5",
+ "outputExists": false,
+ "emittedArtifactSha256": null,
+ "exitCode": 2,
+ "stdout": "",
+ "stderr": "emit-environment-attestation fails closed: socket-owner creation time predates launcher-recorded spawn 2026-12-18T09:38:48.445Z — pid-reuse substitution class refused: the process owning the socket is not the process the launcher spawned\n",
+ "executedAt": "2026-12-18T13:54:54.096Z"
+}

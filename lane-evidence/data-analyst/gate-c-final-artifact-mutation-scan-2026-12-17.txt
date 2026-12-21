@@ -1,0 +1,8 @@
+Data Analyst local reproduction at integration 31c302c883f31aec421bb7d5d817b7a99e5861fb
+Command: npm run scan:evidence-artifacts --silent
+Result: exit 1
+
+evidence-artifact size scan failed:
+docs/evidence/gate-c-final-zero-count-scan.json: grandfathered-artifact-mutated: 5865465 bytes sha256=b94bd79d2db25ed3bcb6fdd5ecf3aa1f0061c843ff3e7fc8f93b74fb49cf3d3c
+
+Interpretation boundary: the scanner hashes exact committed git objects, not host checkout bytes; the sha256 above is the committed-object hash used by the scanner.

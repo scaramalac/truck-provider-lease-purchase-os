@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-19T17:58:30.511Z",
+  "probe": "copy-delivery-delta-positive",
+  "groups": [
+    {
+      "name": "matrixCsvSynchronization",
+      "pass": true,
+      "controls": 4
+    },
+    {
+      "name": "deliveryMechanicsFacts",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "gateEnforcementAsymmetry",
+      "pass": true,
+      "controls": 4
+    },
+    {
+      "name": "coverageFacts",
+      "pass": true,
+      "controls": 5
+    }
+  ],
+  "controlCounts": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0
+  },
+  "failedControls": [],
+  "overallPass": true
+}

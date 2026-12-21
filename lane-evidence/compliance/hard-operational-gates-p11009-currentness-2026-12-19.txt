@@ -1,0 +1,65 @@
+# Compliance hard-operational-gates P11-009 currentness evidence
+generated_utc: 2026-12-19
+reviewed_integration_head: 6e2fd37ffbae3fc74207af363e3dfc3e8edc7d9b
+## P11-009 reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 4da4a34b
+4da4a34b49bb6cc35396edc670f942c8c80f4216
+dea5eb7a0f7c9fc66bd15ae086d71558d37d1d07
+docs(technical-writer): repair hard operational gates row dedup
+# exit_code=0
+
+## controlled-surface drift check since review commit
+  $ git diff --name-only 4da4a34b..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output
+# exit_code=0
+
+## compact probe
+  $ python lane-evidence/compliance/probe-hard-operational-gates-p11009.py
+PASS gate surface enforce_contract_execution_gate
+PASS gate surface enforce_contractor_activation_gate
+PASS gate surface enforce_equipment_assignment_legal_gate
+PASS gate surface enforce_settlement_posting_gate
+PASS gate surface enforce_settlement_line_legal_gate
+PASS gate surface enforce_ancillary_charge_activation
+PASS gate surface enforce_title_transfer_gate
+PASS state conjunct
+PASS validated conjunct
+PASS method/cert conjunct
+PASS delivered conjunct
+PASS production execution_blocked conjunct
+PASS production nonbinding conjunct
+PASS synthetic gate setting
+PASS gate enforcement logic
+PASS negative amounts only
+PASS enumerated deduction type tractor_payment
+PASS enumerated deduction type trailer_rental
+PASS enumerated deduction type maintenance_reserve_contribution
+PASS enumerated deduction type tire_reserve_contribution
+PASS enumerated deduction type escrow_contribution
+PASS enumerated deduction type ancillary_service_charge
+PASS ancillary optional-service election stage
+PASS ancillary blocking exception text
+PASS 0116 composes control layers
+PASS 0116 unintentional replacement disclosure
+PASS exactly 2 gate tests
+PASS blocking+nonwaivable test present
+PASS synthetic boundary test present
+PASS no direct gate-function negative tests elsewhere
+PASS impl cell verbatim-equal
+PASS evidence cell verbatim-equal
+PASS status cell verbatim-equal
+PASS classification actually Implemented but not independently verified
+PASS col6 single file deduplicated
+PASS artifact claims 16 rows remain
+PASS residual enumeration exact
+PASS CL-DOC-R1 defect recurs: artifact falsely claims Partially implemented
+38/38 PASS
+# exit_code=0
+
+## static documentation validation at reviewed-head working tree
+   Start at  03:53:08
+   Duration  526ms (import 72%, transform 22%, tests 4%, worker 2%)
+
+legal package validation passed with execution blockers: 49 documents, 185 decision rows
+sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)

@@ -1,0 +1,40 @@
+EA-C21 NODE_ENV control corrective validation transcript
+Generated 2026-12-19T06:30Z by ci-doctor lane
+Canon validated: ddd67ec8b54a294713514c14f26f2b778260808b
+
+Patch byte identity
+  artifact: lane-evidence/ci-doctor/ea-c21-nodeenv-control-fixture-corrective-v1.patch
+  sha256: ab360098363babf22745defb9223fa8c033ef26ba31e6f7d774933afc247fe05
+  bytes: 1236
+  CR bytes: 0
+  NUL bytes: 0
+
+Application validation against canon using a temporary index
+  git apply --cached --check lane-evidence/ci-doctor/ea-c21-nodeenv-control-fixture-corrective-v1.patch
+    exit 0
+  git apply --cached lane-evidence/ci-doctor/ea-c21-nodeenv-control-fixture-corrective-v1.patch
+    exit 0
+  postimage ls-tree blob: 1a5ea8540c4d7f652e3b3f7dca9adc5c3e72e433
+  expected postimage blob: 1a5ea8540c4d7f652e3b3f7dca9adc5c3e72e433
+  exact postimage blob match: yes
+
+Postimage byte validation
+  extracted blob bytes: 39588
+  canonical-LF sha256: 7044e1f3111753fecca8a9a1993176f9769b0766bc114d2ebdfc6dda3f72a104
+  CR bytes: 0
+  NUL bytes: 0
+  node --check positive-controls-env-attestation.mjs: exit 0
+
+Static closure oracle
+  EA-C21 spawn env contains NODE_ENV: 'production': true
+  EA-C21 spawn env contains NEXT_TELEMETRY_DISABLED: '1': true
+  fixture carries node: process.execPath and nodeVersion: process.version: true
+  real launcher constructs spawnEnv.NODE_ENV = 'production': true
+  emitter refuses when envPairs.NODE_ENV !== 'production': true
+  emitter refuses when envPairs.NEXT_TELEMETRY_DISABLED !== '1': true
+  emitter posix exe anchor consumes launcher.toolProvenance.node: true
+  aggregate: all true
+
+Boundary
+  Windows lane cannot execute the /proc-backed posix chain; no live posix control execution is claimed.
+  Decisive validation requires Linux vpk-07-only re-execution after independent review, landing, and CTO oracle re-pin.

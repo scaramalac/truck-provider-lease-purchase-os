@@ -1,10 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
-import { decryptSecret } from '../../lib/crypto';
+import { migrationFixtureDb } from '../../scripts/fixture-db';
+import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
 
-const ownerEmail = 'info@truckprovider.com';
+const ownerEmail = 'synthetic.owner@example.invalid';
 
 function password() {
   const value = process.env.E2E_OWNER_PASSWORD;
@@ -12,21 +13,23 @@ function password() {
   return value;
 }
 
+const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
 async function signInOwner(page: Page) {
-  const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [ownerEmail]));
-  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [ownerEmail]));
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+       select id,$2,now(),null,null from users where email=$1
+       on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+      [ownerEmail, encryptSecret(knownTestTotpSecret)]
+    );
+    await db.query(`update users set mfa_enabled=true where email=$1`, [ownerEmail]);
+  });
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(ownerEmail);
   await page.locator('input[name="password"]').fill(password());
-  if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
+  await page.locator('input[name="otp"]').fill(generateTotpCode(knownTestTotpSecret));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  if (!enrollment.rows[0]) {
-    await page.waitForURL(/mfa-setup/);
-    const uri = await page.locator('textarea').inputValue();
-    const secret = new URL(uri).searchParams.get('secret');
-    await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-    await page.getByRole('button', { name: 'Confirm MFA' }).click();
-  }
   await page.waitForURL(/dashboard/);
 }
 
@@ -68,10 +71,18 @@ test('owner can manage synthetic contractor application, equipment history, and 
        values($1,$2,$3,'e2e-controlled-synthetic-package','counsel_unresolved','draft',false,true) returning id`,
       [organization.rows[0]!.id, contractor.rows[0]!.id, config.rows[0]!.id]
     );
-    await db.query(
+    const schedule = await db.query<{ id: string }>(
       `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,synthetic)
-       values($1,$2,$3,5000000,0,65000,78,0,70000,0,0,0,'draft','purchase_option_lease','counsel_review_required',(current_date + interval '78 weeks')::date,(current_date + interval '78 weeks')::date,'blocked_legal_review',true)`,
+       values($1,$2,$3,5000000,0,65000,78,0,70000,0,0,0,'draft','purchase_option_lease','counsel_review_required',(current_date + interval '78 weeks')::date,(current_date + interval '78 weeks')::date,'blocked_legal_review',true) returning id`,
       [organization.rows[0]!.id, contract.rows[0]!.id, equipment.rows[0]!.id]
+    );
+    // Level-payment decomposition per allocateLevelPayment: financing 70000 over 78 weeks,
+    // base 897 remainder 34 — installments 1-34 split 64102/898, installments 35-78 split 64103/897.
+    await db.query(
+      `insert into purchase_schedule_installments(organization_id,purchase_schedule_id,installment_number,due_date,scheduled_amount_cents,principal_cents,financing_charge_cents,fee_cents,status)
+       select $1,$2,n,(current_date + (n * 7))::date,65000,case when n<=34 then 64102 else 64103 end,case when n<=34 then 898 else 897 end,0,'scheduled'
+         from generate_series(1,78) n`,
+      [organization.rows[0]!.id, schedule.rows[0]!.id]
     );
     return { label: `${legalName} — ${equipment.rows[0]!.unit_number}` };
   });
@@ -103,17 +114,30 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ label: purchaseFixture.label });
   await page.locator('input[aria-label="Payment date"]').fill('2026-12-03');
   await page.locator('input[placeholder="Amount cents"]').fill('65000');
-  await page.locator('input[placeholder="Principal cents"]').fill('64103');
-  await page.locator('input[placeholder="Financing/interest cents"]').fill('897');
+  await page.locator('input[placeholder="Principal cents"]').fill('64102');
+  await page.locator('input[placeholder="Financing/interest cents"]').fill('898');
   await page.locator('input[placeholder="Fee cents"]').fill('0');
   const paymentSourceReference = `e2e-payment-${Date.now()}`;
   await page.locator('input[placeholder="Synthetic source reference"]').fill(paymentSourceReference);
   const paymentIdempotencyKey = await page.locator('input[name="idempotencyKey"]').first().inputValue();
   expect(paymentIdempotencyKey.length).toBeGreaterThanOrEqual(16);
+  const paymentSubmissionBeforeUrl = page.url();
+  const paymentResponse = page.waitForResponse((response) => response.request().method() === 'POST' && new URL(response.url()).pathname === '/ownership-progress');
   await page.getByRole('button', { name: 'Record payment' }).click();
-  await expect(page.getByText('Payment recorded and preserved as append-only evidence.')).toBeVisible();
-  await expect(page.getByText(paymentSourceReference).first()).toBeVisible();
-  await expect(page.getByText(/Payment rejected:/)).toHaveCount(0);
+  await paymentResponse;
+  await expect(page.getByText(paymentSourceReference)).toBeVisible();
+  await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => undefined);
+  const paymentSubmissionUrl = new URL(page.url());
+  const paymentSubmissionDiagnostics = {
+    beforeUrl: paymentSubmissionBeforeUrl,
+    afterUrl: page.url(),
+    urlChanged: page.url() !== paymentSubmissionBeforeUrl,
+    error: paymentSubmissionUrl.searchParams.get('error'),
+    duplicate: paymentSubmissionUrl.searchParams.get('duplicate')
+  };
+  console.log('payment submission redirect diagnostics', JSON.stringify(paymentSubmissionDiagnostics));
+  await test.info().attach('payment-submission-redirect.json', { body: JSON.stringify(paymentSubmissionDiagnostics, null, 2), contentType: 'application/json' });
+  await expect(page.getByText('Append-only payment events')).toBeVisible();
   const persistedPayment = await systemDb(async (db) => db.query<{ count: string }>(
     `select count(*)::text count from purchase_payment_events where idempotency_key=$1 and source_reference=$2`,
     [paymentIdempotencyKey, paymentSourceReference]

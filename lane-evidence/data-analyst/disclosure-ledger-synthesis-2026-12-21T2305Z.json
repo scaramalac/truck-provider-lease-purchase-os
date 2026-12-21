@@ -1,0 +1,56 @@
+{
+  "synthesisId": "disclosure-ledger-synthesis-2026-12-21T2305Z",
+  "asOf": "2026-12-20T23:05-08:00",
+  "pin": "1de0345b",
+  "window": "disclosure-ledger-ex-ante",
+  "period": "2026-12-21T22:25Z..2026-12-21T23:05Z UTC cycle",
+  "throughput": {
+    "reachableCommits24h": 1673,
+    "nonMergeProduction": 1488,
+    "evidenceOnly": 1416,
+    "evidenceOnlyRatio": 0.9516,
+    "trend": "evidence-production-not-idle-during-hold"
+  },
+  "evidenceQuality": {
+    "tierA": 80.4,
+    "tierD": 0.06,
+    "files": 1700,
+    "note": "first oscillation down within maximum band \u2014 plateau-with-oscillation texture of a real quality signal at a real maximum"
+  },
+  "keyFindings": [
+    {
+      "id": "ex-ante-architecture-complete",
+      "finding": "anti-rationalization architecture complete across all three layers \u2014 measurement interpretation, verdict semantics, certification record; post-hoc rationalization has no remaining surface in the chain"
+    },
+    {
+      "id": "expected-findings-inversion",
+      "finding": "validation zero-findings of expected class is suspicious not clean \u2014 naive quality reading inverted and pre-registered so inversion itself cannot be post-hoc"
+    },
+    {
+      "id": "compression-death-mechanism",
+      "finding": "compression between document generations is where residuals die \u2014 institutional knowledge management as compression-loss problem; every translation a lossy channel requiring adversarial verification"
+    },
+    {
+      "id": "fabrication-by-omission-standard",
+      "finding": "clean-looking record is a lying record \u2014 failure-disclosure texture as verified checklist-enforced requirement of certification artifact"
+    },
+    {
+      "id": "quality-signal-honest-texture",
+      "finding": "tier-A first oscillation down reported exactly \u2014 plateau-with-oscillation is what real quality signal at real maximum looks like"
+    }
+  ],
+  "co0120": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "measurement": 99
+  },
+  "artifacts": {
+    "supplementMd": "disclosure-ledger-throughput-co-additive-supplement-2026-12-21.md",
+    "throughputJson": "fleet-throughput-snapshot-merge-conscious-2026-12-21T0004Z.json",
+    "eqSummary": "evidence-quality-compact-summary-2026-12-21T0004Z.json",
+    "coDelta": "co01-20-disclosure-ledger-delta-2026-12-21T2305Z.json",
+    "scanObservation": "postpin-evidence-size-scan-observation-2026-12-21T0006Z.json"
+  }
+}

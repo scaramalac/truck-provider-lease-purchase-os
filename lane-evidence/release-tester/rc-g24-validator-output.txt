@@ -1,0 +1,21 @@
+{
+  "requiredScriptCount": 52,
+  "requiredGlobalCount": 15,
+  "requiredExecutionGateCount": 37,
+  "presentCount": 4,
+  "missingCount": 48,
+  "missingGlobalCount": 11,
+  "missingExecutionGateCount": 37,
+  "statusCounts": {
+    "MATERIAL_FORMAT_GAPS": 3,
+    "INVALID_PARTIAL_PASS": 1,
+    "MISSING_EVIDENCE": 48
+  },
+  "fullyFormatConformingCount": 0,
+  "rcG24SatisfiedCount": 0,
+  "verdict": "FAIL"
+}
+missing first/last ['UAT-G04', 'UAT-G05', 'UAT-G06', 'UAT-G07', 'UAT-G08'] ['EG-33', 'EG-34', 'EG-35', 'EG-36', 'EG-37']
+present statuses [('UAT-G00', 'MATERIAL_FORMAT_GAPS', ['disposition verdict is not uppercase protocol literal', 'no required operator role code recorded in the script evidence', 'screenshot reference g00-02 is not an exact filename with extension']), ('UAT-G01', 'MATERIAL_FORMAT_GAPS', ['disposition verdict is not uppercase protocol literal', 'no required operator role code recorded in the script evidence', 'screenshot reference g00-02 is not an exact filename with extension', 'screenshot reference g01-01 is not an exact filename with extension']), ('UAT-G02', 'MATERIAL_FORMAT_GAPS', ['disposition verdict is not uppercase protocol literal', 'no required operator role code recorded in the script evidence', 'screenshot reference g02-01 is not an exact filename with extension']), ('UAT-G03', 'INVALID_PARTIAL_PASS', ['disposition verdict is not uppercase protocol literal', 'PASS disposition is qualified by partial/deferred scope, so the full script is not executed', 'screenshot reference g03-01 is not an exact filename with extension'])]
+artifact lane-evidence/release-tester/rc-g24-uat-format-validation.json
+rc_g24_validator_exit:0

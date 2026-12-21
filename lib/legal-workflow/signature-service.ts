@@ -245,6 +245,7 @@ export async function recordPackageIntent(db: Db, input: {
   intentTextVersion: string;
   authenticationMethod: string;
   actorType: 'contractor' | 'management';
+  ipAddress?: string | null;
   userAgent?: string | null;
 }) {
   if (!input.affirmativePackageIntent || !input.identityAssertion) throw new Error('package-specific intent and identity assertion must be separate affirmative acts');
@@ -270,7 +271,7 @@ export async function recordPackageIntent(db: Db, input: {
     syntheticSimulationBoundary: 'package intent evidence for nonbinding synthetic lifecycle validation only',
     typedLegalNameSha256: sha256Hex(input.typedLegalName.trim()),
     separateAffirmativeActs: { packageIntent: input.affirmativePackageIntent, identityAssertion: input.identityAssertion },
-    userAgentHash: input.userAgent ? sha256Hex(input.userAgent) : null,
+    capture: { ipAddressPresent: Boolean(input.ipAddress), userAgentHash: input.userAgent ? sha256Hex(input.userAgent) : null },
     exclusions: 'login, account creation, unrelated clicks, stored signature images, management actions and AI output are not signatures'
   };
   const inserted = await db.query<{ id: string }>(
@@ -438,6 +439,8 @@ export async function completeSyntheticEmbeddedSession(db: Db, input: {
   contractorId?: string | null;
   authenticatedUserId?: string | null;
   actorType: 'contractor' | 'management';
+  ipAddress?: string | null;
+  userAgent?: string | null;
 }) {
   if (!input.affirmativeSignatureIntent || !input.identityAssertion) throw new Error('signature intent and identity assertion must be separate affirmative acts at completion');
   const initialSession = await db.query<{ signature_envelope_id: string }>(
@@ -483,7 +486,7 @@ export async function completeSyntheticEmbeddedSession(db: Db, input: {
 
   const completedSession = await db.query<{ id: string }>(
     `update embedded_signing_sessions set status='completed',first_used_at=coalesce(first_used_at,now()),evidence=evidence||$3::jsonb where organization_id=$1 and id=$2 and status in ('created','opened') returning id`,
-    [input.organizationId,input.embeddedSigningSessionId,JSON.stringify({ completedAt: new Date().toISOString(), completionActorType: input.actorType })]
+    [input.organizationId,input.embeddedSigningSessionId,JSON.stringify({ completedAt: new Date().toISOString(), completionActorType: input.actorType, capture: { ipAddressPresent: Boolean(input.ipAddress), userAgentHash: input.userAgent ? sha256Hex(input.userAgent) : null } })]
   );
   if (!completedSession.rows[0]) throw new Error('embedded signing session is no longer active');
   const signedRecipient = await db.query<{ id: string }>(
@@ -552,12 +555,12 @@ export async function getSignatureWebhookConfiguration(db: Db, input: { organiza
 
 const allowedWebhookSecretEnvironmentVariables: Record<SignatureProviderName, string> = {
   synthetic: 'SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET',
-  boldsign: 'BOLDSIGN_WEBHOOK_MASTER_SECRET',
-  dropbox_sign: 'DROPBOX_SIGN_WEBHOOK_MASTER_SECRET',
-  signnow: 'SIGNNOW_WEBHOOK_MASTER_SECRET',
-  pandadoc: 'PANDADOC_WEBHOOK_MASTER_SECRET',
-  docusign: 'DOCUSIGN_WEBHOOK_MASTER_SECRET',
-  adobe_acrobat_sign: 'ADOBE_ACROBAT_SIGN_WEBHOOK_MASTER_SECRET'
+  esign_provider_a: 'ESIGN_PROVIDER_A_WEBHOOK_MASTER_SECRET',
+  esign_provider_b: 'ESIGN_PROVIDER_B_WEBHOOK_MASTER_SECRET',
+  esign_provider_c: 'ESIGN_PROVIDER_C_WEBHOOK_MASTER_SECRET',
+  esign_provider_d: 'ESIGN_PROVIDER_D_WEBHOOK_MASTER_SECRET',
+  esign_provider_e: 'ESIGN_PROVIDER_E_WEBHOOK_MASTER_SECRET',
+  esign_provider_f: 'ESIGN_PROVIDER_F_WEBHOOK_MASTER_SECRET'
 };
 
 function deriveWebhookSecret(masterSecret: string, context: { organizationId: string; provider: SignatureProviderName; endpointIdentifier: string }) {
@@ -768,4 +771,3 @@ export async function reconcileSignatureEnvelope(db: Db, input: { organizationId
     return { providerEnvelope: null, reconciliationStatus: 'provider_error' as const, errorType: error instanceof Error ? error.name : 'unknown_error' };
   }
 }
-

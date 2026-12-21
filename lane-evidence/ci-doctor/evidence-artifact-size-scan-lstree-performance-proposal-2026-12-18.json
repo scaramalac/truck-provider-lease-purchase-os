@@ -1,0 +1,76 @@
+{
+  "artifact": "evidence-artifact-size-scan-lstree-performance-proposal/v1",
+  "author": "ci-doctor",
+  "generatedAtUtc": "2026-12-18T07:53:09Z",
+  "canonAtMeasurement": "f77b768528d9961f35dcbdaf22c384762b612da1",
+  "status": "post-batch-validation-infrastructure-patch-candidate-not-authorized",
+  "host": {
+    "platform": "Windows",
+    "shell": "Git Bash",
+    "contention": "fleet-contended single host"
+  },
+  "inputInventory": {
+    "trackedFiles": 3372,
+    "evidencePrefixFiles": 2227
+  },
+  "spawnMeasurements": {
+    "gitLsFilesMs": 79,
+    "individualCatFileProbes": 100,
+    "individualCatFileMs": 11072,
+    "perProbeMs": 110.72,
+    "estimatedEvidenceProbeMs": 246568,
+    "singleLsTreeMs": 297,
+    "singleLsTreeRows": 2227
+  },
+  "failureCaseComparison": {
+    "canon": "f77b768528d9961f35dcbdaf22c384762b612da1",
+    "expectedFailureReason": "pre-batch mutated Gate-C artifact remains unlanded until op0 restoration",
+    "current": {
+      "exit": 1,
+      "elapsedMs": 293111
+    },
+    "patched": {
+      "exit": 1,
+      "elapsedMs": 16012
+    },
+    "stderrBytes": 203,
+    "stderrSha256": "89e690654cade7736d34687b1ee7614aad5da08b50cb79effdb46f68893bae95",
+    "stderrByteIdentical": true,
+    "speedupX": 18.3
+  },
+  "stagingV2PositiveExecution": {
+    "tree": "66587461ce1502d2660c1cf67a6d984dbfb78dda",
+    "scratchCommit": "aa478fac0e098c4402662147085fdca0db715844",
+    "exit": 0,
+    "elapsedMs": 18560,
+    "stdout": "evidence-artifact size scan passed: 70 oversize evidence artifact(s) inspected, 3324 tracked files enumerated\n",
+    "stdoutBytes": 110,
+    "stdoutSha256": "b8793901569b82ddb7c3077902fb2729338ddbabcae4751b8b594119a7d1472a",
+    "stderrBytes": 0
+  },
+  "patch": {
+    "file": "lane-evidence/ci-doctor/evidence-artifact-size-scan-lstree-batch-v1.patch",
+    "sha256": "31630f8b788f42c747f6a4e1e03a0fa5c71e84151315afb486814942bb450136",
+    "bytes": 2320,
+    "crlfCount": 0,
+    "nulCount": 0,
+    "applyCheckExit": 0,
+    "baseScannerBlob": "ea5e445aa258214e83fce5e5c0b2b383041f7923",
+    "baseScannerSha256": "468e58ad1d842d1766a4ef672be3a734dc9a5fe801d43efa97234cbe9be74d2e",
+    "patchedScannerBlob": "f5bdf02e6d73bb279c57eb0107fa83b231add45e",
+    "patchedScannerSha256": "492fa3aed062f4ff40f70dbe276bd2f5e9a8e37b2aee7267114a024df5b9812b",
+    "patchedScannerBytes": 13928
+  },
+  "validation": {
+    "projectTypecheckExit": 0,
+    "positiveControlsExecutedInScannerRuns": true,
+    "patchGeneratedFromCanonicalGitShowBytes": true,
+    "windowsCrlfFilesystemBytesNotUsed": true
+  },
+  "nonAuthorizations": [
+    "not part of staging v2",
+    "not a mutation of frozen staging bytes",
+    "not independently reviewed",
+    "not landing authorization"
+  ]
+}

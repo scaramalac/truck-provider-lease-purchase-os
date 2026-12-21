@@ -1,0 +1,38 @@
+final-restrictions-docs-review-probe
+commit=a695c2d020a4d131d49542429081b981fbde5348
+PASS reviewed commit identity exact
+PASS commit changed exact documentation/evidence path set
+PASS commit touched no controlled product/legal implementation surface
+PASS reviewed commit is ancestor of integration head
+PASS exact canonical identity PHASE11_REQUIREMENTS_TRACEABILITY.md
+PASS exact canonical identity PHASE12_REQUIREMENTS_TRACEABILITY.csv
+PASS exact canonical identity final-restrictions-semantics-repair-2026-12-18.md
+PASS committed Phase 11 blob LF-only
+PASS committed artifact blob LF-only
+PASS committed Phase 12 CSV remains uniform CRLF
+PASS phase11 valid UTF-8 without cp1252 bytes
+PASS phase12 valid UTF-8 without cp1252 bytes
+PASS artifact valid UTF-8 without cp1252 bytes
+PASS aggregate counts unchanged exact
+PASS P11-037 row unchanged at reviewed head
+PASS no controlled implementation drift since reviewed commit
+PASS diff confined to one row in each matrix
+PASS row classification posture exact
+PASS row implementation needles exact
+PASS row associated_tests exact eight-file inventory
+PASS row associated_tests is not union-merged verification narrative
+PASS row verification negative-space needles exact
+PASS row status/defects preserve partial-control boundary
+PASS migration 0225 attestation exact shape
+PASS production-isolation module exact shape
+PASS assertion invoked at login
+PASS assertion invoked at session establishment
+PASS startup dependency registration in instrumentation.ts
+PASS admin reset surface exact shape
+PASS uat surface synthetic-fixture facts exact
+PASS production readiness prohibition exact
+PASS scrub/auth-control-plane/fixture-db/uat test facts exact
+PASS isolation-probe positive/negative controls exist in auth-control-plane tests
+PASS no comprehensive data-classification enforcement implementation surface
+PASS artifact self-description needles exact
+summary: 35/35 PASS

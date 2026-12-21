@@ -1,0 +1,227 @@
+{
+  "schema": "data-analyst/fleet-throughput-snapshot/v1",
+  "generatedAtUtc": "2026-12-18T06:45:48Z",
+  "integrationPin": "a632ef93ea8ef37b6c76130fd6a9a447b425d07f",
+  "integrationPinSubject": "noe: staging 0371 prereview gate-c cross-patch FAIL",
+  "window": {
+    "startUtc": "2026-12-17T06:32:54Z",
+    "endUtc": "2026-12-18T06:32:54Z",
+    "hours": 24
+  },
+  "method": {
+    "source": "git log <pin> --since=2026-12-17T06:32:54Z --format=%H%cI%s --name-only",
+    "kindClassification": "evidence-only when every listed file is lane-evidence/**; product-or-repo-only when none is; mixed when both; no-file-list when git emitted no file list (normally merge artifacts)",
+    "laneAttribution": "subject lane-evidence(<lane>) or conventional prefix first; otherwise single touched lane-evidence/<lane>/ directory; merge/no-file-list and multi-lane/shared subjects remain attribution-limited"
+  },
+  "rolling24h": {
+    "commits": 1113,
+    "commitsPerHour": 46.38,
+    "byKind": {
+      "evidence-only": 1002,
+      "no-file-list": 87,
+      "mixed-product-and-evidence": 21,
+      "product-or-repo-only": 3
+    },
+    "productOrRepoTouchingCommits": 24,
+    "byLane": {
+      "swarm-bot": 133,
+      "noe": 131,
+      "pluto": 115,
+      "merge/unknown": 76,
+      "coordination/unknown": 64,
+      "metric": 32,
+      "viktor": 32,
+      "pr-shepherd": 32,
+      "atlas": 31,
+      "code-reaper": 30,
+      "gino": 30,
+      "ci-doctor": 29,
+      "pat": 27,
+      "arsen": 26,
+      "angel": 26,
+      "avatar": 25,
+      "cto": 25,
+      "release-tester": 25,
+      "code-health": 22,
+      "alva": 19,
+      "ariel": 17,
+      "data-analyst": 16,
+      "arman": 15,
+      "security-reviewer": 15,
+      "technical-writer": 14,
+      "dana": 13,
+      "devin-coach": 13,
+      "qa": 13,
+      "compliance": 13,
+      "software-factory": 12,
+      "lane-evidence": 12,
+      "latency-optimizer": 11,
+      "anomaly-watcher": 10,
+      "qa-engineer": 5,
+      "gate-c": 2,
+      "validation-witness": 2
+    },
+    "hourly": {
+      "2026-12-17T06:00Z": {
+        "total": 23,
+        "evidence-only": 20,
+        "no-file-list": 2,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-17T07:00Z": {
+        "total": 65,
+        "evidence-only": 49,
+        "no-file-list": 11,
+        "mixed-product-and-evidence": 5
+      },
+      "2026-12-17T08:00Z": {
+        "total": 66,
+        "evidence-only": 58,
+        "no-file-list": 2,
+        "mixed-product-and-evidence": 3,
+        "product-or-repo-only": 3
+      },
+      "2026-12-17T09:00Z": {
+        "total": 50,
+        "evidence-only": 50
+      },
+      "2026-12-17T10:00Z": {
+        "total": 50,
+        "evidence-only": 49,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-17T11:00Z": {
+        "total": 58,
+        "evidence-only": 57,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-17T12:00Z": {
+        "total": 67,
+        "evidence-only": 66,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-17T13:00Z": {
+        "total": 54,
+        "evidence-only": 53,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-17T14:00Z": {
+        "total": 39,
+        "evidence-only": 38,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-17T15:00Z": {
+        "total": 42,
+        "evidence-only": 41,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-17T16:00Z": {
+        "total": 44,
+        "evidence-only": 43,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-17T17:00Z": {
+        "total": 61,
+        "evidence-only": 55,
+        "no-file-list": 5,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-17T18:00Z": {
+        "total": 91,
+        "evidence-only": 75,
+        "no-file-list": 15,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-17T19:00Z": {
+        "total": 101,
+        "evidence-only": 79,
+        "no-file-list": 21,
+        "mixed-product-and-evidence": 1
+      },
+      "2026-12-17T20:00Z": {
+        "total": 19,
+        "no-file-list": 5,
+        "evidence-only": 14
+      },
+      "2026-12-17T21:00Z": {
+        "total": 11,
+        "no-file-list": 2,
+        "evidence-only": 9
+      },
+      "2026-12-17T22:00Z": {
+        "total": 7,
+        "no-file-list": 1,
+        "evidence-only": 6
+      },
+      "2026-12-17T23:00Z": {
+        "total": 28,
+        "evidence-only": 24,
+        "no-file-list": 4
+      },
+      "2026-12-18T00:00Z": {
+        "total": 53,
+        "evidence-only": 49,
+        "no-file-list": 4
+      },
+      "2026-12-18T01:00Z": {
+        "total": 30,
+        "no-file-list": 3,
+        "evidence-only": 27
+      },
+      "2026-12-18T02:00Z": {
+        "total": 10,
+        "evidence-only": 8,
+        "no-file-list": 2
+      },
+      "2026-12-18T03:00Z": {
+        "total": 10,
+        "evidence-only": 9,
+        "no-file-list": 1
+      },
+      "2026-12-18T04:00Z": {
+        "total": 49,
+        "evidence-only": 42,
+        "mixed-product-and-evidence": 1,
+        "no-file-list": 6
+      },
+      "2026-12-18T05:00Z": {
+        "total": 46,
+        "evidence-only": 45,
+        "no-file-list": 1
+      },
+      "2026-12-18T06:00Z": {
+        "total": 39,
+        "evidence-only": 36,
+        "no-file-list": 2,
+        "mixed-product-and-evidence": 1
+      }
+    }
+  },
+  "postHardFreeze": {
+    "freezeCommit": "d595a03d59bb81dcd5c459e4079e0c8373933aa7",
+    "freezeCommitTimeUtc": "2026-12-17T08:56:24Z",
+    "throughPin": "a632ef93ea8ef37b6c76130fd6a9a447b425d07f",
+    "commits": 963,
+    "evidenceOnly": 879,
+    "mixedProductAndEvidence": 12,
+    "productOrRepoOnly": 0,
+    "noFileList": 72,
+    "nonLaneEvidencePathsTouched": [
+      "docs/ARCHITECTURE-CURRENT-STATE.md",
+      "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+      "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+      "docs/PRODUCTION_READINESS.md"
+    ],
+    "interpretation": "zero net diff is observed in frozen product-surface paths from the freeze commit to the pin; the only non-lane-evidence net docs changes are the four enumerated root-docs/traceability files. Commit-kind classification cannot unfold no-file-list merge artifacts by itself, so this freeze statement relies on the net tree comparison plus PAT range conformance monitoring rather than per-commit merge expansion.",
+    "frozenSurfaceNetDiff": {
+      "comparison": "git diff --name-only d595a03d59bb81dcd5c459e4079e0c8373933aa7..a632ef93ea8ef37b6c76130fd6a9a447b425d07f -- app lib db tests scripts docs/evidence",
+      "differingPaths": 0
+    }
+  },
+  "limits": [
+    "raw integration commits measure coordination activity, not accepted product throughput",
+    "lane attribution remains approximate for merge/no-file-list and nonstandard coordination subjects",
+    "this snapshot is pinned at a632ef93 even though integration evidence canon continues to move",
+    "commit-kind classification does not enumerate files for merge commits; frozen-surface compliance is assessed by net tree diff and PAT monitoring, not by those commit file lists"
+  ]
+}

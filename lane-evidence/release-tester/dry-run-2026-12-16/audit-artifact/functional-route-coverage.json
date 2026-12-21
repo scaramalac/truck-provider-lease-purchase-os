@@ -1,0 +1,1414 @@
+{
+  "generatedAt": "2026-12-16T18:02:28.921Z",
+  "gitCommit": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b",
+  "summary": {
+    "totalRoutes": 64,
+    "pageRoutes": 47,
+    "apiRoutes": 17,
+    "directE2eCovered": 55,
+    "responsiveCoveredPages": 23,
+    "mobileCoveredPages": 15,
+    "accessibilityCoveredPages": 22,
+    "errorPathCovered": 28,
+    "routesWithAnyGap": 49
+  },
+  "routes": [
+    {
+      "file": "app/(authenticated)/administration/decisions/page.tsx",
+      "path": "/administration/decisions",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "legal-documents.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/administration/page.tsx",
+      "path": "/administration",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "auth-shell.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": [
+        "mobile-viewport",
+        "accessibility-scan"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/ancillary-revenue/page.tsx",
+      "path": "/ancillary-revenue",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "ancillary-services.spec.ts",
+        "contractor-ui.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "phase12-functional-assurance.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/compliance/page.tsx",
+      "path": "/compliance",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "auth-shell.spec.ts",
+        "responsive-matrix.spec.ts",
+        "uat.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "mobile-viewport",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/contractors/[id]/page.tsx",
+      "path": "/contractors/[id]",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": true,
+      "directE2eSpecs": [
+        "contractor-ui.spec.ts",
+        "legal-workflows.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/contractors/page.tsx",
+      "path": "/contractors",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "contractor-ui.spec.ts",
+        "legal-workflows.spec.ts",
+        "lifecycle.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/dashboard/page.tsx",
+      "path": "/dashboard",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts",
+        "lifecycle.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "profitability.spec.ts",
+        "responsive-matrix.spec.ts",
+        "ui-foundation.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/disputes/page.tsx",
+      "path": "/disputes",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts",
+        "lifecycle.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts",
+        "lifecycle.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/(authenticated)/equipment-financing/page.tsx",
+      "path": "/equipment-financing",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "lifecycle.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/equipment/page.tsx",
+      "path": "/equipment",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts",
+        "contractor-ui.spec.ts",
+        "lifecycle.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/(authenticated)/escrow-reserves/page.tsx",
+      "path": "/escrow-reserves",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts",
+        "settlement-escrow.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/(authenticated)/help/page.tsx",
+      "path": "/help",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "auth-shell.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "mobile-viewport",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/integrations/page.tsx",
+      "path": "/integrations",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "auth-shell.spec.ts",
+        "responsive-matrix.spec.ts",
+        "uat.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": [
+        "mobile-viewport",
+        "accessibility-scan"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+      "path": "/lease-agreements/[contractId]/prepare",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": true,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts",
+        "legal-documents.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/lease-agreements/page.tsx",
+      "path": "/lease-agreements",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts",
+        "legal-documents.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/(authenticated)/legal-documents/[templateId]/page.tsx",
+      "path": "/legal-documents/[templateId]",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": true,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts",
+        "legal-documents.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/legal-documents/page.tsx",
+      "path": "/legal-documents",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "auth-shell.spec.ts",
+        "legal-documents.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/(authenticated)/legal-workflows/[workflowId]/page.tsx",
+      "path": "/legal-workflows/[workflowId]",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": true,
+      "directE2eSpecs": [
+        "legal-signing.spec.ts",
+        "legal-workflows.spec.ts",
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "legal-signing.spec.ts",
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/legal-workflows/page.tsx",
+      "path": "/legal-workflows",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "legal-workflows.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/legal-workflows/sign/[sessionId]/page.tsx",
+      "path": "/legal-workflows/sign/[sessionId]",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": true,
+      "directE2eSpecs": [
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "accessibility-scan"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/operating-kpis/page.tsx",
+      "path": "/operating-kpis",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "auth-shell.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": [
+        "mobile-viewport",
+        "accessibility-scan"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/operations/page.tsx",
+      "path": "/operations",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "mobile-viewport",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/ownership-progress/page.tsx",
+      "path": "/ownership-progress",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts",
+        "lifecycle.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/(authenticated)/performance/analytics/page.tsx",
+      "path": "/performance/analytics",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "performance-analytics.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [
+        "performance-analytics.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "performance-analytics.spec.ts"
+      ],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/performance/design-system/page.tsx",
+      "path": "/performance/design-system",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "performance-intelligence.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/performance/operations/page.tsx",
+      "path": "/performance/operations",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "performance-operations.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [
+        "performance-operations.spec.ts"
+      ],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/performance/page.tsx",
+      "path": "/performance",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "performance-intelligence.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [
+        "performance-intelligence.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "performance-intelligence.spec.ts"
+      ],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/performance/policy/page.tsx",
+      "path": "/performance/policy",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "performance-intelligence.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/performance/screening/page.tsx",
+      "path": "/performance/screening",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "performance-operations.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [
+        "performance-operations.spec.ts"
+      ],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx",
+      "path": "/performance/snapshots/[snapshotId]",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": true,
+      "directE2eSpecs": [],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "direct-e2e",
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/profitability/page.tsx",
+      "path": "/profitability",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "profitability.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/(authenticated)/reports/page.tsx",
+      "path": "/reports",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "auth-shell.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": [
+        "mobile-viewport",
+        "accessibility-scan"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/settlements/[id]/page.tsx",
+      "path": "/settlements/[id]",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": true,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts",
+        "phase12-functional-assurance.spec.ts",
+        "settlement-escrow.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport"
+      ]
+    },
+    {
+      "file": "app/(authenticated)/settlements/page.tsx",
+      "path": "/settlements",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "auth-shell.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts",
+        "settlement-escrow.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/(authenticated)/uat/page.tsx",
+      "path": "/uat",
+      "kind": "page",
+      "audience": "management",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts",
+        "uat.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/accept-invite/page.tsx",
+      "path": "/accept-invite",
+      "kind": "page",
+      "audience": "public",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/api/audit/export/route.ts",
+      "path": "/api/audit/export",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/api/documents/[documentId]/download/route.ts",
+      "path": "/api/documents/[documentId]/download",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": true,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts",
+        "legal-documents.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/api/finance/general-ledger.csv/route.ts",
+      "path": "/api/finance/general-ledger.csv",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": false,
+      "directE2eSpecs": [],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "api-contract-e2e",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/api/finance/profitability-pdf/route.ts",
+      "path": "/api/finance/profitability-pdf",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/api/legal-documents/package-zip/route.ts",
+      "path": "/api/legal-documents/package-zip",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "legal-documents.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/api/legal-documents/template/[templateId]/redline/route.ts",
+      "path": "/api/legal-documents/template/[templateId]/redline",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": true,
+      "directE2eSpecs": [],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "api-contract-e2e",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/api/legal-documents/version/[versionId]/docx/route.ts",
+      "path": "/api/legal-documents/version/[versionId]/docx",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": true,
+      "directE2eSpecs": [],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "api-contract-e2e",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/api/legal-documents/version/[versionId]/html/route.ts",
+      "path": "/api/legal-documents/version/[versionId]/html",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": true,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "legal-documents.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "legal-documents.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/api/legal-documents/version/[versionId]/pdf/route.ts",
+      "path": "/api/legal-documents/version/[versionId]/pdf",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": true,
+      "directE2eSpecs": [],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "api-contract-e2e",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/api/legal-workflows/[report]/[format]/route.ts",
+      "path": "/api/legal-workflows/[report]/[format]",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": true,
+      "directE2eSpecs": [
+        "legal-workflows.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/api/portal/performance-report.pdf/route.ts",
+      "path": "/api/portal/performance-report.pdf",
+      "kind": "api",
+      "audience": "contractor-portal",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "performance-intelligence.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [
+        "performance-intelligence.spec.ts"
+      ],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/api/reports/ancillary/route.ts",
+      "path": "/api/reports/ancillary",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "ancillary-services.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/api/reports/performance.csv/route.ts",
+      "path": "/api/reports/performance.csv",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "performance-analytics.spec.ts",
+        "performance-intelligence.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [
+        "performance-intelligence.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "performance-analytics.spec.ts",
+        "performance-intelligence.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/api/reports/performance.pdf/route.ts",
+      "path": "/api/reports/performance.pdf",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "performance-analytics.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "performance-analytics.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/api/reports/performance.xlsx/route.ts",
+      "path": "/api/reports/performance.xlsx",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "performance-analytics.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "performance-analytics.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/api/webhooks/signature/[provider]/[organizationId]/route.ts",
+      "path": "/api/webhooks/signature/[provider]/[organizationId]",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": true,
+      "directE2eSpecs": [],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "api-contract-e2e",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/forbidden/page.tsx",
+      "path": "/forbidden",
+      "kind": "page",
+      "audience": "public",
+      "dynamic": false,
+      "directE2eSpecs": [],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "direct-e2e",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/login/page.tsx",
+      "path": "/login",
+      "kind": "page",
+      "audience": "public",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "accessibility-management.spec.ts",
+        "ancillary-services.spec.ts",
+        "auth-shell.spec.ts",
+        "contractor-portal.spec.ts",
+        "contractor-ui.spec.ts",
+        "kpi-governance.spec.ts",
+        "legal-documents.spec.ts",
+        "legal-signing.spec.ts",
+        "legal-workflows.spec.ts",
+        "lifecycle.spec.ts",
+        "mfa-setup.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "performance-analytics.spec.ts",
+        "performance-intelligence.spec.ts",
+        "performance-operations.spec.ts",
+        "phase12-functional-assurance.spec.ts",
+        "profitability.spec.ts",
+        "responsive-matrix.spec.ts",
+        "settlement-escrow.spec.ts",
+        "uat.spec.ts",
+        "ui-foundation.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [
+        "mobile-accessibility.spec.ts"
+      ],
+      "accessibilitySpecs": [
+        "mfa-setup.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "ancillary-services.spec.ts",
+        "auth-shell.spec.ts",
+        "lifecycle.spec.ts",
+        "mobile-accessibility.spec.ts",
+        "responsive-matrix.spec.ts",
+        "settlement-escrow.spec.ts"
+      ],
+      "coverageGaps": []
+    },
+    {
+      "file": "app/mfa-setup/page.tsx",
+      "path": "/mfa-setup",
+      "kind": "page",
+      "audience": "authenticated",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "mfa-setup.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/page.tsx",
+      "path": "/",
+      "kind": "page",
+      "audience": "public",
+      "dynamic": false,
+      "directE2eSpecs": [],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "direct-e2e",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/portal/agreements/page.tsx",
+      "path": "/portal/agreements",
+      "kind": "page",
+      "audience": "contractor-portal",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "legal-signing.spec.ts",
+        "legal-workflows.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "legal-workflows.spec.ts"
+      ],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "accessibility-scan"
+      ]
+    },
+    {
+      "file": "app/portal/agreements/sign/[sessionId]/page.tsx",
+      "path": "/portal/agreements/sign/[sessionId]",
+      "kind": "page",
+      "audience": "contractor-portal",
+      "dynamic": true,
+      "directE2eSpecs": [
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport",
+        "accessibility-scan"
+      ]
+    },
+    {
+      "file": "app/portal/page.tsx",
+      "path": "/portal",
+      "kind": "page",
+      "audience": "contractor-portal",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "ancillary-services.spec.ts",
+        "auth-shell.spec.ts",
+        "contractor-portal.spec.ts",
+        "legal-workflows.spec.ts",
+        "lifecycle.spec.ts",
+        "responsive-matrix.spec.ts",
+        "settlement-escrow.spec.ts"
+      ],
+      "responsiveSpecs": [
+        "responsive-matrix.spec.ts"
+      ],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "mobile-viewport",
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/portal/performance/page.tsx",
+      "path": "/portal/performance",
+      "kind": "page",
+      "audience": "contractor-portal",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "performance-intelligence.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [
+        "performance-intelligence.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "performance-intelligence.spec.ts"
+      ],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport"
+      ]
+    },
+    {
+      "file": "app/portal/settlements/[id]/page.tsx",
+      "path": "/portal/settlements/[id]",
+      "kind": "page",
+      "audience": "contractor-portal",
+      "dynamic": true,
+      "directE2eSpecs": [
+        "contractor-portal.spec.ts",
+        "phase12-functional-assurance.spec.ts",
+        "settlement-escrow.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [
+        "settlement-escrow.spec.ts"
+      ],
+      "errorPathSpecs": [
+        "phase12-functional-assurance.spec.ts"
+      ],
+      "coverageGaps": [
+        "responsive-viewport-matrix",
+        "mobile-viewport"
+      ]
+    },
+    {
+      "file": "app/portal/statement.csv/route.ts",
+      "path": "/portal/statement.csv",
+      "kind": "api",
+      "audience": "api",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "lifecycle.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/reset-password/page.tsx",
+      "path": "/reset-password",
+      "kind": "page",
+      "audience": "public",
+      "dynamic": false,
+      "directE2eSpecs": [
+        "auth-shell.spec.ts"
+      ],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "accessibility-scan",
+        "error-path"
+      ]
+    },
+    {
+      "file": "app/select-organization/page.tsx",
+      "path": "/select-organization",
+      "kind": "page",
+      "audience": "authenticated",
+      "dynamic": false,
+      "directE2eSpecs": [],
+      "responsiveSpecs": [],
+      "mobileSpecs": [],
+      "accessibilitySpecs": [],
+      "errorPathSpecs": [],
+      "coverageGaps": [
+        "direct-e2e",
+        "accessibility-scan",
+        "error-path"
+      ]
+    }
+  ]
+}

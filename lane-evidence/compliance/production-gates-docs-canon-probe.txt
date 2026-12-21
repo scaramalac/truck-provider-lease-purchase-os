@@ -1,0 +1,43 @@
+production-gates-docs-review-probe
+commit=3763e460ea3570e06eb71887c8a754fc2230dfe6
+PASS reviewed commit identity exact
+PASS commit changed exact documentation/evidence path set
+PASS commit touched no controlled product/legal implementation surface
+PASS reviewed commit is ancestor of integration head
+PASS exact canonical identity PHASE11_REQUIREMENTS_TRACEABILITY.md
+PASS exact canonical identity PHASE12_REQUIREMENTS_TRACEABILITY.csv
+PASS exact canonical identity production-approval-gates-semantics-repair-2026-12-18.md
+PASS committed Phase 11 blob LF-only
+PASS committed artifact blob LF-only
+PASS committed Phase 12 CSV remains uniform CRLF
+PASS phase11 valid UTF-8 without cp1252/replacement corruption
+PASS phase12 valid UTF-8 without cp1252/replacement corruption
+PASS artifact valid UTF-8 without cp1252/replacement corruption
+PASS aggregate counts unchanged exact
+PASS P11-035 row unchanged at reviewed head
+PASS no controlled implementation drift since reviewed commit
+PASS diff confined to one row in each matrix
+PASS row classification and approval posture exact
+PASS row implementation hard-block and gate inventory needles
+PASS row evidence preserves negative/no-positive boundary
+PASS row status/defects preserve approval-pending boundary
+PASS migration 0106 exact legal production hard blocks
+PASS no later migration drops legal production hard checks
+PASS no later migration sets legal activation unblocked
+PASS migration 0009 exact domain arrays
+PASS migration 0009 approval evidence/unexpired/separation logic
+PASS migration 0007 non-synthetic consequential gates exact
+PASS migration 0008 contract/settlement gate exact
+PASS purchase/title activation gates exact
+PASS migration 0114 legal execution operational gate coverage exact
+PASS launch-gate action evidence/separation/idempotency facts exact
+PASS compliance surface facts exact
+PASS database-foundation negative-gate test facts exact
+PASS auth production isolation test facts exact
+PASS provider mock-only fail-closed test facts exact
+PASS lifecycle launch-gate idempotency test facts exact
+PASS mock provider source fail-closed facts
+PASS no positive artifact-complete multi-domain unlock test exists
+PASS no production deployment/provider activation implementation surface
+PASS artifact self-description needles exact
+summary: 40/40 PASS

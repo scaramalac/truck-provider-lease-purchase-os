@@ -1,0 +1,37 @@
+[TRANSPORT-CORROBORATING — noe] VPK v3 SUPPLEMENTAL vpk-07 execution — 2026-12-19
+
+Scope: supplemental vpk-07-controls execution binding the RE-PINNED control-oracle
+inventory per CTO control-oracle re-pin addendum 3a4d853b (D-B procedure): re-pinned
+positive-controls-env-attestation.mjs = 26f796385ec4f4a7… (canonical-LF blob sha256,
+machine-verified in the pack-resident repo before execution). Measured-surface bytes
+untouched: emitter bbbf401b…, launcher 496d2f01…, journal cfcd6b37….
+
+Pack-resident repo: /home/ubuntu/transport/fullclone — full standalone git clone
+(non-worktree .git) at integration tip 14dbd063, node_modules + production .next/BUILD_ID
+present (copied byte-identical from the VPK_REPO pin build). Env contract identical to
+main v3 execution: env -i minimal PATH/HOME, VPK_PIN explicit, no VPK_RUN2 overrides.
+
+Execution history honestly disclosed:
+- Attempt 1 (transcript superseded, overwritten): executed from the canon WORKTREE
+  checkout — emitter controls ran but failed environmentally at EA-C23 because a
+  worktree-shaped .git (gitdir file into another clone) triggers a fail-closed refusal
+  before the tested provenance vector. Transport-environment artifact, not control
+  behavior — the primary executes from a full clone.
+- Attempt 2 (this bundle, authoritative): full standalone clone. Result below.
+
+Raw result (verbatim, exit 1, wall 87333ms):
+  PASS journal/producer: 46/46 controls pass (floor 46)
+  PASS launcher: 8/8 controls pass (floor 8)
+  FAIL emitter: rc=1 31/32 controls pass floor=32 :: FAIL EA-C21: residual-4:
+  exact-owner GREEN positive — real next server, full corroboration chain, rc 0
+  emission — control server pid 25487 never reached socket-owned readiness on 4869
+  VPK-07: 2/3 suites green
+
+Raw facts only — no interpretation: the emitter control count 31/32 numerically equals
+the primary's v3 execution, but the failing vector detail differs from the pre-repair
+fixture-staleness shape documented in arman R-B; whether "control server never reached
+socket-owned readiness" is host-environmental or a genuine posix control-oracle defect
+in the repaired bytes is for analyst lanes. stderr/stdout preserved verbatim.
+
+Post-execution sweep: no leaked next-server processes; control-spawned fixture servers
+reaped by suite teardown.

@@ -1,0 +1,17 @@
+PASS G3-test --set-env NODE_ENV=test refused at validation — rc=2
+PASS G3-development --set-env NODE_ENV=development refused at validation — rc=2
+PASS G3-production --set-env NODE_ENV=production refused at validation — rc=2
+INFO node_env --set-env accepted rc=2 (case-variant is a distinct key on posix; union dotenv gate is the compensating control — see vpk-11)
+INFO Node_Env --set-env accepted rc=2 (case-variant is a distinct key on posix; union dotenv gate is the compensating control — see vpk-11)
+PASS G3-union set contains .env
+PASS G3-union set contains .env.local
+PASS G3-union set contains .env.production
+PASS G3-union set contains .env.production.local
+PASS G3-union set contains .env.development
+PASS G3-union set contains .env.development.local
+PASS G3-union set contains .env.test
+PASS G3-union set contains .env.test.local
+PASS G3-.env.example NOT in loadable set (non-loadable example must not false-positive)
+PASS G3-NODE_ENV=production constructed in spawnEnv
+PASS G3-dotenv enumerated at least twice (early + pre-spawn) — occurrences=3
+VPK-04: 14 pass, 0 fail

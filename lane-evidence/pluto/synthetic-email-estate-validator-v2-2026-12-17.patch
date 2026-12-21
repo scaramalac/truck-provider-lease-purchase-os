@@ -1,0 +1,569 @@
+diff --git a/package.json b/package.json
+index a69bcc49..4bdf0fe5 100644
+--- a/package.json
++++ b/package.json
+@@ -23,6 +23,7 @@
+     "validate:migration-list": "node scripts/sync-migration-list.mjs --check",
+     "validate:integration-contracts": "tsx scripts/validate-integration-contracts.ts",
+     "validate:v5-reference-fixtures": "tsx scripts/validate-v5-reference-fixtures.ts",
++    "validate:synthetic-email-estate": "tsx scripts/validate-synthetic-email-estate.ts",
+     "export:public": "tsx scripts/export-public-allowlist.ts",
+     "test:backup-restore": "tsx scripts/backup-restore-test.ts",
+     "validate:legal": "tsx scripts/validate-legal-package.ts",
+diff --git a/scripts/validate-synthetic-email-estate.ts b/scripts/validate-synthetic-email-estate.ts
+new file mode 100644
+index 00000000..781d9a96
+--- /dev/null
++++ b/scripts/validate-synthetic-email-estate.ts
+@@ -0,0 +1,117 @@
++import './load-env';
++import crypto from 'node:crypto';
++import { migrationDb, migrationOwnerDbClient } from './fixture-db';
++import { getEnv } from '@/lib/env';
++import {
++  evaluateSyntheticEmailEstate,
++  inspectSyntheticEmailDatabase,
++  scanSyntheticEmailLiterals,
++  SYNTHETIC_EMAIL_SCAN_SURFACES
++} from '../tests/helpers/synthetic-email-estate';
++
++function enabled(value: string | undefined) {
++  return /^(1|true|yes)$/i.test(value ?? '');
++}
++
++type NegativeProbeArrangement = {
++  userId: string;
++  probeEmail: string;
++};
++
++async function arrangeNegativeProbe(probeEmail: string): Promise<NegativeProbeArrangement> {
++  const expectedScratchDatabase = process.env.SYNTHETIC_EMAIL_SCRATCH_DATABASE;
++  if (!expectedScratchDatabase) {
++    throw new Error('SYNTHETIC_EMAIL_SCRATCH_DATABASE must exactly name the disposable scratch database before the negative probe may arrange committed synthetic state');
++  }
++  return migrationOwnerDbClient(async (db) => {
++    const database = await db.query<{ database_name: string }>('select current_database() database_name');
++    if (database.rows[0]?.database_name !== expectedScratchDatabase) {
++      throw new Error('synthetic-email negative probe refuses to arrange state outside the explicitly declared disposable scratch database');
++    }
++    await db.query('begin');
++    try {
++      const inserted = await db.query<{ id: string }>(
++        `insert into users(email,full_name,password_hash,status,mfa_required) values($1,'Synthetic email negative probe',null,'invited',false) returning id`,
++        [probeEmail]
++      );
++      const userId = inserted.rows[0]?.id;
++      if (!userId) throw new Error('negative-probe user insertion did not return an id');
++      await db.query('commit');
++      return { userId, probeEmail };
++    } catch (error) {
++      await db.query('rollback').catch(() => undefined);
++      throw error;
++    }
++  });
++}
++
++async function cleanupNegativeProbe(arrangement: NegativeProbeArrangement) {
++  await migrationOwnerDbClient(async (db) => {
++    await db.query('begin');
++    try {
++      await db.query('delete from users where id=$1 and email::text=$2', [arrangement.userId, arrangement.probeEmail]);
++      await db.query('commit');
++    } catch (error) {
++      await db.query('rollback').catch(() => undefined);
++      throw error;
++    }
++  });
++}
++
++async function runNegativeProbe() {
++  if (getEnv().APP_ENV === 'production') throw new Error('synthetic-email negative probe is prohibited in production');
++  const productionShapedDomain = `truckprovider${'.com'}`;
++  const probeEmail = `synthetic.negative.${crypto.randomUUID()}@${productionShapedDomain}`;
++  const arrangement = await arrangeNegativeProbe(probeEmail);
++  try {
++    const observed = await migrationDb(async (db) => inspectSyntheticEmailDatabase(db));
++    if (!observed.users.nonExampleEmails.includes(probeEmail)) {
++      return { status: 'fail' as const, detail: 'inserted production-shaped synthetic user was not detected through the migration-owner conformance oracle inspection' };
++    }
++    return { status: 'pass' as const, detail: 'migration-owner conformance oracle detected the committed production-shaped scratch user; arrangement was deleted after detection' };
++  } finally {
++    await cleanupNegativeProbe(arrangement);
++  }
++}
++
++async function main() {
++  const staticScan = scanSyntheticEmailLiterals(process.cwd(), SYNTHETIC_EMAIL_SCAN_SURFACES);
++  const staticOnly = enabled(process.env.SYNTHETIC_EMAIL_STATIC_ONLY);
++  const database = staticOnly ? undefined : await migrationDb(async (db) => inspectSyntheticEmailDatabase(db));
++  const negativeProbe = enabled(process.env.SYNTHETIC_EMAIL_NEGATIVE_PROBE)
++    ? await runNegativeProbe()
++    : { status: 'not-requested' as const };
++  const evaluation = evaluateSyntheticEmailEstate({
++    staticScan,
++    database,
++    databaseRequired: !staticOnly,
++    negativeProbe
++  });
++  console.log(JSON.stringify({
++    status: evaluation.status,
++    failures: evaluation.failures,
++    staticScan: {
++      surfaces: SYNTHETIC_EMAIL_SCAN_SURFACES,
++      scannedFiles: staticScan.scannedFiles,
++      occurrenceCount: staticScan.occurrenceCount,
++      negativeControlCount: staticScan.negativeControlCount,
++      nonIdentityCount: staticScan.nonIdentityCount,
++      violationCount: staticScan.violationCount,
++      productionViolationCount: staticScan.productionViolationCount,
++      identityViolationCount: staticScan.identityViolationCount,
++      violations: staticScan.violations.map(({ path: filePath, line, column, email, surface, detection, classification }) => ({ path: filePath, line, column, email, surface, detection, classification }))
++    },
++    database: database ?? { status: staticOnly ? 'not-run-static-only' : 'not-run' },
++    negativeProbe,
++    acceptanceBoundary: 'migration-owner conformance-oracle inspection proves seeded synthetic users/contractors and active company_owner identity domains as nonsecret estate data only, not runtime application behavior; portal/legal-signing/lifecycle/runtime harness regression remains separate executable evidence'
++  }, null, 2));
++  if (evaluation.status === 'fail') process.exitCode = 1;
++}
++
++main().catch((error) => {
++  console.error(JSON.stringify({
++    status: 'error',
++    error: error instanceof Error ? error.message : String(error)
++  }, null, 2));
++  process.exitCode = 1;
++});
+diff --git a/tests/helpers/synthetic-email-estate.ts b/tests/helpers/synthetic-email-estate.ts
+new file mode 100644
+index 00000000..5e77afa6
+--- /dev/null
++++ b/tests/helpers/synthetic-email-estate.ts
+@@ -0,0 +1,256 @@
++import fs from 'node:fs';
++import path from 'node:path';
++import type { PoolClient } from 'pg';
++
++export const SYNTHETIC_EMAIL_DOMAIN = '@example.invalid';
++export const EMAIL_LIKE_PATTERN = /(?:[A-Za-z0-9._%+-]*(?:\$\{[^}\n]+\}[A-Za-z0-9._%+-]*)+|[A-Za-z0-9._%+-]+)@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/gi;
++export const SYNTHETIC_EMAIL_NEGATIVE_CONTROL_MARKER = 'synthetic-email-negative-control';
++export const SYNTHETIC_EMAIL_SCAN_SURFACES = ['app', 'lib', 'db', 'scripts', 'tests'] as const;
++
++export type SyntheticEmailScanSurface = (typeof SYNTHETIC_EMAIL_SCAN_SURFACES)[number];
++
++export type SyntheticEmailOccurrence = {
++  path: string;
++  surface: SyntheticEmailScanSurface;
++  line: number;
++  column: number;
++  email: string;
++  domain: string;
++  detection: 'example-invalid' | 'production-shaped' | 'non-example-literal';
++  classification: 'synthetic-identity' | 'negative-control' | 'postgresql-uri-userinfo' | 'scrub-negative-fixture' | 'unclassified';
++  negativeControl: boolean;
++  violation: boolean;
++};
++
++export type SyntheticEmailStaticScanReport = {
++  scannedFiles: number;
++  occurrenceCount: number;
++  negativeControlCount: number;
++  nonIdentityCount: number;
++  violationCount: number;
++  occurrences: SyntheticEmailOccurrence[];
++  violations: SyntheticEmailOccurrence[];
++  productionViolationCount: number;
++  identityViolationCount: number;
++};
++
++export type SyntheticEmailDatabaseReport = {
++  users: {
++    total: number;
++    nonExampleCount: number;
++    nonExampleEmails: string[];
++  };
++  contractors: {
++    total: number;
++    withEmail: number;
++    nullEmail: number;
++    nonExampleCount: number;
++    nonExampleEmails: string[];
++  };
++  companyOwner: {
++    activeSubjectCount: number;
++    activeExampleInvalidCount: number;
++    nonExampleCount: number;
++    nonExampleEmails: string[];
++  };
++};
++
++export type SyntheticEmailEvaluation = {
++  status: 'pass' | 'fail';
++  failures: string[];
++};
++
++function isRecordDirectoryEntry(entry: fs.Dirent) {
++  return entry.isFile() || entry.isDirectory();
++}
++
++function walkFiles(directory: string): string[] {
++  if (!fs.existsSync(directory)) return [];
++  const output: string[] = [];
++  const pending = [directory];
++  while (pending.length) {
++    const current = pending.pop()!;
++    const entries = fs.readdirSync(current, { withFileTypes: true })
++      .filter((entry) => isRecordDirectoryEntry(entry) && !entry.isSymbolicLink())
++      .sort((a, b) => a.name.localeCompare(b.name));
++    for (const entry of entries) {
++      const fullPath = path.join(current, entry.name);
++      if (entry.isDirectory()) pending.push(fullPath);
++      else output.push(fullPath);
++    }
++  }
++  return output.sort();
++}
++
++function hasExactNegativeControlMarker(lines: string[], index: number) {
++  const markerWindow = lines.slice(Math.max(0, index - 1), index + 1).join('\n');
++  return markerWindow.includes(SYNTHETIC_EMAIL_NEGATIVE_CONTROL_MARKER);
++}
++
++function isPostgreSqlUriUserInfo(lineText: string, columnIndex: number) {
++  const prefix = lineText.slice(0, columnIndex);
++  return /postgres(?:ql)?:\/\/[^\s'"`]*$/i.test(prefix);
++}
++
++function isExactScrubNegativeFixture(relativePath: string, lineText: string, email: string) {
++  return relativePath === 'scripts/scrub-inventory-scan.ts'
++    && lineText.includes('nc.example-domain')
++    && email === ('a@' + 'example.com');
++}
++
++function classifyOccurrence(input: {
++  surface: SyntheticEmailScanSurface;
++  relativePath: string;
++  lines: string[];
++  index: number;
++  lineText: string;
++  columnIndex: number;
++  email: string;
++}): SyntheticEmailOccurrence['classification'] {
++  if (input.surface === 'tests' && hasExactNegativeControlMarker(input.lines, input.index)) return 'negative-control';
++  if (isPostgreSqlUriUserInfo(input.lineText, input.columnIndex)) return 'postgresql-uri-userinfo';
++  if (isExactScrubNegativeFixture(input.relativePath, input.lineText, input.email)) return 'scrub-negative-fixture';
++  return 'unclassified';
++}
++
++function scanText(surface: SyntheticEmailScanSurface, relativePath: string, text: string): SyntheticEmailOccurrence[] {
++  const lines = text.split(/\r?\n/);
++  const occurrences: SyntheticEmailOccurrence[] = [];
++  lines.forEach((lineText, index) => {
++    EMAIL_LIKE_PATTERN.lastIndex = 0;
++    for (const match of lineText.matchAll(EMAIL_LIKE_PATTERN)) {
++      const email = match[0].toLowerCase();
++      const domain = email.slice(email.lastIndexOf('@') + 1);
++      const detection = domain === 'example.invalid'
++        ? 'example-invalid' as const
++        : domain === 'truckprovider.com'
++          ? 'production-shaped' as const
++          : 'non-example-literal' as const;
++      const columnIndex = match.index ?? 0;
++      const classification = detection === 'example-invalid'
++        ? 'synthetic-identity' as const
++        : classifyOccurrence({
++          surface,
++          relativePath,
++          lines,
++          index,
++          lineText,
++          columnIndex,
++          email
++        });
++      const negativeControl = classification === 'negative-control';
++      const violation = detection !== 'example-invalid' && classification === 'unclassified';
++      occurrences.push({
++        path: relativePath,
++        surface,
++        line: index + 1,
++        column: columnIndex + 1,
++        email,
++        domain,
++        detection,
++        classification,
++        negativeControl,
++        violation
++      });
++    }
++  });
++  return occurrences;
++}
++
++export function scanSyntheticEmailLiterals(root = process.cwd(), surfaces: readonly SyntheticEmailScanSurface[] = SYNTHETIC_EMAIL_SCAN_SURFACES): SyntheticEmailStaticScanReport {
++  const occurrences: SyntheticEmailOccurrence[] = [];
++  let scannedFiles = 0;
++  for (const surface of surfaces) {
++    const surfaceRoot = path.join(root, surface);
++    for (const filePath of walkFiles(surfaceRoot)) {
++      const bytes = fs.readFileSync(filePath);
++      if (bytes.includes(0)) continue;
++      scannedFiles += 1;
++      const relativePath = path.relative(root, filePath).split(path.sep).join('/');
++      occurrences.push(...scanText(surface, relativePath, bytes.toString('utf8')));
++    }
++  }
++  const violations = occurrences.filter((occurrence) => occurrence.violation);
++  return {
++    scannedFiles,
++    occurrenceCount: occurrences.length,
++    negativeControlCount: occurrences.filter((occurrence) => occurrence.negativeControl).length,
++    nonIdentityCount: occurrences.filter((occurrence) => occurrence.classification === 'postgresql-uri-userinfo' || occurrence.classification === 'scrub-negative-fixture').length,
++    violationCount: violations.length,
++    occurrences,
++    violations,
++    productionViolationCount: violations.filter((occurrence) => occurrence.detection === 'production-shaped').length,
++    identityViolationCount: violations.filter((occurrence) => occurrence.detection === 'non-example-literal').length
++  };
++}
++
++export function isSyntheticExampleInvalidEmail(email: string): boolean {
++  const normalized = email.trim().toLowerCase();
++  return /^[^@\s]+@example\.invalid$/.test(normalized);
++}
++
++export async function inspectSyntheticEmailDatabase(db: PoolClient): Promise<SyntheticEmailDatabaseReport> {
++  const users = await db.query<{ email: string }>(`select email::text from users order by created_at,id`);
++  const contractors = await db.query<{ email: string | null }>(`select email::text from contractors order by created_at,id`);
++  const owners = await db.query<{ email: string }>(
++    `select distinct user_row.email::text
++       from users user_row
++       join user_roles role_row on role_row.user_id=user_row.id and role_row.revoked_at is null
++      where role_row.role_code='company_owner'
++        and user_row.status='active'
++      order by user_row.email::text`
++  );
++  const userOffenders = users.rows.map((row) => row.email).filter((email) => !isSyntheticExampleInvalidEmail(email));
++  const contractorEmails = contractors.rows.map((row) => row.email).filter((email): email is string => typeof email === 'string' && email.length > 0);
++  const contractorOffenders = contractorEmails.filter((email) => !isSyntheticExampleInvalidEmail(email));
++  const ownerEmails = owners.rows.map((row) => row.email);
++  const ownerOffenders = ownerEmails.filter((email) => !isSyntheticExampleInvalidEmail(email));
++  return {
++    users: {
++      total: users.rows.length,
++      nonExampleCount: userOffenders.length,
++      nonExampleEmails: userOffenders
++    },
++    contractors: {
++      total: contractors.rows.length,
++      withEmail: contractorEmails.length,
++      nullEmail: contractors.rows.length - contractorEmails.length,
++      nonExampleCount: contractorOffenders.length,
++      nonExampleEmails: contractorOffenders
++    },
++    companyOwner: {
++      activeSubjectCount: ownerEmails.length,
++      activeExampleInvalidCount: ownerEmails.length - ownerOffenders.length,
++      nonExampleCount: ownerOffenders.length,
++      nonExampleEmails: ownerOffenders
++    }
++  };
++}
++
++export function evaluateSyntheticEmailEstate(input: {
++  staticScan: SyntheticEmailStaticScanReport;
++  database?: SyntheticEmailDatabaseReport | undefined;
++  databaseRequired?: boolean;
++  negativeProbe?: { status: 'pass' | 'fail' | 'not-requested'; detail?: string } | undefined;
++}): SyntheticEmailEvaluation {
++  const failures: string[] = [];
++  const productionViolations = input.staticScan.violations.filter((occurrence) => occurrence.detection === 'production-shaped').length;
++  const identityViolations = input.staticScan.violations.filter((occurrence) => occurrence.detection === 'non-example-literal').length;
++  if (productionViolations > 0) {
++    failures.push(`unannotated production-shaped email literals remain: ${productionViolations}`);
++  }
++  if (identityViolations > 0) {
++    failures.push(`unclassified non-example.invalid email-like literals remain: ${identityViolations}`);
++  }
++  if (!input.database && input.databaseRequired !== false) {
++    failures.push('database estate inspection is required but was not executed');
++  }
++  if (input.database) {
++    if (input.database.users.nonExampleCount > 0) failures.push(`users contain non-example.invalid emails: ${input.database.users.nonExampleCount}`);
++    if (input.database.contractors.nonExampleCount > 0) failures.push(`contractors contain non-example.invalid emails: ${input.database.contractors.nonExampleCount}`);
++    if (input.database.companyOwner.activeExampleInvalidCount < 1) failures.push('no active company_owner grant uses an example.invalid identity');
++    if (input.database.companyOwner.nonExampleCount > 0) failures.push(`active company_owner grants contain non-example.invalid emails: ${input.database.companyOwner.nonExampleCount}`);
++  }
++  if (input.negativeProbe?.status === 'fail') failures.push(`negative canary sensitivity probe failed${input.negativeProbe.detail ? `: ${input.negativeProbe.detail}` : ''}`);
++  return { status: failures.length ? 'fail' : 'pass', failures };
++}
+diff --git a/tests/unit/synthetic-email-estate-validator.test.ts b/tests/unit/synthetic-email-estate-validator.test.ts
+new file mode 100644
+index 00000000..5eda28d7
+--- /dev/null
++++ b/tests/unit/synthetic-email-estate-validator.test.ts
+@@ -0,0 +1,166 @@
++import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import path from 'node:path';
++import { describe, expect, it } from 'vitest';
++import {
++  evaluateSyntheticEmailEstate,
++  isSyntheticExampleInvalidEmail,
++  scanSyntheticEmailLiterals,
++  SYNTHETIC_EMAIL_NEGATIVE_CONTROL_MARKER,
++  type SyntheticEmailDatabaseReport
++} from '../helpers/synthetic-email-estate';
++
++const productionEmail = `info@${'truckprovider.com'}`;
++const otherProductionEmail = `carrier.ops@${'truckprovider.com'}`;
++const syntheticTestEmail = `actor@${'synthetic.test'}`;
++const exampleComProbeEmail = `probe@${'example.com'}`;
++const plainActorEmail = `plain.actor@${'example.net'}`;
++const ordinaryActorProbeEmail = `ordinary.actor@${'example.com'}`;
++const scrubFixtureEmail = `a@${'example.com'}`;
++
++function writeFixture(files: Record<string, string>) {
++  const root = mkdtempSync(path.join(tmpdir(), 'synthetic-email-scan-'));
++  for (const [relativePath, contents] of Object.entries(files)) {
++    const filePath = path.join(root, ...relativePath.split('/'));
++    mkdirSync(path.dirname(filePath), { recursive: true });
++    writeFileSync(filePath, contents, 'utf8');
++  }
++  return root;
++}
++
++function cleanDatabaseReport(): SyntheticEmailDatabaseReport {
++  return {
++    users: { total: 3, nonExampleCount: 0, nonExampleEmails: [] },
++    contractors: { total: 2, withEmail: 1, nullEmail: 1, nonExampleCount: 0, nonExampleEmails: [] },
++    companyOwner: { activeSubjectCount: 1, activeExampleInvalidCount: 1, nonExampleCount: 0, nonExampleEmails: [] }
++  };
++}
++
++describe('synthetic email estate validator', () => {
++  it('detects unannotated production-shaped literals while allowing only annotated test negative controls', () => {
++    const root = writeFixture({
++      'app/page.tsx': `const carrierEmail = '${productionEmail}';\n`,
++      'scripts/seed.ts': `const ownerEmail = '${productionEmail}';\n// ${SYNTHETIC_EMAIL_NEGATIVE_CONTROL_MARKER}\nconst stillInvalid = '${otherProductionEmail}';\n`,
++      'tests/unit/negative.test.ts': `// ${SYNTHETIC_EMAIL_NEGATIVE_CONTROL_MARKER}\nconst negativeInput = '${productionEmail}';\n`,
++      'tests/unit/valid.test.ts': `const ownerEmail = 'owner@example.invalid';\n`,
++      'tests/unit/zz-identity-unannotated.test.ts': `await db.query(\`insert into users(email,full_name) values($1,$2)\`, ['${syntheticTestEmail}', 'Actor']);\n`,
++      'tests/unit/zz-identity-annotated.test.ts': `// ${SYNTHETIC_EMAIL_NEGATIVE_CONTROL_MARKER}\nawait db.query(\`insert into users(email,full_name) values($1,$2)\`, ['${exampleComProbeEmail}', 'Probe']);\n`
++    });
++
++    const report = scanSyntheticEmailLiterals(root);
++
++    expect(report.scannedFiles).toBe(6);
++    expect(report.occurrenceCount).toBe(7);
++    expect(report.negativeControlCount).toBe(2);
++    expect(report.violationCount).toBe(4);
++    expect(report.productionViolationCount).toBe(3);
++    expect(report.identityViolationCount).toBe(1);
++    expect(report.violations.map((occurrence) => occurrence.path).slice(0, 3)).toEqual([
++      'app/page.tsx',
++      'scripts/seed.ts',
++      'scripts/seed.ts'
++    ]);
++    expect(report.violations.find((occurrence) => occurrence.path === 'tests/unit/zz-identity-unannotated.test.ts')).toMatchObject({
++      detection: 'non-example-literal',
++      domain: 'synthetic.test'
++    });
++    expect(report.occurrences.find((occurrence) => occurrence.path === 'tests/unit/zz-identity-annotated.test.ts')).toMatchObject({
++      detection: 'non-example-literal',
++      negativeControl: true
++    });
++    expect(report.occurrences.find((occurrence) => occurrence.path === 'tests/unit/negative.test.ts')).toMatchObject({
++      negativeControl: true,
++      email: productionEmail
++    });
++  });
++
++  it('classifies narrow non-identity examples and detects multiline user-insertion evasion fail-closed', () => {
++    const root = writeFixture({
++      'tests/unit/connection.test.ts': `const url = 'postgresql://runtime:secret@db.example.com/app';
++`,
++      'scripts/scrub-inventory-scan.ts': `{ id: 'nc.example-domain', path: 'ctrl/neg2.txt', buffer: Buffer.from('mail me at ${scrubFixtureEmail} or host example.net', 'utf8'), expect: 'clean' };
++`,
++      'tests/unit/unclassified.test.ts': `const contact = '${plainActorEmail}';
++`,
++      'tests/unit/multiline-evasion.test.ts': [
++        'await db.query(',
++        '  `insert into users(',
++        '     email,',
++        '     full_name,',
++        '     status,',
++        '     mfa_required',
++        '   ) values(',
++        "     '" + ordinaryActorProbeEmail + "',",
++        "     'Synthetic ordinary actor',",
++        "     'active',",
++        '     false',
++        '   )`,',
++        '  []',
++        ');',
++        ''
++      ].join('\n')
++    });
++
++    const report = scanSyntheticEmailLiterals(root);
++
++    expect(report.scannedFiles).toBe(4);
++    expect(report.occurrenceCount).toBe(4);
++    expect(report.nonIdentityCount).toBe(2);
++    expect(report.negativeControlCount).toBe(0);
++    expect(report.violationCount).toBe(2);
++    expect(report.violations.map((occurrence) => `${occurrence.path}:${occurrence.line}`)).toEqual([
++      'tests/unit/multiline-evasion.test.ts:8',
++      'tests/unit/unclassified.test.ts:1'
++    ]);
++    expect(report.occurrences.find((occurrence) => occurrence.path === 'tests/unit/connection.test.ts')).toMatchObject({ classification: 'postgresql-uri-userinfo', violation: false });
++    expect(report.occurrences.find((occurrence) => occurrence.path === 'scripts/scrub-inventory-scan.ts')).toMatchObject({ classification: 'scrub-negative-fixture', violation: false });
++  });
++
++  it('treats example.invalid classification as exact-domain, nonempty-local-part semantics', () => {
++    expect(isSyntheticExampleInvalidEmail('owner@example.invalid')).toBe(true);
++    expect(isSyntheticExampleInvalidEmail('Owner@Example.Invalid')).toBe(true);
++    expect(isSyntheticExampleInvalidEmail('x@@example.invalid')).toBe(false);
++    expect(isSyntheticExampleInvalidEmail('@example.invalid')).toBe(false);
++    expect(isSyntheticExampleInvalidEmail('owner@example.invalid.' + 'evil.test')).toBe(false);
++    expect(isSyntheticExampleInvalidEmail(productionEmail)).toBe(false);
++  });
++
++  it('fails closed on unannotated literals, missing database inspection, offender rows, and missing synthetic owner identity', () => {
++    const root = writeFixture({ 'tests/unit/control.test.ts': `const value = '${productionEmail}';\n` });
++    const staticScan = scanSyntheticEmailLiterals(root);
++
++    expect(evaluateSyntheticEmailEstate({ staticScan, databaseRequired: false }).status).toBe('fail');
++    expect(evaluateSyntheticEmailEstate({ staticScan: { ...staticScan, violationCount: 0, violations: [] } }).failures).toContain('database estate inspection is required but was not executed');
++
++    const offenderDatabase = cleanDatabaseReport();
++    offenderDatabase.users = { total: 2, nonExampleCount: 1, nonExampleEmails: [productionEmail] };
++    offenderDatabase.companyOwner.activeExampleInvalidCount = 0;
++    const evaluation = evaluateSyntheticEmailEstate({
++      staticScan: { ...staticScan, violationCount: 0, violations: [] },
++      database: offenderDatabase
++    });
++    expect(evaluation.status).toBe('fail');
++    expect(evaluation.failures).toEqual(expect.arrayContaining([
++      'users contain non-example.invalid emails: 1',
++      'no active company_owner grant uses an example.invalid identity'
++    ]));
++  });
++
++  it('passes only when static, database, owner-substitution, and requested negative-probe controls are clean', () => {
++    const root = writeFixture({ 'tests/unit/valid.test.ts': `const ownerEmail = 'owner@example.invalid';\n` });
++    const staticScan = scanSyntheticEmailLiterals(root);
++    const evaluation = evaluateSyntheticEmailEstate({
++      staticScan,
++      database: cleanDatabaseReport(),
++      negativeProbe: { status: 'pass' }
++    });
++
++    expect(staticScan.violationCount).toBe(0);
++    expect(evaluation).toEqual({ status: 'pass', failures: [] });
++    expect(evaluateSyntheticEmailEstate({
++      staticScan,
++      database: cleanDatabaseReport(),
++      negativeProbe: { status: 'fail', detail: 'canary did not fire' }
++    }).failures).toEqual(['negative canary sensitivity probe failed: canary did not fire']);
++  });
++});

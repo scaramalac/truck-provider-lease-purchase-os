@@ -1,0 +1,42 @@
+{
+  "schema": "gmr3-v3-handoff-manifest/v1",
+  "artifact_count": 7,
+  "artifacts": [
+    {
+      "artifact": "gmr3-arrangement-helper-compensating-audit-v3.mjs",
+      "sha256": "c0eeea467fa07202156e4535375eb21d8f63f80dcda2f06a0a96f3b5d35a6906",
+      "bytes": 56393
+    },
+    {
+      "artifact": "gmr3-exact-corpus-pin-registry-v1.json",
+      "sha256": "080d70125ce9d925e4201131f5710130d8973b9b953903dbd37fdbff11c23147",
+      "bytes": 19637
+    },
+    {
+      "artifact": "gmr3-v3-control-harness.mjs",
+      "sha256": "52511adf81cccd25ba26a59f23f995b60fadd78195cd1c69b9e069980b6f3eea",
+      "bytes": 35303
+    },
+    {
+      "artifact": "gmr3-v3-reference-corpus-dryrun-output.json",
+      "sha256": "35a34dc2bd5f195d77f6498aa9eace2dfcf31e19d9fe2dedddbe814c58bd1410",
+      "bytes": 170940
+    },
+    {
+      "artifact": "gmr3-v3-control-results.json",
+      "sha256": "4837ac69c3c36a8e878b7f29ab61a5160d857b5595e3529f5990b2e5ce703ea4",
+      "bytes": 51198
+    },
+    {
+      "artifact": "gmr3-v3-postbatch-candidate-verification-output.json",
+      "sha256": "184f7bff22c74cb23dbcacd27ba41d09744bef2a0cd896652e91dab55b8cc150",
+      "bytes": 170743
+    },
+    {
+      "artifact": "gmr3-v3-implementation-handoff-2026-12-18.md",
+      "sha256": "a70cd5b8f23bc8a74f816fb117f21775e3c2777c4c003970be78bc3929f11c74",
+      "bytes": 38797
+    }
+  ],
+  "binding_note": "sha256 of artifact bytes as published; LF-exact. The manifest is the binding inventory for the one-cycle handoff; any byte drift in any artifact invalidates the cycle."
+}

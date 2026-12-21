@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-12-16T07:07:02.738Z",
+  "assertions": {
+    "stopwork-owner-approved-refresh": {
+      "url": "http://127.0.0.1:3120/settlements?approved=1",
+      "bodyTextLength": 14735
+    },
+    "stopworkApprovalRefresh": {
+      "successBannerVisible": true,
+      "probeRowApprovedVisible": true,
+      "reconciliationExceptionVisibleOnList": true,
+      "escrowLineVisibleOnList": true,
+      "stopWorkOrCorrectiveActionVisible": false
+    },
+    "stopwork-approved-statement-detail-refresh": {
+      "url": "http://127.0.0.1:3120/settlements/f0cdcd36-28fa-4fc3-a637-7ae91adb93b5",
+      "bodyTextLength": 2557
+    },
+    "stopworkApprovedDetailRefresh": {
+      "approvedVisible": true,
+      "escrowLineVisible": true,
+      "exceptionVisible": true,
+      "stopWorkOrCorrectiveActionVisible": false
+    }
+  },
+  "finishedAt": "2026-12-16T07:08:04.492Z"
+}

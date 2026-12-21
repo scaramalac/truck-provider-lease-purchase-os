@@ -1,0 +1,27 @@
+measurementUtc=2026-12-17T18:31:39Z
+baselineHead=47cd2b11733331df4e0d6d3915704aa773080e90
+purpose=non-mutating local PostgreSQL credential-shape/role probe; no database created, migrated, seeded, or dropped
+
+dotenv key separation (values never recorded):
+.env_keys=ALLOW_PREVIEW_DEMO_MFA_BYPASS,APP_ENV,APP_URL,AUTH_SECRET,DATABASE_URL,DATABASE_URL_CONTRACTOR,DATABASE_URL_MANAGEMENT,PRIVATE_STORAGE_ROOT,SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET
+.env_DATABASE_URL_SYSTEM=False MIGRATION_DATABASE_URL=False
+.env.operations_keys=DATABASE_URL_SYSTEM,MIGRATION_DATABASE_URL
+.env.operations_DATABASE_URL_SYSTEM=True MIGRATION_DATABASE_URL=True
+
+database URL shapes (passwords redacted/absent from artifact):
+DATABASE_URL: scheme=postgresql user=lpos_runtime_anonymous host=localhost port=5432 database=lpos_angel_tip2 password_present=True
+DATABASE_URL_MANAGEMENT: scheme=postgresql user=lpos_runtime_management host=localhost port=5432 database=lpos_angel_tip2 password_present=True
+DATABASE_URL_CONTRACTOR: scheme=postgresql user=lpos_runtime_contractor host=localhost port=5432 database=lpos_angel_tip2 password_present=True
+DATABASE_URL_SYSTEM: scheme=postgresql user=lpos_runtime_system host=localhost port=5432 database=lpos_angel_tip2 password_present=True
+MIGRATION_DATABASE_URL: scheme=postgresql user=lpos host=localhost port=5432 database=lpos_angel_tip2 password_present=True
+
+role probe through migration role (read-only pg_roles query):
+lpos|createdb=true|super=false|bypassrls=false
+lpos_runtime_anonymous|createdb=false|super=false|bypassrls=false
+lpos_runtime_contractor|createdb=false|super=false|bypassrls=false
+lpos_runtime_management|createdb=false|super=false|bypassrls=false
+lpos_runtime_system|createdb=false|super=false|bypassrls=false
+
+client binaries:
+createdb (PostgreSQL) 16.16
+dropdb (PostgreSQL) 16.16

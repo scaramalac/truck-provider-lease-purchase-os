@@ -1,0 +1,8 @@
+PASS G4-1 server-app-env refuses without --launcher-attestation — rc=2
+PASS G4-1b no machine fact recorded on refusal — value=undefined
+PASS G4-2 wrong-class artifact refuses — rc=2
+PASS G4-3 pin-mismatched launcher artifact refuses — rc=2
+PASS G4-4 artifact without APP_ENV record refuses rather than shell fallback — rc=2 err=freeze-journal fails closed: launcher artifact carries no non-secret APP_ENV record — the measuremen
+PASS G4-5 hostile shell APP_ENV=production cannot override launcher-measured test — value=test rc=0
+PASS G4-6 absent APP_ENV records absent-from-spawn-env honestly — value=absent-from-spawn-env
+VPK-05: 7 pass, 0 fail

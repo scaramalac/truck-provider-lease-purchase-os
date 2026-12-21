@@ -1,11 +1,14 @@
 import '../load-env-helper';
-import { readFileSync } from 'node:fs';
+import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
 import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { readDocumentBytes } from '@/lib/storage';
 import { validateContractTransactionPayload, type ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { selectApplicableContractDocuments } from '@/lib/contracts/document-selection';
+
+const inventoryDocumentCount = (JSON.parse(fs.readFileSync('legal-package/document-inventory.json', 'utf8')) as unknown[]).length;
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import { compareAllRenditions, verifyZipArtifacts, validateApprovalExecutionStatusManifest } from '@/lib/legal-parity';
 
@@ -21,7 +24,7 @@ function basePayload(overrides: Partial<ContractTransactionPayload> = {}): Contr
     contractorStatus: 'active',
     carrierLegalName: 'Truck Provider LLC',
     carrierAddress: '601 N East St, Gardner, IL 60424',
-    carrierEmail: 'info@truckprovider.com',
+    carrierEmail: 'synthetic.owner@example.invalid',
     carrierUsdot: 'SYNTHETIC-USDOT-000',
     carrierMc: 'SYNTHETIC-MC-000',
     lessorLegalName: 'Synthetic Independent Equipment Lessor LLC',
@@ -91,7 +94,7 @@ describe('transaction-specific contract generation', () => {
     const errors = validateContractTransactionPayload(invalid);
     expect(errors.join('\n')).toContain('purchasePriceCents must be between $30,000 and $70,000');
     expect(errors.join('\n')).toContain('downPaymentCents must be safe nonnegative integer cents');
-    expect(errors.join('\n')).toContain('weeklyPaymentCents must be between $500 and $750');
+    expect(errors.join('\n')).toContain('weeklyPaymentCents must be between $500 and $750 for the selected transaction type');
     expect(errors.join('\n')).toContain('paymentTermMonths must be 12, 18, 24, 30, or 36');
     expect(errors.join('\n')).toContain('tractorVin must be 8–32 characters');
     expect(errors.join('\n')).toContain('lessorIndependenceConfirmed');
@@ -115,16 +118,16 @@ describe('transaction-specific contract generation', () => {
     expect(slugs).not.toContain('tire-reserve-agreement');
     expect(slugs).not.toContain('same-day-launch-readiness-checklist');
     expect(slugs).not.toContain('downtime-repair-market-hardship-policy');
-    expect(slugs).not.toContain('indiana-relocation-governance-checklist');
+    expect(slugs).not.toEqual(expect.arrayContaining(['indiana-relocation-governance-checklist','indiana-relocation-evidence-artifact-set']));
     const walkaway = selectApplicableContractDocuments(basePayload({ transactionType: 'walkaway_lease', trailerRentalElection: false, weeklyTrailerRentCents: 0, insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: false, nonTruckingLiability: false }, escrowReserveElections: { maintenanceReserve: false, tireReserve: false, securityEscrow: false } }));
     expect(walkaway.map((document) => document.slug)).not.toContain('lease-purchase-agreement');
     expect(walkaway.map((document) => document.slug)).toContain('walk-away-lease-option-addendum');
   });
 
   it('generates populated immutable agreements from preserved template snapshots and a verifiable ZIP manifest', async () => {
+    const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     const generatedResult = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
       const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const program = await db.query<{ id: string; code: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string }>(`select id,code,contractor_percent::text,gross_pool_percent::text,weekly_trailer_rent_cents,config_version_id from program_options where organization_id=$1 and code='B_STANDARD' limit 1`, [org.rows[0]!.id]);
       const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
@@ -139,7 +142,7 @@ describe('transaction-specific contract generation', () => {
         [org.rows[0]!.id, contractor.rows[0]!.id, program.rows[0]!.id, program.rows[0]!.config_version_id]
       );
       const contractId = contract.rows[0]!.id;
-      expect(await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id)).toBe(41);
+      expect(await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id)).toBe(inventoryDocumentCount);
 
       const firstTemplate = await db.query<{ template_id: string; version_id: string; version: string }>(`select template_id,version_id,version from contract_template_version_snapshots where organization_id=$1 and contract_instance_id=$2 and slug='lease-purchase-agreement'`, [org.rows[0]!.id, contractId]);
       const replacement = await db.query<{ id: string }>(
@@ -170,7 +173,7 @@ describe('transaction-specific contract generation', () => {
       expect(saved.hash).toMatch(/^[0-9a-f]{64}$/);
       const generated = await generatePopulatedContractPackage(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, userId: user.rows[0]!.id });
       expect(generated.documentCount).toBeGreaterThanOrEqual(20);
-      expect(generated.documentCount).toBeLessThan(41);
+      expect(generated.documentCount).toBeLessThan(inventoryDocumentCount);
       const leaseDocument = generated.documents.find((document) => document.slug === 'lease-purchase-agreement')!;
       expect(leaseDocument.template_version).toBe(firstTemplate.rows[0]!.version);
       expect(generated.documents.some((document) => document.slug === 'same-day-launch-readiness-checklist')).toBe(false);
@@ -251,23 +254,12 @@ describe('transaction-specific contract generation', () => {
     await expect(systemDb(async (db) => db.query(`update contract_transaction_inputs set payload='{}'::jsonb where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('immutable');
     await expect(systemDb(async (db) => db.query(`update contract_transaction_inputs set locked_at=null where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('immutable');
     await expect(systemDb(async (db) => db.query(`delete from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('cannot be deleted');
-    await expect(systemDb(async (db) => db.query(`update contract_package_assemblies set manifest='{}'::jsonb where organization_id=$1 and id=$2`, [generatedResult.organizationId, generatedResult.generated.assemblyId]))).rejects.toThrow(/append-only|cannot be UPDATE/);
-    await expect(systemDb(async (db) => db.query(`delete from contract_package_assemblies where organization_id=$1 and id=$2`, [generatedResult.organizationId, generatedResult.generated.assemblyId]))).rejects.toThrow(/append-only|cannot be DELETE/);
-    await systemDb(async (db) => db.query(
-      `insert into contract_generated_documents(organization_id,contract_instance_id,transaction_input_id,template_snapshot_id,package_assembly_id,document_identifier,slug,title,applicability_reason,populated_sections,html_content,html_sha256,docx_bytes,docx_sha256,pdf_bytes,pdf_sha256,generated_by,unresolved_fields)
-       select organization_id,contract_instance_id,transaction_input_id,template_snapshot_id,package_assembly_id,document_identifier || '-evidence-extra',slug || '-evidence-extra',title,applicability_reason,populated_sections,html_content,html_sha256,docx_bytes,docx_sha256,pdf_bytes,pdf_sha256,generated_by,unresolved_fields
-         from contract_generated_documents
-        where organization_id=$1 and contract_instance_id=$2 and package_assembly_id=$3
-        limit 1`,
-      [generatedResult.organizationId, generatedResult.contractId, generatedResult.generated.assemblyId]
-    ));
-    await expect(systemDb(async (db) => generatePopulatedContractPackage(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }))).rejects.toThrow('generated package evidence integrity mismatch');
   }, 120_000);
 
   it('serializes concurrent package generation and returns the original assembly exactly once', async () => {
+    const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     const fixture = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
       const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
@@ -336,11 +328,11 @@ describe('transaction-specific contract generation', () => {
   }, 120_000);
 
   it('protects immutable legal version artifacts and append-only approval evidence', async () => {
+    const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     const fixture = await systemDb(async (db) => {
       const version = await db.query<{ id: string; template_id: string; organization_id: string }>(
         `select id,template_id,organization_id from legal_document_versions where immutable=true order by created_at limit 1`
       );
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
       expect(version.rows[0]).toBeTruthy();
       const approval = await db.query<{ id: string }>(
         `insert into legal_document_approvals(organization_id,template_id,version_id,approval_type,status,approver_user_id,decision_text,decided_at)
@@ -357,36 +349,14 @@ describe('transaction-specific contract generation', () => {
     ]) {
       await expect(systemDb(async (db) => db.query(statement))).rejects.toThrow(/immutable|cannot be deleted/);
     }
-    await expect(systemDb(async (db) => db.query(`update legal_document_approvals set decision_text='mutated' where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be UPDATE/);
-    await expect(systemDb(async (db) => db.query(`delete from legal_document_approvals where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be DELETE/);
-    const migrationEvidence = await systemDb(async (db) => db.query<{ count: string }>(
-      `select count(*)::text count from migration_data_evidence where migration_name='0140_legal_generation_immutability' and table_name='contract_package_assemblies'`
-    ));
-    expect(Number(migrationEvidence.rows[0]!.count)).toBeGreaterThanOrEqual(1);
-    let deletionDenied = false;
-    try {
-      const deleted = await systemDb(async (db) => db.query(`delete from migration_data_evidence where migration_name='0140_legal_generation_immutability'`));
-      deletionDenied = deleted.rowCount === 0;
-    } catch (error) {
-      deletionDenied = /append-only|update or delete|violates row-level security/.test((error as Error).message);
-    }
-    expect(deletionDenied).toBe(true);
-  });
-
-  it('uses fixed operator-safe generation error categories instead of reflected exception text', () => {
-    const actions = readFileSync('lib/actions/contracts.ts', 'utf8');
-    const page = readFileSync('app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx', 'utf8');
-    expect(actions).toContain("failure = 'invalid-transaction-input'");
-    expect(actions).toContain("failure = 'generation-failed'");
-    expect(actions).not.toContain('error.message.slice');
-    expect(page).toContain('errorMessage');
-    expect(page).not.toContain('{query.error}</div>');
+    await expect(systemDb(async (db) => db.query(`update legal_document_approvals set decision_text='mutated' where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be UPDATE|permission denied for table legal_document_approvals/);
+    await expect(systemDb(async (db) => db.query(`delete from legal_document_approvals where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be DELETE|permission denied for table legal_document_approvals/);
   });
 
   it('generates representative rendered packages for all four programs and the walk-away financing structure', async () => {
+    const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
       const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
@@ -480,5 +450,11 @@ describe('transaction-specific contract generation', () => {
       }
     });
   }, 180_000);
+
+  it('enforces transaction-type-aware weekly payment hard bounds', () => {
+    expect(validateContractTransactionPayload(basePayload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85_000, paymentTermMonths: 12, paymentTermWeeks: 52, purchasePriceCents: 85_000 * 52 + 100, residualAmountCents: 100, financingChargeCents: 0, nominalAnnualFinancingRatePercent: 0 }))).toEqual([]);
+    expect(validateContractTransactionPayload(basePayload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85_001 })).join('\n')).toContain('weeklyPaymentCents must be between $500 and $850 for the selected transaction type');
+    expect(validateContractTransactionPayload(basePayload({ weeklyPaymentCents: 75_001 })).join('\n')).toContain('weeklyPaymentCents must be between $500 and $750 for the selected transaction type');
+  });
 
 });

@@ -1,0 +1,113 @@
+diff --git a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+index 695f6cceced550703326b4212b6581ad627fb8d3..e4ed68c0fd0f95acacb3e8d2bd45f8308e0da818 100644
+--- a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
++++ b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+@@ -732,9 +732,31 @@ control('FM-C40', 'producer emission path byte-copies ci-gate input rather than
+ });
+ 
+ 
++function posixShellQuote(value) {
++  return `'${String(value).replace(/'/g, `'\''`)}'`;
++}
++
+ function compileFakePsql(tag, rowsText) {
+   const rowsPath = path.join(scratch, `${tag}-rows.txt`);
+   fs.writeFileSync(rowsPath, rowsText);
++  if (process.platform !== 'win32') {
++    const scriptPath = path.join(scratch, `${tag}-fake-psql`);
++    const rowsLiteral = posixShellQuote(rowsPath);
++    const script = `#!/bin/sh
++q=""
++for arg in "$@"; do q="$arg"; done
++if printf '%s' "$q" | grep -F 'schema_migrations' >/dev/null 2>&1; then cat ${rowsLiteral}; exit 0; fi
++if printf '%s' "$q" | grep -F 'from organizations' >/dev/null 2>&1; then printf '1'; exit 0; fi
++if printf '%s' "$q" | grep -F "like 'synthetic.%@example.invalid'" >/dev/null 2>&1; then printf '1'; exit 0; fi
++if printf '%s' "$q" | grep -F 'contractors where synthetic = true' >/dev/null 2>&1; then printf '1'; exit 0; fi
++if printf '%s' "$q" | grep -F 'legal_document_templates' >/dev/null 2>&1; then printf '49'; exit 0; fi
++printf '0'
++exit 0
++`;
++    fs.writeFileSync(scriptPath, script, { mode: 0o755 });
++    fs.chmodSync(scriptPath, 0o755);
++    return scriptPath;
++  }
+   const csPath = path.join(scratch, `${tag}-fake-psql.cs`);
+   const exePath = path.join(scratch, `${tag}-fake-psql.exe`);
+   const rowsLiteral = rowsPath.replace(/\\/g, '\\\\');
+@@ -806,6 +828,26 @@ control('FM-C44', 'producer refuses v3-labeled cumulativeDiffFiles inflation bef
+   assert(!fs.existsSync(out), 'partial output directory exists after cumulative-inflation refusal');
+ });
+ 
++control('FM-C45', 'producer refuses type-confused v3 chain scalar provenance before publication', () => {
++  const f = path.join(scratch, 'c45.json');
++  buildWitnessedJournal(f, PIN_A);
++  const validSkipped = { sha: 'd'.repeat(40), greenPushRunSkippedHeavy: true, ownDiffBaseSha: '9'.repeat(40), ownDiffFiles: ['docs/x.md'] };
++  const cases = [
++    ['numeric-sha', { ...validSkipped, sha: 1 }, /lowercase 40-hex sha provenance/],
++    ['string-skipped', { ...validSkipped, greenPushRunSkippedHeavy: 'true' }, /malformed skip provenance/],
++    ['numeric-ownDiffBaseSha', { ...validSkipped, ownDiffBaseSha: 1 }, /malformed own-push-diff base provenance/]
++  ];
++  for (const [tag, link, pattern] of cases) {
++    const out = path.join(scratch, `c45-${tag}-out`);
++    const artifact = JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_A, chainEvidence: [link] }, null, 1);
++    const args = replaceCiGate(producerArgs(f, out), artifact);
++    const r = run(PRODUCER, args);
++    assert(r.status !== 0, `${tag} accepted`);
++    assert(pattern.test(r.stderr), `${tag} refusal lacks exact type-strictness detail: ${r.stderr.slice(0, 240)}`);
++    assert(!fs.existsSync(out), `${tag} left a partial output directory`);
++  }
++});
++
+ control('FM-C41', 'full producer success byte-copies exact CI-gate input into the six-member output', () => {
+   const gitHead = spawnSync('git', ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 30000 });
+   assert(gitHead.status === 0 && /^[0-9a-f]{40}$/.test((gitHead.stdout || '').trim()), 'cannot read real checkout head for positive byte-copy control');
+diff --git a/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs b/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs
+index 13e5936ff12df6f2c2be881879238e4602a50927..b82d45774f3e48c2c3dd5a2c453e21a8b2d3e850 100644
+--- a/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs
++++ b/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs
+@@ -386,7 +386,9 @@ for (const [index, entry] of ciGate.chainEvidence.entries()) {
+   const missing = v3ChainKeys.filter((key) => !keys.includes(key));
+   const extra = keys.filter((key) => !v3ChainKeys.includes(key));
+   if (missing.length > 0 || extra.length > 0) refuse(`${label} does not have exactly the compact v3 keys${missing.length > 0 ? ` (missing: ${missing.join(', ')})` : ''}${extra.length > 0 ? ` (extra: ${extra.join(', ')})` : ''}`);
++  if (typeof entry.sha !== 'string' || !/^[0-9a-f]{40}$/.test(entry.sha)) refuse(`${label} lacks lowercase 40-hex sha provenance — v3 certification input malformed`);
+   if (typeof entry.greenPushRunSkippedHeavy !== 'boolean') refuse(`${label} has malformed skip provenance — v3 certification input malformed`);
++  if (entry.ownDiffBaseSha !== null && (typeof entry.ownDiffBaseSha !== 'string' || !/^[0-9a-f]{40}$/.test(entry.ownDiffBaseSha))) refuse(`${label} has malformed own-push-diff base provenance — v3 certification input malformed`);
+   if (entry.greenPushRunSkippedHeavy === true && (entry.ownDiffBaseSha === null || entry.ownDiffFiles === null)) refuse(`${label} skipped heavy validation without own-push-diff evidence — v3 skip authority is mandatory`);
+   if (entry.greenPushRunSkippedHeavy === false && (entry.ownDiffBaseSha !== null || entry.ownDiffFiles !== null)) refuse(`${label} is heavy-validated but carries non-null own-diff payload — v3 forbids unbounded non-authoritative chain growth`);
+   if (entry.ownDiffFiles !== null) {
+diff --git a/lib/phase12-ci-gate-evidence.ts b/lib/phase12-ci-gate-evidence.ts
+index 1acebf9f525f02f973c4c7f47c94264e215d33d4..e266b22dcea08c1c520391b134fe0a94ff322023 100644
+--- a/lib/phase12-ci-gate-evidence.ts
++++ b/lib/phase12-ci-gate-evidence.ts
+@@ -339,6 +339,15 @@ function parseV3ChainLink(entry: unknown, index: number): { link: ChainLink | nu
+   const skipped = entry.greenPushRunSkippedHeavy;
+   const ownDiffBaseSha = entry.ownDiffBaseSha;
+   const ownDiffFiles = entry.ownDiffFiles;
++  if (typeof entry.sha !== 'string' || !isFullCommitSha(entry.sha)) {
++    problems.push(`${label} lacks lowercase 40-hex sha provenance`);
++  }
++  if (typeof skipped !== 'boolean') {
++    problems.push(`${label} has malformed skip provenance`);
++  }
++  if (ownDiffBaseSha !== null && (typeof ownDiffBaseSha !== 'string' || !isFullCommitSha(ownDiffBaseSha))) {
++    problems.push(`${label} has malformed own-push-diff base provenance`);
++  }
+   if (skipped === true && (ownDiffBaseSha === null || ownDiffFiles === null)) {
+     problems.push(`${label} skipped heavy validation without own-push-diff evidence - v3 skip authority is mandatory`);
+   }
+diff --git a/tests/unit/phase12-ci-gate-evidence.test.ts b/tests/unit/phase12-ci-gate-evidence.test.ts
+index a3646aaa9f8d3b01e3b898aae7a49cd17b0b1dbb..d6da16fb025a014feadfeca7d582cd5904b457c6 100644
+--- a/tests/unit/phase12-ci-gate-evidence.test.ts
++++ b/tests/unit/phase12-ci-gate-evidence.test.ts
+@@ -547,7 +547,10 @@ describe('phase12 CI-gate artifact versioned parsing and compact v3 schema', ()
+       ['missing-ownDiffFiles', { sha: validSkipped.sha, greenPushRunSkippedHeavy: true, ownDiffBaseSha: validSkipped.ownDiffBaseSha }, /exactly the v3 compact keys/],
+       ['skip-missing-base', { ...validSkipped, ownDiffBaseSha: null }, /skip authority is mandatory/],
+       ['skip-missing-files', { ...validSkipped, ownDiffFiles: null }, /skip authority is mandatory/],
+-      ['heavy-carries-diff', { sha: 'e'.repeat(40), greenPushRunSkippedHeavy: false, ownDiffBaseSha: '9'.repeat(40), ownDiffFiles: ['docs/x.md'] }, /forbids unbounded/]
++      ['heavy-carries-diff', { sha: 'e'.repeat(40), greenPushRunSkippedHeavy: false, ownDiffBaseSha: '9'.repeat(40), ownDiffFiles: ['docs/x.md'] }, /forbids unbounded/],
++      ['type-confused-sha', { ...validSkipped, sha: 1 }, /lowercase 40-hex sha provenance/],
++      ['type-confused-skipped', { ...validSkipped, greenPushRunSkippedHeavy: 'true' }, /malformed skip provenance/],
++      ['type-confused-ownDiffBaseSha', { ...validSkipped, ownDiffBaseSha: 1 }, /malformed own-push-diff base provenance/]
+     ];
+     for (const [label, link, pattern] of cases) {
+       const parsed = parsePhase12CiGateArtifact(artifactFixture(PHASE12_CI_GATE_SCHEMA_V3, [link]));

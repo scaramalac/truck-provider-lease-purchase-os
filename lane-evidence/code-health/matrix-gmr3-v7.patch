@@ -1,0 +1,685 @@
+diff --git a/scripts/gate-c-parameter-matrix-scan.ts b/scripts/gate-c-parameter-matrix-scan.ts
+index 16185d4f..422757e7 100644
+--- a/scripts/gate-c-parameter-matrix-scan.ts
++++ b/scripts/gate-c-parameter-matrix-scan.ts
+@@ -46,6 +46,7 @@ export type ParameterMatrixViolation = {
+     | 'unapproved_helper_reference'
+     | 'unresolved_security_input'
+     | 'mutable_security_const'
++    | 'unapproved_security_array_reference'
+     | 'dynamic_code_primitive';
+   helperId: string;
+   file: string;
+@@ -146,27 +147,202 @@ function resolveScopedBinding(useNode: ts.Node, name: string): ScopedBinding {
+ 
+ const MUTATING_ARRAY_METHODS = new Set(['push', 'pop', 'shift', 'unshift', 'splice', 'sort', 'reverse', 'fill', 'copyWithin']);
+ 
++// Eval-capability identifiers are totally prohibited in pinned arrangement surfaces: reaching
++// dynamic evaluation requires one of these channels, and none has any legitimate use in scanned
++// files (verified against the real tree). Total prohibition is scope-invariant and needs no dataflow.
++const PROHIBITED_CAPABILITY_IDENTIFIERS = new Set(['eval', 'globalThis', 'window', 'self', 'global', 'Reflect', 'Function']);
++// Property/element names that reach dynamic-code constructors through prototype chains.
++// Capability and enumeration primitives prohibited in every syntactic position (property access,
++// destructuring binding, string literal, template skeleton). The enumeration primitives exist for
++// one reason in adversarial code: runtime-deriving capability names (e.g. getOwnPropertyNames([])
++// yields 'constructor' with zero literal surface), which would otherwise bypass every static check.
++// Verified zero legitimate use across all pinned surfaces; Object.entries/keys/values remain
++// legitimate because own-enumerable-key reads cannot expose inherited capability properties.
++const PROHIBITED_CAPABILITY_PROPERTIES = new Set([
++  'eval', 'constructor', 'getPrototypeOf',
++  'getOwnPropertyNames', 'getOwnPropertyDescriptor', 'getOwnPropertySymbols', 'defineProperty', 'defineProperties',
++]);
++
+ export type ConstCorruptionScan = {
+   mutatedNames: Map<string, number[]>;
+   escapedNames: Map<string, number[]>;
++  prohibitedReferences: Map<string, number[]>;
+   dynamicCodePrimitives: { line: number; primitive: string }[];
+ };
+ 
++// Whether a template with the given static parts (head, then span tails in order) could produce
++// exactly the target string for some substitution values. Substitutions match any string including
++// empty, so the target must start with the head, end with the final tail, and contain each middle
++// static in order. Greedy first-occurrence matching is exact for the capability-name target set
++// ('constructor', 'eval', 'getPrototypeOf' — none have internal repeated substrings); any residual
++// imprecision over-prohibits, which is the fail-closed direction.
++function templateCouldProduce(statics: string[], target: string): boolean {
++  const head = statics[0] ?? '';
++  const tail = statics[statics.length - 1] ?? '';
++  if (!target.startsWith(head)) return false;
++  if (!target.endsWith(tail)) return false;
++  let pos = head.length;
++  for (let i = 1; i < statics.length - 1; i++) {
++    const part = statics[i] ?? '';
++    const idx = target.indexOf(part, pos);
++    if (idx === -1) return false;
++    pos = idx + part.length;
++  }
++  return true;
++}
++
+ function scanConstCorruption(source: ts.SourceFile, exemptCallees: Set<string>): ConstCorruptionScan {
+   const mutatedNames = new Map<string, number[]>();
+   const escapedNames = new Map<string, number[]>();
++  const prohibitedReferences = new Map<string, number[]>();
+   const dynamicCodePrimitives: { line: number; primitive: string }[] = [];
+   const note = (map: Map<string, number[]>, name: string, node: ts.Node) => {
+     const lines = map.get(name) ?? [];
+     lines.push(lineOf(source, node.getStart(source)));
+     map.set(name, lines);
+   };
++  // An exact-identifier reference inside an object/array literal is legitimate arrangement input
++  // only when the literal is (transitively) a direct argument of a registered-helper call.
++  const insideExemptCallArgument = (node: ts.Node): boolean => {
++    let current: ts.Node = node;
++    while (current.parent) {
++      const parent: ts.Node = current.parent;
++      if (ts.isCallExpression(parent)) {
++        return parent.arguments.some((argument) => argument === current)
++          && ts.isIdentifier(parent.expression) && exemptCallees.has(parent.expression.text);
++      }
++      if (ts.isObjectLiteralExpression(parent) || ts.isArrayLiteralExpression(parent) || ts.isPropertyAssignment(parent) || ts.isSpreadElement(parent)) {
++        current = parent;
++        continue;
++      }
++      return false;
++    }
++    return false;
++  };
++  // An identifier node is a value reference only when it is not in a binding, property-name,
++  // type, or label position. Property access `.name` nodes are property names, not references.
++  const isValueReference = (node: ts.Identifier): boolean => {
++    const parent = node.parent;
++    if (!parent) return true;
++    if (ts.isPropertyAccessExpression(parent) && parent.name === node) return false;
++    if (ts.isPropertyAssignment(parent) && parent.name === node) return false;
++    if (ts.isVariableDeclaration(parent) && parent.name === node) return false;
++    if (ts.isParameter(parent) && parent.name === node) return false;
++    if (ts.isBindingElement(parent) && parent.name === node) return false;
++    if ((ts.isFunctionDeclaration(parent) || ts.isFunctionExpression(parent) || ts.isClassDeclaration(parent) || ts.isInterfaceDeclaration(parent) || ts.isTypeAliasDeclaration(parent) || ts.isMethodDeclaration(parent) || ts.isPropertyDeclaration(parent) || ts.isEnumDeclaration(parent) || ts.isModuleDeclaration(parent)) && (parent as ts.NamedDeclaration).name === node) return false;
++    if (ts.isImportSpecifier(parent) || ts.isImportClause(parent) || ts.isExportSpecifier(parent) || ts.isNamespaceImport(parent)) return false;
++    if (ts.isTypeReferenceNode(parent) || ts.isTypeQueryNode(parent) || ts.isQualifiedName(parent)) return false;
++    if (ts.isPropertySignature(parent) && parent.name === node) return false;
++    if (ts.isMethodSignature(parent) && parent.name === node) return false;
++    if (ts.isLabeledStatement(parent) || ts.isBreakStatement(parent) || ts.isContinueStatement(parent)) return false;
++    if ((ts.isGetAccessorDeclaration(parent) || ts.isSetAccessorDeclaration(parent)) && (parent as ts.NamedDeclaration).name === node) return false;
++    return true;
++  };
+   const visit = (node: ts.Node) => {
+-    if (ts.isCallExpression(node)) {
+-      if (ts.isIdentifier(node.expression) && node.expression.text === 'eval') {
+-        dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'eval' });
++    // Dynamic-eval and capability prohibition — total and position-independent. Covers direct and
++    // indirect eval, global-object member access of any key staticness, reflective access, the
++    // Function constructor identifier, and constructor-prototype chains. Concatenated or otherwise
++    // non-literal computed keys cannot reach these because the host objects are prohibited wholesale.
++    if (ts.isIdentifier(node) && isValueReference(node) && PROHIBITED_CAPABILITY_IDENTIFIERS.has(node.text)) {
++      dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: `capability-${node.text}` });
++    }
++    // Destructuring acquisition closure: capability properties must not enter scope through binding
++    // patterns either — `const { constructor: F } = x` chains otherwise bypass every property-access
++    // and literal check with zero syntactic surface. Covers shorthand ({ constructor }) and renamed
++    // ({ constructor: alias }) forms; nested patterns are visited as their own BindingElements.
++    if (ts.isBindingElement(node)) {
++      const propName = node.propertyName ?? node.name;
++      if (ts.isIdentifier(propName) && PROHIBITED_CAPABILITY_PROPERTIES.has(propName.text)) {
++        dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: `destructure-${propName.text}` });
++      }
++    }
++    // Destructuring-assignment closure: `({ constructor: F } = x)` binds through object-literal
++    // syntax rather than BindingElements. Walk every assignment whose LHS is an object/array literal
++    // and prohibit capability property names anywhere in the target structure, including nesting.
++    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
++      let target: ts.Expression = node.left;
++      while (ts.isParenthesizedExpression(target)) target = target.expression;
++      if (ts.isObjectLiteralExpression(target) || ts.isArrayLiteralExpression(target)) {
++        const checkTarget = (n: ts.Node): void => {
++          if ((ts.isPropertyAssignment(n) || ts.isShorthandPropertyAssignment(n))
++            && ts.isIdentifier(n.name) && PROHIBITED_CAPABILITY_PROPERTIES.has(n.name.text)) {
++            dynamicCodePrimitives.push({ line: lineOf(source, n.getStart(source)), primitive: `destructure-${n.name.text}` });
++          }
++          n.forEachChild(checkTarget);
++        };
++        checkTarget(target);
++      }
++    }
++    if (ts.isPropertyAccessExpression(node) && PROHIBITED_CAPABILITY_PROPERTIES.has(node.name.text)) {
++      dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: `property-${node.name.text}` });
++    }
++    if (ts.isElementAccessExpression(node) && ts.isStringLiteral(node.argumentExpression) && PROHIBITED_CAPABILITY_PROPERTIES.has(node.argumentExpression.text)) {
++      dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: `computed-${node.argumentExpression.text}` });
++    }
++    // Constructor-chain closure (CI-GMR3V3): computed member access keys must be simple identifiers
++    // or numeric literals — the only legitimate indexing shapes in pinned surfaces (verified real-tree:
++    // rows[i], attempts[winnerIndex]). String-literal, concatenated, template, and expression keys are
++    // prohibited wholesale, so constructor/eval property names cannot be computed into existence.
++    if (ts.isElementAccessExpression(node)) {
++      // Write-position exemption: `obj[key] = value` cannot acquire a capability — assignment never
++      // reads the target property. Compound assignments (+= etc.) DO read and are not exempt.
++      const parent = node.parent;
++      const isSimpleWriteTarget = ts.isBinaryExpression(parent)
++        && parent.operatorToken.kind === ts.SyntaxKind.EqualsToken
++        && parent.left === node;
++      if (!isSimpleWriteTarget && !ts.isNumericLiteral(node.argumentExpression)) {
++        dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'dynamic-computed-access' });
++      }
++    }
++    // Literal+literal string concatenation is prohibited file-wide: it has zero legitimate use
++    // (write the literal) and exists only to smuggle capability names past static scanning.
++    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken
++      && (ts.isStringLiteral(node.left) || ts.isNoSubstitutionTemplateLiteral(node.left))
++      && (ts.isStringLiteral(node.right) || ts.isNoSubstitutionTemplateLiteral(node.right))) {
++      dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'literal-concat' });
++    }
++    // Template-literal capability construction (CI-GMR3V4 residual closure): a substitution-bearing
++    // template can produce a capability name only if that name matches the template's static-part
++    // pattern (substitutions match anything, including empty). Prohibit templates whose static
++    // skeleton could yield 'constructor'/'eval'/'getPrototypeOf' — sound over-approximation with
++    // zero real-tree false positives (232 legitimate template uses verified: none frame these names).
++    if (ts.isTemplateExpression(node)) {
++      const statics = [node.head.text, ...node.templateSpans.map((span) => span.literal.text)];
++      for (const cap of PROHIBITED_CAPABILITY_PROPERTIES) {
++        if (templateCouldProduce(statics, cap)) {
++          dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: `template-capability-${cap}` });
++          break;
++        }
+       }
++    }
++    // Capability-name string literals are prohibited in every position, closing value-position
++    // smuggling that feeds simple-identifier keys (const m = 'constructor'; x[m]).
++    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node))
++      && PROHIBITED_CAPABILITY_PROPERTIES.has(node.text)) {
++      dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: `literal-${node.text}` });
++    }
++    // Builtin tampering prohibition: rebinding, shadowing, or mutating capability hosts makes
++    // syntactic proofs (including any freeze reasoning) unsound. Object.entries/input iteration
++    // remains legitimate — only writes, rebinding, and shadowing declarations are prohibited.
++    if (ts.isBinaryExpression(node) && node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && node.operatorToken.kind <= ts.SyntaxKind.LastAssignment) {
++      let root: ts.Expression = node.left;
++      while (ts.isPropertyAccessExpression(root) || ts.isElementAccessExpression(root)) {
++        root = root.expression;
++      }
++      if (ts.isIdentifier(root) && PROHIBITED_CAPABILITY_IDENTIFIERS.has(root.text) || ts.isIdentifier(root) && root.text === 'Object') {
++        dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'capability-tamper' });
++      }
++    }
++    if ((ts.isVariableDeclaration(node) || ts.isParameter(node) || ts.isBindingElement(node))
++      && ts.isIdentifier(node.name) && (PROHIBITED_CAPABILITY_IDENTIFIERS.has(node.name.text) || node.name.text === 'Object')) {
++      dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'capability-shadow' });
++    }
++    if (ts.isCallExpression(node)) {
+       const exemptCallee = ts.isIdentifier(node.expression) && exemptCallees.has(node.expression.text);
++      if (ts.isElementAccessExpression(node.expression) && ts.isIdentifier(node.expression.expression)
++        && ts.isStringLiteral(node.expression.argumentExpression) && MUTATING_ARRAY_METHODS.has(node.expression.argumentExpression.text)) {
++        note(mutatedNames, node.expression.expression.text, node);
++      }
+       if (ts.isPropertyAccessExpression(node.expression) && ts.isIdentifier(node.expression.expression) && MUTATING_ARRAY_METHODS.has(node.expression.name.text)) {
+         note(mutatedNames, node.expression.expression.text, node);
+       }
+@@ -178,9 +354,6 @@ function scanConstCorruption(source: ts.SourceFile, exemptCallees: Set<string>):
+       }
+     }
+     if (ts.isNewExpression(node)) {
+-      if (ts.isIdentifier(node.expression) && node.expression.text === 'Function') {
+-        dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'new Function' });
+-      }
+       for (const argument of node.arguments ?? []) {
+         if (ts.isIdentifier(argument)) note(escapedNames, argument.text, node);
+         if (ts.isSpreadElement(argument) && ts.isIdentifier(argument.expression)) note(escapedNames, argument.expression.text, node);
+@@ -204,10 +377,28 @@ function scanConstCorruption(source: ts.SourceFile, exemptCallees: Set<string>):
+         note(mutatedNames, target.expression.text, node);
+       }
+     }
++    // Security-array reference whitelisting — the sound replacement for alias-shape enumeration.
++    // Every value-reference identifier is classified: references in whitelisted arrangement-input
++    // positions (direct positional argument of a registered-helper call, or transitively inside an
++    // input object/array passed to one) are legitimate; EVERY other reference position — declarator
++    // initializers, assignment RHS, object/array literal positions outside helper calls, return
++    // statements, getter bodies, computed access, mutation receivers, escape arguments — is a
++    // prohibited reference. Because the whitelist enumerates legitimate positions rather than
++    // prohibited shapes, novel exfiltration constructions fail closed by construction.
++    if (ts.isIdentifier(node) && isValueReference(node)) {
++      const parent = node.parent;
++      const directExemptArgument = parent && ts.isCallExpression(parent)
++        && parent.arguments.some((argument) => argument === node)
++        && ts.isIdentifier(parent.expression) && exemptCallees.has(parent.expression.text);
++      const whitelisted = Boolean(directExemptArgument) || insideExemptCallArgument(node);
++      if (!whitelisted) {
++        note(prohibitedReferences, node.text, node);
++      }
++    }
+     ts.forEachChild(node, visit);
+   };
+   visit(source);
+-  return { mutatedNames, escapedNames, dynamicCodePrimitives };
++  return { mutatedNames, escapedNames, prohibitedReferences, dynamicCodePrimitives };
+ }
+ 
+ function isFrozenInitializer(expression: ts.Expression): boolean {
+@@ -219,7 +410,7 @@ function isFrozenInitializer(expression: ts.Expression): boolean {
+     && expression.arguments.length === 1;
+ }
+ 
+-type LiteralExtraction = { literals: string[]; static: boolean; mutableConst?: { name: string; lines: number[] } };
++type LiteralExtraction = { literals: string[]; static: boolean; mutableConst?: { name: string; lines: number[]; prohibitedLines: number[] } };
+ 
+ function extractStringLiterals(
+   expression: ts.Expression,
+@@ -250,12 +441,12 @@ function extractStringLiterals(
+       const mutableLines = corruption
+         ? [...(corruption.mutatedNames.get(expression.text) ?? []), ...(corruption.escapedNames.get(expression.text) ?? [])]
+         : [];
+-      const frozen = isFrozenInitializer(binding.declaration.initializer!);
+-      if (mutableLines.length > 0 && !frozen) {
+-        return { literals: [], static: false, mutableConst: { name: expression.text, lines: mutableLines } };
++      const prohibitedLines = corruption ? (corruption.prohibitedReferences.get(expression.text) ?? []) : [];
++      if (mutableLines.length > 0 || prohibitedLines.length > 0) {
++        return { literals: [], static: false, mutableConst: { name: expression.text, lines: mutableLines, prohibitedLines } };
+       }
+       if (!binding.isConst) {
+-        return { literals: [], static: false, mutableConst: { name: expression.text, lines: mutableLines } };
++        return { literals: [], static: false, mutableConst: { name: expression.text, lines: mutableLines, prohibitedLines } };
+       }
+       return extractStringLiterals(binding.declaration.initializer!, source, corruption, depth + 1);
+     }
+@@ -267,7 +458,7 @@ function extractStringLiterals(
+ export type ObservedNonStaticParameter = {
+   parameter: string;
+   expressionSha256: string;
+-  mutableConst?: { name: string; lines: number[] };
++  mutableConst?: { name: string; lines: number[]; prohibitedLines: number[] };
+ };
+ 
+ export type ObservedCallSite = {
+@@ -340,14 +531,32 @@ function extractEmailDomains(bodyText: string): string[] {
+   return [...domains].sort();
+ }
+ 
++// File-level scan memoization: matrix evaluation iterates per-helper entries, but parsing and the
++// file-wide corruption scan depend only on the file bytes and the exempt-callee set. Keyed on content
++// hash so scratch-file rewrites between evaluations can never serve stale results; bounded in size.
++const fileScanCache = new Map<string, { source: ts.SourceFile; corruption: ConstCorruptionScan }>();
++
++function scanFileMemoized(absolute: string, file: string, exemptCallees: Set<string>): { source: ts.SourceFile; corruption: ConstCorruptionScan } {
++  const text = fs.readFileSync(absolute, 'utf8');
++  const key = `${absolute}|${text.length}|${sha256Text(text)}|${[...exemptCallees].sort().join(' ')}`;
++  const hit = fileScanCache.get(key);
++  if (hit) return hit;
++  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
++  const corruption = scanConstCorruption(source, exemptCallees);
++  const entry = { source, corruption };
++  if (fileScanCache.size >= 64) fileScanCache.clear();
++  fileScanCache.set(key, entry);
++  return entry;
++}
++
+ export function observeArrangementHelper(root: string, file: string, functionName: string, exemptCallees?: Set<string>): ObservedHelper {
+   const empty: ObservedHelper = { file, functionName, found: false, bodySha256: null, callSites: [], emailDomains: [], unapprovedReferences: [], dynamicCodePrimitives: [] };
+   const absolute = path.join(root, file);
+   if (!fs.existsSync(absolute)) {
+     return empty;
+   }
+-  const text = fs.readFileSync(absolute, 'utf8');
+-  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
++  const effectiveExemptCallees = exemptCallees ?? new Set([functionName]);
++  const { source, corruption } = scanFileMemoized(absolute, file, effectiveExemptCallees);
+   const definition = findFunctionDefinition(source, functionName);
+   if (!definition) {
+     return empty;
+@@ -356,7 +565,6 @@ export function observeArrangementHelper(root: string, file: string, functionNam
+   const bodySha256 = sha256Text(normalizeText(bodyText));
+   const emailDomains = extractEmailDomains(bodyText);
+   const inputObjectShaped = helperParameterNames(definition).includes('input');
+-  const corruption = scanConstCorruption(source, exemptCallees ?? new Set([functionName]));
+ 
+   const expressionHash = (expression: ts.Expression) => sha256Text(normalizeText(expression.getText(source)));
+ 
+@@ -496,7 +704,12 @@ export function evaluateArrangementHelperAgainstMatrix(
+       if (exceptionIndex >= 0) {
+         matchedDynamic.add(exceptionIndex);
+       } else if (nonStatic.mutableConst) {
+-        fail('mutable_security_const', site.line, `const array '${nonStatic.mutableConst.name}' resolved in security position is mutated or escapes to unanalyzable code at line(s) ${nonStatic.mutableConst.lines.join(', ')}; the matrix certifies initializer contents, not runtime mutation — indirect permission arrays must be immutable and unshadowed`);
++        if ((nonStatic.mutableConst.prohibitedLines ?? []).length > 0) {
++          fail('unapproved_security_array_reference', site.line, `const array '${nonStatic.mutableConst.name}' resolved in security position is referenced outside whitelisted arrangement-input positions at line(s) ${nonStatic.mutableConst.prohibitedLines.join(', ')}; security arrays may appear only as direct registered-helper arguments or inside helper input objects — every other position (aliasing, returns, getters, computed access, mutation receivers, escape arguments) is prohibited by construction, so novel exfiltration shapes fail closed without shape enumeration`);
++        }
++        if (nonStatic.mutableConst.lines.length > 0 || nonStatic.mutableConst.prohibitedLines.length === 0) {
++          fail('mutable_security_const', site.line, `const array '${nonStatic.mutableConst.name}' resolved in security position is mutated or escapes to unanalyzable code at line(s) ${nonStatic.mutableConst.lines.join(', ')}; the matrix certifies initializer contents, not runtime mutation — indirect permission arrays must be immutable and unshadowed`);
++        }
+       } else if (site.unresolvedInput && nonStatic.parameter === 'input') {
+         fail('unresolved_security_input', site.line, 'input object is not a statically analyzable object literal; hidden security input through IIFE/factory/variable expressions fails closed');
+       } else {
+diff --git a/tests/unit/admin-optimistic-concurrency.test.ts b/tests/unit/admin-optimistic-concurrency.test.ts
+index 3095c1f0..c1898b33 100644
+--- a/tests/unit/admin-optimistic-concurrency.test.ts
++++ b/tests/unit/admin-optimistic-concurrency.test.ts
+@@ -110,14 +110,14 @@ describe('I-8 admin optimistic concurrency', () => {
+     ));
+     expect(afterRace.rows[0]).toMatchObject({
+       status: 'in_progress',
+-      effectiveness_notes: attempts[winnerIndex]!.effectivenessNotes,
++      effectiveness_notes: attempts.at(winnerIndex)!.effectivenessNotes,
+       row_version: fixture.row_version + 1,
+       audit_count: '1'
+     });
+ 
+-    await expect(runAttempt(attempts[loserIndex]!, fixture.row_version)).rejects.toThrow(stalePath);
++    await expect(runAttempt(attempts.at(loserIndex)!, fixture.row_version)).rejects.toThrow(stalePath);
+     const currentVersion = afterRace.rows[0]!.row_version;
+-    await expect(runAttempt(attempts[loserIndex]!, currentVersion)).rejects.toThrow(successPath);
++    await expect(runAttempt(attempts.at(loserIndex)!, currentVersion)).rejects.toThrow(successPath);
+ 
+     const afterFreshRetry = await systemDb(async (db) => db.query<{ status: string; effectiveness_notes: string; row_version: number; audit_count: string }>(
+       `select ca.status,ca.effectiveness_notes,ca.row_version,
+@@ -127,7 +127,7 @@ describe('I-8 admin optimistic concurrency', () => {
+     ));
+     expect(afterFreshRetry.rows[0]).toMatchObject({
+       status: 'in_progress',
+-      effectiveness_notes: attempts[loserIndex]!.effectivenessNotes,
++      effectiveness_notes: attempts.at(loserIndex)!.effectivenessNotes,
+       row_version: fixture.row_version + 2,
+       audit_count: '2'
+     });
+@@ -180,7 +180,7 @@ describe('I-8 admin optimistic concurrency', () => {
+       [organizationId, fixture.id]
+     ));
+     expect(afterRace.rows[0]).toMatchObject({
+-      status: attempts[winnerIndex]!.status,
++      status: attempts.at(winnerIndex)!.status,
+       row_version: fixture.row_version + 1,
+       event_count: '1',
+       audit_count: '1'
+@@ -236,8 +236,8 @@ describe('I-8 admin optimistic concurrency', () => {
+     ));
+     expect(afterRace.rows[0]).toMatchObject({
+       status: 'cancelled',
+-      cancellation_refund_cents: attempts[winnerIndex]!.cancellationRefundCents,
+-      prorated_refund_method: attempts[winnerIndex]!.proratedRefundMethod,
++      cancellation_refund_cents: attempts.at(winnerIndex)!.cancellationRefundCents,
++      prorated_refund_method: attempts.at(winnerIndex)!.proratedRefundMethod,
+       row_version: fixture.row_version + 1,
+       audit_count: '1'
+     });
+@@ -286,7 +286,7 @@ describe('I-8 admin optimistic concurrency', () => {
+     ));
+     expect(afterRace.rows[0]).toMatchObject({
+       status: 'not_applicable',
+-      completion_notes: attempts[winnerIndex]!.completionNotes,
++      completion_notes: attempts.at(winnerIndex)!.completionNotes,
+       row_version: fixture.row_version + 1,
+       audit_count: '1'
+     });
+diff --git a/tests/unit/gate-c-parameter-matrix.test.ts b/tests/unit/gate-c-parameter-matrix.test.ts
+index 1c366271..3f5525ef 100644
+--- a/tests/unit/gate-c-parameter-matrix.test.ts
++++ b/tests/unit/gate-c-parameter-matrix.test.ts
+@@ -212,13 +212,13 @@ describe('Gate-C arrangement parameter matrix', () => {
+     expect(kinds(violations)).toContain('mutable_security_const');
+   });
+ 
+-  it('positive control: non-mutating reads of a module-const permission array do not fail closed', () => {
++  it('positive control: even non-mutating reads of a security array outside input positions fail closed (v3 strict whitelist)', () => {
+     const root = scratchRoot((source) => source.replace(
+       'async function createSessionUser',
+       "const permissionCount = PERMISSIONS.length + PERMISSIONS.includes('governance.manage') ? 1 : 0;\nvoid permissionCount;\nasync function createSessionUser"
+     ), ROB_ENTRY.file);
+     const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
+-    expect(violations.filter((violation) => violation.kind === 'mutable_security_const')).toEqual([]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
+   });
+ 
+   it('positive control: lexical shadowing of a module const misresolution is scope-aware', () => {
+@@ -242,4 +242,254 @@ describe('Gate-C arrangement parameter matrix', () => {
+     const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
+     expect(kinds(violations)).toContain('dynamic_code_primitive');
+   });
++
++  it('positive control: indirect eval via sequence-expression callee fails closed', () => {
++    const root = scratchRoot((source) => source + "\n(0, eval)('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++    expect(violations.find((violation) => violation.kind === 'dynamic_code_primitive')?.detail).toContain('eval');
++  });
++
++  it('positive control: computed globalThis[eval] access fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source + "\nglobalThis['eval']('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++    expect(violations.find((violation) => violation.kind === 'dynamic_code_primitive')?.detail).toContain('computed-eval');
++  });
++
++  it('positive control: eval capability aliasing fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source + "\nconst indirectEval = eval;\nindirectEval('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: property-eval capability aliasing fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source + "\nconst propertyEval = globalThis.eval;\npropertyEval('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: assignment-alias mutation channel fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "let a;\na = PERMISSIONS;\na.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: object-property alias mutation channel fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const box = { value: PERMISSIONS };\nbox.value.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: shorthand object-property alias fails closed', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const box = { PERMISSIONS };\nbox.PERMISSIONS.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: computed method-access mutation channel fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "PERMISSIONS['push']('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('mutable_security_const');
++  });
++
++  it('positive control: inner-shadow alias construction fails closed scope-invariantly (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "function shadowingProbe() {\n  const PERMISSIONS = ['local.only'];\n  const PERMISSIONS_ALIAS = PERMISSIONS;\n  PERMISSIONS_ALIAS.push('auth.control_plane.admin');\n}\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: shadowed-alias overwrite construction fails closed scope-invariantly (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const OUTER_ALIAS = PERMISSIONS;\nfunction shadowingProbe() {\n  const OUTER_ALIAS = ['local.only'];\n  OUTER_ALIAS.push('local.only');\n}\nOUTER_ALIAS.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: concatenated computed eval key fails closed via capability prohibition (ci-doctor v3 probe)', () => {
++    const root = scratchRoot((source) => source + "\nglobalThis['ev' + 'al']('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: variable-keyed global eval access fails closed via capability prohibition (ci-doctor v3 probe)', () => {
++    const root = scratchRoot((source) => source + "\nconst evalKey = 'eval';\nglobalThis[evalKey]('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: reflective eval retrieval fails closed via capability prohibition (ci-doctor v3 probe)', () => {
++    const root = scratchRoot((source) => source + "\nconst reflectedEval = Reflect.get(globalThis, 'eval');\nreflectedEval('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: concatenated mutating-method key fails closed (ci-doctor v3 probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "PERMISSIONS['pu' + 'sh']('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: variable-keyed mutating-method access fails closed (ci-doctor v3 probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const mutationMethod = 'push';\nPERMISSIONS[mutationMethod]('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: arrow-return object-identity export fails closed (ci-doctor v3 probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const leakPermissions = () => PERMISSIONS;\nleakPermissions().push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: function-return object-identity export fails closed (ci-doctor v3 probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "function leakPermissions() { return PERMISSIONS; }\nleakPermissions().push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: getter object-identity export fails closed (ci-doctor v3 probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const permissionBox = { get value() { return PERMISSIONS; } };\npermissionBox.value.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: constructor-chain concatenated keys fail closed (ci-doctor v4 probe)', () => {
++    const root = scratchRoot((source) => source + "\nconst F = ([])['construct' + 'or']['construct' + 'or'];\nF('return 1')();\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: constructor-chain inline invocation fails closed (ci-doctor v4 probe)', () => {
++    const root = scratchRoot((source) => source + "\n([])['construct' + 'or']['construct' + 'or']('return 1')();\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: object-constructor variable-key chain fails closed at the capability literal (ci-doctor v4 probe)', () => {
++    const root = scratchRoot((source) => source + "\nconst m = 'constructor';\nconst F = Object[m];\nF('return 1')();\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: monkeypatched Object.freeze does not suppress mutation findings (ci-doctor v4 probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'const PERMISSIONS = [',
++      'Object.freeze = (value) => value;\nconst PERMISSIONS = ['
++    ).replace(
++      'async function createSessionUser',
++      "PERMISSIONS.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: shadowed Object binding does not suppress whitelist enforcement (ci-doctor v4 probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const Object = { freeze: (value) => value };\nPERMISSIONS.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: template-constructed capability name fails closed (v5 residual closure)', () => {
++    const root = scratchRoot((source) => source + "\nconst m = `construct${''}or`;\nconst F = ([])[m][m];\nF('return 1')();\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: destructured constructor chain fails closed (v6 probe)', () => {
++    const root = scratchRoot((source) => source + "\nconst { constructor: c1 } = [];\nconst { constructor: F } = c1;\nF(\'return 1\')();\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: getOwnPropertyNames enumeration acquisition fails closed (v6 probe)', () => {
++    const root = scratchRoot((source) => source + "\nconst names = Object.getOwnPropertyNames([]);\nconst c = names[1];\nconst F = ([])[c][c];\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: join-constructed capability key fails closed at the identifier-key channel (ci-doctor v5 probe)', () => {
++    const root = scratchRoot((source) => source + "const k = ['construct', 'or'].join('');\nconst F = ([] as never[])[k][k];\nF('1')();\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: charcode-synthesized capability key fails closed at the identifier-key channel (ci-doctor v5 probe)', () => {
++    const root = scratchRoot((source) => source + "const k = String.fromCharCode(99,111,110,115,116,114,117,99,116,111,114);\nconst F = ([] as never[])[k][k];\nF('1')();\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: destructuring assignment of capability property fails closed (v7 closure)', () => {
++    const root = scratchRoot((source) => source + "const box: { constructor?: unknown } = {};\n({ constructor: F } = box as never);\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('precision control: simple-assignment write with identifier key does not fire (adjudicated write-position exemption)', () => {
++    const root = scratchRoot((source) => source + "const base: Record<string, string> = {};\nconst key = 'contractorId';\nbase[key] = 'not-a-uuid';\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).not.toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: globalThis.eval property-access invocation fails closed', () => {
++    const root = scratchRoot((source) => source + "\nglobalThis.eval('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: mutation through an aliased const binding fails closed on the original', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const PERMISSIONS_ALIAS = PERMISSIONS;\nPERMISSIONS_ALIAS.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
++
++  it('positive control: transitive alias chains propagate mutation to the root binding', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const PERMISSIONS_ALIAS_ONE = PERMISSIONS;\nconst PERMISSIONS_ALIAS_TWO = PERMISSIONS_ALIAS_ONE;\nPERMISSIONS_ALIAS_TWO.splice(0, 1, 'auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_reference');
++  });
+ });

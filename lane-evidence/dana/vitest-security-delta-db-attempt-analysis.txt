@@ -1,0 +1,11 @@
+lines=2387 chars=100033
+ZodError=49
+"DATABASE_URL"=51
+"AUTH_SECRET"=51
+MIGRATION_DATABASE_URL is required=58
+DATABASE_URL_MANAGEMENT is required=0
+DATABASE_URL_CONTRACTOR is required=0
+DATABASE_URL_SYSTEM is required=0
+fail_heading_count=87
+categories={'zod_missing_database_url_auth_secret': 53, 'migration_database_url_required': 31, 'other': 3}
+other_heads=[' FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > enforces execute-only boundaries for internal and cross-lane functions', ' FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > enforces production isolation through an opaque anonymous-attestation function', ' FAIL  tests/unit/contractor-signing-isolation.test.ts > contractor signing database write isolation > denies direct contractor inserts into unrelated financial and legal evidence tables']

@@ -1,0 +1,53 @@
+{
+  "schema": "ci-doctor/control-oracle-corrective/v1",
+  "dateUtc": "2026-12-19T06:30Z",
+  "lane": "ci-doctor",
+  "validatedAgainstCanon": "ddd67ec8b54a294713514c14f26f2b778260808b",
+  "trigger": {
+    "bundle": "lane-evidence/transport-primary/vpk-control-floor-confirmation-2026-12-19/",
+    "observedResult": "journal 46/46; launcher 8/8; emitter 31/32",
+    "exactRemainingFailure": "exec-time NODE_ENV 'undefined' is not launcher-constructed 'production'",
+    "classification": "oracle-layer control fixture/spawn mismatch; not measured-surface evidence"
+  },
+  "patch": {
+    "artifact": "lane-evidence/ci-doctor/ea-c21-nodeenv-control-fixture-corrective-v1.patch",
+    "sha256": "ab360098363babf22745defb9223fa8c033ef26ba31e6f7d774933afc247fe05",
+    "bytes": 1236,
+    "crCount": 0,
+    "nulCount": 0,
+    "target": "lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs",
+    "preimageBlob": "e32f10dcc80055b0bc6a3bce59a5b108f73535ad",
+    "postimageBlob": "1a5ea8540c4d7f652e3b3f7dca9adc5c3e72e433",
+    "postimageBytes": 39588,
+    "postimageCanonicalLfSha256": "7044e1f3111753fecca8a9a1993176f9769b0766bc114d2ebdfc6dda3f72a104",
+    "semanticChange": "add NODE_ENV: 'production' to the EA-C21 real-server spawn environment literal"
+  },
+  "validation": {
+    "applyCachedCheckAtCanonExit": 0,
+    "applyCachedAtCanonExit": 0,
+    "postimageBlobExact": true,
+    "nodeSyntaxCheckExit": 0,
+    "staticClosureChecks": {
+      "eaC21SpawnHasNodeEnvProduction": true,
+      "eaC21SpawnHasNextTelemetryDisabled": true,
+      "fixtureHasNodeAnchor": true,
+      "realLauncherConstructsNodeEnvProduction": true,
+      "emitterRequiresNodeEnvProduction": true,
+      "emitterRequiresTelemetry": true,
+      "emitterExeAnchorConsumesLauncherNode": true
+    },
+    "windowsLaneLivePosixExecutionClaimed": false
+  },
+  "requiredGovernanceIfAccepted": {
+    "oracleInventoryOldSha256": "26f796385ec4f4a77696819a88d9356c456f948a3423645af13c784a41a3f804",
+    "oracleInventoryNewSha256": "7044e1f3111753fecca8a9a1993176f9769b0766bc114d2ebdfc6dda3f72a104",
+    "postLandAction": "vpk-07-only re-execution against re-pinned bytes on both transports",
+    "independentReviewRequired": true
+  },
+  "explicitlyNotAddressed": [
+    "noe emitter-suite no-summary robustness/observability defect",
+    "run-2 invocation or authorization",
+    "measured-surface mutation",
+    "any certification conclusion"
+  ]
+}

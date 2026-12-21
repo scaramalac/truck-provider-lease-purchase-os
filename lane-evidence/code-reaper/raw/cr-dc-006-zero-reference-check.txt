@@ -1,0 +1,5 @@
+command: git grep -n "class-variance-authority\|tailwind-merge" HEAD -- app components lib scripts tests package.json
+HEAD:package.json:58:    "class-variance-authority": "^0.7.1",
+HEAD:package.json:68:    "tailwind-merge": "^2.5.5",
+
+interpretation: only package.json dependency declarations matched; zero source references in app/components/lib/scripts/tests

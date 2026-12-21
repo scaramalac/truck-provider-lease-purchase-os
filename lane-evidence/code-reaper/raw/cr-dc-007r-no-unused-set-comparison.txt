@@ -1,0 +1,18 @@
+CR-DC-007R diagnostic noUnusedLocals set comparison
+base=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+baseline_file=tsc-no-unused-baseline-postbatch.txt
+after_file=tsc-no-unused-after.txt
+baseline_lines=32
+after_lines=28
+removed_count=4
+added_count=0
+nontarget_removed_count=0
+
+removed:
+tests/e2e/settlement-escrow.spec.ts(1,29): error TS6133: 'Browser' is declared but its value is never read.
+tests/e2e/uat.spec.ts(30,16): error TS6133: 'signInOwner' is declared but its value is never read.
+tests/unit/recipient-resolution-cutover.test.ts(7,10): error TS6133: 'systemDb' is declared but its value is never read.
+tests/unit/rob-permission-resolvers-rls.test.ts(4,10): error TS6133: 'systemDb' is declared but its value is never read.
+
+added:
+(none)

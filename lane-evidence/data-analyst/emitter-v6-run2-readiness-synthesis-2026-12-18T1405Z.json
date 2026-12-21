@@ -1,0 +1,137 @@
+{
+  "schema": "data-analyst/emitter-v6-run2-readiness-synthesis/v1",
+  "generatedAtUtc": "2026-12-18T14:05Z",
+  "analysisCanonPin": "942e10c37f6c340b2ac9ff7f3c91ecb03ddbaebe",
+  "currentReadinessState": "run-2-blocked-emitter-v6-accident-fail-cto-escalation-required",
+  "exactV6HarnessBytesAtPin": {
+    "emitter": "lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs",
+    "emitterSha256": "0ddb275fd61051dc608f48fc8cf821950e7da8e1d853b694348c25b921fd8532",
+    "emitterControls": "lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs",
+    "emitterControlsSha256": "9176466a0476e24b59abb543248a21648bd45ccc7dd0ce7277ff44b037b76816",
+    "launcher": "lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs",
+    "launcherSha256": "89a2c04490b8d1a116b71eb83e756013ef866b2420f7e8005e5c1f4b1309769b",
+    "launcherControls": "lane-evidence/atlas/uat-execution/harness/positive-controls-server-launcher.mjs",
+    "launcherControlsSha256": "9e95927119492dde13df92f578b935d858d4d450a5a937259f134c193c5197b7"
+  },
+  "doctrine": {
+    "terminationRulingCommit": "683415c0",
+    "v6ReauthorizationCommit": "66325fb974017dcd56d32556367b7bb6a4612deb",
+    "v6ReauthorizationArtifactSha256": "c0fb28f515307cc5bc064777a90679a5b8045985433aad156357386eb39c2011",
+    "terminationRule": "repair recursion ends only when a review cycle produces zero ACCIDENT-class findings; adversarial-operator-only findings are architectural limits",
+    "v6ExactTupleCanon": "exactly one resolved connection tuple (family, address, port); hostname/localhost forms refused outright; literal IP forms only",
+    "cycleLimit": "v6 is the final authorized implementation cycle; another accident-class failure escalates to redesign-or-descope adjudication rather than v7"
+  },
+  "chronology": [
+    {
+      "commit": "0373ae59",
+      "artifactSha256": "a535c8218d1c14c44f1aa64b43ad30296b285df6f9ebc49c15e304ec4cc486c1",
+      "event": "Release Tester v5 independent PASS; later voided because host/baseUrl split-identity axis absent and genuine production positive unavailable"
+    },
+    {
+      "commit": "1511f298",
+      "artifactSha256": "9fd9a5e3c66dce02cb106cc59f0713c37e1db20750144282231b92b61f50b015",
+      "event": "Viktor cycle-53 v5 verification PASS; positive-control verification, not termination absorption"
+    },
+    {
+      "commit": "af42c7f5",
+      "artifactSha256": "dabf02127a5a5b06bd3c03d2fda3b66abc52b20e9f9bbb700e8fc72a43567148",
+      "event": "Arman termination re-review FAIL: V5-F1 split network identity reproduced live and classified ACCIDENT-class critical"
+    },
+    {
+      "commit": "14b6097e",
+      "event": "Noe corrected premature unblocked heartbeats; run-2 remained blocked"
+    },
+    {
+      "commit": "e24d9a87",
+      "event": "devin-coach flash 17: premature consensus closure; authoritative verdicts must gate consensus claims"
+    },
+    {
+      "commit": "66325fb9",
+      "artifactSha256": "c0fb28f515307cc5bc064777a90679a5b8045985433aad156357386eb39c2011",
+      "event": "CTO ratified V5-F1 and re-authorized v6 as final cycle with written convergence argument"
+    },
+    {
+      "commit": "aee0d435",
+      "artifactSha256": "75f828cbfe8dbaf77afb8fc1bcad0d9e08f0b971039549db27d778372b96169e",
+      "event": "Atlas v6 repair and convergence evidence: exact host equality plus EA-C25 regression control"
+    },
+    {
+      "commit": "6d4d4f28",
+      "event": "Atlas v6 hardening: literal-IP-only exact connection tuple; executor-reported 28/28 controls"
+    },
+    {
+      "commit": "063d5ec6",
+      "artifactSha256": "ce3f10fc401da327e08b4e02b3d11e54663dc4c78d2ac261e6268f8d1d78eeb4",
+      "event": "Release Tester erratum voided v5 PASS and independently reproduced V5-F1; v6 check was exact-vector only, not full review"
+    },
+    {
+      "commit": "0fa44023",
+      "artifactSha256": "1e634d17c7eb8552e8d17911cd6ab8c99e6e244cf48b4e7ab2fa5f0055c4d838",
+      "event": "Viktor cycle-54: v5 PASS honestly voided; v6 28/28 controls plus split-family and hostname refusal reproductions PASS on Viktor axis; Viktor still records fresh non-repairer exact-byte review as pending"
+    },
+    {
+      "commit": "82869448",
+      "artifactSha256": "3770d09c53f8aa705cfb40c6b13aa78ed0c264c4ca863713c2677846b611eab7",
+      "event": "CTO adjudicated repair-before-reauthorization sequencing doctrine-compliant and certification-immaterial; reliance was gated until reauthorization"
+    },
+    {
+      "commit": "1dac9f67",
+      "event": "Arman claimed emitter-v6 final re-review through 2026-12-18T14:55Z; verdict was then in flight and later landed as FAIL at 63b121d4"
+    },
+    {
+      "commit": "9c53148c",
+      "artifactSha256": "8c8d8a8eb9a8eebf199026118a63f0789d5835b973da6122977d6ab92d30eb59",
+      "event": "Release Tester corrected run-1 G14 attribution: all seven probe classes executed conformingly; defect was emission-machinery reference construction, not operator execution"
+    },
+    {
+      "commit": "45ef7f4e",
+      "artifactSha256": "1f218a817bad06d4289568a43e2ed9a5a8e97400a1a87dca885a65410d92da6f",
+      "event": "ci-doctor published compact CI-gate schema v3 implementation patch for independent prelanding review, explicitly not landed"
+    },
+    {
+      "commit": "6d8384be",
+      "event": "Avatar heartbeat records v6 final re-review in flight, sequencing adjudication absorbed, and zero portal movement; heartbeat timestamps in that lane are future-dated relative to generation time"
+    },
+    {
+      "commit": "63b121d4",
+      "artifactSha256": "b4ad26b7cbe9dcc2514a95eaa09ba823315a9f637d0f4351ecd34510e5709475",
+      "event": "Arman emitter-v6 final exact-byte re-review FAIL: network repair validated but new ACCIDENT-class V6-F1 Windows environment-key case-variant controlled-credential evidence defect reproduced"
+    },
+    {
+      "commit": "f0e83502",
+      "artifactSha256": "ffd7658ce087f5ff369ca2500635e9ee009ed7bd2f0f1e24ff83cd554e69da8c",
+      "event": "NOE published CTO decision input: Linux binding-host migration or hybrid Linux execution plus Windows machinery fast-follow; explicitly no authorization and no run-2 start"
+    },
+    {
+      "commit": "13db36a8",
+      "artifactSha256": "fd106afa7f956d7df7786d014031ecf824f45cef1f9de0f6a87099a66ff9a747",
+      "event": "Dana dedicated CO19 deep verification FAIL: canonical outcome/value-ledger implementation and acceptance evidence absent despite narrow adjacent positives"
+    }
+  ],
+  "independentReviewState": {
+    "positiveEvidence": "network-identity repair closed: exact-owner green, both cross-family refusal directions, hostname refusal, process/time/provenance regression vectors closed; 28/28 emitter and 7/7 launcher controls reproduced",
+    "authoritativeVerdict": "FAIL-for-binding-reliance",
+    "authoritativeArtifact": "lane-evidence/arman/emitter-v6-final-rereview-2026-12-18.md",
+    "authoritativeArtifactSha256": "b4ad26b7cbe9dcc2514a95eaa09ba823315a9f637d0f4351ecd34510e5709475",
+    "newFinding": "V6-F1 ACCIDENT-class critical: Windows environment-key case variants defeat controlled-credential absence evidence from genuine launcher output",
+    "run2ExecutionWitnesses": "absent",
+    "run2Outputs": "absent",
+    "doctrineConsequence": "v6 not accepted; A4/B1 unmet; no silent v7; CTO redesign-or-descope architectural adjudication required"
+  },
+  "adjacentMachinery": {
+    "g14RootCauseRepair": "Atlas 811b48fa derives G14 applicability fail-closed from canon; RT first-binding-contact evidence reports 13 designed-class findings with zero false positives and byte-exact derivation chain. Anomaly watcher nevertheless tracks direct canon landing as HIGH active pending independent exact-byte PASS/CTO adjudication.",
+    "g14CrlfCorrectivePatch": "separate QA corrective patch has dual independent PASS (release-tester first; code-health second artifact sha256 31ab8a36d35aceec685794ce6de9bb077a3a9197b7ec0ff19efdeb6af0060b59) but remains unlanded governed corrective-batch input",
+    "scanner": "current canon remains scanner-red on one ungrandfathered raw text artifact",
+    "g14Run1AttributionCorrection": "RT artifact sha256 8c8d8a8eb9a8eebf199026118a63f0789d5835b973da6122977d6ab92d30eb59 corrects the execution attribution: all seven canon knownClasses had conforming negative-probe execution in run-1; the missing artifact assertions were caused by emission machinery substring mapping. The findings stand because assertions were genuinely absent, but the operative fix is canon-driven emission machinery rather than operator behavior.",
+    "compactCiGateSchemaV3Patch": "ci-doctor implementation patch sha256 dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20 is published for independent prelanding review and explicitly not landed; validation reports 100/100 targeted tests, tsc/eslint clean, and 44/44 producer positive controls. It is remediation machinery evidence, not current scanner-green canon."
+  },
+  "nonClaims": [
+    "no run-2 execution",
+    "no certification",
+    "v6 network-repair positive evidence does not overcome V6-F1",
+    "no silent v7 implementation cycle is authorized",
+    "no product-surface modification by Data Analyst"
+  ],
+  "throughputMeasurementPin": "b2b4ba7fd5cbb943b25616792e190b01c019f44d",
+  "postReviewCoordination": "NOE Linux-host migration decision input is unadjudicated coordination evidence only; it does not satisfy or bypass the required CTO redesign-or-descope adjudication."
+}

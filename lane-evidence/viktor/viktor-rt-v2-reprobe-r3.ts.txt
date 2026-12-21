@@ -1,0 +1,70 @@
+// VIKTOR round-3 closure probes — original RT-CIG-03/07 defect shapes under v2.1.
+import { evaluatePhase12CiGateEvidence, type ChainLink, type ChainTermination, type HarnessProvenance, type RcCiRun } from '../lib/phase12-ci-gate-evidence';
+
+const rcSha = 'a'.repeat(40);
+const otherSha = 'b'.repeat(40);
+const termSha = 'c'.repeat(40);
+const baseSha = 'd'.repeat(40);
+
+function gateEv(runHeavy: boolean | null) {
+  return { source: 'workflow_log' as const, matchedLineCount: 1, firstMatchedLine: `run_heavy=${String(runHeavy)}: probe`, logSha256: '0'.repeat(64) };
+}
+function run(overrides: Partial<RcCiRun> = {}): RcCiRun {
+  return {
+    runId: 5001, runAttempt: 1, event: 'push', status: 'completed', conclusion: 'success',
+    headSha: rcSha, validateJobExecuted: true, validateJobConclusion: 'success',
+    changesGateRunHeavy: true, changesGateEvidence: gateEv(true), ...overrides
+  };
+}
+function heavyLink(sha = otherSha): ChainLink {
+  return { sha, greenPushRunSkippedHeavy: false, cumulativeDiffFiles: null, ownDiffBaseSha: null, ownDiffFiles: null };
+}
+const termination: ChainTermination = { status: 'heavy_baseline_reached', complete: true, terminalSha: termSha, ancestorsInspected: 5, depthRequested: 25, detail: 'probe' };
+const provenance: HarnessProvenance = {
+  schemaVersion: 'phase12-ci-gate-evidence/v2.1',
+  evaluator: { path: 'lib/phase12-ci-gate-evidence.ts', sha256: '1'.repeat(64) },
+  collector: { path: 'scripts/validate-phase12-ci-gate-evidence.ts', sha256: '2'.repeat(64) },
+  gate: { path: 'scripts/ci-heavy-gate.py', sha256: '3'.repeat(64) },
+  workflow: { path: '.github/workflows/ci.yml', sha256: '4'.repeat(64) },
+  checkout: { sha: 'e'.repeat(40), clean: true, shallowRepository: false, branch: 'devin/phase11-ancillary-election-consent', candidateAncestorOfCheckout: true }
+};
+function input(overrides: Record<string, unknown> = {}) {
+  return { rcCommitSha: rcSha, runs: [] as RcCiRun[], rcCommitIsEmpty: false, chain: [heavyLink()], chainEvidenceComplete: true, chainTermination: termination, harnessProvenance: provenance, ...overrides } as Parameters<typeof evaluatePhase12CiGateEvidence>[0];
+}
+
+const results: { id: string; expected: string; verdict: string; firstCheck: string }[] = [];
+function probe(id: string, expected: 'pass' | 'fail', args: Record<string, unknown>) {
+  const v = evaluatePhase12CiGateEvidence(input(args));
+  results.push({ id, expected, verdict: v.verdict, firstCheck: `${v.checks[0]?.id}:${v.checks[0]?.status}` });
+  console.log(`${v.verdict === expected ? 'OK  ' : 'DIFF'} ${id}: expected=${expected} actual=${v.verdict} (${v.checks[0]?.id})`);
+}
+
+// RT-CIG-03 / P5 exact shape: attempt1 mislabeled skipped-as-executed+heavy, attempt2 heavy
+probe('CIG03-P5-mislabeled-attempt1', 'fail', { runs: [
+  run({ runId: 2003, runAttempt: 1, validateJobExecuted: true, validateJobConclusion: 'skipped', changesGateRunHeavy: true }),
+  run({ runId: 2003, runAttempt: 2, validateJobExecuted: true, validateJobConclusion: 'success', changesGateRunHeavy: true })
+]});
+// RT-CIG-03 variant: attempt1 CONSISTENT skipped (executed=false, conclusion=skipped, runHeavy=false+gateEv corroborating false), attempt2 heavy
+probe('CIG03-P5b-consistent-skipped-then-heavy', 'fail', { runs: [
+  run({ runId: 2003, runAttempt: 1, validateJobExecuted: false, validateJobConclusion: 'skipped', changesGateRunHeavy: false, changesGateEvidence: { source: 'workflow_log', matchedLineCount: 1, firstMatchedLine: 'run_heavy=false: probe', logSha256: '0'.repeat(64) } }),
+  run({ runId: 2003, runAttempt: 2, validateJobExecuted: true, validateJobConclusion: 'success', changesGateRunHeavy: true })
+]});
+// RT-CIG-07 P6: changesGateRunHeavy=null on push run
+probe('CIG07-P6-runheavy-null', 'fail', { runs: [run({ changesGateRunHeavy: null, changesGateEvidence: { source: 'unavailable', matchedLineCount: 0, firstMatchedLine: null, logSha256: null } })] });
+// RT-CIG-07 P7: runHeavy=false contradicting validate success
+probe('CIG07-P7-runheavy-false-vs-success', 'fail', { runs: [run({ changesGateRunHeavy: false, changesGateEvidence: { source: 'workflow_log', matchedLineCount: 1, firstMatchedLine: 'run_heavy=false: probe', logSha256: '0'.repeat(64) } })] });
+// RT-CIG-07 P8: rcCommitIsEmpty=null
+probe('CIG07-P8-isempty-null', 'fail', { runs: [run()], rcCommitIsEmpty: null });
+// RT-CIG-07 P9: runAttempt=0
+probe('CIG07-P9-attempt0', 'fail', { runs: [run({ runAttempt: 0 })] });
+// RT-CIG-02 shape: validate conclusion skipped but executed=true mislabeled (already schema-caught)
+probe('CIG02-skipped-mislabeled', 'fail', { runs: [run({ validateJobExecuted: true, validateJobConclusion: 'skipped' })] });
+// Positive control: clean heavy push attempt1 only
+probe('POS-clean-heavy', 'pass', { runs: [run()] });
+// Positive control: workflow_dispatch heavy
+probe('POS-dispatch', 'pass', { runs: [run({ event: 'workflow_dispatch' })] });
+// Empty-commit forcing positive: push heavy + rcCommitIsEmpty=true → mechanism empty_commit_forcing
+probe('POS-empty-commit', 'pass', { runs: [run()], rcCommitIsEmpty: true });
+
+const diffs = results.filter((r) => r.verdict !== r.expected);
+console.log(`\n=== ${results.length} closure probes, ${diffs.length} diffs ===`);

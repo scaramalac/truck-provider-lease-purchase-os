@@ -2,6 +2,7 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { allocateLevelPayment, newerModelEligibility, purchaseScheduleSummary } from '@/lib/lifecycle';
 import { systemDb, withDbContext } from '@/lib/db';
+import { suffix } from './helpers';
 
 const schedule = {
   agreedEquipmentValueCents: 5_000_000,
@@ -107,12 +108,34 @@ describe('lifecycle schema controls', () => {
     const ids = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations limit 1`);
       const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 and legal_name='Synthetic Contractor 1 LLC' limit 1`, [org.rows[0]!.id]);
-      return { organizationId: org.rows[0]!.id, contractorId: contractor.rows[0]!.id };
+      const config = await db.query<{ id: string }>(`select id from business_config_versions where organization_id=$1 limit 1`, [org.rows[0]!.id]);
+      const witnessTag = suffix();
+      const otherContractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'prospect',true) returning id`, [org.rows[0]!.id, `RLS Outside Contractor ${witnessTag}`]);
+      const otherContract = await db.query<{ id: string }>(`insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,synthetic) values($1,$2,$3,'rls-witness','counsel_unresolved','draft',true) returning id`, [org.rows[0]!.id, otherContractor.rows[0]!.id, config.rows[0]!.id]);
+      const otherEquipment = await db.query<{ id: string }>(`insert into equipment_units(organization_id,unit_type,unit_number,model_year,status,synthetic) values($1,'tractor',$2,2024,'available',true) returning id`, [org.rows[0]!.id, `RLS-WIT-${witnessTag}`]);
+      const otherSchedule = await db.query<{ id: string }>(`insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,weekly_payment_cents,term_weeks,status,transaction_structure,legal_characterization_status,synthetic) values($1,$2,$3,100000,25000,4,'draft','counsel_unresolved','counsel_review_required',true) returning id`, [org.rows[0]!.id, otherContract.rows[0]!.id, otherEquipment.rows[0]!.id]);
+      const witnessInstallment = await db.query<{ id: string }>(`insert into purchase_schedule_installments(organization_id,purchase_schedule_id,installment_number,due_date,scheduled_amount_cents,principal_cents,financing_charge_cents,fee_cents,status) values($1,$2,1,current_date+7,1000,1000,0,0,'scheduled') returning id`, [org.rows[0]!.id, otherSchedule.rows[0]!.id]);
+      const systemWitnessControl = await db.query<{ count: string }>(`select count(*)::text count from purchase_schedule_installments where organization_id=$1 and id=$2`, [org.rows[0]!.id, witnessInstallment.rows[0]!.id]);
+      expect(systemWitnessControl.rows[0]!.count).toBe('1');
+      return { organizationId: org.rows[0]!.id, contractorId: contractor.rows[0]!.id, witnessInstallmentId: witnessInstallment.rows[0]!.id };
     });
     await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId }, async (db) => {
       const equipment = await db.query<{ unit_number: string }>(`select unit_number from equipment_units where organization_id=$1`, [ids.organizationId]);
       expect(equipment.rows.map((row) => row.unit_number)).toContain('TR-SYN-1');
       expect(equipment.rows.map((row) => row.unit_number)).not.toContain('TR-SYN-2');
+      const ownedInstallments = await db.query<{ count: string }>(
+        `select count(*)::text count from purchase_schedule_installments i
+         where i.organization_id=$1 and exists(
+           select 1 from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id
+           where ps.id=i.purchase_schedule_id and ps.organization_id=i.organization_id and ci.contractor_id=$2
+         )`, [ids.organizationId, ids.contractorId]
+      );
+      expect(Number(ownedInstallments.rows[0]!.count)).toBeGreaterThan(0);
+      const witnessInstallments = await db.query<{ count: string }>(
+        `select count(*)::text count from purchase_schedule_installments where organization_id=$1 and id=$2`,
+        [ids.organizationId, ids.witnessInstallmentId]
+      );
+      expect(witnessInstallments.rows[0]!.count).toBe('0');
       const installments = await db.query<{ count: string }>(
         `select count(*)::text count from purchase_schedule_installments i
          where i.organization_id=$1 and not exists(

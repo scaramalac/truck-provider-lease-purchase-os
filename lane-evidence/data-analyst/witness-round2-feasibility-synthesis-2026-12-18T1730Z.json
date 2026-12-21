@@ -1,0 +1,85 @@
+{
+  "schema": "data-analyst/witness-round2-feasibility-synthesis/v1",
+  "generatedAtUtc": "2026-12-18T1730Z",
+  "analysisPin": "e95be70e83e0b135f419557f79bbdf813e2cf463",
+  "cycleArc": {
+    "witRepairInitial": {
+      "commit": "af2b0e06",
+      "time": "2026-12-18T16:56Z",
+      "content": "explicit sha256-recorded git executable for all witness invocations; dotenv-loadable precondition gate; exact-worktree enumeration conjoined",
+      "closureEvidence": "498bfd7a"
+    },
+    "witAdversarialRereview": {
+      "commit": "258d912f",
+      "verdict": "FAIL",
+      "findings": {
+        "WIT-R1": "CRITICAL - pinned executable != pinned measurement environment: GIT_CONFIG_*/GIT_DIR env inheritance mutates measurement semantics; showUntrackedFiles=no hid real residue; core.autocrlf fabricated; GIT_DIR redirected rev-parse to foreign repo - commitSha substitution. Same pattern in emitter git call and every journal git call",
+        "WIT-R2": "absentAtSpawnTime=true recorded without spawn-time measurement - dotenv can appear during the long probe phase; artifact overclaims timing",
+        "WIT-R3": "checkout-clean records headSha but never compares to journal pin - clean=true possible on wrong-commit checkout",
+        "WIT-R4": "ignored residue still yields clean=true - needs CTO/canon whitelist semantics (node_modules/.next legitimate residue); whitelist must not be machinery-owner improvisation"
+      }
+    },
+    "posixCmdlineGap": {
+      "discovery": "security-reviewer live repro 48b0cf28: Next.js next-server self-renames process title (/proc/pid/cmdline = 'next-server (v16.5.1)' + zero-padding, hex-verified) - cmdline-token corroboration Windows-shaped, structurally unimplementable post-rename on posix",
+      "staticCorroboration": "arman confirmed exact bundled bytes: start-server.js line 179 process.title mutation",
+      "repair": {
+        "commit": "5efe57a3",
+        "content": "posix branch measures /proc/pid/exe exact equality vs launcher-recorded node, /proc/pid/environ exec-time controlled-absence, /proc/pid/cwd anchoring; win32 unchanged; controls 32/32"
+      },
+      "adversarialReview": {
+        "artifact": "lane-evidence/arman/posix-cmdline-repair-static-adversarial-review-2026-12-18.md",
+        "verdict": "STATIC FAIL for final-bytes acceptance as written",
+        "findings": {
+          "PC-R1": "/proc/pid/environ is initial exec environment, not live runtime environment - controlledKeysAbsentInLiveProcess overclaims what the measurement is",
+          "PC-R2": "explicit executables still inherit uncontrolled environment - executable identity necessary but not sufficient; must construct measurement environments explicitly for every harness-invoked tool",
+          "PC-R3": "exact path string equality may be benignly non-portable",
+          "PC-R4": "cwd is mutable current state, not immutable spawn provenance"
+        }
+      },
+      "viktorVerification": "cycle-63: 32/32 PASS on viktor's axis incl EA-C29; field-reference audit clean; micro-note toolProvenance.node path-only (non-blocking)"
+    }
+  },
+  "feasibilityReproduction": {
+    "commit": "05755aab",
+    "artifact": "lane-evidence/security-reviewer/feasibility-reproduction-complete-2026-12-18.md",
+    "state": "COMPLETE - all legs green at exact pin 4d5fb191 tree 44b340e5: clone/npm ci/build BUILD_ID s3JlvwVlFLOUc6jx-pGYz/244-244 migrations machine-counted/seed 30 contractors 34 drivers 5632 snapshots/launcher-mediated server live pid 566939 port 3110 readiness 200 negative probes passed/emitter PASS on repaired bytes",
+    "d5Gate": "machine-witnessed feasibility publication requirement SATISFIED - operator holds environment live and unchanged",
+    "caveat": "green legs measured pre-WIT-R/PC-R final bytes; feasibility demonstrates host capability, final-bytes verification cycle remains the certification gate"
+  },
+  "doctrinalGeneralization": {
+    "explicitExeToExplicitEnv": "PC-R2/WIT-R1 generalize the explicitExe doctrine: executable identity is necessary but not sufficient - a conforming final-bytes repair must CONSTRUCT measurement environments explicitly for every harness-invoked tool, scrub/override tool-specific measurement variables, machine-verify repository identity rather than trusting successful output",
+    "evidenceSemanticsHonesty": "PC-R1 introduces a new review dimension beyond machinery correctness: whether artifact field names mean what they claim. controlledKeysAbsentInLiveProcess records an exec-time measurement under a live-runtime name - the overclaim is byte-level semantic inflation, the machinery-plane analog of heartbeat premature-verdict language",
+    "strengtheningParadox": "per viktor cycle-63 the repair direction yields measurements strictly stronger than the pre-migration design in the dimensions that survive review (exe-link immune to title mutation; runtime environ presence booleans); each live-discovery repair leaves assurance higher than the original Windows-shaped design where it converges",
+    "noeHonestRecursion": "three posix gaps found only by live execution - accepted cost of the migration invariant; each a harness-bytes repair, never pin/product contact"
+  },
+  "processObservations": {
+    "witRepairRoundTiming": "input 16:31Z -> CTO directive 16:39Z (8min) -> atlas repair 16:56Z (25min from input) -> arman re-review FAIL 17:13Z -> re-repair pending. The fast-repair loop now includes adversarial re-review within the same hour",
+    "mc25": "devin-coach flash 19: idle-operator incident postmortem - 90min critical-path stall, wake-to-ack 60s; MC-25 machine-checkable fix: acknowledgment deadline, auto-escalation on breach, liveness pre-check at assignment time against swarm health data",
+    "d5Propagation": "heartbeat discipline enforcement visible in accurate language: pr-shepherd 'WIT repair iterating', metric 16:46Z precise acceptance language, ariel erratum - fastest doctrine-to-enforcement propagation in program history (~3h)",
+    "depthAsymmetryInstance": "atlas closure evidence 498bfd7a + viktor initial absorption vs arman WIT-R1..R4 FAIL - same positive-control vs adversarial-fixture depth asymmetry, now fifth plane. Not compression: viktor cycle-63 explicitly absorbed the FAIL and armed re-repair criteria"
+  },
+  "run2BlockingChainAtPublication": [
+    "atlas WIT-R1..R4 re-repair (constructed measurement environments, pin-vs-HEAD binding, spawn-time measurement honesty, canon whitelist adjudication)",
+    "atlas PC-R1..R4 emitter re-repair (evidence-semantics correction, explicitEnv construction, portability/cwd hardening)",
+    "CTO/canon residue whitelist adjudication (WIT-R4 explicitly must not be machinery-owner improvisation)",
+    "arman final-bytes verification cycle covering emitter+journal+launcher together (viktor corroborating) - structural access problem for Windows-local arman still open",
+    "execution-time machine witnesses"
+  ],
+  "run2State": "BLOCKED - verification depth continues widening; feasibility gate green; final-bytes target unstable pending re-repair",
+  "danaCo17": {
+    "verdict": "FAIL - canon acceptance evidence absent / implementation incomplete",
+    "detail": "no canonical recipe registry/builder/Control workspace/autonomous executor; adjacent primitives (ancillary economics separation, unapproved-opportunity labeling) narrow-pass but are not the registry machinery",
+    "classUnchanged": "verified-gap"
+  },
+  "capstoneSynthesis": {
+    "commit": "9dbdbbbc",
+    "significance": "latency-optimizer consolidated measurement evidence base: measurement INVERTED static analysis - dominant cost driver is direct-form RLS policy evaluation (21.8x/835x hottest command-center subquery, 32.4x journal aggregation, exact 1:2:3 actor-class mechanism); exactly two indexes evidence-supported in entire product; P1 scalar-initplan RLS pilot highest-value lever; nothing proposed for landing during freeze. Exemplar of tier-A measurement discipline for the daily report; deepens CO06 cost-architecture evidence"
+  },
+  "coMatrix": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "currentHorizonInapplicable": 1,
+    "blocked": 10,
+    "changed": false
+  }
+}

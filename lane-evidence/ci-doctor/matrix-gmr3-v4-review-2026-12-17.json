@@ -1,0 +1,47 @@
+{
+  "reviewer": "ci-doctor",
+  "date": "2026-12-17",
+  "candidate": "lane-evidence/code-health/matrix-gmr3-v4.patch",
+  "canonicalPatchSha256": "6bcc81616e92ba4736b369f958165a1f76872f632074fae6fec4e688a1aa93a2",
+  "integrationHeadAtReviewStart": "41ef8dad",
+  "verdict": "FAIL",
+  "doNotLand": true,
+  "validation": {
+    "apply": "PASS",
+    "diffCheck": "PASS",
+    "focusedVitest": "52/52 PASS",
+    "typecheck": "PASS",
+    "directConstructorChainControls": "PASS",
+    "freezeTamperingControls": "PASS"
+  },
+  "blockingFindings": [
+    {
+      "id": "CI-GMR3V4-1",
+      "severity": "blocking",
+      "summary": "Simple-identifier computed keys still allow arbitrary runtime derivation of constructor/eval capability names with zero findings.",
+      "zeroFindingProbes": [
+        "v4-variable-concatenated-constructor-key-zero-finding-probe",
+        "v4-array-join-constructor-key-zero-finding-probe",
+        "v4-template-constructor-key-zero-finding-probe",
+        "v4-slice-constructor-key-zero-finding-probe",
+        "v4-charcode-constructor-key-zero-finding-probe"
+      ],
+      "runtimeCorroboration": "String.fromCharCode-derived key equals constructor and ([])[key][key] === Function"
+    },
+    {
+      "id": "CI-GMR3V4-2",
+      "severity": "blocking",
+      "summary": "Positive-control suite omits variable-derived/template/slice/join/charcode capability-name constructions, so closure evidence does not cover the admitted residual."
+    }
+  ],
+  "requiredRepairDirection": [
+    "Prohibit computed member access wholesale in pinned arrangement-helper surfaces except exact adjudicated indexing sites/forms; or",
+    "Refactor legitimate indexing uses so no dynamic computed access is needed; or",
+    "Implement a genuinely sound bounded constant-value model for computed-key identifiers; do not enumerate additional string-producing shapes."
+  ],
+  "evidence": {
+    "probeHarness": "lane-evidence/ci-doctor/matrix-gmr3-v4-targeted-probes-2026-12-17.ts",
+    "probeResults": "lane-evidence/ci-doctor/matrix-gmr3-v4-targeted-probes-2026-12-17.jsonl",
+    "validationLog": "lane-evidence/ci-doctor/matrix-gmr3-v4-validation-2026-12-17.txt"
+  }
+}

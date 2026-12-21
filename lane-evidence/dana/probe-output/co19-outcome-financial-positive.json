@@ -1,0 +1,129 @@
+{
+  "generatedUtc": "2026-12-18T13:50:02.623Z",
+  "gitHead": "564fa740fb10cf33d90bba931d52ed9280d1ce27",
+  "scope": "pure/static local CO19 outcome and independent-financial-evidence adjacent controls; no canonical outcome ledger, autonomous runtime, recipe effect, DB behavior, customer value measurement, accounting approval, legal approval, or production activation certified",
+  "fixtureProvenance": {
+    "hostGoldenFixtureSha256": "535b9802c959615096d07c0fc628f7bfb6c3808b72bd357c7e7927a9afa4e1d3",
+    "hostGoldenFixtureBytes": 3451,
+    "hostReferenceFixtureSha256": "706187379dda34ea5db1a153099185916551b2888a07a8ab0a4eb208b5dfec8c",
+    "hostReferenceFixtureBytes": 3024,
+    "outcomeRelevantReferenceCaseIdsObserved": [
+      "V5-F05",
+      "V5-F06",
+      "V5-F07",
+      "V5-F08"
+    ],
+    "v5ExecutionReferencesObserved": [
+      "tests/helpers/v5-golden-fixtures.ts",
+      "tests/unit/v5-golden-fixture-harness.test.ts"
+    ]
+  },
+  "positiveControls": {
+    "canonicalOutcomeSurfaceAbsence": {
+      "noLibOutcomeDirectory": true,
+      "noOutcomeRouteDirectory": true,
+      "noOutcomeLedgerMigrationTable": true,
+      "noCanonicalOutcomeKeysInLpProgram": true,
+      "noCanonicalBenefitDedupTables": true,
+      "noShadowSettlementTable": true,
+      "noCausalAttributionTable": true,
+      "hybridDocsDesignOnly": true,
+      "hybridPlanAuthorizesNoImplementation": true,
+      "hybridPlanArCollectionNotNewRevenueFutureAcceptance": true,
+      "pass": true
+    },
+    "hostFixtureAndHarnessBoundary": {
+      "hostGoldenFixturePresent": true,
+      "hostReferenceFixturePresent": true,
+      "goldenHashAvailable": true,
+      "referenceHashAvailable": true,
+      "v4SpecParsesExact12": true,
+      "v5FixtureParsesExact12": true,
+      "v5CoverageExactIds": true,
+      "f05ExpectedKeyExact": true,
+      "f06ExpectedKeysExact": true,
+      "f07ExpectedKeysExact": true,
+      "f08ExpectedKeysExact": true,
+      "repoHarnessHelperPresent": true,
+      "repoHarnessSelfTestPresent": true,
+      "repoValidationCommandPresent": true,
+      "noV5DomainExecutionAdapterFound": true,
+      "pass": true
+    },
+    "forecastBenefitAdjacent": {
+      "damageBenefitExact": true,
+      "claimBenefitExact": true,
+      "serviceBenefitExact": true,
+      "deadheadBenefitExact": true,
+      "productivityBenefitExact": true,
+      "retentionBenefitExact": true,
+      "totalBenefitExact": true,
+      "outputKeysExactlyForecastComponents": true,
+      "noCustomerNetOrRealizedKeys": true,
+      "pageLabelsForecastNotRealizedProfit": true,
+      "pageExcludesUnknownImplementationCosts": true,
+      "pageLabelsSyntheticAssociationsOnly": true,
+      "pass": true
+    },
+    "correlationEvidenceHonestyAdjacent": {
+      "inversePearsonExactish": true,
+      "fewerThanFiveRowsInsufficient": true,
+      "zeroVarianceInsufficient": true,
+      "nullLabelInsufficientComparableData": true,
+      "strongNegativeSyntheticAssociationLabel": true,
+      "csvFormulaEscaped": true,
+      "csvSyntheticAssociationBoundary": true,
+      "reportTextNotCausalProof": true,
+      "pass": true
+    },
+    "actualVsForecastMissingDataAdjacent": {
+      "missingActualInsufficientNotZero": true,
+      "missingProjectedInsufficientNotZero": true,
+      "completeVarianceExact": true,
+      "completeVariancePercentExact": true,
+      "favorableResultExact": true,
+      "unfavorableResultExact": true,
+      "onForecastResultExact": true,
+      "noAnnualizedOrCustomerNetKeys": true,
+      "pass": true
+    },
+    "cashReceivableNoDoubleCountAdjacent": {
+      "portfolioPrincipalRecoveredEqualsCashCollections": true,
+      "portfolioFinancingIncomeZeroBaseline": true,
+      "cohortReconciliationsExact": true,
+      "receivableFieldsSeparated": true,
+      "returnControlSeparatesCashPrincipalIncomeReceivables": true,
+      "unpaidPrincipalNeverRecovered": true,
+      "equipmentReceivableAccountMigrationPresent": true,
+      "paymentJournalSeparatesCashReceiptAndIncomeMemo": true,
+      "principalCapitalRecoveryNotProfitMemo": true,
+      "pass": true
+    },
+    "executionDedupAdjacent": {
+      "firstExecutionNotReplayed": true,
+      "secondExecutionReplayed": true,
+      "providerCalledExactlyOnceForExactReplay": true,
+      "conflictingKeyRejected": true,
+      "retryableThenSuccessAttemptsExact": true,
+      "developmentStoreBoundaryExplicit": true,
+      "pass": true
+    }
+  },
+  "observations": {
+    "interpretationBoundary": "These controls verify adjacent forecast, correlation, cash/receivable, missing-data, fixture-harness, and duplicate-suppression primitives. They do not implement or certify the CO19 shared finance/outcome ledger, causal attribution, customer net value, subscription/cost subtraction, baseline comparability, overlapping recipe benefit deduplication, shadow settlement, independent financial evidence, golden outcome values, or migration/rollback acceptance evidence.",
+    "exactCo19ObjectsNotCertifiedHere": [
+      "shared finance and outcome ledger",
+      "estimate versus verified action versus observed outcome versus causal attribution separation",
+      "actual contribution recovered, cost avoided, cash timing, capacity value, and realized cash savings ledger",
+      "customer net total value after subscription, incremental execution/implementation/partner costs, and adverse effects",
+      "baseline and actual period comparable volume/mix evidence and confidence",
+      "shared benefit ID overlap prevention across recipes",
+      "persistence-assumption-controlled annualization",
+      "AR collection not-new-revenue outcome acceptance",
+      "shadow settlement reconciliation",
+      "independently reproduced golden outcome evidence",
+      "migration and rollback evidence"
+    ]
+  },
+  "pass": true
+}

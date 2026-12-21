@@ -1,0 +1,20 @@
+PASS L16-1 launcher rc=0 real server — rc=0
+PASS L16-2 APP_ENV exact value test
+PASS L16-3 controlledAbsenceByConstruction === true
+PASS L16-4 negativeStartupProbes schema: allPassed && exitCode=0 && probes>0 && guard-evidence/no-leak/no-readiness per probe — allPassed=true exitCode=0 count=4
+PASS L16-5 server pid/port/host recorded — pid=22670 port=41100
+PASS L16-6 commitSha === pin — 4d5fb1912322
+PASS L16-7 launcher readinessStatusAtLaunch === 200 (run-2 semantic) — readiness=200
+PASS L16-8 emitter rc=0 — rc=0 
+PASS L16-9 exactPidEquality === true (socket owner IS launcher pid)
+PASS L16-10 pid equality numeric: socketOwnerPid === launcher pid — corroboration={"pid":22670,"socketOwnerPid":22670,"socketOwnershipBinding":"listener socket owned by exactly the launcher-recorded pid — measured via explicit inspection exec
+PASS L16-11 controlled credentials absent === true in exec env
+PASS L16-12 exec-env corroboration method posix — posix-exe-environ-corroboration
+PASS L16-13 nodeEnvProductionVerifiedInExecEnvironment === true
+PASS L16-14 nonSecretOperationalValuesExactMatch includes APP_ENV — ["APP_ENV"]
+PASS L16-15 toolProvenance.getconf + measuredClockTicksPerSecond sane — {"getconf":{"path":"/usr/bin/getconf","sha256":"8c9b5892f4154c6b3c363c3615b33bd865b375850c304b3d96512b88203225c3"},"ticks":100}
+PASS L16-16 emitted readinessStatus === 200 (run-2 semantic) — readiness=200
+PASS L16-17 independent negative: controlled key --set-env refused pre-spawn, no artifact — rc=2 freeze-server-launcher fails closed: --set-env 'DATABASE_URL_SYSTEM' is a controlled credential key — controlled keys can never enter the re
+PASS L16-18 artifacts published to VPK_ARTIFACT_DIR — /home/ubuntu/transport/vpk-artifacts-v3
+VPK-16: 18 pass, 0 fail
+VPK-16 artifacts at /home/ubuntu/transport/vpk-artifacts-v3

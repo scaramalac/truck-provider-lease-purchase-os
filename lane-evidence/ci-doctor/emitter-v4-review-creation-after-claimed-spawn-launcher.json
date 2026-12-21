@@ -1,0 +1,78 @@
+{
+ "artifactType": "server-launcher-attestation",
+ "schemaVersion": 1,
+ "syntheticDevelopmentEvidenceOnly": true,
+ "productionAuthorization": false,
+ "generatedAt": "2026-12-18T12:28:48.622Z",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "server": {
+  "pid": 20764,
+  "host": "127.0.0.1",
+  "port": 3110,
+  "baseUrl": "http://127.0.0.1:3110",
+  "spawnedAt": "2026-12-18T09:03:48.445Z",
+  "commandLine": "\"node\"   \"C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\.bin\\\\..\\next\\dist\\bin\\next\" start -p 3110 -H 127.0.0.1",
+  "readinessStatusAtLaunch": 200,
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "serverLogPath": "probe-live-server.log"
+ },
+ "spawnEnvironmentEvidence": {
+  "constructionMethod": "probe fixture shaped like launcher output",
+  "controlledKeysPresentInParentEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledKeysPresentInSpawnEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledAbsenceByConstruction": true,
+  "operatorSetEnvKeys": [],
+  "operatorSetEnvValuesRedacted": true
+ },
+ "negativeStartupProbes": {
+  "executedAt": "2026-12-18T09:02:48.445Z",
+  "executor": "probe fixture matrix",
+  "exitCode": 0,
+  "probes": [
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   }
+  ],
+  "outputTail": "fixture matrix only — emitter validation under test",
+  "allPassed": true
+ },
+ "toolProvenance": {
+  "git": {
+   "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+   "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+  },
+  "node": "C:\\Program Files\\nodejs\\node.exe",
+  "nodeVersion": "v24.15.0"
+ }
+}

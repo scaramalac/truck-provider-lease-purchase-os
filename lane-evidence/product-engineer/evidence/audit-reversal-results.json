@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-16T07:09:45.610Z",
+  "assertions": {
+    "settlement-before-reversal": {
+      "url": "http://127.0.0.1:3120/settlements",
+      "bodyTextLength": 14713
+    },
+    "settlement-after-reversal-confirm": {
+      "url": "http://127.0.0.1:3120/settlements",
+      "bodyTextLength": 948
+    },
+    "settlementReversalProbe": {
+      "reverseControlVisible": true,
+      "beforeStatusPostedVisible": true,
+      "finalUrl": "http://127.0.0.1:3120/settlements",
+      "successBannerVisible": false,
+      "correctedRowVisible": false,
+      "postedRowStillVisible": false,
+      "applicationErrorVisible": true
+    }
+  },
+  "finishedAt": "2026-12-16T07:12:27.807Z"
+}

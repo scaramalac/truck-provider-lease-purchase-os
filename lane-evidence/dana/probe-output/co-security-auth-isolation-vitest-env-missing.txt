@@ -1,0 +1,86 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ × tests/unit/auth-production-isolation.test.ts > production demo authentication isolation > allows the explicitly scoped preview exception only outside production 14ms
+   → [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ↓ tests/unit/auth-production-isolation.test.ts > production demo authentication isolation > rejects inherited preview exceptions and synthetic seed users in production
+ ✓ tests/unit/auth-production-isolation.test.ts > production demo authentication isolation > delegates synthetic identity detection to the governed attestation function 2ms
+ ✓ tests/unit/auth-production-isolation.test.ts > production demo authentication isolation > registers the production fail-closed guard as a server startup dependency 2ms
+ ↓ tests/unit/auth-production-isolation.test.ts > production demo authentication isolation > does not block development synthetic preview authentication
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/auth-production-isolation.test.ts > production demo authentication isolation > allows the explicitly scoped preview exception only outside production
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ previewDemoMfaBypassEnabled lib/auth/production-isolation.ts:7:15
+ ❯ tests/unit/auth-production-isolation.test.ts:16:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { _zod: { def: [ { expected: 'string', code: 'invalid_type', path: [ 'DATABASE_URL' ], message: 'Invalid input: expected string, received undefined' }, { expected: 'string', code: 'invalid_type', path: [ 'AUTH_SECRET' ], message: 'Invalid input: expected string, received undefined' } ], constr: 'Function<ZodError>', traits: { constructor: 'Function<Set>', has: 'Function<has>', add: 'Function<add>', delete: 'Function<delete>', difference: 'Function<difference>', clear: 'Function<clear>', entries: 'Function<entries>', forEach: 'Function<forEach>', intersection: 'Function<intersection>', isSubsetOf: 'Function<isSubsetOf>', isSupersetOf: 'Function<isSupersetOf>', isDisjointFrom: 'Function<isDisjointFrom>', size: 2, symmetricDifference: 'Function<symmetricDifference>', union: 'Function<union>', values: 'Function<values>', keys: 'Function<values>' }, message: '[
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]' }, issues: [ { expected: 'string', code: 'invalid_type', path: [ 'DATABASE_URL' ], message: 'Invalid input: expected string, received undefined' }, { expected: 'string', code: 'invalid_type', path: [ 'AUTH_SECRET' ], message: 'Invalid input: expected string, received undefined' } ], format: 'Function<anonymous>', flatten: 'Function<anonymous>', addIssue: 'Function<anonymous>', addIssues: 'Function<anonymous>', isEmpty: false }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 2 skipped (5)
+   Start at  11:33:40
+   Duration  938ms (import 75%, transform 19%, tests 4%, worker 2%)
+
+exit:1

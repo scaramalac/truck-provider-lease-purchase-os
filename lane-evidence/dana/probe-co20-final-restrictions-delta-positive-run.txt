@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-19T06:23:04.369Z",
+  "probe": "co20-final-restrictions-delta-positive",
+  "overallPass": true,
+  "groups": [
+    {
+      "name": "traceabilityConsistency",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "launchGateAndLegalHardBlocks",
+      "pass": true,
+      "controls": 4
+    },
+    {
+      "name": "productionAuthenticationIsolation",
+      "pass": true,
+      "controls": 6
+    },
+    {
+      "name": "resetAbsentDeliveryChannel",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "mockProvidersAndWritebackRestrictions",
+      "pass": true,
+      "controls": 6
+    },
+    {
+      "name": "uatSyntheticBoundary",
+      "pass": true,
+      "controls": 6
+    },
+    {
+      "name": "productionReadinessProhibitions",
+      "pass": true,
+      "controls": 2
+    },
+    {
+      "name": "testInventoryTruthfulness",
+      "pass": true,
+      "controls": 6
+    },
+    {
+      "name": "comprehensiveDataClassificationAbsence",
+      "pass": true,
+      "controls": 4
+    }
+  ],
+  "controlCounts": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0
+  },
+  "failedControls": [],
+  "inventories": {
+    "outboundMailHits": [],
+    "resetUrlFiles": [
+      "lib/actions/admin-users.ts"
+    ],
+    "productionActivationHits": [],
+    "dataClassificationHits": [],
+    "realDataEntryPreventionHits": [],
+    "implementationFilesScanned": 492,
+    "appLibFilesScanned": 191,
+    "uatStepCount": 20,
+    "syntheticExampleCount": 20,
+    "expectedCount": 20,
+    "noRealLiteralCount": 5,
+    "expectedNoRealCount": 3
+  },
+  "rowHashes": {
+    "mdSha256": "26290e1373a7cbde58f426a6f7c59e0bb7ab8ae58fbd5ba7a69037c10fc906c6",
+    "csvSha256": "3d692d9751e01ea0c6326549a711ceed243a1dd5875605743f918c310f585a29",
+    "mdLength": 2785,
+    "csvLength": 4011
+  }
+}

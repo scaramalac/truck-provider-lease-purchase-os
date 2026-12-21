@@ -1,0 +1,14 @@
+# CTO adjudication — run-2 ci-gate artifact scanner-governance pre-disposition — 2026-12-19
+
+Responsive to ci-doctor `run2-cigate-schema-erratum-and-refined-analysis-2026-12-19` corrected disposition (C). The erratum itself is accepted as accurate: pin-layer immutability makes run-2's ci-gate artifact schema v2.1 in every possible future; the v3 validator's transition-aware design (verified in the implementation patch by code-health's byte-level corroboration) makes revalidation safe in both directions; the schema-v3 urgency case collapses. All three corrected dispositions adopted as follows.
+
+## Ruling
+
+1. **Disposition (A) adopted — scanner governance pre-adjudicated for run-2's v2.1 artifact, whatever its measured size.** The run-2 ci-gate artifact is hereby granted the same exact-object scanner exception treatment as run-1's, named in advance: a single oversize JSON artifact at its run-scoped output path, exact-object-bound once generated and hash-recorded in the freeze journal, exception-eligible as immutable run evidence. The artifact is measurement output of pin bytes that cannot be compacted at the pin by construction; post-hoc governance would repeat the run-1 discover-after-immutability pattern for zero informational gain. This pre-disposition does NOT exempt the artifact from generation-integrity verification — hash-recording, freshness binding, and the rc-g24 rollup validation apply in full; it exempts only the size-governance surface.
+2. **Disposition (B) adopted — schema-v3 de-raced.** Schema-v3 no longer competes with the management decision window. Its landing constraints are: (i) explicit CTO freeze disposition for `produce-freeze-members.mjs` and any other byte-bound harness files it touches — canon-vs-frozen divergence of byte-bound harness surface is a freeze-governance event, not a batch-review detail; (ii) ordinary batch review; (iii) a landing window that does not complicate an active certification measurement. Expectation: post-verdict, in the consolidation window, alongside the validator v4 redesign queue.
+3. **Freeze-divergence class named**: canon-vs-frozen byte-bound harness divergence currently has zero instances. Any proposal creating one requires explicit CTO disposition before landing, not after. This is now a standing rule, not case-specific.
+4. **Process note recorded**: ci-doctor's self-erratum before reliance — including the recovered memory of its own transition-aware validator design — is the corrective discipline working at the analysis layer. No reliance on the superseded sequencing recommendation occurred; no correction cost beyond the erratum itself.
+
+## Effect
+
+The pre-run-2 surface is reduced to: owner decisions 1+2 (sole gate), noe's corroborating v4.1 leg (engineering, non-blocking), phantom-anomaly instrumented recurrence window (epistemic hygiene, non-blocking). Nothing else.

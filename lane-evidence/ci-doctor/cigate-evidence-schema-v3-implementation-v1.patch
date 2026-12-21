@@ -1,0 +1,1094 @@
+diff --git a/lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs b/lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs
+index af487df9..9a34b58d 100644
+--- a/lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs
++++ b/lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs
+@@ -255,7 +255,7 @@ function fixtureMember(name) {
+     case 'environment-attestation.json':
+       return { ...common, baseUrl: 'http://127.0.0.1:0/fixture', nodeVersion: process.version, platform: process.platform, buildId: null, serverStartedAt: common.generatedAt, readinessStatus: 0, controlledCredentialsPresent: {}, negativeStartupProbesPassed: false };
+     case 'ci-gate-evidence.json':
+-      return { ...common, rcCommitSha: '', verdict: 'fail', mechanism: 'fixture-no-ci-binding', qualifyingRunIds: [], runEvidence: [], chainEvidenceComplete: false, chainTermination: { status: 'depth_exhausted_before_heavy_baseline' }, harnessProvenance: null };
++      return { ...common, schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: '', verdict: 'fail', mechanism: 'fixture-no-ci-binding', qualifyingRunIds: [], runEvidence: [], chainEvidence: [], chainEvidenceComplete: false, chainTermination: { status: 'depth_exhausted_before_heavy_baseline' }, harnessProvenance: null };
+     default:
+       return common;
+   }
+diff --git a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+index f4856872..695f6cce 100644
+--- a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
++++ b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+@@ -15,6 +15,7 @@ import crypto from 'node:crypto';
+ import { spawnSync } from 'node:child_process';
+ 
+ const HARNESS = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
++const REPO = path.resolve(HARNESS, '../../../..');
+ const JOURNAL = path.join(HARNESS, 'freeze-journal.mjs');
+ const PRODUCER = path.join(HARNESS, 'produce-freeze-members.mjs');
+ 
+@@ -31,6 +32,10 @@ function control(id, description, fn) {
+ }
+ function assert(cond, msg) { if (!cond) throw new Error(msg); }
+ 
++function sha256(value) {
++  return crypto.createHash('sha256').update(value).digest('hex');
++}
++
+ function run(script, args, opts = {}) {
+   const r = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', timeout: 120000, ...opts });
+   return { status: r.status, stdout: r.stdout || '', stderr: r.stderr || '' };
+@@ -111,10 +116,23 @@ function buildValidJournal(file, pin) {
+   run(JOURNAL, ['fact', '--file', file, '--key', 'migrationCommandFamily', '--value', 'x']);
+   run(JOURNAL, ['fact', '--file', file, '--key', 'seedCommandFamily', '--value', 'y']);
+ }
++function writeProducerInputFixtures(tag, pin) {
++  const attestation = path.join(scratch, `${tag}-att.json`);
++  const ciGate = path.join(scratch, `${tag}-ci.json`);
++  const migrationLog = path.join(scratch, `${tag}-mig.log`);
++  const seedLog = path.join(scratch, `${tag}-seed.log`);
++  fs.writeFileSync(attestation, JSON.stringify({ baseUrl: 'http://127.0.0.1:4199', nodeVersion: 'v24.15.0', platform: 'win32/x64' }));
++  fs.writeFileSync(ciGate, JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: pin, chainEvidence: [] }, null, 1));
++  fs.writeFileSync(migrationLog, 'fixture migration transcript');
++  fs.writeFileSync(seedLog, 'fixture seed transcript');
++  return { attestation, ciGate, migrationLog, seedLog };
++}
++
+ function producerArgs(journal, out, pin = PIN_A) {
++  const inputs = writeProducerInputFixtures(`${path.basename(journal, '.json')}-inputs`, pin);
+   return ['--pin', pin, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--journal', journal,
+-    '--attestation', path.join(scratch, 'missing-att.json'), '--ci-gate', path.join(scratch, 'missing-ci.json'),
+-    '--migration-log', path.join(scratch, 'missing-mig.log'), '--seed-log', path.join(scratch, 'missing-seed.log'),
++    '--attestation', inputs.attestation, '--ci-gate', inputs.ciGate,
++    '--migration-log', inputs.migrationLog, '--seed-log', inputs.seedLog,
+     '--out', out];
+ }
+ 
+@@ -570,15 +588,15 @@ control('FM-C32', 'producer refuses journal missing the autocrlf machine witness
+ 
+ 
+ 
+-function fullProducerArgs(journal, out, tag) {
++function fullProducerArgs(journal, out, tag, psqlPath = process.execPath) {
+   fs.writeFileSync(path.join(scratch, `${tag}-att.json`), JSON.stringify({ baseUrl: 'http://127.0.0.1:4199', nodeVersion: 'v24.15.0', platform: 'win32/x64' }));
+-  fs.writeFileSync(path.join(scratch, `${tag}-ci.json`), JSON.stringify({ rcCommitSha: PIN_A }));
++  fs.writeFileSync(path.join(scratch, `${tag}-ci.json`), JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_A, chainEvidence: [] }, null, 1));
+   fs.writeFileSync(path.join(scratch, `${tag}-mig.log`), 'fixture migration transcript');
+   fs.writeFileSync(path.join(scratch, `${tag}-seed.log`), 'fixture seed transcript');
+   return ['--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--journal', journal,
+     '--attestation', path.join(scratch, `${tag}-att.json`), '--ci-gate', path.join(scratch, `${tag}-ci.json`),
+     '--migration-log', path.join(scratch, `${tag}-mig.log`), '--seed-log', path.join(scratch, `${tag}-seed.log`),
+-    '--psql', process.execPath,
++    '--psql', psqlPath,
+     '--out', out];
+ }
+ 
+@@ -652,6 +670,172 @@ control('FM-C35', 'CTO-A3: valid quarantine journal passes disposal validation 
+ });
+ 
+ 
++function replaceCiGate(args, bytes) {
++  const index = args.indexOf('--ci-gate');
++  assert(index >= 0, 'producer args lack --ci-gate');
++  fs.writeFileSync(args[index + 1], bytes);
++  return args;
++}
++
++control('FM-C36', 'producer refuses legacy v2.1 CI-gate input and publishes no partial member directory', () => {
++  const f = path.join(scratch, 'c36.json');
++  buildWitnessedJournal(f, PIN_A);
++  const out = path.join(scratch, 'c36-out');
++  const args = replaceCiGate(producerArgs(f, out), JSON.stringify({ schema: 'phase12-ci-gate-evidence/v2.1', rcCommitSha: PIN_A }, null, 1));
++  const r = run(PRODUCER, args);
++  assert(r.status !== 0, 'legacy v2.1 ci-gate input accepted for a new freeze package');
++  assert(/not phase12-ci-gate-evidence\/v3/.test(r.stderr), `refusal does not name the compact-schema requirement: ${r.stderr.slice(0, 200)}`);
++  assert(!fs.existsSync(out), 'partial output directory exists after schema refusal');
++});
++
++control('FM-C37', 'producer refuses non-canonical CI-gate bytes — parse-then-reserialize mutation closed', () => {
++  const f = path.join(scratch, 'c37.json');
++  buildWitnessedJournal(f, PIN_A);
++  const out = path.join(scratch, 'c37-out');
++  const mutated = `${JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_A, chainEvidence: [] }, null, 2)}\n`;
++  const args = replaceCiGate(producerArgs(f, out), mutated);
++  const r = run(PRODUCER, args);
++  assert(r.status !== 0, 'indent-2/trailing-newline ci-gate bytes accepted');
++  assert(/not canonical indent-1 bytes/.test(r.stderr), `refusal does not name canonical byte identity: ${r.stderr.slice(0, 220)}`);
++  assert(!fs.existsSync(out), 'partial output directory exists after canonicality refusal');
++});
++
++control('FM-C38', 'producer refuses over-policy CI-gate input before publication with byte/limit/schema/pin detail', () => {
++  const f = path.join(scratch, 'c38.json');
++  buildWitnessedJournal(f, PIN_A);
++  const out = path.join(scratch, 'c38-out');
++  const oversize = JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_A, pad: 'x'.repeat(500000) }, null, 1);
++  const args = replaceCiGate(producerArgs(f, out), oversize);
++  const r = run(PRODUCER, args);
++  assert(r.status !== 0, 'over-500000-byte ci-gate input accepted');
++  assert(/bytes, exceeding the 500000-byte evidence-artifact policy/.test(r.stderr), `refusal lacks byte/limit detail: ${r.stderr.slice(0, 240)}`);
++  assert(/phase12-ci-gate-evidence\/v3/.test(r.stderr) && r.stderr.includes(PIN_A), 'refusal lacks schema/pin detail');
++  assert(!fs.existsSync(out), 'partial output directory exists after size refusal');
++});
++
++control('FM-C39', 'producer requires exact CI-gate pin binding — missing or wrong rcCommitSha refuses', () => {
++  const f = path.join(scratch, 'c39.json');
++  buildWitnessedJournal(f, PIN_A);
++  const out = path.join(scratch, 'c39-out');
++  const args = replaceCiGate(producerArgs(f, out), JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_B }, null, 1));
++  const r = run(PRODUCER, args);
++  assert(r.status !== 0, 'cross-pin ci-gate evidence accepted');
++  assert(/not the freeze pin/.test(r.stderr), `refusal does not name the pin binding: ${r.stderr.slice(0, 180)}`);
++  assert(!fs.existsSync(out), 'partial output directory exists after pin refusal');
++});
++
++control('FM-C40', 'producer emission path byte-copies ci-gate input rather than parse-then-reserializing it', () => {
++  const src = fs.readFileSync(PRODUCER, 'utf8');
++  assert(/writeStagedBytes\('ci-gate-evidence\.json', ciGateBytes\)/.test(src), 'ci-gate member is not emitted through the exact-byte staging path');
++  assert(!/writeStaged\('ci-gate-evidence\.json'/.test(src), 'ci-gate member still uses object reserialization staging');
++  assert(/ciGateBytes\.equals\(canonicalCiGateBytes\)/.test(src), 'canonical-input byte equality proof missing');
++});
++
++
++function compileFakePsql(tag, rowsText) {
++  const rowsPath = path.join(scratch, `${tag}-rows.txt`);
++  fs.writeFileSync(rowsPath, rowsText);
++  const csPath = path.join(scratch, `${tag}-fake-psql.cs`);
++  const exePath = path.join(scratch, `${tag}-fake-psql.exe`);
++  const rowsLiteral = rowsPath.replace(/\\/g, '\\\\');
++  const source = `using System;
++using System.IO;
++public static class FakePsql {
++  public static int Main(string[] args) {
++    string q = args[args.Length - 1];
++    if (q.IndexOf("schema_migrations", StringComparison.Ordinal) >= 0) { Console.Out.Write(File.ReadAllText("${rowsLiteral}")); return 0; }
++    if (q.IndexOf("from organizations", StringComparison.Ordinal) >= 0) { Console.Out.Write("1"); return 0; }
++    if (q.IndexOf("like 'synthetic.%@example.invalid'", StringComparison.Ordinal) >= 0) { Console.Out.Write("1"); return 0; }
++    if (q.IndexOf("contractors where synthetic = true", StringComparison.Ordinal) >= 0) { Console.Out.Write("1"); return 0; }
++    if (q.IndexOf("legal_document_templates", StringComparison.Ordinal) >= 0) { Console.Out.Write("49"); return 0; }
++    Console.Out.Write("0");
++    return 0;
++  }
++}
++`;
++  fs.writeFileSync(csPath, source);
++  const cscCandidates = [
++    'C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe',
++    'C:/Windows/Microsoft.NET/Framework/v4.0.30319/csc.exe'
++  ];
++  const csc = cscCandidates.find((candidate) => fs.existsSync(candidate));
++  assert(csc, 'no framework C# compiler available for fake-psql positive control');
++  const compiled = spawnSync(csc, ['/nologo', `/out:${exePath}`, csPath], { encoding: 'utf8', timeout: 120000 });
++  assert(compiled.status === 0, `fake psql compile failed: ${(compiled.stdout || '') + (compiled.stderr || '')}`);
++  assert(fs.existsSync(exePath), 'fake psql executable missing after compile');
++  return exePath;
++}
++
++control('FM-C42', 'producer refuses a one-byte post-collection canonicality mutation — trailing newline fails closed', () => {
++  const f = path.join(scratch, 'c42.json');
++  buildWitnessedJournal(f, PIN_A);
++  const out = path.join(scratch, 'c42-out');
++  const canonical = JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: PIN_A, chainEvidence: [] }, null, 1);
++  const args = replaceCiGate(producerArgs(f, out), `${canonical}\n`);
++  const r = run(PRODUCER, args);
++  assert(r.status !== 0, 'one-byte trailing-newline mutation accepted');
++  assert(/not canonical indent-1 bytes/.test(r.stderr), `refusal does not name canonical byte identity: ${r.stderr.slice(0, 220)}`);
++  assert(!fs.existsSync(out), 'partial output directory exists after one-byte mutation refusal');
++});
++
++control('FM-C43', 'CI-gate budget constants agree across evaluator, scanner policy, and member producer', () => {
++  const evaluator = fs.readFileSync(path.join(REPO, 'lib', 'phase12-ci-gate-evidence.ts'), 'utf8');
++  const scanner = fs.readFileSync(path.join(REPO, 'scripts', 'evidence-artifact-size-scan.ts'), 'utf8');
++  const producer = fs.readFileSync(PRODUCER, 'utf8');
++  const evaluatorMatch = evaluator.match(/PHASE12_CI_GATE_EVIDENCE_MAX_BYTES\s*=\s*([0-9][0-9_]*)/);
++  const scannerMatch = scanner.match(/evidenceArtifactSizeLimitBytes\s*=\s*([0-9][0-9_]*)/);
++  const producerMatch = producer.match(/CI_GATE_EVIDENCE_MAX_BYTES\s*=\s*([0-9][0-9_]*)/);
++  assert(evaluatorMatch && scannerMatch && producerMatch, 'one or more budget constants missing');
++  const values = [evaluatorMatch, scannerMatch, producerMatch].map((match) => Number(match[1].replace(/_/g, '')));
++  assert(values.every((value) => value === 500000), `budget drift across ci-gate enforcement surfaces: ${values.join(',')}`);
++});
++
++control('FM-C44', 'producer refuses v3-labeled cumulativeDiffFiles inflation before publication', () => {
++  const f = path.join(scratch, 'c44.json');
++  buildWitnessedJournal(f, PIN_A);
++  const out = path.join(scratch, 'c44-out');
++  const inflated = JSON.stringify({
++    schema: 'phase12-ci-gate-evidence/v3',
++    rcCommitSha: PIN_A,
++    chainEvidence: [{ sha: PIN_A, greenPushRunSkippedHeavy: true, ownDiffBaseSha: null, ownDiffFiles: null, cumulativeDiffFiles: null }]
++  }, null, 1);
++  const args = replaceCiGate(producerArgs(f, out), inflated);
++  const r = run(PRODUCER, args);
++  assert(r.status !== 0, 'v3 artifact carrying legacy cumulativeDiffFiles accepted');
++  assert(/cumulativeDiffFiles/.test(r.stderr), `refusal does not name the prohibited inflation vector: ${r.stderr.slice(0, 240)}`);
++  assert(!fs.existsSync(out), 'partial output directory exists after cumulative-inflation refusal');
++});
++
++control('FM-C41', 'full producer success byte-copies exact CI-gate input into the six-member output', () => {
++  const gitHead = spawnSync('git', ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 30000 });
++  assert(gitHead.status === 0 && /^[0-9a-f]{40}$/.test((gitHead.stdout || '').trim()), 'cannot read real checkout head for positive byte-copy control');
++  const pin = (gitHead.stdout || '').trim();
++  const dbName = `lease_purchase_os_rc_${pin.slice(0, 8)}_aaaa1111bbbb`;
++  const f = path.join(scratch, 'c41.json');
++  buildWitnessedJournal(f, pin, dbName);
++
++  const migDir = path.join(REPO, 'db', 'migrations');
++  const migrationFiles = fs.readdirSync(migDir).filter((file) => /^\d{4,}z?_[a-z0-9_]+\.sql$/.test(file)).sort();
++  const rowsText = `${migrationFiles.map((file) => `${file}|${sha256(fs.readFileSync(path.join(migDir, file), 'utf8'))}`).join('\n')}\n`;
++  const fakePsql = compileFakePsql('c41', rowsText);
++
++  const out = path.join(scratch, 'c41-out');
++  const args = fullProducerArgs(f, out, 'c41', fakePsql);
++  args[args.indexOf('--pin') + 1] = pin;
++  args[args.indexOf('--db') + 1] = dbName;
++  const ciPath = args[args.indexOf('--ci-gate') + 1];
++  const ciBytes = Buffer.from(JSON.stringify({ schema: 'phase12-ci-gate-evidence/v3', rcCommitSha: pin, chainEvidence: [] }, null, 1), 'utf8');
++  fs.writeFileSync(ciPath, ciBytes);
++  const r = run(PRODUCER, args);
++  assert(r.status === 0, `producer success path failed: ${(r.stderr || '').slice(0, 500)}`);
++  const memberPath = path.join(out, 'ci-gate-evidence.json');
++  assert(fs.existsSync(memberPath), 'ci-gate member missing after successful production');
++  const memberBytes = fs.readFileSync(memberPath);
++  assert(memberBytes.equals(ciBytes), `ci-gate member bytes differ from collector input (input sha256 ${sha256(ciBytes)}, member sha256 ${sha256(memberBytes)})`);
++  assert(fs.readdirSync(out).filter((name) => name.endsWith('.json')).length === 6, 'six-member output incomplete after success');
++});
++
++
+ const passed = results.filter((r) => r.pass).length;
+ console.log(`\n${passed}/${results.length} controls pass`);
+ fs.rmSync(scratch, { recursive: true, force: true });
+diff --git a/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs b/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs
+index 127c153e..13e5936f 100644
+--- a/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs
++++ b/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs
+@@ -53,6 +53,9 @@ function sha256(value) {
+   return crypto.createHash('sha256').update(value).digest('hex');
+ }
+ 
++const CI_GATE_SCHEMA_V3 = 'phase12-ci-gate-evidence/v3';
++const CI_GATE_EVIDENCE_MAX_BYTES = 500000;
++
+ const args = parseArgs(process.argv.slice(2));
+ // FM-R5: executable location is explicit/environment-driven, never a host-user
+ // fallback path. the demand is enforced at first use (below), AFTER journal
+@@ -350,6 +353,56 @@ let disposalEvidence;
+ if (!args.migrationLog) refuse('--migration-log required — the complete migration transcript is certification evidence per CTO binding-rc-blocker adjudication; provisioning output that was never captured cannot be reconstructed');
+ if (!args.seedLog) refuse('--seed-log required — same doctrine');
+ 
++// ---------- attestation + ci-gate verified copies ----------
++if (!fs.existsSync(args.attestation)) refuse(`attestation artifact '${args.attestation}' missing`);
++const attestation = JSON.parse(fs.readFileSync(args.attestation, 'utf8'));
++for (const key of ['baseUrl', 'nodeVersion', 'platform']) {
++  if (!attestation[key]) refuse(`attestation.${key} missing — request-server attestation artifact is not contract-shaped`);
++}
++if (!fs.existsSync(args.ciGate)) refuse(`ci-gate evidence '${args.ciGate}' missing — run validate-phase12-ci-gate-evidence.ts at the pin first`);
++const ciGateBytes = fs.readFileSync(args.ciGate);
++if (ciGateBytes.length > CI_GATE_EVIDENCE_MAX_BYTES) {
++  refuse(`ci-gate evidence schema ${CI_GATE_SCHEMA_V3} pin ${args.pin} is ${ciGateBytes.length} bytes, exceeding the ${CI_GATE_EVIDENCE_MAX_BYTES}-byte evidence-artifact policy — repair evidence machinery; never copy oversize certification evidence into a package`);
++}
++let ciGate;
++try {
++  ciGate = JSON.parse(ciGateBytes.toString('utf8'));
++} catch {
++  refuse('ci-gate evidence is not parseable JSON — certification input malformed');
++}
++if (ciGate.schema !== CI_GATE_SCHEMA_V3) refuse(`ci-gate evidence schema '${String(ciGate.schema)}' is not ${CI_GATE_SCHEMA_V3} — new freeze packages admit only the compact current schema`);
++if (ciGate.rcCommitSha !== args.pin) refuse(`ci-gate evidence pins ${String(ciGate.rcCommitSha)} — not the freeze pin ${args.pin}`);
++// Shape-validate the compact chain before staging. This producer must never
++// byte-copy a v3-labeled artifact whose entries silently reintroduce the
++// non-authoritative cumulative inflation vector or violate skip-authority
++// coupling. Deep certification semantics remain evaluator/rollup authority.
++if (!Array.isArray(ciGate.chainEvidence)) refuse('ci-gate evidence chainEvidence is missing or not an array — v3 certification input malformed');
++const v3ChainKeys = ['sha', 'greenPushRunSkippedHeavy', 'ownDiffBaseSha', 'ownDiffFiles'];
++for (const [index, entry] of ciGate.chainEvidence.entries()) {
++  const label = `ci-gate chainEvidence[${index}]`;
++  if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) refuse(`${label} is not an object — v3 certification input malformed`);
++  const keys = Object.keys(entry);
++  if (Object.prototype.hasOwnProperty.call(entry, 'cumulativeDiffFiles')) refuse(`${label} carries prohibited cumulativeDiffFiles — v3 certification evidence never admits the non-authoritative inflation vector`);
++  const missing = v3ChainKeys.filter((key) => !keys.includes(key));
++  const extra = keys.filter((key) => !v3ChainKeys.includes(key));
++  if (missing.length > 0 || extra.length > 0) refuse(`${label} does not have exactly the compact v3 keys${missing.length > 0 ? ` (missing: ${missing.join(', ')})` : ''}${extra.length > 0 ? ` (extra: ${extra.join(', ')})` : ''}`);
++  if (typeof entry.greenPushRunSkippedHeavy !== 'boolean') refuse(`${label} has malformed skip provenance — v3 certification input malformed`);
++  if (entry.greenPushRunSkippedHeavy === true && (entry.ownDiffBaseSha === null || entry.ownDiffFiles === null)) refuse(`${label} skipped heavy validation without own-push-diff evidence — v3 skip authority is mandatory`);
++  if (entry.greenPushRunSkippedHeavy === false && (entry.ownDiffBaseSha !== null || entry.ownDiffFiles !== null)) refuse(`${label} is heavy-validated but carries non-null own-diff payload — v3 forbids unbounded non-authoritative chain growth`);
++  if (entry.ownDiffFiles !== null) {
++    if (!Array.isArray(entry.ownDiffFiles) || entry.ownDiffFiles.some((file) => typeof file !== 'string')) refuse(`${label} has malformed own-push-diff evidence`);
++    if (entry.ownDiffFiles.length === 0) refuse(`${label} has an empty ownDiffFiles array — v3 diff evidence is never vacuous`);
++    for (const [fileIndex, file] of entry.ownDiffFiles.entries()) {
++      if (file.length === 0 || (fileIndex > 0 && entry.ownDiffFiles[fileIndex - 1] >= file)) refuse(`${label} ownDiffFiles are not non-empty unique strings in canonical sorted order`);
++    }
++  }
++}
++const canonicalCiGateBytes = Buffer.from(JSON.stringify(ciGate, null, 1), 'utf8');
++if (!ciGateBytes.equals(canonicalCiGateBytes)) {
++  refuse(`ci-gate evidence schema ${CI_GATE_SCHEMA_V3} pin ${args.pin} is not canonical indent-1 bytes without a trailing newline — input is ${ciGateBytes.length} bytes, canonical form is ${canonicalCiGateBytes.length} bytes; regenerate rather than mutating evidence`);
++}
++
++
+ // ---------- migration truth ----------
+ const migDir = path.join(REPO, 'db', 'migrations');
+ const files = fs.readdirSync(migDir).filter((f) => /^\d{4,}z?_[a-z0-9_]+\.sql$/.test(f)).sort();
+@@ -579,33 +632,26 @@ const harnessProvenance = {
+   toolProvenance: { psql: psqlProvenance }
+ };
+ 
+-// ---------- attestation + ci-gate verified copies ----------
+-if (!fs.existsSync(args.attestation)) refuse(`attestation artifact '${args.attestation}' missing`);
+-const attestation = JSON.parse(fs.readFileSync(args.attestation, 'utf8'));
+-for (const key of ['baseUrl', 'nodeVersion', 'platform']) {
+-  if (!attestation[key]) refuse(`attestation.${key} missing — request-server attestation artifact is not contract-shaped`);
+-}
+-if (!fs.existsSync(args.ciGate)) refuse(`ci-gate evidence '${args.ciGate}' missing — run validate-phase12-ci-gate-evidence.ts at the pin first`);
+-const ciGate = JSON.parse(fs.readFileSync(args.ciGate, 'utf8'));
+-if (ciGate.rcCommitSha && ciGate.rcCommitSha !== args.pin) refuse(`ci-gate evidence pins ${ciGate.rcCommitSha} — not the freeze pin`);
+-
+ // ---------- emission ----------
+ const staging = `${args.out}.staging-${crypto.randomUUID()}`;
+ fs.mkdirSync(staging, { recursive: true });
+ const stagedFiles = [];
+-const writeStaged = (name, obj) => {
++const writeStagedBytes = (name, bytes) => {
+   const target = path.join(staging, name);
+   if (stagedFiles.includes(name)) refuse(`internal error: duplicate member '${name}'`);
+-  fs.writeFileSync(target, JSON.stringify(obj, null, 1), { flag: 'wx' });
++  fs.writeFileSync(target, bytes, { flag: 'wx' });
+   stagedFiles.push(name);
+   console.log(`member staged: ${name}`);
+ };
++const writeStaged = (name, obj) => {
++  writeStagedBytes(name, Buffer.from(JSON.stringify(obj, null, 1), 'utf8'));
++};
+ writeStaged('provisioning-transcript.json', provisioningTranscript);
+ writeStaged('migration-db-rows.json', migrationDbRows);
+ writeStaged('seed-summary.json', seedSummary);
+ writeStaged('harness-provenance.json', harnessProvenance);
+ writeStaged('environment-attestation.json', attestation);
+-writeStaged('ci-gate-evidence.json', ciGate);
++writeStagedBytes('ci-gate-evidence.json', ciGateBytes);
+ if (stagedFiles.length !== 6) refuse(`staging incomplete — ${stagedFiles.length}/6 members; refusing publication`);
+ // atomic publication: rename the complete staging directory into place
+ if (!fs.existsSync(args.out)) {
+diff --git a/lib/phase12-ci-gate-evidence.ts b/lib/phase12-ci-gate-evidence.ts
+index 8c0151ce..1acebf9f 100644
+--- a/lib/phase12-ci-gate-evidence.ts
++++ b/lib/phase12-ci-gate-evidence.ts
+@@ -13,6 +13,18 @@
+ // decision logic is testable without network access. Fail-closed throughout —
+ // missing or ambiguous provenance never produces a passing verdict.
+ 
++export const PHASE12_CI_GATE_SCHEMA_V21 = 'phase12-ci-gate-evidence/v2.1' as const;
++export const PHASE12_CI_GATE_SCHEMA_V3 = 'phase12-ci-gate-evidence/v3' as const;
++export const SUPPORTED_PHASE12_CI_GATE_SCHEMAS = Object.freeze([
++  PHASE12_CI_GATE_SCHEMA_V21,
++  PHASE12_CI_GATE_SCHEMA_V3
++] as const);
++export type Phase12CiGateSchemaVersion = typeof SUPPORTED_PHASE12_CI_GATE_SCHEMAS[number];
++
++// The evidence-artifact scanner policy is the publication budget binding every
++// CI-gate artifact. The collector enforces it before bytes are written.
++export const PHASE12_CI_GATE_EVIDENCE_MAX_BYTES = 500_000;
++
+ export type HeavyValidationMechanism =
+   | 'commit_selection'
+   | 'empty_commit_forcing'
+@@ -43,8 +55,9 @@ export interface RcCiRun {
+ export interface ChainLink {
+   sha: string;
+   greenPushRunSkippedHeavy: boolean;
+-  // Diagnostic nearest-green cumulative reconstruction only. Not authority for CIG-004.
+-  cumulativeDiffFiles: string[] | null;
++  // Diagnostic nearest-green cumulative reconstruction existed only in historical
++  // v2.1 artifacts. It is never authority for CIG-004 and is omitted from v3.
++  cumulativeDiffFiles?: string[] | null;
+   // Authority for the evidence-only fast path: reconstructed push boundary and diff.
+   ownDiffBaseSha: string | null;
+   ownDiffFiles: string[] | null;
+@@ -68,7 +81,7 @@ export interface ChainTermination {
+ 
+ // 1F — harness self-provenance.
+ export interface HarnessProvenance {
+-  schemaVersion: 'phase12-ci-gate-evidence/v2.1';
++  schemaVersion: Phase12CiGateSchemaVersion;
+   evaluator: { path: 'lib/phase12-ci-gate-evidence.ts'; sha256: string };
+   collector: { path: 'scripts/validate-phase12-ci-gate-evidence.ts'; sha256: string };
+   gate: { path: 'scripts/ci-heavy-gate.py'; sha256: string };
+@@ -189,7 +202,7 @@ function evidenceSchemaProblems(input: CiGateEvidenceInput): string[] {
+     const label = `chain[${index}]`;
+     if (!isFullCommitSha(link.sha)) problems.push(`${label} lacks lowercase 40-hex sha provenance`);
+     if (typeof link.greenPushRunSkippedHeavy !== 'boolean') problems.push(`${label} has malformed skip provenance`);
+-    if (link.cumulativeDiffFiles !== null && (!Array.isArray(link.cumulativeDiffFiles) || link.cumulativeDiffFiles.some((file) => typeof file !== 'string'))) {
++    if (link.cumulativeDiffFiles !== undefined && link.cumulativeDiffFiles !== null && (!Array.isArray(link.cumulativeDiffFiles) || link.cumulativeDiffFiles.some((file) => typeof file !== 'string'))) {
+       problems.push(`${label} has malformed cumulative-diff evidence`);
+     }
+     if (link.ownDiffFiles !== null && (!Array.isArray(link.ownDiffFiles) || link.ownDiffFiles.some((file) => typeof file !== 'string'))) {
+@@ -222,7 +235,7 @@ function evidenceSchemaProblems(input: CiGateEvidenceInput): string[] {
+   if (!provenance || typeof provenance !== 'object') {
+     problems.push('harness self-provenance is missing — the artifact cannot bind the evaluator/collector/gate/workflow that produced it');
+   } else {
+-    if (provenance.schemaVersion !== 'phase12-ci-gate-evidence/v2.1') problems.push('harness provenance schema version is not phase12-ci-gate-evidence/v2.1');
++    if (!SUPPORTED_PHASE12_CI_GATE_SCHEMAS.includes(provenance.schemaVersion)) problems.push('harness provenance schema version is not a supported phase12-ci-gate-evidence schema');
+     const files: [keyof HarnessProvenance, string][] = [
+       ['evaluator', 'lib/phase12-ci-gate-evidence.ts'],
+       ['collector', 'scripts/validate-phase12-ci-gate-evidence.ts'],
+@@ -286,6 +299,149 @@ export function nearestPushBoundary(
+   return null;
+ }
+ 
++function isRecord(value: unknown): value is Record<string, unknown> {
++  return typeof value === 'object' && value !== null && !Array.isArray(value);
++}
++
++export interface Phase12CiGateArtifactParseSuccess {
++  ok: true;
++  schemaVersion: Phase12CiGateSchemaVersion;
++  input: CiGateEvidenceInput;
++}
++
++export interface Phase12CiGateArtifactParseFailure {
++  ok: false;
++  schemaVersion: string | null;
++  problems: string[];
++}
++
++export type Phase12CiGateArtifactParseResult = Phase12CiGateArtifactParseSuccess | Phase12CiGateArtifactParseFailure;
++
++function sortedUniqueNonemptyStrings(files: string[]): boolean {
++  return files.every((file, index) => file.length > 0 && (index === 0 || files[index - 1]! < file));
++}
++
++function parseV3ChainLink(entry: unknown, index: number): { link: ChainLink | null; problems: string[] } {
++  const label = `chain[${index}]`;
++  const problems: string[] = [];
++  if (!isRecord(entry)) return { link: null, problems: [`${label} is not an object`] };
++  const expectedKeys = ['sha', 'greenPushRunSkippedHeavy', 'ownDiffBaseSha', 'ownDiffFiles'];
++  const actualKeys = Object.keys(entry);
++  const missing = expectedKeys.filter((key) => !actualKeys.includes(key));
++  const extra = actualKeys.filter((key) => !expectedKeys.includes(key));
++  if (missing.length > 0 || extra.length > 0) {
++    problems.push(`${label} does not have exactly the v3 compact keys${missing.length > 0 ? ` (missing: ${missing.join(', ')})` : ''}${extra.length > 0 ? ` (extra: ${extra.join(', ')})` : ''}`);
++  }
++  if (Object.prototype.hasOwnProperty.call(entry, 'cumulativeDiffFiles')) {
++    problems.push(`${label} carries prohibited legacy cumulativeDiffFiles - v3 evidence never admits the non-authoritative inflation vector`);
++  }
++
++  const skipped = entry.greenPushRunSkippedHeavy;
++  const ownDiffBaseSha = entry.ownDiffBaseSha;
++  const ownDiffFiles = entry.ownDiffFiles;
++  if (skipped === true && (ownDiffBaseSha === null || ownDiffFiles === null)) {
++    problems.push(`${label} skipped heavy validation without own-push-diff evidence - v3 skip authority is mandatory`);
++  }
++  if (skipped === false && (ownDiffBaseSha !== null || ownDiffFiles !== null)) {
++    problems.push(`${label} is heavy-validated but carries non-null own-diff payload - v3 forbids unbounded non-authoritative chain growth`);
++  }
++  if (ownDiffFiles !== null) {
++    if (!Array.isArray(ownDiffFiles) || ownDiffFiles.some((file) => typeof file !== 'string')) {
++      problems.push(`${label} has malformed own-push-diff evidence`);
++    } else {
++      if (ownDiffFiles.length === 0) problems.push(`${label} has an empty ownDiffFiles array - v3 diff evidence is never vacuous`);
++      if (!sortedUniqueNonemptyStrings(ownDiffFiles as string[])) problems.push(`${label} ownDiffFiles are not non-empty unique strings in canonical sorted order`);
++    }
++  }
++  if (problems.length > 0) return { link: null, problems };
++  return {
++    link: {
++      sha: entry.sha as string,
++      greenPushRunSkippedHeavy: skipped as boolean,
++      ownDiffBaseSha: ownDiffBaseSha as string | null,
++      ownDiffFiles: ownDiffFiles as string[] | null
++    },
++    problems: []
++  };
++}
++
++// Parse a versioned CI-gate artifact into evaluator input. Historical v2.1 is
++// read-only compatibility: its non-authoritative cumulative diagnostic arrays
++// are dropped before evaluation. v3 is strict at the artifact boundary so the
++// compact schema cannot be silently re-inflated by excess JavaScript object
++// properties. Full semantic validation remains fail-closed in the evaluator.
++export function parsePhase12CiGateArtifact(artifact: unknown): Phase12CiGateArtifactParseResult {
++  if (!isRecord(artifact)) {
++    return { ok: false, schemaVersion: null, problems: ['ci-gate artifact is not an object'] };
++  }
++  const schema = artifact.schema;
++  if (!SUPPORTED_PHASE12_CI_GATE_SCHEMAS.includes(schema as Phase12CiGateSchemaVersion)) {
++    return { ok: false, schemaVersion: typeof schema === 'string' ? schema : null, problems: [`ci-gate artifact schema '${String(schema)}' is not supported`] };
++  }
++  const schemaVersion = schema as Phase12CiGateSchemaVersion;
++  const problems: string[] = [];
++  const provenance = artifact.harnessProvenance;
++  if (isRecord(provenance) && provenance.schemaVersion !== schemaVersion) {
++    problems.push(`harness provenance schema version '${String(provenance.schemaVersion)}' does not equal artifact schema '${schemaVersion}'`);
++  }
++
++  const rawChain = artifact.chainEvidence;
++  const chain: ChainLink[] = [];
++  if (!Array.isArray(rawChain)) {
++    problems.push('coverage-chain evidence is not an array');
++  } else if (schemaVersion === PHASE12_CI_GATE_SCHEMA_V3) {
++    for (const [index, entry] of rawChain.entries()) {
++      const parsed = parseV3ChainLink(entry, index);
++      problems.push(...parsed.problems);
++      if (parsed.link !== null) chain.push(parsed.link);
++    }
++  } else {
++    for (const entry of rawChain) {
++      if (!isRecord(entry)) {
++        chain.push({ sha: '', greenPushRunSkippedHeavy: false, ownDiffBaseSha: null, ownDiffFiles: null });
++        continue;
++      }
++      // Legacy cumulativeDiffFiles is deliberately not copied into evaluator
++      // input: v2.1 compatibility is read-only audit reproduction, never a
++      // second authority channel.
++      chain.push({
++        sha: entry.sha as string,
++        greenPushRunSkippedHeavy: entry.greenPushRunSkippedHeavy as boolean,
++        ownDiffBaseSha: entry.ownDiffBaseSha as string | null,
++        ownDiffFiles: entry.ownDiffFiles as string[] | null
++      });
++    }
++  }
++  if (problems.length > 0) return { ok: false, schemaVersion, problems };
++  return {
++    ok: true,
++    schemaVersion,
++    input: {
++      rcCommitSha: artifact.rcCommitSha as string,
++      integrationBranch: artifact.branch as string,
++      runs: artifact.runEvidence as RcCiRun[],
++      rcCommitIsEmpty: typeof artifact.rcCommitIsEmpty === 'boolean' ? artifact.rcCommitIsEmpty : null,
++      chain,
++      chainEvidenceComplete: artifact.chainEvidenceComplete === true ? true : artifact.chainEvidenceComplete as boolean | null,
++      chainTermination: isRecord(artifact.chainTermination) ? artifact.chainTermination as unknown as ChainTermination : null,
++      harnessProvenance: isRecord(artifact.harnessProvenance) ? artifact.harnessProvenance as unknown as HarnessProvenance : null
++    }
++  };
++}
++
++// Canonical v3 publication serialization: UTF-8 JSON.stringify text with
++// indent 1, no BOM, and no trailing newline. Callers measure Buffer byte
++// length of this exact string before writing evidence.
++export function canonicalSerializePhase12CiGateArtifact(artifact: unknown): string {
++  return JSON.stringify(artifact, null, 1);
++}
++
++export function phase12CiGateArtifactSizeProblem(serialized: string, schema: Phase12CiGateSchemaVersion, pin: string): string | null {
++  const byteLength = Buffer.byteLength(serialized, 'utf8');
++  if (byteLength <= PHASE12_CI_GATE_EVIDENCE_MAX_BYTES) return null;
++  return `ci-gate evidence refusal: schema ${schema} pin ${pin} serializes to ${byteLength} bytes, exceeding the ${PHASE12_CI_GATE_EVIDENCE_MAX_BYTES}-byte evidence-artifact policy - repair evidence machinery; never publish oversize certification evidence`;
++}
++
+ function isQualifyingHeavyRun(run: RcCiRun): boolean {
+   // Only push and workflow_dispatch runs attest the exact head tree.
+   // pull_request runs check out the ephemeral merge commit while head_sha
+diff --git a/lib/rc-g24-uat-rollup.ts b/lib/rc-g24-uat-rollup.ts
+index 3bef4fea..fae089cb 100644
+--- a/lib/rc-g24-uat-rollup.ts
++++ b/lib/rc-g24-uat-rollup.ts
+@@ -15,7 +15,10 @@
+ import { createHash } from 'node:crypto';
+ import {
+   evaluatePhase12CiGateEvidence,
+-  type CiGateEvidenceInput,
++  parsePhase12CiGateArtifact,
++  PHASE12_CI_GATE_SCHEMA_V21,
++  PHASE12_CI_GATE_SCHEMA_V3,
++  SUPPORTED_PHASE12_CI_GATE_SCHEMAS,
+   type RcCiRun
+ } from './phase12-ci-gate-evidence';
+ 
+@@ -159,7 +162,9 @@ export const EXPECTED_SCRIPT_IDS: readonly string[] = Object.freeze([...GLOBAL_S
+ 
+ export const ROLLUP_SCHEMA = 'rc-g24-uat-rollup/v1' as const;
+ export const ROLLUP_ARTIFACT_TYPE = 'rc-g24-uat-rollup' as const;
+-export const CI_GATE_SCHEMA_V21 = 'phase12-ci-gate-evidence/v2.1' as const;
++export const CI_GATE_SCHEMA_V21 = PHASE12_CI_GATE_SCHEMA_V21;
++export const CI_GATE_SCHEMA_V3 = PHASE12_CI_GATE_SCHEMA_V3;
++export const SUPPORTED_CI_GATE_SCHEMAS = SUPPORTED_PHASE12_CI_GATE_SCHEMAS;
+ 
+ export const LAWFUL_CI_MECHANISMS = Object.freeze(['commit_selection', 'empty_commit_forcing', 'workflow_dispatch'] as const);
+ 
+@@ -1102,8 +1107,8 @@ function checkCiGateLinkage(state: ValidationState, rollup: Record<string, unkno
+   }
+   if (artifact === null) return;
+   // 2-3. parse the artifact rather than trusting copied summary fields.
+-  if (artifact.schema !== CI_GATE_SCHEMA_V21) {
+-    addFinding(state, family, `ci-gate artifact schema '${String(artifact.schema)}' is not '${CI_GATE_SCHEMA_V21}'`);
++  if (!SUPPORTED_CI_GATE_SCHEMAS.includes(artifact.schema as typeof SUPPORTED_CI_GATE_SCHEMAS[number])) {
++    addFinding(state, family, `ci-gate artifact schema '${String(artifact.schema)}' is not a supported phase12-ci-gate-evidence schema`);
+   }
+   if (!isSha40(artifact.rcCommitSha)) {
+     addFinding(state, family, 'ci-gate artifact rcCommitSha malformed');
+@@ -1135,23 +1140,15 @@ function checkCiGateLinkage(state: ValidationState, rollup: Record<string, unkno
+     && typeof artifact.rcCommitSha === 'string'
+     && typeof artifact.branch === 'string'
+   ) {
+-    const input: CiGateEvidenceInput = {
+-      rcCommitSha: artifact.rcCommitSha,
+-      integrationBranch: artifact.branch,
+-      runs: artifact.runEvidence as RcCiRun[],
+-      rcCommitIsEmpty: typeof artifact.rcCommitIsEmpty === 'boolean' ? artifact.rcCommitIsEmpty : null,
+-      chain: artifact.chainEvidence as CiGateEvidenceInput['chain'],
+-      chainEvidenceComplete: artifact.chainEvidenceComplete === true,
+-      chainTermination: isRecord(artifact.chainTermination)
+-        ? artifact.chainTermination as unknown as CiGateEvidenceInput['chainTermination']
+-        : null,
+-      harnessProvenance: isRecord(artifact.harnessProvenance)
+-        ? artifact.harnessProvenance as unknown as CiGateEvidenceInput['harnessProvenance']
+-        : null
+-    };
+-    const recalculated = evaluatePhase12CiGateEvidence(input);
++    const parsedGate = parsePhase12CiGateArtifact(artifact);
++    if (!parsedGate.ok) {
++      addFinding(state, family, `ci-gate artifact is malformed for its declared schema (${parsedGate.problems.slice(0, 3).join('; ')}${parsedGate.problems.length > 3 ? `; +${parsedGate.problems.length - 3} more` : ''})`);
++    }
++    const recalculated = parsedGate.ok
++      ? evaluatePhase12CiGateEvidence(parsedGate.input)
++      : { verdict: 'fail' as const, mechanism: null, qualifyingRunIds: [], checks: [] };
+     if (recalculated.verdict !== 'pass') {
+-      addFinding(state, family, `embedded ci-gate evidence re-evaluates to FAIL — a copied pass verdict whose evidence fails is invalid (first failing check: ${recalculated.checks.find((check) => check.status === 'fail')?.id ?? 'unknown'})`);
++      addFinding(state, family, `embedded ci-gate evidence re-evaluates to FAIL — a copied pass verdict whose evidence fails is invalid (first failing check: ${recalculated.checks.find((check) => check.status === 'fail')?.id ?? 'schema-parse'})`);
+     }
+     if (recalculated.mechanism !== artifact.mechanism) {
+       addFinding(state, family, 'recalculated ci-gate mechanism does not match the artifact claim');
+@@ -1180,6 +1177,12 @@ function checkCiGateLinkage(state: ValidationState, rollup: Record<string, unkno
+     addFinding(state, family, 'ci-gate artifact lacks embedded run/chain evidence — verdict recalculation impossible');
+   }
+   // Copied summary fields in the linkage block must agree with the parsed artifact.
++  if (linkage.schema !== artifact.schema) addFinding(state, family, `linkage schema '${String(linkage.schema)}' does not exactly equal embedded artifact schema '${String(artifact.schema)}'`);
++  if (linkage.mechanism !== artifact.mechanism) addFinding(state, family, 'linkage mechanism does not equal the embedded artifact mechanism');
++  if (linkage.rcCommitSha !== artifact.rcCommitSha) addFinding(state, family, 'linkage commit does not equal the embedded artifact commit');
++  if (JSON.stringify(linkage.qualifyingRunIds) !== JSON.stringify(artifact.qualifyingRunIds)) addFinding(state, family, 'linkage qualifying run ids do not exactly equal the embedded artifact qualifying run ids');
++  if (linkage.chainTerminationStatus !== (isRecord(artifact.chainTermination) ? artifact.chainTermination.status : undefined)) addFinding(state, family, 'linkage chain termination status does not equal the embedded artifact termination status');
++  if (linkage.harnessProvenancePresent !== isRecord(artifact.harnessProvenance)) addFinding(state, family, 'linkage harness-provenance presence does not equal the embedded artifact provenance presence');
+   if (linkage.verdict !== 'pass') addFinding(state, family, 'linkage summary verdict is not pass');
+   if (typeof linkage.rcCommitSha === 'string' && freezeCommit !== null && linkage.rcCommitSha !== freezeCommit) {
+     addFinding(state, family, 'linkage summary commit does not equal the freeze commit');
+diff --git a/scripts/assemble-rc-g24-uat-rollup.mjs b/scripts/assemble-rc-g24-uat-rollup.mjs
+index 9e7136fc..c7a0c3d6 100644
+--- a/scripts/assemble-rc-g24-uat-rollup.mjs
++++ b/scripts/assemble-rc-g24-uat-rollup.mjs
+@@ -219,6 +219,18 @@ function main() {
+   // ---- hash-bind top-level member artifacts ----
+   const memberRef = (name) => artifactRef(root, path.join(root, name), 'application/json');
+   const ciGateRef = memberRef('ci-gate-evidence.json');
++  let ciGateArtifact = null;
++  try {
++    ciGateArtifact = readJson(path.join(root, 'ci-gate-evidence.json'));
++  } catch {
++    console.error('ci-gate evidence artifact is not parseable JSON — rollup assembly fails closed');
++    process.exit(2);
++  }
++  const supportedCiGateSchemas = ['phase12-ci-gate-evidence/v2.1', 'phase12-ci-gate-evidence/v3'];
++  if (!supportedCiGateSchemas.includes(ciGateArtifact.schema)) {
++    console.error(`ci-gate evidence artifact schema '${String(ciGateArtifact.schema)}' is missing or unsupported — rollup assembly fails closed`);
++    process.exit(2);
++  }
+ 
+   const g12Block = runOutputs
+     .map(({ output }) => output.g12Evidence)
+@@ -323,11 +335,10 @@ function main() {
+       // Summary fields are transcribed from the parsed artifact, never
+       // asserted by the assembler — the validator re-parses and re-evaluates
+       // the artifact independently, so a transcription error cannot pass.
+-      let parsed = {};
+-      try { parsed = readJson(path.join(root, 'ci-gate-evidence.json')); } catch { parsed = {}; }
++      const parsed = ciGateArtifact;
+       return {
+         artifactRef: ciGateRef,
+-        schema: 'phase12-ci-gate-evidence/v2.1',
++        schema: ciGateArtifact.schema,
+         rcCommitSha: typeof parsed.rcCommitSha === 'string' ? parsed.rcCommitSha : args.freezeSha,
+         verdict: parsed.verdict === 'pass' ? 'pass' : 'fail',
+         mechanism: typeof parsed.mechanism === 'string' ? parsed.mechanism : null,
+diff --git a/scripts/validate-phase12-ci-gate-evidence.ts b/scripts/validate-phase12-ci-gate-evidence.ts
+index ca831dd8..a861e95a 100644
+--- a/scripts/validate-phase12-ci-gate-evidence.ts
++++ b/scripts/validate-phase12-ci-gate-evidence.ts
+@@ -17,7 +17,7 @@
+ import { execFileSync } from 'node:child_process';
+ import { createHash } from 'node:crypto';
+ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+-import { evaluatePhase12CiGateEvidence, extractRunHeavyOutput, nearestPushBoundary, type ChainLink, type ChainTermination, type HarnessProvenance, type RcCiRun } from '@/lib/phase12-ci-gate-evidence';
++import { canonicalSerializePhase12CiGateArtifact, evaluatePhase12CiGateEvidence, extractRunHeavyOutput, nearestPushBoundary, parsePhase12CiGateArtifact, phase12CiGateArtifactSizeProblem, PHASE12_CI_GATE_SCHEMA_V3, type ChainLink, type ChainTermination, type HarnessProvenance, type RcCiRun } from '@/lib/phase12-ci-gate-evidence';
+ 
+ interface Args {
+   sha: string;
+@@ -271,42 +271,31 @@ async function collectChain(repo: string, token: string, sha: string, depth: num
+     };
+   }
+ 
+-  // Build links. For every green push run in the inspected window compute two
+-  // independent diffs: legacy cumulative diagnostic against the nearest older
+-  // green baseline, and the authoritative own-push diff against the nearest
+-  // older first-parent ancestor carrying any integration-branch push run.
++  // Build links. v3 stores only the authoritative own-push diff against the
++  // nearest older first-parent ancestor carrying any integration-branch push
++  // run; the legacy cumulative diagnostic is no longer collected or emitted.
+   const chain: ChainLink[] = [];
+   const windowAncestors = ancestors.slice(0, inspected);
+-  const greenInWalk = windowAncestors.filter((ancestor) => greenPushShas.has(ancestor));
+   for (const [ancestorIndex, ancestor] of windowAncestors.entries()) {
+     if (!greenPushShas.has(ancestor)) continue;
+     const heavyUnknown = unknownHeavyShas.has(ancestor);
+     const skippedHeavy = heavyUnknown || !greenPushHeavyShas.has(ancestor);
+-    let cumulativeDiffFiles: string[] | null = null;
+     let ownDiffBaseSha: string | null = null;
+     let ownDiffFiles: string[] | null = null;
+     if (skippedHeavy && !heavyUnknown) {
+-      const baseline = greenInWalk.find((candidate) => candidate !== ancestor && windowAncestors.indexOf(candidate) > ancestorIndex);
+-      if (baseline) {
+-        try {
+-          cumulativeDiffFiles = git(['diff', '--name-only', baseline, ancestor]).split('\n').filter((line) => line.trim().length > 0);
+-        } catch {
+-          cumulativeDiffFiles = null;
+-        }
+-      }
+       ownDiffBaseSha = nearestPushBoundary(ancestors, pushRunShas, ancestor);
+       if (ownDiffBaseSha !== null) {
+         try {
+-          ownDiffFiles = git(['diff', '--name-only', ownDiffBaseSha, ancestor]).split('\n').filter((line) => line.trim().length > 0);
++          ownDiffFiles = [...new Set(git(['diff', '--name-only', ownDiffBaseSha, ancestor]).split('\n').filter((line) => line.trim().length > 0))].sort();
+         } catch {
+           ownDiffFiles = null;
+         }
+       }
+-      // Missing boundary reconstruction or diff failure never substitutes
+-      // cumulative evidence as authority — it marks collection incomplete.
++      // Missing boundary reconstruction or diff failure marks collection
++      // incomplete; unknown chain content never substitutes for authority.
+       if (ownDiffBaseSha === null || ownDiffFiles === null) complete = false;
+     }
+-    chain.push({ sha: ancestor, greenPushRunSkippedHeavy: skippedHeavy, cumulativeDiffFiles, ownDiffBaseSha, ownDiffFiles });
++    chain.push({ sha: ancestor, greenPushRunSkippedHeavy: skippedHeavy, ownDiffBaseSha, ownDiffFiles });
+   }
+   if (!complete && termination.status === 'heavy_baseline_reached') termination.complete = false;
+   if (!complete && termination.status === 'repository_root_reached') termination.complete = false;
+@@ -342,7 +331,7 @@ function collectHarnessProvenance(rcSha: string, branch: string): HarnessProvena
+     }
+   }
+   return {
+-    schemaVersion: 'phase12-ci-gate-evidence/v2.1',
++    schemaVersion: PHASE12_CI_GATE_SCHEMA_V3,
+     evaluator: { path: 'lib/phase12-ci-gate-evidence.ts', sha256: fileSha256('lib/phase12-ci-gate-evidence.ts') },
+     collector: { path: 'scripts/validate-phase12-ci-gate-evidence.ts', sha256: fileSha256('scripts/validate-phase12-ci-gate-evidence.ts') },
+     gate: { path: 'scripts/ci-heavy-gate.py', sha256: fileSha256('scripts/ci-heavy-gate.py') },
+@@ -381,7 +370,7 @@ async function main() {
+     harnessProvenance
+   });
+   const artifact = {
+-    schema: 'phase12-ci-gate-evidence/v2.1',
++    schema: PHASE12_CI_GATE_SCHEMA_V3,
+     evaluatedAt: new Date().toISOString(),
+     syntheticDevelopmentEvidenceOnly: true,
+     productionAuthorization: false,
+@@ -400,8 +389,19 @@ async function main() {
+     harnessProvenance,
+     chainDepth: args.chainDepth
+   };
++  const parsedArtifact = parsePhase12CiGateArtifact(artifact);
++  if (!parsedArtifact.ok) {
++    console.error(`ci-gate evidence refusal: schema ${PHASE12_CI_GATE_SCHEMA_V3} pin ${args.sha} is malformed before publication: ${parsedArtifact.problems.slice(0, 5).join('; ')}${parsedArtifact.problems.length > 5 ? `; +${parsedArtifact.problems.length - 5} more` : ''}`);
++    process.exit(1);
++  }
++  const serialized = canonicalSerializePhase12CiGateArtifact(artifact);
++  const sizeProblem = phase12CiGateArtifactSizeProblem(serialized, PHASE12_CI_GATE_SCHEMA_V3, args.sha);
++  if (sizeProblem !== null) {
++    console.error(sizeProblem);
++    process.exit(1);
++  }
+   mkdirSync('.release-evidence', { recursive: true });
+-  writeFileSync('.release-evidence/phase12-ci-gate-evidence.json', `${JSON.stringify(artifact, null, 2)}\n`, 'utf8');
++  writeFileSync('.release-evidence/phase12-ci-gate-evidence.json', serialized, 'utf8');
+   for (const check of verdict.checks) {
+     console.log(`${check.status.toUpperCase()} ${check.id}: ${check.detail}`);
+   }
+diff --git a/tests/unit/phase12-ci-gate-evidence.test.ts b/tests/unit/phase12-ci-gate-evidence.test.ts
+index db7de122..a3646aaa 100644
+--- a/tests/unit/phase12-ci-gate-evidence.test.ts
++++ b/tests/unit/phase12-ci-gate-evidence.test.ts
+@@ -1,7 +1,8 @@
+ import { readFileSync } from 'node:fs';
+ import path from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import { evaluatePhase12CiGateEvidence, extractRunHeavyOutput, machineReadDocPrefixes, nearestPushBoundary, type RcCiRun, type ChainLink, type ChainTermination, type HarnessProvenance } from '@/lib/phase12-ci-gate-evidence';
++import { evidenceArtifactSizeLimitBytes } from '../../scripts/evidence-artifact-size-scan';
++import { canonicalSerializePhase12CiGateArtifact, evaluatePhase12CiGateEvidence, extractRunHeavyOutput, machineReadDocPrefixes, nearestPushBoundary, parsePhase12CiGateArtifact, phase12CiGateArtifactSizeProblem, PHASE12_CI_GATE_EVIDENCE_MAX_BYTES, PHASE12_CI_GATE_SCHEMA_V21, PHASE12_CI_GATE_SCHEMA_V3, type ChainLink, type ChainTermination, type HarnessProvenance, type Phase12CiGateSchemaVersion, type RcCiRun } from '@/lib/phase12-ci-gate-evidence';
+ 
+ const rcSha = 'a'.repeat(40);
+ 
+@@ -475,3 +476,172 @@ describe('phase12 CI-gate evidence evaluation', () => {
+     expect(canonical.length).toBeGreaterThanOrEqual(2);
+   });
+ });
++
++
++describe('phase12 CI-gate artifact versioned parsing and compact v3 schema', () => {
++  function compactHeavyLink(sha: string): ChainLink {
++    return { sha, greenPushRunSkippedHeavy: false, ownDiffBaseSha: null, ownDiffFiles: null };
++  }
++  function compactSkippedLink(sha: string, files: string[]): ChainLink {
++    return { sha, greenPushRunSkippedHeavy: true, ownDiffBaseSha: '9'.repeat(40), ownDiffFiles: files };
++  }
++  function artifactFixture(schema: Phase12CiGateSchemaVersion, chainEvidence: unknown[], overrides: Record<string, unknown> = {}): Record<string, unknown> {
++    return {
++      schema,
++      evaluatedAt: '2026-12-18T00:00:00.000Z',
++      syntheticDevelopmentEvidenceOnly: true,
++      productionAuthorization: false,
++      repo: 'example/lease-purchase-os',
++      branch: 'devin/phase11-ancillary-election-consent',
++      rcCommitSha: rcSha,
++      rcCommitIsEmpty: false,
++      verdict: 'pass',
++      mechanism: 'commit_selection',
++      qualifyingRunIds: [1001],
++      checks: [],
++      runEvidence: [heavyPushRun()],
++      chainEvidence,
++      chainEvidenceComplete: true,
++      chainTermination: passingTermination(),
++      harnessProvenance: passingHarnessProvenance({ schemaVersion: schema }),
++      chainDepth: 25,
++      ...overrides
++    };
++  }
++
++  it('v2.1 historical artifacts remain evaluable while cumulative diagnostics are ignored as authority', () => {
++    const legacyChain = [{
++      ...compactHeavyLink('c'.repeat(40)),
++      cumulativeDiffFiles: ['lib/definitely-code.ts', 'db/migrations/0001_foundation.sql']
++    }];
++    const parsed = parsePhase12CiGateArtifact(artifactFixture(PHASE12_CI_GATE_SCHEMA_V21, legacyChain));
++    expect(parsed.ok).toBe(true);
++    if (!parsed.ok) return;
++    expect(parsed.input.chain[0]).not.toHaveProperty('cumulativeDiffFiles');
++    expect(evaluatePhase12CiGateEvidence(parsed.input).verdict).toBe('pass');
++  });
++
++  it('v3 compact artifacts are semantically equivalent to the corresponding v2.1 evidence', () => {
++    const authoritativeChain = [
++      compactSkippedLink('d'.repeat(40), ['docs/x.md', 'lane-evidence/ci-doctor/note.md']),
++      compactHeavyLink('e'.repeat(40))
++    ];
++    const v3Parsed = parsePhase12CiGateArtifact(artifactFixture(PHASE12_CI_GATE_SCHEMA_V3, authoritativeChain));
++    const legacyChain = authoritativeChain.map((link) => ({ ...link, cumulativeDiffFiles: ['lib/intermediate-code.ts'] }));
++    const v21Parsed = parsePhase12CiGateArtifact(artifactFixture(PHASE12_CI_GATE_SCHEMA_V21, legacyChain));
++    expect(v3Parsed.ok).toBe(true);
++    expect(v21Parsed.ok).toBe(true);
++    if (!v3Parsed.ok || !v21Parsed.ok) return;
++    const v3Verdict = evaluatePhase12CiGateEvidence(v3Parsed.input);
++    const v21Verdict = evaluatePhase12CiGateEvidence(v21Parsed.input);
++    expect(v3Verdict.verdict).toBe('pass');
++    expect(v3Verdict.verdict).toBe(v21Verdict.verdict);
++    expect(v3Verdict.qualifyingRunIds).toEqual(v21Verdict.qualifyingRunIds);
++  });
++
++  it('v3 rejects cumulative inflation, extra keys, missing keys, and inconsistent skip-authority shape', () => {
++    const validSkipped = compactSkippedLink('d'.repeat(40), ['docs/x.md']);
++    const cases: [string, Record<string, unknown>, RegExp][] = [
++      ['cumulative-inflation', { ...validSkipped, cumulativeDiffFiles: null }, /cumulativeDiffFiles|exactly the v3 compact keys/],
++      ['unknown-extra-key', { ...validSkipped, diagnostic: true }, /exactly the v3 compact keys/],
++      ['missing-ownDiffFiles', { sha: validSkipped.sha, greenPushRunSkippedHeavy: true, ownDiffBaseSha: validSkipped.ownDiffBaseSha }, /exactly the v3 compact keys/],
++      ['skip-missing-base', { ...validSkipped, ownDiffBaseSha: null }, /skip authority is mandatory/],
++      ['skip-missing-files', { ...validSkipped, ownDiffFiles: null }, /skip authority is mandatory/],
++      ['heavy-carries-diff', { sha: 'e'.repeat(40), greenPushRunSkippedHeavy: false, ownDiffBaseSha: '9'.repeat(40), ownDiffFiles: ['docs/x.md'] }, /forbids unbounded/]
++    ];
++    for (const [label, link, pattern] of cases) {
++      const parsed = parsePhase12CiGateArtifact(artifactFixture(PHASE12_CI_GATE_SCHEMA_V3, [link]));
++      expect(parsed.ok, label).toBe(false);
++      if (!parsed.ok) expect(parsed.problems.join('; '), label).toMatch(pattern);
++    }
++  });
++
++  it('v3 rejects duplicate, empty, or unsorted ownDiffFiles arrays', () => {
++    const base = compactSkippedLink('d'.repeat(40), ['docs/x.md']);
++    for (const [label, files] of [
++      ['duplicate', ['docs/x.md', 'docs/x.md']],
++      ['empty-entry', ['docs/x.md', '']],
++      ['empty-array', []],
++      ['unsorted', ['docs/z.md', 'docs/a.md']]
++    ] as [string, string[]][]) {
++      const parsed = parsePhase12CiGateArtifact(artifactFixture(PHASE12_CI_GATE_SCHEMA_V3, [{ ...base, ownDiffFiles: files }]));
++      expect(parsed.ok, label).toBe(false);
++    }
++  });
++
++  it('top-level schema and harness provenance schema must agree exactly in both migration directions', () => {
++    const v3Artifact = artifactFixture(PHASE12_CI_GATE_SCHEMA_V3, [compactHeavyLink('c'.repeat(40))]);
++    (v3Artifact.harnessProvenance as HarnessProvenance).schemaVersion = PHASE12_CI_GATE_SCHEMA_V21;
++    const parsedV3Artifact = parsePhase12CiGateArtifact(v3Artifact);
++    expect(parsedV3Artifact.ok).toBe(false);
++    if (!parsedV3Artifact.ok) expect(parsedV3Artifact.problems.join('; ')).toMatch(/does not equal artifact schema/);
++
++    const legacyArtifact = artifactFixture(PHASE12_CI_GATE_SCHEMA_V21, [{ ...compactHeavyLink('c'.repeat(40)), cumulativeDiffFiles: null }]);
++    (legacyArtifact.harnessProvenance as HarnessProvenance).schemaVersion = PHASE12_CI_GATE_SCHEMA_V3;
++    const parsedLegacyArtifact = parsePhase12CiGateArtifact(legacyArtifact);
++    expect(parsedLegacyArtifact.ok).toBe(false);
++    if (!parsedLegacyArtifact.ok) expect(parsedLegacyArtifact.problems.join('; ')).toMatch(/does not equal artifact schema/);
++  });
++
++  it('unknown, missing, and unapproved schema versions fail closed at the parser boundary', () => {
++    for (const schema of ['phase12-ci-gate-evidence/v2.2', 'phase12-ci-gate-evidence/v4']) {
++      const artifact = artifactFixture(PHASE12_CI_GATE_SCHEMA_V3, [compactHeavyLink('c'.repeat(40))], { schema });
++      expect(parsePhase12CiGateArtifact(artifact).ok).toBe(false);
++    }
++    const missing = artifactFixture(PHASE12_CI_GATE_SCHEMA_V3, [compactHeavyLink('c'.repeat(40))]);
++    delete missing.schema;
++    expect(parsePhase12CiGateArtifact(missing).ok).toBe(false);
++  });
++
++  it('canonical serialization is indent-1 without a trailing newline and the scanner budget is exact', () => {
++    const serialized = canonicalSerializePhase12CiGateArtifact({ schema: 'fixture', value: 1 });
++    expect(serialized).toBe('{\n "schema": "fixture",\n "value": 1\n}');
++    expect(serialized.endsWith('\n')).toBe(false);
++    expect(PHASE12_CI_GATE_EVIDENCE_MAX_BYTES).toBe(evidenceArtifactSizeLimitBytes);
++  });
++
++  it('size boundary: exactly 500000 serialized bytes is in policy and 500001 bytes refuses', () => {
++    const sizedSerialization = (targetBytes: number): string => {
++      const artifact: Record<string, unknown> = { schema: 'size-fixture', pad: '' };
++      const baseBytes = Buffer.byteLength(canonicalSerializePhase12CiGateArtifact(artifact), 'utf8');
++      artifact.pad = 'x'.repeat(targetBytes - baseBytes);
++      const serialized = canonicalSerializePhase12CiGateArtifact(artifact);
++      expect(Buffer.byteLength(serialized, 'utf8')).toBe(targetBytes);
++      return serialized;
++    };
++    expect(phase12CiGateArtifactSizeProblem(sizedSerialization(500_000), PHASE12_CI_GATE_SCHEMA_V3, rcSha)).toBeNull();
++    const overLimitProblem = phase12CiGateArtifactSizeProblem(sizedSerialization(500_001), PHASE12_CI_GATE_SCHEMA_V3, rcSha);
++    expect(overLimitProblem).toMatch(/500001 bytes/);
++    expect(overLimitProblem).toMatch(/500000-byte/);
++  });
++
++  it('run-1-shaped corpus transformation oracle: removing cumulative arrays yields exactly 352893 bytes and 147107 bytes headroom', () => {
++    const artifactPath = path.join(process.cwd(), 'lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json');
++    const raw = readFileSync(artifactPath);
++    expect(raw.length).toBe(570_849);
++    const artifact = JSON.parse(raw.toString('utf8')) as {
++      schema: string;
++      chainEvidence: Array<Record<string, unknown>>;
++    };
++    expect(artifact.schema).toBe(PHASE12_CI_GATE_SCHEMA_V21);
++    expect(artifact.chainEvidence).toHaveLength(886);
++    expect(artifact.chainEvidence.filter((link) => Array.isArray(link.cumulativeDiffFiles))).toHaveLength(884);
++    for (const link of artifact.chainEvidence) delete link.cumulativeDiffFiles;
++    const transformed = canonicalSerializePhase12CiGateArtifact(artifact);
++    const bytes = Buffer.byteLength(transformed, 'utf8');
++    expect(bytes).toBe(352_893);
++    expect(PHASE12_CI_GATE_EVIDENCE_MAX_BYTES - bytes).toBe(147_107);
++    expect(phase12CiGateArtifactSizeProblem(transformed, PHASE12_CI_GATE_SCHEMA_V3, rcSha)).toBeNull();
++
++    const strictV3Artifact = JSON.parse(transformed) as {
++      schema: string;
++      harnessProvenance: { schemaVersion: string };
++      chainEvidence: Array<Record<string, unknown>>;
++    };
++    strictV3Artifact.schema = PHASE12_CI_GATE_SCHEMA_V3;
++    strictV3Artifact.harnessProvenance.schemaVersion = PHASE12_CI_GATE_SCHEMA_V3;
++    const strictV3Serialized = canonicalSerializePhase12CiGateArtifact(strictV3Artifact);
++    expect(Buffer.byteLength(strictV3Serialized, 'utf8')).toBe(352_889);
++    expect(parsePhase12CiGateArtifact(strictV3Artifact).ok).toBe(true);
++  });
++});
+diff --git a/tests/unit/rc-g24-uat-rollup.test.ts b/tests/unit/rc-g24-uat-rollup.test.ts
+index 7ef1b1a9..07c2ef2d 100644
+--- a/tests/unit/rc-g24-uat-rollup.test.ts
++++ b/tests/unit/rc-g24-uat-rollup.test.ts
+@@ -17,6 +17,8 @@ import { describe, expect, it } from 'vitest';
+ import {
+   EG_SCRIPT_IDS,
+   EXPECTED_SCRIPT_IDS,
++  CI_GATE_SCHEMA_V21,
++  CI_GATE_SCHEMA_V3,
+   GLOBAL_REQUIRED_ASSERTION_KEYS,
+   GLOBAL_SCRIPT_IDS,
+   REQUIRED_SCOPE_ATTESTED,
+@@ -1356,3 +1358,94 @@ describe('RT-G24V-01 production-path positive controls (real CLI)', () => {
+     expect(drifted.errors.length).toBeGreaterThan(0);
+   });
+ });
++
++
++describe('rc-g24 rollup validation — phase12 CI-gate schema migration', () => {
++  function v3CiGateArtifact(commitSha: string): Record<string, unknown> {
++    const artifact = passingCiGateArtifact(commitSha);
++    artifact.schema = CI_GATE_SCHEMA_V3;
++    (artifact.harnessProvenance as Record<string, unknown>).schemaVersion = CI_GATE_SCHEMA_V3;
++    artifact.chainEvidence = (artifact.chainEvidence as Array<Record<string, unknown>>).map((link) => {
++      const compact = { ...link };
++      delete compact.cumulativeDiffFiles;
++      return compact;
++    });
++    return artifact;
++  }
++
++  function fixtureWithCiGateArtifact(
++    fixture: FixturePackage,
++    artifact: Record<string, unknown>,
++    mutateLinkage: (linkage: Record<string, unknown>) => void = () => undefined
++  ): FixturePackage {
++    const bytes = Buffer.from(JSON.stringify(artifact, null, 1), 'utf8');
++    const files = new Map(fixture.files);
++    files.set('ci-gate-evidence.json', bytes);
++    const rollup = JSON.parse(JSON.stringify(fixture.rollup)) as Record<string, unknown>;
++    const linkage = rollup.ciGateLinkage as Record<string, unknown>;
++    const artifactRef = {
++      path: 'ci-gate-evidence.json',
++      sha256: sha256Hex(bytes),
++      byteLength: bytes.length,
++      contentType: 'application/json'
++    };
++    linkage.artifactRef = artifactRef;
++    const manifest = rollup.artifactManifest as Array<Record<string, unknown>>;
++    const manifestIndex = manifest.findIndex((entry) => entry.path === 'ci-gate-evidence.json');
++    if (manifestIndex >= 0) manifest[manifestIndex] = artifactRef;
++    linkage.schema = artifact.schema;
++    mutateLinkage(linkage);
++    return { rollup, files, probe: probeFromFiles(files) };
++  }
++
++  it('accepts a valid compact v3 artifact and re-evaluates it to pass', () => {
++    const base = buildValidFixture();
++    const fixture = fixtureWithCiGateArtifact(base, v3CiGateArtifact(FREEZE_SHA));
++    const result = validate(fixture);
++    expect(result.findings.filter((finding) => finding.family === 'R24-CI-GATE')).toEqual([]);
++    expect(result.verdict).toBe('pass');
++  });
++
++  it('keeps the v2.1 fixture passing as read-only historical compatibility', () => {
++    const fixture = buildValidFixture();
++    expect((fixture.rollup.ciGateLinkage as Record<string, unknown>).schema).toBe(CI_GATE_SCHEMA_V21);
++    expect(validate(fixture).verdict).toBe('pass');
++  });
++
++  it('rejects linkage.schema that differs from the embedded artifact schema', () => {
++    const base = buildValidFixture();
++    const fixture = fixtureWithCiGateArtifact(base, v3CiGateArtifact(FREEZE_SHA), (linkage) => {
++      linkage.schema = CI_GATE_SCHEMA_V21;
++    });
++    const result = validate(fixture);
++    expect(result.verdict).toBe('fail');
++    expect(result.findings.some((finding) => finding.detail.includes('linkage schema') && finding.detail.includes('does not exactly equal'))).toBe(true);
++  });
++
++  it('rejects unknown artifact schema versions even when copied linkage agrees', () => {
++    const artifact = v3CiGateArtifact(FREEZE_SHA);
++    artifact.schema = 'phase12-ci-gate-evidence/v4';
++    const fixture = fixtureWithCiGateArtifact(buildValidFixture(), artifact);
++    const result = validate(fixture);
++    expect(result.verdict).toBe('fail');
++    expect(result.findings.some((finding) => finding.detail.includes('not a supported phase12-ci-gate-evidence schema'))).toBe(true);
++  });
++
++  it('rejects a v3 artifact carrying legacy cumulativeDiffFiles inflation', () => {
++    const artifact = v3CiGateArtifact(FREEZE_SHA);
++    (artifact.chainEvidence as Array<Record<string, unknown>>)[0]!.cumulativeDiffFiles = null;
++    const fixture = fixtureWithCiGateArtifact(buildValidFixture(), artifact);
++    const result = validate(fixture);
++    expect(result.verdict).toBe('fail');
++    expect(result.findings.some((finding) => finding.detail.includes('malformed for its declared schema'))).toBe(true);
++  });
++
++  it('rejects copied linkage summary fields that diverge from the embedded artifact', () => {
++    const fixture = fixtureWithCiGateArtifact(buildValidFixture(), v3CiGateArtifact(FREEZE_SHA), (linkage) => {
++      linkage.mechanism = 'workflow_dispatch';
++    });
++    const result = validate(fixture);
++    expect(result.verdict).toBe('fail');
++    expect(result.findings.some((finding) => finding.detail.includes('linkage mechanism does not equal'))).toBe(true);
++  });
++});

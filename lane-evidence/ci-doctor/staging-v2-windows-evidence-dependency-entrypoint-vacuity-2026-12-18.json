@@ -1,0 +1,36 @@
+{
+  "artifact": "staging-v2-windows-evidence-dependency-entrypoint-vacuity/v1",
+  "author": "ci-doctor",
+  "generatedAtUtc": "2026-12-18T07:35:23Z",
+  "canonAtPublication": "65de4fbfb06558bfd9dd608302977f31c5251d5d",
+  "status": "additive-validation-environment-evidence-not-composed-tree-pass",
+  "staging": {
+    "commit": "ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+    "tree": "66587461ce1502d2660c1cf67a6d984dbfb78dda",
+    "base": "78221e653d79dd73f735bde3d1ebd018380ab276"
+  },
+  "directWindowsExecution": {
+    "command": "npx tsx scripts/evidence-dependency-scan.ts",
+    "exit": 0,
+    "stdoutBytes": 0,
+    "stderrBytes": 0,
+    "classification": "silent-vacuity-non-evidence"
+  },
+  "explicitHarnessExecution": {
+    "exit": 0,
+    "stdoutBytes": 709,
+    "stdoutSha256": "6776dfc72fa16788ab8991eb03f5191dac05f8b9b9bde86090005f2d684541af",
+    "schema": "product-evidence-dependency-scan/v2",
+    "findingCount": 0,
+    "allowlistedCertificationConsumerCount": 3,
+    "classification": "non-empty-scan-evidence"
+  },
+  "rootCause": "Windows file URL pathname retains a leading slash while process.argv[1] resolves to a native Windows path, so the evidence-dependency scanner entrypoint comparison never enters main()",
+  "requiredMitigation": "use Linux/cloud stock execution with non-empty JSON or an explicit import harness on exact bytes; direct silent Windows exit is non-evidence",
+  "postBatchRepairDirection": "align entrypoint with pathToFileURL(path.resolve(argv1)).href and add a Windows regression control",
+  "nonAuthorizations": [
+    "no composed-tree PASS",
+    "no landing authorization",
+    "no mutation of frozen staging bytes"
+  ]
+}

@@ -1,9 +1,12 @@
 import '../load-env-helper';
+import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
 import { systemDb } from '@/lib/db';
 import { getLegalReportRows, legalRowsToCsv, legalRowsToPdf, legalRowsToXlsx } from '@/lib/legal-workflow/reports';
 import { firstOrganization } from './helpers';
+
+const inventoryDocumentCount = (JSON.parse(fs.readFileSync('legal-package/document-inventory.json', 'utf8')) as unknown[]).length;
 
 describe('Phase 11 controlled legal exports', () => {
   it('exports complete inventory and dependency rows with nonapproval boundaries', async () => {
@@ -11,7 +14,7 @@ describe('Phase 11 controlled legal exports', () => {
     await systemDb(async (db) => {
       const inventory = await getLegalReportRows(db, organizationId, 'inventory');
       const dependencies = await getLegalReportRows(db, organizationId, 'dependency_matrix');
-      expect(inventory).toHaveLength(41);
+      expect(inventory).toHaveLength(inventoryDocumentCount);
       expect(dependencies.length).toBeGreaterThan(40);
       expect(inventory[0]!.boundary).toContain('no legal approval');
       expect(dependencies[0]!.boundary).toContain('does not prove execution readiness');

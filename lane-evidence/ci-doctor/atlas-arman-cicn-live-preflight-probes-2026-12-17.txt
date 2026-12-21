@@ -1,0 +1,49 @@
+corrected probe: harness import is cwd-relative and execution requires the beginUatRun preflight banner before interpretation
+=== canonical db=lease_purchase_os_rc_01234567_aaaa1111bbbb runid=aaaa1111-bbbb-4111-8111-111111111111 ===
+beginUatRun preflight FAILED - refusing to proceed:
+ - UAT_RC_SHA 0123456789abcdef0123456789abcdef01234567 != HEAD da4d4b1b1b59bb5caae6bc44cb37c7e5eaa11831
+ - working tree is not clean - RC evidence requires exact committed state
+ - .next/BUILD_ID missing - no build provenance
+ - synthetic canary query failed: spawnSync psql ENOENT
+ - organization canary failed: spawnSync psql ENOENT
+ - migration manifest verification failed: spawnSync psql ENOENT
+ - request-server attestation unreadable/invalid: ENOENT: no such file or directory, open 'C:\Users\scara\lane-work\ci-doctor\.deployment-attestation\request-server-environment.json'
+=== wrong_runtag db=lease_purchase_os_rc_01234567_bbbb2222cccc runid=aaaa1111-bbbb-4111-8111-111111111111 ===
+beginUatRun preflight FAILED - refusing to proceed:
+ - UAT_RC_SHA 0123456789abcdef0123456789abcdef01234567 != HEAD da4d4b1b1b59bb5caae6bc44cb37c7e5eaa11831
+ - working tree is not clean - RC evidence requires exact committed state
+ - .next/BUILD_ID missing - no build provenance
+ - compositional db name runtag 'bbbb2222cccc' does not derive from UAT_RUN_ID (expected 'aaaa1111bbbb') — database identity and execution identity are not the same run
+ - synthetic canary query failed: spawnSync psql ENOENT
+ - organization canary failed: spawnSync psql ENOENT
+ - migration manifest verification failed: spawnSync psql ENOENT
+ - request-server attestation unreadable/invalid: ENOENT: no such file or directory, open 'C:\Users\scara\lane-work\ci-doctor\.deployment-attestation\request-server-environment.json'
+=== missing_runid db=lease_purchase_os_rc_01234567_aaaa1111bbbb runid=UNSET ===
+beginUatRun preflight FAILED - refusing to proceed:
+ - UAT_RC_SHA 0123456789abcdef0123456789abcdef01234567 != HEAD da4d4b1b1b59bb5caae6bc44cb37c7e5eaa11831
+ - working tree is not clean - RC evidence requires exact committed state
+ - .next/BUILD_ID missing - no build provenance
+ - compositional db name requires UAT_RUN_ID set (lowercase uuid) — the runtag must derive from the single execution identity
+ - synthetic canary query failed: spawnSync psql ENOENT
+ - organization canary failed: spawnSync psql ENOENT
+ - migration manifest verification failed: spawnSync psql ENOENT
+ - request-server attestation unreadable/invalid: ENOENT: no such file or directory, open 'C:\Users\scara\lane-work\ci-doctor\.deployment-attestation\request-server-environment.json'
+=== legacy_prefix db=lease_purchase_os_rc_01234567 runid=aaaa1111-bbbb-4111-8111-111111111111 ===
+beginUatRun preflight FAILED - refusing to proceed:
+ - UAT_RC_SHA 0123456789abcdef0123456789abcdef01234567 != HEAD da4d4b1b1b59bb5caae6bc44cb37c7e5eaa11831
+ - working tree is not clean - RC evidence requires exact committed state
+ - .next/BUILD_ID missing - no build provenance
+ - synthetic canary query failed: spawnSync psql ENOENT
+ - organization canary failed: spawnSync psql ENOENT
+ - migration manifest verification failed: spawnSync psql ENOENT
+ - request-server attestation unreadable/invalid: ENOENT: no such file or directory, open 'C:\Users\scara\lane-work\ci-doctor\.deployment-attestation\request-server-environment.json'
+=== legacy_nonprefix db=lease_purchase_os_rc_deadbeef runid=aaaa1111-bbbb-4111-8111-111111111111 ===
+beginUatRun preflight FAILED - refusing to proceed:
+ - UAT_RC_SHA 0123456789abcdef0123456789abcdef01234567 != HEAD da4d4b1b1b59bb5caae6bc44cb37c7e5eaa11831
+ - working tree is not clean - RC evidence requires exact committed state
+ - .next/BUILD_ID missing - no build provenance
+ - legacy db name hex 'deadbeef' is not a prefix of UAT_RC_SHA — database does not belong to this commit
+ - synthetic canary query failed: spawnSync psql ENOENT
+ - organization canary failed: spawnSync psql ENOENT
+ - migration manifest verification failed: spawnSync psql ENOENT
+ - request-server attestation unreadable/invalid: ENOENT: no such file or directory, open 'C:\Users\scara\lane-work\ci-doctor\.deployment-attestation\request-server-environment.json'

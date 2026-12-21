@@ -1,0 +1,79 @@
+{
+  "artifact": "performance-detail-pages-measurement-2026-12-18",
+  "generatedAt": "2026-12-18T17:10:00Z",
+  "lane": "latency-optimizer",
+  "surfaces": [
+    "app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx:20-60",
+    "app/(authenticated)/performance/analytics/page.tsx:29-33"
+  ],
+  "environment": {
+    "database": "lpos_latency_settlement_scratch",
+    "actor": "lpos_runtime_management",
+    "parameterizationSnapshot": {
+      "id": "eecb5abf-7ed7-43c9-8897-203aca6ea9a5",
+      "subject_type": "contractor",
+      "contractor_id": "0029fe0c-a5f3-467a-8e12-7dd4d870eca6",
+      "driver_id": "None",
+      "period_type": "calendar_month"
+    }
+  },
+  "detailSerialWallMs": [
+    15.7337,
+    14.2581,
+    12.6442
+  ],
+  "detail": {
+    "snapshot": {
+      "medianMs": 1.38,
+      "medianHits": 13
+    },
+    "metrics": {
+      "medianMs": 1.82,
+      "medianHits": 56
+    },
+    "history": {
+      "medianMs": 0.8,
+      "medianHits": 31
+    },
+    "events": {
+      "medianMs": 0.04,
+      "medianHits": 1
+    },
+    "gates": {
+      "medianMs": 0.04,
+      "medianHits": 2
+    },
+    "coaching": {
+      "medianMs": 0.42,
+      "medianHits": 4
+    },
+    "disputes": {
+      "medianMs": 0.05,
+      "medianHits": 2
+    },
+    "dataQuality": {
+      "medianMs": 0.05,
+      "medianHits": 1
+    }
+  },
+  "analytics": {
+    "rules": {
+      "medianMs": 0.65,
+      "medianHits": 10
+    },
+    "events": {
+      "medianMs": 2.24,
+      "medianHits": 40
+    },
+    "coaching": {
+      "medianMs": 0.35,
+      "medianHits": 4
+    }
+  },
+  "verdicts": {
+    "section35StaticGaps": "measured-negative: subject-scoped queries cheap regardless of secondary indexes; no detail-evidence indexes warranted",
+    "historyNullsafeWart": "correctness/semantics issue only, 0.8ms \u2014 no performance action",
+    "analyticsCost": "profitability query IS the page cost; ancillary <4ms total",
+    "inventoryClosure": "performance-domain read inventory complete; no new read-side index justified anywhere in the domain at measured evidence"
+  }
+}

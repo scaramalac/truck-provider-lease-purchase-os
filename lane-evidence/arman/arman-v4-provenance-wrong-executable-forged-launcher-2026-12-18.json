@@ -1,0 +1,78 @@
+{
+ "artifactType": "server-launcher-attestation",
+ "schemaVersion": 1,
+ "syntheticDevelopmentEvidenceOnly": true,
+ "productionAuthorization": false,
+ "generatedAt": "2026-12-18T12:32:48.054Z",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "server": {
+  "pid": 21652,
+  "host": "127.0.0.1",
+  "port": 4337,
+  "baseUrl": "http://127.0.0.1:4337",
+  "spawnedAt": "2026-12-18T12:32:36.055Z",
+  "commandLine": "C:\\Program Files\\nodejs\\node.exe C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\next\\dist\\bin\\next start --hostname 127.0.0.1 --port 4337",
+  "readinessStatusAtLaunch": 200,
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "serverLogPath": "arman-v4-test-next-server-log-2026-12-18.log"
+ },
+ "spawnEnvironmentEvidence": {
+  "constructionMethod": "forged for adversarial validation",
+  "controlledKeysPresentInParentEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledKeysPresentInSpawnEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledAbsenceByConstruction": true,
+  "operatorSetEnvKeys": [],
+  "operatorSetEnvValuesRedacted": true
+ },
+ "negativeStartupProbes": {
+  "executedAt": "2026-12-18T12:32:06.055Z",
+  "executor": "forged adversarial matrix",
+  "exitCode": 0,
+  "probes": [
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   }
+  ],
+  "outputTail": "forged but schema-valid matrix",
+  "allPassed": true
+ },
+ "toolProvenance": {
+  "git": {
+   "path": "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+   "sha256": "95ce2acbc6cd9d7f4a22759d39a8d40fc2a53ceeecf068ef856849f0d2076961"
+  },
+  "node": "C:\\Program Files\\nodejs\\node.exe",
+  "nodeVersion": "v24.15.0"
+ }
+}

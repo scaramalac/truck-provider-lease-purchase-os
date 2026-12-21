@@ -1,0 +1,18 @@
+missing-run-id status=2 stdout= stderr=gen-freeze-env fails closed: UAT_RUN_ID unset — mint the freeze journal first and pass its runUuid so canonical names bind pin+execution|
+uppercase-run-id status=2 stdout= stderr=gen-freeze-env fails closed: UAT_RUN_ID must be a lowercase UUID, got 'AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE'|
+valid-canonical generation status=0 stderr=
+  emitted export UAT_RUN_ID=aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+  emitted export UAT_DB_NAME=lease_purchase_os_rc_01234567_aaaaaaaabbbb
+  emitted export UAT_OUTPUT_DIR=/tmp/uat-out/freeze-rc-01234567-aaaaaaaabbbb/driver-outputs
+valid-canonical source status=0 result=db=lease_purchase_os_rc_01234567_aaaaaaaabbbb out=/tmp/uat-out/freeze-rc-01234567-aaaaaaaabbbb/driver-outputs run=aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee stderr=
+space-output-root generation status=0 stderr=
+  emitted export UAT_RUN_ID=aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+  emitted export UAT_DB_NAME=lease_purchase_os_rc_01234567_aaaaaaaabbbb
+  emitted export UAT_OUTPUT_DIR=/tmp/uat output root/freeze-rc-01234567-aaaaaaaabbbb/driver-outputs
+space-output-root source status=0 result=db=lease_purchase_os_rc_01234567_aaaaaaaabbbb out=/tmp/uat run=aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee stderr=/tmp/tmp.AyQahlNZar: line 4: export: `root/freeze-rc-01234567-aaaaaaaabbbb/driver-outputs': not a valid identifier|
+injection-output-root generation status=0 stderr=
+  emitted export UAT_RUN_ID=aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+  emitted export UAT_DB_NAME=lease_purchase_os_rc_01234567_aaaaaaaabbbb
+  emitted export UAT_OUTPUT_DIR=/tmp/uat-out$(touch /tmp/atlas-env-injection-marker)/freeze-rc-01234567-aaaaaaaabbbb/driver-outputs
+injection-output-root source status=0 result=db=lease_purchase_os_rc_01234567_aaaaaaaabbbb out=/tmp/uat-out/freeze-rc-01234567-aaaaaaaabbbb/driver-outputs run=aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee stderr=
+injection-marker PRESENT

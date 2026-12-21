@@ -1,0 +1,57 @@
+{
+  "generatedUtc": "2026-12-18T05:03:59.707Z",
+  "gitHead": "07f3983ab814d113f7dd269689500e95a7997567",
+  "scope": "pure local CO01/CO04 source-envelope primitives; no database behavior certified",
+  "positiveControls": {
+    "csvParser": {
+      "quotedCommaAndEscapedQuote": true,
+      "unclosedQuoteRejected": {
+        "threw": true,
+        "matched": true,
+        "message": "Malformed CSV: unclosed quoted field"
+      },
+      "trailingQuoteCharactersRejected": {
+        "threw": true,
+        "matched": true,
+        "message": "Malformed CSV: characters follow a closing quote"
+      },
+      "inconsistentWidthRejected": {
+        "threw": true,
+        "matched": true,
+        "message": "Malformed CSV: row 2 has 3 fields; expected 2"
+      },
+      "duplicateHeaderRejected": {
+        "threw": true,
+        "matched": true,
+        "message": "Malformed CSV: duplicate header entity_type"
+      },
+      "pass": true
+    },
+    "identityAndHashing": {
+      "defaultOriginalEqualsExplicitOriginal": true,
+      "revisionChangesIdentity": true,
+      "entityTypeChangesIdentity": true,
+      "payloadHashKeyOrderStable": true,
+      "payloadHashContentSensitive": true,
+      "payloadHashShape": true,
+      "fileHashShape": true,
+      "pass": true
+    },
+    "controlTotalControls": {
+      "exactBigIntStyleSum": true,
+      "rowCount": true,
+      "entityCounts": true,
+      "nonIntegerExcludedFromSum": true,
+      "pass": true
+    },
+    "validationControls": {
+      "freightRequiresDeliveryEvidence": true,
+      "documentMustReferenceInFileFreight": true,
+      "settlementLineFailsClosed": true,
+      "malformedAmountRejected": true,
+      "malformedDateRejected": true,
+      "pass": true
+    }
+  },
+  "pass": true
+}

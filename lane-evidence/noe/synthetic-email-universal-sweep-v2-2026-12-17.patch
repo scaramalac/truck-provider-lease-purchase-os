@@ -1,0 +1,551 @@
+diff --git a/app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx b/app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx
+index ccfdd205..32b1fea1 100644
+--- a/app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx
++++ b/app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx
+@@ -116,7 +116,7 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
+             <Field label="Contractor phone" name="contractorPhone" required={!data.contract.phone} defaultValue={payload?.contractorPhone ?? data.contract.phone ?? '(555) 010-0100'} />
+             <Field label="Carrier legal name" name="carrierLegalName" defaultValue={payload?.carrierLegalName ?? 'Truck Provider LLC'} />
+             <Field label="Carrier address" name="carrierAddress" defaultValue={payload?.carrierAddress ?? '601 N East St, Gardner, IL 60424'} />
+-            <Field label="Carrier email" name="carrierEmail" type="email" defaultValue={payload?.carrierEmail ?? 'info@truckprovider.com'} />
++            <Field label="Carrier email" name="carrierEmail" type="email" defaultValue={payload?.carrierEmail ?? 'synthetic.owner@example.invalid'} />
+             <Field label="Carrier USDOT" name="carrierUsdot" defaultValue={payload?.carrierUsdot ?? 'SYNTHETIC-USDOT-000'} />
+             <Field label="Carrier MC" name="carrierMc" defaultValue={payload?.carrierMc ?? 'SYNTHETIC-MC-000'} />
+             <Field label="Financing provider / lessor legal name" name="lessorLegalName" defaultValue={payload?.lessorLegalName ?? 'Synthetic Independent Equipment Lessor LLC'} />
+diff --git a/scripts/frontend-performance-audit.ts b/scripts/frontend-performance-audit.ts
+index a696224a..4d93e989 100644
+--- a/scripts/frontend-performance-audit.ts
++++ b/scripts/frontend-performance-audit.ts
+@@ -6,7 +6,7 @@ import { migrationFixtureDb } from './fixture-db';
+ import { encryptSecret } from '../lib/crypto';
+ import { generateTotpCode } from '../lib/mfa';
+ 
+-const ownerEmail = 'info@truckprovider.com';
++const ownerEmail = 'synthetic.owner@example.invalid';
+ const password = process.env.E2E_OWNER_PASSWORD ?? process.env.SEED_OWNER_PASSWORD;
+ if (!password) throw new Error('E2E_OWNER_PASSWORD or SEED_OWNER_PASSWORD is required');
+ 
+diff --git a/scripts/runtime-conformance-harness.ts b/scripts/runtime-conformance-harness.ts
+index 395b224f..b44b54ab 100644
+--- a/scripts/runtime-conformance-harness.ts
++++ b/scripts/runtime-conformance-harness.ts
+@@ -125,7 +125,7 @@ type FixtureState = {
+ 
+ async function arrangeFixtures(db: ClientBase, proof: string): Promise<FixtureState> {
+   const organizationId = (await db.query<{ value: string }>(`select id::text value from public.organizations where legal_name='Truck Provider LLC' and organization_type='carrier' and status='active' order by created_at asc limit 1`)).rows[0]?.value;
+-  const managementUserId = (await db.query<{ value: string }>(`select id::text value from public.users where email='info@truckprovider.com' limit 1`)).rows[0]?.value;
++  const managementUserId = (await db.query<{ value: string }>(`select id::text value from public.users where email='synthetic.owner@example.invalid' limit 1`)).rows[0]?.value;
+   const contractorUserId = (await db.query<{ value: string }>(`select id::text value from public.users where email='synthetic.contractor1@example.invalid' and status='active' limit 1`)).rows[0]?.value;
+   if (!organizationId || !managementUserId || !contractorUserId) {
+     throw new Error('scratch database lacks required seeded organization/management/contractor user fixtures');
+diff --git a/scripts/seed.ts b/scripts/seed.ts
+index d0283a8e..4e906c27 100755
+--- a/scripts/seed.ts
++++ b/scripts/seed.ts
+@@ -104,7 +104,7 @@ async function main() {
+     const passwordHash = await bcrypt.hash(ownerPassword, 12);
+     const owner = await db.query<{ id: string }>(
+       `insert into users(email,full_name,password_hash,status,mfa_required)
+-       values('info@truckprovider.com','Vlad Ursu',$1,'active',true)
++       values('synthetic.owner@example.invalid','Vlad Ursu',$1,'active',true)
+        on conflict(email) do update set password_hash=excluded.password_hash, status='active', mfa_required=true
+        returning id`, [passwordHash]
+     );
+diff --git a/scripts/simulate-lifecycle.ts b/scripts/simulate-lifecycle.ts
+index 46e04d54..53d40c75 100644
+--- a/scripts/simulate-lifecycle.ts
++++ b/scripts/simulate-lifecycle.ts
+@@ -481,7 +481,7 @@ async function ensureEquipmentFinancingPortfolioSnapshot(db: PoolClient, input:
+ 
+ async function main() {
+   const { owner, controller, poster } = await migrationFixtureDb(async (fixtureDb) => ({
+-    owner: await one<{ id: string }>(fixtureDb, `select id from users where email='info@truckprovider.com'`, []),
++    owner: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.owner@example.invalid'`, []),
+     controller: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.controller@example.invalid'`, []),
+     poster: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.accounting@example.invalid'`, [])
+   }));
+diff --git a/tests/e2e/accessibility-management.spec.ts b/tests/e2e/accessibility-management.spec.ts
+index 5eb2ccec..2c73cdcb 100644
+--- a/tests/e2e/accessibility-management.spec.ts
++++ b/tests/e2e/accessibility-management.spec.ts
+@@ -7,7 +7,7 @@ import { migrationFixtureDb } from '../../scripts/fixture-db';
+ import { encryptSecret } from '../../lib/crypto';
+ import { generateTotpCode } from '../../lib/mfa';
+ 
+-const ownerEmail = 'info@truckprovider.com';
++const ownerEmail = 'synthetic.owner@example.invalid';
+ 
+ test.setTimeout(240_000);
+ test.use({ viewport: { width: 1440, height: 900 } });
+diff --git a/tests/e2e/ancillary-services.spec.ts b/tests/e2e/ancillary-services.spec.ts
+index 04afb3fa..87d8cd8b 100644
+--- a/tests/e2e/ancillary-services.spec.ts
++++ b/tests/e2e/ancillary-services.spec.ts
+@@ -5,7 +5,7 @@ import { migrationFixtureDb } from '../../scripts/fixture-db';
+ import { encryptSecret } from '../../lib/crypto';
+ import { generateTotpCode } from '../../lib/mfa';
+ 
+-const ownerEmail = 'info@truckprovider.com';
++const ownerEmail = 'synthetic.owner@example.invalid';
+ 
+ function password() {
+   const value = process.env.E2E_OWNER_PASSWORD;
+diff --git a/tests/e2e/auth-shell.spec.ts b/tests/e2e/auth-shell.spec.ts
+index 2d9fa2d8..9cda32e9 100644
+--- a/tests/e2e/auth-shell.spec.ts
++++ b/tests/e2e/auth-shell.spec.ts
+@@ -7,7 +7,7 @@ import { encryptSecret } from '../../lib/crypto';
+ import { generateTotpCode, generateTotpSecret } from '../../lib/mfa';
+ import { completePasswordVerifiedMfaSetup } from './mfa-setup-helper';
+ 
+-const ownerEmail = 'info@truckprovider.com';
++const ownerEmail = 'synthetic.owner@example.invalid';
+ const capturedTotpSecrets = new Map<string, string>();
+ 
+ function ownerPassword() {
+diff --git a/tests/e2e/contractor-portal.spec.ts b/tests/e2e/contractor-portal.spec.ts
+index 01bacb5f..52a301fe 100644
+--- a/tests/e2e/contractor-portal.spec.ts
++++ b/tests/e2e/contractor-portal.spec.ts
+@@ -40,7 +40,7 @@ async function createPostedSettlementFixture(tag: string, contractorLegalNameOve
+       `select id from contract_instances where organization_id=$1 and contractor_id=$2 order by created_at limit 1`,
+       [organizationId, contractorId]
+     );
+-    const owner = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com' limit 1`);
++    const owner = await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid' limit 1`);
+     const statement = await db.query<{ id: string }>(
+       `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,synthetic)
+        values($1,$2,$3,date '2027-01-04',date '2027-01-10','posted',725000,125000,850000,50000,800000,'synthetic_freight',$4,$5,date '2027-01-25',true) returning id`,
+diff --git a/tests/e2e/contractor-ui.spec.ts b/tests/e2e/contractor-ui.spec.ts
+index 9604b9df..8bfdba34 100644
+--- a/tests/e2e/contractor-ui.spec.ts
++++ b/tests/e2e/contractor-ui.spec.ts
+@@ -7,7 +7,7 @@ import { generateTotpCode } from '../../lib/mfa';
+ const ownerTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+ 
+ async function signInOwner(page: Page) {
+-  const ownerEmail = 'info@truckprovider.com';
++  const ownerEmail = 'synthetic.owner@example.invalid';
+   const password = process.env.E2E_OWNER_PASSWORD;
+   if (!password) throw new Error('E2E_OWNER_PASSWORD is required');
+   await migrationFixtureDb(async (db) => {
+diff --git a/tests/e2e/kpi-governance.spec.ts b/tests/e2e/kpi-governance.spec.ts
+index 0f1c426a..ad0bed57 100644
+--- a/tests/e2e/kpi-governance.spec.ts
++++ b/tests/e2e/kpi-governance.spec.ts
+@@ -4,7 +4,7 @@ import { migrationFixtureDb } from '../../scripts/fixture-db';
+ import { encryptSecret } from '../../lib/crypto';
+ import { generateTotpCode } from '../../lib/mfa';
+ 
+-const ownerEmail = 'info@truckprovider.com';
++const ownerEmail = 'synthetic.owner@example.invalid';
+ 
+ const ownerTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+ 
+diff --git a/tests/e2e/legal-documents.spec.ts b/tests/e2e/legal-documents.spec.ts
+index 4b560b4a..1e2fcf7d 100644
+--- a/tests/e2e/legal-documents.spec.ts
++++ b/tests/e2e/legal-documents.spec.ts
+@@ -7,7 +7,7 @@ import { migrationFixtureDb } from '../../scripts/fixture-db';
+ import { encryptSecret } from '../../lib/crypto';
+ import { generateTotpCode } from '../../lib/mfa';
+ 
+-const ownerEmail = 'info@truckprovider.com';
++const ownerEmail = 'synthetic.owner@example.invalid';
+ 
+ const ownerTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+ 
+diff --git a/tests/e2e/legal-signing.spec.ts b/tests/e2e/legal-signing.spec.ts
+index 5dc1e16d..9470295a 100644
+--- a/tests/e2e/legal-signing.spec.ts
++++ b/tests/e2e/legal-signing.spec.ts
+@@ -52,7 +52,7 @@ async function contractorRecipientId(workflowInstanceId: string) {
+ test('controlled signing prerequisite failures render operator errors without crashing', async ({ browser }: { browser: Browser }) => {
+   test.setTimeout(180000);
+   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
+-  const ownerEmail = 'info@truckprovider.com';
++  const ownerEmail = 'synthetic.owner@example.invalid';
+   const fixture = await migrationFixtureDb(async (db) => {
+     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+     const created = await createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
+@@ -138,7 +138,7 @@ test('controlled signing prerequisite failures render operator errors without cr
+ test('synthetic signing wizard completes contractor signature and carrier countersignature with execution evidence', async ({ browser }: { browser: Browser }) => {
+   test.setTimeout(180000);
+   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
+-  const ownerEmail = 'info@truckprovider.com';
++  const ownerEmail = 'synthetic.owner@example.invalid';
+   const fixture = await migrationFixtureDb(async (db) => {
+     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+     const created = await createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
+@@ -249,7 +249,7 @@ test('synthetic signing wizard completes contractor signature and carrier counte
+ test('contractor decline creates an explicit terminal synthetic lifecycle outcome', async ({ browser }: { browser: Browser }) => {
+   test.setTimeout(180000);
+   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
+-  const ownerEmail = 'info@truckprovider.com';
++  const ownerEmail = 'synthetic.owner@example.invalid';
+   const fixture = await migrationFixtureDb(async (db) => {
+     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+     return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
+@@ -298,7 +298,7 @@ test('contractor decline creates an explicit terminal synthetic lifecycle outcom
+ 
+ test('manual wet-signature evidence requires review before lifecycle completion evidence', async ({ browser }: { browser: Browser }) => {
+   test.setTimeout(120000);
+-  const ownerEmail = 'info@truckprovider.com';
++  const ownerEmail = 'synthetic.owner@example.invalid';
+   const fixture = await migrationFixtureDb(async (db) => {
+     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+     return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail: 'synthetic.performance.contractor1@example.invalid' });
+diff --git a/tests/e2e/legal-workflows.spec.ts b/tests/e2e/legal-workflows.spec.ts
+index e2816538..ab5ce9b8 100644
+--- a/tests/e2e/legal-workflows.spec.ts
++++ b/tests/e2e/legal-workflows.spec.ts
+@@ -33,7 +33,7 @@ async function signIn(page: Page, email: string, destination: RegExp) {
+ 
+ test('management legal command center and workflow detail render deterministic blocked checklists', async ({ page }) => {
+   test.setTimeout(120000);
+-  await signIn(page, 'info@truckprovider.com', /dashboard/);
++  await signIn(page, 'synthetic.owner@example.invalid', /dashboard/);
+   await page.goto('/legal-workflows');
+   await expect(page.getByRole('heading', { name: 'Legal Command Center' })).toBeVisible();
+   await expect(page.getByText('Mandatory missing workflow documents')).toBeVisible();
+@@ -91,7 +91,7 @@ test('contractor agreement portal hides internal-only records and blocks signing
+ 
+ test('contractor profile exposes restricted legal lifecycle link for authorized management', async ({ page }) => {
+   test.setTimeout(120000);
+-  await signIn(page, 'info@truckprovider.com', /dashboard/);
++  await signIn(page, 'synthetic.owner@example.invalid', /dashboard/);
+   await page.goto('/contractors');
+   await page.getByRole('link', { name: 'Synthetic Performance Contractor 01 LLC' }).first().click();
+   await page.getByRole('link', { name: 'Legal lifecycle' }).click();
+diff --git a/tests/e2e/lifecycle.spec.ts b/tests/e2e/lifecycle.spec.ts
+index ece989bd..0280030c 100644
+--- a/tests/e2e/lifecycle.spec.ts
++++ b/tests/e2e/lifecycle.spec.ts
+@@ -5,7 +5,7 @@ import { migrationFixtureDb } from '../../scripts/fixture-db';
+ import { encryptSecret } from '../../lib/crypto';
+ import { generateTotpCode } from '../../lib/mfa';
+ 
+-const ownerEmail = 'info@truckprovider.com';
++const ownerEmail = 'synthetic.owner@example.invalid';
+ 
+ function password() {
+   const value = process.env.E2E_OWNER_PASSWORD;
+diff --git a/tests/e2e/mobile-accessibility.spec.ts b/tests/e2e/mobile-accessibility.spec.ts
+index 2e2783be..45f87dce 100644
+--- a/tests/e2e/mobile-accessibility.spec.ts
++++ b/tests/e2e/mobile-accessibility.spec.ts
+@@ -11,7 +11,7 @@ test.setTimeout(240000);
+ const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+ 
+ async function signInOwnerForMobile(page: import('@playwright/test').Page) {
+-  const ownerEmail = 'info@truckprovider.com';
++  const ownerEmail = 'synthetic.owner@example.invalid';
+   const password = process.env.E2E_OWNER_PASSWORD;
+   if (!password) throw new Error('E2E_OWNER_PASSWORD is required');
+   await migrationFixtureDb(async (db) => {
+diff --git a/tests/e2e/performance-analytics.spec.ts b/tests/e2e/performance-analytics.spec.ts
+index 1f1a11df..5caea043 100644
+--- a/tests/e2e/performance-analytics.spec.ts
++++ b/tests/e2e/performance-analytics.spec.ts
+@@ -14,7 +14,7 @@ function password() {
+ const ownerTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+ 
+ async function signInAsOwner(page: Page) {
+-  const email = 'info@truckprovider.com';
++  const email = 'synthetic.owner@example.invalid';
+   await migrationFixtureDb(async (db) => {
+     await db.query(
+       `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+diff --git a/tests/e2e/performance-intelligence.spec.ts b/tests/e2e/performance-intelligence.spec.ts
+index 5f8a8870..e17ee3f0 100644
+--- a/tests/e2e/performance-intelligence.spec.ts
++++ b/tests/e2e/performance-intelligence.spec.ts
+@@ -56,7 +56,7 @@ async function expectNoHorizontalOverflow(page: Page) {
+ }
+ 
+ test('management performance command center, immutable scorecard, policy workspace and design reference render', async ({ page }) => {
+-  await signIn(page, 'info@truckprovider.com', /dashboard/);
++  await signIn(page, 'synthetic.owner@example.invalid', /dashboard/);
+   await page.goto('/performance');
+   await expect(page.getByRole('heading', { name: 'Performance Intelligence' })).toBeVisible();
+   await expect(page.getByText(/not an FMCSA, CSA, SMS, insurance or government rating/i)).toBeVisible();
+diff --git a/tests/e2e/performance-operations.spec.ts b/tests/e2e/performance-operations.spec.ts
+index 1ced910e..3d2d73e1 100644
+--- a/tests/e2e/performance-operations.spec.ts
++++ b/tests/e2e/performance-operations.spec.ts
+@@ -14,7 +14,7 @@ function password() {
+ const ownerTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+ 
+ async function signInAsOwner(page: Page) {
+-  const email = 'info@truckprovider.com';
++  const email = 'synthetic.owner@example.invalid';
+   await migrationFixtureDb(async (db) => {
+     await db.query(
+       `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+diff --git a/tests/e2e/phase12-functional-assurance.spec.ts b/tests/e2e/phase12-functional-assurance.spec.ts
+index a8b5c7bc..bbbc12bb 100644
+--- a/tests/e2e/phase12-functional-assurance.spec.ts
++++ b/tests/e2e/phase12-functional-assurance.spec.ts
+@@ -7,7 +7,7 @@ import { migrationFixtureDb } from '../../scripts/fixture-db';
+ import { encryptSecret } from '../../lib/crypto';
+ import { generateTotpCode } from '../../lib/mfa';
+ 
+-const ownerEmail = 'info@truckprovider.com';
++const ownerEmail = 'synthetic.owner@example.invalid';
+ const contractorEmail = 'synthetic.contractor1@example.invalid';
+ 
+ test.setTimeout(180_000);
+diff --git a/tests/e2e/profitability.spec.ts b/tests/e2e/profitability.spec.ts
+index 2619e730..19a5c2b9 100644
+--- a/tests/e2e/profitability.spec.ts
++++ b/tests/e2e/profitability.spec.ts
+@@ -6,7 +6,7 @@ import { migrationFixtureDb } from '../../scripts/fixture-db';
+ import { encryptSecret } from '../../lib/crypto';
+ import { generateTotpCode } from '../../lib/mfa';
+ 
+-const ownerEmail = 'info@truckprovider.com';
++const ownerEmail = 'synthetic.owner@example.invalid';
+ function ownerPassword() {
+   const password = process.env.E2E_OWNER_PASSWORD;
+   if (!password) throw new Error('E2E_OWNER_PASSWORD is required');
+diff --git a/tests/e2e/responsive-matrix.spec.ts b/tests/e2e/responsive-matrix.spec.ts
+index 876962bc..901d2d0d 100644
+--- a/tests/e2e/responsive-matrix.spec.ts
++++ b/tests/e2e/responsive-matrix.spec.ts
+@@ -35,7 +35,7 @@ const managementRoutes = [
+ const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+ 
+ async function signInOwner(page: Page) {
+-  const ownerEmail = 'info@truckprovider.com';
++  const ownerEmail = 'synthetic.owner@example.invalid';
+   const password = process.env.E2E_OWNER_PASSWORD;
+   if (!password) throw new Error('E2E_OWNER_PASSWORD is required');
+   await migrationFixtureDb(async (db) => {
+diff --git a/tests/e2e/settlement-escrow.spec.ts b/tests/e2e/settlement-escrow.spec.ts
+index 018d0a17..1449a491 100644
+--- a/tests/e2e/settlement-escrow.spec.ts
++++ b/tests/e2e/settlement-escrow.spec.ts
+@@ -9,7 +9,7 @@ import { generateTotpCode, generateTotpSecret } from '../../lib/mfa';
+ import { suffix } from '../unit/helpers';
+ import { createAncillaryConsentFixture } from '../unit/ancillary-consent-test-helper';
+ 
+-const ownerEmail = 'info@truckprovider.com';
++const ownerEmail = 'synthetic.owner@example.invalid';
+ const arrangedTotpSecrets = new Map<string, string>();
+ 
+ function password() {
+@@ -94,8 +94,8 @@ async function createSyntheticContract(contractorName: string) {
+     const account = await db.query<{ id: string }>(`select id from escrow_accounts where organization_id=$1 and contractor_id=$2`, [organizationId, contractor.rows[0]!.id]);
+     const deposit = await db.query<{ id: string }>(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-01-01',1,'deposit',100000,100000,0,'Synthetic opening principal for workflow test',true) returning id`, [organizationId, account.rows[0]!.id]);
+     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
+-    const users = await db.query<{ email: string; id: string }>(`select email::text,id from users where email in ('info@truckprovider.com','synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`);
+-    const owner = users.rows.find((row) => row.email === 'info@truckprovider.com')!.id;
++    const users = await db.query<{ email: string; id: string }>(`select email::text,id from users where email in ('synthetic.owner@example.invalid','synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`);
++    const owner = users.rows.find((row) => row.email === 'synthetic.owner@example.invalid')!.id;
+     const controller = users.rows.find((row) => row.email === 'synthetic.controller@example.invalid')!.id;
+     const accounting = users.rows.find((row) => row.email === 'synthetic.accounting@example.invalid')!.id;
+     const accountFor = async (code: string) => (await db.query<{ id: string }>(`select la.id from ledger_accounts la join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id where la.organization_id=$1 and la.legal_entity_id=$2 and ca.code=$3 limit 1`, [organizationId, entity.rows[0]!.id, code])).rows[0]!.id;
+@@ -114,7 +114,7 @@ async function createSyntheticContract(contractorName: string) {
+ async function createAncillarySettlementCharges(contractorId: string, tag: string) {
+   return migrationFixtureDb(async (db) => {
+     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+-    const ownerId = (await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com' limit 1`)).rows[0]!.id;
++    const ownerId = (await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid' limit 1`)).rows[0]!.id;
+     const createCharge = async (key: string, entityName: string, category: string, chargeCents: number, governmentCents: number, commercialCents: number, directCostCents: number) => {
+       const entityId = (await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name=$2 limit 1`, [organizationId, entityName])).rows[0]!.id;
+       const service = await db.query<{ id: string }>(
+diff --git a/tests/e2e/uat.spec.ts b/tests/e2e/uat.spec.ts
+index 7c7c042a..d6bc54c0 100644
+--- a/tests/e2e/uat.spec.ts
++++ b/tests/e2e/uat.spec.ts
+@@ -28,11 +28,11 @@ async function signInUser(page: import('@playwright/test').Page, ownerEmail: str
+ }
+ 
+ async function signInOwner(page: import('@playwright/test').Page) {
+-  await signInUser(page, 'info@truckprovider.com');
++  await signInUser(page, 'synthetic.owner@example.invalid');
+ }
+ 
+ test('interactive management UAT walkthrough covers twenty controlled lifecycle and performance-intelligence steps without exposing credentials', async ({ page }) => {
+-  await signInUser(page, 'info@truckprovider.com');
++  await signInUser(page, 'synthetic.owner@example.invalid');
+   await page.goto('/uat');
+   await expect(page.getByRole('heading', { name: 'Interactive final acceptance walkthrough' })).toBeVisible();
+   await expect(page.getByText('Role-specific access instructions')).toBeVisible();
+@@ -78,7 +78,7 @@ test('interactive management UAT walkthrough covers twenty controlled lifecycle
+     for (const [email, fullName] of [[reviewerEmail, 'UAT Integration Reviewer'], [approverEmail, 'UAT Integration Approver']] as const) {
+       const user = await db.query<{ id: string }>(
+         `insert into users(email,full_name,password_hash,status,mfa_required)
+-         select $1,$2,password_hash,'active',false from users where email='info@truckprovider.com' returning id`,
++         select $1,$2,password_hash,'active',false from users where email='synthetic.owner@example.invalid' returning id`,
+         [email, fullName]
+       );
+       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+diff --git a/tests/e2e/ui-foundation.spec.ts b/tests/e2e/ui-foundation.spec.ts
+index 26b0ba57..b7e16c22 100644
+--- a/tests/e2e/ui-foundation.spec.ts
++++ b/tests/e2e/ui-foundation.spec.ts
+@@ -4,7 +4,7 @@ import { migrationFixtureDb } from '../../scripts/fixture-db';
+ import { encryptSecret } from '../../lib/crypto';
+ import { generateTotpCode } from '../../lib/mfa';
+ 
+-const ownerEmail = 'info@truckprovider.com';
++const ownerEmail = 'synthetic.owner@example.invalid';
+ 
+ function ownerPassword() {
+   const password = process.env.E2E_OWNER_PASSWORD;
+diff --git a/tests/unit/auth-control-plane-foundation.test.ts b/tests/unit/auth-control-plane-foundation.test.ts
+index a8c74555..ba155659 100644
+--- a/tests/unit/auth-control-plane-foundation.test.ts
++++ b/tests/unit/auth-control-plane-foundation.test.ts
+@@ -537,6 +537,7 @@ describe("migration 0225 auth control-plane foundation", () => {
+ 
+           await client.query(
+             `insert into users(email,full_name,status) values($1,'Production Operations Owner','active')`,
++            // synthetic-email-negative-control: production-shaped domain intentionally verifies auth isolation passes only outside example.invalid.
+             [`production-owner-${unique}@example.com`],
+           );
+           positivePassed = (await probeIsolation()) === null;
+@@ -553,6 +554,7 @@ describe("migration 0225 auth control-plane foundation", () => {
+ 
+           await client.query(
+             `insert into users(email,full_name,status) values($1,'synthetic operations owner','active')`,
++            // synthetic-email-negative-control: synthetic full_name on a production-shaped domain intentionally verifies the independent name rejection channel.
+             [`synthetic-name-${unique}@example.com`],
+           );
+           syntheticNameFailure = await probeIsolation();
+diff --git a/tests/unit/auth-production-isolation.test.ts b/tests/unit/auth-production-isolation.test.ts
+index 5eeb3f75..8aade91b 100644
+--- a/tests/unit/auth-production-isolation.test.ts
++++ b/tests/unit/auth-production-isolation.test.ts
+@@ -14,7 +14,7 @@ describe('production demo authentication isolation', () => {
+     process.env.APP_ENV = 'development';
+     process.env.ALLOW_PREVIEW_DEMO_MFA_BYPASS = 'true';
+     expect(previewDemoMfaBypassEnabled(PREVIEW_DEMO_OWNER_EMAIL)).toBe(true);
+-    expect(previewDemoMfaBypassEnabled('info@truckprovider.com')).toBe(false);
++    expect(previewDemoMfaBypassEnabled('synthetic.owner@example.invalid')).toBe(false);
+   });
+ 
+   it('rejects inherited preview exceptions and synthetic seed users in production', async () => {
+diff --git a/tests/unit/auth-security.test.ts b/tests/unit/auth-security.test.ts
+index 99dcb029..6b0fb58f 100644
+--- a/tests/unit/auth-security.test.ts
++++ b/tests/unit/auth-security.test.ts
+@@ -81,7 +81,7 @@ describe('authentication and authorization controls', () => {
+ 
+   it('uses only an explicitly selected active organization membership for session context', async () => {
+     const userId = await migrationFixtureDb(async (db) => {
+-      const user = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com'`);
++      const user = await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid'`);
+       const secondOrg = await db.query<{ id: string }>(`insert into organizations(legal_name,organization_type) values('Synthetic Second Organization','equipment_lessor') on conflict do nothing returning id`);
+       let secondOrgId = secondOrg.rows[0]?.id;
+       if (!secondOrgId) {
+@@ -110,7 +110,7 @@ describe('authentication and authorization controls', () => {
+ 
+   it('scopes contractor portal identity to the selected organization', async () => {
+     const result = await migrationFixtureDb(async (db) => {
+-      const user = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com'`);
++      const user = await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid'`);
+       const secondOrgId = (await db.query<{ id: string }>(`select id from organizations where legal_name='Synthetic Second Organization'`)).rows[0]!.id;
+       const primaryOrgId = (await db.query<{ organization_id: string }>(
+         `select organization_id from organization_memberships where user_id=$1 and membership_status='active' order by created_at asc, organization_id asc limit 1`, [user.rows[0]!.id]
+diff --git a/tests/unit/contract-generation.test.ts b/tests/unit/contract-generation.test.ts
+index b581262a..3c4f9d38 100644
+--- a/tests/unit/contract-generation.test.ts
++++ b/tests/unit/contract-generation.test.ts
+@@ -24,7 +24,7 @@ function basePayload(overrides: Partial<ContractTransactionPayload> = {}): Contr
+     contractorStatus: 'active',
+     carrierLegalName: 'Truck Provider LLC',
+     carrierAddress: '601 N East St, Gardner, IL 60424',
+-    carrierEmail: 'info@truckprovider.com',
++    carrierEmail: 'synthetic.owner@example.invalid',
+     carrierUsdot: 'SYNTHETIC-USDOT-000',
+     carrierMc: 'SYNTHETIC-MC-000',
+     lessorLegalName: 'Synthetic Independent Equipment Lessor LLC',
+diff --git a/tests/unit/contract-rendering.test.ts b/tests/unit/contract-rendering.test.ts
+index c7809faf..b93ba46c 100644
+--- a/tests/unit/contract-rendering.test.ts
++++ b/tests/unit/contract-rendering.test.ts
+@@ -7,7 +7,7 @@ function payload(overrides: Partial<ContractTransactionPayload> = {}): ContractT
+   return {
+     transactionType: 'accelerated_lease_purchase', effectiveDate: '2026-04-01', commencementDate: '2026-04-01', endDate: '2028-03-31',
+     contractorLegalName: 'Synthetic Contractor', contractorEmail: 'c@example.invalid', contractorPhone: '555', contractorStatus: 'active',
+-    carrierLegalName: 'Truck Provider LLC', carrierAddress: 'Address', carrierEmail: 'info@truckprovider.com', carrierUsdot: 'USDOT', carrierMc: 'MC',
++    carrierLegalName: 'Truck Provider LLC', carrierAddress: 'Address', carrierEmail: 'synthetic.owner@example.invalid', carrierUsdot: 'USDOT', carrierMc: 'MC',
+     lessorLegalName: 'Independent Lessor LLC', lessorAddress: 'Lessor Address', lessorEmail: 'lessor@example.invalid', lessorIndependenceConfirmed: true,
+     financingProviderType: 'independent_financing_provider', relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.', financingChargeCents: 2260100, nominalAnnualFinancingRatePercent: 43.5789, paymentContinuationIndependentOfCarrier: true,
+     tractorUnitId: 'tractor-id', tractorUnitNumber: 'T-1', tractorVin: 'TRACTORVIN1', tractorYearMakeModel: '2021 Tractor', tractorOdometerMiles: 100000,
+diff --git a/tests/unit/helpers.ts b/tests/unit/helpers.ts
+index f4854fd1..6386e17d 100644
+--- a/tests/unit/helpers.ts
++++ b/tests/unit/helpers.ts
+@@ -17,7 +17,7 @@ export async function firstOrganization() {
+ 
+ export async function firstUser() {
+   return migrationFixtureDb(async (db) => {
+-    const result = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com' limit 1`);
++    const result = await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid' limit 1`);
+     if (!result.rows[0]) throw new Error('seed user missing');
+     return result.rows[0].id;
+   });
+diff --git a/tests/unit/legal-signature-fixture.ts b/tests/unit/legal-signature-fixture.ts
+index 0575fff0..da025fa2 100644
+--- a/tests/unit/legal-signature-fixture.ts
++++ b/tests/unit/legal-signature-fixture.ts
+@@ -29,7 +29,7 @@ export function signatureFixturePayload(input: {
+     contractorStatus: 'active',
+     carrierLegalName: 'Truck Provider LLC',
+     carrierAddress: '601 N East St, Gardner, IL 60424',
+-    carrierEmail: 'info@truckprovider.com',
++    carrierEmail: 'synthetic.owner@example.invalid',
+     carrierUsdot: 'SYNTHETIC-USDOT-000',
+     carrierMc: 'SYNTHETIC-MC-000',
+     lessorLegalName: 'Synthetic Independent Equipment Lessor LLC',
+diff --git a/tests/unit/settlement-floor-lifecycle-actions.test.ts b/tests/unit/settlement-floor-lifecycle-actions.test.ts
+index e6cc4f08..a3c5f311 100644
+--- a/tests/unit/settlement-floor-lifecycle-actions.test.ts
++++ b/tests/unit/settlement-floor-lifecycle-actions.test.ts
+@@ -69,7 +69,7 @@ async function createContractFreightFixture(tag: string, periodStart: string, fr
+     );
+     const actorIds: string[] = [];
+     for (const role of ['prepare', 'approve', 'correct']) {
+-      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`${tag}-${role}@synthetic.test`, `Synthetic ${role}`, ]);
++      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`${tag}-${role}@example.invalid`, `Synthetic ${role}`, ]);
+       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
+       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+       actorIds.push(user.rows[0]!.id);
+@@ -604,7 +604,7 @@ describe('PF-RES-3 dispute transition action', () => {
+         [organizationId, contractor.rows[0]!.id, statement.rows[0]!.id, line.rows[0]!.id, `${tag}-deferral`]
+       );
+       await db.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, statement.rows[0]!.id]);
+-      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`dispute-${tag}@example.com`, `Dispute ${tag}`]);
++      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`dispute-${tag}@example.invalid`, `Dispute ${tag}`]);
+       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
+       return { organizationId, contractorId: contractor.rows[0]!.id, deferralId: deferral.rows[0]!.id, correctorId: user.rows[0]!.id };
+     });
+@@ -749,7 +749,7 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
+     const { organizationId, reconciliationId } = await insertOpenReconciliation(tag);
+     const userId = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
+       `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic triage actor','active',false) returning id`,
+-      [`${tag}-triage@synthetic.test`]
++      [`${tag}-triage@example.invalid`]
+     )).then((rows) => rows.rows[0]!.id);
+     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
+     const state = await systemDb(async (db) => db.query<{ status: string; approved_by: string | null; approved_exception_reason: string | null; approved_exception_at: string | null }>(
+@@ -780,7 +780,7 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
+     const { reconciliationId } = await insertOpenReconciliation(tag);
+     const userId = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
+       `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic triage actor','active',false) returning id`,
+-      [`${tag}-triage@synthetic.test`]
++      [`${tag}-triage@example.invalid`]
+     )).then((rows) => rows.rows[0]!.id);
+     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
+     // second triage attempt: the row is now exception, not open — refused.
+@@ -792,7 +792,7 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
+     const organizationId = await firstOrganization();
+     const actor = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
+       `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic attribution probe actor','active',false) returning id`,
+-      [`${tag}-attribution-probe@synthetic.test`]
++      [`${tag}-attribution-probe@example.invalid`]
+     ));
+     await expect(systemDb(async (db) => db.query(
+       `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status,approved_by)

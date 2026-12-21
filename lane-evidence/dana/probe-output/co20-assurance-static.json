@@ -1,0 +1,628 @@
+{
+  "generatedUtc": "2026-12-18T12:19:13.787Z",
+  "gitHead": "f0d9624c07a67a4b332642817a89212a30ed8f67",
+  "limitation": "static literal/co-occurrence scan only; zero-hit vocabulary is an evidence gap, not proof that no differently named capability exists; docs hits are design/plan evidence, not executed implementation evidence; DB/live/browser/professional-review behavior not executed",
+  "scanned": {
+    "implementationFileCount": 687,
+    "docsFileCount": 93
+  },
+  "co20AcceptanceNeedleHitCounts": {
+    "implementation": {
+      "autonomy contract": 0,
+      "recipe registry": 0,
+      "versioned recipe registry": 0,
+      "canonical recipe": 0,
+      "l0 observe only": 0,
+      "l4 execute": 0,
+      "autonomy matrix": 0,
+      "event envelope": 0,
+      "durable execution state machine": 0,
+      "detected evaluated approved queued executing verified reconciled": 0,
+      "outcome measured": 0,
+      "transactional outbox": 0,
+      "worker lease": 0,
+      "worker leases": 0,
+      "business effect id": 0,
+      "organization and recipe kill switch": 0,
+      "recipe kill switch": 0,
+      "stop queued work": 0,
+      "revoke credentials": 0,
+      "unknown external result": 0,
+      "manual reconciliation queue": 0,
+      "approved compensation plan": 0,
+      "irreversible actions are not eligible": 0,
+      "dry run does not mutate": 0,
+      "payload digest": 0,
+      "source snapshot": 1,
+      "policy version": 7,
+      "per-action allowlist": 0,
+      "entitlement grants recipe availability": 0,
+      "opportunity estimate is not earned revenue": 0,
+      "opportunity estimate ≠ earned revenue": 0,
+      "shared benefit ids": 0,
+      "customer net total value": 0,
+      "annualized benefit": 0,
+      "classification/financial/safety/legal gates": 0,
+      "dual approval": 0,
+      "segregation of duties": 0
+    },
+    "docs": {
+      "autonomy contract": 0,
+      "recipe registry": 0,
+      "versioned recipe registry": 0,
+      "canonical recipe": 0,
+      "l0 observe only": 0,
+      "l4 execute": 0,
+      "autonomy matrix": 0,
+      "event envelope": 0,
+      "durable execution state machine": 0,
+      "detected evaluated approved queued executing verified reconciled": 0,
+      "outcome measured": 0,
+      "transactional outbox": 0,
+      "worker lease": 0,
+      "worker leases": 0,
+      "business effect id": 0,
+      "organization and recipe kill switch": 0,
+      "recipe kill switch": 0,
+      "stop queued work": 0,
+      "revoke credentials": 0,
+      "unknown external result": 0,
+      "manual reconciliation queue": 0,
+      "approved compensation plan": 0,
+      "irreversible actions are not eligible": 0,
+      "dry run does not mutate": 0,
+      "payload digest": 0,
+      "source snapshot": 0,
+      "policy version": 4,
+      "per-action allowlist": 0,
+      "entitlement grants recipe availability": 0,
+      "opportunity estimate is not earned revenue": 0,
+      "opportunity estimate ≠ earned revenue": 0,
+      "shared benefit ids": 0,
+      "customer net total value": 0,
+      "annualized benefit": 0,
+      "classification/financial/safety/legal gates": 0,
+      "dual approval": 1,
+      "segregation of duties": 0
+    }
+  },
+  "co20AcceptanceNeedleHitFiles": {
+    "implementation": {
+      "autonomy contract": [],
+      "recipe registry": [],
+      "versioned recipe registry": [],
+      "canonical recipe": [],
+      "l0 observe only": [],
+      "l4 execute": [],
+      "autonomy matrix": [],
+      "event envelope": [],
+      "durable execution state machine": [],
+      "detected evaluated approved queued executing verified reconciled": [],
+      "outcome measured": [],
+      "transactional outbox": [],
+      "worker lease": [],
+      "worker leases": [],
+      "business effect id": [],
+      "organization and recipe kill switch": [],
+      "recipe kill switch": [],
+      "stop queued work": [],
+      "revoke credentials": [],
+      "unknown external result": [],
+      "manual reconciliation queue": [],
+      "approved compensation plan": [],
+      "irreversible actions are not eligible": [],
+      "dry run does not mutate": [],
+      "payload digest": [],
+      "source snapshot": [
+        "lib/contracts/field-dictionary.ts"
+      ],
+      "policy version": [
+        "app/(authenticated)/performance/policy/page.tsx",
+        "db/migrations/0098_performance_intelligence_foundation.sql",
+        "db/migrations/0099_performance_schema_refinements.sql",
+        "lib/actions/performance.ts",
+        "lib/performance/calculation-service.ts",
+        "lib/performance/policy-backtest.ts",
+        "tests/unit/performance-schema.test.ts"
+      ],
+      "per-action allowlist": [],
+      "entitlement grants recipe availability": [],
+      "opportunity estimate is not earned revenue": [],
+      "opportunity estimate ≠ earned revenue": [],
+      "shared benefit ids": [],
+      "customer net total value": [],
+      "annualized benefit": [],
+      "classification/financial/safety/legal gates": [],
+      "dual approval": [],
+      "segregation of duties": []
+    },
+    "docs": {
+      "autonomy contract": [],
+      "recipe registry": [],
+      "versioned recipe registry": [],
+      "canonical recipe": [],
+      "l0 observe only": [],
+      "l4 execute": [],
+      "autonomy matrix": [],
+      "event envelope": [],
+      "durable execution state machine": [],
+      "detected evaluated approved queued executing verified reconciled": [],
+      "outcome measured": [],
+      "transactional outbox": [],
+      "worker lease": [],
+      "worker leases": [],
+      "business effect id": [],
+      "organization and recipe kill switch": [],
+      "recipe kill switch": [],
+      "stop queued work": [],
+      "revoke credentials": [],
+      "unknown external result": [],
+      "manual reconciliation queue": [],
+      "approved compensation plan": [],
+      "irreversible actions are not eligible": [],
+      "dry run does not mutate": [],
+      "payload digest": [],
+      "source snapshot": [],
+      "policy version": [
+        "docs/PHASE10_ARCHITECTURE.md",
+        "docs/PHASE10_INTEGRATION_REQUIREMENTS.md",
+        "docs/PHASE10_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"
+      ],
+      "per-action allowlist": [],
+      "entitlement grants recipe availability": [],
+      "opportunity estimate is not earned revenue": [],
+      "opportunity estimate ≠ earned revenue": [],
+      "shared benefit ids": [],
+      "customer net total value": [],
+      "annualized benefit": [],
+      "classification/financial/safety/legal gates": [],
+      "dual approval": [
+        "docs/phase13-production-infrastructure-spec.md"
+      ],
+      "segregation of duties": []
+    }
+  },
+  "cooccurrenceFiles": {
+    "implementation": {
+      "recipeRegistryImplementation": [],
+      "autonomyLevelImplementation": [],
+      "eventEnvelopeImplementation": [
+        "db/migrations/0227_signature_webhook_control_plane.sql",
+        "tests/unit/signature-service.test.ts",
+        "tests/unit/signature-webhook-control-plane.test.ts",
+        "tests/unit/signature-webhook-hardening.test.ts"
+      ],
+      "durableExecutionStateMachineImplementation": [],
+      "transactionalOutboxImplementation": [],
+      "killSwitchImplementation": [],
+      "unknownExternalResultRecoveryImplementation": [],
+      "approvalDigestBindingImplementation": [
+        "db/migrations/0060_integration_infrastructure_security_hardening.sql",
+        "db/migrations/0221_runtime_privilege_governance.sql",
+        "db/migrations/0223_role_derived_actor_identity.sql",
+        "db/migrations/0224_contractor_signature_write_isolation.sql",
+        "db/migrations/0234_purchase_settlement_payment_linkage.sql",
+        "lib/actions/ancillary.ts",
+        "lib/contracts/generation.ts",
+        "scripts/performance-seed.ts",
+        "scripts/seed.ts",
+        "scripts/simulate-lifecycle.ts"
+      ],
+      "outcomeValueLedgerImplementation": [],
+      "recipeEntitlementImplementation": [],
+      "autonomyLevelImplementationRegex": [],
+      "durableExecutionStateMachineRegex": [],
+      "killSwitchRegex": [],
+      "exactApprovalDigestPolicyBindingRegex": []
+    },
+    "docs": {
+      "recipeRegistryPlan": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "autonomyLevelPlan": [],
+      "executionRuntimePlan": [],
+      "valueLedgerPlan": [],
+      "autonomyLevelPlanRegex": [],
+      "killSwitchPlanRegex": []
+    }
+  },
+  "expectedSurfaces": {
+    "externalAcceptanceGateAdjacent": [
+      {
+        "file": "lib/operations/business-systems.ts",
+        "exists": true,
+        "sha256": "25a3cca281cc552ea44510ed8609e0a37c813c69223fa9caf7cdfdfa34f5f4d7",
+        "bytes": 20912,
+        "hits": {
+          "ACC-LGL-001": [
+            14,
+            135
+          ],
+          "ACC-SEC-001": [
+            46,
+            143
+          ],
+          "ACC-MGT-001": [
+            102,
+            159
+          ],
+          "activationBoundary": [
+            8,
+            18,
+            26,
+            34,
+            42,
+            50,
+            58,
+            66
+          ],
+          "evaluateOperationalReadiness": [
+            171
+          ],
+          "pilotStopWorkCriteria": [
+            192,
+            287
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/operations-business-systems.test.ts",
+        "exists": true,
+        "sha256": "2420364662cc2ba9d1b22d106179f7e1e3b6e6e5a81f60963709bd80d0a1e207",
+        "bytes": 10089,
+        "hits": {
+          "uses unique evidence-bound external approval items": [
+            34
+          ],
+          "keeps pilot authorization blocked when only UAT signoff is missing": [
+            63
+          ],
+          "preserves controlled population and duration limits": [
+            73
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/PRODUCTION_READINESS.md",
+        "exists": true,
+        "sha256": "8cc92f9c0bd41070865b1ab36bae8b8408d2bc00a6dac379f517b288d9949841",
+        "bytes": 9784,
+        "hits": {
+          "security approval for infrastructure": [
+            61
+          ],
+          "access provisioning": [
+            61
+          ],
+          "restore drill": [
+            27
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/CONTROLLED_PILOT_PLAN.md",
+        "exists": true,
+        "sha256": "d5d4d7c3925c6bfc540ec39884fa097d02f54836c83d22369102dd2aabcbba86",
+        "bytes": 6815,
+        "hits": {
+          "counsel": [
+            13,
+            14,
+            30,
+            72,
+            89,
+            109
+          ],
+          "pilot": [
+            1,
+            5,
+            19,
+            21,
+            23,
+            27,
+            28,
+            29
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "syntheticExternalWriteBoundary": [
+      {
+        "file": "lib/integrations/mock-providers.ts",
+        "exists": true,
+        "sha256": "cf2e2375dc5c76bd3e10657ffc42c08cde651d9a555a7cc4b3d7d6143d049385",
+        "bytes": 51110,
+        "hits": {
+          "mockOnly: true": [
+            37,
+            48,
+            59,
+            70,
+            81,
+            92,
+            103
+          ],
+          "productionActivated: false": [
+            38,
+            49,
+            60,
+            71,
+            82,
+            93,
+            104
+          ],
+          "productionWritebackEnabled: false": [
+            39,
+            50,
+            61,
+            72,
+            83,
+            94,
+            105
+          ],
+          "synthetic mock provider is disabled outside development": [
+            865
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/contracts.ts",
+        "exists": true,
+        "sha256": "0605ba6f3deae9f8add3f06cda1551139b41b343c6a95622e158430c626d1181",
+        "bytes": 8926,
+        "hits": {
+          "productionWritebackEnabled": [
+            15
+          ],
+          "mockOnly": [
+            13
+          ],
+          "idempotencyRequired": [
+            16
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integration-provider-contracts.test.ts",
+        "exists": true,
+        "sha256": "364ab5e80417acae8071b1e089c3303363f9507a7d03a7a6fae7f434a9d6fe51",
+        "bytes": 43575,
+        "hits": {
+          "productionWritebackEnabled": [
+            50,
+            109,
+            663
+          ],
+          "mockOnly": [
+            48,
+            107,
+            661
+          ],
+          "productionActivated": [
+            49,
+            108,
+            662
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "digestIdempotencyAdjacent": [
+      {
+        "file": "lib/canonical-json.ts",
+        "exists": true,
+        "sha256": "0f8873012985467f326cff819d9bff52493c4e2518f2d34abe315e10f2c27c86",
+        "bytes": 827,
+        "hits": {
+          "canonicalJson": [
+            3,
+            6,
+            8,
+            12
+          ],
+          "sha256Canonical": [
+            11
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/idempotency.ts",
+        "exists": true,
+        "sha256": "2ba6d4a376198fa0b721be26f5e596eafc5f47e2383611664739067d694584c5",
+        "bytes": 3108,
+        "hits": {
+          "integrationRequestFingerprint": [
+            49,
+            61
+          ],
+          "integration idempotency key conflict": [
+            65
+          ],
+          "runExclusive": [
+            10,
+            18,
+            34,
+            62
+          ],
+          "Real adapter stores must make": [
+            10
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integration-provider-contracts.test.ts",
+        "exists": true,
+        "sha256": "364ab5e80417acae8071b1e089c3303363f9507a7d03a7a6fae7f434a9d6fe51",
+        "bytes": 43575,
+        "hits": {
+          "executeIdempotentIntegrationOperation": [
+            6,
+            564,
+            565,
+            584,
+            585,
+            595,
+            596,
+            600
+          ],
+          "rejects.toThrow(/conflict/)": [
+            600
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "approvalLifecycleAdjacent": [
+      {
+        "file": "lib/evidence/approval-primitives.ts",
+        "exists": true,
+        "sha256": "72726ee4677a401f38fc76c0ee940d84b0b9f94053d8ab0a4eb2679ee437cdd1",
+        "bytes": 9249,
+        "hits": {
+          "recordApprovalEvent": [
+            134
+          ],
+          "event_payload_hash": [
+            140,
+            151,
+            152,
+            156
+          ],
+          "approval.event_idempotency_conflict": [
+            157
+          ],
+          "sha256Canonical": [
+            3,
+            71,
+            137
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0158z_approval_keying_lineage_bounds.sql",
+        "exists": true,
+        "sha256": "c8ab811be30597b25c69c831eb0fb3c19ef97dac4e76ca595e35a5fb71f0770e",
+        "bytes": 5301,
+        "hits": {
+          "review requires an actor distinct from the preparer": [
+            81
+          ],
+          "approval decision requires an actor distinct from the reviewer": [
+            90
+          ],
+          "high-impact approval requires typed evidence": [
+            118
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/evidence-approval-primitives.test.ts",
+        "exists": true,
+        "sha256": "a4ed69db64375aab878e206c32c36bdcd7f73dfacd26030fa9beb5eacb68c9d3",
+        "bytes": 34083,
+        "hits": {
+          "enforces approval lifecycle ordering, actor independence, high-impact evidence, correction lineage, and idempotent retry": [
+            145
+          ],
+          "same key reused across a lifecycle stage": [
+            229
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "documentSecurityAdjacent": [
+      {
+        "file": "lib/storage.ts",
+        "exists": true,
+        "sha256": "f451cb7094be503e28ae7b854edad5811f3de8fcdf2043c07de1218dc901c4e4",
+        "bytes": 6779,
+        "hits": {
+          "scanDocumentBytesLocally": [
+            46
+          ],
+          "Executable binary signature detected": [
+            49
+          ],
+          "production malware scanning remains unconfigured": [
+            58
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/document-security.test.ts",
+        "exists": true,
+        "sha256": "957ad1396a7f40ce7a19a64bf022d07a170c5d298e8665ccbac104d86f05832f",
+        "bytes": 2638,
+        "hits": {
+          "quarantine-classifies executable signatures and active PDF content": [
+            11
+          ],
+          "private,no-store": [
+            27,
+            39
+          ],
+          "constrains redline slugs": [
+            44
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "hybridDesignBoundary": [
+      {
+        "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "exists": true,
+        "sha256": "8c02fd3a9111f659699dabbb2734e47ed76103ec7f74b927d0e3758026a5d69f",
+        "bytes": 28844,
+        "hits": {
+          "Binding posture:** design-only": [
+            6
+          ],
+          "L4 automation never overrides these gates": [
+            407
+          ],
+          "No automated classification or employment decision": [
+            71
+          ],
+          "never creates duplicate economic effects": [
+            111
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "summary": {
+    "implementationAcceptanceLiteralTotalHits": 8,
+    "docsAcceptanceLiteralTotalHits": 5,
+    "missingExpectedSurfaceNeedleCount": 0,
+    "missingExpectedSurfaceNeedles": [],
+    "implementationRecipeRegistryCooccurrenceCount": 0,
+    "implementationAutonomyLevelRegexCount": 0,
+    "implementationEventEnvelopeCooccurrenceCount": 4,
+    "implementationDurableExecutionStateMachineRegexCount": 0,
+    "implementationTransactionalOutboxCooccurrenceCount": 0,
+    "implementationKillSwitchRegexCount": 0,
+    "implementationUnknownExternalResultRecoveryCount": 0,
+    "implementationApprovalDigestBindingCount": 10,
+    "implementationExactApprovalDigestPolicyBindingRegexCount": 0,
+    "implementationOutcomeValueLedgerCount": 0,
+    "docsRecipeRegistryPlanCount": 1,
+    "docsAutonomyLevelPlanRegexCount": 0,
+    "docsExecutionRuntimePlanCount": 0,
+    "docsValueLedgerPlanCount": 0
+  }
+}

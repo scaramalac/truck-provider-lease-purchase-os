@@ -1,0 +1,76 @@
+{
+ "artifactType": "arman-posix-hardening-fixture-probe-result",
+ "generatedAt": "2026-12-18T15:42:41.224Z",
+ "emitterPath": "lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs",
+ "total": 11,
+ "passed": 8,
+ "failed": 3,
+ "probes": [
+  {
+   "name": "baseline exact ipv4 tuple returns sole owner",
+   "pass": true,
+   "actual": 1234,
+   "error": null
+  },
+  {
+   "name": "same-row multiple distinct pids must refuse as ambiguous rather than select first",
+   "pass": true,
+   "actual": null,
+   "error": null
+  },
+  {
+   "name": "multiple exact rows with distinct pids must refuse as ambiguous rather than select first row",
+   "pass": true,
+   "actual": null,
+   "error": null
+  },
+  {
+   "name": "exact row with visible pid plus exact row with invisible pid must refuse as ambiguous",
+   "pass": false,
+   "actual": 1234,
+   "error": null
+  },
+  {
+   "name": "exact row with invisible pid plus exact row with visible pid must refuse as ambiguous",
+   "pass": false,
+   "actual": 1234,
+   "error": null
+  },
+  {
+   "name": "unbracketed ipv6 loopback row parses exact host",
+   "pass": true,
+   "actual": 4321,
+   "error": null
+  },
+  {
+   "name": "posix checkout anchoring must be case-sensitive — differently-cased same-text checkout is not this checkout",
+   "pass": false,
+   "actual": true,
+   "error": null
+  },
+  {
+   "name": "/proc derivation baseline USER_HZ=100 math",
+   "pass": true,
+   "actual": 1700000001000,
+   "error": null
+  },
+  {
+   "name": "/proc derivation survives spaces and parens in comm",
+   "pass": true,
+   "actual": 1700000001000,
+   "error": null
+  },
+  {
+   "name": "/proc derivation honors measured divisor rather than hardcoded units",
+   "pass": true,
+   "actual": 1700000002000,
+   "error": null
+  },
+  {
+   "name": "/proc derivation refuses missing pid",
+   "pass": true,
+   "actual": null,
+   "error": null
+  }
+ ]
+}

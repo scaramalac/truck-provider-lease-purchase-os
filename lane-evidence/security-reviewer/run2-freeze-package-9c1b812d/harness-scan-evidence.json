@@ -1,0 +1,32 @@
+{
+ "schema": "uat-harness-scan-evidence/1",
+ "generatedAt": "2026-12-20T00:55:03.118Z",
+ "scannerCommand": "node node_modules/tsx/dist/cli.mjs scripts/uat-harness-scan.ts",
+ "scannerExitCode": 1,
+ "result": "fail",
+ "v1ImportCount": 0,
+ "forbiddenLiteralCount": 0,
+ "checksRun": [
+  "UH-001",
+  "UH-002",
+  "UH-003",
+  "UH-004",
+  "UH-005",
+  "UH-006",
+  "UH-007",
+  "UH-008",
+  "UH-009",
+  "UH-010",
+  "UH-011",
+  "UH-012",
+  "UH-013",
+  "UH-014",
+  "UH-015",
+  "UH-016",
+  "UH-017",
+  "UH-018",
+  "UH-019"
+ ],
+ "verbatimOutputBounded": "\nUAT harness scan FAILED - 4 finding(s) across checks UH-001,UH-002,UH-003,UH-004,UH-005,UH-006,UH-007,UH-008,UH-009,UH-010,UH-011,UH-012,UH-013,UH-014,UH-015,UH-016,UH-017,UH-018,UH-019:\n UH-002 exec-chain-complete.mjs: legacy exec driver is neither canonical nor tombstoned\n UH-002 exec-chain-decline.mjs: legacy exec driver is neither canonical nor tombstoned\n UH-002 exec-chain-suspend-then-consent.mjs: legacy exec driver is neither canonical nor tombstoned\n UH-008 harness2.mjs: scratch fallback path in runtime core\n",
+ "syntheticDevelopmentEvidenceOnly": true
+}

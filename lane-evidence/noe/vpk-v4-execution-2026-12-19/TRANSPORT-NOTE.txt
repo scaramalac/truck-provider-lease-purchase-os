@@ -1,0 +1,57 @@
+[TRANSPORT-CORROBORATING — noe] VPK v4 execution bundle — 2026-12-19
+
+Transport host: Linux devin-box 6.8.0-1060-aws x86_64, node v24.22.3.
+Execution window: 2026-12-19T07:19Z–07:27Z (host UTC).
+Pack: lane-evidence/viktor/probe-pack at v4 authorship commit 2ccb24af — executed from a
+full standalone clone (non-worktree .git, node_modules + .next/BUILD_ID present) checked
+out at exactly that commit. Zero dotenv residue in the pack-resident repo and in VPK_REPO
+(fresh clones; never written — only .env.example/operations.example/production.example
+specimen files exist, correctly non-loadable per vpk-04/14 doctrine).
+Pin discipline: VPK_PIN explicit in every execution; vpk-repo-head-measured recorded in
+every transcript. env -i minimal PATH/HOME hygiene; no VPK_RUN2 overrides — embedded
+synthetic dev-only defaults, matching primary v3 shape.
+Zero interpretation: verbatim runbook order; raw stdout/stderr/exit codes unmodified.
+
+Execution-order disclosure: the v4 runbook enumerates vpk-07 twice (step 2 F-class
+filename order; step 3 "vpk-07 last, continuity only"). For literal compliance with both
+enumerations vpk-07 was executed in BOTH positions — transcripts/outputs carry -fclass
+and -last suffixes. Both runs raw and unmodified.
+
+Results table (raw facts only — verdicts belong to analyst lanes):
+
+| probe | exit | checks |
+|---|---|---|
+| vpk-01 byte-identity | 0 | 33/33 PASS at the v4 byte context |
+| vpk-02 git-env negatives | 0 | green |
+| vpk-03 worktree semantics | 0 | green |
+| vpk-04 dotenv closure | 0 | green |
+| vpk-05 serverAppEnv binding | 0 | green |
+| vpk-06 static semantics | 0 | green |
+| vpk-07 controls (-fclass) | 0 | 3/3 suites green incl. emitter 32/32 |
+| vpk-12 atomic overwrite | 0 | green |
+| vpk-17 harness byte-binding | 0 | green |
+| vpk-18 controls bytebound | 0 | 3/3 suites green — execution root verified clean (zero loadable dotenv residue machine-recorded), journal 46/46, launcher 8/8, emitter 32/32 at re-pinned suite byte c4da123de97a20f2… |
+| vpk-13 dotenv race | 0 | green |
+| vpk-14 live dotenv set | 0 | green |
+| vpk-15 APP_ENV mismatch | 0 | green |
+| vpk-10 live positive | 0 | 13/13 PASS — readiness 200 |
+| vpk-16 live positive values | 0 | 18/18 PASS — readiness 200 both ends; negative-probe schema green; independent controlled-key refusal live |
+| vpk-11 live refusals | 0 | green |
+| vpk-07 controls (-last) | 0 | 3/3 suites green incl. emitter 32/32 |
+
+Raw facts of note (no interpretation):
+
+1. vpk-07 — the non-certifying continuity probe whose canon-tree resolution manufactured
+   the contaminated-positive — runs GREEN in this clean environment (both positions).
+   Same probe bytes, same host class as this lane's v3 execution where it ran red 31/32:
+   the CONTAMINATED-POSITIVE class machine-demonstrated in both directions on one host.
+2. vpk-18's clean-root verification recorded zero loadable dotenv residue before any
+   suite executed; suite bytes machine-recorded per suite in stdout.
+3. Post-execution sweep: zero leaked next-server processes; zero listeners on probe
+   port range. v3/v4 cleanup design machine-corroborated.
+4. vpk-16 readiness 200 achieved with embedded synthetic defaults exactly as v3 — db
+   connectivity independent of readiness under this env shape (raw fact).
+
+Artifacts: artifacts/ contains durable live-positive publications incl. server.log
+copies (vpk10/vpk15/vpk16) — force-added past the gitignore *.log hazard per the
+adjudicated evidence-hazard repair. All files hash-listed in SHA256SUMS.txt.

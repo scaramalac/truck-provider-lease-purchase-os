@@ -1,0 +1,133 @@
+{
+  "generatedUtc": "2026-12-18T14:36:10.327Z",
+  "gitHead": "dcbb31340fdea8f607d3aa164a7c1533722a7ebc",
+  "scope": "pure/static Windows-development CO11 hybrid-domain verification evidence; non-certifying for binding reliance under CTO Linux pivot; no canonical hybrid schema, resolver, migration/rollback, DB behavior, worker classification, contract execution, payroll execution, settlement posting, money movement, or production activation certified",
+  "fixtureProvenance": {
+    "hostGoldenFixtureSha256": "535b9802c959615096d07c0fc628f7bfb6c3808b72bd357c7e7927a9afa4e1d3",
+    "hostGoldenFixtureBytes": 3451,
+    "hostReferenceFixtureSha256": "706187379dda34ea5db1a153099185916551b2888a07a8ab0a4eb208b5dfec8c",
+    "hostReferenceFixtureBytes": 3024,
+    "domainRelevantReferenceCaseIdsObserved": [
+      "V5-F09",
+      "V5-F11"
+    ],
+    "v5ExecutionReferencesObserved": [
+      "tests/helpers/v5-golden-fixtures.ts",
+      "tests/unit/v5-golden-fixture-harness.test.ts"
+    ]
+  },
+  "positiveControls": {
+    "canonicalSurfaceAbsence": {
+      "noCanonicalHybridTables": true,
+      "noCanonicalHybridModules": true,
+      "noLibDomainDirectory": true,
+      "noHybridDomainRoute": true,
+      "integrationContractsNoPayrollWorkerArrangementEntities": true,
+      "csvEntityEnumNoPayrollWorkerArrangementEntities": true,
+      "domainContractDesignOnly": true,
+      "implementationPlanAuthorizesNoImplementation": true,
+      "implementationPlanRequiresDecisionGate": true,
+      "noG1DomImplementationEvidenceInPlan": true,
+      "pass": true
+    },
+    "designContractCompleteness": {
+      "operatingModelFamiliesSeparated": true,
+      "observedRelationshipNotClassification": true,
+      "independentDimensionsDeclared": true,
+      "noDimensionInference": true,
+      "lpPreservationCanon": true,
+      "noGlobal1099Backfill": true,
+      "w2NeverContractorSettlement": true,
+      "observed1099ActivationBlocked": true,
+      "dimensionSnapshotShape": true,
+      "validObservationSourceTimesSeparated": true,
+      "ambiguousMappingsRemainUnresolved": true,
+      "serviceCatalogDefined": true,
+      "validationContractPresent": true,
+      "nonGoalsPresent": true,
+      "openDecisionsRequireDisposition": true,
+      "pass": true
+    },
+    "legacyLpCompatibilityAdjacent": {
+      "legacyFinanceProgramKeysExactlyFour": true,
+      "legacyFinanceSharesSum100": true,
+      "migrationLpProgramCodesExactlyFour": true,
+      "legalRulesResolveAllFourPrograms": true,
+      "legalRulesDeterministic": true,
+      "legalRulesChangeWithAuthoritativeFacts": true,
+      "missingFactsAwaitingInformationNotGuessed": true,
+      "contradictoryEquipmentFactsAwaitingInformation": true,
+      "executionBlockedPendingCounsel": true,
+      "foundationHasLpProgramConfig": true,
+      "settlementIsContractorArtifact": true,
+      "contractProductionExecutionGatePresent": true,
+      "pass": true
+    },
+    "effectiveDatingAndVersionAdjacency": {
+      "newerTrailerLocksToContractYear": true,
+      "olderTrailerIneligibleAtSameContractDate": true,
+      "newerTrailerRuleNotRetroactivelyDowngraded": true,
+      "allocationExactPrincipal": true,
+      "allocationExactFinancing": true,
+      "purchaseSummaryExactAndNotVestedEquity": true,
+      "configVersionsImmutable": true,
+      "configOverlapTriggerPresent": true,
+      "configOverlapExclusionConstraint": true,
+      "equipmentOverlapExclusionConstraint": true,
+      "ancillaryVersionsEffectiveDatedHashed": true,
+      "performanceAssignmentsEffectiveDated": true,
+      "pass": true
+    },
+    "historicalSettlementAndTenantAdjacency": {
+      "settlementCorrectionLineageFieldPresent": true,
+      "settlementReversalNarrativePreservesHistory": true,
+      "journalLinesImmutable": true,
+      "contractorsTenantScoped": true,
+      "equipmentTenantScopedCompositeFk": true,
+      "settlementTenantScopedCompositeFk": true,
+      "performanceDriverTypeNotCanonicalClassification": true,
+      "settlementNotPayrollDesignBoundary": true,
+      "rlsMigrationsPresentForCoreTables": true,
+      "pass": true
+    },
+    "sourceIdentityAndReplayAdjacency": {
+      "csvParserValidRowAccepted": true,
+      "payrollEntityRejectedClosed": true,
+      "incompleteEquipmentAssignmentRejected": true,
+      "identityKeyRevisionSensitive": true,
+      "identityKeyEntitySensitive": true,
+      "payloadHashDeterministicAcrossInsertionOrder": true,
+      "controlTotalsExact": true,
+      "envelopeContractHasRevisionPayloadHash": true,
+      "mockOnlyBoundaryPresent": true,
+      "pass": true
+    },
+    "hostFixtureHarnessBoundary": {
+      "hostGoldenFixturePresent": true,
+      "hostReferenceFixturePresent": true,
+      "v4SpecParsesExact12": true,
+      "v5FixtureParsesExact12": true,
+      "v5CoverageExactIds": true,
+      "v5DomainRelevantCasesPresent": true,
+      "v5CaseKeysInternallyProjected": true,
+      "v4EffectiveDatedSplitItemPresent": true,
+      "noV5DomainExecutionAdapterFound": true,
+      "noConfidentialFixtureValuesInRepoDocs": true,
+      "pass": true
+    }
+  },
+  "observations": {
+    "interpretationBoundary": "These controls verify design-contract presence, canonical implementation absence, legacy LP/effective-date/version/history/source-envelope adjacency, and fixture-harness boundary. They do not implement or certify CO11 canonical dated program assignments, hybrid schema migration, service catalog implementation, synthetic mixed-fleet fixtures, ambiguous-record handling, two-tenant canonical negatives, rollback, classification migration evidence, or independently derived hybrid expected-versus-actual execution.",
+    "exactCo11ObjectsNotCertifiedHere": [
+      "canonical dated program assignments separating authority, worker, equipment owner, and compensation",
+      "backward-compatible additive hybrid schema and canonical domain service catalog",
+      "synthetic-first migration of mixed fleet fixtures",
+      "ambiguous hybrid records remaining unresolved",
+      "mixed-fleet positive and two-tenant negative tests",
+      "migration/rollback execution evidence",
+      "effective-date and classification migration evidence at canonical domain scope",
+      "independent review of a landed implementation"
+    ]
+  },
+  "pass": true
+}

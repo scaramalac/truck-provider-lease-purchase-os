@@ -1,0 +1,86 @@
+{
+  "artifactType": "request-server-environment-attestation",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16T17:50:43.918Z",
+  "environment": "staging-like",
+  "deploymentMode": "local-production-server-process",
+  "noProductionDeployment": true,
+  "noProductionActivation": true,
+  "commitSha": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b",
+  "buildId": "XwhbGfGRDdmKMx5DucLwi",
+  "server": {
+    "command": "next start",
+    "pid": 10105,
+    "baseUrl": "http://127.0.0.1:46001",
+    "readiness": {
+      "path": "/login",
+      "status": 200,
+      "observed": true
+    },
+    "childExitedBeforeEvidence": false
+  },
+  "controlledCredentialEvidence": {
+    "keys": [
+      "DATABASE_URL_SYSTEM",
+      "MIGRATION_DATABASE_URL"
+    ],
+    "parentEnvironmentPresence": {
+      "DATABASE_URL_SYSTEM": true,
+      "MIGRATION_DATABASE_URL": true
+    },
+    "nextDotenvFileEvidence": {
+      ".env.production.local": {
+        "exists": false,
+        "controlledKeyPresence": {
+          "DATABASE_URL_SYSTEM": null,
+          "MIGRATION_DATABASE_URL": null
+        }
+      },
+      ".env.local": {
+        "exists": false,
+        "controlledKeyPresence": {
+          "DATABASE_URL_SYSTEM": null,
+          "MIGRATION_DATABASE_URL": null
+        }
+      },
+      ".env.production": {
+        "exists": false,
+        "controlledKeyPresence": {
+          "DATABASE_URL_SYSTEM": null,
+          "MIGRATION_DATABASE_URL": null
+        }
+      },
+      ".env": {
+        "exists": true,
+        "controlledKeyPresence": {
+          "DATABASE_URL_SYSTEM": false,
+          "MIGRATION_DATABASE_URL": false
+        }
+      }
+    },
+    "spawnEnvironmentPresence": {
+      "DATABASE_URL_SYSTEM": false,
+      "MIGRATION_DATABASE_URL": false
+    },
+    "procEnvironmentPresence": {
+      "DATABASE_URL_SYSTEM": false,
+      "MIGRATION_DATABASE_URL": false
+    },
+    "readinessWouldHaveFailedClosedIfPresent": true,
+    "procEnvironmentReadbackAvailable": true,
+    "absenceProofPath": "proc-environ-readback",
+    "failClosedEvidenceInOutput": false,
+    "nonemptyControlledValueLeakInOutput": false
+  },
+  "sourceEvidenceSha256": {
+    "instrumentation": "b655f34c911c359f4605f3f854de195b857b4d17ed02202934a5499260884b50",
+    "requestServerEnvironmentGuard": "0cfdb46f875d7b73f0929adbaff627b2aecb986fbe4687f17f87412197db0ba4",
+    "negativeProbeScript": "86df14533ffb611b1b1fc2a4182a61c2058de5c93e935f2c71a6b10b414199ca",
+    "attestationScript": "4b52afe0e7d1f716ec3621622a5fd3b81a6bc537a79d9ebbf533c4fbdf2c5c6d"
+  },
+  "artifactExclusions": [
+    "environment variable values",
+    "server standard output or standard error content",
+    "credential material"
+  ]
+}

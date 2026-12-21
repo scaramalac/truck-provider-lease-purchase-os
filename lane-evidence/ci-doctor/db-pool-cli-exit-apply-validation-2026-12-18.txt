@@ -1,0 +1,16 @@
+clean LF exact-pin apply validation
+base: 4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+git apply --check exit_code=0
+git apply exit_code=0
+comparison: byte-exact against independently patched candidate worktree
+
+scripts/calculate-performance-scores.ts match True sha256 a1ff1df5daf2978af635951aecd09144cbfc5a4dd702da46e96ed206a4c091ce gitblob 725ded506c4bcc1c72312df80cb74ce591703a6f bytes 787 cr 0
+scripts/db-pool-cleanup.ts match True sha256 fa186655b30606f3538549df10b11a74a96102d26390e4a0f48835f98d3f3f16 gitblob ca2ce8848462ff73879a96161b5b3b37b4280d62 bytes 251 cr 0
+scripts/frontend-performance-audit.ts match True sha256 45656fbbe9511e2a62f8c0cfc6021767cb06b5dc2364df737c3f9eed08399c05 gitblob ede1429fc99a48a1c62ad978de1bb1871e007f24 bytes 5730 cr 0
+scripts/performance-smoke.ts match True sha256 ee5533900542f0a6e2c0a37a693d228f8f4fc3bf822ec67bea6f1ba54fa1a498 gitblob 73eb1964311aa66bdcb6cc51fb499d2baf9bad20 bytes 12081 cr 0
+scripts/release-candidate-audit.ts match True sha256 38a6822a2a9e7951b9562e05866eec603b930ba12ea848c2e45041be3c5d16d9 gitblob 5c7d408d993fcfb04ee92654f839ec696b783b4a bytes 49994 cr 0
+scripts/runtime-conformance-harness.ts match True sha256 c292efcc10b477fa87e96bb5048e5357cd36a0f228fced9cfe06388077e08376 gitblob 612f3472d893f748ec42bdbeeef8ac603f169671 bytes 42580 cr 0
+scripts/seed.ts match True sha256 f9739fa698de18b8197f6d737c6e8b81ad5d03b9e9f877e283b1c988cfa9ef27 gitblob 7ce58bd3b888079d1c740ce7e01698ffe1a092f0 bytes 110109 cr 0
+scripts/verify-audit-chain.ts match True sha256 c9bc6e11184da69bc7611b68afcb969951ed22837b51e5742d9ef9da01389dd2 gitblob 6cbb1c16689991cd81d7dbf3d5ab7c6263eeda20 bytes 5875 cr 0
+tests/unit/db-pool-cleanup.test.ts match True sha256 42e4d899f8174f46082e32fa14db58766203a6d3c4fa03818e354d2b58469ebe gitblob d0b890155a53fd2ad46b2cb31f77966313db7aaf bytes 1145 cr 0
+all_match True

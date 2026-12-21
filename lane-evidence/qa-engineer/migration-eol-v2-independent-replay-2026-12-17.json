@@ -1,0 +1,92 @@
+{
+  "artifact": "migration-eol-v2-independent-replay/v1",
+  "generatedAtUtc": "2026-12-17T12:42:17Z",
+  "reviewerLane": "qa-engineer",
+  "claim": {
+    "assignment": "migration-eol-v2-independent-mechanical-replay",
+    "heartbeatCommit": "08092d5e",
+    "claimedAtUtc": "2026-12-17T12:30:43Z"
+  },
+  "candidate": {
+    "patch": "lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-ci-doctor-v2.patch",
+    "canonicalSha256": "2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3",
+    "canonicalBytes": 13122,
+    "validationBaseCommit": "08092d5e592253d7298686c3084c7033f1273351",
+    "appliedDiffSha256": "2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3",
+    "identityMethod": "git show canonical blob bytes; post-apply git diff --binary sha256 matched exactly; working-copy patch hash differs on Windows because of CRLF conversion and was not used"
+  },
+  "verdict": {
+    "status": "PASS-mechanical-replay-and-DB-backed-validation",
+    "scope": "patch-level independent mechanical replay only; does not replace Pluto doctrine/semantic review or later dual PASS review of the composed batch tree",
+    "blockingFindings": []
+  },
+  "validation": {
+    "applyCheck": "pass",
+    "diffCheck": "pass",
+    "typecheck": "pass-exit-0",
+    "focusedEslint": "pass-exit-0",
+    "staticVitest": {
+      "command": "npx vitest run tests/unit/migration-list-sync.test.ts tests/unit/phase12-traceability.test.ts --reporter=dot",
+      "filesPassed": 2,
+      "testsPassed": 36,
+      "testsTotal": 36
+    },
+    "migrationRunnerDb": {
+      "command": "npx vitest run tests/unit/migration-runner.test.ts --reporter=dot",
+      "filesPassed": 1,
+      "testsPassed": 16,
+      "testsTotal": 16,
+      "database": "synthetic temporary per-test databases created and dropped by the suite",
+      "includedControls": [
+        "uniform CRLF multiline SQL string executes as LF-only payload",
+        "canonical LF schema_migrations hash recorded",
+        "second-run revalidation succeeds",
+        "lone-CR input refused",
+        "mixed LF/CRLF input refused"
+      ]
+    },
+    "independentSideEffectProbe": {
+      "script": "scratch/verify-migration-eol-fail-closed.ts (scratch-only review probe, not committed)",
+      "outputSha256": "636fbc39f7d20dbf85e14773e2524a59ed573ccc1d83cffe060d50263c9f48dc",
+      "pass": true,
+      "results": [
+        {
+          "name": "lone-cr",
+          "rejected": true,
+          "errorMessage": "migration SQL line endings are noncanonical: lone-CR or mixed LF/CRLF content is refused",
+          "sideEffectPresent": false
+        },
+        {
+          "name": "mixed-endings",
+          "rejected": true,
+          "errorMessage": "migration SQL line endings are noncanonical: lone-CR or mixed LF/CRLF content is refused",
+          "sideEffectPresent": false
+        }
+      ]
+    },
+    "validateMigrationList": {
+      "command": "npm run validate:migration-list",
+      "status": "pass-exit-0",
+      "migrationCount": 244,
+      "canonicalSha256": "aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81"
+    },
+    "secretScan": "pass-2450-tracked-files",
+    "hostPathScan": "pass-2450-tracked-files",
+    "compositionSpotCheck": {
+      "migrationListCiWiringSha256": "610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56",
+      "v2ThenWiringApplyCheck": "pass"
+    }
+  },
+  "doctrineAssessment": {
+    "normalizeOnce": "pass: scripts/migrate.ts canonicalizes immediately after read and uses the resulting SQL text for both execution and ledger hashing",
+    "loneCrAndMixedEndingRefusal": "pass: uniform LF/CRLF accepted, lone CR and mixed LF/CRLF throw before execution or hashing",
+    "executionHashCoherence": "pass: CRLF multiline SQL string fixture proves executed payload contains LF only and no CR",
+    "bothPathsCoverage": "pass for candidate scope: runner execution/revalidation plus manifest/sync hashing paths use the same canonicalization rule",
+    "historicalLedgerRewrite": "correctly absent; noncanonical CRLF-hashed historical ledgers remain immutable failures rather than being silently rewritten"
+  },
+  "boundaries": [
+    "no product or validation-infrastructure change landed by QA",
+    "batch candidate remains frozen until CTO/Noe authoritative batch staging and required composed-tree reviews",
+    "no production authorization or historical ledger mutation"
+  ]
+}

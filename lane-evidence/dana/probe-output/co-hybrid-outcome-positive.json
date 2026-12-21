@@ -1,0 +1,48 @@
+{
+  "generatedUtc": "2026-12-18T06:03:03.677Z",
+  "gitHead": "6beb5a94972b5944870a181a725477b9b69d18d0",
+  "scope": "pure local CO12/CO14/CO19 adjacent financial-truth and outcome-evidence primitives; no canonical hybrid implementation or database behavior certified",
+  "positiveControls": {
+    "actualProjectedControls": {
+      "missingActualIsInsufficient": true,
+      "missingProjectedIsInsufficient": true,
+      "missingNeverZeroControl": true,
+      "favorableExact": true,
+      "unfavorableExact": true,
+      "onForecastExact": true,
+      "pass": true
+    },
+    "correlationControls": {
+      "inversePearsonExact": true,
+      "fourRowsInsufficient": true,
+      "zeroVarianceInsufficient": true,
+      "insufficientLabel": true,
+      "pass": true
+    },
+    "forecastBenefitControls": {
+      "damageExact": true,
+      "claimExact": true,
+      "serviceExact": true,
+      "deadheadExact": true,
+      "productivityExact": true,
+      "retentionExact": true,
+      "totalExact": true,
+      "noRealizedProfitField": true,
+      "pass": true
+    },
+    "entitySeparationControls": {
+      "truckProviderServiceNetExact": true,
+      "contractorCostExact": true,
+      "equipmentOwnerAttributionChangesEquipmentNet": true,
+      "equipmentOwnerAttributionDoesNotInflateCarrierProfit": true,
+      "equipmentOwnerServiceNetExact": true,
+      "pass": true
+    },
+    "projectionBoundaryControls": {
+      "negativeFleetRejected": true,
+      "fractionalFleetRejected": true,
+      "pass": true
+    }
+  },
+  "pass": true
+}

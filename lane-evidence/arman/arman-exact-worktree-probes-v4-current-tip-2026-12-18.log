@@ -1,0 +1,6 @@
+CLOSED XW-C0: positive control: clean synthetic checkout witnesses true
+OPEN XW-G1: pin-bound .gitignore hides *.log residue; checkout-clean witness records true even though extra bytes exist in the worktree
+CLOSED XW-G2: sparse checkout state makes checkout-clean witness false
+OPEN XW-G3: PATH-inherited fake git.exe hides real untracked residue; checkout-clean witness records true
+
+summary: CLOSED=2 OPEN=2 ERROR=0 scratch=C:\Users\scara\AppData\Local\Temp\arman-exact-worktree-VQ3sni

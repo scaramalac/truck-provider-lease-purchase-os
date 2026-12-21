@@ -1,0 +1,45 @@
+{
+  "schema": "ci-doctor-gate-c-v7-independent-review/v1",
+  "date": "2026-12-18",
+  "reviewer": "ci-doctor",
+  "target_patch_sha256": "2e6e7907f326ec2caac06e9dfc77f219ffc5fcdb2dda3e3f541f8372b0df5b9f",
+  "verdict": "FAIL-do-not-land-exact-v7-bytes",
+  "validation": {
+    "vitest": "59/59 pass",
+    "tsc_noemit_exit": 0,
+    "eslint_exit": 0,
+    "live_matrix_entries": 19,
+    "live_matrix_violations": 0,
+    "postimage_blobs_exact": true,
+    "target_files_unchanged_through_current_canon": true
+  },
+  "findings": [
+    {
+      "id": "V7-F1",
+      "severity": "high",
+      "summary": "dynamic import, data URL evaluation, and node:vm imports produce zero violations"
+    },
+    {
+      "id": "V7-F2",
+      "severity": "high",
+      "summary": "process.getBuiltinModule/node:vm and process.dlopen produce zero violations despite zero process use in the 17-file matrix corpus"
+    },
+    {
+      "id": "V7-F3",
+      "severity": "medium",
+      "summary": "Object alias freeze tamper and Array prototype tamper bypass exact-shape builtin-tamper checks"
+    },
+    {
+      "id": "V7-N1",
+      "severity": "nonblocking",
+      "summary": "computed-access comment falsely claims simple identifiers remain legitimate"
+    }
+  ],
+  "artifacts": {
+    "review_md": "lane-evidence/ci-doctor/gate-c-v7-independent-review-2026-12-18.md",
+    "probe_harness": "lane-evidence/ci-doctor/gate-c-v7-independent-review-probes-2026-12-18.ts",
+    "probe_results": "lane-evidence/ci-doctor/gate-c-v7-independent-review-probe-results-2026-12-18.json",
+    "validation_transcript": "lane-evidence/ci-doctor/gate-c-v7-independent-review-validation-2026-12-18.txt",
+    "runtime_probe_output": "lane-evidence/ci-doctor/gate-c-v7-dynamic-import-runtime-probe-output-2026-12-18.txt"
+  }
+}

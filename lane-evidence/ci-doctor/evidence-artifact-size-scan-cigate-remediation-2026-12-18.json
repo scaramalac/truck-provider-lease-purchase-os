@@ -1,0 +1,150 @@
+{
+  "schema": "ci-doctor/evidence-artifact-size-scan-cigate-remediation/v1",
+  "generatedAt": "2026-12-18T12:04:00Z",
+  "author": "ci-doctor",
+  "status": "diagnosis-complete-governance-decision-required-no-code-landed",
+  "analyzedCanon": {
+    "sha": "fe4e89177666a1126193d2a71ddd883d4d440cf1",
+    "trackedFiles": 4137,
+    "scannerBlob": "ea5e445aa258214e83fce5e5c0b2b383041f7923"
+  },
+  "publicationBaseCarryforward": {
+    "sha": "809dcc7e02e89bc4edb054db84f09b7d5261f525",
+    "scannerBlobUnchanged": true,
+    "scannedEvidenceBlobsOverLimitAddedOrRemovedSinceAnalyzedCanon": 0,
+    "carryforwardResult": "base finding count remains 1; candidate finding count remains 0"
+  },
+  "rootCause": {
+    "path": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+    "sizeBytes": 570849,
+    "sha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+    "scannerLimitBytes": 500000,
+    "scannerReason": "oversize-raw-evidence",
+    "introducingCommit": "8eca915ed89790d93fabfa3f56e4d7fb0e7a38b8",
+    "gitBlob": "5405097a9f196936fdc5ef1429ee633db0c8e585"
+  },
+  "causalEvidence": {
+    "lastPreIntroductionSuccess": {
+      "runId": 50271312074,
+      "headSha": "89d6e3ac12",
+      "createdAt": "2026-12-18T09:58:22Z"
+    },
+    "firstIntroducingCommitFailure": {
+      "runId": 50271588040,
+      "headSha": "8eca915ed8",
+      "createdAt": "2026-12-18T10:00:08Z",
+      "jobId": 155055084835,
+      "evidenceArtifactStep": {
+        "startedAt": "2026-12-18T10:00:36Z",
+        "completedAt": "2026-12-18T10:00:44Z",
+        "conclusion": "failure"
+      }
+    },
+    "latestCompletedFailureAtAnalysis": {
+      "runId": 50290188216,
+      "headSha": "fe4e891776",
+      "createdAt": "2026-12-18T11:56:12Z"
+    },
+    "window": "2026-12-18T10:00:00Z..2026-12-18T11:58:00Z",
+    "completedNonCancelledRuns": 111,
+    "failures": 111,
+    "successes": 0,
+    "cancelledOrIncompleteExcluded": true,
+    "jobIsolation": "scan:secrets and scan:host-paths passed; scan:evidence-artifacts failed; downstream scan legs skipped"
+  },
+  "latestTipOracle": {
+    "method": "batch git ls-tree size enumeration plus exact object content classification and sha256 comparison",
+    "oversizeObjectsInspected": 82,
+    "contentClasses": {
+      "binary": 75,
+      "text": 7
+    },
+    "scannedOversizeObjects": 7,
+    "existingExactExceptionMatches": 6,
+    "baseFindingCount": 1,
+    "candidateFindingCount": 0,
+    "baseOnlyFinding": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json"
+  },
+  "rollupHashConstraint": {
+    "exactShaReferencesInRollup": 2,
+    "referencePaths": [
+      "ciGateLinkage.artifactRef.sha256",
+      "artifactManifest[0].sha256"
+    ],
+    "byteLength": 570849,
+    "contentType": "application/json",
+    "artifactHashMatches": true,
+    "constraint": "unilateral gzip compaction or deletion makes the tip package no longer self-verifying under its own manifest even though bytes remain in Git history"
+  },
+  "sizeMorphology": {
+    "rawPrettyBytes": 570849,
+    "minifiedBytes": 507263,
+    "minifiedOverLimitBytes": 7263,
+    "deterministicGzipRawBytes": 59244,
+    "deterministicGzipRawSha256": "bb710ed640d063e03814266ebaa8dbb44c6366facb253f5a89dee5f10ba9adec",
+    "chainEvidenceEntries": 886,
+    "skippedHeavyEntriesWithBothDiffArrays": 884,
+    "cumulativeRows": 2941,
+    "ownDiffRows": 2786,
+    "uniquePathsAcrossDiffArrays": 1389,
+    "chainEvidenceMinifiedBytes": 503562,
+    "totalMinifiedBytes": 507263,
+    "chainDepthRequested": 2500,
+    "terminalBaselineAncestorDepth": 986,
+    "omitCumulative": {
+      "minifiedBytes": 311978,
+      "prettyBytes": 381099
+    },
+    "omitCumulativeAndInternOwnDiffPaths": {
+      "minifiedBytes": 251330,
+      "prettyBytes": 327038,
+      "ownDiffPathTableEntries": 1316
+    }
+  },
+  "candidatePatch": {
+    "file": "lane-evidence/ci-doctor/evidence-artifact-cigate-exact-object-exception-v1.patch",
+    "sha256": "a3933ec1dfb42dc5db6bfed97cfda9521630a56a6acc6e465033146a66ade8d2",
+    "bytes": 2019,
+    "crBytes": 0,
+    "nulBytes": 0,
+    "baseScannerBlob": "ea5e445aa258214e83fce5e5c0b2b383041f7923",
+    "patchedScannerSha256": "069f687234a4a4ccaa759f3beeef20ceafdf27abef65f4058659faff97637c66",
+    "applyCachedCheck": "pass",
+    "scope": "exact-object exception comment truthfulness plus one exact path+sha256 entry; no scanner policy logic change",
+    "positiveControlIterationsPassed": 50,
+    "exactTargetAccepted": true,
+    "mutatedHashRejected": true,
+    "renamedPathRejected": true,
+    "fullPatchedScan": {
+      "head": "4ae8d1a416199d3b1928d08c60e2b798a25cc66d",
+      "exit": 0,
+      "elapsed": "7:48.125",
+      "stdout": "evidence-artifact size scan passed: 82 oversize evidence artifact(s) inspected, 4093 tracked files enumerated"
+    },
+    "latestTipOracleCandidateFindingCount": 0,
+    "landed": false,
+    "independentlyReviewed": false,
+    "authorization": "none; contingent on explicit CTO post-policy exact-object waiver and governed validation-infrastructure batch handling"
+  },
+  "recommendation": {
+    "immediate": "CTO chooses explicit exact-object exception for the immutable hash-bound run-1 artifact or consciously accepts rollup self-verification degradation through authorized deterministic compaction; ci-doctor recommends exact-object exception for run 1 only if ruled as a non-precedential post-policy waiver",
+    "requiredRegardless": "compact CI-gate evidence schema/storage must be designed, reviewed, and landed before run-2 package publication or another exact remediation must be consciously chosen; otherwise run-2 recreates the scanner failure",
+    "reject": "known-red acceptance"
+  },
+  "run2Boundary": "CTO 5ad0be99 conditionally authorizes execution and does not list this as an A4 execution condition; this artifact does not expand those conditions. It identifies a downstream canon-publication/certification-package constraint.",
+  "performanceAggravator": {
+    "windowsPatchedScanElapsed": "7:48.125",
+    "cause": "per-file git cat-file probes under host contention",
+    "existingProposal": "lane-evidence/ci-doctor/evidence-artifact-size-scan-lstree-performance-proposal-2026-12-18.md",
+    "existingPatch": "lane-evidence/ci-doctor/evidence-artifact-size-scan-lstree-batch-v1.patch",
+    "measuredSpeedupX": 18.3,
+    "status": "independent unlanded validation-infrastructure candidate; not root cause"
+  },
+  "nonAuthorizations": [
+    "no evidence mutation",
+    "no scanner landing",
+    "no compact-schema implementation",
+    "no run-1 verdict reclassification",
+    "no CIG-004 semantic reconciliation"
+  ]
+}

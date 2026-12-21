@@ -1,0 +1,67 @@
+{
+  "generatedUtc": "2026-12-18T11:39:23.732Z",
+  "gitHead": "9f33988644d0bc6a0a15d9705686eb0a2b15ab66",
+  "scope": "pure synthetic adjacent CO08 operational-resilience controls; no analytics/AI production workload, tenant-scoped AI quota, queue telemetry, DB restore, RLS, or browser behavior certified",
+  "positiveControls": {
+    "repeatSafeReprocessingPrimitives": {
+      "firstWriteExecuted": true,
+      "retryAfterWriteReplayed": true,
+      "noDuplicateFinancialEvent": true,
+      "replayedResultSame": true,
+      "conflictingKeyRejected": true,
+      "retryableFailureRetried": true,
+      "requestedRetryDelayCapped": true,
+      "permanentFailureNotRetried": true,
+      "backoffDelayExact": true,
+      "pass": true
+    },
+    "calculationProvenanceAndMissingData": {
+      "stableHashOrderIndependent": true,
+      "stableHashChangesWithInput": true,
+      "deterministicPolicyValid": true,
+      "canonicalRegressionExact": true,
+      "explanationIncludesCategoryProvenance": true,
+      "missingMetricNotZeroScored": true,
+      "missingCompositeNotZero": true,
+      "missingDataRuleExplicit": true,
+      "pass": true
+    },
+    "analyticsTruthBoundary": {
+      "inverseCorrelationExact": true,
+      "fewerThanFiveRowsUnavailable": true,
+      "zeroVarianceUnavailable": true,
+      "benefitComponentsSeparate": true,
+      "benefitDoesNotMutateInputs": true,
+      "pass": true
+    },
+    "boundedQuotaLikeExportControls": {
+      "contractorOrganizationForbidden": true,
+      "exactCapAllowed": true,
+      "overCapBounded": true,
+      "rateLimitBounded429": true,
+      "negativeRowsFailClosed": true,
+      "pass": true
+    },
+    "resiliencePlanningBoundary": {
+      "observabilityScrubbingPlanned": true,
+      "costCeilingObservabilityPlanned": true,
+      "restoreDrillRequired": true,
+      "auditChainVerificationAfterRestore": true,
+      "backupOrderingHardRequirement": true,
+      "backupLocalBoundaryHonest": true,
+      "pass": true
+    }
+  },
+  "observations": {
+    "interpretationBoundary": "These controls verify adjacent repeat-safe integration, deterministic calculation/hash, missing-data, bounded-export, and restore-planning primitives. They do not implement or certify CO08 AI workload telemetry, tenant-scoped AI quotas, AI cost budgets, queue lag monitoring, or exact restore/RPO/RTO acceptance.",
+    "exactCo08AcceptanceObjectsNotCertifiedHere": [
+      "observable analytics/AI ingestion freshness and failed reconciliation jobs",
+      "queue lag telemetry and tenant-scoped AI quotas",
+      "AI cost budget enforcement and bounded quota-exceeded error",
+      "restore synthetic environment to agreed RPO/RTO with immutable balance/evidence hash comparison",
+      "commercial tenant entitlement/transaction authority boundary",
+      "exact-release security and quality addendum execution"
+    ]
+  },
+  "pass": true
+}

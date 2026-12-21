@@ -1,0 +1,6 @@
+PASS VPK-15-0 launcher recorded APP_ENV=production — {"APP_ENV":"production","allowlistRationale":"APP_ENV only — certification-relevant operational mode, not a credential; no other operator values recorded"}
+PASS VPK-15-1 emitter refuses APP_ENV construction/exec substitution — rc=2 emit-environment-attestation fails closed: exec-time values differ from launcher-constructed values for: APP_ENV — environment substitution between construction
+PASS VPK-15-2 untampered artifact emits rc=0 (non-vacuity) — rc=0 
+PASS VPK-15-3 artifacts published to VPK_ARTIFACT_DIR — /home/ubuntu/transport/vpk-artifacts-v4
+VPK-15: 4 pass, 0 fail
+VPK-15 artifacts retained at /tmp/vpk15-M8U1QY

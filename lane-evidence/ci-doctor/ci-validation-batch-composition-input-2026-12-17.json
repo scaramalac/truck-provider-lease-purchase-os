@@ -1,0 +1,181 @@
+{
+  "artifact": "ci-validation-batch-composition-input/v1",
+  "author": "ci-doctor",
+  "generatedAtUtc": "2026-12-17T12:27:14Z",
+  "canonBase": "3f42ad676cbb856b1228de8eb1a66425184f58ad",
+  "authority": "non-authoritative composition input for CTO/Noe batch manifest; does not authorize landing or modify freeze doctrine",
+  "probe": {
+    "patchOrder": [
+      "migration-list-ci-wiring",
+      "migration-eol-canonical-v2",
+      "gate-c-hash-only-matching",
+      "scan-373-text-correction",
+      "settlement-overlap-test-isolation",
+      "ivc-r9-r11-repair",
+      "v5-oracle-manifest-wiring"
+    ],
+    "applyChain": "pass",
+    "diffCheck": "pass",
+    "typecheck": "pass-exit-0",
+    "focusedVitestCommand": "npx vitest run tests/unit/migration-list-sync.test.ts tests/unit/phase12-traceability.test.ts tests/unit/nonproduction-fixture-db.test.ts tests/unit/integrated-validation-collector.test.ts tests/unit/ancillary-accounting-lifecycle.test.ts tests/unit/correction-action-permission-boundary.test.ts --maxWorkers=1",
+    "focusedVitestResult": "75/81 passed; 3 files passed, 3 files failed only at environment prerequisites in this lane",
+    "environmentFailures": [
+      "DATABASE_URL undefined",
+      "AUTH_SECRET undefined",
+      "MIGRATION_DATABASE_URL undefined"
+    ],
+    "environmentFailureInterpretation": "not evidence of candidate incorrectness; DB-backed replay remains required on an authorized validation host",
+    "postProbeTree": "clean; every patch reverse-applied"
+  },
+  "items": [
+    {
+      "id": "migration-list-ci-wiring",
+      "artifact": "lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch",
+      "sha256": "610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56",
+      "scopeClass": "certification-blocking-validation-wiring",
+      "mechanicalChain": "probed-pass",
+      "reviewState": "one independent PASS (ci-doctor); second independent PASS required",
+      "dependencies": [
+        "migration-eol-canonical-v2 semantic canonicality disposition"
+      ],
+      "notes": [
+        "touches .github/workflows/ci.yml; treat as controlled validation-orchestration surface unless CTO narrows taxonomy",
+        "executes dynamic migration-list generator fail-closed before manifest emission"
+      ]
+    },
+    {
+      "id": "migration-eol-canonical-v2",
+      "artifact": "lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-ci-doctor-v2.patch",
+      "sha256": "2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3",
+      "scopeClass": "certification-blocking-truth-repair",
+      "mechanicalChain": "probed-pass",
+      "reviewState": "implementer validation only; zero independent PASSes on exact v2 bytes",
+      "dependencies": [
+        "DB-backed migration-runner replay with DATABASE_URL/AUTH_SECRET/MIGRATION_DATABASE_URL"
+      ],
+      "notes": [
+        "amends QA v1 with semantic multiline CRLF control plus lone-CR/mixed-ending refusal and cross-surface parity controls",
+        "ci-doctor is implementer and cannot count as reviewer"
+      ]
+    },
+    {
+      "id": "gate-c-hash-only-matching",
+      "artifact": "lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch",
+      "sha256": "2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c",
+      "scopeClass": "certification-blocking-validation-scanner-repair",
+      "mechanicalChain": "probed-pass",
+      "reviewState": "code-health PASS published; one further independent PASS required",
+      "dependencies": [
+        "gate-c-artifact-byte-restore unconditional but unordered"
+      ],
+      "notes": [
+        "eliminates line-drift violation class while preserving genuine missing-registration violations"
+      ]
+    },
+    {
+      "id": "scan-373-text-correction",
+      "artifact": "lane-evidence/ci-doctor/scan-373-text-correction-ci-doctor-v1.patch",
+      "sha256": "e533b5cda229c661b250c10df89a42b78bc4ca41d45808b6595952b558f00ccf",
+      "scopeClass": "small-required-truth-correction",
+      "mechanicalChain": "probed-pass",
+      "reviewState": "implementer validation only; Security/reviewer semantic adjudication plus batch PASS required",
+      "dependencies": [
+        "security semantic adjudication of users-as-control-plane justification"
+      ],
+      "notes": [
+        "one justification line only; scan-365/366 boilerplate class deliberately out of scope"
+      ]
+    },
+    {
+      "id": "settlement-overlap-test-isolation",
+      "artifact": "lane-evidence/noe/settlement-overlap-test-isolation-repair-2026-12-17.patch",
+      "sha256": "f84071c570cac96075bde5274332e39295acb2c564925f226687ff41e75bd679",
+      "scopeClass": "certification-blocking-test-isolation-repair",
+      "mechanicalChain": "probed-pass",
+      "reviewState": "technical review status outside this composition probe; exact heavy-validation relevance requires batch reviewer confirmation",
+      "dependencies": [
+        "DB-backed ancillary/correction test replay"
+      ],
+      "notes": [
+        "mechanically disjoint from scanner/migration items; local DB-backed execution unavailable in ci-doctor lane"
+      ]
+    },
+    {
+      "id": "ivc-r9-r11-repair",
+      "artifact": "lane-evidence/release-tester/ivc-r9-r11-repair-staged.patch",
+      "sha256": "8f1c06d05f5511c39e83a6a6fee503c2ef3f0ac06a40e3a284caa9b0d7833828",
+      "scopeClass": "certification-blocking-collector-repair",
+      "mechanicalChain": "probed-pass",
+      "reviewState": "triple coverage reported in canon (Pluto/Angel/Alva); batch inclusion still required",
+      "dependencies": [
+        "batch-level staged-to-landed byte identity verification"
+      ],
+      "notes": [
+        "touches collector script/lib/test surfaces disjoint from Gate-C and migration patches"
+      ]
+    },
+    {
+      "id": "v5-oracle-manifest-wiring",
+      "artifact": "lane-evidence/qa-engineer/v5-oracle-manifest-product-wiring-2026-12-17.patch",
+      "sha256": "462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb",
+      "scopeClass": "scope-cut-decision-required",
+      "mechanicalChain": "probed-pass",
+      "reviewState": "Gino digest concordance; CTO scope-cut decision required before treating as first-batch item",
+      "dependencies": [
+        "CTO scope cut: certification-critical inclusion vs deferral"
+      ],
+      "notes": [
+        "small fixture-only wiring; including every well-formed hardening item risks batch treadmill"
+      ]
+    },
+    {
+      "id": "gate-c-artifact-byte-restore",
+      "artifact": "docs/evidence/gate-c-final-zero-count-scan.json byte restoration operation (not a patch artifact in this probe)",
+      "sha256": "dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5",
+      "scopeClass": "certification-blocking-immutable-evidence-repair",
+      "mechanicalChain": "not-applicable-byte-restore",
+      "reviewState": "CTO ordered; batch execution required",
+      "dependencies": [
+        "verify exact post-landing content sha256; do not regenerate artifact after scanner migration"
+      ],
+      "notes": [
+        "current committed bytes hash b94bd79d2db25ed3bcb6fdd5ecf3aa1f0061c843ff3e7fc8f93b74fb49cf3d3c",
+        "restore precedent blobs at ba2726a9 and 9d7c0390 hash to required target"
+      ]
+    }
+  ],
+  "excludedOrDeferred": [
+    {
+      "id": "product-evidence-boundary-scanner-v16",
+      "artifact": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v16-2026-12-17.patch",
+      "sha256": "95940e832517b2b8d35a9e3d574859ce7259a8a0db2995ef6f7bc4841124be2f",
+      "reason": "FAILed by Pluto on semantic containment boundary; iterate to narrow v17 before batch eligibility"
+    },
+    {
+      "id": "matrix-gmr3-v1",
+      "artifact": "lane-evidence/code-health/matrix-gmr3-v1.patch",
+      "sha256": "dc7ce8ff2de2101a8566cb641ee4d8cdd7d2e6ec71d6c2cec2769e24917e587a",
+      "reason": "FAILed by ci-doctor as GM-R closure due dynamic eval aliases/computed forms, mutation aliases, and scope correctness; either narrow v2 or defer as partial hardening"
+    }
+  ],
+  "recommendedOrdering": [
+    "gate-c-artifact-byte-restore",
+    "ivc-r9-r11-repair",
+    "settlement-overlap-test-isolation",
+    "migration-eol-canonical-v2",
+    "migration-list-ci-wiring",
+    "gate-c-hash-only-matching",
+    "scan-373-text-correction",
+    "v5-oracle-manifest-wiring only if CTO scope-cut includes it"
+  ],
+  "requiredBatchValidation": [
+    "git diff --check",
+    "npm run typecheck",
+    "npm run validate:migration-list",
+    "Gate-C scan-core using explicit scratch output path, never overwriting docs/evidence/gate-c-final-zero-count-scan.json",
+    "positive-control suites for scanner/collector/machinery",
+    "DB-backed migration-runner, ancillary, correction-boundary, and nonproduction-fixture tests on authorized validation host",
+    "post-staging exact byte identity check for every patch artifact and artifact sha256 dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5"
+  ],
+  "scopeCutWarning": "This probe proves mechanical compatibility, not batch scope. CTO/Noe still must distinguish certification blockers from deferrable hardening; mechanical composability must not become automatic inclusion."
+}

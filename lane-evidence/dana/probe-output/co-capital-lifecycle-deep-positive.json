@@ -1,0 +1,58 @@
+{
+  "generatedUtc": "2026-12-18T07:38:36.210Z",
+  "gitHead": "0dbb44c48fac6f168b6ed08d649ad32e17142f62",
+  "scope": "pure local CO03/CO07 deep primitives; no database/runtime behavior certified",
+  "positiveControls": {
+    "canonicalOwnershipVector": {
+      "originalPrincipalCents": 8000000,
+      "repaidPrincipalCents": 4800000,
+      "outstandingPrincipalCents": 3200000,
+      "computedWeeksAt800Principal": 40,
+      "sixtyPaymentsExact": true,
+      "outstandingIs32k": true,
+      "fortyWeeksExact": true,
+      "paymentSplitPrincipalOnly": true,
+      "finalFortyScheduleRowsExact": true,
+      "allocationTotalsExact": true,
+      "nonVestedEquityBoundaryDisclosed": true,
+      "pass": true
+    },
+    "canonicalAcquisitionCostVector": {
+      "componentsExact": true,
+      "acquisitionReconditioningTotal64k": true,
+      "fairMarketEstimate80k": true,
+      "derivedPotentialSpread16k": true,
+      "saleMarginNotRecurringRevenueBoundary": true,
+      "valuationControlPresent": true,
+      "pass": true
+    },
+    "financingPrincipalSeparation": {
+      "zeroInterestChargesExact": true,
+      "finalPrincipalZero": true,
+      "principalNotProfitBoundary": true,
+      "unapprovedProductionTermsBoundary": true,
+      "pass": true
+    },
+    "performanceFairnessAdjacentControls": {
+      "exposureNormalized": true,
+      "missingMetricWithheld": true,
+      "disputedMetricWithheld": true,
+      "sparseCompositeInsufficient": true,
+      "missingNotPerfectBoundary": true,
+      "adverseActionBoundary": true,
+      "criticalCeilingStillVisible": true,
+      "pass": true
+    },
+    "adjacentScenarioRegistryBoundary": {
+      "validScenarioAccepted": true,
+      "unsupportedUnknownInputFailsClosed": true,
+      "pass": true
+    }
+  },
+  "observations": {
+    "estimatedResaleSpreadFirstClassFieldPresent": false,
+    "genericAnnualProjectCashFlowInputRejectedAsUnsupported": true,
+    "note": "The rejection of an unsupported project_cash_flows input is fail-closed schema behavior, not positive evidence of the required generic project NPV/IRR/payback implementation."
+  },
+  "pass": true
+}

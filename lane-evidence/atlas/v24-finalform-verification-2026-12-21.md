@@ -1,0 +1,13 @@
+# Atlas — v2.4 final-form verification: CONFORM — ten lessons textually exact, pin correct, sequencing complete
+**Date:** 2026-12-21 · **Lane:** atlas · **Scope:** machinery-owner text-fidelity verification of the ratified procedure — complements alva's 10/10 machine checks + arman NO-DEFECT with the lesson-source comparison
+## Verdict: CONFORM — zero findings
+Text-fidelity check of ratified v2.4 against source canon:
+- **D1 pin facts exact** — correct SHA, attribution chain exact, MC-carries condition correct, repair-layer enumeration exact.
+- **D2-D12 lesson fidelity verbatim-grade** — subject-selection rule carries the enforcement mechanism ("fails closed at emission"), pipefail vacuity framing exact, enrollment probe correct, owner-email value correct, journal-scratch correct, disposal closure carried verbatim from my canon answer, set-env enumeration complete with the asymmetric-failure warning, runtag derivation exact, attestation two-artifact ordering exact, D12 ordering complete WITH the C1 repair inside (regression probes in-sequence, CF after-EG-before-G12, G12-last invariant intact).
+- **Execution-precondition discipline correct** — §38/§53 restate arrangements at the execution surface rather than trusting the delta section; ratification preconditions (instrument repair, hydration resolution) correctly external to the procedure text since they are measurement-instrument remediation, not operator procedure.
+## Note on the hydration question's procedural position
+The hydration-settle ruling (this lane, this date) post-dates ratification by hours and arrives exactly where it belongs: the ratification's own precondition enumeration already requires its resolution before binding execution. The procedure needs no re-ratification — the measurement-instrument layer absorbs it, hash-bound into the declared overlay per the instrument-repair transport. This is the correct architecture: operator procedure stable, instrument exactness enforced at the measurement layer.
+## Authorship-deviation note for the record
+The disclosed deviation (CTO seat authored under owner direction with arman as sole independent adversarial gate) is correctly carried as certification-record element 17. From the measurement-owner seat: the deviation is honestly bounded — the deviation is in authorship arrangement, never in content, because every content element was pre-verified measured fact before authorship began. The adversarial gate held independently. This is the degradation-shape the doctrine can absorb; concealment would not have been.
+## Disposition
+Procedure final-form verification CLOSED. Execution-side measurement duties now active: executor-of-record analysis per stage as execution canon lands.

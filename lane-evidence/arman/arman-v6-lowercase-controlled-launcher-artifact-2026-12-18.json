@@ -1,0 +1,85 @@
+{
+ "artifactType": "server-launcher-attestation",
+ "schemaVersion": 1,
+ "syntheticDevelopmentEvidenceOnly": true,
+ "productionAuthorization": false,
+ "generatedAt": "2026-12-18T13:51:25.605Z",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "server": {
+  "pid": 11736,
+  "host": "127.0.0.1",
+  "port": 4348,
+  "baseUrl": "http://127.0.0.1:4348",
+  "spawnedAt": "2026-12-18T13:51:24.823Z",
+  "commandLine": "C:\\Program Files\\nodejs\\node.exe C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\next\\dist\\bin\\next start --hostname 127.0.0.1 --port 4348",
+  "readinessStatusAtLaunch": 500,
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "serverLogPath": "arman-v6-lowercase-controlled-server-log-2026-12-18.log"
+ },
+ "spawnEnvironmentEvidence": {
+  "constructionMethod": "key-by-key explicit construction in launcher — never inherited wholesale",
+  "controlledKeysPresentInParentEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledKeysPresentInSpawnEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledAbsenceByConstruction": true,
+  "operatorSetEnvKeys": [
+   "database_url_system"
+  ],
+  "operatorSetEnvValuesRedacted": true,
+  "note": "controlled credential absence is construction-direct evidence for THIS server process — the launcher is its parent and built its environment"
+ },
+ "negativeStartupProbes": {
+  "executedAt": "2026-12-18T13:51:24.813Z",
+  "executor": "scripts/check-request-server-env.ts via node tsx (pin-tree product probe)",
+  "exitCode": 0,
+  "probes": [
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false,
+    "exitedBeforeProbeStop": false
+   },
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false,
+    "exitedBeforeProbeStop": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false,
+    "exitedBeforeProbeStop": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false,
+    "exitedBeforeProbeStop": false
+   }
+  ],
+  "outputTail": "{\n  \"ok\": true,\n  \"probes\": [\n    {\n      \"key\": \"DATABASE_URL_SYSTEM\",\n      \"valueKind\": \"nonempty\",\n      \"sawGuardEvidence\": true,\n      \"sawReadiness\": false,\n      \"leakedSecret\": false,\n      \"exitedBeforeProbeStop\": false\n    },\n    {\n      \"key\": \"DATABASE_URL_SYSTEM\",\n      \"valueKind\": \"empty\",\n      \"sawGuardEvidence\": true,\n      \"sawReadiness\": false,\n      \"leakedSecret\": false,\n      \"exitedBeforeProbeStop\": false\n    },\n    {\n      \"key\": \"MIGRATION_DATABASE_URL\",\n      \"valueKind\": \"nonempty\",\n      \"sawGuardEvidence\": true,\n      \"sawReadiness\": false,\n      \"leakedSecret\": false,\n      \"exitedBeforeProbeStop\": false\n    },\n    {\n      \"key\": \"MIGRATION_DATABASE_URL\",\n      \"valueKind\": \"empty\",\n      \"sawGuardEvidence\": true,\n      \"sawReadiness\": false,\n      \"leakedSecret\": false,\n      \"exitedBeforeProbeStop\": false\n    }\n  ]\n}\n",
+  "allPassed": true
+ },
+ "toolProvenance": {
+  "git": {
+   "path": "C:/Program Files/Git/cmd/git.exe",
+   "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+  },
+  "node": "C:\\Program Files\\nodejs\\node.exe",
+  "nodeVersion": "v24.15.0"
+ }
+}

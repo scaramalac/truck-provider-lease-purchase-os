@@ -1,0 +1,16 @@
+# Compliance signature-envelope review currentness evidence
+reviewed_head: 7835cdfaae3b792c1a56b007c5e0ac3ab5e2624b
+
+## command 1: contract-generation controlled scope diff from remediation-spec baseline
+git diff --name-status 6d23280f225b8438ed6e386be75b93fcd85ecf16..7835cdfaae3b792c1a56b007c5e0ac3ab5e2624b -- lib/contracts lib/actions/legal-workflow.ts 'app/(authenticated)/lease-agreements' legal-package lib/legal-workflow lib/finance/equipment-group.ts lib/actions/lifecycle.ts
+# end command 1 output; no path lines means no controlled contract-generation scope changes
+
+## command 2: controlled legal-package diff from Illinois/V5 baseline
+git diff --name-status dff7e6a8d86a0cbadf34e51e8a36033f222a3533..7835cdfaae3b792c1a56b007c5e0ac3ab5e2624b -- legal-package scripts/generate-legal-package-documents.ts scripts/validate-legal-package.ts lib/legal-package.ts tests/unit/legal-parity.test.ts
+# end command 2 output; no path lines means no controlled legal/generation scope changes
+
+## command 3: reviewed signature-envelope machinery presence
+git ls-tree -r --name-only 7835cdfaae3b792c1a56b007c5e0ac3ab5e2624b db/migrations tests/unit/legal-lifecycle-operations.test.ts | grep -E "0136_legal_audit_export_event_index|0155_signature_envelope_document_immutability|legal-lifecycle-operations"
+db/migrations/0136_legal_audit_export_event_index.sql
+db/migrations/0155_signature_envelope_document_immutability.sql
+tests/unit/legal-lifecycle-operations.test.ts

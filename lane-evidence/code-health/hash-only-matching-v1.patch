@@ -1,0 +1,217 @@
+diff --git a/scripts/gate-c-evidence-scan.ts b/scripts/gate-c-evidence-scan.ts
+index 29b295ed..dd9ddac3 100644
+--- a/scripts/gate-c-evidence-scan.ts
++++ b/scripts/gate-c-evidence-scan.ts
+@@ -1200,13 +1200,58 @@ function sameStringSet(left: readonly string[], right: readonly string[]) {
+   return JSON.stringify([...left].sort()) === JSON.stringify([...right].sort());
+ }
+ 
+-function registryEntryMatchesRow(entry: GateCRegistryEntry, row: QueryScanRow) {
+-  return entry.file === row.file
+-    && entry.line === row.line
+-    && entry.sqlSha256 === row.sqlSha256
+-    && entry.wrapper === row.effectiveWrapper
+-    && entry.operation === row.statementType
+-    && sameStringSet(entry.targetTables, row.targetTables);
++function semanticRowKey(file: string, sqlSha256: string, wrapper: string, operation: string, targetTables: readonly string[]) {
++  return `${file}|${sqlSha256}|${wrapper}|${operation}|${JSON.stringify([...targetTables].sort())}`;
++}
++
++function entrySemanticKey(entry: GateCRegistryEntry) {
++  return semanticRowKey(entry.file, entry.sqlSha256, entry.wrapper, entry.operation, entry.targetTables);
++}
++
++function rowSemanticKey(row: QueryScanRow) {
++  return semanticRowKey(row.file, row.sqlSha256, row.effectiveWrapper, row.statementType, row.targetTables);
++}
++
++/**
++ * Hash-only occurrence pairing (CTO re-pin-and-freeze ruling 2026-12-17 item 2).
++ * Registry entries and scanned rows are grouped by their full semantic identity
++ * (file+sqlSha256+wrapper+operation+targetTables) and paired in occurrence order
++ * within each group: entry occurrence i pairs with row occurrence i. Positional
++ * line drift never breaks a pair; semantic drift (hash/wrapper/operation/table
++ * change, duplicate added or removed) always does. Excess rows are unregistered,
++ * excess entries are stale — cardinality is exact in both directions.
++ */
++function pairRowsWithRegistry(rows: QueryScanRow[], entries: GateCRegistryEntry[]) {
++  const rowGroups = new Map<string, number[]>();
++  rows.forEach((row, index) => {
++    const key = rowSemanticKey(row);
++    const group = rowGroups.get(key) ?? [];
++    group.push(index);
++    rowGroups.set(key, group);
++  });
++  for (const group of rowGroups.values()) {
++    group.sort((a, b) => rows[a]!.line - rows[b]!.line || a - b);
++  }
++  const entryOrder = entries.map((_, index) => index).sort((a, b) => entries[a]!.line - entries[b]!.line || a - b);
++  const entryGroups = new Map<string, number[]>();
++  for (const index of entryOrder) {
++    const key = entrySemanticKey(entries[index]!);
++    const group = entryGroups.get(key) ?? [];
++    group.push(index);
++    entryGroups.set(key, group);
++  }
++  const entryToRow = new Map<number, number>();
++  const rowToEntry = new Map<number, number>();
++  for (const [key, entryGroup] of entryGroups) {
++    const rowGroup = rowGroups.get(key) ?? [];
++    entryGroup.forEach((entryIndex, occurrence) => {
++      const rowIndex = rowGroup[occurrence];
++      if (rowIndex === undefined) return;
++      entryToRow.set(entryIndex, rowIndex);
++      rowToEntry.set(rowIndex, entryIndex);
++    });
++  }
++  return { entryToRow, rowToEntry };
+ }
+ 
+ 
+@@ -1422,28 +1467,44 @@ export function evaluateMigrationFixtureCallbacks(analyses: FileAnalysis[], rows
+   };
+ 
+   const violations: GateCScanViolation[] = [];
++  const callbackEntries = registry.filter((entry) => entry.presence === 'required' && entry.operation === 'fixture-callback' && entry.wrapper === 'migrationFixtureDb' && entry.targetTables.length === 0);
++  const allCallbacks = analyses.flatMap((analysis) => analysis.fixtureCallbacks);
++  const callbackGroups = new Map<string, MigrationFixtureCallbackScan[]>();
++  for (const callback of allCallbacks) {
++    const key = `${callback.file}|${callback.callbackSha256}`;
++    const group = callbackGroups.get(key) ?? [];
++    group.push(callback);
++    callbackGroups.set(key, group);
++  }
++  for (const group of callbackGroups.values()) {
++    group.sort((a, b) => a.line - b.line);
++  }
++  const entryGroups = new Map<string, GateCRegistryEntry[]>();
++  for (const entry of [...callbackEntries].sort((a, b) => a.line - b.line)) {
++    const key = `${entry.file}|${entry.sqlSha256}`;
++    const group = entryGroups.get(key) ?? [];
++    group.push(entry);
++    entryGroups.set(key, group);
++  }
++  const exemptionForCallback = (callback: MigrationFixtureCallbackScan) => {
++    const key = `${callback.file}|${callback.callbackSha256}`;
++    const group = callbackGroups.get(key) ?? [];
++    const occurrence = group.indexOf(callback);
++    return entryGroups.get(key)?.[occurrence];
++  };
++  const matchedEntryIds = new Set<string>();
+   for (const analysis of analyses) {
+     for (const callback of analysis.fixtureCallbacks) {
+       const direct = callback.mentionsTargetTables || rows.some((row) => row.file === callback.file && row.position >= callback.start && row.position <= callback.end && row.targetTables.length > 0);
+       const indirect = callback.calledFunctions.some((name) => functionContainsTarget(resolveCalleeKey(analysis, name)));
+       if (direct || indirect) continue;
+-      const exemption = registry.find((entry) => entry.presence === 'required'
+-        && entry.operation === 'fixture-callback'
+-        && entry.file === callback.file
+-        && entry.line === callback.line
+-        && entry.sqlSha256 === callback.callbackSha256
+-        && entry.wrapper === 'migrationFixtureDb');
++      const exemption = exemptionForCallback(callback);
+       if (!exemption) violations.push(fixtureCallbackViolation(callback));
++      else matchedEntryIds.add(exemption.id);
+     }
+   }
+-  for (const entry of registry) {
+-    if (entry.presence !== 'required' || entry.operation !== 'fixture-callback') continue;
+-    const matched = analyses.some((analysis) => analysis.fixtureCallbacks.some((callback) => callback.file === entry.file
+-      && callback.line === entry.line
+-      && callback.callbackSha256 === entry.sqlSha256
+-      && entry.wrapper === 'migrationFixtureDb'
+-      && entry.targetTables.length === 0));
+-    if (!matched) {
++  for (const entry of callbackEntries) {
++    if (!matchedEntryIds.has(entry.id)) {
+       violations.push({
+         kind: 'stale_or_unmatched_exemption',
+         file: entry.file,
+@@ -1452,7 +1513,7 @@ export function evaluateMigrationFixtureCallbacks(analyses: FileAnalysis[], rows
+         lane: 'migrationFixtureDb',
+         targetTables: [],
+         operation: 'fixture-callback',
+-        reason: `registered fixture-callback exemption ${entry.id} no longer exactly matches file+line+callback hash+wrapper+operation`,
++        reason: `registered fixture-callback exemption ${entry.id} no longer matches file+callback hash occurrence pairing; semantic drift or removed/duplicated callback requires renewed adjudication`,
+         registryId: entry.id
+       });
+     }
+@@ -1465,7 +1526,15 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
+   const matchedRegistryIds = new Set<string>();
+   const requiredRegistry = registry.filter((entry) => entry.presence === 'required' && entry.operation !== 'fixture-callback');
+ 
+-  const matchFor = (row: QueryScanRow) => requiredRegistry.find((entry) => registryEntryMatchesRow(entry, row));
++  const pairing = pairRowsWithRegistry(rows, requiredRegistry);
++  const rowIndexes = new Map<QueryScanRow, number>();
++  rows.forEach((row, index) => rowIndexes.set(row, index));
++  const matchFor = (row: QueryScanRow) => {
++    const rowIndex = rowIndexes.get(row);
++    if (rowIndex === undefined) return undefined;
++    const entryIndex = pairing.rowToEntry.get(rowIndex);
++    return entryIndex === undefined ? undefined : requiredRegistry[entryIndex];
++  };
+ 
+   for (const row of rows) {
+     const match = matchFor(row);
+@@ -1527,8 +1596,7 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
+ 
+   const matchedRows = new Set<number>();
+   requiredRegistry.forEach((entry, index) => {
+-    const matched = rows.some((row) => registryEntryMatchesRow(entry, row));
+-    if (matched) matchedRows.add(index);
++    if (pairing.entryToRow.has(index)) matchedRows.add(index);
+   });
+   const unmatchedRequiredRegistryIds = requiredRegistry.filter((_, index) => !matchedRows.has(index)).map((entry) => entry.id);
+   for (const entry of requiredRegistry.filter((_, index) => !matchedRows.has(index))) {
+@@ -1540,7 +1608,7 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
+       lane: entry.wrapper,
+       targetTables: entry.targetTables,
+       operation: entry.operation,
+-      reason: `registered exemption ${entry.id} no longer exactly matches file+line+SQL hash+wrapper+table+operation`,
++      reason: `registered exemption ${entry.id} no longer matches file+SQL hash+wrapper+table+operation occurrence pairing; semantic drift or removed/duplicated evidence requires renewed adjudication`,
+       registryId: entry.id
+     });
+   }
+diff --git a/scripts/gate-c-positive-controls.ts b/scripts/gate-c-positive-controls.ts
+index 84c6a1e0..4dfbc25f 100644
+--- a/scripts/gate-c-positive-controls.ts
++++ b/scripts/gate-c-positive-controls.ts
+@@ -460,6 +460,18 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
+     const forgedEvaluation = evaluateGateCScan(evaluation.rows, [forgedOracleDml]);
+     forgedScanStillFires = forgedEvaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-dml-delete.ts' && violation.kind === 'unregistered_conformance_oracle_access');
+   }
++  const driftedLineRegistration: GateCRegistryEntry = { ...arrangementRegistration, id: 'drifted-line-registration', line: arrangementRegistration.line + 400 };
++  const driftedEvaluation = evaluateGateCScan(evaluation.rows, [driftedLineRegistration]);
++  const arrangementViolationsUnderDrift = driftedEvaluation.violations.filter((violation) => violation.file === arrangementRegistration.file && (violation.kind === 'unregistered_migration_fixture_access' || violation.kind === 'stale_or_unmatched_exemption'));
++  const arrangementRowForCardinality = evaluation.rows.find((row) => row.file === arrangementRegistration.file && row.sqlSha256 === arrangementRegistration.sqlSha256);
++  const cardinalityEvaluation = arrangementRowForCardinality
++    ? evaluateGateCScan([arrangementRowForCardinality, { ...arrangementRowForCardinality, line: arrangementRowForCardinality.line + 10 }], [arrangementRegistration])
++    : null;
++  const cardinalityUnregisteredCount = cardinalityEvaluation
++    ? cardinalityEvaluation.violations.filter((violation) => violation.file === arrangementRegistration.file && violation.kind === 'unregistered_migration_fixture_access').length
++    : 0;
++  const cardinalityStaleCount = cardinalityEvaluation?.counts.stale_or_unmatched_exemption_count ?? 0;
++
+   const directDmlTables = new Set(evaluation.rows.filter((row) => row.file.startsWith('tests/generated/direct-') && ['insert','update','delete'].includes(row.statementType)).flatMap((row) => row.targetTables));
+   const directSelectTables = new Set(evaluation.rows.filter((row) => row.file.startsWith('tests/generated/direct-select-') && row.statementType === 'select').flatMap((row) => row.targetTables));
+   const controls = [
+@@ -845,5 +857,19 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
+       detail: 'unregistered arrangement insert must fire fixture access but not sensitive output'
+     }
+   ];
++  controls.push(
++    {
++      id: 'hash-only-line-drift-tolerance',
++      description: 'registration with positionally drifted line but identical semantic identity still matches (CTO hash-only migration)',
++      detected: arrangementViolationsUnderDrift.length === 0 && driftedEvaluation.matchedRegistryIds.includes('drifted-line-registration'),
++      detail: `${arrangementViolationsUnderDrift.length} arrangement violation(s) under +400 line drift; matched=${driftedEvaluation.matchedRegistryIds.includes('drifted-line-registration')}`
++    },
++    {
++      id: 'hash-only-cardinality-fail-closed',
++      description: 'duplicating a registered row exactly once leaves the excess occurrence unregistered with zero stale entries',
++      detected: cardinalityUnregisteredCount === 1 && cardinalityStaleCount === 0,
++      detail: `${cardinalityUnregisteredCount} unregistered excess occurrence(s), ${cardinalityStaleCount} stale entr(ies)`
++    }
++  );
+   return { controls, passed: controls.every((control) => control.detected), evaluation, staleEvaluation: stale };
+ }

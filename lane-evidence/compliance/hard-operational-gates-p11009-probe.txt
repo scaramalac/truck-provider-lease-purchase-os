@@ -1,0 +1,39 @@
+PASS gate surface enforce_contract_execution_gate
+PASS gate surface enforce_contractor_activation_gate
+PASS gate surface enforce_equipment_assignment_legal_gate
+PASS gate surface enforce_settlement_posting_gate
+PASS gate surface enforce_settlement_line_legal_gate
+PASS gate surface enforce_ancillary_charge_activation
+PASS gate surface enforce_title_transfer_gate
+PASS state conjunct
+PASS validated conjunct
+PASS method/cert conjunct
+PASS delivered conjunct
+PASS production execution_blocked conjunct
+PASS production nonbinding conjunct
+PASS synthetic gate setting
+PASS gate enforcement logic
+PASS negative amounts only
+PASS enumerated deduction type tractor_payment
+PASS enumerated deduction type trailer_rental
+PASS enumerated deduction type maintenance_reserve_contribution
+PASS enumerated deduction type tire_reserve_contribution
+PASS enumerated deduction type escrow_contribution
+PASS enumerated deduction type ancillary_service_charge
+PASS ancillary optional-service election stage
+PASS ancillary blocking exception text
+PASS 0116 composes control layers
+PASS 0116 unintentional replacement disclosure
+PASS exactly 2 gate tests
+PASS blocking+nonwaivable test present
+PASS synthetic boundary test present
+PASS no direct gate-function negative tests elsewhere
+PASS impl cell verbatim-equal
+PASS evidence cell verbatim-equal
+PASS status cell verbatim-equal
+PASS classification actually Implemented but not independently verified
+PASS col6 single file deduplicated
+PASS artifact claims 16 rows remain
+PASS residual enumeration exact
+PASS CL-DOC-R1 defect recurs: artifact falsely claims Partially implemented
+38/38 PASS

@@ -1,0 +1,70 @@
+{
+ "artifactType": "server-launcher-attestation",
+ "schemaVersion": 1,
+ "syntheticDevelopmentEvidenceOnly": true,
+ "productionAuthorization": false,
+ "generatedAt": "2026-12-18T13:07:18.900Z",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "server": {
+  "pid": 27560,
+  "host": "127.0.0.1",
+  "port": 4338,
+  "baseUrl": "http://127.0.0.1:4338",
+  "spawnedAt": "2026-12-18T13:07:04.223Z",
+  "commandLine": "C:\\Program Files\\nodejs\\node.exe C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\next\\dist\\bin\\next start --hostname 127.0.0.1 --port 4338",
+  "readinessStatusAtLaunch": 200,
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "serverLogPath": "arman-v5-test-next-server-log-2026-12-18.log"
+ },
+ "spawnEnvironmentEvidence": {
+  "constructionMethod": "forged for adversarial validation",
+  "controlledKeysPresentInParentEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledKeysPresentInSpawnEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledAbsenceByConstruction": true,
+  "operatorSetEnvKeys": [],
+  "operatorSetEnvValuesRedacted": true
+ },
+ "negativeStartupProbes": {
+  "executedAt": "2026-12-18T13:06:34.223Z",
+  "executor": "forged adversarial matrix",
+  "exitCode": 0,
+  "probes": [
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   }
+  ],
+  "outputTail": "forged but schema-valid matrix",
+  "allPassed": true
+ }
+}

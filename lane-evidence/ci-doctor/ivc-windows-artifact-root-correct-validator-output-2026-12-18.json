@@ -1,0 +1,777 @@
+{
+  "schema": "integrated-validation-evaluation/v1",
+  "verdict": "fail",
+  "probeSummary": {
+    "requiredCount": 32,
+    "presentCount": 32,
+    "passedCount": 2,
+    "failedCount": 1,
+    "lawfullyWaivedCount": 0,
+    "missingProbeIds": [],
+    "unknownProbeIds": []
+  },
+  "findings": [
+    {
+      "checkId": "IV-KNOWNDEFECTS",
+      "severity": "fail",
+      "message": "known certification-machinery defect RT-G24V-01 lacks an explicit machine-readable disposition",
+      "context": {
+        "defectId": "RT-G24V-01",
+        "detail": "G14 cross-reference control dead in production CLI path (no canon applicability injection) — release-tester differential proof P1a/P1b"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe migration-chain-integrity execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "migration-chain-integrity"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe migration-chain-integrity positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "migration-chain-integrity",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe migration-chain-integrity negativeControl is not an object",
+      "context": {
+        "probeId": "migration-chain-integrity",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe migration-upgrade-path-replay execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "migration-upgrade-path-replay"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe migration-upgrade-path-replay positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "migration-upgrade-path-replay",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe migration-upgrade-path-replay negativeControl is not an object",
+      "context": {
+        "probeId": "migration-upgrade-path-replay",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe database-object-live-catalog execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "database-object-live-catalog"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe database-object-live-catalog positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "database-object-live-catalog",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe database-object-live-catalog negativeControl is not an object",
+      "context": {
+        "probeId": "database-object-live-catalog",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe seed-readiness-premutation execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "seed-readiness-premutation"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe seed-readiness-premutation positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "seed-readiness-premutation",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe settlement-double-entry-integrity execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "settlement-double-entry-integrity"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe settlement-double-entry-integrity positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "settlement-double-entry-integrity",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe settlement-double-entry-integrity negativeControl is not an object",
+      "context": {
+        "probeId": "settlement-double-entry-integrity",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe settlement-protected-floor-recoupment execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "settlement-protected-floor-recoupment"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe settlement-protected-floor-recoupment positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "settlement-protected-floor-recoupment",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe settlement-protected-floor-recoupment negativeControl is not an object",
+      "context": {
+        "probeId": "settlement-protected-floor-recoupment",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe settlement-reversal-lineage execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "settlement-reversal-lineage"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe settlement-reversal-lineage positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "settlement-reversal-lineage",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe settlement-reversal-lineage negativeControl is not an object",
+      "context": {
+        "probeId": "settlement-reversal-lineage",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe escrow-reserve-integrity execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "escrow-reserve-integrity"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe escrow-reserve-integrity positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "escrow-reserve-integrity",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe escrow-reserve-integrity negativeControl is not an object",
+      "context": {
+        "probeId": "escrow-reserve-integrity",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe ancillary-consent-activation-integrity execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "ancillary-consent-activation-integrity"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe ancillary-consent-activation-integrity positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "ancillary-consent-activation-integrity",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe ancillary-consent-activation-integrity negativeControl is not an object",
+      "context": {
+        "probeId": "ancillary-consent-activation-integrity",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe rls-cross-tenant-isolation execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "rls-cross-tenant-isolation"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe rls-cross-tenant-isolation positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "rls-cross-tenant-isolation",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe rls-cross-tenant-isolation negativeControl is not an object",
+      "context": {
+        "probeId": "rls-cross-tenant-isolation",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe auth-control-plane-forced-rls execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "auth-control-plane-forced-rls"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe auth-control-plane-forced-rls positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "auth-control-plane-forced-rls",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe auth-control-plane-forced-rls negativeControl is not an object",
+      "context": {
+        "probeId": "auth-control-plane-forced-rls",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe signature-webhook-intake-isolation execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "signature-webhook-intake-isolation"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe signature-webhook-intake-isolation positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "signature-webhook-intake-isolation",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe signature-webhook-intake-isolation negativeControl is not an object",
+      "context": {
+        "probeId": "signature-webhook-intake-isolation",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe signature-execution-boundary execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "signature-execution-boundary"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe signature-execution-boundary positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "signature-execution-boundary",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe signature-execution-boundary negativeControl is not an object",
+      "context": {
+        "probeId": "signature-execution-boundary",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe integration-merge-composition-reconciliation execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "integration-merge-composition-reconciliation"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe integration-merge-composition-reconciliation positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "integration-merge-composition-reconciliation",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe migration-dynamic-manifest-governance execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "migration-dynamic-manifest-governance"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe migration-dynamic-manifest-governance positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "migration-dynamic-manifest-governance",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe migration-dynamic-manifest-governance negativeControl is not an object",
+      "context": {
+        "probeId": "migration-dynamic-manifest-governance",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe migration-renumber-preservation execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "migration-renumber-preservation"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe migration-renumber-preservation positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "migration-renumber-preservation",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe migration-renumber-preservation negativeControl is not an object",
+      "context": {
+        "probeId": "migration-renumber-preservation",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe migration-immutability-hash-lineage execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "migration-immutability-hash-lineage"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe migration-immutability-hash-lineage positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "migration-immutability-hash-lineage",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe migration-immutability-hash-lineage negativeControl is not an object",
+      "context": {
+        "probeId": "migration-immutability-hash-lineage",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe identity-token-invitation-integrity execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "identity-token-invitation-integrity"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe identity-token-invitation-integrity positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "identity-token-invitation-integrity",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe identity-token-invitation-integrity negativeControl is not an object",
+      "context": {
+        "probeId": "identity-token-invitation-integrity",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe purchase-payment-idempotency-integrity execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "purchase-payment-idempotency-integrity"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe purchase-payment-idempotency-integrity positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "purchase-payment-idempotency-integrity",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe purchase-payment-idempotency-integrity negativeControl is not an object",
+      "context": {
+        "probeId": "purchase-payment-idempotency-integrity",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe document-upload-tenant-idempotency execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "document-upload-tenant-idempotency"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe document-upload-tenant-idempotency positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "document-upload-tenant-idempotency",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe document-upload-tenant-idempotency negativeControl is not an object",
+      "context": {
+        "probeId": "document-upload-tenant-idempotency",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe evidence-approval-primitives-integrity execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "evidence-approval-primitives-integrity"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe evidence-approval-primitives-integrity positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "evidence-approval-primitives-integrity",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe evidence-approval-primitives-integrity negativeControl is not an object",
+      "context": {
+        "probeId": "evidence-approval-primitives-integrity",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe signature-envelope-concurrency-immutability execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "signature-envelope-concurrency-immutability"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe signature-envelope-concurrency-immutability positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "signature-envelope-concurrency-immutability",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe signature-envelope-concurrency-immutability negativeControl is not an object",
+      "context": {
+        "probeId": "signature-envelope-concurrency-immutability",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe output-download-export-security execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "output-download-export-security"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe output-download-export-security positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "output-download-export-security",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe output-download-export-security negativeControl is not an object",
+      "context": {
+        "probeId": "output-download-export-security",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe contract-legal-generation-immutability execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "contract-legal-generation-immutability"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe contract-legal-generation-immutability positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "contract-legal-generation-immutability",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe contract-legal-generation-immutability negativeControl is not an object",
+      "context": {
+        "probeId": "contract-legal-generation-immutability",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe ancillary-verification-reconciliation-independence execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "ancillary-verification-reconciliation-independence"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe ancillary-verification-reconciliation-independence positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "ancillary-verification-reconciliation-independence",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe ancillary-verification-reconciliation-independence negativeControl is not an object",
+      "context": {
+        "probeId": "ancillary-verification-reconciliation-independence",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe ancillary-financial-correction-ledger-integrity execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "ancillary-financial-correction-ledger-integrity"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe ancillary-financial-correction-ledger-integrity positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "ancillary-financial-correction-ledger-integrity",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe ancillary-financial-correction-ledger-integrity negativeControl is not an object",
+      "context": {
+        "probeId": "ancillary-financial-correction-ledger-integrity",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe runtime-privilege-control-plane execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "runtime-privilege-control-plane"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe runtime-privilege-control-plane positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "runtime-privilege-control-plane",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe runtime-privilege-control-plane negativeControl is not an object",
+      "context": {
+        "probeId": "runtime-privilege-control-plane",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe launch-gate-admin-lifecycle-integrity execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "launch-gate-admin-lifecycle-integrity"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe launch-gate-admin-lifecycle-integrity positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "launch-gate-admin-lifecycle-integrity",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe launch-gate-admin-lifecycle-integrity negativeControl is not an object",
+      "context": {
+        "probeId": "launch-gate-admin-lifecycle-integrity",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-COMPLETENESS",
+      "severity": "fail",
+      "message": "probe settlement-reconciliation-exception-disposition execution inconclusive — unexecuted/timeout evidence is non-evidence",
+      "context": {
+        "probeId": "settlement-reconciliation-exception-disposition"
+      }
+    },
+    {
+      "checkId": "IV-CONTROLS",
+      "severity": "fail",
+      "message": "probe settlement-reconciliation-exception-disposition positive control failed — reachability unproven and probe outcome is non-evidence",
+      "context": {
+        "probeId": "settlement-reconciliation-exception-disposition",
+        "probeStatus": "inconclusive"
+      }
+    },
+    {
+      "checkId": "IV-SCHEMA",
+      "severity": "fail",
+      "message": "probe settlement-reconciliation-exception-disposition negativeControl is not an object",
+      "context": {
+        "probeId": "settlement-reconciliation-exception-disposition",
+        "controlKind": "negativeControl"
+      }
+    },
+    {
+      "checkId": "IV-NONVACUITY",
+      "severity": "fail",
+      "message": "probe uat-harness-machine-input-presence non-vacuity artifact reference malformed (requires path + 64-hex sha256)",
+      "context": {
+        "probeId": "uat-harness-machine-input-presence"
+      }
+    },
+    {
+      "checkId": "IV-NONVACUITY",
+      "severity": "fail",
+      "message": "probe uat-harness-machine-input-presence non-vacuity artifact reference malformed (requires path + 64-hex sha256)",
+      "context": {
+        "probeId": "uat-harness-machine-input-presence"
+      }
+    }
+  ],
+  "evaluatedAt": "2026-12-18T09:06:53.418Z"
+}

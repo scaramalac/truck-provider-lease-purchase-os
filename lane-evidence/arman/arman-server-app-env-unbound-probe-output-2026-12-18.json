@@ -1,0 +1,42 @@
+{
+ "generatedAt": "2026-12-18T18:27:56.666Z",
+ "probe": "server-app-env unbound witness probe — exact copied freeze-journal bytes",
+ "sourceSha256": "e387688dc1e52006159e5d2f0ab8ca8a88181880cd95fde8d501d0d05bb303ca",
+ "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-server-app-env-probe-sE0J7Z",
+ "cases": [
+  {
+   "initStatus": 0,
+   "witnessStatus": 0,
+   "shellAppEnv": "production",
+   "entryValue": "production",
+   "witnessType": "machine",
+   "witnessCommand": "process.env.APP_ENV capture at witness time",
+   "noServerProcessLaunched": true,
+   "noLauncherAttestationConsulted": true,
+   "stderr": ""
+  },
+  {
+   "initStatus": 0,
+   "witnessStatus": 0,
+   "shellAppEnv": "test",
+   "entryValue": "test",
+   "witnessType": "machine",
+   "witnessCommand": "process.env.APP_ENV capture at witness time",
+   "noServerProcessLaunched": true,
+   "noLauncherAttestationConsulted": true,
+   "stderr": ""
+  },
+  {
+   "initStatus": 0,
+   "witnessStatus": 0,
+   "shellAppEnv": null,
+   "entryValue": "unset",
+   "witnessType": "machine",
+   "witnessCommand": "process.env.APP_ENV capture at witness time",
+   "noServerProcessLaunched": true,
+   "noLauncherAttestationConsulted": true,
+   "stderr": ""
+  }
+ ],
+ "reproductionSummary": "all invocations record a machine serverAppEnv fact even though no server was launched and no launcher/server artifact is consulted"
+}

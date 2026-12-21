@@ -1,0 +1,18 @@
+{
+  "controlledCredentialEvidence": {
+    "parentEnvironmentPresence": {
+      "DATABASE_URL_SYSTEM": false,
+      "MIGRATION_DATABASE_URL": false
+    },
+    "spawnEnvironmentPresence": {
+      "DATABASE_URL_SYSTEM": false,
+      "MIGRATION_DATABASE_URL": false
+    },
+    "procEnvironmentPresence": {
+      "DATABASE_URL_SYSTEM": false,
+      "MIGRATION_DATABASE_URL": false
+    },
+    "nonemptyControlledValueLeakInOutput": false,
+    "absenceProofPath": "spawn-env-construction-plus-readiness-guard"
+  }
+}

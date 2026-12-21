@@ -1,0 +1,451 @@
+{
+  "matrixVersion": "relanding-probe-matrix-v3",
+  "artifactDate": "2026-12-18",
+  "lane": "product-engineer",
+  "status": "queued planning artifact - no implementation or re-landing authorization implied",
+  "probeSources": {
+    "baseSpec": "lane-evidence/compliance/contract-generation-remediation-spec-2026-12-16.md sections 1.4/2.4/3.4/4.4",
+    "hashAddendum": "lane-evidence/compliance/contract-generation-remediation-canonical-hash-addendum-2026-12-17.md section 5",
+    "postureGate": "lane-evidence/compliance/contract-generation-relanding-posture-2026-12-18.md section 7"
+  },
+  "evidenceOutputFormat": {
+    "required": true,
+    "shape": "machine-readable JSON per probe: probeId, fixtureId, objectKind, payloadSchemaVersion, canonicalizationVersion, canonicalByteLength, canonicalJsonSha256, expectedResult, actualResult, failureReason, plus exact command, exit code, and artifact hashes per hash-addendum section 6",
+    "proseOnlyEvidenceAcceptable": false
+  },
+  "units": [
+    {
+      "unitId": "U1",
+      "name": "canonical contract applicability and economics artifacts",
+      "substrateCommits": [
+        "87cb4ec5"
+      ],
+      "migrationRenumbering": [
+        "0248_reference_only_legal_manifest_eligibility",
+        "0249_walkaway_transaction_input_nullable_economics",
+        "0251_contract_transaction_input_36_month_term"
+      ],
+      "revisionScope": [
+        "CGREL-NC-1",
+        "CGREL-NC-2",
+        "CGREL-NC-3",
+        "CGREL-NC-4",
+        "CGREL-NC-7"
+      ],
+      "probes": [
+        "APPLY-1",
+        "APPLY-C1-ELECTED",
+        "APPLY-C1-CONGRUENCE",
+        "APPLY-C1-WALK",
+        "RESERVE-ELECT-1",
+        "UI-C1-NO-DEFAULTS",
+        "FIN-1",
+        "MARKUP-1",
+        "MARKUP-2",
+        "STARTUP-1",
+        "WALK-1",
+        "REL-1",
+        "REL-H0-MANAGEMENT-TEXT",
+        "REL-H0-EXACTLY-ONE",
+        "REL-H0-IN-HOUSE",
+        "HASH-CG-CANON-REPRO",
+        "HASH-CG-KEY-ORDER-STABLE",
+        "HASH-CG-SELF-EXCLUSION",
+        "HASH-CG-NULL-ABSENT-DISTINCT",
+        "HASH-CG-MONEY-INTEGRAL",
+        "FIXTURE-CG-CONSTANT-SEPARATION",
+        "FIXTURE-CG-WALKAWAY-FIELD-ABSENCE"
+      ],
+      "negativeMutationProbes": [
+        "one cent",
+        "one basis point",
+        "one date",
+        "one election"
+      ],
+      "databaseBacked": [
+        "APPLY-C1-CONGRUENCE",
+        "APPLY-C1-ELECTED",
+        "APPLY-C1-WALK",
+        "REL-H0-EXACTLY-ONE"
+      ],
+      "rollbackChecks": [
+        "generation failure produces zero document rows and zero manifest commit for the attempt"
+      ],
+      "controlledDiffSurfaces": [
+        "lib/contracts",
+        "lib/actions/contracts.ts",
+        "lib/actions/canonical-contract-artifacts.ts",
+        "lib/legal-workflow/fact-derivation.ts",
+        "app/(authenticated)/lease-agreements",
+        "db/migrations renumbered forward",
+        "tests/unit canonical artifact fixtures"
+      ]
+    },
+    {
+      "unitId": "U2",
+      "name": "synthetic signing gates on canonical artifact approvals plus presentation-approval privilege repair",
+      "substrateCommits": [
+        "c9b044fe",
+        "f2fd1aa0"
+      ],
+      "migrationRenumbering": [
+        "0250_generated_document_presentation_approvals"
+      ],
+      "revisionScope": [
+        "CGREL-NC-3",
+        "CGREL-NC-4",
+        "CGREL-NC-5",
+        "CGREL-NC-6"
+      ],
+      "probes": [
+        "SIGN-C2A-GATE",
+        "SIGN-C2A-APPROVAL-AUDIT",
+        "UNRESOLVED-1",
+        "UNRESOLVED-C2A-TARGETS",
+        "REL-H0-HASH-TAMPER",
+        "REL-H0-UNKNOWN-BLOCKS",
+        "HASH-CG-METADATA-ISOLATION",
+        "HASH-CG-SEMANTIC-MUTATION"
+      ],
+      "negativeMutationProbes": [
+        "one artifact version",
+        "one artifact hash",
+        "one matrix row",
+        "one evidence reference"
+      ],
+      "databaseBacked": [
+        "SIGN-C2A-GATE",
+        "SIGN-C2A-APPROVAL-AUDIT",
+        "REL-H0-HASH-TAMPER",
+        "REL-H0-UNKNOWN-BLOCKS"
+      ],
+      "rollbackChecks": [
+        "signing preparation with any unresolved material blocker creates no envelope, no recipient rows, no ready_for_signature transitions",
+        "no bulk promotion from awaiting_internal_approval without explicit presentation approval rows tied to artifact hashes and template snapshot ids"
+      ],
+      "controlledDiffSurfaces": [
+        "lib/actions/legal-workflow.ts",
+        "lib/legal-workflow/signing-action-errors.ts",
+        "db/migrations renumbered forward",
+        "tests/unit signing readiness and signing action errors"
+      ]
+    },
+    {
+      "unitId": "U3",
+      "name": "canonical lifecycle economics and audit evidence export",
+      "substrateCommits": [
+        "4cffc609"
+      ],
+      "migrationRenumbering": [],
+      "revisionScope": [
+        "CGREL-NC-1"
+      ],
+      "probes": [
+        "FIN-1",
+        "PURCH-1",
+        "PURCH-C2-SCHEDULE",
+        "HASH-CG-MONEY-INTEGRAL"
+      ],
+      "negativeMutationProbes": [
+        "one cent",
+        "PURCH-C2-SCHEDULE mutation set: mutate any one of equipment identity, acquisition evidence reference, cash price, payment stream amount or count, zero residual declaration, zero finance charge declaration, zero purchase option declaration, or two-week deferral window - each mutation must cause rejection"
+      ],
+      "databaseBacked": [
+        "PURCH-1",
+        "PURCH-C2-SCHEDULE"
+      ],
+      "rollbackChecks": [
+        "audit export rows carry actor id, before/after state hashes, chain sequence, previous chain hash, chain hash",
+        "PURCH-C2-SCHEDULE: any single mutated input produces rejection with zero purchase_schedule rows and zero purchase_schedule_installment rows for the attempt"
+      ],
+      "controlledDiffSurfaces": [
+        "lib/actions/settlements.ts",
+        "lib/actions/lifecycle.ts purchase-schedule creation path",
+        "lib/finance",
+        "lib/audit.ts",
+        "tests/unit export governance wiring",
+        "tests/unit purchase-schedule lifecycle integration"
+      ],
+      "migrationRenumberingRationale": "analyzed - not applicable: unit carries no schema migration in the preserved substrate; any schema need discovered during revision-first implementation must be renumbered forward per migration stewardship before execution"
+    },
+    {
+      "unitId": "U4",
+      "name": "insurance election evidence and unresolved-field classification",
+      "substrateCommits": [
+        "a532a601"
+      ],
+      "migrationRenumbering": [],
+      "revisionScope": [],
+      "probes": [
+        "UNRESOLVED-C2A-TARGETS",
+        "APPLY-C1-ELECTED",
+        "UI-C1-NO-DEFAULTS"
+      ],
+      "negativeMutationProbes": [
+        "one election"
+      ],
+      "databaseBacked": [
+        "APPLY-C1-ELECTED"
+      ],
+      "rollbackChecks": [],
+      "controlledDiffSurfaces": [
+        "lib/contracts",
+        "app/(authenticated)/lease-agreements",
+        "tests/unit contract rendering"
+      ],
+      "rollbackChecksRationale": "analyzed - not applicable: U4 adds election evidence fields and unresolved-field classification only; it creates no financial or schedule rows. Rejection paths terminate at the generation boundary and their zero-row rollback guarantees are owned by U6 (GEN-C2A-HARDFAIL) and U2/U7 (signing gate).",
+      "migrationRenumberingRationale": "analyzed - not applicable: unit carries no schema migration in the preserved substrate; any schema need discovered during revision-first implementation must be renumbered forward per migration stewardship before execution"
+    },
+    {
+      "unitId": "U5",
+      "name": "controlling-template evidence in startup confirmations",
+      "substrateCommits": [
+        "07415036"
+      ],
+      "migrationRenumbering": [],
+      "revisionScope": [],
+      "probes": [
+        "UNRESOLVED-C2A-TARGETS"
+      ],
+      "negativeMutationProbes": [],
+      "databaseBacked": [],
+      "rollbackChecks": [],
+      "controlledDiffSurfaces": [
+        "lib/contracts",
+        "lib/actions/legal-workflow.ts",
+        "tests/unit completion facts and rendering"
+      ],
+      "negativeMutationProbesRationale": "analyzed - not applicable: U5 is controlling-template evidence rendering in startup confirmations; there is no mutable arithmetic, election, date, or hash input at this layer. Semantic template mutation is covered by HASH-CG-SEMANTIC-MUTATION in U2/U7 and template version/hash visibility rules.",
+      "databaseBackedRationale": "analyzed - not applicable: the unit is rendering-level template-evidence surfacing; its database integration boundary is exercised through GEN-C2A-HARDFAIL (U6) and SIGN-C2A-GATE (U7) which consume the completion facts U5 renders.",
+      "rollbackChecksRationale": "analyzed - not applicable: U5 creates no transactional rows; generation-rollback guarantees are owned by U6.",
+      "migrationRenumberingRationale": "analyzed - not applicable: unit carries no schema migration in the preserved substrate; any schema need discovered during revision-first implementation must be renumbered forward per migration stewardship before execution"
+    },
+    {
+      "unitId": "U6",
+      "name": "evidence-bound completion facts closing pre-signing blanks",
+      "substrateCommits": [
+        "53ae0f70"
+      ],
+      "migrationRenumbering": [],
+      "revisionScope": [
+        "CGREL-NC-1",
+        "CGREL-NC-6"
+      ],
+      "probes": [
+        "UNRESOLVED-1",
+        "UNRESOLVED-C2A-TARGETS",
+        "GEN-C2A-HARDFAIL"
+      ],
+      "negativeMutationProbes": [
+        "one date",
+        "one evidence reference"
+      ],
+      "databaseBacked": [
+        "GEN-C2A-HARDFAIL"
+      ],
+      "rollbackChecks": [
+        "one injected pre-signing material blank causes zero generated rows and zero manifest commit or transaction-rollback equivalent",
+        "completion facts promoted to immutable evidence-binder artifact store with independent row lineage per CGREL-NC-6"
+      ],
+      "controlledDiffSurfaces": [
+        "lib/contracts",
+        "tests/unit completion facts"
+      ],
+      "migrationRenumberingRationale": "analyzed - not applicable: unit carries no schema migration in the preserved substrate; any schema need discovered during revision-first implementation must be renumbered forward per migration stewardship before execution"
+    },
+    {
+      "unitId": "U7",
+      "name": "H0 signing readiness bound to canonical package-manifest evidence",
+      "substrateCommits": [
+        "9289c4cd"
+      ],
+      "migrationRenumbering": [],
+      "revisionScope": [
+        "CGREL-NC-1",
+        "CGREL-NC-2",
+        "CGREL-NC-5",
+        "CGREL-NC-6"
+      ],
+      "probes": [
+        "SIGN-C2A-GATE",
+        "SIGN-C2A-APPROVAL-AUDIT",
+        "REL-H0-HASH-TAMPER",
+        "HASH-CG-MANIFEST-RECOMPUTE",
+        "HASH-CG-SEMANTIC-MUTATION",
+        "HASH-CG-METADATA-ISOLATION",
+        "HASH-CG-SELF-EXCLUSION"
+      ],
+      "negativeMutationProbes": [
+        "one artifact hash",
+        "one package-manifest key",
+        "one matrix row"
+      ],
+      "databaseBacked": [
+        "SIGN-C2A-GATE",
+        "REL-H0-HASH-TAMPER",
+        "HASH-CG-MANIFEST-RECOMPUTE",
+        "SIGN-U7-SYNTH-PKG-ASSEMBLY"
+      ],
+      "rollbackChecks": [
+        "tampered manifest hash hard-blocks signing with zero signature rows"
+      ],
+      "controlledDiffSurfaces": [
+        "lib/contracts/generation.ts",
+        "lib/actions/legal-workflow.ts",
+        "tests/unit contract generation and signing readiness"
+      ],
+      "laneSupplementalProbes": [
+        {
+          "probeId": "SIGN-U7-SYNTH-PKG-ASSEMBLY",
+          "description": "dedicated prepareSyntheticSigningPackageAction probe against passing and tampered package assemblies per CGREL-NC-6",
+          "lineage": "CGREL-NC-6 - synthetic signing preparation must bind canonical package-manifest evidence rather than reconstructing artifact state from mutable inputs",
+          "databaseBacked": true,
+          "fixtureScope": "(a) passing package assembly with correct canonical artifact hashes, template snapshot ids, and package-manifest keys; (b) tampered package assembly with one mutated artifact hash; (c) tampered assembly with one mutated package-manifest key",
+          "passCondition": "state (a) prepares signing readiness only if all other gates pass; states (b) and (c) hard-block with explicit evidence-mismatch classification",
+          "mutationCases": [
+            "one artifact hash",
+            "one package-manifest key",
+            "one template snapshot id"
+          ],
+          "rollbackExpectation": "tampered preparation creates zero envelope rows, zero recipient rows, zero ready_for_signature transitions, zero signature rows"
+        }
+      ],
+      "migrationRenumberingRationale": "analyzed - not applicable: unit carries no schema migration in the preserved substrate; any schema need discovered during revision-first implementation must be renumbered forward per migration stewardship before execution"
+    },
+    {
+      "unitId": "U8",
+      "name": "H-3 lifecycle-triggered document reachability",
+      "substrateCommits": [
+        "05e8d5d5"
+      ],
+      "migrationRenumbering": [
+        "0252_lifecycle_supplemental_package_assemblies",
+        "0253_equipment_history_damage_claim_events",
+        "0254_controlled_settlement_dispute_lifecycle_event"
+      ],
+      "revisionScope": [
+        "CGREL-NC-5",
+        "CGREL-NC-7"
+      ],
+      "probes": [
+        "APPLY-C1-CONGRUENCE"
+      ],
+      "laneSupplementalProbes": [
+        {
+          "probeId": "LIFE-U8-SEQ-SUPPLEMENT",
+          "description": "sequential supplemental generation: periodic_pm_inspection then settlement_dispute produce separate correct packages"
+        },
+        {
+          "probeId": "LIFE-U8-CONCURRENT-EXACTLY-ONCE",
+          "description": "concurrent initial generation serializes exactly-once through package_kind initial_transaction duplicate path"
+        },
+        {
+          "probeId": "LIFE-U8-GOV-DISPUTE-FN",
+          "description": "controlled dispute governed function permits narrow contractor path, denies direct inserts, rejects mismatched actor scope"
+        },
+        {
+          "probeId": "LIFE-U8-EQUIP-HISTORY-TRIGGER",
+          "description": "equipment damage/PM history events write canonical triggers and invoke generation in the same transaction"
+        }
+      ],
+      "negativeMutationProbes": [
+        "one package-manifest key"
+      ],
+      "databaseBacked": [
+        "APPLY-C1-CONGRUENCE",
+        "LIFE-U8-SEQ-SUPPLEMENT",
+        "LIFE-U8-CONCURRENT-EXACTLY-ONCE",
+        "LIFE-U8-GOV-DISPUTE-FN",
+        "LIFE-U8-EQUIP-HISTORY-TRIGGER"
+      ],
+      "rollbackChecks": [
+        "repeated lifecycle generation invocation returns idempotent skip with no duplicate document rows"
+      ],
+      "controlledDiffSurfaces": [
+        "lib/contracts/generation.ts",
+        "lib/actions/lifecycle.ts",
+        "lib/actions/master-data.ts",
+        "lib/actions/settlements.ts",
+        "lib/cut-call-path-inventory.ts",
+        "app/(authenticated)/equipment/page.tsx",
+        "db/migrations renumbered forward",
+        "tests/unit lifecycle and rob gate suites"
+      ]
+    },
+    {
+      "unitId": "U9",
+      "name": "test fixture isolation hardening and signing-readiness probe",
+      "substrateCommits": [
+        "4325b7ea"
+      ],
+      "migrationRenumbering": [],
+      "revisionScope": [
+        "CGREL-NC-6"
+      ],
+      "probes": [
+        "SIGN-C2A-GATE",
+        "REL-H0-HASH-TAMPER"
+      ],
+      "negativeMutationProbes": [],
+      "databaseBacked": [
+        "SIGN-C2A-GATE",
+        "REL-H0-HASH-TAMPER"
+      ],
+      "rollbackChecks": [
+        "dedicated fixture contractors never share authoritative lifecycle state across runs on the persistent host database"
+      ],
+      "controlledDiffSurfaces": [
+        "tests/unit only"
+      ],
+      "migrationRenumberingRationale": "analyzed - not applicable: unit carries no schema migration in the preserved substrate; any schema need discovered during revision-first implementation must be renumbered forward per migration stewardship before execution",
+      "negativeMutationProbesRationale": "analyzed - not applicable: no mutable arithmetic, election, date, enum, or hash input exists at this unit layer; semantic mutation coverage is owned by the consuming gate units"
+    }
+  ],
+  "globalGates": [
+    "explicit CTO or owner authorization for the specific landing through the then-current proper channel, verified in current canon at push time",
+    "exact integration base and resulting remediated tip identified",
+    "migration steward numbering disposition with exact old-stem to new-number mapping",
+    "controlled diff scoped to authorized files only",
+    "no freeze or write-lock violation in the landing path",
+    "freeze window lifted or binding RC run completed per re-pin ruling item 1",
+    "fresh validation evidence regenerated against the post-authorization base, never carried over from the violation-era base",
+    "Viktor adversarial review after compliance mechanical probe surface is available"
+  ],
+  "supersedes": {
+    "artifact": "lane-evidence/product-engineer/relanding-probe-matrix-v2-2026-12-18.json",
+    "canonicalLfSha256": "12922a91204fe9b9bdca09834e129fa40233b5fedfc83485afe2df146045e1a5",
+    "supersessionType": "additive - v2 and v1 preserved in history unmodified; v3 is the operative matrix",
+    "reason": "compliance residuals V2M2-R1 and V2M2-R2 - H0 execution-probe database binding congruence and stable probe-ID discipline; empty-array rationale normalization"
+  },
+  "machineReadableProbeBindings": [
+    {
+      "probeId": "REL-H0-EXACTLY-ONE",
+      "ownerUnit": "U1",
+      "databaseBacked": true,
+      "fixtureScope": "transaction input assembled against canonical artifact store states: (a) exactly one operative financing-election artifact with contractor-attributed execution evidence, (b) zero financing-election artifacts, (c) two competing operative financing-election artifacts with distinct election values",
+      "passCondition": "canonical derivation and generation accept only state (a); the election object consumed downstream is byte-identical to the single operative artifact content",
+      "mutationCases": [
+        "absent election artifact (state b)",
+        "competing duplicate election artifacts (state c)",
+        "one election enum value",
+        "one actor evidence field"
+      ],
+      "rollbackExpectation": "states (b) and (c) produce generation rejection with zero generated document rows and zero manifest commit for the attempt",
+      "evidenceOutput": "machine-readable JSON per evidenceOutputFormat, one record per fixture state"
+    },
+    {
+      "probeId": "REL-H0-UNKNOWN-BLOCKS",
+      "ownerUnit": "U2",
+      "databaseBacked": true,
+      "fixtureScope": "signing-readiness evaluation against package assemblies whose financing-election artifact carries (a) a recognized canonical election enum, (b) an unrecognized/unknown election enum value, (c) a schema-valid but canon-nonconforming election artifact version",
+      "passCondition": "state (a) may proceed subject to all other gates; states (b) and (c) hard-block signing readiness with explicit unknown-election blocker classification",
+      "mutationCases": [
+        "one unrecognized election enum",
+        "one artifact version identifier",
+        "one election artifact hash"
+      ],
+      "rollbackExpectation": "blocked evaluation creates no envelope rows, no recipient rows, no ready_for_signature transitions, zero signature rows",
+      "evidenceOutput": "machine-readable JSON per evidenceOutputFormat, one record per fixture state"
+    }
+  ]
+}

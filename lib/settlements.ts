@@ -1,14 +1,22 @@
 export const SETTLEMENT_DEDUCTION_TYPES = [
   'tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge',
-  'ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution'
+  'ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','protected_floor_recoupment'
 ] as const;
 
 export type SettlementDeductionType = typeof SETTLEMENT_DEDUCTION_TYPES[number];
+
+export type SettlementChargebackProtectionClass =
+  'carrier_controlled_market_driven'
+  | 'independent_lessor_obligation'
+  | 'fraud_or_intentional_damage'
+  | 'finally_determined_contractor_caused'
+  | 'disputed_chargeback';
 
 export type SettlementComponentInput = {
   grossLinehaulCents: number;
   accessorialPassThroughCents: number;
   contractorPercent: number;
+  revenueProducingWorkAcceptedCompleted: boolean;
   tractorPaymentCents: number;
   trailerRentalCents: number;
   irpChargeCents: number;
@@ -19,21 +27,22 @@ export type SettlementComponentInput = {
   supplementalInsuranceChargeCents: number;
   authorizedDeductionCents: number;
   authorizedDeductionBasis?: string | undefined;
+  authorizedDeductionProtectionClass?: SettlementChargebackProtectionClass | undefined;
   fuelAdministrationBasis?: string | undefined;
   insuranceBasis?: string | undefined;
   iftaAdministrationBasis?: string | undefined;
   supplementalInsuranceBasis?: string | undefined;
   maintenanceReserveBasis?: string | undefined;
   tireReserveBasis?: string | undefined;
-  escrowBasis?: string | undefined;
   adjustmentCreditBasis?: string | undefined;
   adjustmentDebitBasis?: string | undefined;
+  adjustmentDebitProtectionClass?: SettlementChargebackProtectionClass | undefined;
   maintenanceReserveContributionCents: number;
   tireReserveContributionCents: number;
-  escrowContributionCents: number;
   adjustmentCreditCents: number;
   adjustmentDebitCents: number;
   ancillaryServiceCharges?: Array<{ chargeEventId: string; description: string; amountCents: number; contractualBasis: string; sourceReference: string }>;
+  priorFloorDeferrals?: Array<{ deferralId: string; amountOutstandingCents: number }>;
 };
 
 export type SettlementLineInput = {
@@ -44,6 +53,36 @@ export type SettlementLineInput = {
   deductionCategory?: string | undefined;
   sourceReference?: string | undefined;
   chargeEventId?: string | undefined;
+  floorDeferralId?: string | undefined;
+  waterfallTier?: string | undefined;
+};
+
+export type SettlementWaterfallProofRow = {
+  lineType: string;
+  waterfallTier: string;
+  originalAmountCents: number;
+  collectedAmountCents: number;
+  deferredAmountCents: number;
+  skippedAmountCents: number;
+  floorTreatment: 'deferrable_carrier_controlled' | 'nondeferrable' | 'reserve_skip_not_defer';
+};
+
+export type SettlementFloorDeferral = {
+  lineType: string;
+  description: string;
+  amountCents: number;
+  contractualBasis: string;
+  sourceReference: string;
+  originSourceReference?: string | undefined;
+  waterfallTier: string;
+};
+
+export type SettlementFloorRecoupment = {
+  deferralId: string;
+  amountCents: number;
+  description: string;
+  contractualBasis: string;
+  sourceReference: string;
 };
 
 function cents(value: number) {
@@ -63,7 +102,33 @@ function deductionLine(type: SettlementDeductionType, amountCents: number, descr
   return [{ lineType: type, description, amountCents: -amountCents, contractualBasis, deductionCategory: type, sourceReference }];
 }
 
+function protectionDisposition(label: string, amountCents: number, protectionClass: SettlementChargebackProtectionClass | undefined) {
+  if (amountCents === 0) return { deferrable: true, protectionClass: null };
+  if (!protectionClass) throw new Error(`${label} requires an explicit charge-back protection classification`);
+  if (protectionClass === 'disputed_chargeback') throw new Error(`${label} cannot be collected: disputed charge-backs remain frozen while a good-faith dispute is pending`);
+  return {
+    deferrable: protectionClass === 'carrier_controlled_market_driven',
+    protectionClass
+  };
+}
+
+type WaterfallCandidate = {
+  lineType: SettlementDeductionType | 'adjustment_debit';
+  waterfallTier: 'variable_operating_usage' | 'equipment_payment_pass_through' | 'trailer_program_rent' | 'fixed_contract_deductions' | 'ancillary_optional_services' | 'taxes_and_filings' | 'mileage_based_reserves' | 'chargebacks_and_other_debits';
+  description: string;
+  amountCents: number;
+  contractualBasis: string;
+  sourceReference: string;
+  chargeEventId?: string | undefined;
+  reserve: boolean;
+  deferrable: boolean;
+};
+
 export function calculateSettlement(input: SettlementComponentInput, sourceReference: string) {
+  const runtimeInput = input as unknown as Record<string, unknown>;
+  if ('escrowContributionCents' in runtimeInput || 'escrowBasis' in runtimeInput) {
+    throw new Error('security escrow is prohibited by ratified program canon; security-escrow deduction inputs are rejected');
+  }
   for (const [key, value] of Object.entries(input)) {
     if (key.endsWith('Cents') && (!Number.isSafeInteger(value as number) || (value as number) < 0)) throw new Error(`${key} must be nonnegative integer cents`);
   }
@@ -72,46 +137,158 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
     ['insurance charge', input.insuranceChargeCents, input.insuranceBasis],
     ['IFTA administration charge', input.iftaAdministrationChargeCents, input.iftaAdministrationBasis],
     ['supplemental insurance charge', input.supplementalInsuranceChargeCents, input.supplementalInsuranceBasis],
+    ['authorized deduction', input.authorizedDeductionCents, input.authorizedDeductionBasis],
     ['maintenance reserve contribution', input.maintenanceReserveContributionCents, input.maintenanceReserveBasis],
     ['tire reserve contribution', input.tireReserveContributionCents, input.tireReserveBasis],
-    ['security escrow contribution', input.escrowContributionCents, input.escrowBasis],
     ['adjustment credit', input.adjustmentCreditCents, input.adjustmentCreditBasis],
     ['adjustment debit', input.adjustmentDebitCents, input.adjustmentDebitBasis]
   ];
   for (const [label, amount, basis] of documentedVariableDeductions) {
     if (amount > 0 && !basis?.trim()) throw new Error(`${label} requires documented contractual or legal basis`);
   }
+  const authorizedDisposition = protectionDisposition('authorized deduction', input.authorizedDeductionCents, input.authorizedDeductionProtectionClass);
+  const adjustmentDebitDisposition = protectionDisposition('adjustment debit', input.adjustmentDebitCents, input.adjustmentDebitProtectionClass);
+  const priorDeferrals = input.priorFloorDeferrals ?? [];
+  for (const deferral of priorDeferrals) {
+    if (!deferral.deferralId.trim()) throw new Error('prior protected-floor deferrals require machine-readable deferral identity');
+    if (!Number.isSafeInteger(deferral.amountOutstandingCents) || deferral.amountOutstandingCents <= 0) throw new Error('prior protected-floor deferral outstanding amounts must be positive integer cents');
+  }
+  if (new Set(priorDeferrals.map((deferral) => deferral.deferralId)).size !== priorDeferrals.length) {
+    throw new Error('prior protected-floor deferrals must not contain duplicate identities');
+  }
+
   const linehaulCompensation = percentOfCents(input.grossLinehaulCents, input.contractorPercent);
   const contractorCompensation = linehaulCompensation + input.accessorialPassThroughCents;
+  const protectedFloorApplies = input.revenueProducingWorkAcceptedCompleted && input.grossLinehaulCents > 0;
+  const protectedFloorCents = protectedFloorApplies ? percentOfCents(input.grossLinehaulCents, 10) : 0;
   const lines: SettlementLineInput[] = [
     { lineType: 'linehaul_revenue', description: 'Documented all-in linehaul gross revenue', amountCents: input.grossLinehaulCents, sourceReference: `${sourceReference}:linehaul` },
     { lineType: 'accessorial_pass_through', description: 'Documented customer-billed accessorials passed through at 100%', amountCents: input.accessorialPassThroughCents, sourceReference: `${sourceReference}:accessorial` },
     { lineType: 'contractor_compensation', description: `${input.contractorPercent}% linehaul compensation plus 100% accessorial pass-through`, amountCents: contractorCompensation, contractualBasis: 'Approved compensation program; documented accessorials passed through at 100%', sourceReference: `${sourceReference}:compensation` }
   ];
-  lines.push(
-    ...deductionLine('tractor_payment', input.tractorPaymentCents, 'Tractor payment deduction', 'Equipment Schedule / purchase-option lease payment authorization', `${sourceReference}:tractor`),
-    ...deductionLine('trailer_rental', input.trailerRentalCents, 'Program trailer rental deduction', 'Compensation and Accessorial Addendum trailer-program selection', `${sourceReference}:trailer-rent`),
-    ...deductionLine('irp_charge', input.irpChargeCents, 'IRP registration charge', 'Approved settlement deduction authorization: IRP charge', `${sourceReference}:irp`),
-    ...deductionLine('eld_charge', input.eldChargeCents, 'ELD charge', 'Approved settlement deduction authorization: ELD charge', `${sourceReference}:eld`),
-    ...deductionLine('fuel_administration_charge', input.fuelAdministrationChargeCents, 'Fuel administration charge', input.fuelAdministrationBasis ?? '', `${sourceReference}:fuel-admin`),
-    ...deductionLine('insurance_charge', input.insuranceChargeCents, 'Contractor-elected insurance charge', input.insuranceBasis ?? '', `${sourceReference}:insurance`),
-    ...deductionLine('ifta_administration_charge', input.iftaAdministrationChargeCents, 'IFTA administration service charge', input.iftaAdministrationBasis ?? '', `${sourceReference}:ifta-admin`),
-    ...deductionLine('supplemental_insurance_charge', input.supplementalInsuranceChargeCents, 'Optional supplemental insurance charge', input.supplementalInsuranceBasis ?? '', `${sourceReference}:supplemental-insurance`),
-    ...deductionLine('authorized_deduction', input.authorizedDeductionCents, 'Other authorized deduction', input.authorizedDeductionBasis ?? '', `${sourceReference}:authorized-deduction`),
-    ...deductionLine('maintenance_reserve_contribution', input.maintenanceReserveContributionCents, 'Maintenance reserve contribution', input.maintenanceReserveBasis ?? '', `${sourceReference}:maintenance-reserve`),
-    ...deductionLine('tire_reserve_contribution', input.tireReserveContributionCents, 'Tire reserve contribution', input.tireReserveBasis ?? '', `${sourceReference}:tire-reserve`),
-    ...deductionLine('escrow_contribution', input.escrowContributionCents, 'Security escrow contribution', input.escrowBasis ?? '', `${sourceReference}:security-escrow`)
-  );
+
+  const candidates: WaterfallCandidate[] = [];
+  const addCandidate = (candidate: WaterfallCandidate) => {
+    if (candidate.amountCents > 0) candidates.push(candidate);
+  };
+  addCandidate({ lineType: 'fuel_administration_charge', waterfallTier: 'variable_operating_usage', description: 'Fuel administration charge', amountCents: input.fuelAdministrationChargeCents, contractualBasis: input.fuelAdministrationBasis ?? '', sourceReference: `${sourceReference}:fuel-admin`, reserve: false, deferrable: true });
+  addCandidate({ lineType: 'tractor_payment', waterfallTier: 'equipment_payment_pass_through', description: 'Tractor payment deduction', amountCents: input.tractorPaymentCents, contractualBasis: 'Equipment Schedule / purchase-option lease payment authorization', sourceReference: `${sourceReference}:tractor`, reserve: false, deferrable: false });
+  addCandidate({ lineType: 'trailer_rental', waterfallTier: 'trailer_program_rent', description: 'Program trailer rental deduction', amountCents: input.trailerRentalCents, contractualBasis: 'Compensation and Accessorial Addendum trailer-program selection', sourceReference: `${sourceReference}:trailer-rent`, reserve: false, deferrable: true });
+  addCandidate({ lineType: 'eld_charge', waterfallTier: 'fixed_contract_deductions', description: 'ELD charge', amountCents: input.eldChargeCents, contractualBasis: 'Approved settlement deduction authorization: ELD charge', sourceReference: `${sourceReference}:eld`, reserve: false, deferrable: true });
+  addCandidate({ lineType: 'insurance_charge', waterfallTier: 'fixed_contract_deductions', description: 'Contractor-elected insurance charge', amountCents: input.insuranceChargeCents, contractualBasis: input.insuranceBasis ?? '', sourceReference: `${sourceReference}:insurance`, reserve: false, deferrable: true });
+  addCandidate({ lineType: 'supplemental_insurance_charge', waterfallTier: 'fixed_contract_deductions', description: 'Optional supplemental insurance charge', amountCents: input.supplementalInsuranceChargeCents, contractualBasis: input.supplementalInsuranceBasis ?? '', sourceReference: `${sourceReference}:supplemental-insurance`, reserve: false, deferrable: true });
   for (const charge of input.ancillaryServiceCharges ?? []) {
     if (!Number.isSafeInteger(charge.amountCents) || charge.amountCents < 0) throw new Error('ancillary service charges must be nonnegative integer cents');
     if (!charge.contractualBasis.trim()) throw new Error('ancillary service charges require documented contractual authorization');
-    lines.push(...deductionLine('ancillary_service_charge', charge.amountCents, charge.description, charge.contractualBasis, charge.sourceReference).map((line) => ({ ...line, chargeEventId: charge.chargeEventId })));
+    addCandidate({ lineType: 'ancillary_service_charge', waterfallTier: 'ancillary_optional_services', description: charge.description, amountCents: charge.amountCents, contractualBasis: charge.contractualBasis, sourceReference: charge.sourceReference, chargeEventId: charge.chargeEventId, reserve: false, deferrable: true });
+  }
+  addCandidate({ lineType: 'irp_charge', waterfallTier: 'taxes_and_filings', description: 'IRP registration charge', amountCents: input.irpChargeCents, contractualBasis: 'Approved settlement deduction authorization: IRP charge', sourceReference: `${sourceReference}:irp`, reserve: false, deferrable: true });
+  addCandidate({ lineType: 'ifta_administration_charge', waterfallTier: 'taxes_and_filings', description: 'IFTA administration service charge', amountCents: input.iftaAdministrationChargeCents, contractualBasis: input.iftaAdministrationBasis ?? '', sourceReference: `${sourceReference}:ifta-admin`, reserve: false, deferrable: true });
+  addCandidate({ lineType: 'maintenance_reserve_contribution', waterfallTier: 'mileage_based_reserves', description: 'Maintenance reserve contribution', amountCents: input.maintenanceReserveContributionCents, contractualBasis: input.maintenanceReserveBasis ?? '', sourceReference: `${sourceReference}:maintenance-reserve`, reserve: true, deferrable: false });
+  addCandidate({ lineType: 'tire_reserve_contribution', waterfallTier: 'mileage_based_reserves', description: 'Tire reserve contribution', amountCents: input.tireReserveContributionCents, contractualBasis: input.tireReserveBasis ?? '', sourceReference: `${sourceReference}:tire-reserve`, reserve: true, deferrable: false });
+  addCandidate({ lineType: 'authorized_deduction', waterfallTier: 'chargebacks_and_other_debits', description: 'Other authorized deduction', amountCents: input.authorizedDeductionCents, contractualBasis: input.authorizedDeductionBasis ?? '', sourceReference: `${sourceReference}:authorized-deduction`, reserve: false, deferrable: authorizedDisposition.deferrable });
+  addCandidate({ lineType: 'adjustment_debit', waterfallTier: 'chargebacks_and_other_debits', description: 'Documented settlement debit adjustment', amountCents: input.adjustmentDebitCents, contractualBasis: input.adjustmentDebitBasis ?? '', sourceReference: `${sourceReference}:adjustment-debit`, reserve: false, deferrable: adjustmentDebitDisposition.deferrable });
+
+  const waterfallProof: SettlementWaterfallProofRow[] = [];
+  const deferralsCreated: SettlementFloorDeferral[] = [];
+  let cashBeforeRecoupment = contractorCompensation;
+  let cashAfterTractorPassThrough: number | null = null;
+  for (const candidate of candidates) {
+    let collected = 0;
+    let deferred = 0;
+    let skipped = 0;
+    if (candidate.reserve) {
+      const reserveThreshold = protectedFloorApplies ? protectedFloorCents : 0;
+      if (cashBeforeRecoupment - candidate.amountCents < reserveThreshold) {
+        skipped = candidate.amountCents;
+      } else {
+        collected = candidate.amountCents;
+      }
+    } else if (protectedFloorApplies && candidate.deferrable && cashBeforeRecoupment - candidate.amountCents < protectedFloorCents) {
+      collected = Math.max(0, cashBeforeRecoupment - protectedFloorCents);
+      deferred = candidate.amountCents - collected;
+    } else {
+      collected = candidate.amountCents;
+    }
+    if (collected > 0) {
+      lines.push(...deductionLine(
+        candidate.lineType as SettlementDeductionType,
+        collected,
+        deferred > 0 ? `${candidate.description} — partial collection before protected-floor deferral` : candidate.description,
+        candidate.contractualBasis,
+        candidate.sourceReference
+      ).map((line) => ({ ...line, chargeEventId: candidate.chargeEventId, waterfallTier: candidate.waterfallTier })));
+    }
+    if (deferred > 0) {
+      deferralsCreated.push({
+        lineType: candidate.lineType,
+        description: `${candidate.description} — protected-floor deferral`,
+        amountCents: deferred,
+        contractualBasis: candidate.contractualBasis,
+        sourceReference: `${candidate.sourceReference}:protected-floor-deferral`,
+        originSourceReference: candidate.sourceReference,
+        waterfallTier: candidate.waterfallTier
+      });
+    }
+    cashBeforeRecoupment -= collected;
+    if (candidate.lineType === 'tractor_payment') cashAfterTractorPassThrough = cashBeforeRecoupment;
+    waterfallProof.push({
+      lineType: candidate.lineType,
+      waterfallTier: candidate.waterfallTier,
+      originalAmountCents: candidate.amountCents,
+      collectedAmountCents: collected,
+      deferredAmountCents: deferred,
+      skippedAmountCents: skipped,
+      floorTreatment: candidate.reserve ? 'reserve_skip_not_defer' : candidate.deferrable ? 'deferrable_carrier_controlled' : 'nondeferrable'
+    });
+  }
+  if (input.tractorPaymentCents > 0) {
+    if (protectedFloorApplies && (cashAfterTractorPassThrough ?? cashBeforeRecoupment) < protectedFloorCents) {
+      throw new Error('insufficient settlement for exact whole-week tractor payment while preserving the protected floor; settlement pass-through fails closed without proration; use direct lessor payment or documented lessor-approved deferral');
+    }
+    if (!protectedFloorApplies && (cashAfterTractorPassThrough ?? cashBeforeRecoupment) < 0) {
+      throw new Error('insufficient settlement for exact whole-week tractor payment; settlement pass-through fails closed without proration');
+    }
+  }
+  const positiveAboveFloor = protectedFloorApplies ? Math.max(0, cashBeforeRecoupment - protectedFloorCents) : 0;
+  const recoupmentCapCents = Math.floor(positiveAboveFloor / 4);
+  const recoupments: SettlementFloorRecoupment[] = [];
+  let remainingRecoupmentCapacity = recoupmentCapCents;
+  if (protectedFloorApplies) {
+    for (const deferral of priorDeferrals) {
+      if (remainingRecoupmentCapacity <= 0) break;
+      const amount = Math.min(deferral.amountOutstandingCents, remainingRecoupmentCapacity);
+      if (amount <= 0) continue;
+      recoupments.push({
+        deferralId: deferral.deferralId,
+        amountCents: amount,
+        description: `Protected-floor deferral recoupment ${deferral.deferralId}`,
+        contractualBasis: 'Protected-floor deduction-deferral ledger; recovery limited to 25% of the positive amount above the weekly protected floor with no interest, penalty, or administrative fee',
+        sourceReference: `${sourceReference}:floor-recoupment:${deferral.deferralId}`
+      });
+      remainingRecoupmentCapacity -= amount;
+    }
+  }
+  const recoupmentTotalCents = recoupments.reduce((sum, recoupment) => sum + recoupment.amountCents, 0);
+  for (const recoupment of recoupments) {
+    lines.push({
+      lineType: 'protected_floor_recoupment',
+      description: recoupment.description,
+      amountCents: -recoupment.amountCents,
+      contractualBasis: recoupment.contractualBasis,
+      deductionCategory: 'protected_floor_recoupment',
+      sourceReference: recoupment.sourceReference,
+      floorDeferralId: recoupment.deferralId,
+      waterfallTier: 'protected_floor_recoupment'
+    });
   }
   if (input.adjustmentCreditCents) lines.push({ lineType: 'adjustment_credit', description: 'Documented settlement credit adjustment', amountCents: input.adjustmentCreditCents, contractualBasis: input.adjustmentCreditBasis ?? '', sourceReference: `${sourceReference}:adjustment-credit` });
-  if (input.adjustmentDebitCents) lines.push({ lineType: 'adjustment_debit', description: 'Documented settlement debit adjustment', amountCents: -input.adjustmentDebitCents, contractualBasis: input.adjustmentDebitBasis ?? '', sourceReference: `${sourceReference}:adjustment-debit` });
+
   const totalDeductions = -lines.filter((line) => SETTLEMENT_DEDUCTION_TYPES.includes(line.lineType as SettlementDeductionType) || line.lineType === 'adjustment_debit').reduce((sum, line) => sum + line.amountCents, 0);
   const adjustmentCredits = lines.filter((line) => line.lineType === 'adjustment_credit').reduce((sum, line) => sum + line.amountCents, 0);
   const netSettlement = contractorCompensation - totalDeductions + adjustmentCredits;
+  const expectedNet = cashBeforeRecoupment - recoupmentTotalCents + adjustmentCredits;
+  if (netSettlement !== expectedNet) throw new Error('protected-floor waterfall arithmetic does not reconcile to settlement lines');
   return {
     lines,
     grossLinehaulCents: input.grossLinehaulCents,
@@ -122,7 +299,15 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
     netSettlementCents: netSettlement,
     negativeSettlement: netSettlement < 0,
     negativeHandling: netSettlement < 0 ? 'requires_review' : 'not_negative',
-    roundingRule: 'Percentage compensation uses exact integer-cent arithmetic, rounding half up to the nearest cent. Accessorial pass-through is not percentage-reduced.'
+    protectedFloorApplies,
+    protectedFloorCents,
+    cashBeforeRecoupmentCents: cashBeforeRecoupment,
+    recoupmentCapCents,
+    recoupmentTotalCents,
+    deferralsCreated,
+    recoupments,
+    waterfallProof,
+    roundingRule: 'Percentage compensation and protected-floor percentages use exact integer-cent arithmetic, rounding half up to the nearest cent. Recoupment capacity is rounded down so the 25% cap is never exceeded. Accessorial pass-through is not percentage-reduced.'
   };
 }
 
@@ -131,4 +316,19 @@ export function addDaysIso(dateIso: string, days: number) {
   if (Number.isNaN(date.getTime())) throw new Error('invalid ISO date');
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
+}
+
+/** Inclusive count of UTC calendar days between two ISO dates (both endpoints counted). */
+export function inclusiveUtcDayCount(startIso: string, endIso: string) {
+  return Math.round((new Date(`${endIso}T00:00:00Z`).getTime() - new Date(`${startIso}T00:00:00Z`).getTime()) / 86400000) + 1;
+}
+
+/** Prorates a weekly cents rate across the inclusive day span, rounding to whole cents. */
+export function weekProratedCents(weeklyCents: number, startIso: string, endIso: string) {
+  return Math.round(weeklyCents * inclusiveUtcDayCount(startIso, endIso) / 7);
+}
+
+/** Prorates a monthly cents rate across the inclusive day span using a 365-day year, rounding to whole cents. */
+export function monthProratedCents(monthlyCents: number, startIso: string, endIso: string) {
+  return Math.round(monthlyCents * inclusiveUtcDayCount(startIso, endIso) * 12 / 365);
 }

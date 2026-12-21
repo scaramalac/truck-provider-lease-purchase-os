@@ -1,0 +1,258 @@
+{
+ "schema": "data-analyst/evidence-quality-compact-summary/v3-series",
+ "generatedAtUtc": "2026-12-21T00:04Z",
+ "ref": "1de0345b5451e2731b8758e5ce450fb224575150",
+ "since": "2026-12-20T00:04:34Z",
+ "method": {
+  "unit": "unique added lane-evidence file in reachable git history during rolling window, exact blob content read at analysis ref when present (series-continuity instrument, batch cat-file fast derivation)",
+  "scoreDimensions": [
+   "exactness(file:line or SHA/hash)",
+   "mechanical reproducibility",
+   "provenance/chronology",
+   "verdict/control result"
+  ],
+  "tiers": {
+   "A": "score >= 3",
+   "B": "score = 2",
+   "C": "score = 1",
+   "D": "score = 0"
+  },
+  "limit": "mechanical density heuristic only; instrument-relative per key-collision disclosure 2026-12-20T2000Z cycle"
+ },
+ "totals": {
+  "files": 1700,
+  "byClass": {
+   "tier-b-anchored-or-reproducible": 140,
+   "tier-a-high-mechanical-density": 1366,
+   "operational-heartbeat": 111,
+   "tier-c-single-anchor": 10,
+   "tier-d-narrative-only": 1,
+   "binary-capture": 72
+  },
+  "byLane": {
+   "alva": 31,
+   "angel": 19,
+   "anomaly-watcher": 491,
+   "ariel": 61,
+   "arman": 31,
+   "arsen": 66,
+   "atlas": 59,
+   "avatar": 3,
+   "ci-doctor": 9,
+   "code-health": 30,
+   "code-reaper": 4,
+   "cto": 54,
+   "dana": 58,
+   "data-analyst": 367,
+   "devin-coach": 1,
+   "gino": 2,
+   "latency-optimizer": 1,
+   "pat": 59,
+   "product-engineer": 2,
+   "qa-engineer": 4,
+   "release-tester": 9,
+   "security-reviewer": 219,
+   "swarm-bot": 1,
+   "technical-writer": 60,
+   "viktor": 59
+  },
+  "bySignal": {
+   "command-query-output-vocabulary": 1475,
+   "provenance-or-chronology": 1418,
+   "verdict-or-control-result": 1222,
+   "exact-sha-or-hash-token": 945
+  }
+ },
+ "byLaneClass": {
+  "alva": {
+   "tier-a-high-mechanical-density": 29,
+   "operational-heartbeat": 2
+  },
+  "angel": {
+   "tier-b-anchored-or-reproducible": 3,
+   "tier-a-high-mechanical-density": 16
+  },
+  "anomaly-watcher": {
+   "tier-a-high-mechanical-density": 455,
+   "tier-b-anchored-or-reproducible": 34,
+   "tier-d-narrative-only": 1,
+   "tier-c-single-anchor": 1
+  },
+  "ariel": {
+   "tier-a-high-mechanical-density": 57,
+   "tier-b-anchored-or-reproducible": 4
+  },
+  "arman": {
+   "tier-b-anchored-or-reproducible": 2,
+   "tier-a-high-mechanical-density": 29
+  },
+  "arsen": {
+   "operational-heartbeat": 61,
+   "tier-a-high-mechanical-density": 5
+  },
+  "atlas": {
+   "tier-a-high-mechanical-density": 56,
+   "tier-b-anchored-or-reproducible": 3
+  },
+  "avatar": {
+   "tier-a-high-mechanical-density": 3
+  },
+  "ci-doctor": {
+   "tier-a-high-mechanical-density": 9
+  },
+  "code-health": {
+   "tier-a-high-mechanical-density": 28,
+   "tier-b-anchored-or-reproducible": 2
+  },
+  "code-reaper": {
+   "tier-a-high-mechanical-density": 3,
+   "tier-c-single-anchor": 1
+  },
+  "cto": {
+   "tier-a-high-mechanical-density": 48,
+   "tier-b-anchored-or-reproducible": 6
+  },
+  "dana": {
+   "tier-a-high-mechanical-density": 58
+  },
+  "data-analyst": {
+   "tier-a-high-mechanical-density": 342,
+   "tier-b-anchored-or-reproducible": 25
+  },
+  "devin-coach": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "gino": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "latency-optimizer": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "pat": {
+   "tier-b-anchored-or-reproducible": 7,
+   "tier-a-high-mechanical-density": 52
+  },
+  "product-engineer": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "qa-engineer": {
+   "tier-a-high-mechanical-density": 4
+  },
+  "release-tester": {
+   "tier-a-high-mechanical-density": 9
+  },
+  "security-reviewer": {
+   "operational-heartbeat": 48,
+   "tier-a-high-mechanical-density": 90,
+   "binary-capture": 71,
+   "tier-c-single-anchor": 4,
+   "tier-b-anchored-or-reproducible": 6
+  },
+  "swarm-bot": {
+   "binary-capture": 1
+  },
+  "technical-writer": {
+   "tier-b-anchored-or-reproducible": 33,
+   "tier-a-high-mechanical-density": 27
+  },
+  "viktor": {
+   "tier-b-anchored-or-reproducible": 15,
+   "tier-c-single-anchor": 4,
+   "tier-a-high-mechanical-density": 40
+  }
+ },
+ "qualityFlags": {
+  "filesWithActualCarriageReturnBytes": 108,
+  "textFilesWithActualCarriageReturnBytes": 37,
+  "filesWithMovingReferenceTerms": 425,
+  "filesWithLiteralBackslashR": 58,
+  "binaryOrCompressedFilesWithCarriageReturnBytes": 71,
+  "oversizeArtifacts": 39
+ },
+ "oversizeArtifacts": [
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-01-prepare-page.png",
+   "bytes": 678587
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-02-portal-with-package.png",
+   "bytes": 882487
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-03-ceremony.png",
+   "bytes": 509899
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-04-signed.png",
+   "bytes": 862159
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-06-after-valid-decline.png",
+   "bytes": 829224
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-07-before-countersign.png",
+   "bytes": 2120269
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-08-after-countersign.png",
+   "bytes": 2137253
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-g13-01-suspended-portal.png",
+   "bytes": 848034
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_ancillary-revenue.png",
+   "bytes": 2337815
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_compliance.png",
+   "bytes": 1810173
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_contractor_portal.png",
+   "bytes": 699243
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_contractor_portal_agreements.png",
+   "bytes": 871331
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_contractors.png",
+   "bytes": 1350599
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_equipment-financing.png",
+   "bytes": 731126
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_equipment.png",
+   "bytes": 1435821
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_lease-agreements.png",
+   "bytes": 508402
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_legal-documents.png",
+   "bytes": 1593053
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_legal-workflows.png",
+   "bytes": 587176
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_ownership-progress.png",
+   "bytes": 654702
+  },
+  {
+   "path": "lane-evidence/security-reviewer/run2-environment-resident-evidence-9c1b812d/9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/eg-probe_settlements.png",
+   "bytes": 1478053
+  }
+ ],
+ "carriageReturn": {
+  "textFilesWithCrBytes": 37,
+  "binaryOrCompressedWithCrBytes": 71
+ }
+}

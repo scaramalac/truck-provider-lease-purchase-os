@@ -1,0 +1,66 @@
+docs-semantics-batch3-review-probe
+PASS P11-025 commit identity exact
+PASS P11-025 commit exact path set
+PASS P11-025 commit no controlled surface
+PASS P11-025 md canonical identity exact
+PASS P11-025 csv canonical identity exact
+PASS P11-025 art canonical identity exact
+PASS P11-025 matrix md LF-only / csv CRLF
+PASS P11-034 commit identity exact
+PASS P11-034 commit exact path set
+PASS P11-034 commit no controlled surface
+PASS P11-034 md canonical identity exact
+PASS P11-034 csv canonical identity exact
+PASS P11-034 art canonical identity exact
+PASS P11-034 matrix md LF-only / csv CRLF
+PASS P11-013 commit identity exact
+PASS P11-013 commit exact path set
+PASS P11-013 commit no controlled surface
+PASS P11-013 md canonical identity exact
+PASS P11-013 csv canonical identity exact
+PASS P11-013 art canonical identity exact
+PASS P11-013 matrix md LF-only / csv CRLF
+PASS P11-029 commit identity exact
+PASS P11-029 commit exact path set
+PASS P11-029 commit no controlled surface
+PASS P11-029 md canonical identity exact
+PASS P11-029 csv canonical identity exact
+PASS P11-029 art canonical identity exact
+PASS P11-029 matrix md LF-only / csv CRLF
+PASS P11-026 commit identity exact
+PASS P11-026 commit exact path set
+PASS P11-026 commit no controlled surface
+PASS P11-026 md canonical identity exact
+PASS P11-026 csv canonical identity exact
+PASS P11-026 art canonical identity exact
+PASS P11-026 matrix md LF-only / csv CRLF
+PASS all five commits ancestors of integration head
+PASS P11-025 row unchanged at integration head
+PASS P11-013 row unchanged at integration head
+PASS P11-029 row unchanged at integration head
+PASS P11-026 row unchanged at integration head
+PASS P11-034 row superseded at integration head by precision repair
+PASS P11-025 row needles exact
+PASS P11-025 classification exact
+PASS P11-034 scope-repair row needles exact
+PASS P11-034 scope row classification exact
+PASS P11-013 row needles exact
+PASS P11-013 classification exact
+PASS P11-029 row needles exact
+PASS P11-026 row needles exact
+PASS P11-025 action facts exact
+PASS P11-025 lifecycle facts exact
+PASS P11-025 no notarization_records anywhere
+PASS P11-025 migrations 0121/0124 hardening exist
+PASS P11-013 signing mode facts exact
+PASS P11-013 both ceremony routes exist
+PASS P11-013 mobile-first label exact
+PASS P11-013 390px viewport coverage is workflow detail not ceremony
+PASS P11-029 fact-derivation facts exact
+PASS P11-029 migration 0098 facts exact
+PASS P11-026 generation snapshot facts exact
+PASS P11-026 exactly 32 superseding / 17 none-valued inventory entries
+PASS P11-026 signature_amendment_records exists in schema but unused in app/lib
+PASS P11-026 no contract_amendments table exists
+PASS P11-026 redlines directory exists
+summary: 64/64 PASS

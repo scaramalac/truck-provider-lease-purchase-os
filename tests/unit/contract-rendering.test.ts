@@ -7,7 +7,7 @@ function payload(overrides: Partial<ContractTransactionPayload> = {}): ContractT
   return {
     transactionType: 'accelerated_lease_purchase', effectiveDate: '2026-04-01', commencementDate: '2026-04-01', endDate: '2028-03-31',
     contractorLegalName: 'Synthetic Contractor', contractorEmail: 'c@example.invalid', contractorPhone: '555', contractorStatus: 'active',
-    carrierLegalName: 'Truck Provider LLC', carrierAddress: 'Address', carrierEmail: 'info@truckprovider.com', carrierUsdot: 'USDOT', carrierMc: 'MC',
+    carrierLegalName: 'Truck Provider LLC', carrierAddress: 'Address', carrierEmail: 'synthetic.owner@example.invalid', carrierUsdot: 'USDOT', carrierMc: 'MC',
     lessorLegalName: 'Independent Lessor LLC', lessorAddress: 'Lessor Address', lessorEmail: 'lessor@example.invalid', lessorIndependenceConfirmed: true,
     financingProviderType: 'independent_financing_provider', relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.', financingChargeCents: 2260100, nominalAnnualFinancingRatePercent: 43.5789, paymentContinuationIndependentOfCarrier: true,
     tractorUnitId: 'tractor-id', tractorUnitNumber: 'T-1', tractorVin: 'TRACTORVIN1', tractorYearMakeModel: '2021 Tractor', tractorOdometerMiles: 100000,
@@ -74,6 +74,83 @@ describe('structured transaction-specific contract rendering', () => {
     const report = scanUnresolvedContractFields('test-document', sections);
     expect(report.find((entry) => entry.line.includes('DISPUTE FORUM'))?.classification).toBe('unresolved_legal_or_business_decision');
     expect(report.find((entry) => entry.line.includes('Signature'))?.classification).toBe('intentional_future_event');
+  });
+
+  it('populates the dual-track weekly payment line transaction-type-aware without injecting into the wrong track label', () => {
+    const line = 'Weekly truck payment: accelerated ownership track $[500–750] or walk-away lease track $[500–850].';
+    const accelerated = populateTemplateSections([{ heading: 'Test', body: line }], payload({ weeklyPaymentCents: 65000 }), 'driver-facing-total-cost-disclosure');
+    const acceleratedBody = accelerated.map((section) => section.body).join('\n');
+    expect(acceleratedBody).toContain('Weekly truck payment: $650.00 — accelerated ownership track selected.');
+    expect(acceleratedBody).not.toContain('[500–750]');
+    expect(acceleratedBody).not.toContain('[500–850]');
+    const walkaway = populateTemplateSections([{ heading: 'Test', body: line }], payload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85000 }), 'driver-facing-total-cost-disclosure');
+    const walkawayBody = walkaway.map((section) => section.body).join('\n');
+    expect(walkawayBody).toContain('Weekly truck payment: $850.00 — walk-away lease track selected.');
+    expect(walkawayBody).not.toContain('accelerated ownership track $850.00');
+    expect(walkawayBody).not.toContain('[500–850]');
+  });
+
+  it('populates walk-away bracket forms including the modeled-range variant', () => {
+    const input = payload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 80000 });
+    const sections = populateTemplateSections([{ heading: 'Test', body: [
+      'Weekly walk-away lease payment: $[500–850 modeled range].',
+      'Walk-away lease payment: $[500–850] weekly per Walk-Away Lease Option Addendum.'
+    ].join('\n') }], input, 'walk-away-lease-option-addendum');
+    const body = sections.map((section) => section.body).join('\n');
+    expect(body).toContain('Weekly walk-away lease payment: $800.00.');
+    expect(body).toContain('Walk-away lease payment: $800.00 weekly per Walk-Away Lease Option Addendum.');
+    expect(body).not.toContain('[500–850');
+  });
+
+  it('classifies surviving 500–850 bracket forms as missing transaction input', () => {
+    const report = scanUnresolvedContractFields('test-document', [
+      { heading: 'Test', body: 'Weekly walk-away lease payment: $[500–850 modeled range].' }
+    ]);
+    expect(report.find((entry) => entry.line.includes('500–850'))?.classification).toBe('missing_transaction_input');
+  });
+
+  it('populates the TP-LP-007 deduction-authorization dual-track line transaction-type-aware', () => {
+    const line = '- Accelerated ownership truck payment: $[500–750] weekly per Equipment Schedule, or walk-away lease payment: $[500–850] weekly per Walk-Away Lease Option Addendum. The first two weekly truck payments are deferred, not waived.';
+    const accelerated = populateTemplateSections([{ heading: 'Test', body: line }], payload({ weeklyPaymentCents: 65000 }), 'settlement-deduction-chargeback-authorization');
+    const acceleratedBody = accelerated.map((section) => section.body).join('\n');
+    expect(acceleratedBody).toContain('- Accelerated ownership truck payment: $650.00 weekly per Equipment Schedule. The first two weekly truck payments are deferred, not waived.');
+    expect(acceleratedBody).not.toContain('walk-away lease payment: $650.00');
+    expect(acceleratedBody).not.toContain('[500–750]');
+    expect(acceleratedBody).not.toContain('[500–850]');
+    const walkaway = populateTemplateSections([{ heading: 'Test', body: line }], payload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 80000 }), 'settlement-deduction-chargeback-authorization');
+    const walkawayBody = walkaway.map((section) => section.body).join('\n');
+    expect(walkawayBody).toContain('- Walk-away lease payment: $800.00 weekly per Walk-Away Lease Option Addendum. The first two weekly truck payments are deferred, not waived.');
+    expect(walkawayBody).not.toContain('Accelerated ownership truck payment: $800.00');
+    expect(walkawayBody).not.toContain('[500–750]');
+    expect(walkawayBody).not.toContain('[500–850]');
+  });
+
+  it('never renders a single transaction payment into both TP-LP-007 track slots', () => {
+    const line = '- Accelerated ownership truck payment: $[500–750] weekly per Equipment Schedule, or walk-away lease payment: $[500–850] weekly per Walk-Away Lease Option Addendum.';
+    for (const [transactionType, cents, wrongLabel] of [['accelerated_lease_purchase', 70000, 'walk-away lease payment: $700.00'], ['walkaway_lease', 84000, 'Accelerated ownership truck payment: $840.00']] as const) {
+      const sections = populateTemplateSections([{ heading: 'Test', body: line }], payload({ transactionType, weeklyPaymentCents: cents }), 'settlement-deduction-chargeback-authorization');
+      const body = sections.map((section) => section.body).join('\n');
+      expect(body).not.toContain(wrongLabel);
+      expect((body.match(/weekly per /g) ?? []).length).toBe(1);
+    }
+  });
+
+  it('classifies a surviving unfilled TP-LP-007 dual-track line as missing transaction input', () => {
+    const report = scanUnresolvedContractFields('settlement-deduction-chargeback-authorization', [
+      { heading: 'Test', body: '- Accelerated ownership truck payment: $[500–750] weekly per Equipment Schedule, or walk-away lease payment: $[500–850] weekly per Walk-Away Lease Option Addendum.' }
+    ]);
+    const entries = report.filter((entry) => entry.line.includes('500–750') || entry.line.includes('500–850'));
+    expect(entries.length).toBeGreaterThan(0);
+    expect(entries[0]?.classification).toBe('missing_transaction_input');
+  });
+
+  it('leaves no unresolved transaction-input brackets after rendering the genuine TP-LP-007 source section for both transaction types', () => {
+    const sourceLine = '- Accelerated ownership truck payment: $[500–750] weekly per Equipment Schedule, or walk-away lease payment: $[500–850] weekly per Walk-Away Lease Option Addendum. The first two weekly truck payments are deferred, not waived, with no interest or penalty and are added to the end of the schedule only if the applicable independent equipment lessor approves in writing.';
+    for (const transactionType of ['accelerated_lease_purchase', 'walkaway_lease'] as const) {
+      const sections = populateTemplateSections([{ heading: 'Test', body: sourceLine }], payload({ transactionType, weeklyPaymentCents: transactionType === 'walkaway_lease' ? 82000 : 64000 }), 'settlement-deduction-chargeback-authorization');
+      const unresolved = scanUnresolvedContractFields('settlement-deduction-chargeback-authorization', sections);
+      expect(unresolved.filter((entry) => entry.classification === 'missing_transaction_input')).toEqual([]);
+    }
   });
 
   it('detects cross-document controlled-term inconsistency', () => {

@@ -1,0 +1,88 @@
+{
+  "schema_version": "ci-doctor-db-pool-cli-exit-timing-analysis/v1",
+  "published_at_utc": "2026-12-18T09:41:00Z",
+  "lane": "ci-doctor",
+  "base": {
+    "commit_sha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "tree_sha": "44b340e59e16953c88a8c7ae01603b7ad1d71e33",
+    "ci_run_id": 50256871146,
+    "validate_job_id": 155005715488,
+    "validate_job_duration_seconds": 1098,
+    "validate_steps_success": "55/55",
+    "canonical_log": "lane-evidence/ariel/trigger4-ci-verification-4d5fb191/validate-job-50256871146.log.gz",
+    "step_timing_record": "lane-evidence/ci-doctor/ci-validate-step-timing-4d5fb191-2026-12-18.json"
+  },
+  "measured_exit_tails": [
+    {
+      "step_id": "database_seed",
+      "command": "npm run db:seed",
+      "final_output_line": 617,
+      "next_step_line": 618,
+      "final_output_at": "2026-12-18T08:29:45.4517842Z",
+      "next_step_at": "2026-12-18T08:29:55.9609329Z",
+      "tail_seconds": 10.509,
+      "final_output": "synthetic seed complete"
+    },
+    {
+      "step_id": "performance_smoke",
+      "command": "npm run test:performance",
+      "final_output_line": 2195,
+      "next_step_line": 2196,
+      "final_output_at": "2026-12-18T08:44:59.6164246Z",
+      "next_step_at": "2026-12-18T08:45:09.6501716Z",
+      "tail_seconds": 10.034,
+      "final_output": "performance smoke passed: 8 query groups, concurrency 4, slowest serial p95 73.83ms (journal balance aggregation), slowest concurrent p95 117.3ms (journal balance aggregation)"
+    },
+    {
+      "step_id": "audit_chain",
+      "command": "npm run verify:audit-chain",
+      "final_output_line": 2234,
+      "next_step_line": 2235,
+      "final_output_at": "2026-12-18T08:45:10.8244180Z",
+      "next_step_at": "2026-12-18T08:45:20.8389045Z",
+      "tail_seconds": 10.014,
+      "final_output": "audit chain verification passed: 926 chained events across 33 organization scopes"
+    },
+    {
+      "step_id": "release_candidate_audit",
+      "command": "npm run audit:release-candidate",
+      "final_output_line": 3014,
+      "next_step_line": 3015,
+      "final_output_at": "2026-12-18T08:45:28.0859423Z",
+      "next_step_at": "2026-12-18T08:45:38.0778178Z",
+      "tail_seconds": 9.992,
+      "final_output": "release-candidate audit complete: 37 pass, 8 warnings, 0 failures; evidence=.release-evidence; artifactSetSha256=171957b6f9203b2cfaed6ca778e543a06e2d7b42c2e4577525999481284a15a6"
+    }
+  ],
+  "measured_tail_total_seconds": 40.549,
+  "measured_tail_share_of_validate_job": 0.0369,
+  "causal_chain": {
+    "pool_configuration": "lib/db.ts:8-18 registers process-global pg Pool instances with idleTimeoutMillis 10_000 at lib/db.ts:15",
+    "pool_use": "systemDb/withDbContext use getPool; migrationFixtureDb delegates to withDbContext through scripts/fixture-db.ts",
+    "missing_cleanup": "the four measured commands complete main() without closing registered pools and without an explicit success process.exit",
+    "runner_shape": "GitHub Actions starts the next step only after the prior shell process exits; the measured tail is therefore serial validate critical-path time"
+  },
+  "inventory": {
+    "patched_measured_ci_entrypoints": [
+      "scripts/seed.ts",
+      "scripts/performance-smoke.ts",
+      "scripts/verify-audit-chain.ts",
+      "scripts/release-candidate-audit.ts"
+    ],
+    "patched_same_shape_ci_entrypoint_without_observed_tail": [
+      "scripts/frontend-performance-audit.ts (last fixture arrangement is followed by >10s of browser measurement in the pinned run, so the idle timeout expires before process completion)"
+    ],
+    "patched_same_shape_nonworkflow_cli": [
+      "scripts/calculate-performance-scores.ts"
+    ],
+    "deduplicated_existing_cleanup": [
+      "scripts/runtime-conformance-harness.ts already closed pools in a local helper; patch only centralizes that exact logic"
+    ],
+    "excluded_with_reason": [
+      "scripts/simulate-lifecycle.ts already uses explicit success process.exit(0)",
+      "scripts/reset-db.ts and scripts/migrate.ts explicitly end their direct pools",
+      "Vitest and Playwright suites use runner-owned worker/process lifecycle and are outside this narrow CLI-entrypoint defect class"
+    ]
+  },
+  "nonduplication": "lane-evidence/latency-optimizer/ci-runtime-analysis.md addresses E2E parallelism, job splitting, evidence-scan duplication, and seed fixture-cost profiling; it does not propose or implement pooled CLI process-exit cleanup. This measurement is orthogonal fixed overhead in the existing serial chain."
+}

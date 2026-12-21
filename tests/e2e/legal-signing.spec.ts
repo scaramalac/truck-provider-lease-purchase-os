@@ -1,10 +1,12 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
-import { decryptSecret } from '../../lib/crypto';
+import { migrationFixtureDb } from '../../scripts/fixture-db';
+import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
 import bcrypt from 'bcryptjs';
 import { createGeneratedSignatureFixture } from '../unit/legal-signature-fixture';
+import { sha256Hex } from '../../lib/legal-workflow/signature-provider';
 
 function password() {
   const value = process.env.E2E_OWNER_PASSWORD;
@@ -12,25 +14,23 @@ function password() {
   return value;
 }
 
+const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
 async function signIn(page: Page, email: string, destination: RegExp) {
-  const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(
-    `select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [email]
-  ));
-  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+       select id,$2,now(),null,null from users where email=$1
+       on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+      [email, encryptSecret(knownTestTotpSecret)]
+    );
+    await db.query(`update users set mfa_enabled=true where email=$1`, [email]);
+  });
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password());
-  if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
+  await page.locator('input[name="otp"]').fill(generateTotpCode(knownTestTotpSecret));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  if (!enrollment.rows[0]) {
-    await Promise.race([page.waitForURL(/mfa-setup/), page.waitForURL(destination)]);
-    if (new URL(page.url()).pathname.includes('mfa-setup')) {
-      const uri = await page.locator('textarea').inputValue();
-      const secret = new URL(uri).searchParams.get('secret');
-      await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-      await page.getByRole('button', { name: 'Confirm MFA' }).click();
-    }
-  }
   await page.waitForURL(destination);
 }
 
@@ -49,13 +49,105 @@ async function contractorRecipientId(workflowInstanceId: string) {
   return recipient.rows[0]!.id;
 }
 
+test('controlled signing prerequisite failures render operator errors without crashing', async ({ browser }: { browser: Browser }) => {
+  test.setTimeout(180000);
+  const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
+  const ownerEmail = 'synthetic.owner@example.invalid';
+  const fixture = await migrationFixtureDb(async (db) => {
+    const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+    const created = await createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
+    await db.query(
+      `update legal_required_document_instances set generated_document_id=null,updated_at=now() where organization_id=$1 and workflow_instance_id=$2`,
+      [organization.rows[0]!.id, created.workflow_instance_id]
+    );
+    return created;
+  });
+
+  const managementContext = await browser.newContext();
+  const managementPage = await managementContext.newPage();
+  await signIn(managementPage, ownerEmail, /dashboard/);
+  await managementPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
+  await managementPage.locator('input[name="syntheticReadinessAcknowledgment"]').check();
+  await managementPage.getByRole('button', { name: 'Prepare synthetic signing package' }).click();
+  await expect(managementPage).toHaveURL(new RegExp(`/legal-workflows/${fixture.workflow_instance_id}\\?signing_error=no-signature-ready-documents`));
+  await expect(managementPage.getByText('generate the transaction-specific signature-ready documents first')).toBeVisible();
+  await expect(managementPage.getByRole('button', { name: 'Prepare synthetic signing package' })).toBeVisible();
+
+  await systemDb(async (db) => {
+    const organization = await db.query<{ organization_id: string }>(`select organization_id from legal_workflow_instances where id=$1`, [fixture.workflow_instance_id]);
+    await db.query(
+      `update legal_required_document_instances rdi
+          set generated_document_id=cgd.id,state='awaiting_internal_approval',updated_at=now()
+         from legal_document_manifest_entries me,legal_workflow_instances wi,contract_generated_documents cgd
+        where rdi.organization_id=$1 and rdi.workflow_instance_id=$2
+          and me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
+          and wi.id=rdi.workflow_instance_id and wi.organization_id=rdi.organization_id
+          and cgd.organization_id=rdi.organization_id and cgd.contract_instance_id=wi.contract_instance_id and cgd.slug=me.slug`,
+      [organization.rows[0]!.organization_id, fixture.workflow_instance_id]
+    );
+    await db.query(
+      `update legal_required_document_instances set generated_document_id=$1,state='ready_for_signature',updated_at=now() where organization_id=$2 and id=$3`,
+      [fixture.generated_document_id, organization.rows[0]!.organization_id, fixture.required_document_instance_id]
+    );
+    await db.query(
+      `insert into electronic_consent_records(organization_id,contractor_id,consent_type,consent_document_version,action,consent_method,intent_confirmed,evidence)
+       values($1,$2,'electronic_signatures','synthetic-electronic-consent-v1','withdrawn','test_setup_withdrawal',false,'{}'::jsonb)`,
+      [organization.rows[0]!.organization_id, fixture.contractor_id]
+    );
+  });
+  await managementPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
+  await managementPage.locator('input[name="syntheticReadinessAcknowledgment"]').check();
+  await managementPage.getByRole('button', { name: 'Prepare synthetic signing package' }).click();
+  await expect(managementPage).toHaveURL(new RegExp(`/legal-workflows/${fixture.workflow_instance_id}\\?signing_error=contractor-consent-required`));
+  await expect(managementPage.getByText('contractor must first grant current affirmative electronic signature consent')).toBeVisible();
+  await expect(managementPage.getByRole('button', { name: 'Prepare synthetic signing package' })).toBeVisible();
+
+  await systemDb(async (db) => {
+    const organization = await db.query<{ organization_id: string }>(`select organization_id from legal_workflow_instances where id=$1`, [fixture.workflow_instance_id]);
+    await db.query(
+      `insert into electronic_consent_records(organization_id,contractor_id,consent_type,consent_document_version,action,consent_method,intent_confirmed,evidence)
+       values($1,$2,'electronic_signatures','synthetic-electronic-consent-v1','granted','test_setup_grant',true,'{}'::jsonb)`,
+      [organization.rows[0]!.organization_id, fixture.contractor_id]
+    );
+  });
+  await managementPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
+  await managementPage.locator('input[name="syntheticReadinessAcknowledgment"]').check();
+  await managementPage.getByRole('button', { name: 'Prepare synthetic signing package' }).click();
+  await expect(managementPage).toHaveURL(new RegExp(`/legal-workflows/${fixture.workflow_instance_id}`));
+  await expect(managementPage.getByText(/0\/2 signers|1\/2 signers/).first()).toBeVisible();
+
+  const contractorContext = await browser.newContext();
+  const contractorPage = await contractorContext.newPage();
+  await signIn(contractorPage, contractorEmail, /portal/);
+  await contractorPage.goto('/portal/agreements');
+  const recipientId = await contractorRecipientId(fixture.workflow_instance_id);
+  const signingForm = contractorPage.locator(`form:has(input[name="signatureEnvelopeRecipientId"][value="${recipientId}"])`);
+  await completeAffirmativeForm(signingForm, 'Synthetic Contractor Signer');
+  await signingForm.getByRole('button', { name: 'Review and sign synthetic package' }).click();
+  await expect(contractorPage).toHaveURL(/\/portal\/agreements\/sign\//);
+  await completeAffirmativeForm(contractorPage.locator('form:has(input[name="signatureIntent"])').first(), 'Wrong Legal Name', 'signatureIntent');
+  await contractorPage.getByRole('button', { name: 'Sign synthetic package' }).click();
+  await expect(contractorPage).toHaveURL(/\/portal\/agreements\/sign\/[0-9a-f-]+\?signing_error=typed-name-mismatch/);
+  await expect(contractorPage.getByText('typed legal name must exactly match')).toBeVisible();
+  await expect(contractorPage.getByRole('button', { name: 'Sign synthetic package' })).toBeVisible();
+
+  await contractorContext.close();
+  await managementContext.close();
+});
+
 test('synthetic signing wizard completes contractor signature and carrier countersignature with execution evidence', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(180000);
   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
-  const ownerEmail = 'info@truckprovider.com';
-  const fixture = await systemDb(async (db) => {
+  const ownerEmail = 'synthetic.owner@example.invalid';
+  const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-    return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
+    const created = await createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
+    await db.query(
+      `insert into electronic_consent_records(organization_id,contractor_id,consent_type,consent_document_version,action,consent_method,intent_confirmed,evidence)
+       values($1,$2,'electronic_signatures','synthetic-electronic-consent-v1','withdrawn','test_setup_withdrawal',false,'{}'::jsonb)`,
+      [organization.rows[0]!.id, created.contractor_id]
+    );
+    return created;
   });
 
   const contractorContext = await browser.newContext();
@@ -121,6 +213,32 @@ test('synthetic signing wizard completes contractor signature and carrier counte
   ));
   expect(evidence.rows[0]).toMatchObject({ document_state: 'executed_copy_delivered', envelope_status: 'completed', executed: '1', delivered: '2' });
 
+  const requestCaptureEvidence = await systemDb(async (db) => {
+    const workflow = await db.query<{ organization_id: string }>(`select organization_id from legal_workflow_instances where id=$1`, [fixture.workflow_instance_id]);
+    return db.query<{ consent_agent_hash: string | null; intent_hashed: string; intent_total: string; session_hashed: string; session_total: string }>(
+      `with envelope as (
+        select se.id,se.signature_request_id
+          from signature_envelopes se
+         where se.organization_id=$1 and se.workflow_instance_id=$3
+         order by se.created_at desc limit 1
+      )
+      select
+        (select evidence->'capture'->>'userAgentHash' from electronic_consent_records where organization_id=$1 and contractor_id=$2 order by occurred_at desc,created_at desc limit 1) consent_agent_hash,
+        count(distinct pir.id) filter(where pir.evidence->'capture'->>'userAgentHash' is not null)::text intent_hashed,
+        count(distinct pir.id)::text intent_total,
+        count(distinct ess.id) filter(where ess.evidence->'capture'->>'userAgentHash' is not null)::text session_hashed,
+        count(distinct ess.id)::text session_total
+        from envelope e
+        join signature_package_intent_records pir on pir.organization_id=$1 and pir.signature_request_id=e.signature_request_id
+        left join embedded_signing_sessions ess on ess.organization_id=$1 and ess.signature_envelope_id=e.id and ess.status='completed'
+       group by e.id`,
+      [workflow.rows[0]!.organization_id, fixture.contractor_id, fixture.workflow_instance_id]
+    );
+  });
+  expect(requestCaptureEvidence.rows[0]).toMatchObject({ intent_hashed: '2', intent_total: '2', session_hashed: '2', session_total: '2' });
+  expect(requestCaptureEvidence.rows[0]!.consent_agent_hash).toMatch(/^[0-9a-f]{64}$/);
+  expect(requestCaptureEvidence.rows[0]!.consent_agent_hash).not.toBe(sha256Hex('server-action'));
+
   await contractorPage.goto('/portal/agreements');
   await expect(contractorPage.getByText('completed').first()).toBeVisible();
   await expect(contractorPage.getByText('executed copy delivered').first()).toBeVisible();
@@ -131,8 +249,8 @@ test('synthetic signing wizard completes contractor signature and carrier counte
 test('contractor decline creates an explicit terminal synthetic lifecycle outcome', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(180000);
   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
-  const ownerEmail = 'info@truckprovider.com';
-  const fixture = await systemDb(async (db) => {
+  const ownerEmail = 'synthetic.owner@example.invalid';
+  const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
   });
@@ -180,8 +298,8 @@ test('contractor decline creates an explicit terminal synthetic lifecycle outcom
 
 test('manual wet-signature evidence requires review before lifecycle completion evidence', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(120000);
-  const ownerEmail = 'info@truckprovider.com';
-  const fixture = await systemDb(async (db) => {
+  const ownerEmail = 'synthetic.owner@example.invalid';
+  const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail: 'synthetic.performance.contractor1@example.invalid' });
   });
@@ -197,7 +315,7 @@ test('manual wet-signature evidence requires review before lifecycle completion 
   await expect(page).toHaveURL(new RegExp(`/legal-workflows/${fixture.workflow_instance_id}`));
   await expect(page.getByText('pending review').first()).toBeVisible();
   const reviewerEmail = `synthetic.independent.reviewer.${fixture.workflow_instance_id.slice(0, 8)}@example.invalid`;
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ organization_id: string }>(`select organization_id from legal_workflow_instances where id=$1`, [fixture.workflow_instance_id]);
     const organizationId = organization.rows[0]!.organization_id;
     const reviewer = await db.query<{ id: string }>(

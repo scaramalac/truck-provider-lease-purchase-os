@@ -1,0 +1,383 @@
+{
+  "generatedUtc": "2026-12-17T18:30:01.845Z",
+  "gitHead": "d071f608e2853bc8529f1a2ddd5c8f61d276bb0c",
+  "productDiffFromTranche1BaselineFiles": 0,
+  "surfaces": [
+    {
+      "id": "freight-settlement-bridge-schema",
+      "path": "db/migrations/0041_settlement_freight_contract_reconciliation.sql",
+      "sha256": "35a4bd796a8a3ae2493cd13f533c83a8a2e405acf30a44379ca47c5042138dc2",
+      "needles": {
+        "create table if not exists freight_transactions": {
+          "found": true,
+          "line": 11
+        },
+        "linehaul_cents": {
+          "found": true,
+          "line": 21
+        },
+        "accessorial_cents": {
+          "found": true,
+          "line": 22
+        },
+        "loaded_miles": {
+          "found": true,
+          "line": 23
+        },
+        "empty_miles": {
+          "found": true,
+          "line": 24
+        },
+        "approved_for_settlement": {
+          "found": true,
+          "line": 26
+        },
+        "unique (organization_id, provider, contractor_id, external_record_id, revision_identifier)": {
+          "found": true,
+          "line": 34
+        }
+      }
+    },
+    {
+      "id": "settlement-reversal-and-control-actions",
+      "path": "lib/actions/settlements.ts",
+      "sha256": "1f286e36c501f1e98f62453e40f909c9f8cfba59301d6132d9909a07cb2cd990",
+      "needles": {
+        "source_linehaul_control_cents": {
+          "found": true,
+          "line": 252
+        },
+        "insert into reconciliation_records": {
+          "found": true,
+          "line": 368
+        },
+        "export async function reverseSettlementAction": {
+          "found": true,
+          "line": 713
+        },
+        "posting batch cannot be posted again": {
+          "found": false,
+          "line": null
+        },
+        "bank_reconciliation": {
+          "found": true,
+          "line": 528
+        },
+        "settlement-funded purchase payment already has reversal evidence": {
+          "found": true,
+          "line": 849
+        }
+      }
+    },
+    {
+      "id": "settlement-line-integrity-schema",
+      "path": "db/migrations/0040_settlement_escrow_operational_accounting.sql",
+      "sha256": "8ed83ae6473b3dca414ee9852ea4db00fa0fcc2809aaeb77d7ca2eb343ccce43",
+      "needles": {
+        "reversal_of_id": {
+          "found": true,
+          "line": 35
+        },
+        "deduction and reserve contribution lines require documented contractual or legal basis": {
+          "found": true,
+          "line": 69
+        },
+        "reversal_credit": {
+          "found": true,
+          "line": 52
+        },
+        "reversal_debit": {
+          "found": true,
+          "line": 52
+        }
+      }
+    },
+    {
+      "id": "journal-immutability-and-reversal-schema",
+      "path": "db/migrations/0012_journal_reversal_integrity.sql",
+      "sha256": "eb770fe3545c696268fa528877dd5cfd84c9463b7623cf0f13bc216118d19a56",
+      "needles": {
+        "posted journal entries cannot be deleted; create a reversal": {
+          "found": true,
+          "line": 31
+        },
+        "posted journal entries cannot be changed; create a reversal": {
+          "found": true,
+          "line": 44
+        },
+        "reversal entry must reference a posted journal entry": {
+          "found": true,
+          "line": 14
+        }
+      }
+    },
+    {
+      "id": "journal-transactional-posting-schema",
+      "path": "db/migrations/0013_reversal_posting_function.sql",
+      "sha256": "2f0a92a9dbf6e74d073e01c7cbfeef9e9ddb9f8c6e1e973b4e1efe5a47e1f6e4",
+      "needles": {
+        "posting batch cannot be posted again": {
+          "found": true,
+          "line": 36
+        },
+        "p_reversal_of_id": {
+          "found": true,
+          "line": 14
+        },
+        "set status='posted'": {
+          "found": true,
+          "line": 61
+        }
+      }
+    },
+    {
+      "id": "integration-csv-control-totals",
+      "path": "lib/integrations/csv.ts",
+      "sha256": "84a3c43c5666260347b66bc02c1d8f1c8cddb03eded5af71d0048f92d0588515",
+      "needles": {
+        "export function controlTotals": {
+          "found": true,
+          "line": 109
+        },
+        "gross_amount_cents": {
+          "found": true,
+          "line": 66
+        },
+        "settlement_line: import processing is not implemented": {
+          "found": true,
+          "line": 80
+        },
+        "delivery_document: required": {
+          "found": true,
+          "line": 98
+        }
+      }
+    },
+    {
+      "id": "integration-idempotency-primitive",
+      "path": "lib/integrations/idempotency.ts",
+      "sha256": "2ba6d4a376198fa0b721be26f5e596eafc5f47e2383611664739067d694584c5",
+      "needles": {
+        "executeIdempotentIntegrationOperation": {
+          "found": true,
+          "line": 53
+        },
+        "same key used for a different request": {
+          "found": true,
+          "line": 65
+        },
+        "runExclusive": {
+          "found": true,
+          "line": 10
+        },
+        "retryable_failure": {
+          "found": true,
+          "line": 69
+        }
+      }
+    },
+    {
+      "id": "integration-provider-contracts",
+      "path": "lib/integrations/contracts.ts",
+      "sha256": "0605ba6f3deae9f8add3f06cda1551139b41b343c6a95622e158430c626d1181",
+      "needles": {
+        "mockOnly: true": {
+          "found": true,
+          "line": 13
+        },
+        "productionActivated: false": {
+          "found": true,
+          "line": 14
+        },
+        "productionWritebackEnabled: false": {
+          "found": true,
+          "line": 15
+        },
+        "integrationControlTotals": {
+          "found": true,
+          "line": 30
+        },
+        "never deduction application": {
+          "found": true,
+          "line": 96
+        }
+      }
+    },
+    {
+      "id": "datatruck-import-state-machine",
+      "path": "lib/integrations/datatruck-import.ts",
+      "sha256": "58401a0f9f100662b8dba3d1a61096727b51cccd52df4d15770d27252e052e6f",
+      "needles": {
+        "status: 'duplicate'": {
+          "found": true,
+          "line": 76
+        },
+        "Import control totals do not reconcile": {
+          "found": true,
+          "line": 175
+        },
+        "duplicate external record/revision": {
+          "found": true,
+          "line": 87
+        },
+        "does not overwrite master records": {
+          "found": true,
+          "line": 50
+        }
+      }
+    },
+    {
+      "id": "hybrid-financial-scenario-engine",
+      "path": "lib/finance/engine.ts",
+      "sha256": "0c3caad1974e992613388fcac0974fe18a854aa1858a14ede9702a94fb7d91c5",
+      "needles": {
+        "actualVsProjected": {
+          "found": true,
+          "line": 601
+        },
+        "fleetMix": {
+          "found": true,
+          "line": 479
+        },
+        "profitBeforeSeparatelyModeledCostsAnnual": {
+          "found": true,
+          "line": 427
+        },
+        "carrierOnly": {
+          "found": true,
+          "line": 443
+        },
+        "workingCapitalRequirement": {
+          "found": true,
+          "line": 549
+        }
+      }
+    },
+    {
+      "id": "ancillary-service-economics",
+      "path": "lib/finance/ancillary.ts",
+      "sha256": "18f8fbc22030b5badd910858c29b27ee97c4ea2a190b926483ad98ed0ecbefbf",
+      "needles": {
+        "calculateAncillaryPortfolio": {
+          "found": true,
+          "line": 242
+        },
+        "unapprovedAnnualNetContributionCents": {
+          "found": true,
+          "line": 70
+        },
+        "alreadyIncludedInLegacyModel": {
+          "found": true,
+          "line": 42
+        },
+        "pass-through": {
+          "found": true,
+          "line": 184
+        }
+      }
+    },
+    {
+      "id": "performance-forecast-benefit",
+      "path": "lib/performance/analytics.ts",
+      "sha256": "240c8a0d19c495b3e179e6aac21e5ad982b8be6f0101252a6ec7cd046e542557",
+      "needles": {
+        "estimatePerformanceBenefit": {
+          "found": true,
+          "line": 40
+        },
+        "totalBenefit": {
+          "found": true,
+          "line": 65
+        },
+        "pearsonCorrelation": {
+          "found": true,
+          "line": 15
+        }
+      }
+    },
+    {
+      "id": "maintenance-repair-profitability-schema",
+      "path": "db/migrations/0053_ancillary_revenue_optional_services.sql",
+      "sha256": "80a626358dbb3fa906b622a84c3bde5bc9249815feac7c544a3f778a759126e6",
+      "needles": {
+        "create table maintenance_service_orders": {
+          "found": true,
+          "line": 312
+        },
+        "actual_parts_cost_cents": {
+          "found": true,
+          "line": 325
+        },
+        "actual_labor_cost_cents": {
+          "found": true,
+          "line": 326
+        },
+        "vendor_expense_cents": {
+          "found": true,
+          "line": 327
+        },
+        "gross_margin_percent numeric": {
+          "found": true,
+          "line": 39
+        },
+        "covered_by_agreement = false or selling_price_cents = 0": {
+          "found": true,
+          "line": 343
+        }
+      }
+    },
+    {
+      "id": "maintenance-repair-profitability-ui",
+      "path": "app/(authenticated)/ancillary-revenue/page.tsx",
+      "sha256": "45d5565f8ad3c0c1eca5f151f8b00ced1d07e90265a686b3b0e9a56dc45adb24",
+      "needles": {
+        "Maintenance and repair profitability": {
+          "found": true,
+          "line": 112
+        },
+        "actual_parts_cost_cents": {
+          "found": true,
+          "line": 112
+        },
+        "actual_labor_cost_cents": {
+          "found": true,
+          "line": 112
+        },
+        "gross_margin_percent": {
+          "found": true,
+          "line": 22
+        }
+      }
+    }
+  ],
+  "acceptanceNeedleScans": {
+    "managedOwnerOperatorExactNeedles": {
+      "fileCount": 0,
+      "sampleMatches": []
+    },
+    "outcomeLedgerExactNeedles": {
+      "fileCount": 0,
+      "sampleMatches": []
+    },
+    "intercompanyEliminationExactNeedles": {
+      "fileCount": 0,
+      "sampleMatches": []
+    },
+    "restrictedCashExactNeedles": {
+      "fileCount": 0,
+      "sampleMatches": []
+    },
+    "bankTransactionExactNeedles": {
+      "fileCount": 0,
+      "sampleMatches": []
+    },
+    "co04EarnedInvoicedCollectedNeedles": {
+      "fileCount": 0,
+      "sampleMatches": []
+    },
+    "co07GenericAnnualNpvNeedles": {
+      "fileCount": 0,
+      "sampleMatches": []
+    }
+  }
+}

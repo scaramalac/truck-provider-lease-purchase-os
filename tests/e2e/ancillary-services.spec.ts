@@ -1,10 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
-import { decryptSecret } from '../../lib/crypto';
+import { migrationFixtureDb } from '../../scripts/fixture-db';
+import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
 
-const ownerEmail = 'info@truckprovider.com';
+const ownerEmail = 'synthetic.owner@example.invalid';
 
 function password() {
   const value = process.env.E2E_OWNER_PASSWORD;
@@ -12,21 +13,23 @@ function password() {
   return value;
 }
 
+const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
 async function signInOwner(page: Page) {
-  const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [ownerEmail]));
-  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [ownerEmail]));
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+       select id,$2,now(),null,null from users where email=$1
+       on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+      [ownerEmail, encryptSecret(knownTestTotpSecret)]
+    );
+    await db.query(`update users set mfa_enabled=true where email=$1`, [ownerEmail]);
+  });
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(ownerEmail);
   await page.locator('input[name="password"]').fill(password());
-  if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
+  await page.locator('input[name="otp"]').fill(generateTotpCode(knownTestTotpSecret));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  if (!enrollment.rows[0]) {
-    await page.waitForURL(/mfa-setup/);
-    const uri = await page.locator('textarea').inputValue();
-    const secret = new URL(uri).searchParams.get('secret');
-    await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-    await page.getByRole('button', { name: 'Confirm MFA' }).click();
-  }
   await page.waitForURL(/dashboard/);
 }
 
@@ -71,7 +74,7 @@ test('owner can review ancillary catalog, economics, compliance and profitabilit
 });
 
 test('contractor portal exposes safe optional-service disclosures without internal economics', async ({ page }) => {
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     await db.query(`delete from contractor_service_elections where contractor_id in (select id from contractors where legal_name='Synthetic Contractor 1 LLC') and service_catalog_id in (select id from ancillary_service_catalog where service_key='additional_equipment_rental')`);
     const context = await db.query<{ organization_id: string; user_id: string; service_id: string }>(
       `select o.id organization_id,u.id user_id,s.id service_id from organizations o cross join users u join ancillary_service_catalog s on s.organization_id=o.id
@@ -97,7 +100,6 @@ test('contractor portal exposes safe optional-service disclosures without intern
   await page.goto('/portal');
   await expect(page.getByText('Optional services and equipment rentals')).toBeVisible();
   await expect(page.getByText('internal margins, compensation arrangements and entity economics are excluded')).toBeVisible();
-  await page.getByLabel('Search Contractor optional service catalog').fill('Additional equipment rental');
   await expect(page.getByText('Additional equipment rental').first()).toBeVisible();
   const row = page.locator('tr', { hasText: 'Additional equipment rental' }).first();
   await row.locator('input[name="affirmativeElection"]').check();

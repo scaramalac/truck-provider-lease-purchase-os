@@ -3,12 +3,19 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, FileSignature, LockKeyhole, ShieldAlert } from 'lucide-react';
 import { requireContractorContext } from '@/lib/auth/guard';
 import { completeSyntheticSigningAction, declineSyntheticSigningAction } from '@/lib/actions/legal-workflow';
+import { signingOperatorMessage } from '@/lib/legal-workflow/signing-action-errors';
 import { withDbContext } from '@/lib/db';
 import { buttonClass, Card, inputClass, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+import { isUuid } from '@/lib/uuid';
 
-export default async function SyntheticSigningSessionPage({ params }: { params: Promise<{ sessionId: string }> }) {
-  const { sessionId } = await params;
+export default async function SyntheticSigningSessionPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ signing_error?: string }> }) {
+  const [{ sessionId }, query] = await Promise.all([params, searchParams]);
+  const signingErrorMessage = signingOperatorMessage(query.signing_error);
+  const intentInvalid = query.signing_error === 'signature-intent-required';
+  const inputInvalid = query.signing_error === 'signing-input-invalid';
+  const errorAssociation = signingErrorMessage ? 'signing-error-feedback' : undefined;
   const context = await requireContractorContext('legal.workflow.read_self');
+  if (!isUuid(sessionId)) notFound();
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     const session = await db.query<{ id: string; status: string; expires_at: string; signature_envelope_id: string; recipient_status: string; expired: boolean }>(
       `select ess.id,ess.status,ess.expires_at::text,ess.signature_envelope_id,ser.status recipient_status,(ess.expires_at<=now()) expired
@@ -43,6 +50,8 @@ export default async function SyntheticSigningSessionPage({ params }: { params: 
         <Link href="/portal/agreements" className={secondaryButtonClass}><ArrowLeft className="h-4 w-4" />Back to agreements</Link>
       </div>
 
+      {signingErrorMessage ? <p id="signing-error-feedback" role="alert" aria-live="assertive" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{signingErrorMessage}</p> : null}
+
       <section className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5">
         <div className="flex items-start gap-3"><ShieldAlert className="mt-1 h-5 w-5 text-warning" /><div><h2 className="font-bold">Read before signing</h2><p className="mt-2 text-sm leading-6 text-muted">Your typed name and checkboxes are evidence only for this exact synthetic package. Login, account creation, unrelated clicks, stored signature images, management actions and AI output are not signatures. This simulation does not create real signed PDF bytes.</p></div></div>
       </section>
@@ -64,7 +73,7 @@ export default async function SyntheticSigningSessionPage({ params }: { params: 
       <Card title="Decline this package" subtitle="Declining is an explicit lifecycle outcome. It does not correct or waive any required document; management must review the reason and issue a corrected package if appropriate.">
         <form action={declineSyntheticSigningAction} className="grid gap-3">
           <input type="hidden" name="embeddedSigningSessionId" value={data.session.id} />
-          <label className="grid gap-2 text-sm font-semibold">Reason for declining<textarea name="declineReason" required minLength={5} rows={3} className={inputClass} placeholder="Explain what is wrong or why you decline this synthetic package" /></label>
+          <label className="grid gap-2 text-sm font-semibold">Reason for declining<textarea name="declineReason" required minLength={5} rows={3} className={inputClass} placeholder="Explain what is wrong or why you decline this synthetic package" aria-invalid={inputInvalid || undefined} aria-describedby={inputInvalid ? errorAssociation : undefined} /></label>
           <div><button type="submit" className={secondaryButtonClass}>Decline package</button></div>
         </form>
       </Card>
@@ -72,9 +81,9 @@ export default async function SyntheticSigningSessionPage({ params }: { params: 
       <Card title="Final package-specific signature act" subtitle={`Session expires ${data.session.expires_at.slice(0, 19).replace('T', ' ')}.`}>
         {expired || !['created','opened'].includes(data.session.status) ? <div className="flex items-start gap-3 text-sm text-muted"><LockKeyhole className="mt-1 h-5 w-5 text-danger" />This signing session is expired or no longer active. Return to Agreements and request a corrected package if needed.</div> : <form action={completeSyntheticSigningAction} className="grid gap-4">
           <input type="hidden" name="embeddedSigningSessionId" value={data.session.id} />
-          <label className="grid gap-2 text-sm font-semibold">Type your legal name exactly as in the package intent<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" /></label>
-          <label className="flex items-start gap-3 text-sm leading-6"><input name="signatureIntent" type="checkbox" required className="mt-1 h-4 w-4" />I affirmatively intend to sign every document listed in this exact synthetic package.</label>
-          <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" />I affirm that I am the authorized signer for this synthetic contractor profile.</label>
+          <label className="grid gap-2 text-sm font-semibold">Type your legal name exactly as in the package intent<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" aria-invalid={inputInvalid || undefined} aria-describedby={inputInvalid ? errorAssociation : undefined} /></label>
+          <label className="flex items-start gap-3 text-sm leading-6"><input name="signatureIntent" type="checkbox" required className="mt-1 h-4 w-4" aria-invalid={intentInvalid || undefined} aria-describedby={intentInvalid ? errorAssociation : undefined} />I affirmatively intend to sign every document listed in this exact synthetic package.</label>
+          <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" aria-invalid={intentInvalid || undefined} aria-describedby={intentInvalid ? errorAssociation : undefined} />I affirm that I am the authorized signer for this synthetic contractor profile.</label>
           <div><button type="submit" className={buttonClass}>Sign synthetic package</button></div>
         </form>}
       </Card>

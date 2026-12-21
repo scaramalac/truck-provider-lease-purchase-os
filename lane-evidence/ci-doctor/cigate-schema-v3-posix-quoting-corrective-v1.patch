@@ -1,0 +1,28 @@
+diff --git a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+index e4ed68c0fd0f95acacb3e8d2bd45f8308e0da818..e1ffbe8821e45eb7f8421f06f5185d988139fc4c 100644
+--- a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
++++ b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+@@ -733,7 +733,7 @@ control('FM-C40', 'producer emission path byte-copies ci-gate input rather than
+ 
+ 
+ function posixShellQuote(value) {
+-  return `'${String(value).replace(/'/g, `'\''`)}'`;
++  return `'${String(value).replace(/'/g, "'\\''")}'`;
+ }
+ 
+ function compileFakePsql(tag, rowsText) {
+@@ -788,6 +788,14 @@ public static class FakePsql {
+   return exePath;
+ }
+ 
++control('FM-C46', 'posix shell quoting preserves apostrophe-containing fixture paths', () => {
++  const apostrophe = String.fromCharCode(39);
++  const backslash = String.fromCharCode(92);
++  const quoted = posixShellQuote(`/tmp/ci${apostrophe}doctor/fake rows.txt`);
++  const expected = `'/tmp/ci${apostrophe}${backslash}${apostrophe}${apostrophe}doctor/fake rows.txt'`;
++  assert(quoted === expected, `posix shell quoting oracle mismatch: ${quoted}`);
++});
++
+ control('FM-C42', 'producer refuses a one-byte post-collection canonicality mutation — trailing newline fails closed', () => {
+   const f = path.join(scratch, 'c42.json');
+   buildWitnessedJournal(f, PIN_A);

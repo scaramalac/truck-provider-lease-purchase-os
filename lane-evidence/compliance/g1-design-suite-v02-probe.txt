@@ -1,0 +1,97 @@
+PASS off-integration branch tip exact
+PASS grammar retrievable at design SHA
+PASS grammar line count exact
+PASS grammar canonical LF sha exact
+PASS grammar canonical LF bytes exact
+PASS grammar absent on integration HEAD
+PASS source retrievable at design SHA
+PASS source line count exact
+PASS source canonical LF sha exact
+PASS source canonical LF bytes exact
+PASS source absent on integration HEAD
+PASS entity retrievable at design SHA
+PASS entity line count exact
+PASS entity canonical LF sha exact
+PASS entity canonical LF bytes exact
+PASS entity absent on integration HEAD
+PASS resolver retrievable at design SHA
+PASS resolver line count exact
+PASS resolver canonical LF sha exact
+PASS resolver canonical LF bytes exact
+PASS resolver absent on integration HEAD
+PASS unchanged v0.3 artifact HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md
+PASS unchanged v0.3 artifact HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md
+PASS source pins grammar hash
+PASS entity pins grammar hash
+PASS entity pins source hash
+PASS resolver pins grammar hash
+PASS resolver pins source hash
+PASS resolver pins entity hash
+PASS positive token: grammar canonical RFC8785
+PASS positive token: grammar microsecond UTC
+PASS positive token: grammar inclusive-exclusive
+PASS positive token: grammar actor refs
+PASS positive token: grammar provenance
+PASS positive token: grammar artifact matrix
+PASS positive token: grammar relationship derivation
+PASS positive token: source review artifact typed
+PASS positive token: source correction congruence
+PASS positive token: source exact units
+PASS positive token: source temporal enforcement
+PASS positive token: entity capacity assignment
+PASS positive token: entity role occupancy
+PASS positive token: entity overlap tuple
+PASS positive token: entity derived separation
+PASS positive token: entity no vague applicability
+PASS positive token: entity access retention
+PASS positive token: resolver canonical subject
+PASS positive token: resolver actor
+PASS positive token: resolver fact identity
+PASS positive token: resolver NA governed
+PASS positive token: resolver digest schema
+PASS positive token: resolver access audit
+PASS positive token: resolver persistence lifecycle
+PASS forbidden absent in grammar: TODO
+PASS forbidden absent in source: TODO
+PASS forbidden absent in entity: TODO
+PASS forbidden absent in resolver: TODO
+PASS forbidden absent in grammar: FIXME
+PASS forbidden absent in source: FIXME
+PASS forbidden absent in entity: FIXME
+PASS forbidden absent in resolver: FIXME
+PASS forbidden absent in grammar: confidential oracle values
+PASS forbidden absent in source: confidential oracle values
+PASS forbidden absent in entity: confidential oracle values
+PASS forbidden absent in resolver: confidential oracle values
+PASS forbidden absent in grammar: 5,995
+PASS forbidden absent in source: 5,995
+PASS forbidden absent in entity: 5,995
+PASS forbidden absent in resolver: 5,995
+PASS forbidden absent in grammar: 8,750
+PASS forbidden absent in source: 8,750
+PASS forbidden absent in entity: 8,750
+PASS forbidden absent in resolver: 8,750
+PASS forbidden absent in grammar: 3,450
+PASS forbidden absent in source: 3,450
+PASS forbidden absent in entity: 3,450
+PASS forbidden absent in resolver: 3,450
+PASS forbidden absent in grammar: 12,500
+PASS forbidden absent in source: 12,500
+PASS forbidden absent in entity: 12,500
+PASS forbidden absent in resolver: 12,500
+PASS vocab registry type aliases are strings
+PASS vocab registry storage open
+PASS scope value remains raw string
+PASS party kind block present
+PASS party kind omits unknown_or_unresolved
+PASS derived input evidence ids raw strings
+PASS derived value present but generic unknown
+PASS derivation digest sentence exact
+PASS derivation digest omits derivedValue in sentence
+PASS resolver unauthorized is request error
+PASS resolver exclusion/redaction alternative present
+PASS dimension resolution has no redacted state
+PASS request audit ref circularity token
+PASS frozen/product surfaces unchanged by compliance evidence commits
+PASS controlled legal-package surface unchanged by compliance evidence commits
+passed=96/96

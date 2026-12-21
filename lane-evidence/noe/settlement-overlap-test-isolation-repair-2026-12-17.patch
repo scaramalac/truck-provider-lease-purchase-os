@@ -1,0 +1,118 @@
+diff --git a/tests/unit/ancillary-accounting-lifecycle.test.ts b/tests/unit/ancillary-accounting-lifecycle.test.ts
+index 2a6ac00..85aecfb 100644
+--- a/tests/unit/ancillary-accounting-lifecycle.test.ts
++++ b/tests/unit/ancillary-accounting-lifecycle.test.ts
+@@ -2,15 +2,15 @@ import { readFileSync } from 'node:fs';
+ import '../load-env-helper';
+ import { describe, expect, it } from 'vitest';
+ import { systemDb } from '@/lib/db';
+-import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
++import { createIsolatedContractor, firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+ import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
+ 
+ describe('ancillary accounting lifecycle validation', () => {
+   it('validates representative services through election, authorization, settlement, allocation, refund and reversal controls', async () => {
+     const tag = suffix();
+     const organizationId = await firstOrganization();
+-    const contractorId = await firstContractor(organizationId);
+     const ownerId = await firstUser();
++    const contractorId = await systemDb(async (db) => createIsolatedContractor(db, organizationId, tag, 'ancillary lifecycle', ownerId));
+     const categories = ['compliance_permit', 'insurance', 'maintenance', 'equipment_rental', 'tax_registration'] as const;
+ 
+     const results = await systemDb(async (db) => {
+@@ -48,9 +48,9 @@ describe('ancillary accounting lifecycle validation', () => {
+           [organizationId, election.rows[0]!.id, contractorId, service.rows[0]!.id, responsible.id, `INV-${serviceKey}`, document.rows[0]!.id, `src-${serviceKey}`]
+         );
+         await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [organizationId, charge.rows[0]!.id]);
+-        // Non-overlapping active periods per contractor are database-enforced canon:
+-        // derive a far-past unique window per run (tag) and per category (index) so the
+-        // fixture never collides with seed occupancy or prior-run leftovers.
++        // Non-overlapping active periods per contractor are database-enforced canon.
++        // This fixture uses a per-test contractor, so even adjacent/repeated windows can
++        // never collide with another test file or prior-run leftover for a different contractor.
+         const weekOffsetDays = ((parseInt(tag, 16) % 200) + index) * 7;
+         const windowStart = new Date(Date.UTC(2020, 0, 6) + weekOffsetDays * 86_400_000).toISOString().slice(0, 10);
+         const windowEnd = new Date(Date.UTC(2020, 0, 6) + (weekOffsetDays + 6) * 86_400_000).toISOString().slice(0, 10);
+diff --git a/tests/unit/correction-action-permission-boundary.test.ts b/tests/unit/correction-action-permission-boundary.test.ts
+index af98bd6..aac2279 100644
+--- a/tests/unit/correction-action-permission-boundary.test.ts
++++ b/tests/unit/correction-action-permission-boundary.test.ts
+@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
+ import { systemDb } from '@/lib/db';
+ import { migrationFixtureDb } from '@/scripts/fixture-db';
+ import { hashToken, randomToken } from '@/lib/crypto';
+-import { firstOrganization, firstUser, hash64, suffix } from './helpers';
++import { createIsolatedContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+ import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
+ import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction } from '@/lib/actions/settlements';
+ 
+@@ -75,17 +75,8 @@ async function stateCounts(input: { organizationId: string; approvalSource: stri
+ async function createPassThroughFixture(tag: string, input: { inferredLegacy?: boolean; withPostedSettlement?: boolean } = {}) {
+   const organizationId = await firstOrganization();
+   const ownerId = await firstUser();
++  const contractorId = await systemDb(async (db) => createIsolatedContractor(db, organizationId, tag, 'correction boundary', ownerId));
+   return systemDb(async (db) => {
+-    const contract = await db.query<{ id: string; contractor_id: string }>(
+-      `select ci.id,ci.contractor_id
+-         from contract_instances ci
+-         join purchase_schedules ps on ps.organization_id=ci.organization_id and ps.contract_instance_id=ci.id
+-        where ci.organization_id=$1
+-        order by ci.created_at limit 1`,
+-      [organizationId]
+-    );
+-    const contractInstanceId = contract.rows[0]!.id;
+-    const contractorId = contract.rows[0]!.contractor_id;
+     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
+     const provenance = input.inferredLegacy ? 'inferred_legacy' : 'management_asserted';
+     const service = await db.query<{ id: string }>(
+@@ -113,15 +104,16 @@ async function createPassThroughFixture(tag: string, input: { inferredLegacy?: b
+     let settlementStatementId: string | null = null;
+     let settlementLineId: string | null = null;
+     if (input.withPostedSettlement) {
+-      // Non-overlapping active periods per contractor are database-enforced canon:
+-      // a far-past run-unique window never collides with seed occupancy or prior runs.
++      // Non-overlapping active periods per contractor are database-enforced canon.
++      // This fixture uses a per-test contractor, so windows cannot collide across
++      // test files or prior-run leftovers for any other contractor.
+       const weekOffsetDays = (parseInt(tag, 16) % 200) * 7;
+       const windowStart = new Date(Date.UTC(2020, 0, 6) + weekOffsetDays * 86_400_000).toISOString().slice(0, 10);
+       const windowEnd = new Date(Date.UTC(2020, 0, 6) + (weekOffsetDays + 6) * 86_400_000).toISOString().slice(0, 10);
+       const statement = await db.query<{ id: string }>(
+-        `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,approved_by,approved_at,synthetic)
+-         values($1,$2,$3,$6::date,$7::date,'posted',0,0,0,700,-700,'synthetic',$4,$5,now(),true) returning id`,
+-        [organizationId, contractorId, contractInstanceId, `boundary-pass-settlement-${tag}`, ownerId, windowStart, windowEnd]
++        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,approved_by,approved_at,synthetic)
++         values($1,$2,$5::date,$6::date,'posted',0,0,0,700,-700,'synthetic',$3,$4,now(),true) returning id`,
++        [organizationId, contractorId, `boundary-pass-settlement-${tag}`, ownerId, windowStart, windowEnd]
+       );
+       settlementStatementId = statement.rows[0]!.id;
+       const line = await db.query<{ id: string }>(
+diff --git a/tests/unit/helpers.ts b/tests/unit/helpers.ts
+index f4854fd..9ba12b7 100644
+--- a/tests/unit/helpers.ts
++++ b/tests/unit/helpers.ts
+@@ -1,5 +1,5 @@
+ import '../load-env-helper';
+-import { randomBytes } from 'node:crypto';
++import type { PoolClient } from 'pg'; import { randomBytes } from 'node:crypto';
+ import { systemDb } from '@/lib/db';
+ import { migrationFixtureDb } from '@/scripts/fixture-db';
+ 
+@@ -31,6 +31,17 @@ export async function firstContractor(organizationId: string) {
+   });
+ }
+ 
++
++export async function createIsolatedContractor(db: PoolClient, organizationId: string, tag: string, label: string, portalUserId: string) {
++    const contractor = await db.query<{ id: string }>(
++      `insert into contractors(organization_id,legal_name,status,activated_at,synthetic) values($1,$2,'active',now(),true) returning id`,
++      [organizationId, `Synthetic ${label} isolation ${tag}`]
++    );
++    const contractorId = contractor.rows[0]!.id;
++    await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [organizationId, contractorId, portalUserId]);
++    return contractorId;
++}
++
+ export function hash64(value: string) {
+   return value.padEnd(64, '0').slice(0, 64).replace(/[^0-9a-f]/gi, 'a').toLowerCase();
+ }

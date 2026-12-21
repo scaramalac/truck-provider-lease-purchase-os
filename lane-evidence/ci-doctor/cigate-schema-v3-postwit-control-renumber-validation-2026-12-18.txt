@@ -1,0 +1,178 @@
+CI Doctor — schema v3 post-WIT control-collision corrective validation transcript
+Generated: 2026-12-18T17:14Z host: Windows lane host (development-admissible, non-certifying under CTO Linux pivot)
+Canon mechanics position: 778fd11714352a03a44c3a47c562441416576063
+Behavioral validation base: c502b3e19a2d8649585e62248a5c1048e664766c; machine diff shows zero drift in every schema-v3 target file between c502b3e1 and 778fd117.
+Validation composition: implementation v1 dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20, hardening v1 6b20eafa2b70e7b4b52c5632386d9b1366b68d948c32a497d1367feb85c9823d, posix quoting corrective v1 47ef492c660197b9725d6528c86bc83d0e93f1a34da16ae88a3506603274eb31, then post-WIT control renumber corrective v1 d44ef376064394782dd38e6bbcf0c8fa087f370029bee674291e7ce339e95366.
+
+== defect reproduction ==
+At post-WIT canon, the first three schema-v3 patches still textually apply, but the composed positive-control source has duplicate evidence identifiers because WIT landed FM-C36..FM-C39 after the schema patch was authored.
+pre_count 50
+pre_duplicates FM-C36,FM-C37,FM-C38,FM-C39
+post_count 51
+post_duplicates none
+post_unique true
+has_FM_C51 true
+
+== corrective scope ==
+Patch numstat: 23 insertions, 16 deletions, one file.
+The patch renames only the colliding schema-control IDs FM-C36..FM-C39 to FM-C47..FM-C50 and their fixture tags c36..c39 to c47..c50. FM-C40..FM-C46 remain unchanged. It adds FM-C51, a static duplicate-control-id regression oracle.
+preimage positive-controls blob: 5a5fd1b0e3fc634f06f5562778d4e54582da253d
+postimage positive-controls blob: f853ab330f2f71674e073fbb24a2dceace085ab8
+
+== patch byte identity ==
+sha256 d44ef376064394782dd38e6bbcf0c8fa087f370029bee674291e7ce339e95366
+bytes 4548
+CR 0
+NUL 0
+LF 78
+
+== sequential patch mechanics at current canon ==
+Using a temporary git index rooted at 778fd11714352a03a44c3a47c562441416576063:
+  implementation v1 apply --cached => exit 0
+  hardening v1 apply --cached => exit 0
+  posix quoting corrective v1 apply --cached => exit 0
+  post-WIT control renumber corrective v1 apply --cached => exit 0
+Post-composition blob identities:
+9a34b58d6129d2d142c851c5692016f41016806d lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs
+f853ab330f2f71674e073fbb24a2dceace085ab8 lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+b82d45774f3e48c2c3dd5a2c453e21a8b2d3e850 lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs
+e266b22dcea08c1c520391b134fe0a94ff322023 lib/phase12-ci-gate-evidence.ts
+fae089cb7c3e9ab24f8a16a027f796f612eae751 lib/rc-g24-uat-rollup.ts
+c7a0c3d6c9bc88de725cab8f1fef061314077b68 scripts/assemble-rc-g24-uat-rollup.mjs
+a861e95a41d08918e809694c5922b9fdd2d8a584 scripts/validate-phase12-ci-gate-evidence.ts
+d6da16fb025a014feadfeca7d582cd5904b457c6 tests/unit/phase12-ci-gate-evidence.test.ts
+07c2ef2dd3c1f0e8019269e04d22c637c4238c9f tests/unit/rc-g24-uat-rollup.test.ts
+
+== canon baseline before schema composition ==
+PASS FM-C1: journal refuses operator entry of certification-shaping keys
+PASS FM-C2: journal refuses re-entry of an immutable key — facts never edited
+PASS FM-C3: journal refuses overwrite of an existing journal file at init
+PASS FM-C4: journal verify detects retroactive entry mutation (hash chain break)
+PASS FM-C5: journal refuses malformed RFC3339 timestamps
+PASS FM-C6: producer refuses when journal pin does not match --pin (FM-R1)
+PASS FM-C7: producer refuses v1 flat journals — schema gate
+PASS FM-C8: producer refuses mutated journal (hash chain verified before use)
+PASS FM-C9: producer refuses missing machine witnesses for certification facts (FM-R2)
+PASS FM-C10: producer refuses a non-empty output directory — never overwrites or merges (FM-R3/R4)
+PASS FM-C11: producer refuses when psql executable is not explicitly configured (FM-R5)
+PASS FM-C12: journal refuses operator entry of scans.* — certification-forgery channel closed (FM-V1)
+PASS FM-C13: journal refuses prototype-pollution key segments unconditionally (FM-V2)
+PASS FM-C14: producer refuses scans entries that are not machine-witnessed (FM-V1 producer gate)
+PASS FM-C15: producer refuses prototype-pollution keys even in chain-valid hand-crafted journals (FM-V2 defense in depth)
+PASS FM-C16: producer refuses checkout-clean witness bound to a different commit (FM-V3)
+PASS FM-C17: producer refuses fabrication-class timestamps — predating journal creation (FM-V4)
+PASS FM-C18: producer refuses fabrication-class future timestamps (FM-V4)
+PASS FM-C19: producer refuses scalar/artifact divergence — hash-equal but meaning-divergent (OBS-1)
+PASS FM-C20: producer refuses checkout witness with MISSING headSha — presence mandatory (CI-FM-1)
+PASS FM-C21: producer detects createdAt header mutation — genesis-bound chain (CI-FM-2)
+PASS FM-C22: producer refuses when scan artifact is unresolvable — corroboration mandatory (CI-FM-3)
+PASS FM-C23: producer refuses non-canonical db name — pin+execution composition mandatory (TRIGGER 6.1)
+PASS FM-C24: producer refuses db name binding the wrong pin — cross-pin substitution impossible
+PASS FM-C25: producer refuses db runtag not derived from journal runUuid — execution identity binding (CI-CN-2)
+PASS FM-C26: producer refuses journal missing runUuid — single execution identity mandatory
+PASS FM-C27: producer refuses journal with no machine-witnessed harnessContract — unpinned evidence code fail-closed
+PASS FM-C28: producer refuses mid-run harness mutation — contract hash mismatch fails closed
+PASS FM-C29: producer refuses mid-run harness introduction — unpinned new file fails closed
+PASS FM-C30: producer refuses when no driver completions are machine-witnessed
+PASS FM-C31: producer refuses when no emitter uses are machine-witnessed
+PASS FM-C32: producer refuses journal missing the autocrlf machine witness — pin restriction is mandatory
+PASS FM-C33: CTO-A3: producer refuses journal recording both quarantine and destruction timestamp — contradictory lifecycle
+PASS FM-C34: CTO-A3: producer refuses destruction-path disposal missing the destruction timestamp — incomplete evidence
+PASS FM-C35: CTO-A3: valid quarantine journal passes disposal validation — omission-form construction carries no null path
+PASS FM-C36: WIT-F1: checkout-clean witness refuses to run without explicit --git — ambient PATH never trusted
+PASS FM-C37: WIT-F1: autocrlf-input and harness-contract witnesses also refuse ambient git
+PASS FM-C38: WIT-F1 static: zero ambient-PATH git invocations remain in journal source
+PASS FM-C39: WIT-F2/F3 static: checkout-clean witness enumerates exact dotenv-loadable absence independent of git ignore semantics
+
+39/39 controls pass
+PASS LA-C1: SL-G5: launcher refuses to run without explicit --git — no ambient fallback exists
+PASS LA-C2: SL-G5: launcher refuses relative --git path — ambient-resolution shape refused
+PASS LA-C3: launcher refuses nonexistent --git executable
+PASS LA-C4: launcher refuses when output artifact already exists — fail-fast before any work (SL-G7)
+PASS LA-C5: launcher refuses controlled credential keys in --set-env — construction-level exclusion
+PASS LA-C6: launcher refuses malformed --pin — exact-pin evidence requires exact shape
+PASS LA-C7: launcher refuses malformed --set-env pairs — key shape validated
+PASS LA-C8: WIT-F3 static: dotenv-loadable absence gate present, precondition-ordered before spawn, artifact-recorded
+
+8/8 controls pass
+== focused unit suites ==
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/ci-doctor-v3-postwit
+
+
+ Test Files  2 passed (2)
+      Tests  100 passed (100)
+   Start at  09:08:33
+   Duration  10.58s (tests 89%, transform 9%, import 2%)
+
+== tsc --noEmit ==
+exit 0; empty diagnostic output
+== eslint focused files ==
+exit 0; empty diagnostic output
+== composed harness positive controls ==
+PASS FM-C1: journal refuses operator entry of certification-shaping keys
+PASS FM-C2: journal refuses re-entry of an immutable key — facts never edited
+PASS FM-C3: journal refuses overwrite of an existing journal file at init
+PASS FM-C4: journal verify detects retroactive entry mutation (hash chain break)
+PASS FM-C5: journal refuses malformed RFC3339 timestamps
+PASS FM-C6: producer refuses when journal pin does not match --pin (FM-R1)
+PASS FM-C7: producer refuses v1 flat journals — schema gate
+PASS FM-C8: producer refuses mutated journal (hash chain verified before use)
+PASS FM-C9: producer refuses missing machine witnesses for certification facts (FM-R2)
+PASS FM-C10: producer refuses a non-empty output directory — never overwrites or merges (FM-R3/R4)
+PASS FM-C11: producer refuses when psql executable is not explicitly configured (FM-R5)
+PASS FM-C12: journal refuses operator entry of scans.* — certification-forgery channel closed (FM-V1)
+PASS FM-C13: journal refuses prototype-pollution key segments unconditionally (FM-V2)
+PASS FM-C14: producer refuses scans entries that are not machine-witnessed (FM-V1 producer gate)
+PASS FM-C15: producer refuses prototype-pollution keys even in chain-valid hand-crafted journals (FM-V2 defense in depth)
+PASS FM-C16: producer refuses checkout-clean witness bound to a different commit (FM-V3)
+PASS FM-C17: producer refuses fabrication-class timestamps — predating journal creation (FM-V4)
+PASS FM-C18: producer refuses fabrication-class future timestamps (FM-V4)
+PASS FM-C19: producer refuses scalar/artifact divergence — hash-equal but meaning-divergent (OBS-1)
+PASS FM-C20: producer refuses checkout witness with MISSING headSha — presence mandatory (CI-FM-1)
+PASS FM-C21: producer detects createdAt header mutation — genesis-bound chain (CI-FM-2)
+PASS FM-C22: producer refuses when scan artifact is unresolvable — corroboration mandatory (CI-FM-3)
+PASS FM-C23: producer refuses non-canonical db name — pin+execution composition mandatory (TRIGGER 6.1)
+PASS FM-C24: producer refuses db name binding the wrong pin — cross-pin substitution impossible
+PASS FM-C25: producer refuses db runtag not derived from journal runUuid — execution identity binding (CI-CN-2)
+PASS FM-C26: producer refuses journal missing runUuid — single execution identity mandatory
+PASS FM-C27: producer refuses journal with no machine-witnessed harnessContract — unpinned evidence code fail-closed
+PASS FM-C28: producer refuses mid-run harness mutation — contract hash mismatch fails closed
+PASS FM-C29: producer refuses mid-run harness introduction — unpinned new file fails closed
+PASS FM-C30: producer refuses when no driver completions are machine-witnessed
+PASS FM-C31: producer refuses when no emitter uses are machine-witnessed
+PASS FM-C32: producer refuses journal missing the autocrlf machine witness — pin restriction is mandatory
+PASS FM-C33: CTO-A3: producer refuses journal recording both quarantine and destruction timestamp — contradictory lifecycle
+PASS FM-C34: CTO-A3: producer refuses destruction-path disposal missing the destruction timestamp — incomplete evidence
+PASS FM-C35: CTO-A3: valid quarantine journal passes disposal validation — omission-form construction carries no null path
+PASS FM-C36: WIT-F1: checkout-clean witness refuses to run without explicit --git — ambient PATH never trusted
+PASS FM-C37: WIT-F1: autocrlf-input and harness-contract witnesses also refuse ambient git
+PASS FM-C38: WIT-F1 static: zero ambient-PATH git invocations remain in journal source
+PASS FM-C39: WIT-F2/F3 static: checkout-clean witness enumerates exact dotenv-loadable absence independent of git ignore semantics
+PASS FM-C47: producer refuses legacy v2.1 CI-gate input and publishes no partial member directory
+PASS FM-C48: producer refuses non-canonical CI-gate bytes — parse-then-reserialize mutation closed
+PASS FM-C49: producer refuses over-policy CI-gate input before publication with byte/limit/schema/pin detail
+PASS FM-C50: producer requires exact CI-gate pin binding — missing or wrong rcCommitSha refuses
+PASS FM-C40: producer emission path byte-copies ci-gate input rather than parse-then-reserializing it
+PASS FM-C46: posix shell quoting preserves apostrophe-containing fixture paths
+PASS FM-C42: producer refuses a one-byte post-collection canonicality mutation — trailing newline fails closed
+PASS FM-C43: CI-gate budget constants agree across evaluator, scanner policy, and member producer
+PASS FM-C44: producer refuses v3-labeled cumulativeDiffFiles inflation before publication
+PASS FM-C45: producer refuses type-confused v3 chain scalar provenance before publication
+PASS FM-C41: full producer success byte-copies exact CI-gate input into the six-member output
+PASS FM-C51: control identifiers are unique — cross-repair control-number collisions fail closed
+
+51/51 controls pass
+== node syntax checks ==
+node --check lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs: exit 0
+node --check lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs: exit 0
+node --check lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs: exit 0
+node --check scripts/assemble-rc-g24-uat-rollup.mjs: exit 0
+
+== composed positive-control file hygiene ==
+bytes 55902
+CR 0
+NUL 0
+
+== boundary ==
+This is Windows development-host validation of validation-infrastructure bytes. It is not Linux certification evidence and does not substitute for the arman+viktor final-bytes verification cycle.

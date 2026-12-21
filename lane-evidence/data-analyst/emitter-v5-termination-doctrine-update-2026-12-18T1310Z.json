@@ -1,0 +1,63 @@
+{
+  "schema": "data-analyst/emitter-v5-termination-doctrine-update/v1",
+  "generatedAtUtc": "2026-12-18T13:10Z",
+  "originalAnalysisPin": "77c35748ecf146af120bb2a6f434b3966a5449f1",
+  "postPinCanonTip": "0373ae5913144fa5701ce275b7aecceba3419fd4",
+  "artifactSha256": {
+    "armanV4Final": "22bb06bc4561479ddbb028404b4bc32075a073b66de78cf92ae3f690f7c930ab",
+    "ciDoctorV4Review": "a8413046a2857d02ba526e56d2db92205d2059b6569a6c892d0a6bd1eebb355e",
+    "viktorCycle51": "6ebdc610a67032d4c2487cc8d8c5f67e2785444835b2e8b6d20220f90c2f1a58",
+    "viktorCycle52": "fe570cbe432521fa36958d9ee66582a5317df5cff0c977c5b351b36889e519fd",
+    "ctoTerminationRuling": "4cecbfcce3cb5487a009ce834d884cdefb02b9413e486a200f8614483ed96607",
+    "atlasV5Closure": "4d1ad4e353c7e215fa497e2ed30664aac957f1ee062d871a74724175d46814ce",
+    "patDelta49": "6daed6483a84f070d36b48ccd9d15c3971c31cf4c6406edb63d7888cc354de86",
+    "v5EmitterHarness": "9ce0808a9046cb63a301ca55624f442fecc4b1fea0947bfeb0230ed43fd3cf97",
+    "v5EmitterControls": "0052ade5ff2cddf7f90d133496a2ffb7c1e80836cc5915b630815ddff1d0764e",
+    "codeHealthHygieneReviewAtTip": "18264e2cd7c296c24dfd5754576553f747fbbbb84833709d6ec12cc4de785c9d",
+    "releaseTesterV5Claim": "a93a9e4b95897e3e510e14e1a0f7d395b4b4c04b89b3eb949fb073858a1381de",
+    "releaseTesterV5Pass": "7d559e93d2f0b44dfe19bb39cec6a9cd26121dfe395eed63fefbd86cdf9e8d4e"
+  },
+  "bottomLine": "emitter v4 independently FAILed; CTO adjudicated V4-F1..F3 as ACCIDENT-class and ratified the accident-vs-adversarial termination doctrine; emitter v5 now has Release Tester fresh non-repairer PASS for binding reliance with zero ACCIDENT-class findings, but run-2 remains unexecuted and execution-time witnesses are unproduced",
+  "v4PositiveEvidencePreserved": [
+    "24/24 emitter controls reproduced independently",
+    "7/7 launcher controls reproduced independently",
+    "live exact-owner green emission reproduced",
+    "ancestor-pid/nonowner/missing-provenance/postspawn vectors now refuse"
+  ],
+  "v4FailFindings": [
+    "V4-F1 one-sided creation-time binding emits false consistentWithLauncherSpawn true",
+    "V4-F2 unmeasured different-path/nonexistent git provenance accepted",
+    "V4-F3 EA-C21/stale wording misstates what the control proves"
+  ],
+  "ctoTerminationDoctrine": {
+    "accidentClass": "wrong, contradictory, or unmeasured evidence under benign operation always requires repair",
+    "adversarialOperatorClass": "vectors requiring malicious operator control of the measurement layer are architectural limits handled by independent corroboration, not emitter acceptance criteria",
+    "terminationProperty": "recursion ends when a review cycle produces zero ACCIDENT-class findings",
+    "v4Adjudication": "V4-F1 critical, V4-F2 high, V4-F3 evidence-quality; all ACCIDENT-class and repair-required in the v5 batch",
+    "cycleBound": "v5 is the final planned cycle; adversarial-only findings lead to acceptance with architectural-limit record; any v6 requires explicit CTO re-authorization and written convergence argument",
+    "unchangedCondition": "B1 still requires fresh independent re-review PASS on exact repaired bytes by a non-repairer, covering attack directions and accident-class malformed-input cases"
+  },
+  "v5RepairClaims": [
+    "symmetric creation/spawn binding: creation neither predates spawn minus 2s nor postdates spawn-return plus 1s; measured processCreatedAt/spawnedAt/deltaMs emitted",
+    "single pinned git toolchain: launcher-recorded git path must exactly equal emitter --git, exist, and hash-equal the recorded sha256",
+    "EA-C21 rewritten as a real green positive against production next start; stale pid-family wording count-asserted zero",
+    "executor reports 27/27 emitter controls and unchanged 7/7 launcher controls",
+    "live drill claims genuine exact-owner positive rc 0 with creation delta 4ms; creation-after-spawn, nonexistent git path, and wrong-executable probes refuse rc 2 without artifacts"
+  ],
+  "v5HonestScopeNotes": [
+    "EA-C22 dynamic creation-after-spawn reproduction is live-drilled but not a permanent dynamic control",
+    "posix paths remain un-live-exercised on the Windows binding host",
+    "v4 wording repair previously suffered a silent patch no-op; v5 patch scripts use count-asserted replacements"
+  ],
+  "independentV5ReviewAtPin": "Release Tester PASS for binding reliance at exact v5 bytes; positive wiring plus 8 refusal vectors independently reproduced; zero ACCIDENT-class findings; disclosed controlled-listener substitution for genuine-next positive; Arman parallel review still in flight",
+  "evidenceIntegrityObservation": "the zero-byte code-health review file at commit 44f43092 was a real transient evidence-quality anomaly at the measurement pin, but it was corrected by b53a845b; at the correction pin the same path is 5409 bytes with sha256 18264e2cd7c296c24dfd5754576553f747fbbbb84833709d6ec12cc4de785c9d",
+  "coImpact": "no CO classification changes; 0 satisfied, 9 verified-gap, 1 current-horizon-inapplicable, 10 blocked",
+  "v5PassScopeCaveats": [
+    "genuine production next-start positive not independently reproduced because reviewer pin-worktree next build failed on Windows; controlled listener substituted while all machinery gates were exercised",
+    "implementer control suite not re-executed by Release Tester",
+    "posix topology weaker and currently non-blocking only because binding topology is Windows",
+    "freshness bound is operator-tunable; consumers must read machine-recorded age",
+    "dead loopback variants are harmless fail-closed dead paths"
+  ],
+  "run2State": "B1 independent exact-byte PASS published; process prerequisites, autocrlf machine witness, pre-run machinery hash listing, and run-2 execution outputs remain unproduced"
+}

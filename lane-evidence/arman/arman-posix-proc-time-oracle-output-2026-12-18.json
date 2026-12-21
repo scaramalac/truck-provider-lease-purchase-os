@@ -1,0 +1,38 @@
+{
+ "artifactType": "arman-posix-proc-time-oracle-result",
+ "generatedAt": "2026-12-18T14:33:33.080Z",
+ "total": 6,
+ "passed": 6,
+ "failed": 0,
+ "results": [
+  {
+   "name": "simple comm parses starttime at proc field 22",
+   "result": "PASS"
+  },
+  {
+   "name": "comm containing spaces parses by final close parenthesis",
+   "result": "PASS"
+  },
+  {
+   "name": "comm containing parentheses parses by final close parenthesis",
+   "result": "PASS"
+  },
+  {
+   "name": "insufficient fields refuse",
+   "result": "PASS"
+  },
+  {
+   "name": "nonnumeric starttime refuses",
+   "result": "PASS"
+  },
+  {
+   "name": "btime plus ticks conversion",
+   "result": "PASS",
+   "conversionResult": {
+    "expectedEpochMs": 1760000050000,
+    "actualEpochMs": 1760000050000,
+    "exactMatch": true
+   }
+  }
+ ]
+}

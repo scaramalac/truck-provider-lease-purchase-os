@@ -1,0 +1,121 @@
+{
+  "generatedUtc": "2026-12-18T16:08:47.614Z",
+  "gitHead": "95deb4336e687888f859d17b9c98a1d4fb64ad31",
+  "limitation": "positive narrow synthetic/pure/static development evidence on a Windows host; proves adjacent primitives and non-vacuous absence scanning only, not canonical CO16 autonomous runtime implementation; DB-backed behavior, live providers, crashes, restores, browser behavior, and production activation were not executed; non-certifying under the CTO Linux pivot",
+  "groups": {
+    "canonicalDigestPrimitive": {
+      "deterministicSha256": true,
+      "objectKeyOrderInsensitive": true,
+      "nestedObjectKeyOrderInsensitive": true,
+      "arrayOrderSensitive": true,
+      "requestFingerprintUsesSamePrimitive": true,
+      "everyMaterialMutationChangesDigest": true,
+      "digestMutations": {
+        "tenant": true,
+        "entity": true,
+        "actionPayload": true,
+        "sourceSnapshot": true,
+        "recipient": true,
+        "expiry": true,
+        "actor": true,
+        "policyVersion": true
+      },
+      "pass": true
+    },
+    "idempotentExecutionControls": {
+      "firstExecutionNotReplayed": true,
+      "exactRetryReplayed": true,
+      "providerExecutedOnceForExactRetry": true,
+      "replayReturnsSameResult": true,
+      "changedRequestSameKeyConflicts": true,
+      "retryableFailureNotMemoized": true,
+      "concurrentSameKeySingleProviderExecution": true,
+      "concurrentSecondResultReplayed": true,
+      "developmentStoreExplicitlyNonproduction": true,
+      "pass": true
+    },
+    "retryExecutorControls": {
+      "retryableEventuallyReturnsSuccess": true,
+      "boundedAttemptsReachedExactlyThree": true,
+      "sleepsAreCappedAndApplicationOwned": true,
+      "providerRetryAfterDoesNotExceedCap": true,
+      "permanentFailureNotRetried": true,
+      "deterministicBackoffPrimitive": true,
+      "invalidAttemptRejected": true,
+      "pass": true
+    },
+    "syntheticProviderBoundary": {
+      "allSevenProvidersRegistered": true,
+      "everyProviderMockOnly": true,
+      "noProviderProductionActivated": true,
+      "noProviderProductionWritebackEnabled": true,
+      "everyProviderRequiresIdempotency": true,
+      "retryOwnershipApplication": true,
+      "unsupportedProviderOperationFailsClosed": true,
+      "productionAdapterUseFailsClosed": true,
+      "productionHealthDisabled": true,
+      "syntheticPullHasControlTotalsAndFrozenRecords": true,
+      "exactControlTotalsReconcileMatched": true,
+      "tamperedControlTotalsReconcileDiff": true,
+      "reconciliationIsReadOnlyProjectionStyle": true,
+      "pass": true
+    },
+    "approvalEvidenceSubstrate": {
+      "evidenceReferencesTablePresent": true,
+      "approvalEventsTablePresent": true,
+      "typedEvidenceHashConstraintsPresent": true,
+      "lifecycleOrderingTriggerPresent": true,
+      "verificationRequiresApprovalPresent": true,
+      "distinctActorControlPresent": true,
+      "highImpactTypedEvidenceRequired": true,
+      "appendOnlyTriggersPresent": true,
+      "tenantRlsPresent": true,
+      "idempotencyConflictControlPresent": true,
+      "exactPayloadHashBindingPrimitivePresent": true,
+      "canonicalCo16ApprovalBindingFieldsAbsent": true,
+      "canonicalApprovalFieldHits": [],
+      "substrateIsGenericNotAutonomousRuntime": true,
+      "pass": true
+    },
+    "canonicalAutonomousRuntimeAbsence": {
+      "zeroCanonicalRuntimeNeedleHits": true,
+      "zeroAutonomousRuntimePathHits": true,
+      "canonicalRuntimeHits": {
+        "recipe_registry": false,
+        "canonical versioned recipe registry": false,
+        "autonomy_level": false,
+        "l0 observe": false,
+        "l4 preauthorized": false,
+        "transactional_outbox": false,
+        "worker_leases": false,
+        "worker lease": false,
+        "kill_switch": false,
+        "organization kill switch": false,
+        "execution_attempts": false,
+        "immutable execution attempt": false,
+        "business_effect_id": false,
+        "unknown_external_result": false,
+        "manual reconciliation, never blindly retry": false,
+        "compensation_plan": false,
+        "per-action allowlist": false,
+        "dry_run_execution": false,
+        "detected → evaluated": false,
+        "queued → executing": false,
+        "outcome measured": false,
+        "mock/csv/sandbox/live": false
+      },
+      "autonomousPathHits": [],
+      "scannerCorpusNonVacuous": true,
+      "adjacentIntegrationSubstratePresentForContrast": true,
+      "pass": true
+    }
+  },
+  "summary": {
+    "pass": true,
+    "groupsPassed": 6,
+    "groupCount": 6,
+    "controlsPassed": 52,
+    "controlCount": 52,
+    "canonicalCo16Overall": "FAIL — canonical autonomous runtime implementation and acceptance evidence absent; adjacent generic approval/idempotency/retry/mock-only primitives pass only narrow synthetic/pure scope"
+  }
+}

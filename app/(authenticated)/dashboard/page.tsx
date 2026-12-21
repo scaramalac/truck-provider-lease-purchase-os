@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { AlertTriangle, ArrowUpRight, BadgeCheck, Banknote, ChartSpline, FileWarning, Landmark, ShieldCheck, Truck, UsersRound, WalletCards } from 'lucide-react';
 import { requireManagementContext } from '@/lib/auth/guard';
-import { withDbContext, query } from '@/lib/db';
+import { getSessionTokenHash } from '@/lib/auth/session';
+import { withDbContext } from '@/lib/db';
 import { Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 import { formatCents } from '@/lib/lifecycle';
 import { AncillaryContributionChart, EquipmentEconomicsChart, FinancingMixChart, SettlementTrendChart } from '@/components/dashboard/executive-charts';
@@ -20,7 +21,7 @@ const modules = [
   ['Settlements', 'synthetic settlement generation, deduction basis enforcement, three-person posting separation, disputes, reversals and reconciliation implemented'],
   ['Escrow/reserves', 'synthetic account ledgers, daily interest, funding/refund tracking, journal linkage and reconciliation implemented'],
   ['Ownership progress/title', 'synthetic schedules, installments, payment allocation, balances, legal blockers, and title milestones implemented; production transfer disabled'],
-  ['Legal document lifecycle', '41-template library, immutable versions, decisions, approvals, packages implemented; counsel approval still required'],
+  ['Legal document lifecycle', 'controlled template library, immutable versions, decisions, approvals, packages implemented; counsel approval still required'],
   ['Profitability analytics', 'interactive synthetic scenario dashboard implemented'],
   ['Operating KPIs/compliance operations', 'synthetic KPI scorecards, governance register, workflow engine, notifications, corrective actions and evidence-gated verification implemented'],
   ['Datatruck integration', 'CSV foundation only; live API disabled']
@@ -30,11 +31,12 @@ const cents = (value: unknown) => Number(value ?? 0);
 
 export default async function DashboardPage() {
   const context = await requireManagementContext('dashboard.executive.read');
+  const sessionTokenHash = await getSessionTokenHash();
   const canReadKpis = context.permissions.has('operations.kpi.read');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const contractors = await db.query<{ total: string; active: string }>(`select count(*)::text total,count(*) filter(where status='active')::text active from contractors where synthetic=true`);
     const equipment = await db.query<{ total: string; assigned: string; available: string }>(`select count(*)::text total,count(*) filter(where status='assigned')::text assigned,count(*) filter(where status='available')::text available from equipment_units where synthetic=true`);
-    const users = await db.query<{ count: string }>('select count(*)::text count from organization_memberships');
+    const users = await db.query<{ count: string }>('select count(*)::text count from auth_identity_user_projection($1,$2,null,false,false)', [sessionTokenHash, context.organizationId]);
     const config = await db.query<{ version: string; status: string; config_hash: string; terms: Record<string, unknown> }>('select version,status,config_hash,terms from business_config_versions order by created_at desc limit 1');
     const integrations = await db.query<{ provider: string; status: string; environment: string }>('select provider,status,environment from integration_connections order by created_at desc limit 1');
     const gates = await db.query<{ status: string; count: string }>('select status,count(*)::text count from launch_gates group by status order by status');
@@ -57,9 +59,9 @@ export default async function DashboardPage() {
     const latestKpis = canReadKpis
       ? await db.query<{ metric_key: string; name: string; target_text: string; value_text: string | null; data_quality_status: string | null; period_end: string | null }>(`select d.metric_key,d.name,d.target_text,s.value_text,s.data_quality_status,s.period_end::text from kpi_metric_definitions d left join lateral (select value_text,data_quality_status,period_end from kpi_snapshots snap where snap.metric_definition_id=d.id and snap.organization_id=d.organization_id order by period_end desc,computed_at desc limit 1) s on true where d.active=true order by d.category,d.name limit 12`)
       : { rows: [] as { metric_key: string; name: string; target_text: string; value_text: string | null; data_quality_status: string | null; period_end: string | null }[] };
-    return { contractors: contractors.rows[0]!, equipment: equipment.rows[0]!, users, config: config.rows[0], integration: integrations.rows[0], gates: gates.rows, operationalGates: operationalGates.rows, documents, notifications, openWorkflows, equipmentSchedules: equipmentSchedules.rows, equipmentPayments: equipmentPayments.rows, acquisitionTotals: acquisitionTotals.rows[0]!, creditExposure: creditExposure.rows[0]!, settlementTotals: settlementTotals.rows[0]!, monthlySettlements: monthlySettlements.rows, escrowRows: escrowRows.rows, ancillaryRows: ancillaryRows.rows, ancillaryTotals: ancillaryTotals.rows[0]!, maintenanceDue: maintenanceDue.rows[0]!, openDisputes: openDisputes.rows[0]!, ownership: ownership.rows[0]!, latestKpis: latestKpis.rows };
+    const migrations = await db.query<{ filename: string; applied_at: string }>('select filename,applied_at::text from schema_migrations order by filename desc limit 1');
+    return { contractors: contractors.rows[0]!, equipment: equipment.rows[0]!, users, config: config.rows[0], integration: integrations.rows[0], gates: gates.rows, operationalGates: operationalGates.rows, documents, notifications, openWorkflows, equipmentSchedules: equipmentSchedules.rows, equipmentPayments: equipmentPayments.rows, acquisitionTotals: acquisitionTotals.rows[0]!, creditExposure: creditExposure.rows[0]!, settlementTotals: settlementTotals.rows[0]!, monthlySettlements: monthlySettlements.rows, escrowRows: escrowRows.rows, ancillaryRows: ancillaryRows.rows, ancillaryTotals: ancillaryTotals.rows[0]!, maintenanceDue: maintenanceDue.rows[0]!, openDisputes: openDisputes.rows[0]!, ownership: ownership.rows[0]!, latestKpis: latestKpis.rows, migrations };
   });
-  const migrations = await query<{ filename: string; applied_at: string }>('select filename,applied_at::text from schema_migrations order by filename desc limit 1');
   const paymentBySchedule = new Map(data.equipmentPayments.map((row) => [row.purchase_schedule_id, row]));
   const equipmentPortfolio = data.equipmentSchedules.reduce((summary, row) => {
     const payment = paymentBySchedule.get(row.id);
@@ -161,7 +163,7 @@ export default async function DashboardPage() {
       <Card title="Release and configuration identity">
         <DataTable caption="Release and configuration identity" headers={['Item', 'Value']} rows={[
           ['Application release', process.env.APP_VERSION ?? '0.1.0-foundation'],
-          ['Database migration', migrations.rows[0]?.filename ?? 'none'],
+          ['Database migration', data.migrations.rows[0]?.filename ?? 'none'],
           ['Business configuration', data.config ? `${data.config.version} (${data.config.status})` : 'not seeded'],
           ['Configuration hash', data.config?.config_hash?.slice(0, 16) ?? '—'],
           ['Contract package version', data.config?.terms?.contract_package_version_reference ? `${String(data.config.terms.contract_package_version_reference)} (${String(data.config.terms.contract_package_activation_status)})` : 'not configured'],

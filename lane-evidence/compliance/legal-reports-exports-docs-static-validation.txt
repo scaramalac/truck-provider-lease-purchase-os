@@ -1,0 +1,24 @@
+$ npx vitest run tests/unit/phase11-legal-manifest.test.ts tests/unit/phase12-traceability.test.ts
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/compliance
+
+
+ Test Files  2 passed (2)
+      Tests  31 passed (31)
+   Start at  22:14:00
+   Duration  920ms (import 61%, tests 20%, transform 14%, worker 5%)
+
+vitest_exit=0
+$ npx tsx scripts/validate-phase12-traceability.ts
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+phase12_exit=0
+$ node scripts/sync-migration-list.mjs --check
+sync-migration-list: dynamic reconciliation conformant (244 migrations)
+sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+migration_list_exit=0
+$ npm run validate:legal
+> truck-provider-lease-purchase-os@0.1.0 validate:legal
+> tsx scripts/validate-legal-package.ts
+
+legal package validation passed with execution blockers: 49 documents, 185 decision rows
+validate_legal_exit=0

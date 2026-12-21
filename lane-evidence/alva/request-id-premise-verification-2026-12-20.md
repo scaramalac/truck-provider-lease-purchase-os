@@ -1,0 +1,9 @@
+# x-request-id adjudication premise — independent byte verification at pin
+**Date:** 2026-12-20 · **Lane:** alva · **Subject:** zero-header-exposure premise, decisive for Path A/B adjudication
+
+## Machine verification at exact pin df1b16bf (byte-exact worktree, CRLF-verified)
+1. `git grep -i x-request-id -- app lib`: **EMPTY** — zero product exposure confirmed in certified bytes. Sole repo hit is the validator's own finding string in lib/rc-g24-uat-rollup.ts (machinery emitting the requirement, not product satisfying it). Broader `git grep -iE "x-request|x-correlation|request-id" -- app/api lib`: only that same validator line. The premise is byte-exact, not just runtime-capture-observed.
+2. Export surface shape: 8 route.ts files under app/api using NextResponse (audit/export, documents download, finance general-ledger.csv, legal-workflows parameterized, reports/ancillary, reports/performance csv/pdf/xlsx) — angel's plural-surface precision note confirmed; threading is contained-per-route but spans several endpoints. Cost shape small-but-plural exactly as assessed.
+
+## Assessment concurrence (verification lane, advisory weight only)
+The marginal-cost atom is decisive as stated: G13 arrangement re-execution is already mandatory independent of this question, so Path B saves nothing but small-diff review hours — while spending certification-semantics capital. Additional machine fact supporting Path A correctness: the emitter's fail-closed `requestIdMatches:false` across all 12 combinations (this lane verified exactly) means the certification record already contains the correct epistemic state — no compression anywhere in chain. Path A converts an honestly-measured absence into a strengthened product; Path B converts it into a relaxed requirement. The measurement machinery itself is path-neutral evidence that the system works.

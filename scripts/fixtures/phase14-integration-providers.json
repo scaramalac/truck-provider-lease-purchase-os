@@ -1,0 +1,276 @@
+{
+  "syntheticOnly": true,
+  "governance": "Synthetic Phase 14 provider contract fixture. No production credentials, provider connectivity, legal signatures, accounting postings, contractors, vehicles, freight, or real operational events.",
+  "providers": {
+    "datatruck": {
+      "records": [
+        {
+          "entityType": "freight_transaction",
+          "externalRecordId": "dt-phase14-freight-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T12:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "contractorExternalRecordId": "dt-phase14-contractor-001",
+            "amountCents": 125000,
+            "deliveryDocumentExternalRecordId": "dt-phase14-delivery-001"
+          }
+        },
+        {
+          "entityType": "delivery_document",
+          "externalRecordId": "dt-phase14-delivery-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T13:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "freightExternalRecordId": "dt-phase14-freight-001",
+            "documentType": "proof_of_delivery"
+          }
+        }
+      ]
+    },
+    "eld_provider": {
+      "records": [
+        {
+          "entityType": "eld_status",
+          "externalRecordId": "eld-phase14-status-001",
+          "revisionIdentifier": null,
+          "occurredAt": "2026-01-05T14:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "equipmentExternalRecordId": "truck-phase14-001",
+            "operationalStatus": "driving"
+          }
+        }
+      ]
+    },
+    "gps_provider": {
+      "records": [
+        {
+          "entityType": "location_event",
+          "externalRecordId": "gps-phase14-location-001",
+          "revisionIdentifier": null,
+          "occurredAt": "2026-01-05T14:05:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "equipmentExternalRecordId": "truck-phase14-001",
+            "generalizedLocation": "synthetic-region-a"
+          }
+        }
+      ]
+    },
+    "accounting_system": {
+      "records": [
+        {
+          "entityType": "journal_entry",
+          "externalRecordId": "acct-phase14-entry-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "batchExternalRecordId": "acct-phase14-batch-001",
+            "entryDate": "2026-01-05",
+            "sourceReference": "settlement-export-phase14-001",
+            "memo": "synthetic settlement export receivable accrual",
+            "lines": [
+              {
+                "accountCode": "1310",
+                "debitCents": 125000,
+                "contractorExternalRecordId": "dt-phase14-contractor-001",
+                "memo": "synthetic financing receivable accrual"
+              },
+              {
+                "accountCode": "4320",
+                "creditCents": 125000,
+                "memo": "synthetic contract revenue recognition"
+              }
+            ]
+          }
+        },
+        {
+          "entityType": "journal_entry",
+          "externalRecordId": "acct-phase14-entry-002",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:05:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "batchExternalRecordId": "acct-phase14-batch-001",
+            "entryDate": "2026-01-05",
+            "sourceReference": "settlement-export-phase14-001",
+            "memo": "synthetic settlement export disbursement",
+            "lines": [
+              {
+                "accountCode": "2010",
+                "debitCents": 125000,
+                "contractorExternalRecordId": "dt-phase14-contractor-001",
+                "memo": "synthetic contractor settlement payable relief"
+              },
+              {
+                "accountCode": "1010",
+                "creditCents": 125000,
+                "memo": "synthetic cash disbursement"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "electronic_signature": {
+      "records": [
+        {
+          "entityType": "contract_envelope",
+          "externalRecordId": "sig-phase14-envelope-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T14:55:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "nonbinding": true,
+            "requiredDocumentInstanceId": "synthetic-required-document-001",
+            "documentHash": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+            "envelopeStatus": "completed",
+            "realProviderField": "synthetic-provider-field-only"
+          }
+        },
+        {
+          "entityType": "signature_evidence",
+          "externalRecordId": "sig-phase14-evidence-001",
+          "revisionIdentifier": null,
+          "occurredAt": "2026-01-05T15:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "nonbinding": true,
+            "envelopeExternalRecordId": "sig-phase14-envelope-001",
+            "eventType": "completed"
+          }
+        }
+      ],
+      "webhookFixtures": [
+        {
+          "secret": "synthetic-webhook-fixture-secret",
+          "occurredAtOffsetSeconds": -60,
+          "event": {
+            "eventId": "sig-phase14-webhook-001",
+            "envelopeId": "sig-phase14-envelope-001",
+            "eventType": "completed",
+            "synthetic": true
+          }
+        }
+      ]
+    },
+    "fuel_card": {
+      "records": [
+        {
+          "entityType": "fuel_card_account",
+          "externalRecordId": "fuel-phase14-account-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "unitExternalRecordId": "unit-phase14-001",
+            "cardExternalRecordId": "card-phase14-001",
+            "cardholderExternalRecordId": "cardholder-phase14-001",
+            "accountStatus": "active"
+          }
+        },
+        {
+          "entityType": "fuel_transaction",
+          "externalRecordId": "fuel-phase14-transaction-linked-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:05:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "unitExternalRecordId": "unit-phase14-001",
+            "cardExternalRecordId": "card-phase14-001",
+            "cardholderExternalRecordId": "cardholder-phase14-001",
+            "serviceExternalRecordId": "fuel_card",
+            "amountCents": 12550,
+            "deriveSettlementDeduction": true
+          }
+        },
+        {
+          "entityType": "fuel_transaction",
+          "externalRecordId": "fuel-phase14-transaction-unlinked-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:10:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "unitExternalRecordId": "unit-phase14-001",
+            "cardExternalRecordId": "card-phase14-001",
+            "cardholderExternalRecordId": "cardholder-phase14-001",
+            "serviceExternalRecordId": "fuel_card",
+            "amountCents": 8425,
+            "deriveSettlementDeduction": true
+          }
+        },
+        {
+          "entityType": "fuel_card_status",
+          "externalRecordId": "fuel-phase14-status-001",
+          "revisionIdentifier": null,
+          "occurredAt": "2026-01-05T16:15:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "cardExternalRecordId": "card-phase14-001",
+            "status": "active"
+          }
+        },
+        {
+          "entityType": "settlement_deduction_linkage",
+          "externalRecordId": "fuel-phase14-linkage-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:20:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "fuelTransactionExternalRecordId": "fuel-phase14-transaction-linked-001",
+            "contractorExternalRecordId": "cardholder-phase14-001",
+            "serviceExternalRecordId": "fuel_card",
+            "electionExternalRecordId": "synthetic-election-affirmative-001",
+            "electionSignedAffirmatively": true,
+            "amountCents": 12550
+          }
+        }
+      ]
+    },
+    "tms_provider": {
+      "records": [
+        {
+          "entityType": "dispatch_order",
+          "externalRecordId": "tms-phase14-dispatch-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T08:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "contractorExternalRecordId": "dt-phase14-contractor-001",
+            "equipmentExternalRecordId": "dt-phase14-truck-001",
+            "dispatchStatus": "assigned"
+          }
+        },
+        {
+          "entityType": "load_tender",
+          "externalRecordId": "tms-phase14-load-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-06T08:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "dispatchExternalRecordId": "tms-phase14-dispatch-001",
+            "contractorExternalRecordId": "dt-phase14-contractor-001",
+            "amountCents": 125000,
+            "loadStatus": "delivered"
+          }
+        },
+        {
+          "entityType": "settlement_export",
+          "externalRecordId": "tms-phase14-settlement-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-12T08:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "loadExternalRecordId": "tms-phase14-load-001",
+            "dispatchExternalRecordId": "tms-phase14-dispatch-001",
+            "contractorExternalRecordId": "dt-phase14-contractor-001",
+            "amountCents": 125000
+          }
+        }
+      ]
+    }
+  }
+}

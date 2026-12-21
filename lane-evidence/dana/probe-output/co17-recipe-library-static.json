@@ -1,0 +1,977 @@
+{
+  "generatedUtc": "2026-12-18T16:57:03.636Z",
+  "gitHead": "81841a732bfdf335fba9c63b4807f673f089d11f",
+  "limitation": "static literal/regex scan on a Windows development host only; zero-hit canonical vocabulary is an evidence gap, not proof that no differently named capability exists; docs hits are design/plan evidence, not executed implementation evidence; scripts/daily-report hits are reporting machinery, not recipe implementation; DB/live/browser/provider behavior not executed; non-certifying under the CTO Linux pivot",
+  "scanned": {
+    "implementationFileCount": 805,
+    "implementationCooccurrenceFileCount": 804,
+    "legalPackageAggregateExcludedFromCooccurrence": true,
+    "codeFileCount": 687,
+    "legalPackageTextAssetCount": 118,
+    "docsFileCount": 93
+  },
+  "co17AcceptanceNeedleHitCounts": {
+    "implementation": {
+      "canonical versioned recipe registry": 0,
+      "recipe registry": 0,
+      "recipe_registry": 0,
+      "first 20 recipes": 1,
+      "registry-driven first 20 recipes": 0,
+      "template activation": 0,
+      "Control workspace": 0,
+      "control workspace": 0,
+      "recipe library": 0,
+      "recipe builder": 0,
+      "positive/negative/replay tests": 0,
+      "authorized action and outcome evidence": 0,
+      "no UI-only permission": 0,
+      "no ui-only permission": 0,
+      "link to opportunity/financial APIs": 0,
+      "opportunity/financial APIs": 0,
+      "permitted mode": 0,
+      "rate/cost budget": 0,
+      "outcome method": 0,
+      "stable benefit/opportunity IDs": 0,
+      "benefit/opportunity IDs": 0,
+      "L0 observe": 0,
+      "L1 notify": 0,
+      "L2 recommend/draft": 0,
+      "L3 approve-and-execute": 0,
+      "L4 preauthorized bounded low-risk execution": 0,
+      "customers can lower autonomy": 0,
+      "entitlement grants recipe availability": 0,
+      "internal safety alerts/mandatory controls": 0,
+      "dry run does not mutate": 0,
+      "organization and recipe kill switch": 0,
+      "transactional outbox": 0,
+      "worker leases": 0,
+      "unknown external result": 0,
+      "mock/csv/sandbox/live capability states": 0,
+      "approved compensation plan": 0,
+      "irreversible actions are not eligible": 0
+    },
+    "docs": {
+      "canonical versioned recipe registry": 0,
+      "recipe registry": 0,
+      "recipe_registry": 0,
+      "first 20 recipes": 0,
+      "registry-driven first 20 recipes": 0,
+      "template activation": 0,
+      "Control workspace": 0,
+      "control workspace": 0,
+      "recipe library": 0,
+      "recipe builder": 0,
+      "positive/negative/replay tests": 0,
+      "authorized action and outcome evidence": 0,
+      "no UI-only permission": 0,
+      "no ui-only permission": 0,
+      "link to opportunity/financial APIs": 0,
+      "opportunity/financial APIs": 0,
+      "permitted mode": 0,
+      "rate/cost budget": 0,
+      "outcome method": 0,
+      "stable benefit/opportunity IDs": 1,
+      "benefit/opportunity IDs": 1,
+      "L0 observe": 0,
+      "L1 notify": 0,
+      "L2 recommend/draft": 0,
+      "L3 approve-and-execute": 0,
+      "L4 preauthorized bounded low-risk execution": 0,
+      "customers can lower autonomy": 0,
+      "entitlement grants recipe availability": 0,
+      "internal safety alerts/mandatory controls": 0,
+      "dry run does not mutate": 0,
+      "organization and recipe kill switch": 0,
+      "transactional outbox": 0,
+      "worker leases": 0,
+      "unknown external result": 0,
+      "mock/csv/sandbox/live capability states": 0,
+      "approved compensation plan": 0,
+      "irreversible actions are not eligible": 0
+    }
+  },
+  "co17AcceptanceNeedleHitFiles": {
+    "implementation": {
+      "canonical versioned recipe registry": [],
+      "recipe registry": [],
+      "recipe_registry": [],
+      "first 20 recipes": [
+        "scripts/daily-report.mjs"
+      ],
+      "registry-driven first 20 recipes": [],
+      "template activation": [],
+      "Control workspace": [],
+      "control workspace": [],
+      "recipe library": [],
+      "recipe builder": [],
+      "positive/negative/replay tests": [],
+      "authorized action and outcome evidence": [],
+      "no UI-only permission": [],
+      "no ui-only permission": [],
+      "link to opportunity/financial APIs": [],
+      "opportunity/financial APIs": [],
+      "permitted mode": [],
+      "rate/cost budget": [],
+      "outcome method": [],
+      "stable benefit/opportunity IDs": [],
+      "benefit/opportunity IDs": [],
+      "L0 observe": [],
+      "L1 notify": [],
+      "L2 recommend/draft": [],
+      "L3 approve-and-execute": [],
+      "L4 preauthorized bounded low-risk execution": [],
+      "customers can lower autonomy": [],
+      "entitlement grants recipe availability": [],
+      "internal safety alerts/mandatory controls": [],
+      "dry run does not mutate": [],
+      "organization and recipe kill switch": [],
+      "transactional outbox": [],
+      "worker leases": [],
+      "unknown external result": [],
+      "mock/csv/sandbox/live capability states": [],
+      "approved compensation plan": [],
+      "irreversible actions are not eligible": []
+    },
+    "docs": {
+      "canonical versioned recipe registry": [],
+      "recipe registry": [],
+      "recipe_registry": [],
+      "first 20 recipes": [],
+      "registry-driven first 20 recipes": [],
+      "template activation": [],
+      "Control workspace": [],
+      "control workspace": [],
+      "recipe library": [],
+      "recipe builder": [],
+      "positive/negative/replay tests": [],
+      "authorized action and outcome evidence": [],
+      "no UI-only permission": [],
+      "no ui-only permission": [],
+      "link to opportunity/financial APIs": [],
+      "opportunity/financial APIs": [],
+      "permitted mode": [],
+      "rate/cost budget": [],
+      "outcome method": [],
+      "stable benefit/opportunity IDs": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "benefit/opportunity IDs": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "L0 observe": [],
+      "L1 notify": [],
+      "L2 recommend/draft": [],
+      "L3 approve-and-execute": [],
+      "L4 preauthorized bounded low-risk execution": [],
+      "customers can lower autonomy": [],
+      "entitlement grants recipe availability": [],
+      "internal safety alerts/mandatory controls": [],
+      "dry run does not mutate": [],
+      "organization and recipe kill switch": [],
+      "transactional outbox": [],
+      "worker leases": [],
+      "unknown external result": [],
+      "mock/csv/sandbox/live capability states": [],
+      "approved compensation plan": [],
+      "irreversible actions are not eligible": []
+    }
+  },
+  "adjacentControlNeedleHitCounts": {
+    "implementation": {
+      "modeling opportunity": 1,
+      "not approved or actual earnings": 1,
+      "unapprovedAnnualNetContributionCents": 6,
+      "approvedAnnualNetContributionCents": 6,
+      "annualPassThroughCents": 2,
+      "annualCommercialRevenueCents": 4,
+      "alreadyIncludedInLegacyModel": 7,
+      "Synthetic drill control only": 2,
+      "not operational approval": 2,
+      "pilotControlDefinitions": 2,
+      "transitionPilotControl": 2,
+      "evidence_required": 37,
+      "stop_work_blocked": 2,
+      "evaluateWavePromotionEligibility": 2,
+      "wavePromotionActivationBoundary": 2,
+      "wavePromotionEvidenceRequirements": 3,
+      "buildSyntheticRolloutExercise": 2,
+      "evaluateSyntheticRolloutExercise": 2,
+      "evaluateSyntheticRollbackDrill": 2,
+      "syntheticRolloutActivationBoundary": 2,
+      "rollbackEvidenceRequirements": 2,
+      "not pilot authorization": 2,
+      "written-pilot-authorization": 2,
+      "rollback-management-decision-record": 1,
+      "Mandatory stop-work trigger is active": 2,
+      "Wave 1 requires four consecutive clean weekly reconciliations": 2,
+      "mockOnly: true": 3,
+      "productionActivated: false": 3,
+      "productionWritebackEnabled: false": 4,
+      "legal execution remains blocked pending counsel approval": 1,
+      "activationBlocked: true": 1,
+      "production activation": 16,
+      "activationBoundary": 6
+    },
+    "docs": {
+      "modeling opportunity": 0,
+      "not approved or actual earnings": 0,
+      "unapprovedAnnualNetContributionCents": 0,
+      "approvedAnnualNetContributionCents": 0,
+      "annualPassThroughCents": 0,
+      "annualCommercialRevenueCents": 0,
+      "alreadyIncludedInLegacyModel": 0,
+      "Synthetic drill control only": 0,
+      "not operational approval": 1,
+      "pilotControlDefinitions": 0,
+      "transitionPilotControl": 0,
+      "evidence_required": 0,
+      "stop_work_blocked": 0,
+      "evaluateWavePromotionEligibility": 0,
+      "wavePromotionActivationBoundary": 0,
+      "wavePromotionEvidenceRequirements": 0,
+      "buildSyntheticRolloutExercise": 0,
+      "evaluateSyntheticRolloutExercise": 0,
+      "evaluateSyntheticRollbackDrill": 0,
+      "syntheticRolloutActivationBoundary": 0,
+      "rollbackEvidenceRequirements": 0,
+      "not pilot authorization": 0,
+      "written-pilot-authorization": 0,
+      "rollback-management-decision-record": 0,
+      "Mandatory stop-work trigger is active": 0,
+      "Wave 1 requires four consecutive clean weekly reconciliations": 1,
+      "mockOnly: true": 1,
+      "productionActivated: false": 2,
+      "productionWritebackEnabled: false": 1,
+      "legal execution remains blocked pending counsel approval": 0,
+      "activationBlocked: true": 0,
+      "production activation": 22,
+      "activationBoundary": 0
+    }
+  },
+  "adjacentControlNeedleHitFiles": {
+    "implementation": {
+      "modeling opportunity": [
+        "lib/finance/engine.ts"
+      ],
+      "not approved or actual earnings": [
+        "lib/finance/engine.ts"
+      ],
+      "unapprovedAnnualNetContributionCents": [
+        "lib/finance/ancillary.ts",
+        "lib/finance/engine.ts",
+        "tests/unit/ancillary-services.test.ts",
+        "tests/unit/financial-reconciliation.test.ts",
+        "tests/unit/rob-ancillary-default-exclude.test.ts",
+        "tests/unit/rob-ancillary-scope-totals.test.ts"
+      ],
+      "approvedAnnualNetContributionCents": [
+        "lib/finance/ancillary.ts",
+        "lib/finance/engine.ts",
+        "tests/unit/ancillary-services.test.ts",
+        "tests/unit/financial-reconciliation.test.ts",
+        "tests/unit/rob-ancillary-default-exclude.test.ts",
+        "tests/unit/rob-ancillary-scope-totals.test.ts"
+      ],
+      "annualPassThroughCents": [
+        "lib/finance/ancillary.ts",
+        "tests/unit/financial-reconciliation.test.ts"
+      ],
+      "annualCommercialRevenueCents": [
+        "lib/finance/ancillary.ts",
+        "lib/finance/engine.ts",
+        "tests/unit/financial-reconciliation.test.ts",
+        "tests/unit/rob-ancillary-scope-totals.test.ts"
+      ],
+      "alreadyIncludedInLegacyModel": [
+        "lib/finance/ancillary.ts",
+        "lib/finance/catalog-scenario.ts",
+        "lib/finance/engine.ts",
+        "tests/unit/ancillary-catalog-scenario.test.ts",
+        "tests/unit/ancillary-services.test.ts",
+        "tests/unit/financial-reconciliation.test.ts",
+        "tests/unit/rob-ancillary-scope-totals.test.ts"
+      ],
+      "Synthetic drill control only": [
+        "lib/operations/pilot-operations.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "not operational approval": [
+        "lib/operations/pilot-operations.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "pilotControlDefinitions": [
+        "lib/operations/pilot-operations.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "transitionPilotControl": [
+        "lib/operations/pilot-operations.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "evidence_required": [
+        "lib/actions/ancillary.ts",
+        "lib/actions/settlements.ts",
+        "lib/operations/business-systems.ts",
+        "lib/operations/pilot-operations.ts",
+        "lib/operations/pilot-rollout.ts",
+        "db/migrations/0046_supplemental_ifta_insurance_relocation.sql",
+        "db/migrations/0168_legacy_election_quarantine.sql",
+        "db/migrations/0169_legacy_consent_subject_quarantine.sql",
+        "db/migrations/0170_ancillary_consent_lifecycle_hardening.sql",
+        "db/migrations/0171_quarantined_election_charge_block.sql",
+        "db/migrations/0173_legacy_consent_lineage_quarantine.sql",
+        "db/migrations/0174_quarantined_election_charge_sweep.sql",
+        "db/migrations/0179_verification_invalidation_quarantine.sql",
+        "db/migrations/0181_legacy_nonindependent_verification_sweep.sql",
+        "db/migrations/0181z_legacy_quarantine_transition.sql",
+        "db/migrations/0182_cancelled_nonindependent_verification_sweep.sql",
+        "db/migrations/0183_cancelled_current_verification_sweep.sql",
+        "db/migrations/0186_unreconciled_verification_sweep.sql",
+        "db/migrations/0187_activation_controlled_authority.sql",
+        "db/migrations/0190_reconciled_reliance_charge_activation.sql",
+        "db/migrations/0192_closed_election_financial_corrections.sql",
+        "db/migrations/0195_reconciliation_independence_reliance_sweep.sql",
+        "db/migrations/0196_immutable_financial_correction_evidence.sql",
+        "db/migrations/0197_scoped_reconciliation_authority.sql",
+        "db/migrations/0198_exact_financial_reversal_journals.sql",
+        "db/migrations/0200_reconciliation_artifact_chain_sweep.sql",
+        "db/migrations/0201_service_invalidation_charge_holds.sql",
+        "db/migrations/0202_held_charge_resolution_chain.sql",
+        "db/migrations/0204_exact_reversal_journal_lineage.sql",
+        "db/migrations/0205_current_financial_hold_approval.sql",
+        "db/migrations/0215_ancillary_charge_ledger_links.sql",
+        "db/migrations/0223_role_derived_actor_identity.sql",
+        "scripts/simulate-lifecycle.ts",
+        "tests/unit/ancillary-database-controls.test.ts",
+        "tests/unit/operations-business-systems.test.ts",
+        "tests/unit/operations-pilot-operations.test.ts",
+        "tests/unit/operations-pilot-rollout.test.ts"
+      ],
+      "stop_work_blocked": [
+        "lib/operations/pilot-operations.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "evaluateWavePromotionEligibility": [
+        "lib/operations/pilot-operations.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "wavePromotionActivationBoundary": [
+        "lib/operations/pilot-operations.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "wavePromotionEvidenceRequirements": [
+        "lib/operations/pilot-operations.ts",
+        "lib/operations/pilot-rollout.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "buildSyntheticRolloutExercise": [
+        "lib/operations/pilot-rollout.ts",
+        "tests/unit/operations-pilot-rollout.test.ts"
+      ],
+      "evaluateSyntheticRolloutExercise": [
+        "lib/operations/pilot-rollout.ts",
+        "tests/unit/operations-pilot-rollout.test.ts"
+      ],
+      "evaluateSyntheticRollbackDrill": [
+        "lib/operations/pilot-rollout.ts",
+        "tests/unit/operations-pilot-rollout.test.ts"
+      ],
+      "syntheticRolloutActivationBoundary": [
+        "lib/operations/pilot-rollout.ts",
+        "tests/unit/operations-pilot-rollout.test.ts"
+      ],
+      "rollbackEvidenceRequirements": [
+        "lib/operations/pilot-rollout.ts",
+        "tests/unit/operations-pilot-rollout.test.ts"
+      ],
+      "not pilot authorization": [
+        "lib/operations/pilot-rollout.ts",
+        "tests/unit/operations-pilot-rollout.test.ts"
+      ],
+      "written-pilot-authorization": [
+        "lib/operations/pilot-operations.ts",
+        "lib/operations/pilot-rollout.ts"
+      ],
+      "rollback-management-decision-record": [
+        "lib/operations/pilot-rollout.ts"
+      ],
+      "Mandatory stop-work trigger is active": [
+        "lib/operations/pilot-operations.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "Wave 1 requires four consecutive clean weekly reconciliations": [
+        "lib/operations/pilot-operations.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "mockOnly: true": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "productionActivated: false": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "productionWritebackEnabled: false": [
+        "lib/actions/integrations.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "legal execution remains blocked pending counsel approval": [
+        "lib/legal-workflow/rules-engine.ts"
+      ],
+      "activationBlocked: true": [
+        "lib/legal-workflow/rules-engine.ts"
+      ],
+      "production activation": [
+        "app/(authenticated)/integrations/page.tsx",
+        "app/(authenticated)/operations/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "lib/operations/business-systems.ts",
+        "db/migrations/0007_production_activation_gates.sql",
+        "db/migrations/0067_synthetic_purchase_activation_controls.sql",
+        "db/migrations/0106_legal_workflow_foundation.sql",
+        "scripts/performance-seed.ts",
+        "scripts/seed.ts",
+        "tests/e2e/auth-shell.spec.ts",
+        "tests/unit/integration-provider-contracts.test.ts",
+        "tests/unit/lifecycle-controls.test.ts",
+        "tests/unit/request-server-environment-attestation.test.ts",
+        "tests/unit/signature-webhook-route-cutover-contract.test.ts",
+        "legal-package/documents-data.json",
+        "legal-package/documents/illinois-compliance-structural-addendum.html"
+      ],
+      "activationBoundary": [
+        "lib/operations/business-systems.ts",
+        "lib/operations/pilot-operations.ts",
+        "lib/operations/pilot-rollout.ts",
+        "tests/unit/operations-business-systems.test.ts",
+        "tests/unit/operations-pilot-operations.test.ts",
+        "tests/unit/operations-pilot-rollout.test.ts"
+      ]
+    },
+    "docs": {
+      "modeling opportunity": [],
+      "not approved or actual earnings": [],
+      "unapprovedAnnualNetContributionCents": [],
+      "approvedAnnualNetContributionCents": [],
+      "annualPassThroughCents": [],
+      "annualCommercialRevenueCents": [],
+      "alreadyIncludedInLegacyModel": [],
+      "Synthetic drill control only": [],
+      "not operational approval": [
+        "docs/INDEPENDENT_ASSURANCE_REGISTER.md"
+      ],
+      "pilotControlDefinitions": [],
+      "transitionPilotControl": [],
+      "evidence_required": [],
+      "stop_work_blocked": [],
+      "evaluateWavePromotionEligibility": [],
+      "wavePromotionActivationBoundary": [],
+      "wavePromotionEvidenceRequirements": [],
+      "buildSyntheticRolloutExercise": [],
+      "evaluateSyntheticRolloutExercise": [],
+      "evaluateSyntheticRollbackDrill": [],
+      "syntheticRolloutActivationBoundary": [],
+      "rollbackEvidenceRequirements": [],
+      "not pilot authorization": [],
+      "written-pilot-authorization": [],
+      "rollback-management-decision-record": [],
+      "Mandatory stop-work trigger is active": [],
+      "Wave 1 requires four consecutive clean weekly reconciliations": [
+        "docs/phase16-pilot-operations-plan.md"
+      ],
+      "mockOnly: true": [
+        "docs/synthetic-data-governance-spec.md"
+      ],
+      "productionActivated: false": [
+        "docs/integration-vendor-evaluation-template.md",
+        "docs/synthetic-data-governance-spec.md"
+      ],
+      "productionWritebackEnabled: false": [
+        "docs/integration-vendor-evaluation-template.md"
+      ],
+      "legal execution remains blocked pending counsel approval": [],
+      "activationBlocked: true": [],
+      "production activation": [
+        "docs/ADMINISTRATOR_MANUAL.md",
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/INTEGRATION_SECURITY_INFRASTRUCTURE.md",
+        "docs/LIFECYCLE_MODULES.md",
+        "docs/PHASE10_ALGORITHM_LIMITATIONS_CALIBRATION.md",
+        "docs/PHASE10_ARCHITECTURE.md",
+        "docs/PHASE10_INTEGRATION_REQUIREMENTS.md",
+        "docs/PHASE10_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE10_UI_VALIDATION.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "docs/PHASE13_RUNTIME_ACTOR_IDENTITY.md",
+        "docs/PHASE13_STAGING_DEPLOYMENT.md",
+        "docs/PHASE9_FINAL_VALIDATION.md",
+        "docs/PILOT_INFRASTRUCTURE.md",
+        "docs/REQUIREMENTS_TRACEABILITY.md",
+        "docs/SECURITY_ASSESSMENT.md",
+        "docs/SECURITY_CONTROLS.md",
+        "docs/document-screen-traceability.md",
+        "docs/phase11-execution-gate-uat-scripts.md",
+        "docs/phase13-production-infrastructure-spec.md",
+        "docs/runbooks/incident-response.md",
+        "docs/signature-webhook-route-cutover-contract.md"
+      ],
+      "activationBoundary": []
+    }
+  },
+  "cooccurrenceFiles": {
+    "implementation": {
+      "canonicalRecipeRegistryImplementation": [],
+      "firstTwentyRecipeImplementation": [],
+      "recipeTemplateActivationImplementation": [],
+      "controlWorkspaceImplementation": [],
+      "recipePositiveNegativeReplayTestImplementation": [],
+      "recipeOutcomeEvidenceImplementation": [],
+      "recipeOpportunityFinancialApiImplementation": [],
+      "opportunityPortfolioEngineImplementation": [],
+      "outcomeValueLedgerImplementation": [],
+      "pilotControlEvidenceStateMachineSurface": [
+        "lib/operations/pilot-operations.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "rolloutRollbackEvidenceSurface": [
+        "lib/operations/pilot-rollout.ts",
+        "tests/unit/operations-pilot-rollout.test.ts"
+      ],
+      "wavePromotionGatingSurface": [
+        "lib/operations/pilot-operations.ts",
+        "tests/unit/operations-pilot-operations.test.ts"
+      ],
+      "financialOpportunityBoundarySurface": [
+        "lib/finance/engine.ts"
+      ],
+      "legalActivationBoundarySurface": [
+        "lib/legal-workflow/rules-engine.ts"
+      ],
+      "mockOnlyProviderBoundarySurface": [
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "tests/unit/integration-provider-contracts.test.ts"
+      ],
+      "recipeReportingMachinerySurface": [
+        "scripts/daily-report.mjs"
+      ]
+    },
+    "docs": {
+      "docsHybridOpportunityDesign": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "docsHybridControlRiskDesign": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "docsHybridOutcomeDesign": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "docsFirstTwentyReportingOnly": []
+    }
+  },
+  "expectedSurfaces": {
+    "financialOpportunityBoundarySurfaces": [
+      {
+        "file": "lib/finance/ancillary.ts",
+        "exists": true,
+        "sha256": "18f8fbc22030b5badd910858c29b27ee97c4ea2a190b926483ad98ed0ecbefbf",
+        "bytes": 17408,
+        "hits": {
+          "calculateAncillaryPortfolio": [
+            242
+          ],
+          "approvedAnnualNetContributionCents": [
+            69,
+            70,
+            229,
+            230,
+            270,
+            271,
+            273,
+            274
+          ],
+          "unapprovedAnnualNetContributionCents": [
+            70,
+            230,
+            271,
+            274
+          ],
+          "annualPassThroughCents": [
+            60,
+            220,
+            261
+          ],
+          "alreadyIncludedInLegacyModel": [
+            42,
+            236,
+            237
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/finance/engine.ts",
+        "exists": true,
+        "sha256": "0c3caad1974e992613388fcac0974fe18a854aa1858a14ede9702a94fb7d91c5",
+        "bytes": 42803,
+        "hits": {
+          "unapprovedNetAnnual": [
+            218,
+            416,
+            543
+          ],
+          "approvedNetAnnual": [
+            217,
+            218,
+            415,
+            416,
+            542,
+            543
+          ],
+          "modeling opportunity": [
+            419
+          ],
+          "not approved or actual earnings": [
+            419
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/financial-reconciliation.test.ts",
+        "exists": true,
+        "sha256": "d277e191219363dba0c26109a876e358a80ec01a513492d413abf2d0dd6a3856",
+        "bytes": 7357,
+        "hits": {
+          "separates unapproved compensation opportunity": [
+            32
+          ],
+          "unapprovedAnnualNetContributionCents": [
+            49
+          ],
+          "excludes government and premium pass-through amounts": [
+            32
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "pilotControlStateMachineSurfaces": [
+      {
+        "file": "lib/operations/pilot-operations.ts",
+        "exists": true,
+        "sha256": "6ac7b051468df45301a75762f63e8b7cfbf193930e3ef3cab96ba0e1d349d492",
+        "bytes": 27174,
+        "hits": {
+          "pilotControlDefinitions": [
+            16,
+            75,
+            142,
+            143,
+            144,
+            186,
+            199
+          ],
+          "transitionPilotControl": [
+            263
+          ],
+          "evidence_required": [
+            213,
+            258,
+            277,
+            297,
+            484,
+            553
+          ],
+          "stop_work_blocked": [
+            213,
+            285,
+            319,
+            350
+          ],
+          "Synthetic drill control only": [
+            14
+          ],
+          "not operational approval": [
+            14
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/operations-pilot-operations.test.ts",
+        "exists": true,
+        "sha256": "66fca94fba1e3845dc2b3eb44f58a91fcdd97efa5776e873ffe199cb76f26d70",
+        "bytes": 16490,
+        "hits": {
+          "requires every evidence item before completion": [
+            101
+          ],
+          "fails closed on unknown evidence and premature completion": [
+            117
+          ],
+          "blocks execution during stop-work": [
+            146
+          ],
+          "does not let one occurrence completion satisfy another occurrence": [
+            157
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "rolloutRollbackSurfaces": [
+      {
+        "file": "lib/operations/pilot-rollout.ts",
+        "exists": true,
+        "sha256": "5ac3d15794eb2299edf436d36311d0a2fb62862aa3eff4bb8ae6a77e2d92aea5",
+        "bytes": 12158,
+        "hits": {
+          "buildSyntheticRolloutExercise": [
+            145
+          ],
+          "evaluateSyntheticRolloutExercise": [
+            225
+          ],
+          "evaluateSyntheticRollbackDrill": [
+            266
+          ],
+          "rollbackEvidenceRequirements": [
+            29,
+            200,
+            267
+          ],
+          "syntheticRolloutActivationBoundary": [
+            10,
+            153,
+            205,
+            240,
+            290
+          ],
+          "not pilot authorization": [
+            10
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/operations-pilot-rollout.test.ts",
+        "exists": true,
+        "sha256": "a8a9a7945fcd07e3332b889921ae1ed630dc21f5a68d1729c3bedf020ea99eff",
+        "bytes": 7301,
+        "hits": {
+          "builds a deterministic wave 1 rollout and rollback drill plan": [
+            49
+          ],
+          "requires evidence in dependency order": [
+            89
+          ],
+          "requires every rollback action before completion": [
+            109
+          ],
+          "requires a pause or stop decision when mandatory stop-work is active": [
+            123
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "wavePromotionSurfaces": [
+      {
+        "file": "lib/operations/pilot-operations.ts",
+        "exists": true,
+        "sha256": "6ac7b051468df45301a75762f63e8b7cfbf193930e3ef3cab96ba0e1d349d492",
+        "bytes": 27174,
+        "hits": {
+          "evaluateWavePromotionEligibility": [
+            497
+          ],
+          "wavePromotionEvidenceRequirements": [
+            454,
+            507
+          ],
+          "wavePromotionActivationBoundary": [
+            461,
+            521,
+            564
+          ],
+          "Wave 1 requires four consecutive clean weekly reconciliations": [
+            542
+          ],
+          "Mandatory stop-work trigger is active": [
+            525
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/operations-pilot-operations.test.ts",
+        "exists": true,
+        "sha256": "66fca94fba1e3845dc2b3eb44f58a91fcdd97efa5776e873ffe199cb76f26d70",
+        "bytes": 16490,
+        "hits": {
+          "allows wave 1 to wave 2 promotion only with clean reconciliation evidence": [
+            224
+          ],
+          "returns evidence_required when procedural metrics pass but evidence is absent": [
+            233
+          ],
+          "blocks population expansion beyond the target wave cap": [
+            246
+          ],
+          "requires readiness approvals before entering wave 1": [
+            261
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "activationBoundarySurfaces": [
+      {
+        "file": "lib/legal-workflow/rules-engine.ts",
+        "exists": true,
+        "sha256": "54c4f1034145a7aef801d560d19f230b1b8fb9ed6da1f36a6d95fe5c8ef74295",
+        "bytes": 15973,
+        "hits": {
+          "activationBlocked: true": [
+            281
+          ],
+          "legal execution remains blocked pending counsel approval": [
+            282
+          ],
+          "production authorization": [
+            282
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/contracts.ts",
+        "exists": true,
+        "sha256": "0605ba6f3deae9f8add3f06cda1551139b41b343c6a95622e158430c626d1181",
+        "bytes": 8926,
+        "hits": {
+          "mockOnly: true": [
+            13
+          ],
+          "productionActivated: false": [
+            14
+          ],
+          "productionWritebackEnabled: false": [
+            15
+          ],
+          "idempotencyRequired: true": [
+            16
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/integration-provider-contracts.test.ts",
+        "exists": true,
+        "sha256": "364ab5e80417acae8071b1e089c3303363f9507a7d03a7a6fae7f434a9d6fe51",
+        "bytes": 43575,
+        "hits": {
+          "declares mock-only capabilities without production activation or writeback": [
+            45
+          ],
+          "fails closed outside synthetic development use": [
+            72
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "designAndReportingOnlySurfaces": [
+      {
+        "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "exists": true,
+        "sha256": "8c02fd3a9111f659699dabbb2734e47ed76103ec7f74b927d0e3758026a5d69f",
+        "bytes": 28844,
+        "hits": {
+          "Opportunity/Portfolio": [
+            401
+          ],
+          "Opportunities segment and deduplicate by dimension snapshot": [
+            403
+          ],
+          "Overlap keys must include stable benefit/opportunity IDs": [
+            403
+          ],
+          "Control/Risk": [
+            405
+          ],
+          "Outcome/Value Ledger": [
+            409
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/future-strata-core-readiness-register.md",
+        "exists": true,
+        "sha256": "db5b0dc029f2eb9be1da8b88c1bf3459985dbb89cc1bf83e8dde5565cb6295cb",
+        "bytes": 11619,
+        "hits": {
+          "automation recipes live outside generic framework logic": [
+            9
+          ],
+          "NOT YET PRESENT AS UNIVERSAL ENGINES": [
+            28
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "scripts/daily-report.mjs",
+        "exists": true,
+        "sha256": "0db8f04ae2c05292ec73a024a338f88e0143cf0375877f95679b936687412ac2",
+        "bytes": 16807,
+        "hits": {
+          "First 20 recipes + reusable execution engine": [
+            50
+          ],
+          "read-only first and synthetic authorized actions": [
+            50
+          ],
+          "replay/kill-switch tests": [
+            50
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "summary": {
+    "implementationAcceptanceLiteralTotalHits": 1,
+    "docsAcceptanceLiteralTotalHits": 2,
+    "implementationAdjacentLiteralTotalHits": 134,
+    "docsAdjacentLiteralTotalHits": 28,
+    "missingExpectedSurfaceNeedleCount": 0,
+    "missingExpectedSurfaceNeedles": [],
+    "implementationCanonicalRecipeRegistryImplementationCount": 0,
+    "implementationFirstTwentyRecipeImplementationCount": 0,
+    "implementationRecipeTemplateActivationImplementationCount": 0,
+    "implementationControlWorkspaceImplementationCount": 0,
+    "implementationRecipePositiveNegativeReplayTestImplementationCount": 0,
+    "implementationRecipeOutcomeEvidenceImplementationCount": 0,
+    "implementationRecipeOpportunityFinancialApiImplementationCount": 0,
+    "implementationOpportunityPortfolioEngineImplementationCount": 0,
+    "implementationOutcomeValueLedgerImplementationCount": 0,
+    "implementationRecipeReportingMachinerySurfaceCount": 1,
+    "implementationPilotControlEvidenceStateMachineSurfaceCount": 2,
+    "implementationRolloutRollbackEvidenceSurfaceCount": 2,
+    "implementationWavePromotionGatingSurfaceCount": 2,
+    "implementationFinancialOpportunityBoundarySurfaceCount": 1,
+    "implementationLegalActivationBoundarySurfaceCount": 1,
+    "implementationMockOnlyProviderBoundarySurfaceCount": 3,
+    "docsHybridOpportunityDesignCount": 1,
+    "docsHybridControlRiskDesignCount": 1,
+    "docsHybridOutcomeDesignCount": 1,
+    "docsFirstTwentyReportingOnlyCount": 0
+  },
+  "pass": true
+}

@@ -1,0 +1,47 @@
+diff --git a/tests/e2e/settlement-escrow.spec.ts b/tests/e2e/settlement-escrow.spec.ts
+--- a/tests/e2e/settlement-escrow.spec.ts
++++ b/tests/e2e/settlement-escrow.spec.ts
+@@ -1,4 +1,4 @@
+-import { expect, test, type Browser, type Page } from '@playwright/test';
++import { expect, test, type Page } from '@playwright/test';
+ import AxeBuilder from '@axe-core/playwright';
+ import bcrypt from 'bcryptjs';
+ import '../load-env-helper';
+diff --git a/tests/e2e/uat.spec.ts b/tests/e2e/uat.spec.ts
+--- a/tests/e2e/uat.spec.ts
++++ b/tests/e2e/uat.spec.ts
+@@ -25,10 +25,6 @@
+   await page.locator('input[name="otp"]').fill(generateTotpCode(knownTestTotpSecret));
+   await page.getByRole('button', { name: 'Sign in' }).click();
+   await page.waitForURL(/dashboard/);
+ }
+ 
+-async function signInOwner(page: import('@playwright/test').Page) {
+-  await signInUser(page, 'synthetic.owner@example.invalid');
+-}
+-
+ test('interactive management UAT walkthrough covers twenty controlled lifecycle and performance-intelligence steps without exposing credentials', async ({ page }) => {
+diff --git a/tests/unit/recipient-resolution-cutover.test.ts b/tests/unit/recipient-resolution-cutover.test.ts
+--- a/tests/unit/recipient-resolution-cutover.test.ts
++++ b/tests/unit/recipient-resolution-cutover.test.ts
+@@ -4,7 +4,7 @@
+ import { describe, expect, it } from 'vitest';
+ import { createTaxDeadlineNotification } from '@/lib/ancillary/tax-deadline-notifications';
+ import { resolveOrganizationAuthorityRecipientIds } from '@/lib/auth/authority-recipients';
+-import { systemDb, withDbContext } from '@/lib/db';
++import { withDbContext } from '@/lib/db';
+ import { migrationFixtureDb } from '@/scripts/fixture-db';
+ import { computeAndStoreKpis } from '@/lib/kpi';
+ import { suffix } from './helpers';
+diff --git a/tests/unit/rob-permission-resolvers-rls.test.ts b/tests/unit/rob-permission-resolvers-rls.test.ts
+--- a/tests/unit/rob-permission-resolvers-rls.test.ts
++++ b/tests/unit/rob-permission-resolvers-rls.test.ts
+@@ -1,7 +1,7 @@
+ import '../load-env-helper';
+ import { randomUUID } from 'node:crypto';
+ import { describe, expect, it } from 'vitest';
+-import { systemDb, withDbContext } from '@/lib/db';
++import { withDbContext } from '@/lib/db';
+ import { firstOrganization, hash64, suffix } from './helpers';
+ import { recordEvidenceReference } from '@/lib/evidence/approval-primitives';
+ import { migrationOwnerDbClient } from '@/scripts/fixture-db';

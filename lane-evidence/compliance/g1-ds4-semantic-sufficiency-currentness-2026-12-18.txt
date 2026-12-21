@@ -1,0 +1,50 @@
+# Compliance direct G1 DS4 semantic-sufficiency canon-review currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: 7d5b4d8b8779a69366529984fe533f3ec8776753
+reviewed_off_integration_design_commit: bb802704fc24e49ddc5c9833d7d162dee3dbb82f
+design_branch_tip_input_commit: 8d091d148f577871707168ed4063a602f7a67372
+
+## reviewed design commit identity
+  $ git show -s --format=%H%n%P%n%s bb802704fc24e49ddc5c9833d7d162dee3dbb82f
+bb802704fc24e49ddc5c9833d7d162dee3dbb82f
+a217dbeaa220d3e39630e3132b643039794ef743
+docs(software-factory): correct G1 extraction inventory anchors
+# exit_code=0
+
+## design branch containment
+  $ git branch -a --contains bb802704fc24e49ddc5c9833d7d162dee3dbb82f
+  remotes/origin/devin/g1-domain-contract-v02-hardening
+# exit_code=0
+
+## integration separation check
+  $ git cat-file -e HEAD:docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md
+# nonzero exit expected because successor design remains off-integration; observed exit_code=128
+
+## semantic-review evidentiary posture
+  direct semantic inspection of exact git blobs; no closure inferred from probe presence, matrix cardinality, canonical hash congruence, software-factory self-assessment, or 64/64 machine-consumability passage
+  positive substrate verified: object succession mechanics; structured scope/policy identity; relationship-evidence derivation lineage; machine access-policy inventory
+  controlling defects verified: machine-incomplete legacy structured refinement; unregistered subject-access reason codes; absent controlled-value packaging boundary; unclassified output/identity value families; subject-gate literal collision; natural-language operative access predicates/projections; shallow/incongruent DS4 matrix corpus binding
+
+## compact canon probe
+$ python lane-evidence/compliance/probe-g1-ds4-semantic-sufficiency-review.py
+G1 DS4 semantic-sufficiency compact canon probe
+reviewed_integration_head=7d5b4d8b8779a69366529984fe533f3ec8776753
+design_commit=bb802704fc24e49ddc5c9833d7d162dee3dbb82f
+checks_passed=130/130
+# exit_code=0
+
+## static documentation tests at reviewed-head working tree
+$ npx vitest run tests/unit/phase11-legal-manifest.test.ts tests/unit/phase12-traceability.test.ts
+ Test Files  2 passed (2)
+      Tests  31 passed (31)
+# exit_code=0
+
+## phase12 static validation at reviewed-head working tree
+$ npx tsx scripts/validate-phase12-traceability.ts
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+# exit_code=0
+
+## structural validator
+$ python lane-evidence/compliance/validate-g1-ds4-semantic-sufficiency-review.py
+validation ok: g1-ds4-semantic-sufficiency-review errors=0 required_needles=60
+# exit_code=0

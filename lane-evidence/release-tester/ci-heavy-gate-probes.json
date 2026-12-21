@@ -1,0 +1,375 @@
+{
+  "schema": "release-tester-ci-heavy-gate-probes/v1",
+  "evaluatedAt": "2026-12-16T05:31:33.131489+00:00",
+  "syntheticDevelopmentEvidenceOnly": true,
+  "productionAuthorization": false,
+  "summary": {
+    "total": 15,
+    "matching": 15,
+    "mismatches": []
+  },
+  "results": [
+    {
+      "id": "G0-non-push-forces-heavy",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "non-push event always heavy",
+      "input": {
+        "event": "workflow_dispatch",
+        "before": "",
+        "api": "unused",
+        "ancestors": [],
+        "diff": []
+      }
+    },
+    {
+      "id": "G1-missing-before-forces-heavy",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "no valid before sha",
+      "input": {
+        "event": "push",
+        "before": "",
+        "api": "unused",
+        "ancestors": [],
+        "diff": []
+      }
+    },
+    {
+      "id": "G2-api-failure-forces-heavy",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "api failure (synthetic api failure) - fail closed",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": "raise",
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "docs/x.md"
+        ]
+      }
+    },
+    {
+      "id": "G3-no-successful-ci-forces-heavy",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "no successful ci runs found - no baseline",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "docs/x.md"
+        ]
+      }
+    },
+    {
+      "id": "G4-pull-request-green-not-a-baseline",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "no successful ci runs found - no baseline",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [
+          {
+            "name": "ci",
+            "event": "pull_request",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "dddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "docs/x.md"
+        ]
+      }
+    },
+    {
+      "id": "G5-non-ancestor-green-not-a-baseline",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "no green ci ancestor - fail closed",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [
+          {
+            "name": "ci",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+          }
+        ],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "docs/x.md"
+        ]
+      }
+    },
+    {
+      "id": "G6-empty-cumulative-diff-forces-heavy",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "empty cumulative diff - nothing to validate but nothing proven either",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [
+          {
+            "name": "ci",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "dddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": []
+      }
+    },
+    {
+      "id": "G7-machine-read-traceability-forces-heavy",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "machine-read input changed: docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv (baseline dddddddd)",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [
+          {
+            "name": "ci",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "dddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"
+        ]
+      }
+    },
+    {
+      "id": "G8-machine-read-evidence-forces-heavy",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "machine-read input changed: docs/evidence/release.json (baseline dddddddd)",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [
+          {
+            "name": "ci",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "dddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "docs/evidence/release.json"
+        ]
+      }
+    },
+    {
+      "id": "G9-non-documentation-forces-heavy",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "non-documentation changes since baseline dddddddd: lib/runtime.ts (+0 more)",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [
+          {
+            "name": "ci",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "dddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "lib/runtime.ts"
+        ]
+      }
+    },
+    {
+      "id": "G10-mixed-docs-and-code-forces-heavy",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "non-documentation changes since baseline dddddddd: lib/runtime.ts (+0 more)",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [
+          {
+            "name": "ci",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "dddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "docs/x.md",
+          "lib/runtime.ts"
+        ]
+      }
+    },
+    {
+      "id": "G11-documentation-only-may-skip",
+      "expectedHeavy": false,
+      "actualHeavy": false,
+      "matchesExpectation": true,
+      "reason": "docs-only cumulative diff since green baseline dddddddd (1 files)",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [
+          {
+            "name": "ci",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "dddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "docs/x.md"
+        ]
+      }
+    },
+    {
+      "id": "G12-lane-evidence-only-may-skip",
+      "expectedHeavy": false,
+      "actualHeavy": false,
+      "matchesExpectation": true,
+      "reason": "docs-only cumulative diff since green baseline dddddddd (1 files)",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [
+          {
+            "name": "ci",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "dddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "lane-evidence/release-tester/x.md"
+        ]
+      }
+    },
+    {
+      "id": "G13-completed-failure-not-a-baseline",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "no successful ci runs found - no baseline",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [
+          {
+            "name": "ci",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "failure",
+            "head_sha": "dddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "docs/x.md"
+        ]
+      }
+    },
+    {
+      "id": "G14-in-progress-green-sha-not-a-baseline",
+      "expectedHeavy": true,
+      "actualHeavy": true,
+      "matchesExpectation": true,
+      "reason": "no successful ci runs found - no baseline",
+      "input": {
+        "event": "push",
+        "before": "dddddddddddddddddddddddddddddddddddddddd",
+        "api": [
+          {
+            "name": "ci",
+            "event": "push",
+            "status": "in_progress",
+            "conclusion": null,
+            "head_sha": "dddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "ancestors": [
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "diff": [
+          "docs/x.md"
+        ]
+      }
+    }
+  ]
+}

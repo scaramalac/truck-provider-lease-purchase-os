@@ -1,0 +1,172 @@
+[
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\ancillary-revenue\\page.tsx",
+    "line": 38,
+    "sql": "select id,legal_name from legal_entities order by legal_name"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\compliance\\page.tsx",
+    "line": 23,
+    "sql": "select id,code,name,status,evidence_requirements,required,updated_at from launch_gates order by code"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\compliance\\page.tsx",
+    "line": 28,
+    "sql": "select le.legal_name,ej.jurisdiction_type,ej.jurisdiction_code,ej.effective_from::text,ej.effective_to::text,ej.status,ej.notes fr"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\compliance\\page.tsx",
+    "line": 29,
+    "sql": "select le.legal_name,l.location_type,l.state_code,l.city,l.effective_from::text,l.effective_to::text,l.status,l.notes from company"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\compliance\\page.tsx",
+    "line": 30,
+    "sql": "select id,category,jurisdiction,title,status,required_evidence,blocks_activation from business_relocation_tasks where organization"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\compliance\\page.tsx",
+    "line": 36,
+    "sql": "select id,code,name,workflow_domain,trigger_type,default_deadline_hours,requires_evidence from workflow_definitions where active=t"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\equipment\\page.tsx",
+    "line": 16,
+    "sql": "select id,legal_name from contractors order by legal_name"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\equipment\\page.tsx",
+    "line": 17,
+    "sql": "select ea.id,eu.unit_number,c.legal_name,ea.status,ea.assigned_at::text,ea.ended_at::text,ea.assignment_reason from equipment_assi"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\integrations\\page.tsx",
+    "line": 10,
+    "sql": "select provider,environment,status,capabilities,adapter_type,direction,supported_entity_types,configuration,credentials_reference,"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\lease-agreements\\page.tsx",
+    "line": 13,
+    "sql": "select id,legal_name,status from contractors where synthetic=true order by legal_name"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\legal-documents\\page.tsx",
+    "line": 25,
+    "sql": "select distinct category from legal_document_templates where organization_id=$1 order by category"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\legal-documents\\[templateId]\\page.tsx",
+    "line": 28,
+    "sql": "select id,version,status,counsel_review_status,html_sha256,docx_sha256,pdf_sha256,created_at,superseded_at from legal_document_ver"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\legal-documents\\[templateId]\\page.tsx",
+    "line": 29,
+    "sql": "select d.dependency_type,d.required,dt.document_identifier,dt.slug,dt.title,dt.id template_id, case when dt.current_version_id is "
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\legal-documents\\[templateId]\\page.tsx",
+    "line": 36,
+    "sql": "select t.document_identifier,t.title,t.id template_id from legal_document_dependencies d join legal_document_templates t on t.id=d"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\operating-kpis\\page.tsx",
+    "line": 33,
+    "sql": "select id,metric_key,name,category,target_text,methodology,alert_operator,alert_threshold::text from kpi_metric_definitions order "
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\operating-kpis\\page.tsx",
+    "line": 34,
+    "sql": "select s.id,d.metric_key,d.name,s.period_start::text,s.period_end::text,s.value_numeric::text,s.value_text,s.data_quality_status,s"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\ownership-progress\\page.tsx",
+    "line": 14,
+    "sql": "select id,unit_type,unit_number,model_year,condition_status from equipment_units order by unit_number"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\ownership-progress\\page.tsx",
+    "line": 15,
+    "sql": "select ps.*,c.legal_name,eu.unit_number,eu.unit_type,ci.status contract_status from purchase_schedules ps join contract_instances "
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\performance\\analytics\\page.tsx",
+    "line": 30,
+    "sql": "select id,code,name,rule_type,threshold::text,comparison,severity,enabled,configuration,row_version from performance_alert_rules w"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\settlements\\[id]\\page.tsx",
+    "line": 14,
+    "sql": "select id,line_type,description,amount_cents::text,contractual_basis,waterfall_tier,floor_deferral_id from settlement_lines where "
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\settlements\\[id]\\page.tsx",
+    "line": 15,
+    "sql": "select id,external_record_id,freight_date::text,linehaul_cents::text,accessorial_cents::text from freight_transactions where settl"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\settlements\\[id]\\page.tsx",
+    "line": 17,
+    "sql": "select settlement_floor_deferral_id,source_line_type,waterfall_tier,dispute_status,description,contractual_basis,original_deferral"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\(authenticated)\\settlements\\[id]\\page.tsx",
+    "line": 24,
+    "sql": "select event_row.id,event_row.settlement_floor_deferral_id,event_row.amount_cents::text,event_row.source_reference,d.origin_settle"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\portal\\page.tsx",
+    "line": 27,
+    "sql": "select eu.unit_type,eu.unit_number,eu.vin,eu.model_year,eu.make,eu.model,eu.condition_status,eu.title_status,ea.status,ea.assigned"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\portal\\page.tsx",
+    "line": 28,
+    "sql": "select ci.id,ci.status,ci.transaction_type,ci.executable,ci.executed_at::text,po.label program_label,po.contractor_percent,po.week"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\portal\\page.tsx",
+    "line": 33,
+    "sql": "select ps.id,ps.status,ps.agreed_equipment_value_cents,ps.initial_payment_cents,ps.weekly_payment_cents,ps.term_weeks,ps.deferred_"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\portal\\page.tsx",
+    "line": 36,
+    "sql": "select record_type,status,identifier,effective_date::text,expiration_date::text,verified_at::text from contractor_compliance_recor"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\portal\\page.tsx",
+    "line": 38,
+    "sql": "select id,category,subject,description,status,priority,resolution_summary,created_at::text,resolved_at::text from contractor_dispu"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\portal\\page.tsx",
+    "line": 43,
+    "sql": "select s.id,s.service_key,s.name,s.category,s.revenue_classification,s.description,s.third_party_provider,s.inclusion_key,s.contra"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\portal\\settlements\\[id]\\page.tsx",
+    "line": 16,
+    "sql": "select settlement_floor_deferral_id,source_line_type,waterfall_tier,dispute_status,description,contractual_basis,original_deferral"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\portal\\settlements\\[id]\\page.tsx",
+    "line": 23,
+    "sql": "select event_row.id,event_row.settlement_floor_deferral_id,event_row.amount_cents::text,event_row.source_reference,d.origin_settle"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\portal\\statement.csv\\route.ts",
+    "line": 10,
+    "sql": "select period_start::text,period_end::text,status,gross_linehaul_cents,contractor_compensation_cents,total_deductions_cents,net_se"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\portal\\statement.csv\\route.ts",
+    "line": 11,
+    "sql": "select a.account_type,t.transaction_date::text,t.transaction_type,t.amount_cents,t.principal_effect_cents,t.interest_effect_cents,"
+  },
+  {
+    "file": "C:\\Users\\scara\\lane-work\\latency-settlement-design\\app\\portal\\statement.csv\\route.ts",
+    "line": 12,
+    "sql": "select ppe.payment_date::text,ppe.amount_cents,ppe.principal_cents,ppe.interest_cents,ppe.fee_cents,ppe.source_reference from purc"
+  }
+]

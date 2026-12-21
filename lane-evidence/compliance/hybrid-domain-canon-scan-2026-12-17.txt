@@ -1,0 +1,33 @@
+# Compliance hybrid-domain canon mechanical scan
+generated_utc: 2026-12-17T08:02:58Z
+reviewed_head: 489bf1d5c299299bc5efb02e413ccd1f6cef7038
+
+## command 1: related-party/control vocabulary scan
+grep -nEi affiliat/common control/family/proxy/nominee/ownership-control matrix/related-party/guarantee/decision-independence docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md
+docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md:35:1. `lease_purchase` — the preserved internal LP program family;
+docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md:52:| Operating model | LP, managed owner-operator, or company-fleet business arrangement family |
+docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md:290:type ProgramFamily =
+docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md:300:  programFamily: ProgramFamily;
+docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md:424:4. `contract_instances.transaction_type` and the legal manifest currently serve the LP document family. `lib/legal-workflow/fact-derivation.ts` currently starts from an independent-contractor population assumption; hybrid integration must replace that assumption only through the compliance-controlled remediation path, not by weakening C-1/C-2/C-2A/H-0.
+docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md:174:**Strict dependency:** Compliance C-1/C-2/C-2A/H-0 implementation and independent verification must land first or be explicitly sequenced by CTO. This PR must not weaken consent lineage, exact artifact hashes, signing blockers, immutable template controls, or related-party execution gates.
+docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md:183:**Acceptance:** accelerated/walkaway applicability, reserve facts, optional-service signed elections, and related-party artifact probes from the compliance remediation specification remain passing; new W-2/observed-1099 negative tests fail closed.
+
+## command 2: artifact hash/version binding vocabulary scan
+grep -nEi artifactHash/artifact_hash/reviewArtifactHash/payloadHash/termsHash/immutable review/hash review
+docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md:90:  payloadHash: string | null;
+docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md:98:  termsHash: string;
+docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md:93:- immutable correction/supersession lineage where rows represent evidence or review artifacts;
+
+## command 3: legal readiness/applicability vocabulary scan
+grep -nEi legal readiness/document applicability/manifest snapshot/signing block/generation ready/contract package/election snapshot
+docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md:174:**Strict dependency:** Compliance C-1/C-2/C-2A/H-0 implementation and independent verification must land first or be explicitly sequenced by CTO. This PR must not weaken consent lineage, exact artifact hashes, signing blockers, immutable template controls, or related-party execution gates.
+
+## command 4: contract-generation controlled scope diff
+git diff --name-status 6d23280f225b8438ed6e386be75b93fcd85ecf16..489bf1d5c299299bc5efb02e413ccd1f6cef7038 -- controlled paths
+# end command 4 output; no path lines means no controlled contract-generation scope changes
+
+## command 5: controlled legal-package diff
+# end command 5 output; no path lines means no controlled legal/generation scope changes
+
+## command 6: C-1/C-2/C-2A/H-0 implementation-code surface scan
+# end command 6 output; no path lines means no product-engineer canon-compliance implementation has landed

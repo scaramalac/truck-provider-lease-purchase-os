@@ -1,0 +1,37 @@
+{
+  "artifact": "migration-eol-canonical-hash-hardening-validation/v1",
+  "generatedAt": "2026-12-17T09:34:00Z",
+  "patchBase": "73ab663380aac679969744b2dd5e0502768e1f6c",
+  "patchSha256": "40ccf610f30cc4322910a8d8278d1b393c7be147edfce8e9812fe2120c68a6a8",
+  "patchLines": 173,
+  "validations": [
+    {
+      "control": "real migration-list check in CRLF-contaminated QA worktree",
+      "result": "pass",
+      "detail": "244 migrations; manifest sha256 aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81 instead of noncanonical 91f6f01e0b59e9e311dc38b7db63ab522af7701f9f7bbf700939bcf942dd324b"
+    },
+    {
+      "control": "npm run typecheck",
+      "result": "pass"
+    },
+    {
+      "control": "vitest migration-list-sync + phase12-traceability",
+      "result": "pass",
+      "detail": "2 files, 34/34 tests"
+    },
+    {
+      "control": "vitest migration-runner canonical LF hash test",
+      "result": "pass",
+      "detail": "1/1 focused database test; 14 unrelated tests skipped by -t filter"
+    },
+    {
+      "control": "focused eslint",
+      "result": "pass"
+    },
+    {
+      "control": "git apply --check after product-file restore",
+      "result": "pass"
+    }
+  ],
+  "boundary": "evidence-only proposal under CTO hard freeze; no product/validation-infrastructure change landed"
+}

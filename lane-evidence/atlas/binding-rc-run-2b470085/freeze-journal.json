@@ -1,0 +1,253 @@
+{
+ "schema": "freeze-execution-journal/2",
+ "pin": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "dbName": "lease_purchase_os_rc_4d5fb191_2b4700850d41",
+ "runUuid": "2b470085-0d41-4139-9447-32e9ccd79273",
+ "createdAt": "2026-12-18T08:59:50.871Z",
+ "syntheticDevelopmentEvidenceOnly": true,
+ "entries": [
+  {
+   "seq": 1,
+   "key": "checkoutCleanAtStart",
+   "value": true,
+   "recordedAt": "2026-12-18T08:59:52.009Z",
+   "prevEntryHash": "2e992933130662c38e083b198f0c13235c00451d53a3320b7372256cd6b71cf7",
+   "witness": {
+    "type": "machine",
+    "kind": "checkout-clean",
+    "command": "git status --porcelain",
+    "observed": {
+     "dirtyFileCount": 0,
+     "headSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+     "dirtyFiles": []
+    }
+   },
+   "entryHash": "549987860c7d0e32825dae697d5fa1a7a6fa7c5344efd9a185a04b4345e0fa84"
+  },
+  {
+   "seq": 2,
+   "key": "dbAbsentAtInit",
+   "value": true,
+   "recordedAt": "2026-12-18T09:00:02.542Z",
+   "prevEntryHash": "549987860c7d0e32825dae697d5fa1a7a6fa7c5344efd9a185a04b4345e0fa84",
+   "witness": {
+    "type": "machine",
+    "kind": "db-absent",
+    "command": "pg_database existence query for lease_purchase_os_rc_4d5fb191_2b4700850d41",
+    "observed": {
+     "databaseExists": false,
+     "witnessExpectation": "db-absent"
+    }
+   },
+   "entryHash": "ee68316f0a7382e6c068f0ed440fdba82f973abf89eb33597749ea84a7d5806d"
+  },
+  {
+   "seq": 3,
+   "key": "dbPresentAfterProvisioning",
+   "value": true,
+   "recordedAt": "2026-12-18T09:01:38.500Z",
+   "prevEntryHash": "ee68316f0a7382e6c068f0ed440fdba82f973abf89eb33597749ea84a7d5806d",
+   "witness": {
+    "type": "machine",
+    "kind": "db-present",
+    "command": "pg_database existence query for lease_purchase_os_rc_4d5fb191_2b4700850d41",
+    "observed": {
+     "databaseExists": true,
+     "witnessExpectation": "db-present"
+    }
+   },
+   "entryHash": "3109c210bd5c92fa59ba8ba7a0c24a0c503233e74be02141dd6bdce3c88d696e"
+  },
+  {
+   "seq": 4,
+   "key": "startedAt",
+   "value": "2026-12-18T09:01:56.336Z",
+   "recordedAt": "2026-12-18T09:01:56.348Z",
+   "prevEntryHash": "3109c210bd5c92fa59ba8ba7a0c24a0c503233e74be02141dd6bdce3c88d696e",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "b1f135c10d23834ef962226974178b62021a5cfb6a60c144c17d0d08798b3702"
+  },
+  {
+   "seq": 5,
+   "key": "migrationStartedAt",
+   "value": "2026-12-18T09:03:59.393Z",
+   "recordedAt": "2026-12-18T09:03:59.395Z",
+   "prevEntryHash": "b1f135c10d23834ef962226974178b62021a5cfb6a60c144c17d0d08798b3702",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "a142b38b93b47e31d38e2463d9b35fbb482040dae03d4de06aed4c34309c3a17"
+  },
+  {
+   "seq": 6,
+   "key": "migrationFinishedAt",
+   "value": "2026-12-18T09:04:37.202Z",
+   "recordedAt": "2026-12-18T09:04:37.205Z",
+   "prevEntryHash": "a142b38b93b47e31d38e2463d9b35fbb482040dae03d4de06aed4c34309c3a17",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "1fcbc1e18ef1b99140857e4545c983534db5193081838f1f8f0fb02aca28f270"
+  },
+  {
+   "seq": 7,
+   "key": "migrationCommandFamily",
+   "value": "db:migrate",
+   "recordedAt": "2026-12-18T09:04:37.466Z",
+   "prevEntryHash": "1fcbc1e18ef1b99140857e4545c983534db5193081838f1f8f0fb02aca28f270",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "operator-entered — admissible only for non-certification facts"
+   },
+   "entryHash": "11eb05ac43b030f752689ebd0a4cdb23be0eef0afa3730105eab46623e7c1a13"
+  },
+  {
+   "seq": 8,
+   "key": "seedFinishedAt",
+   "value": "2026-12-18T09:11:12.373Z",
+   "recordedAt": "2026-12-18T09:11:12.375Z",
+   "prevEntryHash": "11eb05ac43b030f752689ebd0a4cdb23be0eef0afa3730105eab46623e7c1a13",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "feff63b5b0c4a909ea16b0e3e7e693cd0eae35ad7b7861e16d3a9f4af5d21e1d"
+  },
+  {
+   "seq": 9,
+   "key": "seedCommandFamily",
+   "value": "db:seed",
+   "recordedAt": "2026-12-18T09:11:12.555Z",
+   "prevEntryHash": "feff63b5b0c4a909ea16b0e3e7e693cd0eae35ad7b7861e16d3a9f4af5d21e1d",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "operator-entered — admissible only for non-certification facts"
+   },
+   "entryHash": "fd1f229430da7b55531b5dc5210b31bb2b55d15e4ccca12ecbb85bcf418e1bd8"
+  },
+  {
+   "seq": 10,
+   "key": "serverAppEnv",
+   "value": "test",
+   "recordedAt": "2026-12-18T09:15:12.435Z",
+   "prevEntryHash": "fd1f229430da7b55531b5dc5210b31bb2b55d15e4ccca12ecbb85bcf418e1bd8",
+   "witness": {
+    "type": "machine",
+    "kind": "server-app-env",
+    "command": "process.env.APP_ENV capture at witness time",
+    "observed": {
+     "APP_ENV": "test"
+    }
+   },
+   "entryHash": "2a422f5c20886f9b373c58157906dbda7ca56638c72820c1cf0c3a51d9a202d5"
+  },
+  {
+   "seq": 11,
+   "key": "credentialProvisioning.controller",
+   "value": "hash-provisioned-via-migration-lane-post-seed",
+   "recordedAt": "2026-12-18T09:20:20.498Z",
+   "prevEntryHash": "2a422f5c20886f9b373c58157906dbda7ca56638c72820c1cf0c3a51d9a202d5",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "operator-entered — admissible only for non-certification facts"
+   },
+   "entryHash": "791373fbd15265d675a1a0347ed626c9f09ca04df31213ee03c9b63f0175ef58"
+  },
+  {
+   "seq": 12,
+   "key": "scans.result",
+   "value": "pass",
+   "recordedAt": "2026-12-18T09:46:11.621Z",
+   "prevEntryHash": "791373fbd15265d675a1a0347ed626c9f09ca04df31213ee03c9b63f0175ef58",
+   "witness": {
+    "type": "machine",
+    "kind": "harness-scan",
+    "command": "node node_modules/tsx/dist/cli.mjs scripts/uat-harness-scan.ts",
+    "observed": {
+     "exitCode": 0,
+     "v1ImportCount": 0,
+     "forbiddenLiteralCount": 0,
+     "artifactSha256": "a0c0a613dc387a17869b1d7bfaad86048b4fc3af4a8a741ad90e3d4d2c33ff57"
+    }
+   },
+   "entryHash": "91d3be59893aa41541e24313d60816e04b7f72c2912953c282dd9031c203a839"
+  },
+  {
+   "seq": 13,
+   "key": "scans.v1ImportCount",
+   "value": 0,
+   "recordedAt": "2026-12-18T09:46:11.625Z",
+   "prevEntryHash": "91d3be59893aa41541e24313d60816e04b7f72c2912953c282dd9031c203a839",
+   "witness": {
+    "type": "machine",
+    "kind": "harness-scan",
+    "command": "node node_modules/tsx/dist/cli.mjs scripts/uat-harness-scan.ts",
+    "observed": {
+     "exitCode": 0,
+     "v1ImportCount": 0,
+     "forbiddenLiteralCount": 0,
+     "artifactSha256": "a0c0a613dc387a17869b1d7bfaad86048b4fc3af4a8a741ad90e3d4d2c33ff57"
+    }
+   },
+   "entryHash": "76492c32c024c3b84b4ab7eb2038ed58e9842d471d71c8161fa35d2e40475dd1"
+  },
+  {
+   "seq": 14,
+   "key": "scans.forbiddenLiteralCount",
+   "value": 0,
+   "recordedAt": "2026-12-18T09:46:11.627Z",
+   "prevEntryHash": "76492c32c024c3b84b4ab7eb2038ed58e9842d471d71c8161fa35d2e40475dd1",
+   "witness": {
+    "type": "machine",
+    "kind": "harness-scan",
+    "command": "node node_modules/tsx/dist/cli.mjs scripts/uat-harness-scan.ts",
+    "observed": {
+     "exitCode": 0,
+     "v1ImportCount": 0,
+     "forbiddenLiteralCount": 0,
+     "artifactSha256": "a0c0a613dc387a17869b1d7bfaad86048b4fc3af4a8a741ad90e3d4d2c33ff57"
+    }
+   },
+   "entryHash": "d40010289ad9edd90c8e3634b7dcf841b49a5d22075f6cbff675fb6f4ce2216d"
+  },
+  {
+   "seq": 15,
+   "key": "scans.harnessScanRef",
+   "value": {
+    "path": "harness-scan-evidence.json",
+    "sha256": "a0c0a613dc387a17869b1d7bfaad86048b4fc3af4a8a741ad90e3d4d2c33ff57"
+   },
+   "recordedAt": "2026-12-18T09:46:11.629Z",
+   "prevEntryHash": "d40010289ad9edd90c8e3634b7dcf841b49a5d22075f6cbff675fb6f4ce2216d",
+   "witness": {
+    "type": "machine",
+    "kind": "harness-scan",
+    "command": "node node_modules/tsx/dist/cli.mjs scripts/uat-harness-scan.ts",
+    "observed": {
+     "exitCode": 0,
+     "v1ImportCount": 0,
+     "forbiddenLiteralCount": 0,
+     "artifactSha256": "a0c0a613dc387a17869b1d7bfaad86048b4fc3af4a8a741ad90e3d4d2c33ff57"
+    }
+   },
+   "entryHash": "1496193b069b867d0eaebe088cb9f064367109f0e022b9ae89547d0c3590989b"
+  },
+  {
+   "seq": 16,
+   "key": "disposal.quarantinedForReview",
+   "value": true,
+   "recordedAt": "2026-12-18T09:46:11.743Z",
+   "prevEntryHash": "1496193b069b867d0eaebe088cb9f064367109f0e022b9ae89547d0c3590989b",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "operator-entered — admissible only for non-certification facts"
+   },
+   "entryHash": "5b64e858643d9269a78d19ae1ce16b4e8767397019d8e872833fdae062bcbd64"
+  }
+ ]
+}

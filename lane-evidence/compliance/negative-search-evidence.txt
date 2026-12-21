@@ -1,0 +1,523 @@
+
+$ python-regex-scan pattern='acquisition|recondition|markup|appraisal' paths=['lib/contracts/field-dictionary.ts', 'lib/actions/contracts.ts', 'app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx'] limit=120
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='supporting_document_id|authorization_document_id' paths=['lib/actions', 'lib/contracts', 'app', 'db/migrations'] limit=120
+exit=0
+--- stdout ---
+lib/actions/ancillary.ts:386:        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,authorization_document_id,eligibility_status,eligibility_evidence_document_id,eligibility_verified_at,eligibility_notes,effective_start,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+lib/actions/ancillary.ts:567:        `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,period_start,period_end,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,commercial_revenue_cents,commission_revenue_cents,referral_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,tax_collected_cents,discount_credit_cents,refund_cents,sta
+lib/actions/escrow.ts:483:      const existing = await db.query<{ escrow_account_id: string; transaction_date: string; amount_cents: string; supporting_document_id: string; description: string }>(
+lib/actions/escrow.ts:484:        `select escrow_account_id,transaction_date::text,amount_cents::text,supporting_document_id,description
+lib/actions/escrow.ts:495:          && existingRow.supporting_document_id === supportingDocumentId
+lib/actions/escrow.ts:510:        `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,supporting_document_id,authorized_by,approved_by,source_reference,synthetic)
+db/migrations/0001_foundation.sql:874:  supporting_document_id uuid,
+db/migrations/0001_foundation.sql:875:  authorization_document_id uuid,
+db/migrations/0001_foundation.sql:878:  foreign key (supporting_document_id, organization_id) references document_objects(id, organization_id),
+db/migrations/0001_foundation.sql:879:  foreign key (authorization_document_id, organization_id) references document_objects(id, organization_id),
+db/migrations/0001_foundation.sql:932:  supporting_document_id uuid,
+db/migrations/0001_foundation.sql:940:  foreign key (supporting_document_id, organization_id) references document_objects(id, organization_id),
+db/migrations/0001_foundation.sql:969:  if NEW.transaction_type in ('authorized_deduction','maintenance_disbursement') and NEW.supporting_document_id is null then
+db/migrations/0040_settlement_escrow_operational_accounting.sql:96:  supporting_document_id uuid,
+db/migrations/0040_settlement_escrow_operational_accounting.sql:99:  foreign key (supporting_document_id, organization_id) references document_objects(id, organization_id),
+db/migrations/0053_ancillary_revenue_optional_services.sql:70:  authorization_document_id uuid,
+db/migrations/0053_ancillary_revenue_optional_services.sql:84:  foreign key (authorization_document_id, organization_id) references document_objects(id, organization_id),
+db/migrations/0053_ancillary_revenue_optional_services.sql:125:  supporting_document_id uuid,
+db/migrations/0053_ancillary_revenue_optional_services.sql:139:  foreign key (supporting_document_id, organization_id) references document_objects(id, organization_id),
+db/migrations/0208_ancillary_charge_fact_immutability.sql:47:  if OLD.supporting_document_id is not null and NEW.supporting_document_id is distinct from OLD.supporting_document_id then
+db/migrations/0215_ancillary_charge_ledger_links.sql:4:-- supporting_document_id is singular and immutable in the charge schema, so its
+db/migrations/0215_ancillary_charge_ledger_links.sql:215:select charge.organization_id,charge.id,'supporting_document',1,charge.supporting_document_id,'backfill_0215',charge.synthetic
+db/migrations/0215_ancillary_charge_ledger_links.sql:217: where charge.supporting_document_id is not null
+db/migrations/0215_ancillary_charge_ledger_links.sql:263:  if NEW.supporting_document_id is not null and not exists (
+db/migrations/0215_ancillary_charge_ledger_links.sql:269:    values(NEW.organization_id,NEW.id,'supporting_document',1,NEW.supporting_document_id,'charge_first_link',NEW.synthetic)
+db/migrations/0215_ancillary_charge_ledger_links.sql:278:after insert or update of settlement_line_id,journal_entry_id,reversal_journal_entry_id,supporting_document_id on ancillary_service_charge_events
+db/migrations/0242_protected_floor_waterfall.sql:46:  supporting_document_id uuid,
+db/migrations/0242_protected_floor_waterfall.sql:54:  foreign key (supporting_document_id, organization_id) references document_objects(id, organization_id),
+db/migrations/0244_protected_floor_lifecycle_repair.sql:21:  supporting_document_id uuid,
+db/migrations/0244_protected_floor_lifecycle_repair.sql:27:  foreign key (supporting_document_id, organization_id) references document_objects(id, organization_id),
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='0\\.12|0\\.018|1000000|10000.*cap|maintenance.*mile|tire.*mile|milesPer|totalMiles' paths=['lib/actions/settlements.ts', 'lib/settlements.ts', 'app/(authenticated)/settlements/page.tsx', 'lib/actions/escrow.ts', 'app/(authenticated)/escrow-reserves/page.tsx'] limit=160
+exit=0
+--- stdout ---
+lib/settlements.ts:187:  addCandidate({ lineType: 'maintenance_reserve_contribution', waterfallTier: 'mileage_based_reserves', description: 'Maintenance reserve contribution', amountCents: input.maintenanceReserveContributionCents, contractualBasis: input.maintenanceReserveBasis ?? '', sourceReference: `${sourceReference}:maintenance-reserve`, reserve: true, deferrable: false });
+lib/settlements.ts:188:  addCandidate({ lineType: 'tire_reserve_contribution', waterfallTier: 'mileage_based_reserves', description: 'Tire reserve contribution', amountCents: input.tireReserveContributionCents, contractualBasis: input.tireReserveBasis ?? '', sourceReference: `${sourceReference}:tire-reserve`, reserve: true, deferrable: false });
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='protected.*floor|minimum.*cash.*settlement|deferral.*ledger|recoup|25%.*above|good-standing|good standing' paths=['lib', 'app', 'db/migrations'] limit=160
+exit=0
+--- stdout ---
+lib/actions/settlements.ts:192:      // Temporal maturity: a deferral becomes recoupable only in settlement weeks
+lib/actions/settlements.ts:252:        `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,protected_floor_applied,protected_floor_cents,cash_before_rec
+lib/actions/settlements.ts:254:        [context.organizationId, contractorId, contractInstanceId, periodStart, periodEnd, calculated.grossLinehaulCents, calculated.accessorialPassThroughCents, calculated.contractorCompensationCents, calculated.totalDeductionsCents, calculated.netSettlementCents, sourceReference, context.session.userId, addDaysIso(latestDocs, 15), calculated.negativeHandling, formData.get('finalSettlement') === 'on', latestDocs, grossLinehaul, accessorial, calculated.protectedFloorApplies, calculated.protected
+lib/actions/settlements.ts:266:        if (line.lineType === 'protected_floor_recoupment' && (!line.floorDeferralId || !line.sourceReference)) {
+lib/actions/settlements.ts:267:          // PF-RES-1 lighter split: the recoupment LINE is the durable reconstruction
+lib/actions/settlements.ts:269:          throw new Error('protected-floor recoupment line requires exact deferral and source lineage');
+lib/actions/settlements.ts:387:async function assertRecoupmentLineEventCorrespondence(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: { id: string }[] }> }, organizationId: string, settlementId: string) {
+lib/actions/settlements.ts:394:        and events.event_type='recoupment'
+lib/actions/settlements.ts:397:        and sl.line_type='protected_floor_recoupment'
+lib/actions/settlements.ts:402:  if (orphans.rows.length) throw new Error('every protected-floor recoupment settlement line requires exactly one matching recoupment ledger event');
+lib/actions/settlements.ts:414:    // PF-RES-1 lighter split: no recoupment events exist before posting by design;
+lib/actions/settlements.ts:992:    const floorRecoupments = await db.query<{ id: string; settlement_floor_deferral_id: string; amount_cents: string }>(
+lib/actions/settlements.ts:995:        where organization_id=$1 and settlement_statement_id=$2 and event_type='recoupment'
+lib/actions/settlements.ts:999:    for (const recoupment of floorRecoupments.rows) {
+lib/actions/settlements.ts:1002:         values($1,$2,$3,'recoupment_reversal',$4,$5,$6,true)`,
+lib/actions/settlements.ts:1003:        [context.organizationId, statement.contractor_id, recoupment.settlement_floor_deferral_id, Number(recoupment.amount_cents), `Settlement correction reversal restores the prior deferral balance: ${reason}`, `settlement-reversal-${settlementId}:floor-recoupment-${recoupment.id}`]
+lib/actions/settlements.ts:1018:      if (Number(deferral.event_count) > 0) throw new Error('settlement reversal blocked: a protected-floor deferral originated by this settlement already has downstream ledger events');
+lib/actions/settlements.ts:1022:        [context.organizationId, statement.contractor_id, deferral.id, Number(deferral.amount_cents), `Origin settlement correction cancels the unrecouped protected-floor deferral: ${reason}`, `settlement-reversal-${settlementId}:floor-deferral-cancellation-${deferral.id}`]
+lib/actions/settlements.ts:1059:    const recoupments = await db.query<{ id: string; settlement_floor_deferral_id: string; amount_cents: string; source_reference: string }>(
+lib/actions/settlements.ts:1062:        where organization_id=$1 and settlement_statement_id=$2 and event_type='recoupment'
+lib/actions/settlements.ts:1066:    for (const recoupment of recoupments.rows) {
+lib/actions/settlements.ts:1069:         values($1,$2,$3,'recoupment_reversal',$4,$5,$6,true)`,
+lib/actions/settlements.ts:1070:        [context.organizationId, statement.contractor_id, recoupment.settlement_floor_deferral_id, Number(recoupment.amount_cents), `Draft settlement voided — recoupment never became economically effective: ${reason}`, `${recoupment.source_reference}:void-reversal`]
+lib/actions/settlements.ts:1073:    const originatedDeferrals = await db.query<{ id: string; amount_cents: string; net_recouped_cents: string; net_reduction_cents: string }>(
+lib/actions/settlements.ts:1075:              coalesce(sum(case when events.event_type='recoupment' then events.amount_cents
+lib/actions/settlements.ts:1076:                                when events.event_type='recoupment_reversal' then -events.amount_cents
+lib/actions/settlements.ts:1077:                                else 0 end),0)::text net_recouped_cents,
+lib/actions/settlements.ts:1078:              coalesce(sum(case when events.event_type in ('recoupment','waiver','deferral_cancellation') then events.amount_cents
+lib/actions/settlements.ts:1079:                                when events.event_type='recoupment_reversal' then -events.amount_cents
+lib/actions/settlements.ts:1091:      // Reverse-order unwinding must remain operable: recoupments reversed by the
+lib/actions/settlements.ts:1093:      // UNREVERSED recoupment blocks cancellation. Cancellation retire exactly the
+lib/actions/settlements.ts:1095:      if (Number(deferral.net_recouped_cents) > 0) throw new Error('settlement void blocked: a protected-floor deferral originated by this draft has unreversed recoupment events from later settlements; void or correct those settlements first');
+lib/actions/settlements.ts:1138:    await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.voided', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversedRecoupments: recoupments.rows.length, cancelledDeferrals: originatedDeferrals.rows.length, restoredAncillaryCharges: ancillaryRestorations.rows.length, reason }) }, db);
+lib/actions/settlements.ts:1172:      // never recouped. contractor_caused needs no ledger effect — recoupment
+lib/actions/settlements.ts:1177:                  coalesce(sum(case when e.event_type in ('recoupment','waiver','deferral_cancellation') then e.amount_cents
+lib/actions/settlements.ts:1178:                                    when e.event_type='recoupment_reversal' then -e.amount_cents
+lib/actions/settlements.ts:1193:            [context.organizationId, deferral.rows[0]!.contractor_id, deferralId, outstandingCents, `Dispute finally determined not contractor-caused — remaining balance written off, never recouped: ${reason}`, `dispute-cancellation-${deferralId}`]
+lib/actions/settlements.ts:1214:    // PF-RES-1 lighter split: recoupment economic effects activate exactly here,
+lib/actions/settlements.ts:1215:    // inside the posting transaction, reconstructed from the persisted recoupment
+lib/actions/settlements.ts:1216:    // settlement lines (deferral id, amount, line id). A recoupment by definition
+lib/actions/settlements.ts:1224:       select sl.organization_id,$3,sl.floor_deferral_id,sl.settlement_statement_id,sl.id,'recoupment',-sl.amount_cents,sl.source_reference || ':posting-activation',true
+lib/actions/settlements.ts:1228:          and sl.line_type='protected_floor_recoupment'`,
+lib/actions/settlements.ts:1231:    await assertRecoupmentLineEventCorrespondence(db, context.organizationId, settlementId);
+lib/settlements.ts:3:  'ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','protected_floor_recoupment'
+lib/settlements.ts:80:export type SettlementFloorRecoupment = {
+lib/settlements.ts:153:    if (!deferral.deferralId.trim()) throw new Error('prior protected-floor deferrals require machine-readable deferral identity');
+lib/settlements.ts:154:    if (!Number.isSafeInteger(deferral.amountOutstandingCents) || deferral.amountOutstandingCents <= 0) throw new Error('prior protected-floor deferral outstanding amounts must be positive integer cents');
+lib/settlements.ts:157:    throw new Error('prior protected-floor deferrals must not contain duplicate identities');
+lib/settlements.ts:162:  const protectedFloorApplies = input.revenueProducingWorkAcceptedCompleted && input.grossLinehaulCents > 0;
+lib/settlements.ts:163:  const protectedFloorCents = protectedFloorApplies ? percentOfCents(input.grossLinehaulCents, 10) : 0;
+lib/settlements.ts:194:  let cashBeforeRecoupment = contractorCompensation;
+lib/settlements.ts:201:      const reserveThreshold = protectedFloorApplies ? protectedFloorCents : 0;
+lib/settlements.ts:202:      if (cashBeforeRecoupment - candidate.amountCents < reserveThreshold) {
+lib/settlements.ts:207:    } else if (protectedFloorApplies && candidate.deferrable && cashBeforeRecoupment - candidate.amountCents < protectedFloorCents) {
+lib/settlements.ts:208:      collected = Math.max(0, cashBeforeRecoupment - protectedFloorCents);
+lib/settlements.ts:217:        deferred > 0 ? `${candidate.description} — partial collection before protected-floor deferral` : candidate.description,
+lib/settlements.ts:225:        description: `${candidate.description} — protected-floor deferral`,
+lib/settlements.ts:228:        sourceReference: `${candidate.sourceReference}:protected-floor-deferral`,
+lib/settlements.ts:233:    cashBeforeRecoupment -= collected;
+lib/settlements.ts:234:    if (candidate.lineType === 'tractor_payment') cashAfterTractorPassThrough = cashBeforeRecoupment;
+lib/settlements.ts:246:    if (protectedFloorApplies && (cashAfterTractorPassThrough ?? cashBeforeRecoupment) < protectedFloorCents) {
+lib/settlements.ts:247:      throw new Error('insufficient settlement for exact whole-week tractor payment while preserving the protected floor; settlement pass-through fails closed without proration; use direct lessor payment or documented lessor-approved deferral');
+lib/settlements.ts:249:    if (!protectedFloorApplies && (cashAfterTractorPassThrough ?? cashBeforeRecoupment) < 0) {
+lib/settlements.ts:253:  const positiveAboveFloor = protectedFloorApplies ? Math.max(0, cashBeforeRecoupment - protectedFloorCents) : 0;
+lib/settlements.ts:254:  const recoupmentCapCents = Math.floor(positiveAboveFloor / 4);
+lib/settlements.ts:255:  const recoupments: SettlementFloorRecoupment[] = [];
+lib/settlements.ts:256:  let remainingRecoupmentCapacity = recoupmentCapCents;
+lib/settlements.ts:257:  if (protectedFloorApplies) {
+lib/settlements.ts:259:      if (remainingRecoupmentCapacity <= 0) break;
+lib/settlements.ts:260:      const amount = Math.min(deferral.amountOutstandingCents, remainingRecoupmentCapacity);
+lib/settlements.ts:262:      recoupments.push({
+lib/settlements.ts:265:        description: `Protected-floor deferral recoupment ${deferral.deferralId}`,
+lib/settlements.ts:266:        contractualBasis: 'Protected-floor deduction-deferral ledger; recovery limited to 25% of the positive amount above the weekly protected floor with no interest, penalty, or administrative fee',
+lib/settlements.ts:267:        sourceReference: `${sourceReference}:floor-recoupment:${deferral.deferralId}`
+lib/settlements.ts:269:      remainingRecoupmentCapacity -= amount;
+lib/settlements.ts:272:  const recoupmentTotalCents = recoupments.reduce((sum, recoupment) => sum + recoupment.amountCents, 0);
+lib/settlements.ts:273:  for (const recoupment of recoupments) {
+lib/settlements.ts:275:      lineType: 'protected_floor_recoupment',
+lib/settlements.ts:276:      description: recoupment.description,
+lib/settlements.ts:277:      amountCents: -recoupment.amountCents,
+lib/settlements.ts:278:      contractualBasis: recoupment.contractualBasis,
+lib/settlements.ts:279:      deductionCategory: 'protected_floor_recoupment',
+lib/settlements.ts:280:      sourceReference: recoupment.sourceReference,
+lib/settlements.ts:281:      floorDeferralId: recoupment.deferralId,
+lib/settlements.ts:282:      waterfallTier: 'protected_floor_recoupment'
+lib/settlements.ts:290:  const expectedNet = cashBeforeRecoupment - recoupmentTotalCents + adjustmentCredits;
+lib/settlements.ts:291:  if (netSettlement !== expectedNet) throw new Error('protected-floor waterfall arithmetic does not reconcile to settlement lines');
+lib/settlements.ts:302:    protectedFloorApplies,
+lib/settlements.ts:303:    protectedFloorCents,
+lib/settlements.ts:304:    cashBeforeRecoupmentCents: cashBeforeRecoupment,
+lib/settlements.ts:305:    recoupmentCapCents,
+lib/settlements.ts:306:    recoupmentTotalCents,
+lib/settlements.ts:308:    recoupments,
+lib/settlements.ts:310:    roundingRule: 'Percentage compensation and protected-floor percentages use exact integer-cent arithmetic, rounding half up to the nearest cent. Recoupment capacity is rounded down so the 25% cap is never exceeded. Accessorial pass-through is not percentage-reduced.'
+app/(authenticated)/settlements/[id]/page.tsx:18:      `select settlement_floor_deferral_id,source_line_type,waterfall_tier,dispute_status,description,contractual_basis,original_deferral_cents::text,recouped_cents::text,waived_or_cancelled_cents::text,amount_outstanding_cents::text,created_at::text
+app/(authenticated)/settlements/[id]/page.tsx:24:    const floorRecoupments = await db.query(
+app/(authenticated)/settlements/[id]/page.tsx:28:        where event_row.organization_id=$1 and event_row.settlement_statement_id=$2 and event_row.event_type='recoupment'
+app/(authenticated)/settlements/[id]/page.tsx:32:    return { statement: statement.rows[0], lines: lines.rows, freight: freight.rows, reconciliation: reconciliation.rows, originatedFloorDeferrals: originatedFloorDeferrals.rows, floorRecoupments: floorRecoupments.rows };
+app/(authenticated)/settlements/[id]/page.tsx:35:  return <SettlementStatementDocument statement={data.statement} lines={data.lines} freight={data.freight} reconciliation={data.reconciliation} originatedFloorDeferrals={data.originatedFloorDeferrals} floorRecoupments={data.floorRecoupments} />;
+app/(authenticated)/settlements/page.tsx:26:      `select ss.id,c.legal_name,ss.period_start::text,ss.period_end::text,ss.status,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text,ss.payment_due_date::text,ss.negative_handling,ss.journal_entry_id,ss.synthetic,ss.protected_floor_applied,ss.protected_floor_cents::text,ss.cash_before_recoupment_cents::text,ss.protected_floor_recoupment_cap_cents::text
+app/(authenticated)/settlements/page.tsx:78:    sortValues: [row.legal_name, row.period_start, row.status, Number(row.gross_linehaul_cents), Number(row.accessorial_pass_through_cents), Number(row.contractor_compensation_cents), row.protected_floor_applied ? Number(row.protected_floor_cents) : -1, Number(row.total_deductions_cents), Number(row.net_settlement_cents), row.payment_due_date ?? '', row.negative_handling ?? '', row.journal_entry_id ? 'posted balanced entry' : '', ''],
+app/(authenticated)/settlements/page.tsx:80:      row.legal_name, `${row.period_start} – ${row.period_end}`, <span key={row.id}><Pill tone={row.status === 'posted' ? 'green' : row.status === 'approved' ? 'blue' : 'amber'}>{row.status}</Pill>{row.synthetic ? <><br /><Pill tone="amber">synthetic</Pill></> : null}</span>, money(row.gross_linehaul_cents), money(row.accessorial_pass_through_cents), money(row.contractor_compensation_cents), row.protected_floor_applied ? money(row.protected_floor_cents) : 'not applicable', money(row.total_deduct
+app/(authenticated)/settlements/page.tsx:85:        {['draft', 'pending_review', 'approved'].includes(row.status) && context.permissions.has('settlement.correct') ? <form action={voidSettlementAction} className="flex gap-1"><input type="hidden" name="settlementId" value={row.id} /><input aria-label="Void reason" className="w-32 input-compact" name="voidReason" placeholder="reason" required /><ConfirmSubmitButton className="text-primary" confirmLabel="Confirm void" message="Void this pre-posting settlement? Protected-floor recoupments and 
+app/(authenticated)/settlements/page.tsx:109:        <p className="mb-3 text-xs text-muted">Program compensation, trailer rent, tractor payment, IRP, and ELD are calculated from the exact contract/program configuration. Accessorials pass through at 100%. Other deductions require cent amounts, documented authorization, and explicit chargeback protection classification. The protected 10% floor is machine-enforced; reserves are skipped rather than deferred. Security-escrow deductions are prohibited and no input is accepted.</p>
+app/(authenticated)/settlements/page.tsx:141:    <Card title="Settlement statements" subtitle="Search, filter, sort, paginate, tune columns and preserve row-level lifecycle actions"><InteractiveTable tableKey="settlement-statements" caption="Settlement statements" headers={['Contractor', 'Period', 'Status', 'Linehaul', 'Accessorial', 'Compensation', 'Protected floor', 'Deductions', 'Net', 'Payment due', 'Negative handling', 'Journal', 'Actions']} rows={settlementTableRows} emptyMessage="No settlement records match the current view" /></Car
+app/portal/settlements/[id]/page.tsx:17:      `select settlement_floor_deferral_id,source_line_type,waterfall_tier,dispute_status,description,contractual_basis,original_deferral_cents::text,recouped_cents::text,waived_or_cancelled_cents::text,amount_outstanding_cents::text,created_at::text
+app/portal/settlements/[id]/page.tsx:23:    const floorRecoupments = await db.query(
+app/portal/settlements/[id]/page.tsx:27:        where event_row.organization_id=$1 and event_row.settlement_statement_id=$2 and event_row.event_type='recoupment'
+app/portal/settlements/[id]/page.tsx:31:    return { statement: statement.rows[0], lines: lines.rows, freight: freight.rows, originatedFloorDeferrals: originatedFloorDeferrals.rows, floorRecoupments: floorRecoupments.rows };
+app/portal/settlements/[id]/page.tsx:34:  return <main><SettlementStatementDocument statement={data.statement} lines={data.lines} freight={data.freight} originatedFloorDeferrals={data.originatedFloorDeferrals} floorRecoupments={data.floorRecoupments} /></main>;
+db/migrations/0242_protected_floor_waterfall.sql:1:-- Protected settlement floor waterfall, append-only deferral carryforward ledger,
+db/migrations/0242_protected_floor_waterfall.sql:6:  add column if not exists protected_floor_applied boolean not null default false,
+db/migrations/0242_protected_floor_waterfall.sql:7:  add column if not exists protected_floor_cents bigint not null default 0,
+db/migrations/0242_protected_floor_waterfall.sql:8:  add column if not exists cash_before_recoupment_cents bigint,
+db/migrations/0242_protected_floor_waterfall.sql:9:  add column if not exists protected_floor_recoupment_cap_cents bigint not null default 0,
+db/migrations/0242_protected_floor_waterfall.sql:10:  add column if not exists protected_floor_waterfall_proof jsonb not null default '[]'::jsonb;
+db/migrations/0242_protected_floor_waterfall.sql:13:  drop constraint if exists settlement_statements_protected_floor_evidence_check;
+db/migrations/0242_protected_floor_waterfall.sql:15:  add constraint settlement_statements_protected_floor_evidence_check
+db/migrations/0242_protected_floor_waterfall.sql:17:    protected_floor_cents >= 0
+db/migrations/0242_protected_floor_waterfall.sql:18:    and protected_floor_recoupment_cap_cents >= 0
+db/migrations/0242_protected_floor_waterfall.sql:19:    and jsonb_typeof(protected_floor_waterfall_proof) = 'array'
+db/migrations/0242_protected_floor_waterfall.sql:20:    and (protected_floor_applied = false or cash_before_recoupment_cents is not null)
+db/migrations/0242_protected_floor_waterfall.sql:31:  check (waterfall_tier is null or waterfall_tier in ('variable_operating_usage','equipment_payment_pass_through','trailer_program_rent','fixed_contract_deductions','ancillary_optional_services','taxes_and_filings','mileage_based_reserves','chargebacks_and_other_debits','protected_floor_recoupment'));
+db/migrations/0242_protected_floor_waterfall.sql:33:-- ---------- append-only protected-floor deferral facts ----------
+db/migrations/0242_protected_floor_waterfall.sql:78:  event_type text not null check (event_type in ('recoupment','waiver','recoupment_reversal','deferral_cancellation')),
+db/migrations/0242_protected_floor_waterfall.sql:90:  check ((event_type = 'recoupment') = (settlement_statement_id is not null and settlement_line_id is not null)),
+db/migrations/0242_protected_floor_waterfall.sql:91:  check (event_type = 'recoupment' or reason is not null)
+db/migrations/0242_protected_floor_waterfall.sql:112:    raise exception 'protected-floor deferral facts are append-only';
+db/migrations/0242_protected_floor_waterfall.sql:115:    raise exception 'protected-floor deferrals require description and documented contractual basis';
+db/migrations/0242_protected_floor_waterfall.sql:118:    raise exception 'protected-floor deferral source line type is not a deferrable settlement deduction type';
+db/migrations/0242_protected_floor_waterfall.sql:121:    raise exception 'independent-lessor and reserve amounts must not become protected-floor carryforward debt';
+db/migrations/0242_protected_floor_waterfall.sql:140:    raise exception 'protected-floor deferral waterfall tier does not match canonical P0-6 deduction ordering';
+db/migrations/0242_protected_floor_waterfall.sql:148:    raise exception 'protected-floor deferral origin statement lineage mismatch';
+db/migrations/0242_protected_floor_waterfall.sql:157:      raise exception 'protected-floor deferral origin line lineage mismatch';
+db/migrations/0242_protected_floor_waterfall.sql:181:  recoupment_net_cents bigint;
+db/migrations/0242_protected_floor_waterfall.sql:184:  statement_recoupment_cents bigint;
+db/migrations/0242_protected_floor_waterfall.sql:189:    raise exception 'protected-floor deferral events are append-only';
+db/migrations/0242_protected_floor_waterfall.sql:197:    raise exception 'protected-floor deferral event lineage mismatch';
+db/migrations/0242_protected_floor_waterfall.sql:201:  select coalesce(sum(case when event_type='recoupment' then amount_cents when event_type='recoupment_reversal' then -amount_cents else 0 end),0),
+db/migrations/0242_protected_floor_waterfall.sql:202:         coalesce(sum(case when event_type in ('recoupment','waiver','deferral_cancellation') then amount_cents when event_type='recoupment_reversal' then -amount_cents else 0 end),0)
+db/migrations/0242_protected_floor_waterfall.sql:203:    into recoupment_net_cents,reduction_net_cents
+db/migrations/0242_protected_floor_waterfall.sql:208:  if NEW.event_type='recoupment_reversal' and recoupment_net_cents - NEW.amount_cents < 0 then
+db/migrations/0242_protected_floor_waterfall.sql:209:    raise exception 'protected-floor recoupment reversal exceeds net recoupment evidence';
+db/migrations/0242_protected_floor_waterfall.sql:211:  new_reduction_cents := reduction_net_cents + case when NEW.event_type in ('recoupment','waiver','deferral_cancellation') then NEW.amount_cents else -NEW.amount_cents end;
+db/migrations/0242_protected_floor_waterfall.sql:213:    raise exception 'protected-floor deferral events exceed the documented deferral balance';
+db/migrations/0242_protected_floor_waterfall.sql:217:    select ss.contractor_id,ss.protected_floor_applied,ss.protected_floor_cents,ss.cash_before_recoupment_cents
+db/migrations/0242_protected_floor_waterfall.sql:224:      raise exception 'protected-floor deferral event settlement lineage mismatch';
+db/migrations/0242_protected_floor_waterfall.sql:228:  if NEW.event_type='recoupment' then
+db/migrations/0242_protected_floor_waterfall.sql:230:      raise exception 'disputed protected-floor deferral amounts remain frozen and must not be collected';
+db/migrations/0242_protected_floor_waterfall.sql:233:      raise exception 'protected-floor deferral may be recouped only from a future settlement';
+db/migrations/0242_protected_floor_waterfall.sql:235:    if statement_row.protected_floor_applied is not true then
+db/migrations/0242_protected_floor_waterfall.sql:236:      raise exception 'protected-floor recoupment requires a settlement week covered by the protected floor';
+db/migrations/0242_protected_floor_waterfall.sql:245:      or line_row.line_type <> 'protected_floor_recoupment'
+db/migrations/0242_protected_floor_waterfall.sql:248:      raise exception 'protected-floor recoupment event must exactly match its settlement line';
+db/migrations/0242_protected_floor_waterfall.sql:250:    positive_above_floor_cents := greatest(0, coalesce(statement_row.cash_before_recoupment_cents,0) - statement_row.protected_floor_cents);
+db/migrations/0242_protected_floor_waterfall.sql:253:      into statement_recoupment_cents
+db/migrations/0242_protected_floor_waterfall.sql:257:       and event_type='recoupment';
+db/migrations/0242_protected_floor_waterfall.sql:258:    if statement_recoupment_cents + NEW.amount_cents > weekly_cap_cents then
+db/migrations/0242_protected_floor_waterfall.sql:259:      raise exception 'protected-floor recoupment exceeds 25 percent of the positive amount above the weekly floor';
+db/migrations/0242_protected_floor_waterfall.sql:286:       coalesce(events.recouped_cents,0) recouped_cents,
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='ancillary_insurance_coverage_details' paths=['lib/contracts', 'lib/actions/contracts.ts', 'app/(authenticated)/lease-agreements'] limit=80
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='separate.*purchase.*option|purchaseOptionSchedule|purchase_option_schedule' paths=['lib/contracts', 'lib/actions/contracts.ts', 'app/(authenticated)/lease-agreements'] limit=80
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='relatedParty.*(artifact|document|hash|matrix)|ownership.*percent|guarantee.*matrix|control.*matrix' paths=['lib/contracts', 'lib/actions/contracts.ts', 'app/(authenticated)/lease-agreements'] limit=100
+exit=0
+--- stdout ---
+lib/contracts/field-dictionary.ts:129:  { key: 'relatedPartyRelationshipSummary', label: 'Related-party relationship summary', type: 'string', required: true, source: 'management_input', validation: 'nonempty factual summary or explicit independent-provider statement; never a false independence representation', crossDocumentDependencies: ['contractor-equipment-financing-election-acknowledgment', 'equipment-group-tri-party-lease-consent'] },
+lib/contracts/rendering.ts:133:  { id: 'related_party.matrix_reference', fieldKeys: ['relatedPartyRelationshipSummary'], pattern: /^Related-party ownership\/control matrix reference:\s*BUSINESS INPUT REQUIRED\s*$/i, render: (payload) => `Related-party ownership/control matrix reference: ${payload.relatedPartyRelationshipSummary}` },
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='tire.*disbursement|disbursement.*tire' paths=['lib/actions', 'app/(authenticated)/escrow-reserves'] limit=80
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='auctionDate.*periodStart|periodStart.*auctionDate|security term must|must be 13-week|91-day' paths=['lib/actions/escrow.ts', 'app/(authenticated)/escrow-reserves/page.tsx', 'db/migrations'] limit=100
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='interest.*paid at least quarterly|pay.*interest.*quarterly|quarterly_interest' paths=['lib/actions/escrow.ts', 'app/(authenticated)/escrow-reserves/page.tsx', 'db/migrations'] limit=100
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='deriveAncillaryUnitPriceCents|calculateAncillaryServiceCharge' paths=['lib/actions', 'lib/integrations', 'app', 'db/migrations'] limit=120
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='price_version_id|priceVersionId|terms_hash|pricing.version' paths=['lib/actions/settlements.ts', 'lib/actions/ancillary.ts', 'app/(authenticated)/settlements/page.tsx'] limit=140
+exit=0
+--- stdout ---
+lib/actions/ancillary.ts:166:async function validateElectionInputs(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }, organizationId: string, contractorId: string, serviceId: string, priceVersionId: string) {
+lib/actions/ancillary.ts:167:  if (!isUuidString(serviceId) || !isUuidString(priceVersionId)) ancillaryError('price-version-mismatch');
+lib/actions/ancillary.ts:171:            v.id price_version_id,v.version,v.contractor_price_cents,v.billing_frequency,v.cancellation_proration_method,v.terms_summary,v.effective_from::text,v.effective_to::text,v.version_hash,v.status price_status,s.active,s.legal_approval_status,s.required_legal_approval
+lib/actions/ancillary.ts:175:    [serviceId, organizationId, priceVersionId]
+lib/actions/ancillary.ts:192:  const priceVersionId = requiredString(formData, 'priceVersionId');
+lib/actions/ancillary.ts:203:      const service = await validateElectionInputs(db, context.organizationId, contractorId, serviceId, priceVersionId);
+lib/actions/ancillary.ts:352:  const priceVersionId = requiredString(formData, 'priceVersionId');
+lib/actions/ancillary.ts:364:      const service = await validateElectionInputs(db, context.organizationId, contractorId, serviceId, priceVersionId);
+lib/actions/ancillary.ts:371:      const existing = await db.query<{ id: string; contractor_id: string; service_catalog_id: string; price_version_id: string; effective_start: string | null; consent_evidence_reference_id: string; terms_disclosure_hash: string }>(
+lib/actions/ancillary.ts:372:        `select id,contractor_id,service_catalog_id,price_version_id,effective_start::text,consent_evidence_reference_id::text,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and election_request_key=$2`,
+lib/actions/ancillary.ts:376:        if (existing.rows[0].contractor_id !== contractorId || existing.rows[0].service_catalog_id !== serviceId || existing.rows[0].price_version_id !== priceVersionId || existing.rows[0].consent_evidence_reference_id !== consentEvidenceReferenceId || existing.rows[0].terms_disclosure_hash !== service.termsHash || (existing.rows[0].effective_start ?? null) !== effectiveStart) ancillaryError('duplicate-election-key-conflict');
+lib/actions/ancillary.ts:386:        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,authorization_document_id,eligibility_status,eligibility_evidence_document_id,eligibility_verified_at,eligibility_notes,effective_start,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+lib/actions/ancillary.ts:389:        [context.organizationId, contractorId, serviceId, priceVersionId, service.inclusion_key, electionStatus, authorizationDocumentId, eligibilityStatus, eligibilityEvidenceDocumentId, optionalString(formData, 'eligibilityNotes'), effectiveStart, consentEvidenceReferenceId, service.termsHash, JSON.stringify(service.termsPayload), service.termsCanonical, electionRequestKey]
+lib/actions/ancillary.ts:393:        const raced = await db.query<{ id: string; contractor_id: string; service_catalog_id: string; price_version_id: string; effective_start: string | null; consent_evidence_reference_id: string; terms_disclosure_hash: string }>(
+lib/actions/ancillary.ts:394:          `select id,contractor_id,service_catalog_id,price_version_id,effective_start::text,consent_evidence_reference_id::text,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and election_request_key=$2`,
+lib/actions/ancillary.ts:398:        if (raced.rows[0].contractor_id !== contractorId || raced.rows[0].service_catalog_id !== serviceId || raced.rows[0].price_version_id !== priceVersionId || raced.rows[0].consent_evidence_reference_id !== consentEvidenceReferenceId || raced.rows[0].terms_disclosure_hash !== service.termsHash || (raced.rows[0].effective_start ?? null) !== effectiveStart) ancillaryError('duplicate-election-key-conflict');
+lib/actions/ancillary.ts:427:                p.price_version_id,p.version,p.contractor_price_cents,p.billing_frequency,p.cancellation_proration_method,p.terms_summary,p.effective_from::text,p.effective_to::text,p.version_hash
+lib/actions/ancillary.ts:467:        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,effective_start,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+lib/actions/ancillary.ts:470:        [context.organizationId, context.contractorId, serviceId, row.price_version_id, row.inclusion_key, effectiveStart, evidence.id, termsHash, JSON.stringify(ancillaryTermsPayload(termsSource)), termsCanonical, electionRequestKey]
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='contract_transaction_inputs|escrowReserveElections|maintenanceReserve|tireReserve|securityEscrow' paths=['lib/actions/settlements.ts', 'lib/settlements.ts'] limit=100
+exit=0
+--- stdout ---
+lib/actions/settlements.ts:227:        maintenanceReserveContributionCents: optionalNonnegativeIntegerCents(formData, 'maintenanceReserveContributionCents'),
+lib/actions/settlements.ts:228:        maintenanceReserveBasis: optionalString(formData, 'maintenanceReserveBasis') ?? undefined,
+lib/actions/settlements.ts:229:        tireReserveContributionCents: optionalNonnegativeIntegerCents(formData, 'tireReserveContributionCents'),
+lib/actions/settlements.ts:230:        tireReserveBasis: optionalString(formData, 'tireReserveBasis') ?? undefined,
+lib/actions/settlements.ts:1245:    const maintenanceReserveTotal = reserveAmount('maintenance_reserve_contribution');
+lib/actions/settlements.ts:1246:    const tireReserveTotal = reserveAmount('tire_reserve_contribution');
+lib/actions/settlements.ts:1358:    const reserveTotal = maintenanceReserveTotal + tireReserveTotal + escrowReserveTotal;
+lib/actions/settlements.ts:1381:      { code: '2120', debit: 0, credit: maintenanceReserveTotal, memo: 'Contractor-owned maintenance reserve liability' },
+lib/actions/settlements.ts:1382:      { code: '2130', debit: 0, credit: tireReserveTotal, memo: 'Contractor-owned tire reserve liability' },
+lib/settlements.ts:35:  maintenanceReserveBasis?: string | undefined;
+lib/settlements.ts:36:  tireReserveBasis?: string | undefined;
+lib/settlements.ts:40:  maintenanceReserveContributionCents: number;
+lib/settlements.ts:41:  tireReserveContributionCents: number;
+lib/settlements.ts:141:    ['maintenance reserve contribution', input.maintenanceReserveContributionCents, input.maintenanceReserveBasis],
+lib/settlements.ts:142:    ['tire reserve contribution', input.tireReserveContributionCents, input.tireReserveBasis],
+lib/settlements.ts:187:  addCandidate({ lineType: 'maintenance_reserve_contribution', waterfallTier: 'mileage_based_reserves', description: 'Maintenance reserve contribution', amountCents: input.maintenanceReserveContributionCents, contractualBasis: input.maintenanceReserveBasis ?? '', sourceReference: `${sourceReference}:maintenance-reserve`, reserve: true, deferrable: false });
+lib/settlements.ts:188:  addCandidate({ lineType: 'tire_reserve_contribution', waterfallTier: 'mileage_based_reserves', description: 'Tire reserve contribution', amountCents: input.tireReserveContributionCents, contractualBasis: input.tireReserveBasis ?? '', sourceReference: `${sourceReference}:tire-reserve`, reserve: true, deferrable: false });
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='irp_registration_service|eld_service|fuel_administration|ifta_administration|inclusion_key|service_key' paths=['lib/actions/settlements.ts', 'lib/settlements.ts'] limit=100
+exit=0
+--- stdout ---
+lib/actions/settlements.ts:1248:    const iftaAdministrationTotal = reserveAmount('ifta_administration_charge');
+lib/settlements.ts:2:  'tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge',
+lib/settlements.ts:3:  'ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','protected_floor_recoupment'
+lib/settlements.ts:174:  addCandidate({ lineType: 'fuel_administration_charge', waterfallTier: 'variable_operating_usage', description: 'Fuel administration charge', amountCents: input.fuelAdministrationChargeCents, contractualBasis: input.fuelAdministrationBasis ?? '', sourceReference: `${sourceReference}:fuel-admin`, reserve: false, deferrable: true });
+lib/settlements.ts:186:  addCandidate({ lineType: 'ifta_administration_charge', waterfallTier: 'taxes_and_filings', description: 'IFTA administration service charge', amountCents: input.iftaAdministrationChargeCents, contractualBasis: input.iftaAdministrationBasis ?? '', sourceReference: `${sourceReference}:ifta-admin`, reserve: false, deferrable: true });
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='createIfta\\w*Action|insert into ifta_service_enrollments|createSupplemental\\w*Action|insert into supplemental_insurance_enrollments' paths=['lib', 'app'] limit=160
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='cargo_chargeback|cash_advance|toll_transaction|lumper_receipt|scale_receipt' paths=['lib/actions', 'app/(authenticated)', 'db/migrations'] limit=100
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='corrects_settlement|corrected_settlement|correctsSettlementId|correctedSettlementId|replacement_settlement' paths=['lib/actions', 'app/(authenticated)', 'db/migrations'] limit=100
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='insert into purchase_payment_method_elections|recordPurchasePaymentMethodElection|paymentMethodElection' paths=['lib/actions', 'app/(authenticated)', 'app/portal', 'scripts'] limit=120
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='1099-NEC|IRS Form W-9|w9_reconciliation|annual.*tax.*reconciliation|driver_qualification_file|separate_business_identity' paths=['lib/actions', 'app/(authenticated)', 'app/portal', 'db/migrations'] limit=140
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='update purchase_schedules set status|purchase_schedules.*status\\s*=\\s*.completed' paths=['lib/actions', 'app/(authenticated)', 'app/portal'] limit=100
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='cancelSettlement|voidSettlement|deleteSettlement|settlement.*draft.*(cancel|void)' paths=['lib/actions', 'app/(authenticated)', 'app/portal'] limit=120
+exit=0
+--- stdout ---
+lib/actions/settlements.ts:1047:export async function voidSettlementAction(formData: FormData) {
+lib/actions/settlements.ts:1070:        [context.organizationId, statement.contractor_id, recoupment.settlement_floor_deferral_id, Number(recoupment.amount_cents), `Draft settlement voided — recoupment never became economically effective: ${reason}`, `${recoupment.source_reference}:void-reversal`]
+lib/actions/settlements.ts:1095:      if (Number(deferral.net_recouped_cents) > 0) throw new Error('settlement void blocked: a protected-floor deferral originated by this draft has unreversed recoupment events from later settlements; void or correct those settlements first');
+app/(authenticated)/settlements/page.tsx:4:import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveReconciliationExceptionAction, approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
+app/(authenticated)/settlements/page.tsx:85:        {['draft', 'pending_review', 'approved'].includes(row.status) && context.permissions.has('settlement.correct') ? <form action={voidSettlementAction} className="flex gap-1"><input type="hidden" name="settlementId" value={row.id} /><input aria-label="Void reason" className="w-32 input-compact" name="voidReason" placeholder="reason" required /><ConfirmSubmitButton className="text-primary" confirmLabel="Confirm void" message="Void this pre-posting settlement? Protected-floor recoupments and 
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='disputed_frozen|dispute_status' paths=['lib/actions', 'app/(authenticated)', 'app/portal'] limit=120
+exit=0
+--- stdout ---
+lib/actions/lifecycle.ts:472:    if (result.rows[0]) await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'dispute_status_changed',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ disputeId: parsed.disputeId, status: parsed.status })]);
+lib/actions/settlements.ts:202:            and balances.dispute_status<>'disputed_frozen'
+lib/actions/settlements.ts:1149:  if (!isUuidString(deferralId) || !['disputed_frozen', 'finally_determined'].includes(targetStatus)) redirect('/settlements?error=invalid-dispute-transition');
+lib/actions/settlements.ts:1153:  if (targetStatus === 'disputed_frozen' && disputeOutcome) redirect('/settlements?error=invalid-dispute-transition');
+lib/actions/settlements.ts:1167:        `insert into settlement_floor_deferral_dispute_events(organization_id,contractor_id,settlement_floor_deferral_id,dispute_status,determination_outcome,reason,source_reference,synthetic)
+app/(authenticated)/settlements/[id]/page.tsx:18:      `select settlement_floor_deferral_id,source_line_type,waterfall_tier,dispute_status,description,contractual_basis,original_deferral_cents::text,recouped_cents::text,waived_or_cancelled_cents::text,amount_outstanding_cents::text,created_at::text
+app/portal/settlements/[id]/page.tsx:17:      `select settlement_floor_deferral_id,source_line_type,waterfall_tier,dispute_status,description,contractual_basis,original_deferral_cents::text,recouped_cents::text,waived_or_cancelled_cents::text,amount_outstanding_cents::text,created_at::text
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern="update settlement_floor_deferrals|dispute_status\\s*=\\s*'disputed_frozen'|dispute_status\\s*=\\s*'finally_determined'" paths=['lib/actions', 'app/(authenticated)', 'app/portal'] limit=120
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='transitionFloorDeferralDisputeAction' paths=['app/(authenticated)', 'app/portal'] limit=80
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='actor_user_id' paths=['db/migrations/0244_protected_floor_lifecycle_repair.sql'] limit=80
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='voluntary.*repay|repay.*voluntary|deferral_waiver|waiver.*deferral' paths=['lib/actions', 'app/(authenticated)', 'app/portal'] limit=120
+exit=0
+--- stdout ---
+lib/actions/settlements.ts:1078:              coalesce(sum(case when events.event_type in ('recoupment','waiver','deferral_cancellation') then events.amount_cents
+lib/actions/settlements.ts:1177:                  coalesce(sum(case when e.event_type in ('recoupment','waiver','deferral_cancellation') then e.amount_cents
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='supporting_document_id' paths=['lib/actions/settlements.ts', 'app/(authenticated)/settlements', 'app/portal/settlements'] limit=100
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='overlap.*settlement|settlement.*overlap|period_start.*period_end|whole.*week|seven.*day' paths=['lib/actions/settlements.ts', 'db/migrations/0242_protected_floor_waterfall.sql', 'db/migrations/0244_protected_floor_lifecycle_repair.sql', 'db/migrations/0245_pf_res_posting_activation_lifecycle_repair.sql'] limit=160
+exit=0
+--- stdout ---
+lib/actions/settlements.ts:82:          where organization_id=$1 and contractor_id=$2 and period_start=$3 and period_end=$4
+lib/actions/settlements.ts:91:            and period_start<=$4::date and period_end>=$3::date
+lib/actions/settlements.ts:95:      if (overlappingPeriods.rows.length) redirect('/settlements?error=overlapping-settlement-period');
+lib/actions/settlements.ts:153:        throw new Error('settlement pass-through tractor payments are authorized only for whole 7-day settlement periods; partial-week deductions are not authorized');
+lib/actions/settlements.ts:246:        throw new Error('insufficient settlement for exact whole-week tractor payment; settlement pass-through fails closed without proration');
+lib/actions/settlements.ts:252:        `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,protected_floor_applied,protected_floor_cents,cash_before_rec
+lib/actions/settlements.ts:368:          `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
+lib/actions/settlements.ts:761:    const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, originalEntry.legal_entity_id, statement.period_end]);
+lib/actions/settlements.ts:900:        const recognitionPeriod = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, recognition.legal_entity_id, statement.period_end]);
+lib/actions/settlements.ts:1208:    const statementResult = await db.query<{ id: string; contractor_id: string; period_start: string; period_end: string; status: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; approved_by: string; prepared_by: string; journal_entry_id: string | null }>(
+lib/actions/settlements.ts:1209:      `select id,contractor_id,period_start::text,period_end::text,status,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,approved_by,prepared_by,journal_entry_id from settlement_statements where id=$1 and organization_id=$2 for update`,
+lib/actions/settlements.ts:1235:    const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, legalEntityId, statement.period_end]);
+lib/actions/settlements.ts:1412:      const entityPeriod = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, group.responsible_legal_entity_id, statement.period_end]);
+lib/actions/settlements.ts:1487:        `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
+lib/actions/settlements.ts:1489:        [context.organizationId, legalEntityId, settlementId, statement.period_start, statement.period_end, tractorPaymentTotal, Number(passThroughControl.rows[0]!.total)]
+lib/actions/settlements.ts:1493:      `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
+lib/actions/settlements.ts:1494:       select $1,$2,'settlement_journal_control',ss.id,ss.period_start,ss.period_end,ss.contractor_compensation_cents,
+db/migrations/0244_protected_floor_lifecycle_repair.sql:3:-- and non-overlapping settlement periods per contractor.
+db/migrations/0244_protected_floor_lifecycle_repair.sql:235:-- ---------- PF-RES-2: non-overlapping active settlement periods per contractor ----------
+db/migrations/0244_protected_floor_lifecycle_repair.sql:237:  drop constraint if exists settlement_statements_no_overlap_per_contractor;
+db/migrations/0244_protected_floor_lifecycle_repair.sql:239:  add constraint settlement_statements_no_overlap_per_contractor
+db/migrations/0244_protected_floor_lifecycle_repair.sql:243:    daterange(period_start, period_end, '[]') with &&
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='protected_floor_waterfall_proof|cash_before_recoupment|protected_floor_recoupment_cap' paths=['lib/actions/settlements.ts'] limit=160
+exit=0
+--- stdout ---
+lib/actions/settlements.ts:252:        `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,protected_floor_applied,protected_floor_cents,cash_before_rec
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='recompute.*waterfall|waterfall.*recompute|sum.*settlement_lines.*protected_floor|protected_floor.*sum.*settlement_lines' paths=['lib/actions/settlements.ts', 'db/migrations/0242_protected_floor_waterfall.sql'] limit=120
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='reverses_event_id|event_seq|neutralization|neutralize' paths=['db/migrations/0245_pf_res_posting_activation_lifecycle_repair.sql', 'db/migrations/0242_protected_floor_waterfall.sql', 'lib/actions/settlements.ts'] limit=120
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='statement_row\\.status' paths=['db/migrations/0245_pf_res_posting_activation_lifecycle_repair.sql'] limit=80
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='week-scoped|capacity.*advisory|advisory.*capacity' paths=['db/migrations/0245_pf_res_posting_activation_lifecycle_repair.sql', 'lib/actions/settlements.ts'] limit=100
+exit=0
+--- stdout ---
+(no output)
+--- stderr ---
+(no output)

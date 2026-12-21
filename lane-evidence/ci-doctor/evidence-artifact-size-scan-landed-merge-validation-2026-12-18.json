@@ -1,0 +1,40 @@
+{
+  "schema_version": "ci-doctor-evidence-size-scan-landed-validation/v1",
+  "lane": "ci-doctor",
+  "published_at_utc": "2026-12-18T08:44:00Z",
+  "status": "landed-merge-scan-health-validation",
+  "subject": "evidence-artifact-size-scan exact-output comparison on landed merge 4d5fb191",
+  "base": {
+    "landed_merge_commit_sha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "landed_tree_sha": "44b340e59e16953c88a8c7ae01603b7ad1d71e33",
+    "worktree_creation": "git -c core.autocrlf=false worktree add --detach /tmp/landed-4d5-lf 4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "worktree_status_count": 0
+  },
+  "result": {
+    "current_scanner_exit_code": 0,
+    "current_scanner_elapsed_ms": 283972,
+    "patched_lstree_candidate_exit_code": 0,
+    "patched_lstree_candidate_elapsed_ms": 21083,
+    "speedup_ratio": 13.47,
+    "stdout_bytes": 110,
+    "stdout_sha256": "e1b7804c2e7df1652468361762f88e70a2749f8d0e926a2e7a7bc2bc5bc4c573",
+    "stderr_bytes": 0,
+    "stdout_byte_identical": true,
+    "output": "evidence-artifact size scan passed: 70 oversize evidence artifact(s) inspected, 3517 tracked files enumerated"
+  },
+  "interpretation": [
+    "The landed merge is green for the evidence-artifact size scan: exit 0, 70 oversize evidence artifacts inspected, 3517 tracked files enumerated.",
+    "The previously published ls-tree batching candidate remains semantically output-identical on the exact landed merge and reduces this Windows-host scan from 283.972s to 21.083s.",
+    "The pre-landing grandfathered-artifact-mutated failure is resolved in the landed bytes; docs/evidence/gate-c-final-zero-count-scan.json is the canonical grandfathered dbd82d88 object."
+  ],
+  "patch_candidate_revalidation": {
+    "patch_file": "lane-evidence/ci-doctor/evidence-artifact-size-scan-lstree-batch-v1.patch",
+    "canonical_patch_blob_sha256": "31630f8b788f42c747f6a4e1e03a0fa5c71e84151315afb486814942bb450136",
+    "canonical_patch_blob_bytes": 2320,
+    "applied_scanner_sha256": "492fa3aed062f4ff40f70dbe276bd2f5e9a8e37b2aee7267114a024df5b9812b",
+    "applied_scanner_bytes": 13928,
+    "apply_exit_code_with_autocrlf_false": 0
+  },
+  "operational_note": "The canonical committed patch blob is LF-only. During this validation, a pre-existing Windows working-tree copy of that patch was observed CRLF-mutated despite the index blob remaining LF; canonical validation therefore used git show HEAD:<patch> bytes. This is another host working-tree provenance hazard, not a defect in the committed patch object.",
+  "boundary": "CI Doctor validation evidence only; the ls-tree candidate remains proposed-not-landed pending independent review and authorized batch routing."
+}

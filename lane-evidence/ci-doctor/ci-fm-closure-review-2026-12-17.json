@@ -1,0 +1,67 @@
+{
+  "artifact": "ci-fm-closure-independent-review/v1",
+  "reviewer": "ci-doctor",
+  "generatedAtUtc": "2026-12-17T12:52:07Z",
+  "reviewAnchor": "299adf80d5b97daf38977ddcb60842d071b26b84",
+  "repairCommit": "29f73b09",
+  "verdict": "PASS",
+  "verdictMeaning": "CI-FM-1, CI-FM-2, and CI-FM-3 are closed on the reviewed bytes; only the acknowledged procedural journal-authenticity limit remains",
+  "reviewedBlobs": {
+    "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs": "4747aa58563742ef412b397ab15864ebcc22f40d2b7ed66fc90e9e5d0ef54433",
+    "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs": "927eaa97a0176813349734fecf7294579e199e94a28709b639470df461041c1b",
+    "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs": "9e2e33bc35dd492a5b07a2ae928516f8929caef01e2102d9d149a9dd5265f4c5"
+  },
+  "independentReproduction": {
+    "positiveControlsJournalProducer": {
+      "passed": 22,
+      "total": 22
+    },
+    "positiveControlsEmission": {
+      "passed": 10,
+      "total": 10
+    },
+    "positiveControlsContainment": {
+      "passed": 8,
+      "total": 8
+    },
+    "endToEndFixtureProof": {
+      "passed": 5,
+      "total": 5
+    },
+    "liveDatabaseSmoke": "not reproduced in ci-doctor lane because database credentials are unavailable"
+  },
+  "closureProbes": [
+    {
+      "probe": "missing-headsha",
+      "result": "pass",
+      "observed": "headShaPresenceRefusal=true"
+    },
+    {
+      "probe": "missing-createdat",
+      "result": "pass",
+      "observed": "createdAtMandatoryRefusal=true"
+    },
+    {
+      "probe": "mutated-createdat",
+      "result": "pass",
+      "observed": "chainBreakRefusal=true"
+    },
+    {
+      "probe": "missing-scan-artifact",
+      "result": "pass",
+      "observed": "unresolvedArtifactRefusal=true"
+    },
+    {
+      "probe": "valid-fixture-control",
+      "result": "pass",
+      "observed": "reachedLaterPsqlGate=true; targeted gates not vacuously rejecting all journals"
+    }
+  ],
+  "residualPosture": "no new blocking residual; fully fabricated chain-consistent journals remain the documented procedural-authenticity limit",
+  "nonBlockingHardeningNote": "freeze-journal verify could later enforce schema/header validation as defense in depth, but the certification producer already fails closed before use",
+  "artifacts": {
+    "reviewMarkdown": "lane-evidence/ci-doctor/ci-fm-closure-review-2026-12-17.md",
+    "targetedProbeScript": "lane-evidence/ci-doctor/ci-fm-closure-targeted-probes-2026-12-17.mjs",
+    "targetedProbeOutput": "lane-evidence/ci-doctor/ci-fm-closure-targeted-probes-2026-12-17.jsonl"
+  }
+}

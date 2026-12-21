@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "gmr3-arrangement-helper-compensating-audit/v2",
+  "root": "C:\\Users\\scara\\AppData\\Local\\Temp\\gmr3-v2-capability-probe",
+  "matrix": {
+    "path": "scripts/gate-c-parameter-matrix.ts",
+    "sha256": "da029b4fa6723b42bf4ab933cf9b455b0cb1fac53a240bc86f7aad07c7a3841c",
+    "entries": 1,
+    "files": 1
+  },
+  "verdict": "pass",
+  "findingCount": 0,
+  "findings": [],
+  "coverage": {
+    "files": 1,
+    "sourceNodes": 56,
+    "elementAccesses": 0,
+    "computedPropertyNames": 0,
+    "allowedNumericElementReads": 0,
+    "allowedStaticNoncapabilityElementReads": 0,
+    "allowedWriteOnlyElementUses": 0,
+    "allowedObjectLiteralDataDefinitions": 0,
+    "helperReferences": 2,
+    "directHelperCalls": 1,
+    "tests/unit/probe.test.ts": {
+      "sha256": "0d3b4fa9115369a06265ac9ddefa04b75a492c035839ef1db20b8f9a9ec14ef7",
+      "bytes": 337,
+      "syntaxKindCounts": {
+        "SourceFile": 1,
+        "FunctionDeclaration": 1,
+        "Identifier": 17,
+        "Block": 2,
+        "FirstStatement": 2,
+        "VariableDeclarationList": 2,
+        "VariableDeclaration": 2,
+        "CallExpression": 2,
+        "PropertyAccessExpression": 1,
+        "ObjectLiteralExpression": 2,
+        "PropertyAssignment": 2,
+        "StringLiteral": 4,
+        "FalseKeyword": 1,
+        "NewExpression": 1,
+        "MethodDeclaration": 1,
+        "Parameter": 2,
+        "IfStatement": 2,
+        "BinaryExpression": 2,
+        "EqualsEqualsEqualsToken": 2,
+        "ReturnStatement": 4,
+        "TrueKeyword": 1,
+        "ExpressionStatement": 1,
+        "EndOfFileToken": 1
+      }
+    }
+  },
+  "witnesses": [],
+  "witnessCount": 0,
+  "notes": [
+    "read-only parser-backed audit; no files are written",
+    "numeric element reads are permitted only when TypeScript reports a numeric key type because numeric keys cannot spell constructor/prototype capability names",
+    "write-only simple-equals computed fixture mutations are allowed only when the assigned value is syntactically literal primitive and non-null, so dynamic __proto__ cannot mutate the receiver prototype; object-literal data definitions remain narrow write-position exceptions; compound assignments and acquisition positions fail",
+    "static first-party dynamic imports are classified separately from data/blob/nonliteral/external module construction and are permitted only as test-subject loading",
+    "unclassified computed forms fail closed"
+  ]
+}

@@ -1,0 +1,80 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > resolves the four approved compensation structures without inventing rejected structures 23ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > separates contractor-owned equipment from financed-equipment documents 2ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > requires authoritative missing facts instead of silently skipping conditional documents 3ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > applies optional service documents only when the covered service is actually elected 3ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > keeps internal policies internal and incident/exit forms event-driven 3ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > blocks contradictory equipment facts instead of bypassing population restrictions 3ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > preserves execution blockers and missing workflow document gaps 5ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > is deterministic for identical facts and changes when authoritative facts change 3ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > keeps Indiana relocation governance not-applicable even when a legacy trigger is supplied 1ms
+ ✓ tests/unit/legal-workflow-rules.test.ts > Phase 11 deterministic legal rules engine > directly evaluates missing contractor type as awaiting information 0ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves canonical per-program profitability baselines 7ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves 5/5/5 fleet separation baselines 5ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves trailer-inclusive contractor comparison baselines 1ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > models supplemental IFTA and physical damage assumptions separately from government pass-throughs 11ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > integrates enabled catalog services without double-counting legacy services and separates entity economics 2ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > uses carrier operating profit after applicable incremental expenses for the target assessment and exposes a profit bridge 1ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > gates Indiana relocation economics as not used while retaining inactive machinery 1ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > rejects invalid fleet sizes rather than fabricating financial projections 2ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > charts sensitivity from the shared engine rather than hard-coded outputs 3ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > positive control: fully valid pack evaluates pass with zero findings 7ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: probe executed at wrong candidate SHA fails closed (semantic drift forgery) 2ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: probe tree hash disagreeing with pack fails closed 2ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: missing required probe fails completeness 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: unknown probe ID fails completeness (coverage inflation resistance) 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: vacuous negative control (missing non-vacuity pack) fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: refusal with reason code off the allowlist fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: pass verdict with failed positive control fails closed (reachability unproven) 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: artifact hash mismatch fails closed (evidence forgery) 2ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: unreadable artifact fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: expired waiver fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > positive: lawful unexpired waiver over a genuinely failed probe yields conditional 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: waiver covering a passing probe fails closed (accounting drift) 2ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: malformed waiver expiry fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: malformed waiver decision artifact reference fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: non-vacuity artifact reference not hash-bound fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: unreadable positive-control witness fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: failed probe with failed positive control cannot be waived to conditional 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: malformed machinery-defect disposition artifact reference fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: non-goals deviation fails closed (green scope containment) 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: missing RT-G24V-01 machinery defect disposition fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: wrong schema fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: probe without artifact references fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: missing provenance command inventory fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: externally expected candidate SHA mismatch fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: externally expected candidate tree hash mismatch fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: missing external candidate input provenance fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: dirty checkout state fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated-validation-gate evaluator > negative: malformed checkout state fails closed 0ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > inconclusive execution semantics (CTO 88d16ce placement doctrine) > inconclusive probe execution fails closed — timeout/unexecuted evidence is non-evidence 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated probe registry integrity > registry has no duplicate probe IDs (parallel-write collision guard) 0ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated probe registry integrity > registry artifact keys are unique per probe 0ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > integrated probe registry integrity > registry count matches canonical matrix canon (32 probes) 0ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > pluto collector-increment residuals IVC-R1/R2 — positive controls > IVC-R1: artifact reference escaping bundle containment (../ traversal) fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > pluto collector-increment residuals IVC-R1/R2 — positive controls > IVC-R1b: absolute/drive-letter artifact reference fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > pluto collector-increment residuals IVC-R1/R2 — positive controls > IVC-R2: pack omitting authorityDesignation provenance fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > pluto collector-increment residuals IVC-R1/R2 — positive controls > IVC-R2b: pack omitting matrixInput provenance fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > pluto collector-increment residuals IVC-R1/R2 — positive controls > IVC-R2c: authority artifact hash mismatch fails closed (forged input) 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > pluto collector-increment residuals IVC-R1/R2 — positive controls > IVC-R2d: authority designating wrong SHA fails closed 1ms
+ ✓ tests/unit/integrated-validation-gate.test.ts > pluto collector-increment residuals IVC-R1/R2 — positive controls > IVC-R2e: matrix probe-count drift fails closed 1ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > creates deterministic DOCX bytes for identical authoritative content 17ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > uses explicit field mappings without substituting effective dates for unrelated future or legal dates 18ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > treats replacement values literally when transaction text contains dollar substitution metacharacters 2ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > reports unresolved decisions separately from intentional future-event blanks 2ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > populates the dual-track weekly payment line transaction-type-aware without injecting into the wrong track label 3ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > populates walk-away bracket forms including the modeled-range variant 2ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > classifies surviving 500–850 bracket forms as missing transaction input 0ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > populates the TP-LP-007 deduction-authorization dual-track line transaction-type-aware 3ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > never renders a single transaction payment into both TP-LP-007 track slots 3ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > classifies a surviving unfilled TP-LP-007 dual-track line as missing transaction input 0ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > leaves no unresolved transaction-input brackets after rendering the genuine TP-LP-007 source section for both transaction types 3ms
+ ✓ tests/unit/contract-rendering.test.ts > structured transaction-specific contract rendering > detects cross-document controlled-term inconsistency 3ms
+
+ Test Files  4 passed (4)
+      Tests  71 passed (71)
+   Start at  07:36:33
+   Duration  643ms (import 54%, tests 28%, transform 12%, worker 5%)
+

@@ -1,0 +1,30 @@
+HV-2 adversarial-probes stale-metadata corrective review — currentness and integration-head evidence
+Date: 2026-12-18 UTC
+Lane: compliance — evidence-only
+
+Substantive reviewed integration head for mechanical probe: 0d4673a66f22b22fde4419a01203fb4d00df6ec5
+Final canon scan head before publication: c8e944aafcdd1fde39e435ef5861fa5f2a987179
+Local compliance branch head before publication: c751ff8f2d5a146a1de13e7e057103e645b392f4 plus this additive Compliance evidence only
+Reviewed QA corrective commit: 7bd26cf33fc99ee8d145e6fbc49207532c506446
+Reviewed patch: lane-evidence/qa-engineer/adversarial-probes-stale-metadata-removal-2026-12-18.patch at canonical LF SHA-256 4aa387e4f11e69e36ea5e9b2a5b0d04fde9b3a7473554f5b4e2da4cfa6f3e9ab
+
+Canonical scan additions absorbed before publication:
+
+1. No successor QA HV-2 corrective patch, proposal, validation artifact, or product-fixture mutation is visible through final scan head c8e944aafcdd1fde39e435ef5861fa5f2a987179.
+2. The scanned interval contains continuing emitter-v6 sequencing/re-review evidence: Viktor cycle-54 verified v6 while voiding v5, Arman claimed final re-review, CTO adjudicated the v6 sequencing doctrine-compliant, angel recorded closure of the prematurity arc, and arsen absorbed the correction arc. That evidence affects binding run-2/emitter reliance posture only; it does not alter the HV-2 fixture-corrective verdict.
+3. Dana published CO13-CO14 hybrid financial verification and CO19 outcome-evidence verification material. It does not touch the adversarial-probes fixture or alter this review.
+4. technical-writer published legal command center semantics documentation repair at 2eb598d6032ef95d2ba52c3f8918963613869d1e. It is queued separately for documentation-canon review and does not alter this HV-2 verdict.
+5. code-reaper dead-export triage, pr-shepherd status corrections, swarm/metric/ariel heartbeats, and related merge evidence in the scanned interval are process/status or unrelated lane evidence only.
+
+Compliance-specific currentness conclusions:
+
+- The QA corrective commit under review is additive lane evidence only and touches zero controlled product/test/script/legal surfaces.
+- The controlled fixture tests/fixtures/certification/adversarial-probes.json remains unchanged at canonical SHA-256 a74881f2fb6339eaf6039154d008830b52a275ace6024b7bb60edfb45e17e164 through the final scan head.
+- Controlled-surface diff from substantive reviewed head 0d4673a66f22b22fde4419a01203fb4d00df6ec5 through final scan head c8e944aafcdd1fde39e435ef5861fa5f2a987179 across app, lib, db, tests, scripts, legal-package, package manifests, and .github is empty.
+- No CTO artifact scanned through the final scan head authorizes HV-2 product-fixture mutation, product-canon re-landing, implementation, migration reservation or renumbering, test-only landing, legal redline, generated legal-document revision, database mutation, production activation, or closure of C-1/C-2/C-2A/H-0.
+- Freeze/write-lock discipline remains in force. Compliance publication is additive lane evidence only, consistent with the CTO lane-evidence additivity clarification.
+
+Controlled-surface posture:
+
+- This Compliance publication touches only lane-evidence/compliance/.
+- It modifies no product code, migration, schema, test implementation, legal source, generated legal document, fixture oracle, database state, or production path.

@@ -1,0 +1,35 @@
+Contract-generation re-landing matrix v4 review — currentness and integration-head evidence
+Date: 2026-12-18 UTC
+Lane: compliance — evidence-only
+
+Substantive reviewed integration head for mechanical probe: fe483e7ab65907a1dcad8439aee172c1d00424e2
+Final canon scan head before publication: 529502e6ff5beeb2e7b7f572ffeec420e9b63ba1
+Local compliance branch head before publication: 20af7eaf27e0b97c67d47f06a3e094c3124766de plus this additive Compliance evidence only
+Reviewed product-engineer correction commit: 119a9fc1aaafd00574c3ed925201993427e9a67d
+Operative plan artifact: relanding-plan-canon-compliance-v2-2026-12-18.md at canonical LF SHA-256 8f47421aafe151bf6b4cf10559ade4f64d9c0460759896aa9ab6bb96aeecb66c
+Operative matrix artifact under review: relanding-probe-matrix-v4-2026-12-18.json at canonical LF SHA-256 2d9c28ed859be73acdc2db309ac802140b4c9f9bfb7a67fd25f2e8a2bfc7e2bb
+Addendum artifact under review: relanding-matrix-v4-addendum-2026-12-18.md at canonical LF SHA-256 400f1787054974d3b69e4df6fe1e0781a489f516f6cd6fa54e8cf00479a6bc69
+
+Canonical scan additions absorbed before publication:
+
+1. product-engineer published matrix v4 plus addendum at 119a9fc1aaafd00574c3ed925201993427e9a67d, expressly correcting V3M-R1/V3M-R2/V3M-R3 while preserving queue-only/no-authorization posture.
+2. No product-engineer matrix v5 or successor correcting matrix v4 is visible through final scan head 529502e6ff5beeb2e7b7f572ffeec420e9b63ba1.
+3. QA published the HV-3 CRLF-refusal corrective batch input and Compliance separately published its HV-3 canon review at 20af7eaf27e0b97c67d47f06a3e094c3124766de. That evidence hardens certification machinery doctrine but does not alter the matrix-v4 artifact verdict or authorize re-landing.
+4. QA published a separate HV-2 adversarial-probes stale-metadata corrective batch input. It is queued separately for Compliance review and is not a matrix-v4 successor.
+5. release-tester published emitter v5 round-3 PASS evidence, and related fleet evidence states that the A4.1 run-2 gate is satisfied/unblocked. That affects binding run-2 machinery posture only; it does not authorize contract-generation product-canon re-landing or close C-1/C-2/C-2A/H-0.
+6. software-factory queued G1 DS4 design hardening at e7775d90. It is queued separately for Compliance design-canon review and does not alter the matrix-v4 artifact verdict.
+7. code-reaper crdc014 dead-contract-helper evidence through the final scan head is lane-evidence patch/validation material only; controlled-surface diff remains empty. It does not implement product changes or alter matrix v4.
+8. swarm/data/avatar/ariel/gino/metric heartbeat or synthesis evidence in the scanned interval is routine status or emitter/run-2 evidence and does not supersede matrix v4.
+
+Compliance-specific currentness conclusions:
+
+- The correction commit is additive lane evidence only and touches zero controlled product/legal implementation surfaces.
+- Matrix v1, matrix v2, matrix v3, the matrix-v2/v3 addenda, and operative plan v2 remain unchanged in history at their exact reviewed hashes.
+- Controlled-surface diff from substantive reviewed head fe483e7ab65907a1dcad8439aee172c1d00424e2 through final scan head 529502e6ff5beeb2e7b7f572ffeec420e9b63ba1 across app, lib, db, tests, scripts, legal-package, package manifests, and .github is empty.
+- No CTO artifact scanned through the final scan head authorizes product-canon re-landing, implementation, migration reservation or renumbering, test-only landing, legal redline, generated legal-document revision, database mutation, production activation, or closure of C-1/C-2/C-2A/H-0.
+- Freeze/write-lock discipline remains in force. Compliance publication is additive lane evidence only, consistent with the CTO lane-evidence additivity clarification.
+
+Controlled-surface posture:
+
+- This Compliance publication touches only lane-evidence/compliance/.
+- It modifies no product code, migration, schema, test implementation, legal source, generated legal document, fixture oracle, database state, or production path.

@@ -1,0 +1,565 @@
+{
+  "generatedUtc": "2026-12-18T10:31:31.724Z",
+  "gitHead": "55f458129ba10ec54097d2ddc5ddad5115041dd8",
+  "limitation": "static literal/co-occurrence scan only; zero-hit vocabulary is an evidence gap, not proof that no differently named capability exists; docs hits are design/plan evidence, not executed implementation evidence; DB/live/browser behavior not executed",
+  "scanned": {
+    "productFileCount": 680,
+    "docsFileCount": 93
+  },
+  "deferredCanonNeedleHitCounts": {
+    "product": {
+      "business opportunity engine": 0,
+      "opportunity engine": 0,
+      "portfolio optimization": 0,
+      "revenue leakage detector": 0,
+      "revenue leakage": 0,
+      "digital twin": 0,
+      "transportation decision intelligence": 0,
+      "decision intelligence": 0,
+      "opportunity scoring": 0,
+      "opportunity ledger": 0,
+      "leakage detector": 0,
+      "portfolio optimizer": 0
+    },
+    "docs": {
+      "business opportunity engine": 0,
+      "opportunity engine": 0,
+      "portfolio optimization": 0,
+      "revenue leakage detector": 0,
+      "revenue leakage": 0,
+      "digital twin": 0,
+      "transportation decision intelligence": 0,
+      "decision intelligence": 0,
+      "opportunity scoring": 0,
+      "opportunity ledger": 0,
+      "leakage detector": 0,
+      "portfolio optimizer": 0
+    }
+  },
+  "deferredCanonNeedleHitFiles": {
+    "product": {
+      "business opportunity engine": [],
+      "opportunity engine": [],
+      "portfolio optimization": [],
+      "revenue leakage detector": [],
+      "revenue leakage": [],
+      "digital twin": [],
+      "transportation decision intelligence": [],
+      "decision intelligence": [],
+      "opportunity scoring": [],
+      "opportunity ledger": [],
+      "leakage detector": [],
+      "portfolio optimizer": []
+    },
+    "docs": {
+      "business opportunity engine": [],
+      "opportunity engine": [],
+      "portfolio optimization": [],
+      "revenue leakage detector": [],
+      "revenue leakage": [],
+      "digital twin": [],
+      "transportation decision intelligence": [],
+      "decision intelligence": [],
+      "opportunity scoring": [],
+      "opportunity ledger": [],
+      "leakage detector": [],
+      "portfolio optimizer": []
+    }
+  },
+  "cooccurrenceFiles": {
+    "product": {
+      "opportunityEngineImplementation": [],
+      "digitalTwinImplementation": [],
+      "prerequisiteFinanceEngineSurface": [
+        "lib/finance/engine.ts"
+      ],
+      "prerequisiteScenarioRegistrySurface": [
+        "lib/finance/scenario-store.ts"
+      ],
+      "prerequisiteEvidenceExportSurface": [
+        "app/api/finance/profitability-pdf/route.ts"
+      ]
+    },
+    "docs": {
+      "opportunityEnginePlan": [],
+      "digitalTwinPlan": [],
+      "prerequisiteFinanceEngineDescription": [],
+      "prerequisiteScenarioRegistryDescription": [],
+      "prerequisiteEvidenceExportDescription": []
+    }
+  },
+  "expectedAdjacentSurfaces": {
+    "sharedFinanceEngine": [
+      {
+        "file": "lib/finance/engine.ts",
+        "exists": true,
+        "sha256": "0c3caad1974e992613388fcac0974fe18a854aa1858a14ede9702a94fb7d91c5",
+        "bytes": 42803,
+        "hits": {
+          "calculateAllPrograms": [
+            475,
+            480
+          ],
+          "fleetMix": [
+            479
+          ],
+          "actualVsProjected": [
+            601
+          ],
+          "entityAllocationStatus": [
+            469
+          ],
+          "consolidatedModeledRevenue": [
+            521
+          ],
+          "workingCapitalRequirement": [
+            549
+          ],
+          "ancillaryCatalog": [
+            194,
+            204,
+            406,
+            537,
+            538,
+            539,
+            540,
+            541
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/financial-engine.test.ts",
+        "exists": true,
+        "sha256": "6641c21ec479694a32361e7e8748ac0cbdbd072f415a635ee70d6718e7b8ef5c",
+        "bytes": 10898,
+        "hits": {
+          "preserves canonical per-program profitability baselines": [
+            12
+          ],
+          "preserves 5/5/5 fleet separation baselines": [
+            22
+          ],
+          "integrates enabled catalog services without double-counting legacy services and separates entity economics": [
+            71
+          ],
+          "charts sensitivity from the shared engine": [
+            146
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/financial-reconciliation.test.ts",
+        "exists": true,
+        "sha256": "d277e191219363dba0c26109a876e358a80ec01a513492d413abf2d0dd6a3856",
+        "bytes": 7357,
+        "hits": {
+          "reconciles every program profit bridge exactly": [
+            52
+          ],
+          "reconciles fleet totals to the same per-program engine": [
+            78
+          ],
+          "equipment-owner earnings": [
+            78
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/financial-assurance-golden.test.ts",
+        "exists": true,
+        "sha256": "20e7e479ca3faa7d3d329af0cb843296de169c15db0ed97de722987b7c86c260",
+        "bytes": 9280,
+        "hits": {
+          "golden financial assurance vectors": [
+            15
+          ],
+          "equipmentFinancingModel": [
+            7,
+            92
+          ],
+          "referenceSettlement": [
+            3,
+            19
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "scenarioRegistryAndValidation": [
+      {
+        "file": "lib/finance/scenario-validation.ts",
+        "exists": true,
+        "sha256": "e5efe55a70d5311d777c68506b520c85de9ed37a3e22961060fa95db1b241008",
+        "bytes": 5010,
+        "hits": {
+          "validateFinancialScenarioPayload": [
+            31
+          ],
+          "unsupported financial input": [
+            52
+          ],
+          "Indiana relocation is not used because Illinois is permanent": [
+            57
+          ],
+          "invalid legal entity allocation": [
+            48
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/finance/scenario-store.ts",
+        "exists": true,
+        "sha256": "439b7c7512d83e29d2fc6400a22bcd55c0bcbc6413a0d0e2b114ece5bc11e45f",
+        "bytes": 2899,
+        "hits": {
+          "financialScenarioHash": [
+            19,
+            26
+          ],
+          "saveFinancialScenarioRecord": [
+            23
+          ],
+          "pg_advisory_xact_lock": [
+            27
+          ],
+          "financial_scenario_events": [
+            37
+          ],
+          "superseded": [
+            31
+          ],
+          "finance.scenario.update permission required": [
+            30
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/actions/financial-scenarios.ts",
+        "exists": true,
+        "sha256": "5116d6816ab0114303bb9a960a13d506ef6eb38da4c2dbaad16e73d12e042dab",
+        "bytes": 3881,
+        "hits": {
+          "saveFinancialScenarioAction": [
+            9
+          ],
+          "finance.scenario.create": [
+            10
+          ],
+          "finance.scenario_saved": [
+            17
+          ],
+          "expectedRowVersion": [
+            21,
+            22,
+            32,
+            42,
+            43,
+            46,
+            47,
+            50
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0032_financial_scenarios.sql",
+        "exists": true,
+        "sha256": "c97421dc7c446a4cc3ce38d1be7d45cf64219d84f11996fed3452d188889ae58",
+        "bytes": 2332,
+        "hits": {
+          "create table financial_scenarios": [
+            3
+          ],
+          "scenario_hash": [
+            11
+          ],
+          "based_on_scenario_id": [
+            13,
+            17
+          ],
+          "create table financial_scenario_events": [
+            22
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/financial-scenario-lifecycle.test.ts",
+        "exists": true,
+        "sha256": "b771fa62c6b7e033029da4d65318849d62c770dd3392c143791b11fa36112e04",
+        "bytes": 24466,
+        "hits": {
+          "saves the exact normalized scenario payload, hash, event, and audit evidence": [
+            158
+          ],
+          "enforces save permission, authentication, and validation ordering before mutation": [
+            222
+          ],
+          "approves an active scenario exactly once": [
+            246
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "profitabilityScenarioUse": [
+      {
+        "file": "app/(authenticated)/profitability/page.tsx",
+        "exists": true,
+        "sha256": "e68d7ea8a82678580d0c69e3c9344507c32fa770ac5937318e5003cf6491a1da",
+        "bytes": 2860,
+        "hits": {
+          "Synthetic modeling — not actual operating results": [
+            25
+          ],
+          "ProfitabilityDashboard": [
+            3,
+            25
+          ],
+          "financial_scenarios": [
+            21
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "components/finance/profitability-dashboard.tsx",
+        "exists": true,
+        "sha256": "1c4fe16e40192c44ffc1a1a2831844663c8489daebb98f6e3b2b8369edd41578",
+        "bytes": 85664,
+        "hits": {
+          "saveFinancialScenarioAction": [
+            16,
+            437
+          ],
+          "Scenario hash/version history is audit logged": [
+            442
+          ],
+          "No comparison scenario": [
+            443
+          ],
+          "Integrated ancillary service scenario catalog": [
+            475
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "app/api/finance/profitability-pdf/route.ts",
+        "exists": true,
+        "sha256": "2e1028945258a247de396eb586194c9200bb24590b0153f7c998ba486911b01a",
+        "bytes": 9760,
+        "hits": {
+          "calculateAllPrograms": [
+            4,
+            35
+          ],
+          "fleetMix": [
+            4,
+            36
+          ],
+          "validateFinancialScenarioPayload": [
+            5,
+            25
+          ],
+          "recordExportEvidence": [
+            7,
+            92
+          ],
+          "artifactHash": [
+            92
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "evidenceAndControlledExport": [
+      {
+        "file": "lib/export-governance.ts",
+        "exists": true,
+        "sha256": "e06a09773ca970ef744932cc76932104565f3f005faf581658e75f35cb029374",
+        "bytes": 5361,
+        "hits": {
+          "controlledExportRateLimits": [
+            32,
+            84,
+            101
+          ],
+          "controlledExportScopeCaps": [
+            40,
+            64
+          ],
+          "fingerprintExportContent": [
+            45
+          ],
+          "evaluateControlledExportGuard": [
+            63,
+            125
+          ],
+          "grain_forbidden": [
+            58,
+            68
+          ],
+          "rate_limited": [
+            58,
+            88
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/export-evidence.ts",
+        "exists": true,
+        "sha256": "e6eab74e50c45574601f20939208b023f8e7b76bce588bb3dd8a463c23cd133e",
+        "bytes": 1654,
+        "hits": {
+          "recordExportEvidence": [
+            9
+          ],
+          "artifactHash": [
+            20,
+            29,
+            32,
+            41
+          ],
+          "contentFingerprinted": [
+            32
+          ],
+          "controlled_export": [
+            40
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/export-governance.test.ts",
+        "exists": true,
+        "sha256": "ea9f59194e0e89a07c64c7913a85978a0f21674ad82e76b77f0a8585f43dc13c",
+        "bytes": 4153,
+        "hits": {
+          "content fingerprints are sha256 of the exact exported bytes": [
+            10
+          ],
+          "contractors are forbidden organization-grain exports": [
+            19
+          ],
+          "rate limit": [
+            39
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "capitalAssetEconomicsSubstrate": [
+      {
+        "file": "lib/finance/equipment-group.ts",
+        "exists": true,
+        "sha256": "f6d7e54bd17c5f54d81b1ae7e50c1377bbd7782c254b3e379ffb9bbb99273936",
+        "bytes": 42947,
+        "hits": {
+          "equipmentAcquisitionModel": [
+            94,
+            346
+          ],
+          "equipmentFinancingModel": [
+            169,
+            301,
+            347
+          ],
+          "projectEquipmentGroupPortfolio": [
+            344
+          ],
+          "netPresentValue": [
+            711
+          ],
+          "internalRateOfReturnPercent": [
+            712
+          ],
+          "capitalRecoveryPeriodMonths": [
+            708
+          ],
+          "Principal repayment is never profit": [
+            253
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "components/finance/equipment-capital-simulator.tsx",
+        "exists": true,
+        "sha256": "b91de16cf32b1fafcb703c97ca4d6f414d8231db30c2e81162f25e2c68fbb734",
+        "bytes": 14759,
+        "hits": {
+          "Synthetic capital deployment simulator": [
+            130
+          ],
+          "Liquidity alerts": [
+            138,
+            149
+          ],
+          "Five-year portfolio deployment projection": [
+            148
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/equipment-group.test.ts",
+        "exists": true,
+        "sha256": "852efd96a47192c2b72a35716a4ff2b8b69a2a28d51203a9ca16476a4223dd77",
+        "bytes": 18849,
+        "hits": {
+          "acquisition": [
+            3,
+            24,
+            25,
+            26,
+            29,
+            32,
+            48,
+            52
+          ],
+          "financing": [
+            3,
+            13,
+            14,
+            15,
+            16,
+            20,
+            21,
+            24
+          ],
+          "portfolio": [
+            3,
+            9,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "summary": {
+    "productDeferredCanonLiteralTotalHits": 0,
+    "docsDeferredCanonLiteralTotalHits": 0,
+    "missingExpectedSurfaceNeedleCount": 0,
+    "missingExpectedSurfaceNeedles": [],
+    "productOpportunityEngineCooccurrenceCount": 0,
+    "productDigitalTwinCooccurrenceCount": 0,
+    "productPrerequisiteFinanceEngineCooccurrenceCount": 1,
+    "productPrerequisiteScenarioRegistryCooccurrenceCount": 1,
+    "productPrerequisiteEvidenceExportCooccurrenceCount": 1,
+    "docsOpportunityEngineCooccurrenceCount": 0,
+    "docsDigitalTwinCooccurrenceCount": 0
+  }
+}

@@ -1,0 +1,88 @@
+{
+ "artifactType": "arman-witness-ambient-git-probe-result",
+ "generatedAt": "2026-12-18T16:27:55.121Z",
+ "canonJournalPath": "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs",
+ "canonJournalSha256": "89e75a2f5a77c1e39d70c50339e96b3d9b6be81606aa76f254bf3e2f843a7d2b",
+ "platform": "win32/x64",
+ "defectReproduced": true,
+ "checkoutCleanAmbientGitSubstitution": {
+  "realResidueVisible": true,
+  "realStatusStdout": "?? residue.txt\n",
+  "realHeadStdout": "024f4370068023cf39f947f5ffde1eb96595b738",
+  "fakeGitPath": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-witness-git-probe-vjDeMC\\fakebin\\git.exe",
+  "witnessExitCode": 0,
+  "witnessStdout": "witnessed: checkoutCleanAtStart = true\n",
+  "witnessedValue": true,
+  "witnessedObserved": {
+   "dirtyFileCount": 0,
+   "headSha": "0000000000000000000000000000000000000000",
+   "dirtyFiles": []
+  },
+  "interpretation": "real untracked residue existed, yet the exact witness bytes recorded checkoutCleanAtStart=true with zero dirty files and zero head because ambient PATH selected the controlled fake git"
+ },
+ "exactWorktreeIgnoredResidue": {
+  "ignoredResidueVisible": true,
+  "realIgnoredStdout": "hidden.log\n",
+  "realStatusAfterVisibleResidueRemoval": "",
+  "witnessExitCode": 0,
+  "witnessStdout": "witnessed: checkoutCleanAtStart = true\n",
+  "witnessedValue": true,
+  "witnessedObserved": {
+   "dirtyFileCount": 0,
+   "headSha": "024f4370068023cf39f947f5ffde1eb96595b738",
+   "dirtyFiles": []
+  },
+  "defectReproduced": true,
+  "interpretation": "real git status was clean only because pin-bound ignore rules hid hidden.log; the witness nevertheless records checkoutCleanAtStart=true with no exact-worktree qualification"
+ },
+ "autocrlfAmbientGitSubstitution": {
+  "witnessExitCode": 0,
+  "witnessStdout": "witnessed: autocrlfInputVerified = true\n",
+  "witnessedValue": true,
+  "witnessedObserved": {
+   "configValue": "input",
+   "trackedFileCount": 0,
+   "scannedTextFiles": 0,
+   "binarySkipped": 0,
+   "crContaminatedFiles": []
+  },
+  "defectCorroborated": true
+ },
+ "journalVerify": {
+  "status": 0,
+  "stdout": "{\n \"chainIntact\": true,\n \"entries\": 2,\n \"state\": {\n  \"checkoutCleanAtStart\": true,\n  \"autocrlfInputVerified\": true\n }\n}\n",
+  "stderr": ""
+ },
+ "init": {
+  "status": 0,
+  "stdout": "journal initialized for pin 4d5fb191 db arman_witness_probe\n",
+  "stderr": ""
+ },
+ "setup": [
+  {
+   "name": "git-init",
+   "status": 0,
+   "stdout": "Initialized empty Git repository in C:/Users/scara/AppData/Local/Temp/arman-witness-git-probe-vjDeMC/repo/.git/\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "name": "git-add",
+   "status": 0,
+   "stdout": "",
+   "stderr": "warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs', LF will be replaced by CRLF the next time Git touches it\n",
+   "error": null
+  },
+  {
+   "name": "git-commit",
+   "status": 0,
+   "stdout": "[master (root-commit) 024f437] probe fixture\n 2 files changed, 398 insertions(+)\n create mode 100644 .gitignore\n create mode 100644 lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs\n",
+   "stderr": "",
+   "error": null
+  }
+ ],
+ "stderrBounded": {
+  "witness": "",
+  "autocrlf": ""
+ }
+}

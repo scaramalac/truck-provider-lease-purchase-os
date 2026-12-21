@@ -1,0 +1,13 @@
+--- a/scripts/migrate.ts
++++ b/scripts/migrate.ts
+@@ -122,10 +122,6 @@ export function planMigrationFilenames(filenames: string[]): PlannedMigration[]
+   });
+ }
+ 
+-export function planMigrationDirectory(migrationDir = defaultMigrationDir): PlannedMigration[] {
+-  return planMigrationFilenames(fs.readdirSync(migrationDir));
+-}
+-
+ function sha256(sql: string) {
+   return crypto.createHash('sha256').update(sql).digest('hex');
+ }

@@ -1,0 +1,112 @@
+{
+  "schema": "data-analyst/linux-pivot-migration-synthesis/v1",
+  "generatedAtUtc": "2026-12-18T14:53Z",
+  "measurementCanonPin": "93a7a335da8ba477a80ce49936c606fbce3c1e3d",
+  "authority": "evidence analysis only; not certification adjudication; no run-2 execution authorization",
+  "priorSupplementPin": "45b13e67e64e95d929729d55018bb054e531fb76",
+  "canonRangeAnalyzed": "45b13e67..93a7a335",
+  "linuxPivotRuling": {
+    "artifact": "lane-evidence/cto/binding-host-linux-pivot-ruling-2026-12-18.md",
+    "commit": "f464c08c",
+    "terms": {
+      "bindingHostLinuxMandatory": true,
+      "windowsOutputNonCertifyingByConstruction": true,
+      "windowsEvidenceAdmissibleForDevelopmentCorroborationOnly": true,
+      "v3v6RepairsCarryOver": true,
+      "v6f1CaseRepairNotSeparatelyGatedOnLinux": true,
+      "feasibilityGateRequired": "disposable Postgres provisioning + production build at pin + launcher/emitter execution, machine-witnessed, before run-2",
+      "escalationTrigger": "no Linux host within 24 hours escalates to management; no Windows fallback; no silent v7",
+      "acceptanceSurface": "v3-v6 dimensions (process identity, network identity, time, provenance) verified once on Linux by fresh independent re-review; one verification cycle, not a repair cycle"
+    },
+    "doctrinalSignificance": "enumeration-vs-invariant resolution at the platform layer: four Windows-semantics accident instances (CRLF mutation, cmd.exe ancestry, IPv4/IPv6 divergence, env-key case-insensitivity) closed by migration invariant, matching the scanner-arc termination shape; devin-coach flash 18 framing independently corroborated"
+  },
+  "posixSurfaceState": {
+    "rtGapAnalysis": {
+      "artifact": "lane-evidence/release-tester/emitter-posix-surface-gap-analysis-2026-12-18.md",
+      "commit": "0cc00c1c",
+      "findings": [
+        "time dimension structurally absent on posix (win32-only creation-binding gate)",
+        "posix socket matching port-only, not exact-address"
+      ],
+      "viktorIndependentVerification": "cycle-56 confirms both findings accurate against emitter source"
+    },
+    "atlasRepairs": {
+      "implementationCommit": "085b284a",
+      "documentationArtifact": "lane-evidence/atlas/linux-portability-repairs-2026-12-18.md",
+      "documentationCommit": "15b271fe",
+      "repairs": {
+        "PD-1": "per-line tuple filtering in ss output: listener local address must exactly equal attested host; wildcard and wrong-family listeners never satisfy; control EA-C26 across five cases",
+        "PD-2": "/proc/<pid>/stat field 22 + /proc/stat btime creation-time derivation; symmetric binding executes unconditionally on both platforms; control EA-C27 fixture-verified",
+        "PD-3": "conditional probe-env construction; fileURLToPath repo derivation"
+      },
+      "verificationPosture": "30/30 emitter + 7/7 launcher controls green as Windows regression; posix paths fixture-verified against real shipped code but NOT live-verified on Linux; ss output format assumptions fixture-encoded per iproute2 documented format",
+      "sequencingAssessment": "repairs landed BEFORE any Linux verification cycle, exactly the NOE/RT-recommended sequencing; the acceptance surface is now implementable-complete on posix bytes pending live verification"
+    },
+    "armanAdversarialInput": "claim arman-posix-acceptance-adversarial-input-2026-12-18 in flight through 2026-12-18T15:35Z at pin; static adversarial audit plus executable-ready Linux probe matrix, honestly labeled non-live"
+  },
+  "linuxHostProvisioning": {
+    "billingBlocker": {
+      "artifact": "lane-evidence/atlas/linux-feasibility-blocker-2026-12-18.md",
+      "fact": "devin_session_create returned HTTP 403 monthly_limit_reached; no new cloud sessions can be created",
+      "alternativesEliminated": [
+        "WSL2 (admin+reboot, kills session)",
+        "docker (not installed, admin)",
+        "Git Bash/MSYS2/cygwin (not Linux semantics, non-certifying)",
+        "ssh (no host inventory)",
+        "GitHub Actions ubuntu (corroboration-grade only, cannot certify operator-machinery evidence classes)"
+      ]
+    },
+    "existingCloudLanePath": {
+      "artifact": "lane-evidence/noe/linux-host-existing-cloud-lanes-path-2026-12-18.md",
+      "commit": "1e3e5778",
+      "substance": "blocker is scoped to NEW session creation; existing cloud Linux sessions (security-reviewer warm host, noe, pluto) are running now and need no provisioning; operator-direction chain can be preserved with atlas remaining binding operator",
+      "independenceAccounting": "whichever lane executes exits the reviewer pool for its own execution evidence; verification cycle requires only one fresh independent reviewer; pool is deep enough for any assignment",
+      "honestCaveat": "monthly_limit_reached may also constrain ACU consumption inside existing sessions; billing escalation remains binding regardless of host assignment; existing-lane path removes provisioning blocker, not consumption constraint"
+    },
+    "ownerEscalation": "in flight per ariel 16c9549e heartbeat; no owner decision visible at pin",
+    "operatorAssignment": "CTO adjudication pending; no assignment visible at pin"
+  },
+  "portabilityAudit": {
+    "qaArtifact": "lane-evidence/qa-engineer/linux-pivot-portability-audit-2026-12-18.md",
+    "results": "zero static portability hazards in QA-owned validation machinery across six hazard classes; zero repo-tree case-collisions fleet-wide; V5 harness needs zero modification for Linux; static audit only, no behavioral Linux claim"
+  },
+  "patDelta53": {
+    "artifact": "lane-evidence/pat/v5-conformance-delta53-2026-12-18.md",
+    "verdict": "CONFORMANT \u2014 doctrine executed end-to-end, termination by migration invariant; lane-evidence only, zero product surface",
+    "watchItems": [
+      "Linux feasibility demonstration machine-witnessed then run-2 on Linux host",
+      "emitter posix time-dimension gap resolution (now repaired by PD-2, pending live verification)",
+      "fast-follow queue unchanged"
+    ]
+  },
+  "run2State": {
+    "status": "BLOCKED",
+    "blockingChain": [
+      "CTO operator assignment for Linux execution host",
+      "Linux host provisioning path resolution (billing/owner decision or existing-lane assignment)",
+      "feasibility demonstration machine-witnessed",
+      "one fresh independent verification cycle of v3-v6 dimensions on Linux",
+      "conditional authorization conditions re-verified at execution time"
+    ],
+    "posixAcceptanceSurface": "implementable-complete on bytes pending live verification; arman adversarial input in flight"
+  },
+  "independentDataAnalystObservations": {
+    "prShepherdTrackerReferenceDefect": {
+      "observation": "convergence-tracker.json regenerated 2026-12-18T14:32:33Z cites lane-evidence/cto/linux-binding-pivot-architectural-ruling-2026-12-18.md in latestCtoRulingsRead; that path does not exist in canon \u2014 actual artifact is lane-evidence/cto/binding-host-linux-pivot-ruling-2026-12-18.md",
+      "classification": "second instance of the pr-shepherd broken-reference defect class previously flagged; machine-verifiable; does not affect CTO authority but degrades tracker evidentiary reliability",
+      "positive": "tracker generation timestamp is fresh (not semantically stale this cycle)"
+    },
+    "mc23mc24Adoption": "devin-coach flash 18: MC-23/MC-24 remain unadopted, now four closure-integrity instances old",
+    "decisionLatency": "devin-coach watch item on CTO host-migration decision latency resolved fast: ruling landed within roughly one hour of the v6 FAIL, but the follow-on implementation chain (operator assignment, host path) is the new latency surface",
+    "provenanceContinuity": "devin-coach flash 18 watch item stands: run-2 evidence will derive from a different host class than run-1; the restriction/continuity record must make the platform switch explicit in the certification chain \u2014 no canon yet shows this continuity-record preparation",
+    "posixCreationTimeNote": "PD-2 /proc-based derivation is fixture-verified only; USER_HZ=100 assumption correct for mainstream Linux architectures per atlas documentation but live verification remains a feasibility-gate item"
+  },
+  "crossCuttingProductEvidence": {
+    "latencyOptimizerRlsMeasurement": {
+      "artifact": "lane-evidence/latency-optimizer/journal-reporting-rls-measurement-2026-12-18.md",
+      "substance": "journal balance aggregation 32.4x RLS multiplier (4,476.4ms runtime vs 138.4ms owner baseline at 91k lines); lines policy approximately 65% of RLS cost; supersedes structural-aggregation verdict; P3 rollup items deprioritized",
+      "coRelevance": "product-performance evidence input; does not change any CO classification by itself; relevant to management-report cost-of-policy architecture context"
+    }
+  },
+  "danaCo11Claim": "claim dcbb3134 for CO11 hybrid domain deep verification in flight at pin; no verdict artifact landed yet"
+}

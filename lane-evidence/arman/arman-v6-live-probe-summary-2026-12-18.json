@@ -1,0 +1,89 @@
+{
+ "artifactType": "arman-emitter-v6-probe-summary",
+ "syntheticDevelopmentEvidenceOnly": true,
+ "port": 4338,
+ "serverPid": 1232,
+ "ipv4SocketOwnerAtSetup": 1232,
+ "ipv6SocketOwnerAtSetup": 24612,
+ "ipv6DecoyPid": 24612,
+ "ipv6ReadinessAtSetup": 200,
+ "serverProcessRow": {
+  "ProcessId": 1232,
+  "ParentProcessId": 20104,
+  "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\next\\dist\\bin\\next start --hostname 127.0.0.1 --port 4338"
+ },
+ "processCreatedAtObserved": "2026-12-18T13:47:13.2591858Z",
+ "actualSpawnedAt": "2026-12-18T13:47:13.265Z",
+ "readinessAtSetup": 200,
+ "emitterSha256": "0ddb275fd61051dc608f48fc8cf821950e7da8e1d853b694348c25b921fd8532",
+ "serverLogSha256": "c12764d0b7be69ecd31999dd9565ab53dae31cde6cf30ef7d7149acb756ce395",
+ "results": [
+  {
+   "mode": "baseline-exact",
+   "exitCode": 0,
+   "outputExists": true,
+   "stderr": ""
+  },
+  {
+   "mode": "ancestor-pid",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: listener socket on 127.0.0.1:4338 is owned by pid 1232, not the launcher-recorded pid 20104 — exact-identity binding refused: readiness w"
+  },
+  {
+   "mode": "missing-git-provenance",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: launcher artifact carries no toolProvenance — the pin-establishment chain is unauditable, refused unconditionally (V3-F2)\n"
+  },
+  {
+   "mode": "provenance-nonexistent-path",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: launcher-recorded git 'C:/definitely-not-present/git.exe' is not the run-pinned emitter --git 'C:/Program Files/Git/cmd/git.exe' — single"
+  },
+  {
+   "mode": "provenance-wrong-executable",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: launcher-recorded git 'C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe' is not the run-pinned emitter --git 'C:/Program Files/G"
+  },
+  {
+   "mode": "postspawn-ordering",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: probe execution completion postdates server spawn — the probes must establish fail-closed startup BEFORE the binding server launches; bot"
+  },
+  {
+   "mode": "creation-after-claimed-spawn",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: socket-owner creation time postdates launcher-recorded spawn return by 300.0s — impossible for the spawned process itself: pid-reuse subs"
+  },
+  {
+   "mode": "host-mismatch-ipv6-readiness",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: launcher baseUrl host '[::1]' != server host '127.0.0.1' — readiness and socket ownership must measure the SAME network identity; split-i"
+  },
+  {
+   "mode": "host-mismatch-inverse-ipv4-readiness",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: launcher baseUrl host '127.0.0.1' != server host '[::1]' — readiness and socket ownership must measure the SAME network identity; split-i"
+  },
+  {
+   "mode": "localhost-server-host-refusal",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: launcher host 'localhost' is not a literal loopback IP — hostname resolution layers never certify (CTO v6 exact-tuple canon)\n"
+  },
+  {
+   "mode": "localhost-baseurl-refusal",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: launcher baseUrl 'http://localhost:4338' is not a literal-loopback-IP URL — hostname resolution layers never certify (CTO v6 exact-tuple "
+  }
+ ],
+ "completedAt": "2026-12-18T13:47:30.654Z"
+}

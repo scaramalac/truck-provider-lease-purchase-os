@@ -1,0 +1,591 @@
+diff -ruN a/lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md b/lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md
+--- a/lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md	2026-12-17 20:55:13.204961500 -0800
++++ b/lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md	2026-12-17 20:52:55.461078100 -0800
+@@ -63,11 +63,13 @@
+ ## 3. Build + serve + attest
+ ```bash
+ npm run build   # clear .next first if any prior killed build exists (cache-poisoning incident 2026-12-16)
+-# start server loopback-only FROM THE SAME SHELL, then machine-witness the env:
++# start the server loopback-only with the intended APP_ENV, then machine-witness
++# the SERVER-RENDERED environment badge through an authenticated browser session.
++# this is server-process evidence, not operator-shell capture:
+ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs witness \
+   --file scratch/freeze-journal.json --kind server-app-env
+-# the witness captures the live APP_ENV of the spawning shell — it feeds the
+-# appEnvProduction canary. production values fail closed downstream.
++# the witness fails closed if login/readiness/badge extraction fails. production
++# values fail closed downstream through the appEnvProduction canary.
+ npm run attest:request-server-env   # 15s readiness window — requires quiet window coordination
+ ```
+ Quiet-window doctrine: heavy fleet jobs must be paused/coordinated per CTO heavy-validation-placement ruling. If the readiness window cannot be met, STOP — post blocker, do not degrade the window.
+diff -ruN a/lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs b/lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs
+--- a/lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs	2026-12-17 20:48:39.700480100 -0800
++++ b/lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs	2026-12-17 21:27:32.568608000 -0800
+@@ -31,6 +31,7 @@
+ import path from 'node:path';
+ import crypto from 'node:crypto';
+ import { spawnSync } from 'node:child_process';
++import { mutableExcludeDirtyEvidence, runGitEvidence, runGitStatusPorcelain } from './git-evidence.mjs';
+ 
+ const HARNESS_DIR = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+ 
+@@ -164,9 +165,17 @@
+ 
+ if (command === 'mark') {
+   if (!args.key) die('mark requires --key');
++  const key = args.key.endsWith('At') ? args.key : `${args.key}At`;
++  // ARMAN FM-V4 hardening: lifecycle timestamps are certification-shaping
++  // execution boundaries. an operator-supplied value is self-assertion even when
++  // it passes RFC3339/order/lifetime checks. lifecycle marks therefore capture
++  // only the machine clock at mark-invocation time; explicit values are refused.
++  const LIFECYCLE_MARK_KEYS = ['startedAt', 'migrationStartedAt', 'migrationFinishedAt', 'seedFinishedAt'];
++  if (args.value !== undefined && LIFECYCLE_MARK_KEYS.includes(key)) {
++    die(`lifecycle timestamp '${key}' is machine-captured at mark invocation — operator-supplied values are self-certifying and refused unconditionally`);
++  }
+   const value = args.value || new Date().toISOString();
+   if (!isRfc3339(value)) die(`mark value '${value}' is not valid RFC3339 — timestamps are machine-format, never free text`);
+-  const key = args.key.endsWith('At') ? args.key : `${args.key}At`;
+   appendEntry(key, value, { type: 'operator-annotation', note: 'timestamp fact — corroborated by artifact timestamps downstream, not self-certifying' });
+   process.exit(0);
+ }
+@@ -178,7 +187,7 @@
+   // FM-V1: the scans.* namespace is certification-shaping in its entirety — scan
+   // results feed validator gates (result/v1ImportCount/forbiddenLiteralCount) and
+   // operator self-certification of them is a certification-forgery channel.
+-  const CERTIFICATION_KEYS = ['checkoutCleanAtStart', 'freshDisposable', 'priorLifecycle', 'appEnv', 'dbAbsentAtInit', 'dbPresentAfterProvisioning'];
++  const CERTIFICATION_KEYS = ['checkoutCleanAtStart', 'freshDisposable', 'priorLifecycle', 'appEnv', 'serverAppEnv', 'dbAbsentAtInit', 'dbPresentAfterProvisioning'];
+   if (CERTIFICATION_KEYS.includes(args.key) || args.key === 'scans' || args.key.startsWith('scans.')) {
+     die(`'${args.key}' is a certification-shaping fact — it must be machine-witnessed (witness command) or machine-corroborated downstream, never operator-entered`);
+   }
+@@ -199,15 +208,29 @@
+   if (!kind) die('witness requires --kind <checkout-clean|db-absent|db-present|server-app-env>');
+   const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
+   if (kind === 'checkout-clean') {
+-    const r = spawnSync('git', ['-C', REPO, 'status', '--porcelain'], { encoding: 'utf8', timeout: 30000 });
++    // ARMAN WIT-G5: git evidence executes in a sanitized environment with
++    // status semantics pinned explicitly. inherited GIT_CONFIG_* or repo-local
++    // mutable status config must not be able to hide untracked residue.
++    const r = runGitStatusPorcelain(REPO);
+     if (r.status !== 0) die(`git status failed: ${(r.stderr || '').slice(0, 150)}`);
+-    const dirty = (r.stdout || '').split('\n').filter(Boolean);
+-    const head = spawnSync('git', ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 30000 });
++    const statusDirty = (r.stdout || '').split('\n').filter(Boolean);
++    const mutableExcludes = mutableExcludeDirtyEvidence(REPO);
++    const dirty = [...statusDirty, ...mutableExcludes.dirtyEvidence];
++    const head = runGitEvidence(REPO, ['rev-parse', 'HEAD']);
+     appendEntry('checkoutCleanAtStart', dirty.length === 0, {
+       type: 'machine',
+       kind,
+-      command: 'git status --porcelain',
+-      observed: { dirtyFileCount: dirty.length, headSha: (head.stdout || '').trim(), dirtyFiles: dirty.slice(0, 20) }
++      command: 'sanitized git status --porcelain=v1 --untracked-files=all --ignore-submodules=none plus mutable exclude inspection',
++      observed: {
++        dirtyFileCount: dirty.length,
++        headSha: (head.stdout || '').trim(),
++        dirtyFiles: dirty.slice(0, 20),
++        mutableInfoExclude: {
++          path: mutableExcludes.inspected.excludePath,
++          activeDirectiveCount: mutableExcludes.inspected.activeDirectives.length,
++          activeDirectives: mutableExcludes.inspected.activeDirectives.slice(0, 20)
++        }
++      }
+     });
+   } else if (kind === 'db-absent' || kind === 'db-present') {
+     const psql = args.psql || process.env.UAT_PSQL_BIN;
+@@ -283,15 +306,30 @@
+     appendEntry('scans.harnessScanRef', { path: path.basename(args.out), sha256: artifactSha }, witnessMeta);
+     if (!passed) console.error('WARNING: harness scanner reported FAIL — witness recorded honestly; validator fails closed downstream');
+   } else if (kind === 'server-app-env') {
+-    // machine capture of the server-spawning shell's APP_ENV at witness time —
+-    // run this in the same shell that starts the freeze server. the operator
+-    // cannot enter a value; the witness records what the environment actually is.
+-    const observed = process.env.APP_ENV || 'unset';
++    // ARMAN FM-V5 hardening: do not witness the operator shell. the helper
++    // authenticates to the already-running request server and reads the
++    // server-rendered AppShell environment badge, whose value is produced by
++    // the server process's own process.env.APP_ENV. failure to authenticate,
++    // ambiguity, or absence of the badge is non-evidence and fails closed.
++    const helper = path.join(HARNESS_DIR, 'witness-server-app-env-ui.mjs');
++    if (!fs.existsSync(helper)) die(`server-app-env UI witness helper missing at ${helper}`);
++    const r = spawnSync(process.execPath, [helper], {
++      encoding: 'utf8', timeout: 180000,
++      env: { ...process.env }
++    });
++    if (r.error) die(`server-app-env UI witness spawn failed: ${r.error.message}`);
++    if (r.status !== 0) die(`server-app-env UI witness failed: ${(r.stderr || r.stdout || '').slice(0, 240)}`);
++    let artifact;
++    try { artifact = JSON.parse((r.stdout || '').trim().split('\n').pop()); }
++    catch { die('server-app-env UI witness output is not parseable JSON — non-evidence'); }
++    if (!artifact || artifact.artifactType !== 'server-app-env-ui-witness/1') die('server-app-env UI witness artifact type mismatch — non-evidence');
++    const observed = artifact.serverRenderedEnvironment;
++    if (!['development', 'test', 'staging', 'production'].includes(observed)) die(`server-rendered APP_ENV '${observed}' is not a contract environment`);
+     appendEntry('serverAppEnv', observed, {
+       type: 'machine',
+       kind,
+-      command: 'process.env.APP_ENV capture at witness time',
+-      observed: { APP_ENV: observed }
++      command: 'authenticated server-rendered AppShell environment badge observation',
++      observed: artifact
+     });
+   } else {
+     die(`unknown witness kind '${kind}'`);
+diff -ruN a/lane-evidence/atlas/uat-execution/harness/git-evidence.mjs b/lane-evidence/atlas/uat-execution/harness/git-evidence.mjs
+--- a/lane-evidence/atlas/uat-execution/harness/git-evidence.mjs	1969-12-31 16:00:00.000000000 -0800
++++ b/lane-evidence/atlas/uat-execution/harness/git-evidence.mjs	2026-12-17 21:25:41.426868900 -0800
+@@ -0,0 +1,78 @@
++// git-evidence.mjs — certification-grade git evidence execution.
++// Git evidence must measure the repository, not the operator shell. GIT_DIR,
++// GIT_WORK_TREE, GIT_CONFIG_COUNT and friends are therefore never inherited;
++// status semantics are pinned explicitly as well, so mutable config cannot hide
++// untracked residue or submodule dirt from a cleanliness witness.
++// Synthetic development evidence tooling only — authorizes nothing.
++
++import fs from 'node:fs';
++import path from 'node:path';
++import { spawnSync } from 'node:child_process';
++
++const INHERITED_ENV_KEYS = ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP'];
++
++export function gitEvidenceEnvironment() {
++  const env = {
++    GIT_CONFIG_NOSYSTEM: '1',
++    GIT_TERMINAL_PROMPT: '0'
++  };
++  for (const key of INHERITED_ENV_KEYS) {
++    if (process.env[key] !== undefined) env[key] = process.env[key];
++  }
++  return env;
++}
++
++export function gitEvidenceArgs(repo, gitArgs) {
++  return [
++    '-c', 'status.showUntrackedFiles=all',
++    '-c', 'status.ignoreSubmodules=none',
++    '-c', 'core.fsmonitor=false',
++    '-c', 'core.untrackedCache=false',
++    // core.excludesFile is mutable repo/local/user configuration. pin it empty
++    // so an operator cannot use configured exclude files to make residue invisible.
++    '-c', 'core.excludesFile=',
++    '-C', repo,
++    ...gitArgs
++  ];
++}
++
++export function runGitEvidence(repo, gitArgs, options = {}) {
++  return spawnSync('git', gitEvidenceArgs(repo, gitArgs), {
++    encoding: 'utf8',
++    timeout: options.timeout || 30000,
++    env: gitEvidenceEnvironment()
++  });
++}
++
++export function runGitStatusPorcelain(repo) {
++  return runGitEvidence(repo, ['status', '--porcelain=v1', '--untracked-files=all', '--ignore-submodules=none']);
++}
++
++// .git/info/exclude is not pin-bound content and cannot be disabled by a git
++// command-line config pin. Certification evidence therefore treats every active
++// directive in it as dirty evidence in its own right. The file normally contains
++// only comments from the git-init template; blank lines and comments inert.
++export function inspectMutableInfoExclude(repo) {
++  const gitDirResult = runGitEvidence(repo, ['rev-parse', '--git-dir']);
++  if (gitDirResult.status !== 0) {
++    return { error: (gitDirResult.stderr || '').trim() || 'git rev-parse --git-dir failed', activeDirectives: [], excludePath: null };
++  }
++  const rawGitDir = (gitDirResult.stdout || '').trim();
++  const gitDir = path.isAbsolute(rawGitDir) ? rawGitDir : path.resolve(repo, rawGitDir);
++  const excludePath = path.join(gitDir, 'info', 'exclude');
++  if (!fs.existsSync(excludePath)) return { activeDirectives: [], excludePath, gitDir };
++  const activeDirectives = fs.readFileSync(excludePath, 'utf8')
++    .split('\n')
++    .map((line) => line.replace(/\r$/, '').trim())
++    .filter((line) => line.length > 0 && !line.startsWith('#'));
++  return { activeDirectives, excludePath, gitDir };
++}
++
++export function mutableExcludeDirtyEvidence(repo) {
++  const inspected = inspectMutableInfoExclude(repo);
++  if (inspected.error) return { inspected, dirtyEvidence: [`MUTABLE-EXCLUDE-INSPECTION-FAILED ${inspected.error}`] };
++  return {
++    inspected,
++    dirtyEvidence: inspected.activeDirectives.map((line) => `MUTABLE-EXCLUDE .git/info/exclude active directive: ${line}`)
++  };
++}
+diff -ruN a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+--- a/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs	2026-12-17 20:48:39.871574700 -0800
++++ b/lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs	2026-12-17 21:28:58.486022000 -0800
+@@ -17,6 +17,8 @@
+ const HARNESS = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+ const JOURNAL = path.join(HARNESS, 'freeze-journal.mjs');
+ const PRODUCER = path.join(HARNESS, 'produce-freeze-members.mjs');
++const { extractServerRenderedEnvironment } = await import('./witness-server-app-env-ui.mjs');
++const { mutableExcludeDirtyEvidence, runGitEvidence } = await import('./git-evidence.mjs');
+ 
+ const results = [];
+ function control(id, description, fn) {
+@@ -69,8 +71,8 @@
+ control('FM-C4', 'journal verify detects retroactive entry mutation (hash chain break)', () => {
+   const f = path.join(scratch, 'c4.json');
+   run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
+-  run(JOURNAL, ['mark', '--file', f, '--key', 'startedAt', '--value', '2026-12-17T10:00:00Z']);
+-  run(JOURNAL, ['mark', '--file', f, '--key', 'migrationStartedAt', '--value', '2026-12-17T10:01:00Z']);
++  run(JOURNAL, ['mark', '--file', f, '--key', 'startedAt']);
++  run(JOURNAL, ['mark', '--file', f, '--key', 'migrationStartedAt']);
+   const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+   j.entries[0].value = '2026-12-17T09:59:00Z'; // retroactive falsification
+   fs.writeFileSync(f, JSON.stringify(j));
+@@ -81,7 +83,7 @@
+ control('FM-C5', 'journal refuses malformed RFC3339 timestamps', () => {
+   const f = path.join(scratch, 'c5.json');
+   run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
+-  const r = run(JOURNAL, ['mark', '--file', f, '--key', 'startedAt', '--value', 'tuesday morning']);
++  const r = run(JOURNAL, ['mark', '--file', f, '--key', 'operatorCheckpoint', '--value', 'tuesday morning']);
+   assert(r.status !== 0, 'free-text timestamp accepted');
+ });
+ 
+@@ -104,10 +106,10 @@
+ function buildValidJournal(file, pin) {
+   const ts = fixtureTimestamps();
+   run(JOURNAL, ['init', '--file', file, '--pin', pin, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
+-  run(JOURNAL, ['mark', '--file', file, '--key', 'startedAt', '--value', ts.startedAt]);
+-  run(JOURNAL, ['mark', '--file', file, '--key', 'migrationStartedAt', '--value', ts.migrationStartedAt]);
+-  run(JOURNAL, ['mark', '--file', file, '--key', 'migrationFinishedAt', '--value', ts.migrationFinishedAt]);
+-  run(JOURNAL, ['mark', '--file', file, '--key', 'seedFinishedAt', '--value', ts.seedFinishedAt]);
++  run(JOURNAL, ['mark', '--file', file, '--key', 'startedAt']);
++  run(JOURNAL, ['mark', '--file', file, '--key', 'migrationStartedAt']);
++  run(JOURNAL, ['mark', '--file', file, '--key', 'migrationFinishedAt']);
++  run(JOURNAL, ['mark', '--file', file, '--key', 'seedFinishedAt']);
+   run(JOURNAL, ['fact', '--file', file, '--key', 'migrationCommandFamily', '--value', 'x']);
+   run(JOURNAL, ['fact', '--file', file, '--key', 'seedCommandFamily', '--value', 'y']);
+ }
+@@ -458,6 +460,190 @@
+   assert(/runUuid|chain break|execution identity/.test(r.stderr), `refusal does not name the identity doctrine: ${r.stderr.slice(0, 200)}`);
+ });
+ 
++
++// ---------- ARMAN witness-input hardening controls ----------
++
++control('FM-C27', 'journal refuses operator-supplied lifecycle timestamps — machine-time capture mandatory (ARMAN FM-V4 closure)', () => {
++  const f = path.join(scratch, 'c27.json');
++  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
++  const r = run(JOURNAL, ['mark', '--file', f, '--key', 'migrationStartedAt', '--value', new Date().toISOString()]);
++  assert(r.status !== 0, 'operator-supplied lifecycle timestamp accepted — self-certification channel open');
++  assert(/machine-captured|self-certifying/.test(r.stderr + r.stdout), `refusal does not name the machine-capture doctrine: ${r.stderr.slice(0, 160)}`);
++});
++
++control('FM-C28', 'journal refuses operator-entered serverAppEnv — witness-only input boundary', () => {
++  const f = path.join(scratch, 'c28.json');
++  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
++  const r = run(JOURNAL, ['fact', '--file', f, '--key', 'serverAppEnv', '--value', 'staging']);
++  assert(r.status !== 0, 'operator-entered serverAppEnv accepted at journal input');
++  assert(/certification-shaping/.test(r.stderr + r.stdout), 'refusal does not name the certification-key doctrine');
++});
++
++control('FM-C29', 'producer refuses checkout witness with wrong machine kind — kind must prove computation', () => {
++  const f = path.join(scratch, 'c29.json');
++  buildWitnessedJournal(f, PIN_A);
++  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
++  for (const entry of j.entries) {
++    if (entry.key === 'checkoutCleanAtStart') entry.witness.kind = 'forged-kind';
++  }
++  rehashChain(j);
++  fs.writeFileSync(f, JSON.stringify(j));
++  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c29-out')));
++  assert(r.status !== 0, 'wrong-kind checkout witness accepted');
++  assert(/witness kind|required computation/.test(r.stderr), `refusal does not name the witness-kind doctrine: ${r.stderr.slice(0, 200)}`);
++});
++
++control('FM-C30', 'producer refuses scan scalar with wrong machine kind — scan provenance must be harness-scan', () => {
++  const f = path.join(scratch, 'c30.json');
++  buildWitnessedJournal(f, PIN_A);
++  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
++  for (const entry of j.entries) {
++    if (entry.key === 'scans.result') entry.witness.kind = 'operator-script';
++  }
++  rehashChain(j);
++  fs.writeFileSync(f, JSON.stringify(j));
++  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c30-out')));
++  assert(r.status !== 0, 'wrong-kind scan witness accepted');
++  assert(/witness kind|harness-scan/.test(r.stderr), `refusal does not name the scan provenance doctrine: ${r.stderr.slice(0, 200)}`);
++});
++
++control('FM-C31', 'server-env extraction positive control — exactly one contract badge extracts', () => {
++  assert(extractServerRenderedEnvironment(['Truck Provider OS', ' staging ', 'synthetic data']) === 'staging', 'valid staging badge did not extract');
++  assert(extractServerRenderedEnvironment(['production']) === 'production', 'valid production badge did not extract');
++});
++
++control('FM-C32', 'server-env extraction refuses absent or ambiguous badges fail-closed', () => {
++  for (const spans of [[], ['no environment here'], ['staging', 'production'], ['development', 'test']]) {
++    let refused = false;
++    try { extractServerRenderedEnvironment(spans); } catch (e) { refused = /absent or ambiguous/.test(e.message); }
++    assert(refused, `bad span set did not refuse fail-closed: ${JSON.stringify(spans)}`);
++  }
++});
++
++
++control('FM-C33', 'git evidence environment is sanitized — operator GIT_CONFIG cannot hide untracked residue', () => {
++  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'fm-git-evidence-'));
++  try {
++    let r = spawnSync('git', ['init'], { cwd: repo, encoding: 'utf8', timeout: 30000 });
++    assert(r.status === 0, `git init failed: ${r.stderr}`);
++    fs.writeFileSync(path.join(repo, 'tracked.txt'), 'tracked\n');
++    r = spawnSync('git', ['-C', repo, 'add', 'tracked.txt'], { encoding: 'utf8', timeout: 30000 });
++    assert(r.status === 0, `git add failed: ${r.stderr}`);
++    r = spawnSync('git', ['-c', 'user.name=FM Controls', '-c', 'user.email=fm-controls@example.invalid', '-C', repo, 'commit', '-m', 'init'], { encoding: 'utf8', timeout: 30000 });
++    assert(r.status === 0, `git commit failed: ${r.stderr}`);
++    const probeName = '000-fm-c33-untracked-probe';
++    fs.writeFileSync(path.join(repo, probeName), 'untracked residue\n');
++    const saved = {
++      GIT_CONFIG_COUNT: process.env.GIT_CONFIG_COUNT,
++      GIT_CONFIG_KEY_0: process.env.GIT_CONFIG_KEY_0,
++      GIT_CONFIG_VALUE_0: process.env.GIT_CONFIG_VALUE_0
++    };
++    try {
++      process.env.GIT_CONFIG_COUNT = '1';
++      process.env.GIT_CONFIG_KEY_0 = 'status.showUntrackedFiles';
++      process.env.GIT_CONFIG_VALUE_0 = 'no';
++      const gr = runGitEvidence(repo, ['status', '--porcelain=v1', '--untracked-files=all', '--ignore-submodules=none']);
++      assert(gr.status === 0, `sanitized git status failed: ${gr.stderr}`);
++      assert((gr.stdout || '').includes(probeName), `operator git config hid untracked residue: ${gr.stdout}`);
++    } finally {
++      for (const [key, value] of Object.entries(saved)) {
++        if (value === undefined) delete process.env[key]; else process.env[key] = value;
++      }
++    }
++  } finally {
++    fs.rmSync(repo, { recursive: true, force: true });
++  }
++});
++
++control('FM-C34', 'checkout-clean witness sees untracked residue despite hostile git environment', () => {
++  const repoRoot = path.resolve(HARNESS, '../../../..');
++  const probeName = '000-fm-c34-untracked-probe';
++  const probePath = path.join(repoRoot, probeName);
++  const f = path.join(scratch, 'c34.json');
++  fs.writeFileSync(probePath, 'certification residue probe\n');
++  try {
++    run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
++    const env = {
++      ...process.env,
++      GIT_CONFIG_COUNT: '1',
++      GIT_CONFIG_KEY_0: 'status.showUntrackedFiles',
++      GIT_CONFIG_VALUE_0: 'no'
++    };
++    const r = run(JOURNAL, ['witness', '--file', f, '--kind', 'checkout-clean'], { env });
++    assert(r.status === 0, `checkout witness failed to execute: ${r.stderr.slice(0, 200)}`);
++    const j = JSON.parse(fs.readFileSync(f, 'utf8'));
++    const entry = j.entries.find((e) => e.key === 'checkoutCleanAtStart');
++    assert(entry, 'checkout witness entry missing');
++    assert(entry.value === false, `untracked residue hidden from checkout witness: ${JSON.stringify(entry.witness && entry.witness.observed)}`);
++    const dirtyFiles = entry.witness?.observed?.dirtyFiles || [];
++    assert(dirtyFiles.some((line) => line.includes(probeName)), `witness is false but does not name the probe residue — control may be vacuous: ${dirtyFiles.join(' | ')}`);
++  } finally {
++    fs.rmSync(probePath, { force: true });
++  }
++});
++
++
++control('FM-C35', 'git evidence pins core.excludesFile — repo-local configured excludes cannot hide residue', () => {
++  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'fm-git-excludes-config-'));
++  try {
++    let r = spawnSync('git', ['init'], { cwd: repo, encoding: 'utf8', timeout: 30000 });
++    assert(r.status === 0, `git init failed: ${r.stderr}`);
++    fs.writeFileSync(path.join(repo, 'tracked.txt'), 'tracked\n');
++    r = spawnSync('git', ['-C', repo, 'add', 'tracked.txt'], { encoding: 'utf8', timeout: 30000 });
++    assert(r.status === 0, `git add failed: ${r.stderr}`);
++    r = spawnSync('git', ['-c', 'user.name=FM Controls', '-c', 'user.email=fm-controls@example.invalid', '-C', repo, 'commit', '-m', 'init'], { encoding: 'utf8', timeout: 30000 });
++    assert(r.status === 0, `git commit failed: ${r.stderr}`);
++    const probeName = '000-fm-c35-config-excluded-probe';
++    fs.writeFileSync(path.join(repo, probeName), 'residue hidden through configured excludes\n');
++    const excludesPath = path.join(scratch, 'fm-c35-excludes').split(String.fromCharCode(92)).join('/');
++    fs.writeFileSync(excludesPath, `${probeName}\n`);
++    r = spawnSync('git', ['-C', repo, 'config', 'core.excludesFile', excludesPath], { encoding: 'utf8', timeout: 30000 });
++    assert(r.status === 0, `git config core.excludesFile failed: ${r.stderr}`);
++    const raw = spawnSync('git', ['-C', repo, 'status', '--porcelain=v1', '--untracked-files=all', '--ignore-submodules=none'], { encoding: 'utf8', timeout: 30000 });
++    assert(raw.status === 0, `raw git status failed: ${raw.stderr}`);
++    assert(!(raw.stdout || '').includes(probeName), `non-vacuity failure: configured exclude did not hide the probe from raw git status: ${raw.stdout}`);
++    const hardened = runGitEvidence(repo, ['status', '--porcelain=v1', '--untracked-files=all', '--ignore-submodules=none']);
++    assert(hardened.status === 0, `hardened git status failed: ${hardened.stderr}`);
++    assert((hardened.stdout || '').includes(probeName), `configured core.excludesFile hid residue despite evidence pin: ${hardened.stdout}`);
++  } finally {
++    fs.rmSync(repo, { recursive: true, force: true });
++  }
++});
++
++control('FM-C36', 'checkout-clean witness treats active .git/info/exclude directives as dirty evidence', () => {
++  const repoRoot = path.resolve(HARNESS, '../../../..');
++  const probeName = '000-fm-c36-info-exclude-probe';
++  const probePath = path.join(repoRoot, probeName);
++  const gitDirRaw = spawnSync('git', ['-C', repoRoot, 'rev-parse', '--git-dir'], { encoding: 'utf8', timeout: 30000 });
++  assert(gitDirRaw.status === 0, `git rev-parse --git-dir failed: ${gitDirRaw.stderr}`);
++  const gitDirText = (gitDirRaw.stdout || '').trim();
++  const gitDir = path.isAbsolute(gitDirText) ? gitDirText : path.resolve(repoRoot, gitDirText);
++  const excludePath = path.join(gitDir, 'info', 'exclude');
++  const priorExclude = fs.existsSync(excludePath) ? fs.readFileSync(excludePath) : null;
++  const f = path.join(scratch, 'c36.json');
++  fs.writeFileSync(probePath, 'certification residue hidden through info exclude\n');
++  try {
++    fs.writeFileSync(excludePath, Buffer.concat([priorExclude || Buffer.alloc(0), Buffer.from(`\n${probeName}\n`)]));
++    const raw = spawnSync('git', ['-C', repoRoot, 'status', '--porcelain=v1', '--untracked-files=all', '--ignore-submodules=none'], { encoding: 'utf8', timeout: 30000 });
++    assert(raw.status === 0, `raw git status failed: ${raw.stderr}`);
++    assert(!(raw.stdout || '').split('\n').some((line) => line.includes(probeName)), `non-vacuity failure: .git/info/exclude did not hide the probe from raw git status: ${raw.stdout}`);
++    const direct = mutableExcludeDirtyEvidence(repoRoot);
++    assert(direct.dirtyEvidence.some((line) => line.includes(probeName)), `mutable exclude inspection did not surface the active directive: ${JSON.stringify(direct)}`);
++    run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
++    const r = run(JOURNAL, ['witness', '--file', f, '--kind', 'checkout-clean']);
++    assert(r.status === 0, `checkout witness failed to execute: ${r.stderr.slice(0, 200)}`);
++    const j = JSON.parse(fs.readFileSync(f, 'utf8'));
++    const entry = j.entries.find((e) => e.key === 'checkoutCleanAtStart');
++    assert(entry, 'checkout witness entry missing');
++    assert(entry.value === false, 'active mutable exclude did not make the checkout witness false');
++    const dirtyFiles = entry.witness?.observed?.dirtyFiles || [];
++    assert(dirtyFiles.some((line) => line.includes('MUTABLE-EXCLUDE') && line.includes(probeName)), `witness does not name the mutable exclude directive — control may be vacuous: ${dirtyFiles.join(' | ')}`);
++  } finally {
++    if (priorExclude === null) fs.rmSync(excludePath, { force: true }); else fs.writeFileSync(excludePath, priorExclude);
++    fs.rmSync(probePath, { force: true });
++  }
++});
++
+ // ---------- summary ----------
+ const passed = results.filter((r) => r.pass).length;
+ console.log(`\n${passed}/${results.length} controls pass`);
+diff -ruN a/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs b/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs
+--- a/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs	2026-12-17 20:48:39.921476700 -0800
++++ b/lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs	2026-12-17 21:28:02.154773400 -0800
+@@ -28,6 +28,7 @@
+ import path from 'node:path';
+ import crypto from 'node:crypto';
+ import { execFileSync, spawnSync } from 'node:child_process';
++import { mutableExcludeDirtyEvidence, runGitEvidence } from './git-evidence.mjs';
+ 
+ const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../..');
+ 
+@@ -207,12 +208,13 @@
+ // operator annotations. the freshness chain (absent-at-init + present-after-
+ // provisioning) is what derives freshDisposable/created_for_this_run — it is
+ // never self-entered.
+-function requireMachineWitness(key) {
++function requireMachineWitness(key, expectedKind) {
+   if (!(key in journal)) refuse(`journal missing '${key}' — certification fact must be machine-witnessed during execution (freeze-journal witness command)`);
+   if (journalWitness[key].type !== 'machine') refuse(`journal '${key}' is an operator annotation — certification facts require machine witnesses`);
++  if (expectedKind && journalWitness[key].kind !== expectedKind) refuse(`journal '${key}' witness kind '${journalWitness[key].kind}' is not '${expectedKind}' — machine type alone does not prove the required computation ran`);
+   return journal[key];
+ }
+-const checkoutCleanWitnessed = requireMachineWitness('checkoutCleanAtStart');
++const checkoutCleanWitnessed = requireMachineWitness('checkoutCleanAtStart', 'checkout-clean');
+ // FM-V3: the checkout-clean witness must bind the pin it observed — a clean
+ // witness recorded on a different commit never certifies this run's start state.
+ const checkoutWitnessObserved = journalWitness.checkoutCleanAtStart.observed || {};
+@@ -224,9 +226,9 @@
+ if (checkoutWitnessObserved.headSha !== args.pin) {
+   refuse(`checkout-clean witness observed headSha ${checkoutWitnessObserved.headSha} — not the freeze pin ${args.pin}: the witness belongs to a different commit and never certifies this run`);
+ }
+-const dbAbsentAtInit = requireMachineWitness('dbAbsentAtInit');
+-const dbPresentAfterProvisioning = requireMachineWitness('dbPresentAfterProvisioning');
+-const serverAppEnv = requireMachineWitness('serverAppEnv');
++const dbAbsentAtInit = requireMachineWitness('dbAbsentAtInit', 'db-absent');
++const dbPresentAfterProvisioning = requireMachineWitness('dbPresentAfterProvisioning', 'db-present');
++const serverAppEnv = requireMachineWitness('serverAppEnv', 'server-app-env');
+ const freshnessChainHolds = dbAbsentAtInit === true && dbPresentAfterProvisioning === true;
+ const derivedFreshDisposable = freshnessChainHolds;
+ const derivedPriorLifecycle = freshnessChainHolds ? 'created_for_this_run' : 'not_created_for_this_run';
+@@ -386,7 +388,10 @@
+ 
+ // ---------- harness provenance ----------
+ const git = (gitArgs) => {
+-  const r = spawnSync('git', ['-C', REPO, ...gitArgs], { encoding: 'utf8', timeout: 30000 });
++  // ARMAN WIT-G5: provenance git commands use the same sanitized evidence
++  // environment as the checkout witness; inherited operator git configuration
++  // is non-evidence and never changes certification semantics.
++  const r = runGitEvidence(REPO, gitArgs);
+   if (r.status !== 0) refuse(`git ${gitArgs[0]} failed: ${(r.stderr || '').slice(0, 150)}`);
+   return (r.stdout || '').trim();
+ };
+@@ -395,7 +400,9 @@
+ const shallow = git(['rev-parse', '--is-shallow-repository']) === 'true';
+ if (shallow) refuse('repository is shallow — freeze harness provenance requires full history');
+ const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
+-const dirtyFiles = git(['status', '--porcelain']).split('\n').filter(Boolean);
++const statusDirtyFiles = git(['status', '--porcelain=v1', '--untracked-files=all', '--ignore-submodules=none']).split('\n').filter(Boolean);
++const mutableExcludes = mutableExcludeDirtyEvidence(REPO);
++const dirtyFiles = [...statusDirtyFiles, ...mutableExcludes.dirtyEvidence];
+ const harnessDir = path.join(REPO, 'lane-evidence/atlas/uat-execution/harness');
+ const harnessFiles = {};
+ for (const f of fs.readdirSync(harnessDir).filter((x) => x.endsWith('.mjs') || x.endsWith('.sh')).sort()) {
+@@ -410,6 +417,9 @@
+     if (!(journalWitness[key] && journalWitness[key].type === 'machine')) {
+       refuse(`journal '${key}' is missing or not machine-witnessed — scan gates are certification facts, never operator-entered (FM-V1)`);
+     }
++    if (journalWitness[key].kind !== 'harness-scan') {
++      refuse(`journal '${key}' witness kind '${journalWitness[key].kind}' is not 'harness-scan' — scan scalar provenance mismatch`);
++    }
+   }
+   // corroborate the artifact ref against real bytes when the artifact is
+   // reachable — scan artifacts captured during the run are retained as evidence;
+diff -ruN a/lane-evidence/atlas/uat-execution/harness/witness-server-app-env-ui.mjs b/lane-evidence/atlas/uat-execution/harness/witness-server-app-env-ui.mjs
+--- a/lane-evidence/atlas/uat-execution/harness/witness-server-app-env-ui.mjs	1969-12-31 16:00:00.000000000 -0800
++++ b/lane-evidence/atlas/uat-execution/harness/witness-server-app-env-ui.mjs	2026-12-17 20:52:56.617511900 -0800
+@@ -0,0 +1,63 @@
++// witness-server-app-env-ui.mjs — server-process APP_ENV witness helper.
++// Authenticates to the running UAT request server and extracts the exact
++// server-rendered AppShell environment badge. The badge value is rendered by
++// app/(authenticated)/layout.tsx from the server process's process.env.APP_ENV,
++// so successful extraction is behavioral evidence about the server process —
++// unlike the former witness, which merely captured the operator shell env.
++//
++// Emits one JSON line on stdout (artifact type server-app-env-ui-witness/1).
++// Any login, readiness, uniqueness, or extraction failure exits nonzero.
++
++// playwright/harness2 are dynamically imported inside main() so the extraction
++// contract can be positive-controlled without launching or even installing a browser.
++
++const VALID_ENVIRONMENTS = new Set(['development', 'test', 'staging', 'production']);
++
++export function extractServerRenderedEnvironment(spanTexts) {
++  const exact = spanTexts
++    .map((text) => String(text || '').trim().toLowerCase())
++    .filter((text) => VALID_ENVIRONMENTS.has(text));
++  const unique = [...new Set(exact)];
++  if (unique.length !== 1) {
++    throw new Error(`server-rendered environment badge absent or ambiguous (exact environment spans: ${JSON.stringify(unique)})`);
++  }
++  return unique[0];
++}
++
++async function main() {
++  const [{ chromium }, { ownerContext, cfg }] = await Promise.all([import('playwright'), import('./harness2.mjs')]);
++  const c = cfg();
++  const browser = await chromium.launch({ headless: true });
++  try {
++    const { ctx, firstPage } = await ownerContext(browser, false);
++    const page = firstPage && !firstPage.isClosed() ? firstPage : await ctx.newPage();
++    if (!page.url().startsWith(c.baseUrl) || page.url().includes('/login')) {
++      await page.goto(`${c.baseUrl}/dashboard`, { waitUntil: 'domcontentloaded', timeout: 120000 });
++    } else {
++      await page.reload({ waitUntil: 'domcontentloaded', timeout: 120000 });
++    }
++    await page.waitForTimeout(1000);
++    const spanTexts = await page.$$eval('span', (spans) => spans.map((span) => span.textContent || ''));
++    const serverRenderedEnvironment = extractServerRenderedEnvironment(spanTexts);
++    const artifact = {
++      artifactType: 'server-app-env-ui-witness/1',
++      observedAt: new Date().toISOString(),
++      mechanism: 'authenticated AppShell server-rendered environment badge extraction',
++      baseUrl: c.baseUrl,
++      pageUrl: page.url(),
++      serverRenderedEnvironment,
++      exactEnvironmentSpanCount: spanTexts.map((text) => String(text || '').trim().toLowerCase()).filter((text) => VALID_ENVIRONMENTS.has(text)).length,
++      syntheticDevelopmentEvidenceOnly: true
++    };
++    console.log(JSON.stringify(artifact));
++  } finally {
++    await browser.close().catch(() => {});
++  }
++}
++
++if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/'))) {
++  main().catch((error) => {
++    console.error(`server-app-env UI witness fails closed: ${error && error.message ? error.message : String(error)}`);
++    process.exit(1);
++  });
++}

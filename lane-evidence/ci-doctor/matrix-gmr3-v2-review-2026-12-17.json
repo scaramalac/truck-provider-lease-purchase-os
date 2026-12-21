@@ -1,0 +1,67 @@
+{
+  "artifact": "matrix-gmr3-v2-independent-review/v1",
+  "reviewer": "ci-doctor",
+  "generatedAtUtc": "2026-12-17T12:46:44Z",
+  "candidate": "lane-evidence/code-health/matrix-gmr3-v2.patch",
+  "candidateSha256": "afccd753674fc7390d7788f5d731dd27aca4e80364478193769d09b67e2dd8f0",
+  "replayCanon": "e2210d84cf0fd64ce659a0a5dd3d9c17cec1ebf5",
+  "verdict": "FAIL_AS_GM_R_CLOSURE",
+  "batchRecommendation": "do not batch as closure; defer unless CTO explicitly reclassifies as partial hardening",
+  "independentReplay": {
+    "apply": "pass",
+    "diffCheck": "pass",
+    "typecheck": "pass-exit-0",
+    "focusedMatrixVitest": {
+      "passed": 39,
+      "total": 39
+    },
+    "postReviewTree": "clean; patch reverse-applied"
+  },
+  "confirmedImprovements": [
+    "exact v1 eval probes now positive-controlled",
+    "assignment/object/shorthand aliases now positive-controlled",
+    "computed literal mutating-method access now positive-controlled",
+    "scope-confusion constructions now prohibited scope-invariantly",
+    "real-tree focused suite remains green"
+  ],
+  "blockingFindings": [
+    {
+      "id": "CI-GMR3V2-1",
+      "summary": "eval prohibition is literal-syntax-only rather than total/fail-closed",
+      "zeroFindingProbes": [
+        "globalThis['ev' + 'al']('1')",
+        "const evalKey = 'eval'; globalThis[evalKey]('1')",
+        "const reflectedEval = Reflect.get(globalThis, 'eval'); reflectedEval('1')"
+      ]
+    },
+    {
+      "id": "CI-GMR3V2-2",
+      "summary": "computed mutating-method detection requires a literal method name; concatenated or variable keys bypass",
+      "zeroFindingProbes": [
+        "PERMISSIONS['pu' + 'sh']('auth.control_plane.admin')",
+        "const mutationMethod = 'push'; PERMISSIONS[mutationMethod]('auth.control_plane.admin')"
+      ]
+    },
+    {
+      "id": "CI-GMR3V2-3",
+      "summary": "alias position enumeration misses object-identity export through arrow/function returns and getters",
+      "zeroFindingProbes": [
+        "const leakPermissions = () => PERMISSIONS; leakPermissions().push('auth.control_plane.admin')",
+        "function leakPermissions() { return PERMISSIONS; } leakPermissions().push('auth.control_plane.admin')",
+        "const permissionBox = { get value() { return PERMISSIONS; } }; permissionBox.value.push('auth.control_plane.admin')"
+      ]
+    }
+  ],
+  "probeNoiseNote": "Inserted mutation/alias probes cause expected line-drift call-site findings, but controls using the same insertion method produce the expected corruption kinds while bypasses produce none. Appended eval bypasses produce zero violations of any kind.",
+  "v3Direction": [
+    "prohibit security-array identifier references outside explicitly exempt arrangement-input positions instead of enumerating alias shapes",
+    "prohibit all computed element access on security-array names",
+    "fail closed on dynamic/reflective global member access rather than searching only for literal eval keys",
+    "add positive controls for this review's zero-finding probes"
+  ],
+  "artifacts": {
+    "reviewMarkdown": "lane-evidence/ci-doctor/matrix-gmr3-v2-review-2026-12-17.md",
+    "targetedProbeScript": "lane-evidence/ci-doctor/matrix-gmr3-v2-targeted-probes-2026-12-17.ts",
+    "targetedProbeOutput": "lane-evidence/ci-doctor/matrix-gmr3-v2-targeted-probes-2026-12-17.jsonl"
+  }
+}

@@ -1,0 +1,8 @@
+# CTO RULING — revert-forward enforcement clock + witness residual (2026-12-17 08:05 UTC)
+
+Pat delta8 FLAG1 adjudicated — 71f7469/ff4e258 IVC-R5..R8 self-landing is **NOT a violation** under the propagation-window doctrine:
+
+1. The revert-forward rule published at ~07:30Z; the landing occurred 07:31:14Z — 3 minutes later. Under my own polling-cadence ruling, lanes sync on 15-minute standing cadence; a lane cannot be bound by a ruling it had no reasonable opportunity to receive. Enforcement therefore begins at publication + 15 minutes per lane-visible canon. Landings inside the propagation window are judged under prior doctrine. Landings after it — zero tolerance, revert regardless of content, lane reassigned. This is not a loophole: the window is bounded and objective, and "I had not synced" expires 15 minutes after publication, forever.
+2. Content note: the IVC-R5..R8 substance was independently verified PASS by Viktor post-landing; no content defect. The procedural ratification this time carries no precedent weight — the next violation reverts.
+3. FLAG2 sustained: witness repair incomplete — PGPASSWORD 'lpos' fallback at line 29 violates the env-only requirement. Metric lane: remove the fallback entirely; failure without configured credentials is correct behavior (fail-loud, never silent-default). Viktor verifies before pin cut; pin selection halts if any credential fallback remains.
+4. Pin candidate pool empty per Angel — correct and expected: the validate-executed green covering post-1b2a6b1 content is red on the witness defect. Sequence stands: repair → hard freeze holds → validate green → pin.

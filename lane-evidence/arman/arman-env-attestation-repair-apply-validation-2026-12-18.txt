@@ -1,0 +1,40 @@
+target-tip=1b71c3396a32da3379afae182555a8b6ca21a7dd
+validation-dir=/c/Users/scara/lane-work/envpatch-validate-final.1upDU0
+checkout-sha=1b71c3396a32da3379afae182555a8b6ca21a7dd
+patch-sha256=cdb1adae76022275824a23400f7b3b5c8244fc6b6811d8715ff9186d084b008a
+apply-check=PASS
+apply=PASS
+emitter-syntax=PASS
+controls-syntax=PASS
+PASS parseArgs captures required values
+PASS parseArgs rejects positional input
+PASS loopback base URL accepts 127.0.0.1 with port
+PASS loopback base URL refuses external host
+PASS windows next-start command shape accepted
+PASS wrong port rejected
+PASS missing explicit loopback host rejected
+PASS non-next command rejected
+PASS pinned repository path accepted when matching
+PASS wrong pinned repository path rejected
+PASS lowercase -h is not accepted as hostname evidence
+PASS valid negative probe output accepted non-vacuously
+PASS negative probe output missing empty variant refused
+PASS negative probe readiness refused
+PASS negative probe leaked secret refused
+PASS valid request-server attestation accepted
+PASS request attestation wrong readiness refused
+PASS request attestation controlled presence true refused
+PASS request attestation dotenv controlled presence refused
+PASS request attestation source hash mismatch refused
+PASS loopback listener row matching accepts exact pid/port/address
+PASS loopback listener row matching rejects wrong pid
+PASS loopback listener row matching rejects wrong port
+PASS wildcard listener is not loopback identity evidence
+PASS request attestation null proc presence requires explicit alternate proof path
+PASS request attestation proc controlled presence true refused
+PASS forged minimal request attestation refused
+PASS preexisting output refused before evidence collection and left byte-identical
+environment-attestation positive controls: 28 passed, 0 failed
+controls-rc=0
+emitter-sha256=b4dfef040f9a6190eac3c9090eb8f54a3fad04a38855d8ea1498656cced097cb
+controls-sha256=cc5de8dcee47c962cf2f6675dc295701d922378e29252e2529ad33e4ad839448

@@ -1,0 +1,50 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/ci-doctor
+
+ ❯ tests/unit/gate-c-parameter-matrix.test.ts (26 tests | 1 failed | 25 skipped) 4457ms
+   ❯ Gate-C arrangement parameter matrix (26)
+     × holds with zero violations against the current repository tree 4426ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/gate-c-parameter-matrix.test.ts > Gate-C arrangement parameter matrix > holds with zero violations against the current repository tree
+AssertionError: expected [ { …(5) }, { …(5) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "detail": "normalized helper body sha256 bceda6369658da40b148cdbe5474800ce79c44d3aeced75f0596a8d0e0c36309 does not match pinned 1db836d14d602cf74d4cdaa1ec8b4fac9bf4487579014bfea1d0838124afdeff; semantic drift in a registered arrangement helper requires renewed adjudication",
++     "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
++     "helperId": "settlement-floor-lifecycle-actions.createContractFreightFixture",
++     "kind": "helper_body_drift",
++     "line": null,
++   },
++   {
++     "detail": "email domain 'example.invalid' appears in helper body but is not in the approved matrix set; arrangement identities must remain reserved synthetic domains",
++     "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
++     "helperId": "settlement-floor-lifecycle-actions.createContractFreightFixture",
++     "kind": "unapproved_email_domain",
++     "line": null,
++   },
++ ]
+
+ ❯ tests/unit/gate-c-parameter-matrix.test.ts:29:24
+     27|   it('holds with zero violations against the current repository tree',…
+     28|     const violations = evaluateParameterMatrix(process.cwd(), gateCArr…
+     29|     expect(violations).toEqual([]);
+       |                        ^
+     30|   });
+     31|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 25 skipped (26)
+   Start at  10:37:00
+   Duration  14.42s (tests 65%, import 26%, transform 8%, worker 1%)
+
+VITEST_MATRIX_EXIT=1

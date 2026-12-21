@@ -1,0 +1,141 @@
+{
+  "artifact": "gate-c-hash-only-independent-replay/v1",
+  "generatedAtUtc": "2026-12-17T13:36:00Z",
+  "reviewerLane": "qa-engineer",
+  "claim": {
+    "assignment": "gatec-hash-only-independent-replay",
+    "heartbeatCommit": "66c286fd",
+    "claimedAtUtc": "2026-12-17T12:46:33Z",
+    "claimRule": "published before execution per reviewer-claim canon; second non-implementer replay other than code-health"
+  },
+  "candidate": {
+    "patch": "lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch",
+    "canonicalSha256": "2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c",
+    "canonicalBytes": 22155,
+    "validationBaseCommit": "66c286fd4e56ee3b7c0acce41d389f64daefcb1b",
+    "baseIsMergeBaseWithCurrentOriginAtReviewCloseout": true,
+    "patchSurfaceDriftSinceBase": "none in scripts/gate-c-evidence-registry.ts, scripts/gate-c-evidence-scan.ts, scripts/gate-c-positive-controls.ts, scripts/generate-gate-c-scan-artifact.ts, or tests/unit/nonproduction-fixture-db.test.ts",
+    "exactnessControl": "git show canonical blob bytes hashed exactly to candidate sha256; reverse-apply check against the applied working diff passed; applied git diff hash was b9c430b1d142f1e3f0eb640f8758c80382e5c54000970286e574d3f1357f2aeb because registry context had shifted since patch authoring, while the verified patch bytes reverse-check exactly"
+  },
+  "verdict": {
+    "status": "PASS-independent-mechanical-and-semantic-replay",
+    "scope": "patch-level independent prelanding review only; final landing still requires CTO/Noe authoritative batch assembly and dual PASS review of the exact composed tree",
+    "blockingFindings": []
+  },
+  "validation": {
+    "canonicalPatchSha256Verification": "pass",
+    "reverseApplyCheckAfterApplication": "pass",
+    "diffCheck": "pass",
+    "typecheck": {
+      "status": "pass-exit-0",
+      "outputSha256": "facc8715c324be6b844c7ce6f212b9a9a094b6e16ba947faf8356f192f01471e"
+    },
+    "focusedEslint": {
+      "status": "pass-exit-0",
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focusedPositiveControls": {
+      "command": "npx vitest run tests/unit/nonproduction-fixture-db.test.ts -t 'positive-controls detect scanner evasion forms' --reporter=verbose",
+      "status": "pass-exit-0",
+      "testsPassed": 1,
+      "testsSkipped": 16,
+      "outputSha256": "e63e9712a91ce433d8776b0b184fe90bbbef7a94bcfa2e4cecccb4f45ebc4e44"
+    },
+    "fullNonproductionFixtureFileReplay": {
+      "status": "environmental-incomplete-not-a-candidate-defect",
+      "testsPassed": 16,
+      "testsFailed": 1,
+      "failure": "local synthetic database lease_purchase_os_qa3 absent; substitution against existing stale lease_purchase_os database reached permission denied for runtime_actor_role_policy in the DB-backed fixture execution control",
+      "candidateChangedRuntimeDbHarness": false,
+      "outputSha256DefaultEnv": "2f25d28aaf2f5cf9c9613c603bda7511fc39cafd0a6401bb77d68333bc9a69de",
+      "outputSha256ExistingSyntheticDb": "c549301b9f29d9fbdaba92ef8e4c1c550eff1ba3eb388225b9bcd10a401e7674"
+    },
+    "baselineScan": {
+      "mode": "clean-detached-immutable-implementation-worktree",
+      "artifactFileSha256": "ad5242e2345cb2aef7cc3a0658348b810cf96d79712b92af65bd9f97dac92857",
+      "artifactPayloadSha256": "7f669e4d4b576d52015f746bbd29564599421dcb0e588c5084b78639793a48d5",
+      "scannerRevisionSha256": "6b0cc00710cc243b82af384f17298cf42f38791af191eadf8cf3158da1f7c921",
+      "violations": 0,
+      "positiveControlsDetected": 59,
+      "positiveControlsMatrixStatus": "pass",
+      "rowsInArtifact": 474,
+      "exactTargetRows": 296,
+      "fixtureCallbacks": 206,
+      "queryRows": 3459,
+      "unresolvedRows": 54,
+      "byteIdenticalIndependentRuns": true
+    },
+    "candidateScan": {
+      "mode": "local-worktree",
+      "scanRootClean": false,
+      "artifactFileSha256": "bac05579a205bee873e93859db6a9809cf7e068e8e23ecc7955ae9dfa6ec9294",
+      "artifactPayloadSha256": "ae9f974d538cdd107179fa13134449cc98cc7b48c198677f4522bce13aeb448d",
+      "scannerRevisionSha256": "eab959977ecd2572055557aefd7d4dc2406641fce09132341fcac25f942358f0",
+      "violations": 0,
+      "positiveControlsDetected": 66,
+      "positiveControlsMatrixStatus": "pass",
+      "rowsInArtifact": 474,
+      "exactTargetRows": 296,
+      "fixtureCallbacks": 206,
+      "queryRows": 3459,
+      "unresolvedRows": 54,
+      "byteIdenticalIndependentRuns": true,
+      "newPositiveControlsDetected": [
+        "hash-only-line-drift-tolerance",
+        "hash-mismatch-exemption-fails",
+        "duplicate-identical-hash-cardinality",
+        "fixture-callback-line-drift-tolerance",
+        "duplicate-identical-callback-cardinality",
+        "malformed-fixture-callback-registration-rejected",
+        "conflicting-duplicate-registry-semantics"
+      ],
+      "artifactInvariantKeys": {
+        "exemption_identity_hash_file_sql_wrapper_table_operation_cardinality": true,
+        "exemption_line_drift_tolerance_hash_only": true
+      }
+    },
+    "baselineCandidateEvaluationCountsIdentical": true,
+    "candidateIntroducedViolations": 0,
+    "evidenceCommitValidation": {
+      "stagedDiffCheck": "pass",
+      "secretScan": "pass-2538-tracked-files",
+      "hostPathScan": "pass-2538-tracked-files",
+      "evidenceDependencyScan": "pass-exit-0",
+      "uatHarnessScan": "pass-19-checks",
+      "ciConcurrencyScan": "pass",
+      "evidenceArtifactSizeScan": "pre-existing-red: grandfathered docs/evidence/gate-c-final-zero-count-scan.json remains mutated sha256 b94bd79d2db25ed3bcb6fdd5ecf3aa1f0061c843ff3e7fc8f93b74fb49cf3d3c pending unconditional batch byte-restore; new evidence files are small text artifacts"
+    },
+    "independentCardinalityProbe": {
+      "script": "scratch/gate-c-hash-only-cardinality-probe.ts (scratch-only review probe, not committed)",
+      "outputSha256": "226c14fd8e33edcfc215ee7532867c121a2e1c7496cc0474cd33ff1513b78af6",
+      "pass": true,
+      "violations": 0,
+      "queryRows": 3459,
+      "requiredQueryEntries": 351,
+      "querySemanticGroups": 312,
+      "duplicateQuerySemanticGroups": 25,
+      "entriesInDuplicateQuerySemanticGroups": 64,
+      "queryCardinalityMismatches": 0,
+      "fixtureCallbacks": 206,
+      "requiredFixtureCallbackEntries": 38,
+      "callbackSemanticGroups": 38,
+      "callbackCardinalityMismatches": 0
+    }
+  },
+  "semanticAssessment": {
+    "hashOnlyIdentity": "pass: line is audit/ordering metadata only; file+SQL/callback hash+wrapper+operation+sorted target identity drives matching",
+    "oneToOneCardinality": "pass: deterministic one-to-one consumption prevents duplicated rows/callbacks from sharing one exemption; extra candidates remain unregistered and extra entries stale",
+    "lineDriftTolerance": "pass: +100 informational-line positive controls tolerate drift without weakening SQL-hash identity",
+    "hashMismatchFailClosed": "pass: mismatched SQL hash invalidates registration and exposes row",
+    "malformedFixtureCallbackShape": "pass: validation rejects wrong-wrapper or target-bearing fixture-callback registrations rather than letting them disappear fail-open",
+    "conflictingDuplicateSemantics": "pass: same-identity duplicates with conflicting presence/classification/disposition are rejected, matching the exact security semantics called out in the FAIL review",
+    "artifactTruthfulness": "pass: generated invariants now state hash-only cardinality identity and line-drift tolerance; historical immutable artifact remains untouched and outside this patch"
+  },
+  "boundaries": [
+    "QA did not land product or validation-infrastructure changes",
+    "candidate remains batch material only",
+    "candidate scan was intentionally local-worktree mode because immutable implementation-commit scanning cannot contain an unlanded patch; it is not final closure evidence",
+    "the full DB-backed fixture-file replay remains environmentally incomplete on this host and is not counted as a pass or defect for this scanner-semantics candidate",
+    "no production authorization or final Gate-C closure claim"
+  ]
+}

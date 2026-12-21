@@ -1,0 +1,77 @@
+AUDIT-SCAN object-literal auditLog call count: 108
+AUDIT-SCAN calls containing afterHash: 78
+AUDIT-SCAN calls containing beforeHash: 2
+AUDIT-SCAN calls containing afterReference: 15
+AUDIT-SCAN calls containing beforeReference: 1
+AUDIT-SCAN calls containing approvalReference: 2
+AUDIT-SCAN calls containing requestId: 0
+AUDIT-SCAN calls containing contractInstanceId: 0
+AUDIT-SCAN consequential rows missing afterHash or approvalReference: 68
+AUDIT-SCAN lib/actions/ancillary.ts:108 action=serviceId ? 'ancillary.service_updated' : 'ancillary.service_created' entity=ancillary_service_catalog keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/ancillary.ts:160 action=ancillary.price_version_created entity=ancillary_service_price_version keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/ancillary.ts:401 action=ancillary.service_election_recorded entity=contractor_service_election keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/ancillary.ts:482 action=ancillary.contractor_service_elected entity=contractor_service_election keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/ancillary.ts:534 action=ancillary.service_election_cancelled entity=contractor_service_election keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/ancillary.ts:571 action=ancillary.charge_created_pending_authorization entity=ancillary_service_charge_event keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/ancillary.ts:600 action=ancillary.charge_authorized_synthetic entity=ancillary_service_charge_event keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/ancillary.ts:626 action=ancillary.financial_event_recorded entity=ancillary_service_financial_event keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/ancillary.ts:642 action=itemId ? 'ancillary.rental_item_updated' : 'ancillary.rental_item_created' entity=rental_equipment_item keys=organizationId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/ancillary.ts:668 action=ancillary.rental_equipment_assigned entity=rental_equipment_assignment keys=organizationId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/ancillary.ts:689 action=ancillary.rental_equipment_returned entity=rental_equipment_assignment keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/ancillary.ts:728 action=ancillary.tax_filing_recorded entity=tax_compliance_filing keys=organizationId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/ancillary.ts:755 action=ancillary.tax_filing_updated entity=tax_compliance_filing keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/ancillary.ts:782 action=orderId ? 'ancillary.maintenance_order_updated' : 'ancillary.maintenance_order_c entity=maintenance_service_order keys=organizationId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/ancillary.ts:809 action=ancillary.insurance_coverage_saved entity=contractor_service_election keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/contracts.ts:197 action=contract.draft_created entity=contract_instance keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash,afterReference
+AUDIT-SCAN lib/actions/contracts.ts:212 action=contract.transaction_input_saved entity=contract_instance keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash,afterReference
+AUDIT-SCAN lib/actions/contracts.ts:229 action=contract.transaction_package_generated entity=contract_instance keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash,afterReference
+AUDIT-SCAN lib/actions/equipment-group.ts:74 action=equipment_group.acquisition_recorded entity=equipment_acquisition_record keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/equipment-group.ts:97 action=equipment_group.delinquency_recorded entity=equipment_financing_delinquency_event keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/equipment-group.ts:122 action=equipment_group.recovery_event_recorded entity=equipment_repossession_recovery_event keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/equipment-group.ts:145 action=equipment_group.credit_loss_assessed entity=equipment_credit_loss_assessment keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/escrow.ts:155 action=escrow.treasury_rate_recorded entity=treasury_rate_record keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/escrow.ts:219 action=escrow.interest_calculated entity=escrow_interest_period keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/escrow.ts:291 action=escrow.interest_paid_synthetic entity=escrow_transaction keys=organizationId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/escrow.ts:340 action=escrow.reconciled entity=reconciliation_record keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/escrow.ts:391 action=escrow.closing_started entity=escrow_account keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/escrow.ts:450 action=escrow.refund_recorded_synthetic entity=escrow_transaction keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/escrow.ts:515 action=escrow.maintenance_disbursement_recorded_synthetic entity=escrow_transaction keys=organizationId,actorUserId,actorType,contractorId,action,entityType,entityId,beforeHash,afterHash
+AUDIT-SCAN lib/actions/escrow.ts:566 action=escrow.transaction_reversed entity=escrow_transaction keys=organizationId,actorUserId,actorType,action,entityType,entityId,beforeHash,afterHash
+AUDIT-SCAN lib/actions/legal-documents.ts:29 action=`legal.${approvalType}_${status}` entity=legal_document_version keys=organizationId,actorUserId,actorType,action,entityType,entityId,approvalReference,afterReference
+AUDIT-SCAN lib/actions/legal-workflow.ts:49 action=legal.workflow_recalculated entity=legal_workflow_instance keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/legal-workflow.ts:82 action=legal.electronic_consent_granted entity=electronic_consent_record keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/legal-workflow.ts:148 action=legal.synthetic_signature_package_created entity=signature_envelope keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/legal-workflow.ts:270 action=legal.synthetic_signing_declined entity=embedded_signing_session keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/legal-workflow.ts:284 action=legal.synthetic_signature_package_cancelled entity=signature_envelope keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/legal-workflow.ts:325 action=legal.manual_execution_submitted entity=manual_execution_record keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/legal-workflow.ts:339 action=legal.manual_execution_verified entity=manual_execution_record keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/lifecycle.ts:74 action=contractor.application_submitted entity=contractor_application keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/lifecycle.ts:125 action=`contractor.application_${parsed.decision}` entity=contractor_application keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/lifecycle.ts:154 action=contractor.compliance_record_created entity=contractor_compliance_record keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/lifecycle.ts:176 action=contractor.synthetic_activation entity=contractor keys=organizationId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/lifecycle.ts:227 action=`contractor.${parsed.transition}` entity=contractor keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/lifecycle.ts:265 action=equipment.assignment_ended entity=equipment_assignment keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/lifecycle.ts:312 action=purchase.schedule_created entity=purchase_schedule keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/lifecycle.ts:361 action=purchase.payment_conflict_rejected entity=purchase_payment_event keys=organizationId,actorUserId,actorType,action,entityType,afterHash
+AUDIT-SCAN lib/actions/master-data.ts:29 action=contractor.created entity=contractor keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/master-data.ts:64 action=equipment.created entity=equipment_unit keys=organizationId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/master-data.ts:95 action=equipment.assigned entity=equipment_assignment keys=organizationId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/performance-operations.ts:72 action=performance.equipment_incident_adjudicated entity=performance_equipment_incident keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/settlements.ts:59 action=settlement.freight_transaction_created entity=freight_transaction keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/settlements.ts:373 action=settlement.draft_created entity=settlement_statement keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/settlements.ts:429 action=settlement.approved entity=settlement_statement keys=organizationId,actorUserId,actorType,action,entityType,entityId
+AUDIT-SCAN lib/actions/settlements.ts:449 action=settlement.reconciliation_exception_approved entity=reconciliation_record keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/settlements.ts:470 action=settlement.reconciliation_open_triaged entity=reconciliation_record keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/settlements.ts:1042 action=settlement.reversed_corrected entity=settlement_statement keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/settlements.ts:1138 action=settlement.voided entity=settlement_statement keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/settlements.ts:1198 action=settlement.floor_deferral_dispute_transition entity=settlement_floor_deferral keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/settlements.ts:1499 action=settlement.posted entity=settlement_statement keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/actions/supplemental.ts:72 action=supplemental_insurance.cancelled_modeling_only entity=supplemental_insurance_enrollment keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/documents/upload.ts:97 action=exact ? 'document.upload_duplicate_retry' : 'document.upload_idempotency_conflic entity=document_object keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/documents/upload.ts:138 action=input.malwareScanStatus === 'clean' ? 'document.uploaded' : 'document.uploaded_q entity=document_object keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash,afterReference
+AUDIT-SCAN lib/lifecycle/purchase-credit.ts:108 action=input.resolutionType === 'forfeiture' ? 'purchase_credit.forfeited' : 'purchase_ entity=purchase_credit_resolution_event keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/lifecycle/purchase-credit.ts:172 action=purchase_credit.resolution_reversed entity=purchase_credit_resolution_event keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/lifecycle/purchase-payments.ts:87 action=exact ? 'purchase.payment_duplicate_retry' : 'purchase.payment_idempotency_confl entity=purchase_payment_event keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN lib/lifecycle/purchase-payments.ts:127 action=purchase.payment_recorded entity=purchase_payment_event keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN app/api/documents/[documentId]/download/route.ts:29 action=document.downloaded entity=document_object keys=organizationId,contractorId,actorUserId,actorType,action,entityType,entityId,afterHash
+AUDIT-SCAN app/api/legal-documents/package-zip/route.ts:57 action=legal.package_zip_generated entity=contract_package_assembly keys=organizationId,actorUserId,actorType,action,entityType,entityId,afterHash,afterReference

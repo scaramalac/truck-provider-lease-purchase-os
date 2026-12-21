@@ -1,0 +1,114 @@
+{
+  "artifact": "ci-validation-batch-composition-probe/v2",
+  "author": "ci-doctor",
+  "date": "2026-12-17",
+  "canonBase": "e2eee19a",
+  "authorityBoundary": "mechanical composition evidence only; does not authorize landing or replace item-level/composed-tree independent PASS reviews",
+  "artifactRestore": {
+    "file": "docs/evidence/gate-c-final-zero-count-scan.json",
+    "operation": "byte extraction from precedent commit ba2726a9; not regeneration",
+    "currentCanonicalSha256BeforeSimulation": "b94bd79d2db25ed3bcb6fdd5ecf3aa1f0061c843ff3e7fc8f93b74fb49cf3d3c",
+    "targetSha256": "dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5",
+    "result": "PASS exact target bytes extracted and later current bytes restored"
+  },
+  "patchOrder": [
+    {
+      "id": "ivc-r9-r11-repair",
+      "artifact": "lane-evidence/release-tester/ivc-r9-r11-repair-staged.patch",
+      "sha256": "8f1c06d05f5511c39e83a6a6fee503c2ef3f0ac06a40e3a284caa9b0d7833828",
+      "apply": "PASS",
+      "reverseApply": "PASS"
+    },
+    {
+      "id": "ivc-cleanup-surfacing-amendment",
+      "artifact": "lane-evidence/release-tester/ivc-cleanup-surfacing-amendment-staged.patch",
+      "sha256": "ac1a82a9e748ea8b349268db108c1d7a48a7643a31f6031267f218861ea05916",
+      "apply": "PASS",
+      "reverseApply": "PASS"
+    },
+    {
+      "id": "settlement-overlap-test-isolation",
+      "artifact": "lane-evidence/noe/settlement-overlap-test-isolation-repair-2026-12-17.patch",
+      "sha256": "f84071c570cac96075bde5274332e39295acb2c564925f226687ff41e75bd679",
+      "apply": "PASS",
+      "reverseApply": "PASS"
+    },
+    {
+      "id": "migration-eol-canonical-v2",
+      "artifact": "lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-ci-doctor-v2.patch",
+      "sha256": "2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3",
+      "apply": "PASS",
+      "reverseApply": "PASS"
+    },
+    {
+      "id": "migration-list-ci-wiring",
+      "artifact": "lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch",
+      "sha256": "610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56",
+      "apply": "PASS",
+      "reverseApply": "PASS"
+    },
+    {
+      "id": "gate-c-hash-only-matching",
+      "artifact": "lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch",
+      "sha256": "2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c",
+      "apply": "PASS",
+      "reverseApply": "PASS"
+    },
+    {
+      "id": "scan-373-text-correction",
+      "artifact": "lane-evidence/ci-doctor/scan-373-text-correction-ci-doctor-v1.patch",
+      "sha256": "e533b5cda229c661b250c10df89a42b78bc4ca41d45808b6595952b558f00ccf",
+      "apply": "PASS",
+      "reverseApply": "PASS"
+    }
+  ],
+  "validation": {
+    "gitDiffCheck": "PASS exit 0",
+    "typecheck": "PASS exit 0",
+    "validateMigrationList": "PASS exit 0",
+    "focusedVitestCommand": "npx vitest run tests/unit/migration-list-sync.test.ts tests/unit/phase12-traceability.test.ts tests/unit/nonproduction-fixture-db.test.ts tests/unit/integrated-validation-collector.test.ts tests/unit/ancillary-accounting-lifecycle.test.ts tests/unit/correction-action-permission-boundary.test.ts --maxWorkers=1",
+    "focusedVitestResult": "75 passed / 6 failed in 81 tests; exit 1",
+    "environmentFailures": [
+      "DATABASE_URL missing",
+      "AUTH_SECRET missing",
+      "MIGRATION_DATABASE_URL missing"
+    ],
+    "environmentFailureInterpretation": "local prerequisite stops, not candidate assertion failures; authorized-host DB replay remains mandatory",
+    "postProbeControlledTree": "clean after index refresh; current artifact bytes restored"
+  },
+  "excludedFromProbe": [
+    {
+      "id": "product-evidence-scanner-v20",
+      "reason": "FAILed by Pluto for capability aliasing; not batch eligible"
+    },
+    {
+      "id": "matrix-gmr3-v3",
+      "reason": "FAILed by CI Doctor for constructor-chain dynamic evaluation and forged/monkeypatched Object.freeze; not batch eligible"
+    },
+    {
+      "id": "v5-oracle-manifest-wiring",
+      "reason": "scope-cut decision still required; not part of recommended first-batch inclusion set"
+    },
+    {
+      "id": "synthetic-email-sweep",
+      "reason": "certification-blocking but no reviewed patch artifact yet"
+    },
+    {
+      "id": "rt-g24v-01-repair",
+      "reason": "repair required by CTO but no reviewed patch artifact yet"
+    }
+  ],
+  "openReviewGatesNotClosedByProbe": [
+    "settlement isolation second independent PASS",
+    "migration-list CI wiring second independent PASS",
+    "scan-373 Security/reviewer semantic adjudication",
+    "two independent PASS reviews of the composed exact tree",
+    "authorized-host DB-backed replay"
+  ],
+  "supportingArtifacts": [
+    {
+      "file": "lane-evidence/ci-doctor/ci-validation-batch-composition-v2-probe-2026-12-17.txt",
+      "sha256": "0413cfcf75de5d5e57179124901a27a5c2859729f9f733b37b3c436724f0270a"
+    }
+  ]
+}

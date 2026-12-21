@@ -1,0 +1,1997 @@
+{
+  "generatedUtc": "2026-12-17T18:43:43.560Z",
+  "gitHead": "e24fdad97cf6b15cab8729eb1594c71529ac40a1",
+  "scope": "case-insensitive substring surface scan over app/lib/db/tests/scripts/docs, excluding generated docs/evidence and lane-evidence",
+  "limitation": "surface presence only; no semantic implementation or acceptance-test claim",
+  "scannedFileCount": 777,
+  "results": {
+    "CO01": {
+      "scannedNeedles": [
+        "freight_transactions",
+        "freight transaction",
+        "transportation truth",
+        "data fabric",
+        "event-grain",
+        "integration_events",
+        "external_record_id"
+      ],
+      "matchedFileUnionCount": 39,
+      "sampleMatchedFiles": [
+        "app/(authenticated)/integrations/page.tsx",
+        "app/(authenticated)/settlements/[id]/page.tsx",
+        "app/(authenticated)/settlements/page.tsx",
+        "app/portal/settlements/[id]/page.tsx",
+        "db/migrations/0001_foundation.sql",
+        "db/migrations/0041_settlement_freight_contract_reconciliation.sql",
+        "db/migrations/0042_freight_contractor_rls.sql",
+        "db/migrations/0060_integration_infrastructure_security_hardening.sql",
+        "db/migrations/0215_ancillary_charge_ledger_links.sql",
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/INTEGRATION_SECURITY_INFRASTRUCTURE.md",
+        "docs/PHASE11_ARCHITECTURE.md"
+      ],
+      "needles": {
+        "freight_transactions": {
+          "totalFiles": 22,
+          "totalOccurrences": 73,
+          "sampleFiles": [
+            {
+              "file": "db/migrations/0041_settlement_freight_contract_reconciliation.sql",
+              "count": 10
+            },
+            {
+              "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+              "count": 9
+            },
+            {
+              "file": "lib/actions/settlements.ts",
+              "count": 8
+            },
+            {
+              "file": "tests/unit/ancillary-settlement-cycle.test.ts",
+              "count": 7
+            },
+            {
+              "file": "db/migrations/0042_freight_contractor_rls.sql",
+              "count": 5
+            },
+            {
+              "file": "lib/integrations/datatruck-import.ts",
+              "count": 5
+            },
+            {
+              "file": "scripts/simulate-lifecycle.ts",
+              "count": 5
+            },
+            {
+              "file": "scripts/performance-seed.ts",
+              "count": 3
+            }
+          ]
+        },
+        "freight transaction": {
+          "totalFiles": 8,
+          "totalOccurrences": 14,
+          "sampleFiles": [
+            {
+              "file": "app/(authenticated)/settlements/page.tsx",
+              "count": 5
+            },
+            {
+              "file": "docs/phase18-bi-saas-architecture-spec.md",
+              "count": 2
+            },
+            {
+              "file": "scripts/gate-c-evidence-registry.ts",
+              "count": 2
+            },
+            {
+              "file": "app/(authenticated)/integrations/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "docs/INTEGRATION_SECURITY_INFRASTRUCTURE.md",
+              "count": 1
+            },
+            {
+              "file": "docs/runbooks/settlement-operations.md",
+              "count": 1
+            },
+            {
+              "file": "docs/SYNTHETIC_LIFECYCLE_SIMULATION.md",
+              "count": 1
+            },
+            {
+              "file": "tests/e2e/settlement-escrow.spec.ts",
+              "count": 1
+            }
+          ]
+        },
+        "transportation truth": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "data fabric": {
+          "totalFiles": 1,
+          "totalOccurrences": 3,
+          "sampleFiles": [
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 3
+            }
+          ]
+        },
+        "event-grain": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "integration_events": {
+          "totalFiles": 1,
+          "totalOccurrences": 1,
+          "sampleFiles": [
+            {
+              "file": "docs/PHASE11_ARCHITECTURE.md",
+              "count": 1
+            }
+          ]
+        },
+        "external_record_id": {
+          "totalFiles": 27,
+          "totalOccurrences": 205,
+          "sampleFiles": [
+            {
+              "file": "lib/integrations/datatruck-import.ts",
+              "count": 69
+            },
+            {
+              "file": "tests/unit/datatruck-csv.test.ts",
+              "count": 17
+            },
+            {
+              "file": "tests/unit/tms-settlement-import-reconciliation.test.ts",
+              "count": 16
+            },
+            {
+              "file": "scripts/simulate-lifecycle.ts",
+              "count": 13
+            },
+            {
+              "file": "tests/unit/ancillary-settlement-cycle.test.ts",
+              "count": 13
+            },
+            {
+              "file": "lib/integrations/csv.ts",
+              "count": 11
+            },
+            {
+              "file": "tests/e2e/auth-shell.spec.ts",
+              "count": 11
+            },
+            {
+              "file": "scripts/performance-seed.ts",
+              "count": 9
+            }
+          ]
+        }
+      }
+    },
+    "CO02": {
+      "scannedNeedles": [
+        "true load profitability",
+        "loadedmilerpm",
+        "allmilerpm",
+        "deadhead",
+        "costpermile",
+        "contribution",
+        "linehaul",
+        "accessorial"
+      ],
+      "matchedFileUnionCount": 135,
+      "sampleMatchedFiles": [
+        "app/(authenticated)/ancillary-revenue/page.tsx",
+        "app/(authenticated)/compliance/page.tsx",
+        "app/(authenticated)/contractors/[id]/page.tsx",
+        "app/(authenticated)/dashboard/page.tsx",
+        "app/(authenticated)/equipment-financing/page.tsx",
+        "app/(authenticated)/escrow-reserves/page.tsx",
+        "app/(authenticated)/operating-kpis/page.tsx",
+        "app/(authenticated)/performance/analytics/page.tsx",
+        "app/(authenticated)/performance/operations/page.tsx",
+        "app/(authenticated)/reports/page.tsx",
+        "app/(authenticated)/settlements/[id]/page.tsx",
+        "app/(authenticated)/settlements/page.tsx"
+      ],
+      "needles": {
+        "true load profitability": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "loadedmilerpm": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "allmilerpm": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "deadhead": {
+          "totalFiles": 15,
+          "totalOccurrences": 46,
+          "sampleFiles": [
+            {
+              "file": "scripts/performance-seed.ts",
+              "count": 13
+            },
+            {
+              "file": "app/(authenticated)/performance/analytics/page.tsx",
+              "count": 7
+            },
+            {
+              "file": "lib/performance/analytics.ts",
+              "count": 6
+            },
+            {
+              "file": "db/migrations/0098_performance_intelligence_foundation.sql",
+              "count": 3
+            },
+            {
+              "file": "app/(authenticated)/performance/operations/page.tsx",
+              "count": 2
+            },
+            {
+              "file": "lib/performance/scoring.ts",
+              "count": 2
+            },
+            {
+              "file": "scripts/seed.ts",
+              "count": 2
+            },
+            {
+              "file": "tests/unit/kpi-operating-calculations.test.ts",
+              "count": 2
+            }
+          ]
+        },
+        "costpermile": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "contribution": {
+          "totalFiles": 92,
+          "totalOccurrences": 518,
+          "sampleFiles": [
+            {
+              "file": "lib/finance/ancillary.ts",
+              "count": 33
+            },
+            {
+              "file": "lib/finance/engine.ts",
+              "count": 31
+            },
+            {
+              "file": "lib/actions/settlements.ts",
+              "count": 28
+            },
+            {
+              "file": "app/(authenticated)/dashboard/page.tsx",
+              "count": 23
+            },
+            {
+              "file": "db/migrations/0242_protected_floor_waterfall.sql",
+              "count": 20
+            },
+            {
+              "file": "scripts/simulate-lifecycle.ts",
+              "count": 18
+            },
+            {
+              "file": "tests/unit/settlement-protected-floor-waterfall.test.ts",
+              "count": 16
+            },
+            {
+              "file": "lib/settlements.ts",
+              "count": 15
+            }
+          ]
+        },
+        "linehaul": {
+          "totalFiles": 61,
+          "totalOccurrences": 281,
+          "sampleFiles": [
+            {
+              "file": "scripts/performance-seed.ts",
+              "count": 48
+            },
+            {
+              "file": "lib/actions/settlements.ts",
+              "count": 19
+            },
+            {
+              "file": "tests/unit/form-data-validation.test.ts",
+              "count": 19
+            },
+            {
+              "file": "lib/settlements.ts",
+              "count": 13
+            },
+            {
+              "file": "scripts/simulate-lifecycle.ts",
+              "count": 13
+            },
+            {
+              "file": "tests/unit/performance-pipeline.test.ts",
+              "count": 13
+            },
+            {
+              "file": "app/(authenticated)/settlements/page.tsx",
+              "count": 9
+            },
+            {
+              "file": "lib/integrations/datatruck-import.ts",
+              "count": 9
+            }
+          ]
+        },
+        "accessorial": {
+          "totalFiles": 58,
+          "totalOccurrences": 245,
+          "sampleFiles": [
+            {
+              "file": "scripts/performance-seed.ts",
+              "count": 45
+            },
+            {
+              "file": "lib/actions/settlements.ts",
+              "count": 19
+            },
+            {
+              "file": "tests/unit/legal-parity.test.ts",
+              "count": 19
+            },
+            {
+              "file": "tests/unit/performance-pipeline.test.ts",
+              "count": 15
+            },
+            {
+              "file": "lib/settlements.ts",
+              "count": 12
+            },
+            {
+              "file": "scripts/simulate-lifecycle.ts",
+              "count": 11
+            },
+            {
+              "file": "app/(authenticated)/settlements/page.tsx",
+              "count": 10
+            },
+            {
+              "file": "lib/integrations/datatruck-import.ts",
+              "count": 10
+            }
+          ]
+        }
+      }
+    },
+    "CO03": {
+      "scannedNeedles": [
+        "purchaseschedulesummary",
+        "ownership principal",
+        "documented basis",
+        "acquisition cost basis",
+        "equipment financing allocation",
+        "payoff vector"
+      ],
+      "matchedFileUnionCount": 16,
+      "sampleMatchedFiles": [
+        "app/(authenticated)/contractors/[id]/page.tsx",
+        "app/(authenticated)/ownership-progress/page.tsx",
+        "app/(authenticated)/settlements/page.tsx",
+        "app/portal/page.tsx",
+        "docs/SETTLEMENT_ESCROW.md",
+        "docs/SUPPLEMENTAL_PROGRAMS.md",
+        "docs/fee-deduction-taxonomy.md",
+        "docs/operator-handbook.md",
+        "docs/runbooks/dispute-handling.md",
+        "docs/runbooks/settlement-operations.md",
+        "docs/settlement-processing-sop.md",
+        "lib/lifecycle.ts"
+      ],
+      "needles": {
+        "purchaseschedulesummary": {
+          "totalFiles": 5,
+          "totalOccurrences": 10,
+          "sampleFiles": [
+            {
+              "file": "tests/unit/lifecycle.test.ts",
+              "count": 3
+            },
+            {
+              "file": "app/(authenticated)/contractors/[id]/page.tsx",
+              "count": 2
+            },
+            {
+              "file": "app/(authenticated)/ownership-progress/page.tsx",
+              "count": 2
+            },
+            {
+              "file": "app/portal/page.tsx",
+              "count": 2
+            },
+            {
+              "file": "lib/lifecycle.ts",
+              "count": 1
+            }
+          ]
+        },
+        "ownership principal": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "documented basis": {
+          "totalFiles": 10,
+          "totalOccurrences": 11,
+          "sampleFiles": [
+            {
+              "file": "docs/fee-deduction-taxonomy.md",
+              "count": 2
+            },
+            {
+              "file": "app/(authenticated)/settlements/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "docs/operator-handbook.md",
+              "count": 1
+            },
+            {
+              "file": "docs/runbooks/dispute-handling.md",
+              "count": 1
+            },
+            {
+              "file": "docs/runbooks/settlement-operations.md",
+              "count": 1
+            },
+            {
+              "file": "docs/SETTLEMENT_ESCROW.md",
+              "count": 1
+            },
+            {
+              "file": "docs/settlement-processing-sop.md",
+              "count": 1
+            },
+            {
+              "file": "docs/SUPPLEMENTAL_PROGRAMS.md",
+              "count": 1
+            }
+          ]
+        },
+        "acquisition cost basis": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "equipment financing allocation": {
+          "totalFiles": 1,
+          "totalOccurrences": 1,
+          "sampleFiles": [
+            {
+              "file": "tests/unit/financial-assurance-golden.test.ts",
+              "count": 1
+            }
+          ]
+        },
+        "payoff vector": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        }
+      }
+    },
+    "CO04": {
+      "scannedNeedles": [
+        "control total",
+        "duplicate detection",
+        "reconciliation exception",
+        "revenue leakage",
+        "financial exception",
+        "restricted cash",
+        "bank transaction",
+        "earned",
+        "invoiced",
+        "collected"
+      ],
+      "matchedFileUnionCount": 111,
+      "sampleMatchedFiles": [
+        "app/(authenticated)/ancillary-revenue/page.tsx",
+        "app/(authenticated)/dashboard/page.tsx",
+        "app/(authenticated)/equipment-financing/page.tsx",
+        "app/(authenticated)/escrow-reserves/page.tsx",
+        "app/(authenticated)/help/page.tsx",
+        "app/(authenticated)/integrations/page.tsx",
+        "app/(authenticated)/performance/page.tsx",
+        "app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx",
+        "app/(authenticated)/reports/page.tsx",
+        "app/(authenticated)/settlements/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "app/api/finance/profitability-pdf/route.ts"
+      ],
+      "needles": {
+        "control total": {
+          "totalFiles": 39,
+          "totalOccurrences": 74,
+          "sampleFiles": [
+            {
+              "file": "docs/settlement-processing-sop.md",
+              "count": 6
+            },
+            {
+              "file": "docs/runbooks/settlement-operations.md",
+              "count": 5
+            },
+            {
+              "file": "docs/operator-handbook.md",
+              "count": 4
+            },
+            {
+              "file": "tests/unit/integration-provider-contracts.test.ts",
+              "count": 4
+            },
+            {
+              "file": "docs/CONTROLLED_PILOT_PLAN.md",
+              "count": 3
+            },
+            {
+              "file": "docs/phase16-pilot-operations-plan.md",
+              "count": 3
+            },
+            {
+              "file": "lib/integrations/mock-providers.ts",
+              "count": 3
+            },
+            {
+              "file": "tests/e2e/contractor-portal.spec.ts",
+              "count": 3
+            }
+          ]
+        },
+        "duplicate detection": {
+          "totalFiles": 4,
+          "totalOccurrences": 4,
+          "sampleFiles": [
+            {
+              "file": "app/(authenticated)/integrations/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "docs/INTEGRATION_SECURITY_INFRASTRUCTURE.md",
+              "count": 1
+            },
+            {
+              "file": "docs/integration-vendor-evaluation-template.md",
+              "count": 1
+            },
+            {
+              "file": "docs/PHASE10_INTEGRATION_REQUIREMENTS.md",
+              "count": 1
+            }
+          ]
+        },
+        "reconciliation exception": {
+          "totalFiles": 8,
+          "totalOccurrences": 16,
+          "sampleFiles": [
+            {
+              "file": "db/migrations/0243_reconciliation_exception_disposition.sql",
+              "count": 4
+            },
+            {
+              "file": "app/(authenticated)/settlements/page.tsx",
+              "count": 3
+            },
+            {
+              "file": "db/migrations/0245_pf_res_posting_activation_lifecycle_repair.sql",
+              "count": 3
+            },
+            {
+              "file": "docs/future-strata-core-readiness-register.md",
+              "count": 2
+            },
+            {
+              "file": "docs/incident-response-runbook.md",
+              "count": 1
+            },
+            {
+              "file": "docs/operator-handbook.md",
+              "count": 1
+            },
+            {
+              "file": "docs/runbooks/escrow-accounting.md",
+              "count": 1
+            },
+            {
+              "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+              "count": 1
+            }
+          ]
+        },
+        "revenue leakage": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "financial exception": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "restricted cash": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "bank transaction": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "earned": {
+          "totalFiles": 11,
+          "totalOccurrences": 46,
+          "sampleFiles": [
+            {
+              "file": "app/portal/performance/page.tsx",
+              "count": 11
+            },
+            {
+              "file": "lib/performance/scoring.ts",
+              "count": 10
+            },
+            {
+              "file": "app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx",
+              "count": 9
+            },
+            {
+              "file": "lib/performance/financial-correlation.ts",
+              "count": 4
+            },
+            {
+              "file": "app/(authenticated)/performance/page.tsx",
+              "count": 2
+            },
+            {
+              "file": "app/api/portal/performance-report.pdf/route.ts",
+              "count": 2
+            },
+            {
+              "file": "lib/performance/calculation-service.ts",
+              "count": 2
+            },
+            {
+              "file": "tests/unit/legal-parity.test.ts",
+              "count": 2
+            }
+          ]
+        },
+        "invoiced": {
+          "totalFiles": 24,
+          "totalOccurrences": 64,
+          "sampleFiles": [
+            {
+              "file": "db/migrations/0196_immutable_financial_correction_evidence.sql",
+              "count": 6
+            },
+            {
+              "file": "db/migrations/0198_exact_financial_reversal_journals.sql",
+              "count": 6
+            },
+            {
+              "file": "db/migrations/0202_held_charge_resolution_chain.sql",
+              "count": 6
+            },
+            {
+              "file": "db/migrations/0192_closed_election_financial_corrections.sql",
+              "count": 5
+            },
+            {
+              "file": "db/migrations/0201_service_invalidation_charge_holds.sql",
+              "count": 5
+            },
+            {
+              "file": "db/migrations/0204_exact_reversal_journal_lineage.sql",
+              "count": 5
+            },
+            {
+              "file": "db/migrations/0205_current_financial_hold_approval.sql",
+              "count": 5
+            },
+            {
+              "file": "db/migrations/0215_ancillary_charge_ledger_links.sql",
+              "count": 5
+            }
+          ]
+        },
+        "collected": {
+          "totalFiles": 40,
+          "totalOccurrences": 155,
+          "sampleFiles": [
+            {
+              "file": "lib/finance/equipment-group.ts",
+              "count": 36
+            },
+            {
+              "file": "lib/settlements.ts",
+              "count": 12
+            },
+            {
+              "file": "scripts/simulate-lifecycle.ts",
+              "count": 12
+            },
+            {
+              "file": "db/migrations/0130_contractor_ancillary_disclosure_projections.sql",
+              "count": 8
+            },
+            {
+              "file": "tests/helpers/financial-assurance-reference.ts",
+              "count": 8
+            },
+            {
+              "file": "db/migrations/0131_contractor_projection_publication_reconciliation.sql",
+              "count": 7
+            },
+            {
+              "file": "app/(authenticated)/dashboard/page.tsx",
+              "count": 6
+            },
+            {
+              "file": "tests/unit/settlement-protected-floor-waterfall.test.ts",
+              "count": 6
+            }
+          ]
+        }
+      }
+    },
+    "CO05": {
+      "scannedNeedles": [
+        "business opportunity",
+        "portfolio optimization",
+        "opportunity"
+      ],
+      "matchedFileUnionCount": 11,
+      "sampleMatchedFiles": [
+        "app/(authenticated)/performance/page.tsx",
+        "app/portal/performance/page.tsx",
+        "docs/FINANCIAL_ANALYTICS.md",
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/future-strata-core-readiness-register.md",
+        "docs/incident-response-runbook.md",
+        "docs/phase16-pilot-operations-plan.md",
+        "lib/finance/engine.ts",
+        "scripts/daily-report.mjs",
+        "tests/unit/financial-reconciliation.test.ts",
+        "tests/unit/rob-ancillary-scope-totals.test.ts"
+      ],
+      "needles": {
+        "business opportunity": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "portfolio optimization": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "opportunity": {
+          "totalFiles": 11,
+          "totalOccurrences": 13,
+          "sampleFiles": [
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 3
+            },
+            {
+              "file": "app/(authenticated)/performance/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "app/portal/performance/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "docs/FINANCIAL_ANALYTICS.md",
+              "count": 1
+            },
+            {
+              "file": "docs/future-strata-core-readiness-register.md",
+              "count": 1
+            },
+            {
+              "file": "docs/incident-response-runbook.md",
+              "count": 1
+            },
+            {
+              "file": "docs/phase16-pilot-operations-plan.md",
+              "count": 1
+            },
+            {
+              "file": "lib/finance/engine.ts",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    "CO06": {
+      "scannedNeedles": [
+        "health index",
+        "evidence ux",
+        "business control",
+        "control tower"
+      ],
+      "matchedFileUnionCount": 0,
+      "sampleMatchedFiles": [],
+      "needles": {
+        "health index": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "evidence ux": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "business control": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "control tower": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        }
+      }
+    },
+    "CO07": {
+      "scannedNeedles": [
+        "digital twin",
+        "predictive intelligence",
+        "net present value",
+        "internal rate of return",
+        "acquisition cost basis",
+        "fair market value"
+      ],
+      "matchedFileUnionCount": 2,
+      "sampleMatchedFiles": [
+        "app/(authenticated)/equipment-financing/page.tsx",
+        "app/(authenticated)/uat/page.tsx"
+      ],
+      "needles": {
+        "digital twin": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "predictive intelligence": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "net present value": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "internal rate of return": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "acquisition cost basis": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "fair market value": {
+          "totalFiles": 2,
+          "totalOccurrences": 2,
+          "sampleFiles": [
+            {
+              "file": "app/(authenticated)/equipment-financing/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "app/(authenticated)/uat/page.tsx",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    "CO08": {
+      "scannedNeedles": [
+        "tenant boundary",
+        "tenant isolation",
+        "cross-tenant",
+        "executive advisory",
+        "ai advisory"
+      ],
+      "matchedFileUnionCount": 40,
+      "sampleMatchedFiles": [
+        "app/select-organization/page.tsx",
+        "db/migrations/0029_legal_document_lifecycle.sql",
+        "db/migrations/0053_ancillary_revenue_optional_services.sql",
+        "db/migrations/0235_purchase_credit_deferred_application.sql",
+        "db/migrations/0242_protected_floor_waterfall.sql",
+        "docs/ARCHITECTURE-CURRENT-STATE.md",
+        "docs/CUT_CALL_PATH_INVENTORY.md",
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+        "docs/INDEPENDENT_ASSURANCE_REGISTER.md",
+        "docs/INTEGRATION_SECURITY_INFRASTRUCTURE.md",
+        "docs/PHASE10_REQUIREMENTS_TRACEABILITY.md"
+      ],
+      "needles": {
+        "tenant boundary": {
+          "totalFiles": 3,
+          "totalOccurrences": 4,
+          "sampleFiles": [
+            {
+              "file": "docs/ARCHITECTURE-CURRENT-STATE.md",
+              "count": 2
+            },
+            {
+              "file": "app/select-organization/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "docs/PHASE13_RUNTIME_ACTOR_IDENTITY.md",
+              "count": 1
+            }
+          ]
+        },
+        "tenant isolation": {
+          "totalFiles": 18,
+          "totalOccurrences": 23,
+          "sampleFiles": [
+            {
+              "file": "db/migrations/0235_purchase_credit_deferred_application.sql",
+              "count": 2
+            },
+            {
+              "file": "docs/future-strata-core-readiness-register.md",
+              "count": 2
+            },
+            {
+              "file": "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+              "count": 2
+            },
+            {
+              "file": "docs/phase19-extreme-qa-plan.md",
+              "count": 2
+            },
+            {
+              "file": "docs/signature-webhook-route-cutover-contract.md",
+              "count": 2
+            },
+            {
+              "file": "db/migrations/0029_legal_document_lifecycle.sql",
+              "count": 1
+            },
+            {
+              "file": "db/migrations/0053_ancillary_revenue_optional_services.sql",
+              "count": 1
+            },
+            {
+              "file": "db/migrations/0242_protected_floor_waterfall.sql",
+              "count": 1
+            }
+          ]
+        },
+        "cross-tenant": {
+          "totalFiles": 27,
+          "totalOccurrences": 55,
+          "sampleFiles": [
+            {
+              "file": "docs/CUT_CALL_PATH_INVENTORY.md",
+              "count": 12
+            },
+            {
+              "file": "tests/unit/integrated-validation-gate.test.ts",
+              "count": 7
+            },
+            {
+              "file": "docs/PHASE13_AUTH_IDENTITY_PROJECTIONS.md",
+              "count": 3
+            },
+            {
+              "file": "tests/unit/document-access-boundary.test.ts",
+              "count": 3
+            },
+            {
+              "file": "docs/incident-response-runbook.md",
+              "count": 2
+            },
+            {
+              "file": "docs/phase18-bi-saas-architecture-spec.md",
+              "count": 2
+            },
+            {
+              "file": "lib/cut-call-path-inventory.ts",
+              "count": 2
+            },
+            {
+              "file": "tests/unit/admin-identity-console-projection.test.ts",
+              "count": 2
+            }
+          ]
+        },
+        "executive advisory": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "ai advisory": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        }
+      }
+    },
+    "CO09": {
+      "scannedNeedles": [
+        "outcome intelligence",
+        "customer value ledger",
+        "value ledger",
+        "causal attribution",
+        "observed outcome",
+        "cost avoidance"
+      ],
+      "matchedFileUnionCount": 1,
+      "sampleMatchedFiles": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "needles": {
+        "outcome intelligence": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "customer value ledger": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "value ledger": {
+          "totalFiles": 1,
+          "totalOccurrences": 1,
+          "sampleFiles": [
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 1
+            }
+          ]
+        },
+        "causal attribution": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "observed outcome": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "cost avoidance": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        }
+      }
+    },
+    "CO10": {
+      "scannedNeedles": [
+        "growth partner",
+        "strata ip",
+        "ip governance",
+        "intellectual property",
+        "partner governance"
+      ],
+      "matchedFileUnionCount": 0,
+      "sampleMatchedFiles": [],
+      "needles": {
+        "growth partner": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "strata ip": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "ip governance": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "intellectual property": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "partner governance": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        }
+      }
+    },
+    "CO11": {
+      "scannedNeedles": [
+        "hybrid fleet",
+        "program_options",
+        "owner_operator",
+        "owner-operator",
+        "policy migration",
+        "hybrid authority"
+      ],
+      "matchedFileUnionCount": 41,
+      "sampleMatchedFiles": [
+        "app/(authenticated)/contractors/[id]/page.tsx",
+        "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+        "app/(authenticated)/lease-agreements/page.tsx",
+        "app/(authenticated)/performance/page.tsx",
+        "app/(authenticated)/performance/policy/page.tsx",
+        "app/(authenticated)/settlements/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "app/portal/page.tsx",
+        "db/migrations/0001_foundation.sql",
+        "db/migrations/0021_contractor_internal_access_deny.sql",
+        "db/migrations/0072_transaction_specific_contract_generation.sql",
+        "db/migrations/0073_contract_instance_program_link.sql"
+      ],
+      "needles": {
+        "hybrid fleet": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "program_options": {
+          "totalFiles": 24,
+          "totalOccurrences": 38,
+          "sampleFiles": [
+            {
+              "file": "db/migrations/0072_transaction_specific_contract_generation.sql",
+              "count": 3
+            },
+            {
+              "file": "scripts/seed.ts",
+              "count": 3
+            },
+            {
+              "file": "tests/unit/contract-generation.test.ts",
+              "count": 3
+            },
+            {
+              "file": "tests/unit/legal-fact-derivation.test.ts",
+              "count": 3
+            },
+            {
+              "file": "app/(authenticated)/uat/page.tsx",
+              "count": 2
+            },
+            {
+              "file": "db/migrations/0001_foundation.sql",
+              "count": 2
+            },
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 2
+            },
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+              "count": 2
+            }
+          ]
+        },
+        "owner_operator": {
+          "totalFiles": 8,
+          "totalOccurrences": 15,
+          "sampleFiles": [
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 5
+            },
+            {
+              "file": "scripts/performance-seed.ts",
+              "count": 3
+            },
+            {
+              "file": "app/(authenticated)/performance/page.tsx",
+              "count": 2
+            },
+            {
+              "file": "app/(authenticated)/performance/policy/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "db/migrations/0098_performance_intelligence_foundation.sql",
+              "count": 1
+            },
+            {
+              "file": "lib/actions/performance.ts",
+              "count": 1
+            },
+            {
+              "file": "lib/performance/policy-config.ts",
+              "count": 1
+            },
+            {
+              "file": "tests/unit/performance-rolling.test.ts",
+              "count": 1
+            }
+          ]
+        },
+        "owner-operator": {
+          "totalFiles": 14,
+          "totalOccurrences": 32,
+          "sampleFiles": [
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 14
+            },
+            {
+              "file": "docs/PHASE11_LEGAL_RESEARCH_REGISTER.md",
+              "count": 4
+            },
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+              "count": 3
+            },
+            {
+              "file": "app/(authenticated)/performance/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "app/(authenticated)/performance/policy/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "app/portal/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "docs/counsel-decision-matrix-rr026.md",
+              "count": 1
+            },
+            {
+              "file": "docs/PHASE10_ARCHITECTURE.md",
+              "count": 1
+            }
+          ]
+        },
+        "policy migration": {
+          "totalFiles": 1,
+          "totalOccurrences": 1,
+          "sampleFiles": [
+            {
+              "file": "db/migrations/0230_auth_control_plane_forced_rls.sql",
+              "count": 1
+            }
+          ]
+        },
+        "hybrid authority": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        }
+      }
+    },
+    "CO12": {
+      "scannedNeedles": [
+        "managed owner-operator",
+        "managed owner operator",
+        "owner_operator",
+        "owner-operator",
+        "service refusal",
+        "duplicate service"
+      ],
+      "matchedFileUnionCount": 20,
+      "sampleMatchedFiles": [
+        "app/(authenticated)/performance/page.tsx",
+        "app/(authenticated)/performance/policy/page.tsx",
+        "app/portal/page.tsx",
+        "db/migrations/0098_performance_intelligence_foundation.sql",
+        "docs/ANCILLARY_OPTIONAL_SERVICES.md",
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+        "docs/PHASE10_ARCHITECTURE.md",
+        "docs/PHASE10_LEGAL_PRIVACY_REGISTER.md",
+        "docs/PHASE10_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE11_LEGAL_RESEARCH_REGISTER.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"
+      ],
+      "needles": {
+        "managed owner-operator": {
+          "totalFiles": 2,
+          "totalOccurrences": 12,
+          "sampleFiles": [
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 10
+            },
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+              "count": 2
+            }
+          ]
+        },
+        "managed owner operator": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "owner_operator": {
+          "totalFiles": 8,
+          "totalOccurrences": 15,
+          "sampleFiles": [
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 5
+            },
+            {
+              "file": "scripts/performance-seed.ts",
+              "count": 3
+            },
+            {
+              "file": "app/(authenticated)/performance/page.tsx",
+              "count": 2
+            },
+            {
+              "file": "app/(authenticated)/performance/policy/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "db/migrations/0098_performance_intelligence_foundation.sql",
+              "count": 1
+            },
+            {
+              "file": "lib/actions/performance.ts",
+              "count": 1
+            },
+            {
+              "file": "lib/performance/policy-config.ts",
+              "count": 1
+            },
+            {
+              "file": "tests/unit/performance-rolling.test.ts",
+              "count": 1
+            }
+          ]
+        },
+        "owner-operator": {
+          "totalFiles": 14,
+          "totalOccurrences": 32,
+          "sampleFiles": [
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 14
+            },
+            {
+              "file": "docs/PHASE11_LEGAL_RESEARCH_REGISTER.md",
+              "count": 4
+            },
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+              "count": 3
+            },
+            {
+              "file": "app/(authenticated)/performance/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "app/(authenticated)/performance/policy/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "app/portal/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "docs/counsel-decision-matrix-rr026.md",
+              "count": 1
+            },
+            {
+              "file": "docs/PHASE10_ARCHITECTURE.md",
+              "count": 1
+            }
+          ]
+        },
+        "service refusal": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "duplicate service": {
+          "totalFiles": 1,
+          "totalOccurrences": 1,
+          "sampleFiles": [
+            {
+              "file": "docs/ANCILLARY_OPTIONAL_SERVICES.md",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    "CO13": {
+      "scannedNeedles": [
+        "payroll",
+        "company fleet",
+        "driver cost",
+        "cost intelligence"
+      ],
+      "matchedFileUnionCount": 3,
+      "sampleMatchedFiles": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+        "docs/scrub-inventory-scanner-spec.md"
+      ],
+      "needles": {
+        "payroll": {
+          "totalFiles": 3,
+          "totalOccurrences": 41,
+          "sampleFiles": [
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 26
+            },
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md",
+              "count": 14
+            },
+            {
+              "file": "docs/scrub-inventory-scanner-spec.md",
+              "count": 1
+            }
+          ]
+        },
+        "company fleet": {
+          "totalFiles": 1,
+          "totalOccurrences": 2,
+          "sampleFiles": [
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 2
+            }
+          ]
+        },
+        "driver cost": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "cost intelligence": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        }
+      }
+    },
+    "CO14": {
+      "scannedNeedles": [
+        "shop economics",
+        "maintenance_service_orders",
+        "gross_margin_percent",
+        "intercompany elimination",
+        "matched cohort"
+      ],
+      "matchedFileUnionCount": 17,
+      "sampleMatchedFiles": [
+        "app/(authenticated)/ancillary-revenue/page.tsx",
+        "app/(authenticated)/contractors/[id]/page.tsx",
+        "app/(authenticated)/profitability/page.tsx",
+        "db/migrations/0053_ancillary_revenue_optional_services.sql",
+        "db/migrations/0056_ancillary_sensitive_table_contractor_deny.sql",
+        "db/migrations/0076_ancillary_pricing_modes.sql",
+        "db/migrations/0080_ancillary_pricing_mode_backfill.sql",
+        "db/migrations/0086_ancillary_pricing_mode_precedence.sql",
+        "db/migrations/0130_contractor_ancillary_disclosure_projections.sql",
+        "db/migrations/0131_contractor_projection_publication_reconciliation.sql",
+        "db/migrations/0163_ancillary_projection_terms_reconciliation.sql",
+        "lib/actions/ancillary.ts"
+      ],
+      "needles": {
+        "shop economics": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "maintenance_service_orders": {
+          "totalFiles": 10,
+          "totalOccurrences": 17,
+          "sampleFiles": [
+            {
+              "file": "db/migrations/0053_ancillary_revenue_optional_services.sql",
+              "count": 4
+            },
+            {
+              "file": "db/migrations/0130_contractor_ancillary_disclosure_projections.sql",
+              "count": 3
+            },
+            {
+              "file": "lib/actions/ancillary.ts",
+              "count": 2
+            },
+            {
+              "file": "tests/unit/contractor-portal-boundary.test.ts",
+              "count": 2
+            },
+            {
+              "file": "app/(authenticated)/ancillary-revenue/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "app/(authenticated)/contractors/[id]/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "db/migrations/0056_ancillary_sensitive_table_contractor_deny.sql",
+              "count": 1
+            },
+            {
+              "file": "db/migrations/0131_contractor_projection_publication_reconciliation.sql",
+              "count": 1
+            }
+          ]
+        },
+        "gross_margin_percent": {
+          "totalFiles": 10,
+          "totalOccurrences": 21,
+          "sampleFiles": [
+            {
+              "file": "tests/unit/ancillary-catalog-scenario.test.ts",
+              "count": 4
+            },
+            {
+              "file": "db/migrations/0053_ancillary_revenue_optional_services.sql",
+              "count": 3
+            },
+            {
+              "file": "db/migrations/0076_ancillary_pricing_modes.sql",
+              "count": 3
+            },
+            {
+              "file": "scripts/seed.ts",
+              "count": 3
+            },
+            {
+              "file": "app/(authenticated)/ancillary-revenue/page.tsx",
+              "count": 2
+            },
+            {
+              "file": "lib/finance/catalog-scenario.ts",
+              "count": 2
+            },
+            {
+              "file": "app/(authenticated)/profitability/page.tsx",
+              "count": 1
+            },
+            {
+              "file": "db/migrations/0080_ancillary_pricing_mode_backfill.sql",
+              "count": 1
+            }
+          ]
+        },
+        "intercompany elimination": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "matched cohort": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        }
+      }
+    },
+    "CO15": {
+      "scannedNeedles": [
+        "baseline consolidation",
+        "hybrid authority",
+        "canonical authority",
+        "authority consolidation"
+      ],
+      "matchedFileUnionCount": 0,
+      "sampleMatchedFiles": [],
+      "needles": {
+        "baseline consolidation": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "hybrid authority": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "canonical authority": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "authority consolidation": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        }
+      }
+    },
+    "CO16": {
+      "scannedNeedles": [
+        "autonomous runtime",
+        "scoped adapter",
+        "adapter scope",
+        "runtime adapter"
+      ],
+      "matchedFileUnionCount": 0,
+      "sampleMatchedFiles": [],
+      "needles": {
+        "autonomous runtime": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "scoped adapter": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "adapter scope": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "runtime adapter": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        }
+      }
+    },
+    "CO17": {
+      "scannedNeedles": [
+        "recipe library",
+        "recipe builder",
+        "automation recipe",
+        "recipe"
+      ],
+      "matchedFileUnionCount": 3,
+      "sampleMatchedFiles": [
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+        "docs/future-strata-core-readiness-register.md",
+        "scripts/daily-report.mjs"
+      ],
+      "needles": {
+        "recipe library": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "recipe builder": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "automation recipe": {
+          "totalFiles": 1,
+          "totalOccurrences": 1,
+          "sampleFiles": [
+            {
+              "file": "docs/future-strata-core-readiness-register.md",
+              "count": 1
+            }
+          ]
+        },
+        "recipe": {
+          "totalFiles": 3,
+          "totalOccurrences": 7,
+          "sampleFiles": [
+            {
+              "file": "scripts/daily-report.mjs",
+              "count": 5
+            },
+            {
+              "file": "docs/future-strata-core-readiness-register.md",
+              "count": 1
+            },
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    "CO18": {
+      "scannedNeedles": [
+        "commercial entitlement",
+        "marketplace",
+        "entitlement"
+      ],
+      "matchedFileUnionCount": 1,
+      "sampleMatchedFiles": [
+        "scripts/daily-report.mjs"
+      ],
+      "needles": {
+        "commercial entitlement": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "marketplace": {
+          "totalFiles": 1,
+          "totalOccurrences": 2,
+          "sampleFiles": [
+            {
+              "file": "scripts/daily-report.mjs",
+              "count": 2
+            }
+          ]
+        },
+        "entitlement": {
+          "totalFiles": 1,
+          "totalOccurrences": 2,
+          "sampleFiles": [
+            {
+              "file": "scripts/daily-report.mjs",
+              "count": 2
+            }
+          ]
+        }
+      }
+    },
+    "CO19": {
+      "scannedNeedles": [
+        "independent financial evidence",
+        "shadow settlement",
+        "outcome evidence",
+        "value ledger",
+        "subscription cost"
+      ],
+      "matchedFileUnionCount": 2,
+      "sampleMatchedFiles": [
+        "app/(authenticated)/uat/page.tsx",
+        "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md"
+      ],
+      "needles": {
+        "independent financial evidence": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "shadow settlement": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "outcome evidence": {
+          "totalFiles": 1,
+          "totalOccurrences": 1,
+          "sampleFiles": [
+            {
+              "file": "app/(authenticated)/uat/page.tsx",
+              "count": 1
+            }
+          ]
+        },
+        "value ledger": {
+          "totalFiles": 1,
+          "totalOccurrences": 1,
+          "sampleFiles": [
+            {
+              "file": "docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md",
+              "count": 1
+            }
+          ]
+        },
+        "subscription cost": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        }
+      }
+    },
+    "CO20": {
+      "scannedNeedles": [
+        "production assurance",
+        "legal approval",
+        "security assessment",
+        "production readiness",
+        "secret scanning",
+        "example.invalid"
+      ],
+      "matchedFileUnionCount": 149,
+      "sampleMatchedFiles": [
+        "app/(authenticated)/ancillary-revenue/page.tsx",
+        "app/(authenticated)/compliance/page.tsx",
+        "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+        "app/(authenticated)/legal-workflows/[workflowId]/page.tsx",
+        "app/(authenticated)/legal-workflows/sign/[sessionId]/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "app/api/finance/profitability-pdf/route.ts",
+        "app/portal/agreements/page.tsx",
+        "app/portal/agreements/sign/[sessionId]/page.tsx",
+        "app/portal/page.tsx",
+        "db/migrations/0158_approval_evidence_type_relevance.sql",
+        "db/migrations/0201_service_invalidation_charge_holds.sql"
+      ],
+      "needles": {
+        "production assurance": {
+          "totalFiles": 0,
+          "totalOccurrences": 0,
+          "sampleFiles": []
+        },
+        "legal approval": {
+          "totalFiles": 56,
+          "totalOccurrences": 137,
+          "sampleFiles": [
+            {
+              "file": "docs/phase11-execution-gate-uat-scripts.md",
+              "count": 43
+            },
+            {
+              "file": "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+              "count": 6
+            },
+            {
+              "file": "docs/REQUIREMENTS_TRACEABILITY.md",
+              "count": 6
+            },
+            {
+              "file": "tests/unit/evidence-approval-primitives.test.ts",
+              "count": 6
+            },
+            {
+              "file": "db/migrations/0211_approval_scope_permission_registry.sql",
+              "count": 5
+            },
+            {
+              "file": "docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md",
+              "count": 4
+            },
+            {
+              "file": "scripts/seed.ts",
+              "count": 4
+            },
+            {
+              "file": "app/(authenticated)/ancillary-revenue/page.tsx",
+              "count": 3
+            }
+          ]
+        },
+        "security assessment": {
+          "totalFiles": 2,
+          "totalOccurrences": 2,
+          "sampleFiles": [
+            {
+              "file": "docs/FINAL_DELIVERY_PACKAGE.md",
+              "count": 1
+            },
+            {
+              "file": "docs/SECURITY_ASSESSMENT.md",
+              "count": 1
+            }
+          ]
+        },
+        "production readiness": {
+          "totalFiles": 14,
+          "totalOccurrences": 17,
+          "sampleFiles": [
+            {
+              "file": "docs/PHASE11_ARCHITECTURE.md",
+              "count": 3
+            },
+            {
+              "file": "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+              "count": 2
+            },
+            {
+              "file": "docs/ARCHITECTURE-CURRENT-STATE.md",
+              "count": 1
+            },
+            {
+              "file": "docs/counsel-decision-matrix-rr026.md",
+              "count": 1
+            },
+            {
+              "file": "docs/incident-response-runbook.md",
+              "count": 1
+            },
+            {
+              "file": "docs/KPI_GOVERNANCE_WORKFLOWS.md",
+              "count": 1
+            },
+            {
+              "file": "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+              "count": 1
+            },
+            {
+              "file": "docs/PHASE12_RELEASE_AUDIT.md",
+              "count": 1
+            }
+          ]
+        },
+        "secret scanning": {
+          "totalFiles": 4,
+          "totalOccurrences": 5,
+          "sampleFiles": [
+            {
+              "file": "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+              "count": 2
+            },
+            {
+              "file": "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+              "count": 1
+            },
+            {
+              "file": "docs/PHASE13_SECRETS_MONITORING_COST.md",
+              "count": 1
+            },
+            {
+              "file": "docs/phase13-production-infrastructure-spec.md",
+              "count": 1
+            }
+          ]
+        },
+        "example.invalid": {
+          "totalFiles": 92,
+          "totalOccurrences": 263,
+          "sampleFiles": [
+            {
+              "file": "scripts/gate-c-parameter-matrix.ts",
+              "count": 20
+            },
+            {
+              "file": "tests/unit/auth-control-plane-foundation.test.ts",
+              "count": 15
+            },
+            {
+              "file": "tests/contracts/auth-cut-conformance.test.ts",
+              "count": 9
+            },
+            {
+              "file": "tests/unit/auth-security.test.ts",
+              "count": 9
+            },
+            {
+              "file": "tests/e2e/auth-shell.spec.ts",
+              "count": 8
+            },
+            {
+              "file": "tests/e2e/settlement-escrow.spec.ts",
+              "count": 8
+            },
+            {
+              "file": "tests/unit/admin-identity-console-projection.test.ts",
+              "count": 8
+            },
+            {
+              "file": "tests/unit/auth-identity-projections.test.ts",
+              "count": 8
+            }
+          ]
+        }
+      }
+    }
+  }
+}

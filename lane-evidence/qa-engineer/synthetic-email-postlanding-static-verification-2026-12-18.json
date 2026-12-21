@@ -1,0 +1,127 @@
+{
+  "controls": [
+    {
+      "baselineFiles": 31,
+      "baselineHead": "ddbccac6b90f7a5dcf7f05f227b54c5ca9b0d038",
+      "baselineOccurrences": 41,
+      "files": 0,
+      "id": "C1-static-sweep-completeness",
+      "method": "git grep -F exact literal info@truckprovider.com across tracked app/lib/db/scripts/tests",
+      "occurrences": 0,
+      "result": "pass"
+    },
+    {
+      "id": "C5-harness-runtime-consumers-static",
+      "method": "literal resolution inspection",
+      "result": "pass",
+      "staleLiteralConsumers": 0,
+      "witnesses": [
+        {
+          "file": "scripts/runtime-conformance-harness.ts",
+          "line": 128,
+          "resolves": "synthetic.owner@example.invalid"
+        },
+        {
+          "file": "scripts/simulate-lifecycle.ts",
+          "line": 484,
+          "resolves": "synthetic.owner@example.invalid"
+        },
+        {
+          "file": "scripts/frontend-performance-audit.ts",
+          "line": 9,
+          "resolves": "synthetic.owner@example.invalid"
+        }
+      ]
+    },
+    {
+      "exemptionLogicFound": false,
+      "id": "C7-no-exemption-regression",
+      "method": "static validator/enforcement inspection",
+      "result": "pass",
+      "witnesses": [
+        {
+          "file": "lib/rc-g24-uat-rollup.ts",
+          "line": 552,
+          "rule": "strict boolean fail-closed: canaries.syntheticEmailDomainOnly !== true is a finding; no owner/carrier/class special-casing present"
+        },
+        {
+          "file": "scripts/gate-c-parameter-matrix-scan.ts",
+          "line": 534,
+          "rule": "fail-closed unapproved_email_domain violation for any helper-body email domain outside approved matrix set"
+        },
+        {
+          "file": "scripts/gate-c-parameter-matrix.ts",
+          "rule": "approved emailDomains set is exactly ['example.invalid'] across entries"
+        }
+      ]
+    },
+    {
+      "boundary": "behavioral sign-in/MFA proof requires execution surface; not statically verifiable",
+      "id": "C3-owner-substitution-static-partial",
+      "method": "seed source inspection",
+      "result": "pass-static-partial",
+      "witnesses": [
+        {
+          "file": "scripts/seed.ts",
+          "inserts": "synthetic.owner@example.invalid active=true mfa=true",
+          "line": 107
+        },
+        {
+          "file": "scripts/seed.ts",
+          "inserts": "synthetic.controller@example.invalid financial_controller",
+          "line": 118
+        },
+        {
+          "file": "scripts/seed.ts",
+          "inserts": "synthetic.accounting@example.invalid accounting",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "id": "estate-domain-inventory",
+      "identityDomains": {
+        "example.invalid": 134
+      },
+      "method": "email-shaped literal extraction across app/lib/db/scripts/tests grouped by domain",
+      "nonIdentityDisclosures": [
+        {
+          "class": "database-url userinfo host strings",
+          "disposition": "connection-string test fixtures using RFC-reserved example hosts; not email identities; outside email-estate sweep scope",
+          "examples": [
+            "password@db.example.com",
+            "password@db.internal.example.net",
+            "password@db.prod.internal",
+            "password@db.acme-logistics.example"
+          ]
+        },
+        {
+          "disposition": "scanner calibration negative-canary fixture with expect=clean; non-identity example string; RFC-reserved example.com",
+          "location": "scripts/scrub-inventory-scan.ts:684",
+          "token": "a@example.com"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "id": "C2-fresh-seed-canary",
+      "reason": "requires freshly provisioned certification database; binding RC execution surface (atlas) is the authoritative execution; QA Windows host is non-binding provenance",
+      "result": "deferred"
+    },
+    {
+      "id": "C4-portal-critical-regression",
+      "reason": "browser/e2e execution surface; deferred to binding-run/CI execution",
+      "result": "deferred"
+    },
+    {
+      "id": "C6-negative-canary-sensitivity",
+      "reason": "requires scratch database mutation probe; prohibited on certification database; execution-surface work",
+      "result": "deferred"
+    }
+  ],
+  "evidencePosture": "supporting focused static verification only; not certification, not binding-run evidence, not behavioral proof",
+  "executionHead": "14384d072988a55edde13232402d9d9067ab22a1",
+  "generatedAt": "2026-12-18T09:05:00Z",
+  "landedMerge": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "schemaVersion": "qa-synthetic-email-postlanding-static-verification-v1"
+}

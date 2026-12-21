@@ -1,0 +1,36 @@
+CR-DC-010 validation in detached exact-pin worktree
+base=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+target=scripts/migrate.ts
+patch_sha256=13bf88dfc475ced185ea943d45343dd5c43bbe5a70c21cb2dddc5e08b580c40c
+host=Windows Git Bash; exact input tree materialized canonical-LF with git -c core.autocrlf=false archive
+node_version=v24.15.0
+typescript_version=5.9.3
+eslint_version=9.39.5
+vitest_version=5.1.2
+original_blob_sha256=f555c7fe0d24076268bbfbe648fe564584fce42cd1b7efa8f1929546c526a329
+patched_exact_sha256=92970da32e53f35187675a432c47263eb7df8fedf542231ef7a2e16e6d6f7f35
+forward_apply_check=OK
+forward_apply=OK
+patched_file_sha256_observed=92970da32e53f35187675a432c47263eb7df8fedf542231ef7a2e16e6d6f7f35
+planMigrationDirectory_count_after=0
+diff_check=OK
+tsc_normal_command=node node_modules/typescript/bin/tsc --noEmit --pretty false
+tsc_normal_exit=0
+tsc_normal_output_lines=0
+eslint_command=node node_modules/eslint/bin/eslint.js scripts/migrate.ts
+eslint_exit=0
+eslint_output_lines=0
+vitest_planning_command=node node_modules/vitest/vitest.mjs run tests/unit/migration-runner.test.ts -t "migration filename planning"
+vitest_planning_exit=0
+vitest_planning_result=1 file passed; 5 passed; 11 skipped
+vitest_cli_command=node node_modules/vitest/vitest.mjs run tests/unit/migration-runner.test.ts -t "migration CLI directory selection"
+vitest_cli_exit=0
+vitest_cli_result=1 file passed; 2 passed; 14 skipped
+reverse_apply_check=OK
+reverse_apply=OK
+reverse_restored_sha256=f555c7fe0d24076268bbfbe648fe564584fce42cd1b7efa8f1929546c526a329
+reverse_restored_exact=yes
+repo_wide_word_refs_at_pin_planMigrationDirectory=1 declaration only
+db_backed_tests_executed=no
+full_unit_e2e_build_scanner_migration_uat_executed=no
+certification_evidence=no

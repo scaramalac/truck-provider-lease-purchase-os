@@ -1,0 +1,16 @@
+Gate-C pin coverage inventory comparison
+pin=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+pin_tree=44b340e59e16953c88a8c7ae01603b7ad1d71e33
+staging_reference=ecd594c6ca0aad15d6fb74d6707d61d2261d57d6
+method=exact Git blob enumeration and sha256 comparison; no scanner execution
+coverage_set_sha256=5d7961fd3c5cf29e552e396c7ae28136b373caff74bda6281fecff2aad3c658a
+covered: staging=428 pin=428 added_in_pin=0 removed_vs_staging=0 identical=428
+outside_root: staging=36 pin=36 added_in_pin=0 removed_vs_staging=0 identical=36
+scanner_implementation: staging=4 pin=4 added_in_pin=0 removed_vs_staging=0 identical=4
+components_outside_root: staging=29 pin=29 added_in_pin=0 removed_vs_staging=0 identical=29
+scan_roots=app,lib,scripts,tests
+excluded_scanner_implementation_files=4
+outside_root_total=36
+components_outside_root_total=29
+scanner_execution=no
+typecheck_eslint_tests_build_uat=no

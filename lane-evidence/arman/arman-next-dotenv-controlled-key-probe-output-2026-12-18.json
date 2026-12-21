@@ -1,0 +1,22 @@
+{
+ "artifactType": "arman-next-dotenv-controlled-key-probe-result",
+ "generatedAt": "2026-12-18T16:30:24.915Z",
+ "nextVersion": "16.5.1",
+ "staticChain": "next start production server constructs NextServer/BaseServer; next-server.js loadEnvConfig invokes @next/env loadEnvConfig(this.dir, dev=false) before serving",
+ "nextServerJsSha256": "0a02fd4ff14a57d4829b09793b96201eba753357e175dd2acf93d14b6491d7a4",
+ "nextEnvIndexSha256": "c3100f65b6072118fb1bc458c8cdcb9c5dc9d7c6f07128a91e7baa61423ec2c4",
+ "controlledKeysBefore": [
+  "deleted",
+  "deleted"
+ ],
+ "DATABASE_URL_SYSTEM": "postgresql://dotenv_probe:dotenv_secret@db.invalid/probe",
+ "MIGRATION_DATABASE_URL": "",
+ "loadedEnvFiles": [
+  ".env"
+ ],
+ "parsedKeys": [
+  "DATABASE_URL_SYSTEM",
+  "MIGRATION_DATABASE_URL"
+ ],
+ "interpretation": "a dotenv file in the project root populates controlled credential keys in process.env when they were absent from the spawn environment"
+}

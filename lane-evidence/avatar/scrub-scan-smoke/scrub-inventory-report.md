@@ -1,0 +1,6748 @@
+# Scrub-inventory scan — worktree
+Scanner 1.0.0 · rules 1.0.0 · pipeline 1.0.0
+Files: 1146 · bytes: 57631061 · findings: 12413 · coverage gaps: 6231
+Controls: 33/33 passed
+## Severity
+- high: 1128
+- medium: 11006
+- critical: 279
+## Class
+- secrets: 455
+- legal-confidential: 667
+- internal-metadata: 5557
+- pii: 1780
+- infrastructure: 3954
+## Findings
+- `high` secrets.credential-assignment .env.example:9:6 [unicode.casefold] SE********et
+- `high` secrets.credential-assignment .env.example:11:10 [unicode.casefold] PA********rd
+- `high` secrets.credential-assignment .env.example:13:29 [unicode.casefold] MA********et
+- `high` legal.financial-economics .env.production.example:2:74 [raw] la*******te
+- `high` secrets.credential-assignment .env.production.example:9:6 [unicode.casefold] SE********et
+- `high` legal.financial-economics .env.production.example:2:74 [unicode.casefold] la*******te
+- `high` secrets.credential-assignment .env.staging.example:7:6 [unicode.casefold] SE********et
+- `medium` internal.process-metadata .github/workflows/evidence-scan.yml:6:10 [raw] la********ce
+- `medium` internal.process-metadata .github/workflows/evidence-scan.yml:6:10 [ws-comments] la********ce
+- `medium` internal.process-metadata .github/workflows/evidence-scan.yml:6:10 [ws-comments.nospace] la********ce
+- `medium` pii.email README.md:35:16 [raw] in********om
+- `medium` infra.domain README.md:35:21 [raw] tr********om
+- `high` legal.financial-economics README.md:3:278 [raw] la*******te
+- `high` legal.financial-economics README.md:61:446 [raw] la*******te
+- `medium` pii.email README.md:35:16 [unicode.casefold] in********om
+- `medium` infra.domain README.md:35:21 [unicode.casefold] tr********om
+- `high` legal.financial-economics README.md:3:278 [unicode.casefold] la*******te
+- `high` legal.financial-economics README.md:61:446 [unicode.casefold] la*******te
+- `medium` infra.domain app/(authenticated)/ancillary-revenue/page.tsx:66:57 [raw] to*****et
+- `medium` infra.domain app/(authenticated)/ancillary-revenue/page.tsx:66:57 [unicode.nfkc] to*****et
+- `medium` infra.domain app/(authenticated)/ancillary-revenue/page.tsx:66:57 [unicode.casefold] to*****et
+- `medium` infra.domain app/(authenticated)/ancillary-revenue/page.tsx:66:57 [ws-comments] to*****et
+- `medium` infra.domain app/(authenticated)/ancillary-revenue/page.tsx:66:57 [ws-comments.nospace] to*****et
+- `high` legal.financial-economics app/(authenticated)/compliance/page.tsx:76:18 [unicode.casefold] La*******te
+- `high` legal.financial-economics app/(authenticated)/compliance/page.tsx:78:64 [unicode.casefold] La*******te
+- `high` legal.financial-economics app/(authenticated)/compliance/page.tsx:78:120 [unicode.casefold] La*******te
+- `high` legal.financial-economics app/(authenticated)/contractors/[id]/page.tsx:140:84 [raw] in********in
+- `high` legal.financial-economics app/(authenticated)/contractors/[id]/page.tsx:140:84 [unicode.nfkc] in********in
+- `high` legal.financial-economics app/(authenticated)/contractors/[id]/page.tsx:140:84 [unicode.casefold] in********in
+- `high` legal.financial-economics app/(authenticated)/contractors/[id]/page.tsx:140:84 [ws-comments] in********in
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:130:178 [raw] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:174:47 [raw] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:175:54 [raw] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:179:98 [raw] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:130:178 [unicode.nfkc] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:174:47 [unicode.nfkc] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:175:54 [unicode.nfkc] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:179:98 [unicode.nfkc] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:130:178 [unicode.casefold] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:174:47 [unicode.casefold] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:175:54 [unicode.casefold] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:178:13 [unicode.casefold] La*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:179:98 [unicode.casefold] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:130:178 [ws-comments] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:174:47 [ws-comments] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:175:54 [ws-comments] la*******te
+- `high` legal.financial-economics app/(authenticated)/dashboard/page.tsx:179:98 [ws-comments] la*******te
+- `medium` infra.domain app/(authenticated)/escrow-reserves/page.tsx:55:87 [raw] tr********ov
+- `medium` infra.domain app/(authenticated)/escrow-reserves/page.tsx:55:87 [unicode.nfkc] tr********ov
+- `medium` infra.domain app/(authenticated)/escrow-reserves/page.tsx:55:87 [unicode.casefold] tr********ov
+- `medium` infra.domain app/(authenticated)/escrow-reserves/page.tsx:55:87 [ws-comments] tr********ov
+- `high` legal.financial-economics app/(authenticated)/help/page.tsx:21:621 [unicode.casefold] La*******te
+- `high` legal.financial-economics app/(authenticated)/layout.tsx:44:65 [unicode.casefold] La*******te
+- `medium` pii.email app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:119:115 [raw] in********om
+- `medium` pii.phone app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:116:167 [raw] 55********00
+- `medium` infra.domain app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:119:120 [raw] tr********om
+- `medium` pii.email app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:119:115 [unicode.nfkc] in********om
+- `medium` pii.phone app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:116:167 [unicode.nfkc] 55********00
+- `medium` infra.domain app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:119:120 [unicode.nfkc] tr********om
+- `medium` pii.email app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:119:115 [unicode.casefold] in********om
+- `medium` pii.phone app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:116:167 [unicode.casefold] 55********00
+- `medium` infra.domain app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:119:120 [unicode.casefold] tr********om
+- `medium` pii.email app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:119:115 [escape.depth1] in********om
+- `medium` pii.phone app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:116:167 [escape.depth1] 55********00
+- `medium` infra.domain app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:119:120 [escape.depth1] tr********om
+- `medium` pii.email app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:119:115 [ws-comments] in********om
+- `medium` pii.phone app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:116:167 [ws-comments] 55********00
+- `medium` pii.email app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:119:115 [ws-comments.nospace] in********om
+- `high` legal.financial-economics app/(authenticated)/lease-agreements/page.tsx:35:72 [raw] la*******te
+- `high` legal.financial-economics app/(authenticated)/lease-agreements/page.tsx:35:72 [unicode.nfkc] la*******te
+- `high` legal.financial-economics app/(authenticated)/lease-agreements/page.tsx:35:72 [unicode.casefold] la*******te
+- `high` legal.financial-economics app/(authenticated)/lease-agreements/page.tsx:35:72 [ws-comments] la*******te
+- `high` legal.financial-economics app/(authenticated)/operations/page.tsx:31:188 [raw] la*******te
+- `high` legal.financial-economics app/(authenticated)/operations/page.tsx:70:74 [raw] la*******te
+- `high` legal.financial-economics app/(authenticated)/operations/page.tsx:31:188 [unicode.nfkc] la*******te
+- `high` legal.financial-economics app/(authenticated)/operations/page.tsx:70:74 [unicode.nfkc] la*******te
+- `high` legal.financial-economics app/(authenticated)/operations/page.tsx:31:188 [unicode.casefold] la*******te
+- `high` legal.financial-economics app/(authenticated)/operations/page.tsx:70:74 [unicode.casefold] la*******te
+- `high` legal.financial-economics app/(authenticated)/operations/page.tsx:31:188 [ws-comments] la*******te
+- `high` legal.financial-economics app/(authenticated)/operations/page.tsx:70:74 [ws-comments] la*******te
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:174:169 [raw] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:198:40 [raw] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:199:66 [raw] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:174:169 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:198:40 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:199:66 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:174:169 [unicode.casefold] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:198:40 [unicode.casefold] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:199:66 [unicode.casefold] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:199:225 [unicode.casefold] Ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:174:169 [ws-comments] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:198:40 [ws-comments] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:199:66 [ws-comments] ad********on
+- `medium` internal.process-metadata app/(authenticated)/performance/operations/page.tsx:174:169 [ws-comments.nospace] ad********on
+- `medium` infra.domain app/(authenticated)/reports/page.tsx:89:342 [raw] ro***et
+- `medium` infra.domain app/(authenticated)/reports/page.tsx:89:342 [unicode.nfkc] ro***et
+- `medium` infra.domain app/(authenticated)/reports/page.tsx:89:342 [unicode.casefold] ro***et
+- `medium` infra.domain app/(authenticated)/reports/page.tsx:89:342 [ws-comments] ro***et
+- `medium` infra.domain app/(authenticated)/reports/page.tsx:89:342 [ws-comments.nospace] ro***et
+- `high` legal.financial-economics app/portal/page.tsx:167:246 [raw] in********in
+- `high` legal.financial-economics app/portal/page.tsx:167:246 [unicode.nfkc] in********in
+- `high` legal.financial-economics app/portal/page.tsx:167:246 [unicode.casefold] in********in
+- `high` legal.financial-economics app/portal/page.tsx:167:246 [ws-comments] in********in
+- `medium` infra.domain components/finance/profitability-dashboard.tsx:178:51 [raw] an********et
+- `medium` infra.domain components/finance/profitability-dashboard.tsx:201:174 [raw] an********et
+- `medium` infra.domain components/finance/profitability-dashboard.tsx:178:51 [unicode.nfkc] an********et
+- `medium` infra.domain components/finance/profitability-dashboard.tsx:201:174 [unicode.nfkc] an********et
+- `medium` infra.domain components/finance/profitability-dashboard.tsx:178:51 [unicode.casefold] an********et
+- `medium` infra.domain components/finance/profitability-dashboard.tsx:201:174 [unicode.casefold] an********et
+- `medium` infra.domain components/finance/profitability-dashboard.tsx:178:51 [ws-comments] an********et
+- `medium` infra.domain components/finance/profitability-dashboard.tsx:201:174 [ws-comments] an********et
+- `medium` infra.domain components/finance/profitability-dashboard.tsx:178:51 [ws-comments.nospace] an********et
+- `medium` infra.domain components/finance/profitability-dashboard.tsx:201:174 [ws-comments.nospace] an********et
+- `high` pii.credit-card db/migrations/0001_foundation.sql:384:44 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0001_foundation.sql:384:63 [raw] 00********00
+- `high` pii.credit-card db/migrations/0001_foundation.sql:1012:44 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0001_foundation.sql:1012:63 [raw] 00********00
+- `high` legal.financial-economics db/migrations/0001_foundation.sql:2:40 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0001_foundation.sql:329:65 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0001_foundation.sql:462:15 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0001_foundation.sql:896:63 [raw] la*******te
+- `high` pii.credit-card db/migrations/0001_foundation.sql:384:44 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0001_foundation.sql:384:63 [unicode.casefold] 00********00
+- `high` pii.credit-card db/migrations/0001_foundation.sql:1012:44 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0001_foundation.sql:1012:63 [unicode.casefold] 00********00
+- `high` legal.financial-economics db/migrations/0001_foundation.sql:2:40 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0001_foundation.sql:329:65 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0001_foundation.sql:462:15 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0001_foundation.sql:896:63 [unicode.casefold] la*******te
+- `high` pii.credit-card db/migrations/0001_foundation.sql:384:44 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0001_foundation.sql:384:63 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0001_foundation.sql:1012:44 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0001_foundation.sql:1012:63 [ws-comments] 00********00
+- `high` legal.financial-economics db/migrations/0001_foundation.sql:329:65 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0001_foundation.sql:896:63 [ws-comments] la*******te
+- `high` pii.credit-card db/migrations/0001_foundation.sql:384:44 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0001_foundation.sql:384:63 [ws-comments.nospace] 00********00
+- `high` pii.credit-card db/migrations/0001_foundation.sql:1012:44 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0001_foundation.sql:1012:63 [ws-comments.nospace] 00********00
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:25:66 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:42:66 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:45:66 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:64:76 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:25:66 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:42:66 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:45:66 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:64:76 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:25:66 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:42:66 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:45:66 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0007_production_activation_gates.sql:64:76 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0008_evidence_backed_gate_checks.sql:1:28 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0008_evidence_backed_gate_checks.sql:13:65 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0008_evidence_backed_gate_checks.sql:26:63 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0008_evidence_backed_gate_checks.sql:1:28 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0008_evidence_backed_gate_checks.sql:13:65 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0008_evidence_backed_gate_checks.sql:26:63 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0008_evidence_backed_gate_checks.sql:13:65 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0008_evidence_backed_gate_checks.sql:26:63 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0009_multi_domain_launch_approvals.sql:1:67 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0009_multi_domain_launch_approvals.sql:51:98 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0009_multi_domain_launch_approvals.sql:1:67 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0009_multi_domain_launch_approvals.sql:51:98 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0009_multi_domain_launch_approvals.sql:51:98 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0038_purchase_title_launch_gates.sql:18:94 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0038_purchase_title_launch_gates.sql:37:68 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0038_purchase_title_launch_gates.sql:18:94 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0038_purchase_title_launch_gates.sql:37:68 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0038_purchase_title_launch_gates.sql:18:94 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0038_purchase_title_launch_gates.sql:37:68 [ws-comments] la*******te
+- `high` pii.credit-card db/migrations/0046_supplemental_ifta_insurance_relocation.sql:109:117 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0046_supplemental_ifta_insurance_relocation.sql:109:136 [raw] 00********00
+- `high` pii.credit-card db/migrations/0046_supplemental_ifta_insurance_relocation.sql:109:117 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0046_supplemental_ifta_insurance_relocation.sql:109:136 [unicode.casefold] 00********00
+- `high` pii.credit-card db/migrations/0046_supplemental_ifta_insurance_relocation.sql:109:117 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0046_supplemental_ifta_insurance_relocation.sql:109:136 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0046_supplemental_ifta_insurance_relocation.sql:109:117 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0046_supplemental_ifta_insurance_relocation.sql:109:136 [ws-comments.nospace] 00********00
+- `high` pii.credit-card db/migrations/0053_ancillary_revenue_optional_services.sql:270:30 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0053_ancillary_revenue_optional_services.sql:270:49 [raw] 00********00
+- `high` legal.financial-economics db/migrations/0053_ancillary_revenue_optional_services.sql:2:28 [raw] la*******te
+- `high` pii.credit-card db/migrations/0053_ancillary_revenue_optional_services.sql:270:30 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0053_ancillary_revenue_optional_services.sql:270:49 [unicode.casefold] 00********00
+- `high` legal.financial-economics db/migrations/0053_ancillary_revenue_optional_services.sql:2:28 [unicode.casefold] la*******te
+- `high` pii.credit-card db/migrations/0053_ancillary_revenue_optional_services.sql:270:30 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0053_ancillary_revenue_optional_services.sql:270:49 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0053_ancillary_revenue_optional_services.sql:270:30 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0053_ancillary_revenue_optional_services.sql:270:49 [ws-comments.nospace] 00********00
+- `medium` infra.domain db/migrations/0060_integration_infrastructure_security_hardening.sql:108:87 [unicode.casefold] SS*US
+- `medium` infra.domain db/migrations/0065_audit_chain_sequence_ordering.sql:48:87 [unicode.casefold] SS*US
+- `high` legal.financial-economics db/migrations/0067_synthetic_purchase_activation_controls.sql:3:54 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0067_synthetic_purchase_activation_controls.sql:17:94 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0067_synthetic_purchase_activation_controls.sql:3:54 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0067_synthetic_purchase_activation_controls.sql:17:94 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0067_synthetic_purchase_activation_controls.sql:17:94 [ws-comments] la*******te
+- `high` pii.credit-card db/migrations/0068_escrow_interest_end_exclusive_ranges.sql:31:44 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0068_escrow_interest_end_exclusive_ranges.sql:31:63 [raw] 00********00
+- `high` pii.credit-card db/migrations/0068_escrow_interest_end_exclusive_ranges.sql:31:44 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0068_escrow_interest_end_exclusive_ranges.sql:31:63 [unicode.casefold] 00********00
+- `high` pii.credit-card db/migrations/0068_escrow_interest_end_exclusive_ranges.sql:31:44 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0068_escrow_interest_end_exclusive_ranges.sql:31:63 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0068_escrow_interest_end_exclusive_ranges.sql:31:44 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0068_escrow_interest_end_exclusive_ranges.sql:31:63 [ws-comments.nospace] 00********00
+- `medium` infra.domain db/migrations/0071_contractor_audit_chain_visibility.sql:42:87 [unicode.casefold] SS*US
+- `medium` internal.process-metadata db/migrations/0098_performance_intelligence_foundation.sql:171:3 [raw] ad********on
+- `medium` internal.process-metadata db/migrations/0098_performance_intelligence_foundation.sql:171:44 [raw] ad********on
+- `medium` internal.process-metadata db/migrations/0098_performance_intelligence_foundation.sql:171:3 [unicode.casefold] ad********on
+- `medium` internal.process-metadata db/migrations/0098_performance_intelligence_foundation.sql:171:44 [unicode.casefold] ad********on
+- `medium` internal.process-metadata db/migrations/0098_performance_intelligence_foundation.sql:171:3 [ws-comments] ad********on
+- `medium` internal.process-metadata db/migrations/0098_performance_intelligence_foundation.sql:171:44 [ws-comments] ad********on
+- `medium` internal.process-metadata db/migrations/0098_performance_intelligence_foundation.sql:171:3 [ws-comments.nospace] ad********on
+- `medium` internal.process-metadata db/migrations/0098_performance_intelligence_foundation.sql:171:44 [ws-comments.nospace] ad********on
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:45:68 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:45:87 [raw] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:50:30 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:50:49 [raw] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:51:26 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:51:45 [raw] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:62:30 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:62:49 [raw] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:63:26 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:63:45 [raw] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:45:68 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:45:87 [unicode.casefold] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:50:30 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:50:49 [unicode.casefold] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:51:26 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:51:45 [unicode.casefold] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:62:30 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:62:49 [unicode.casefold] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:63:26 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:63:45 [unicode.casefold] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:45:68 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:45:87 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:50:30 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:50:49 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:51:26 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:51:45 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:62:30 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:62:49 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:63:26 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:63:45 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:45:68 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:45:87 [ws-comments.nospace] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:50:30 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:50:49 [ws-comments.nospace] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:51:26 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:51:45 [ws-comments.nospace] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:62:30 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:62:49 [ws-comments.nospace] 00********00
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:63:26 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0099_performance_schema_refinements.sql:63:45 [ws-comments.nospace] 00********00
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:36:30 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:36:49 [raw] 00********00
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:37:26 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:37:45 [raw] 00********00
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:36:30 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:36:49 [unicode.casefold] 00********00
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:37:26 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:37:45 [unicode.casefold] 00********00
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:36:30 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:36:49 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:37:26 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:37:45 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:36:30 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:36:49 [ws-comments.nospace] 00********00
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:37:26 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0100_performance_metric_observations.sql:37:45 [ws-comments.nospace] 00********00
+- `medium` internal.process-metadata db/migrations/0105_performance_rls_write_hardening.sql:4:16 [raw] ad********on
+- `medium` internal.process-metadata db/migrations/0105_performance_rls_write_hardening.sql:4:16 [unicode.casefold] ad********on
+- `high` pii.credit-card db/migrations/0107_legal_workflow_instance_uniqueness.sql:8:108 [raw] 00********0-
+- `high` pii.credit-card db/migrations/0107_legal_workflow_instance_uniqueness.sql:8:127 [raw] 00********00
+- `high` pii.credit-card db/migrations/0107_legal_workflow_instance_uniqueness.sql:8:108 [unicode.casefold] 00********0-
+- `high` pii.credit-card db/migrations/0107_legal_workflow_instance_uniqueness.sql:8:127 [unicode.casefold] 00********00
+- `high` pii.credit-card db/migrations/0107_legal_workflow_instance_uniqueness.sql:8:108 [ws-comments] 00********0-
+- `high` pii.credit-card db/migrations/0107_legal_workflow_instance_uniqueness.sql:8:127 [ws-comments] 00********00
+- `high` pii.credit-card db/migrations/0107_legal_workflow_instance_uniqueness.sql:8:108 [ws-comments.nospace] 00********0-
+- `high` pii.credit-card db/migrations/0107_legal_workflow_instance_uniqueness.sql:8:127 [ws-comments.nospace] 00********00
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:125:67 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:150:68 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:202:65 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:288:70 [raw] la*******te
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:125:67 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:150:68 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:202:65 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:288:70 [unicode.casefold] la*******te
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:125:67 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:150:68 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:202:65 [ws-comments] la*******te
+- `high` legal.financial-economics db/migrations/0114_legal_execution_operational_gates.sql:288:70 [ws-comments] la*******te
+- `high` legal.security-gap db/migrations/0132_document_download_token_retirement.sql:3:37 [raw] at********ce
+- `high` legal.security-gap db/migrations/0132_document_download_token_retirement.sql:3:37 [unicode.casefold] at********ce
+- `medium` internal.process-metadata db/migrations/0201_service_invalidation_charge_holds.sql:49:127 [raw] ad********on
+- `medium` internal.process-metadata db/migrations/0201_service_invalidation_charge_holds.sql:49:127 [unicode.casefold] ad********on
+- `medium` internal.process-metadata db/migrations/0201_service_invalidation_charge_holds.sql:49:127 [ws-comments] ad********on
+- `medium` infra.domain db/migrations/0223_role_derived_actor_identity.sql:189:87 [unicode.casefold] SS*US
+- `medium` internal.process-metadata db/migrations/0231_enforcement_permission_resolvers_definer.sql:8:4 [raw] ad********on
+- `medium` internal.process-metadata db/migrations/0231_enforcement_permission_resolvers_definer.sql:8:4 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata db/migrations/0231_enforcement_permission_resolvers_definer.sql:8:4 [unicode.casefold] ad********on
+- `high` legal.security-gap db/migrations/0233_evidence_submission_resolver_anonymous_revoke.sql:5:4 [raw] at********ce
+- `high` legal.security-gap db/migrations/0233_evidence_submission_resolver_anonymous_revoke.sql:5:4 [unicode.nfkc] at********ce
+- `high` legal.security-gap db/migrations/0233_evidence_submission_resolver_anonymous_revoke.sql:5:4 [unicode.casefold] at********ce
+- `high` secrets.credential-assignment deploy/env/staging-operations.env.example:9:12 [unicode.casefold] PA********rd
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:38:52 [raw] ir***ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:39:47 [raw] ir***ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:40:62 [raw] ny**ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:41:61 [raw] ny**ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:42:49 [raw] ky**ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:43:51 [raw] ne********ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:44:42 [raw] or******ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:45:56 [raw] ec****ov
+- `high` legal.financial-economics docs/ANCILLARY_OPTIONAL_SERVICES.md:10:54 [raw] in********in
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:38:52 [unicode.nfkc] ir***ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:39:47 [unicode.nfkc] ir***ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:40:62 [unicode.nfkc] ny**ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:41:61 [unicode.nfkc] ny**ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:42:49 [unicode.nfkc] ky**ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:43:51 [unicode.nfkc] ne********ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:44:42 [unicode.nfkc] or******ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:45:56 [unicode.nfkc] ec****ov
+- `high` legal.financial-economics docs/ANCILLARY_OPTIONAL_SERVICES.md:10:54 [unicode.nfkc] in********in
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:38:52 [unicode.casefold] ir***ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:39:47 [unicode.casefold] ir***ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:40:62 [unicode.casefold] ny**ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:41:61 [unicode.casefold] ny**ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:42:49 [unicode.casefold] ky**ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:43:51 [unicode.casefold] ne********ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:44:42 [unicode.casefold] or******ov
+- `medium` infra.domain docs/ANCILLARY_OPTIONAL_SERVICES.md:45:56 [unicode.casefold] ec****ov
+- `high` legal.financial-economics docs/ANCILLARY_OPTIONAL_SERVICES.md:10:54 [unicode.casefold] in********in
+- `high` legal.financial-economics docs/DEPLOYMENT.md:96:63 [raw] la*******te
+- `high` legal.financial-economics docs/DEPLOYMENT.md:96:63 [unicode.casefold] la*******te
+- `high` legal.financial-economics docs/ENVIRONMENTS.md:12:88 [raw] la*******te
+- `high` legal.financial-economics docs/ENVIRONMENTS.md:66:3 [raw] la*******te
+- `high` legal.financial-economics docs/ENVIRONMENTS.md:12:88 [unicode.casefold] la*******te
+- `high` legal.financial-economics docs/ENVIRONMENTS.md:66:3 [unicode.casefold] la*******te
+- `high` legal.financial-economics docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md:31:133 [raw] la*******te
+- `high` legal.financial-economics docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md:31:133 [unicode.nfkc] la*******te
+- `high` legal.financial-economics docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md:31:133 [unicode.casefold] la*******te
+- `medium` infra.domain docs/FINAL_DELIVERY_PACKAGE.md:11:65 [raw] gi******om
+- `medium` infra.domain docs/FINAL_DELIVERY_PACKAGE.md:11:65 [unicode.nfkc] gi******om
+- `medium` infra.domain docs/FINAL_DELIVERY_PACKAGE.md:11:65 [unicode.casefold] gi******om
+- `high` legal.financial-economics docs/FINAL_TARGETED_RELEASE_CANDIDATE.md:55:128 [raw] la*******te
+- `high` legal.financial-economics docs/FINAL_TARGETED_RELEASE_CANDIDATE.md:55:128 [unicode.nfkc] la*******te
+- `high` legal.financial-economics docs/FINAL_TARGETED_RELEASE_CANDIDATE.md:55:128 [unicode.casefold] la*******te
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:10:54 [raw] ad********on
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:21:42 [raw] la********ce
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:26:43 [raw] la********ce
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:49:395 [raw] ad********on
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:64:42 [raw] ad********on
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:80:4 [raw] la********ce
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:202:23 [raw] wa**-3
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:202:112 [raw] wa**-3
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:10:54 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:21:42 [unicode.nfkc] la********ce
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:26:43 [unicode.nfkc] la********ce
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:49:395 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:64:42 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:80:4 [unicode.nfkc] la********ce
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:202:23 [unicode.nfkc] wa**-3
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:202:112 [unicode.nfkc] wa**-3
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:10:54 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:21:42 [unicode.casefold] la********ce
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:26:43 [unicode.casefold] la********ce
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:49:395 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:64:42 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:80:4 [unicode.casefold] la********ce
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:202:23 [unicode.casefold] wa**-3
+- `medium` internal.process-metadata docs/INDEPENDENT_ASSURANCE_REGISTER.md:202:112 [unicode.casefold] wa**-3
+- `high` legal.financial-economics docs/LEGAL_DOCUMENT_SYSTEM.md:32:312 [raw] la*******te
+- `high` legal.financial-economics docs/LEGAL_DOCUMENT_SYSTEM.md:32:312 [unicode.casefold] la*******te
+- `high` legal.financial-economics docs/LIFECYCLE_MODULES.md:21:66 [raw] la*******te
+- `high` legal.financial-economics docs/LIFECYCLE_MODULES.md:46:77 [raw] la*******te
+- `high` legal.financial-economics docs/LIFECYCLE_MODULES.md:21:66 [unicode.casefold] la*******te
+- `high` legal.financial-economics docs/LIFECYCLE_MODULES.md:46:77 [unicode.casefold] la*******te
+- `medium` internal.process-metadata docs/PHASE10_ALGORITHM_LIMITATIONS_CALIBRATION.md:19:99 [raw] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ALGORITHM_LIMITATIONS_CALIBRATION.md:19:99 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ALGORITHM_LIMITATIONS_CALIBRATION.md:19:99 [unicode.casefold] ad********on
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:28:45 [raw] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:29:37 [raw] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:30:63 [raw] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:31:64 [raw] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:32:55 [raw] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:33:43 [raw] ec****ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:34:36 [raw] cv****rg
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:38:175 [raw] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:111:726 [raw] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:115:28 [raw] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:119:33 [raw] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:181:33 [raw] ad********on
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:28:45 [unicode.nfkc] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:29:37 [unicode.nfkc] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:30:63 [unicode.nfkc] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:31:64 [unicode.nfkc] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:32:55 [unicode.nfkc] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:33:43 [unicode.nfkc] ec****ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:34:36 [unicode.nfkc] cv****rg
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:38:175 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:111:726 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:115:28 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:119:33 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:181:33 [unicode.nfkc] ad********on
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:28:45 [unicode.casefold] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:29:37 [unicode.casefold] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:30:63 [unicode.casefold] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:31:64 [unicode.casefold] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:32:55 [unicode.casefold] do***ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:33:43 [unicode.casefold] ec****ov
+- `medium` infra.domain docs/PHASE10_ARCHITECTURE.md:34:36 [unicode.casefold] cv****rg
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:38:175 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:111:726 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:115:28 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:119:33 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/PHASE10_ARCHITECTURE.md:181:33 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/PHASE10_DATA_DICTIONARY.md:21:52 [raw] ad********on
+- `medium` internal.process-metadata docs/PHASE10_DATA_DICTIONARY.md:56:281 [raw] ad********on
+- `medium` internal.process-metadata docs/PHASE10_DATA_DICTIONARY.md:21:52 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/PHASE10_DATA_DICTIONARY.md:56:281 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/PHASE10_DATA_DICTIONARY.md:21:52 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/PHASE10_DATA_DICTIONARY.md:56:281 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:24:68 [raw] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:30:139 [raw] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:33:9 [raw] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:33:71 [raw] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:24:68 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:30:139 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:33:9 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:33:71 [unicode.nfkc] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:24:68 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:30:139 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:33:9 [unicode.casefold] ad********on
+- `medium` internal.process-metadata docs/PHASE10_REQUIREMENTS_TRACEABILITY.md:33:71 [unicode.casefold] ad********on
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:9:63 [raw] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:10:53 [raw] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:11:69 [raw] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:12:61 [raw] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:13:63 [raw] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:19:66 [raw] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:20:50 [raw] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:21:41 [raw] do***ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:21:105 [raw] do***ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:22:62 [raw] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:23:65 [raw] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:29:67 [raw] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:30:55 [raw] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:31:77 [raw] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:31:171 [raw] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:32:73 [raw] in**ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:38:64 [raw] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:39:50 [raw] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:40:95 [raw] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:40:245 [raw] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:41:57 [raw] il*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:42:34 [raw] il*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:43:51 [raw] in**ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:43:127 [raw] in**ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:44:64 [raw] in**ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:9:63 [unicode.nfkc] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:10:53 [unicode.nfkc] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:11:69 [unicode.nfkc] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:12:61 [unicode.nfkc] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:13:63 [unicode.nfkc] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:19:66 [unicode.nfkc] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:20:50 [unicode.nfkc] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:21:41 [unicode.nfkc] do***ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:21:105 [unicode.nfkc] do***ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:22:62 [unicode.nfkc] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:23:65 [unicode.nfkc] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:29:67 [unicode.nfkc] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:30:55 [unicode.nfkc] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:31:77 [unicode.nfkc] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:31:171 [unicode.nfkc] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:32:73 [unicode.nfkc] in**ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:38:64 [unicode.nfkc] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:39:50 [unicode.nfkc] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:40:95 [unicode.nfkc] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:40:245 [unicode.nfkc] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:41:57 [unicode.nfkc] il*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:42:34 [unicode.nfkc] il*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:43:51 [unicode.nfkc] in**ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:43:127 [unicode.nfkc] in**ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:44:64 [unicode.nfkc] in**ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:9:63 [unicode.casefold] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:10:53 [unicode.casefold] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:11:69 [unicode.casefold] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:12:61 [unicode.casefold] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:13:63 [unicode.casefold] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:19:66 [unicode.casefold] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:20:50 [unicode.casefold] ec****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:21:41 [unicode.casefold] do***ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:21:105 [unicode.casefold] do***ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:22:62 [unicode.casefold] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:23:65 [unicode.casefold] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:29:67 [unicode.casefold] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:30:55 [unicode.casefold] ho*****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:31:77 [unicode.casefold] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:31:171 [unicode.casefold] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:32:73 [unicode.casefold] in**ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:38:64 [unicode.casefold] il****ov
+- `medium` infra.domain docs/PHASE11_LEGAL_RESEARCH_REGISTER.md:39:50 [unicode.casefold] il****ov
+- … 11913 more in JSON
+## Coverage gaps
+- `medium` coverage_gap <watchlist>: WATCHLIST_REQUIRED: no watchlist configured
+- `low` coverage_gap .env.example: no comment grammar for .example; ws-comments lane skipped
+- `low` coverage_gap .env.operations.example: no comment grammar for .example; ws-comments lane skipped
+- `low` coverage_gap .env.production.example: no comment grammar for .example; ws-comments lane skipped
+- `low` coverage_gap .env.staging.example: no comment grammar for .example; ws-comments lane skipped
+- `low` coverage_gap .gitattributes: no comment grammar for .; ws-comments lane skipped
+- `low` coverage_gap .gitignore: no comment grammar for .; ws-comments lane skipped
+- `low` coverage_gap AGENTS.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap README.md: no comment grammar for .md; ws-comments lane skipped
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 33:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 34:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 35:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 36:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 37:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 39:29 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 40:31 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 51:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 33:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 34:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 35:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 36:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 37:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 39:29 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 40:31 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/decisions/page.tsx: dynamic template/concat at 51:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/page.tsx: dynamic template/concat at 66:49 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/administration/page.tsx: dynamic template/concat at 66:49 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 12:35 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 67:73 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 77:238 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 85:166 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 94:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 94:66 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 94:162 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 94:311 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 98:2490 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 101:213 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 101:251 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 102:224 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 102:269 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 102:344 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 102:410 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 105:235 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 105:282 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 109:204 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 109:305 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 109:442 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 109:543 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:188 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:232 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:334 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:402 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:1811 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:1871 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 112:234 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 112:354 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 112:529 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 12:35 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 67:73 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 77:238 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 85:166 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 94:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 94:66 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 94:162 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 94:311 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 98:2490 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 101:213 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 101:251 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 102:224 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 102:269 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 102:344 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 102:410 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 105:235 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 105:282 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 109:204 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 109:305 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 109:442 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 109:543 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:188 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:232 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:334 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:402 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:1811 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 110:1871 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 112:234 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 112:354 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ancillary-revenue/page.tsx: dynamic template/concat at 112:529 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 85:228 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 86:255 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 86:463 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 87:274 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 88:242 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 88:277 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 90:270 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 90:344 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 90:441 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 90:484 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 90:552 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 128:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 128:85 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:264 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:619 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:926 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:1105 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:1268 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:1462 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 131:196 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 131:263 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 137:49 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 137:83 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 138:65 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 142:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 143:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 144:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 145:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 153:129 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 154:87 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 155:85 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 156:83 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 157:90 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 158:85 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 159:87 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 161:114 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 162:30 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 169:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 169:52 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 169:98 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 173:208 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 176:224 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 85:228 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 86:255 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 86:463 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 87:274 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 88:242 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 88:277 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 90:270 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 90:344 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 90:441 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 90:484 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 90:552 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 128:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 128:85 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:264 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:619 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:926 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:1105 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:1268 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 129:1462 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 131:196 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 131:263 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 137:49 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 137:83 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 138:65 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 142:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 143:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 144:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 145:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 153:129 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 154:87 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 155:85 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 156:83 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 157:90 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 158:85 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 159:87 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 161:114 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 162:30 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 169:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 169:52 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 169:98 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 173:208 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/compliance/page.tsx: dynamic template/concat at 176:224 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 94:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 100:270 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 101:139 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 102:147 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 104:97 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 108:57 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 108:157 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 112:410 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 113:258 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 113:337 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 114:345 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 119:305 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 128:401 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 128:581 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 140:325 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 140:416 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 141:277 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 145:394 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 149:386 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 149:551 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 151:243 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 94:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 100:270 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 101:139 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 102:147 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 104:97 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 108:57 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 108:157 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 112:410 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 113:258 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 113:337 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 114:345 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 119:305 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 128:401 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 128:581 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 140:325 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 140:416 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 141:277 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 145:394 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 149:386 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 149:551 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/[id]/page.tsx: dynamic template/concat at 151:243 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/page.tsx: dynamic template/concat at 73:176 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/page.tsx: dynamic template/concat at 79:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/page.tsx: dynamic template/concat at 73:176 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/contractors/page.tsx: dynamic template/concat at 79:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 107:117 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 110:124 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 111:118 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 112:141 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 113:53 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 113:117 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 114:40 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 114:102 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 130:236 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 131:188 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 149:58 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 151:76 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 152:49 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 153:62 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 154:72 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 167:52 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 169:97 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 177:56 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 178:73 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 107:117 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 110:124 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 111:118 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 112:141 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 113:53 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 113:117 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 114:40 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 114:102 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 130:236 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 131:188 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 149:58 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 151:76 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 152:49 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 153:62 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 154:72 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 167:52 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 169:97 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 177:56 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/dashboard/page.tsx: dynamic template/concat at 178:73 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 81:99 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 82:108 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 83:121 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 84:118 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 85:89 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 121:224 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 121:342 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 121:601 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 129:17 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 129:59 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 129:162 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 129:324 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 129:567 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 177:165 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 177:207 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 177:244 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 178:181 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 178:237 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 178:337 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 179:184 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 179:226 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 179:276 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 179:353 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 81:99 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 82:108 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 83:121 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 84:118 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 85:89 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 121:224 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 121:342 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 121:601 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 129:17 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 129:59 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 129:162 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 129:324 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 129:567 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 177:165 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 177:207 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 177:244 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 178:181 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 178:237 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 178:337 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 179:184 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 179:226 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 179:276 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment-financing/page.tsx: dynamic template/concat at 179:353 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment/page.tsx: dynamic template/concat at 35:69 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment/page.tsx: dynamic template/concat at 65:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment/page.tsx: dynamic template/concat at 65:82 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment/page.tsx: dynamic template/concat at 65:122 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment/page.tsx: dynamic template/concat at 65:185 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment/page.tsx: dynamic template/concat at 35:69 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment/page.tsx: dynamic template/concat at 65:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment/page.tsx: dynamic template/concat at 65:82 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment/page.tsx: dynamic template/concat at 65:122 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/equipment/page.tsx: dynamic template/concat at 65:185 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/error.tsx: dynamic template/concat at 17:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/error.tsx: dynamic template/concat at 17:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 11:10 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 140:358 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 141:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 158:245 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 158:288 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 159:223 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 162:254 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 11:10 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 140:358 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 141:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 158:245 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 158:288 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 159:223 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/escrow-reserves/page.tsx: dynamic template/concat at 162:254 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/integrations/page.tsx: dynamic template/concat at 20:909 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/integrations/page.tsx: dynamic template/concat at 20:1283 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/integrations/page.tsx: dynamic template/concat at 27:224 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/integrations/page.tsx: dynamic template/concat at 20:909 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/integrations/page.tsx: dynamic template/concat at 20:1283 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/integrations/page.tsx: dynamic template/concat at 27:224 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 16:47 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 19:58 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 22:80 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 72:179 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 91:217 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 111:93 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 126:100 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 127:118 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 130:84 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 131:84 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 138:89 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 156:318 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 158:167 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 159:143 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 16:47 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 19:58 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 22:80 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 72:179 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 91:217 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 111:93 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 126:100 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 127:118 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 130:84 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 131:84 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 138:89 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 156:318 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 158:167 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx: dynamic template/concat at 159:143 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 41:236 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 53:243 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 53:273 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 53:335 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 64:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 67:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 69:32 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 69:106 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 77:79 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 41:236 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 53:243 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 53:273 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 53:335 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 64:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 67:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 69:32 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 69:106 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/lease-agreements/page.tsx: dynamic template/concat at 77:79 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 70:50 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 80:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 81:181 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 81:330 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 81:431 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 88:98 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 89:153 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 89:302 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 93:25 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 94:165 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 100:24 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 100:183 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 109:72 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 110:24 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 114:196 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 124:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 124:93 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 124:182 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 124:271 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 70:50 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 80:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 81:181 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 81:330 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 81:431 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 88:98 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 89:153 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 89:302 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 93:25 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 94:165 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 100:24 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 100:183 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 109:72 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 110:24 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 114:196 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 124:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 124:93 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 124:182 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/[templateId]/page.tsx: dynamic template/concat at 124:271 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/page.tsx: dynamic template/concat at 47:115 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/page.tsx: dynamic template/concat at 57:7 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/page.tsx: dynamic template/concat at 58:39 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/page.tsx: dynamic template/concat at 58:219 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/page.tsx: dynamic template/concat at 59:215 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/page.tsx: dynamic template/concat at 47:115 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/page.tsx: dynamic template/concat at 57:7 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/page.tsx: dynamic template/concat at 58:39 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/page.tsx: dynamic template/concat at 58:219 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-documents/page.tsx: dynamic template/concat at 59:215 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 110:309 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 169:196 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 193:19 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 198:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 199:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 200:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 202:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 204:56 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 209:56 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 110:309 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 169:196 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 193:19 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 198:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 199:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 200:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 202:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 204:56 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/[workflowId]/page.tsx: dynamic template/concat at 209:56 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 86:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 90:76 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 91:88 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 114:128 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 125:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 126:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 127:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 140:70 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 143:293 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 145:103 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 149:85 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 149:222 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 86:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 90:76 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 91:88 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 114:128 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 125:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 126:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 127:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 140:70 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 143:293 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 145:103 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 149:85 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/page.tsx: dynamic template/concat at 149:222 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/sign/[sessionId]/page.tsx: dynamic template/concat at 38:19 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/sign/[sessionId]/page.tsx: dynamic template/concat at 44:59 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/sign/[sessionId]/page.tsx: dynamic template/concat at 38:19 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/legal-workflows/sign/[sessionId]/page.tsx: dynamic template/concat at 44:59 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operating-kpis/page.tsx: dynamic template/concat at 18:64 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operating-kpis/page.tsx: dynamic template/concat at 80:201 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operating-kpis/page.tsx: dynamic template/concat at 80:244 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operating-kpis/page.tsx: dynamic template/concat at 82:255 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operating-kpis/page.tsx: dynamic template/concat at 18:64 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operating-kpis/page.tsx: dynamic template/concat at 80:201 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operating-kpis/page.tsx: dynamic template/concat at 80:244 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operating-kpis/page.tsx: dynamic template/concat at 82:255 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operations/page.tsx: dynamic template/concat at 38:70 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operations/page.tsx: dynamic template/concat at 39:36 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operations/page.tsx: dynamic template/concat at 40:32 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operations/page.tsx: dynamic template/concat at 38:70 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operations/page.tsx: dynamic template/concat at 39:36 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/operations/page.tsx: dynamic template/concat at 40:32 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 47:84 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 76:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 76:53 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 76:316 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 76:610 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 76:782 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 109:253 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 112:245 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 117:126 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 47:84 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 76:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 76:53 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 76:316 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 76:610 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 76:782 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 109:253 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 112:245 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/ownership-progress/page.tsx: dynamic template/concat at 117:126 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 77:103 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 79:93 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 80:64 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 80:106 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 175:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 176:21 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 181:42 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 187:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 187:87 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 77:103 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 79:93 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 80:64 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 80:106 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 175:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 176:21 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 181:42 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 187:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/analytics/page.tsx: dynamic template/concat at 187:87 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 87:379 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 9:99 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 10:101 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 18:29 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 84:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 85:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 86:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 87:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 88:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 90:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 94:49 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 95:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 99:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 100:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 101:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 102:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 103:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 104:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 108:52 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 109:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 113:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 114:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 115:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 116:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 117:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 118:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 124:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 128:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 129:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 130:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 131:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 132:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 138:43 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 139:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 143:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 144:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 145:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 146:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 147:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 151:48 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 152:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 167:59 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 172:183 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 182:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 184:36 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 185:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 186:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 216:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 218:72 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 87:379 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 9:99 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 10:101 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 18:29 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 84:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 85:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 86:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 87:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 88:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 90:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 94:49 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 95:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 99:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 100:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 101:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 102:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 103:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 104:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 108:52 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 109:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 113:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 114:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 115:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 116:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 117:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 118:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 124:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 128:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 129:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 130:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 131:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 132:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 138:43 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 139:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 143:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 144:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 145:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 146:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 147:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 151:48 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 152:26 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 167:59 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 172:183 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 182:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 184:36 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 185:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 186:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 216:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/operations/page.tsx: dynamic template/concat at 218:72 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 33:29 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 210:107 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 242:143 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 242:196 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 242:285 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 243:129 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 243:183 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 243:309 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 244:145 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 244:256 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 244:392 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 249:194 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 256:133 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 258:87 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 259:54 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 259:109 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 260:62 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 262:60 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 263:63 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 263:184 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 267:64 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 267:263 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 268:333 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 276:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 276:82 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 282:100 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 283:63 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 284:60 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 285:61 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 322:50 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 326:35 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 339:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 341:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 342:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 343:57 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 345:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 346:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 346:129 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 364:322 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 367:377 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 373:450 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 383:28 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 387:95 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 388:77 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 425:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 426:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 427:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 427:95 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 33:29 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 210:107 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 242:143 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 242:196 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 242:285 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 243:129 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 243:183 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 243:309 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 244:145 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 244:256 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 244:392 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 249:194 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 256:133 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 258:87 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 259:54 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 259:109 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 260:62 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 262:60 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 263:63 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 263:184 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 267:64 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 267:263 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 268:333 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 276:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 276:82 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 282:100 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 283:63 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 284:60 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 285:61 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 322:50 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 326:35 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 339:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 341:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 342:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 343:57 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 345:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 346:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 346:129 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 364:322 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 367:377 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 373:450 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 383:28 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 387:95 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 388:77 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 425:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 426:5 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 427:16 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/page.tsx: dynamic template/concat at 427:95 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 139:259 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 152:58 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 168:183 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 26:10 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 84:47 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 85:75 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 117:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 118:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 122:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 132:215 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 133:217 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 139:263 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 150:15 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 151:15 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 152:62 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 158:40 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 165:24 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 168:24 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 168:187 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 169:13 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 170:13 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 183:246 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 183:343 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 184:548 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 184:679 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 200:197 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 207:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 207:73 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 207:157 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 208:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 208:125 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 208:220 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 209:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 209:119 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 209:216 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 210:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 210:117 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 210:220 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 211:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 211:128 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 211:235 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 212:15 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 139:259 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 152:58 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 168:183 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 26:10 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 84:47 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 85:75 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 117:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 118:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 122:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 132:215 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 133:217 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 139:263 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 150:15 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 151:15 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 152:62 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 158:40 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 165:24 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 168:24 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 168:187 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 169:13 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 170:13 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 183:246 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 183:343 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 184:548 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 184:679 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 200:197 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 207:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 207:73 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 207:157 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 208:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 208:125 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 208:220 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 209:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 209:119 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 209:216 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 210:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 210:117 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 210:220 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 211:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 211:128 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 211:235 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/policy/page.tsx: dynamic template/concat at 212:15 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 64:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 65:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 66:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 67:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 68:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 74:323 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 64:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 65:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 66:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 67:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 68:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/screening/page.tsx: dynamic template/concat at 74:323 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 74:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 79:14 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 80:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 86:397 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 90:50 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 90:110 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 93:157 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 99:304 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 111:66 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 114:67 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 115:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 116:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 116:80 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 117:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 118:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 124:70 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 126:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 128:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 74:22 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 79:14 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 80:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 86:397 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 90:50 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 90:110 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 93:157 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 99:304 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 111:66 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 114:67 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 115:9 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 116:41 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 116:80 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 117:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 118:20 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 124:70 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 126:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx: dynamic template/concat at 128:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 6:10 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 11:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 71:23 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 85:69 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 97:63 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 98:96 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 99:32 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 99:143 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 6:10 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 11:27 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 71:23 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 85:69 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 97:63 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 98:96 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 99:32 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/reports/page.tsx: dynamic template/concat at 99:143 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 10:32 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 74:23 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 75:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 75:115 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 140:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 141:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 143:58 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 143:198 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 158:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 172:342 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 173:256 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 10:32 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 74:23 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 75:18 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 75:115 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 140:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 141:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 143:58 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 143:198 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 158:11 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 172:342 not statically resolvable
+- `medium` unresolved_normalization app/(authenticated)/settlements/page.tsx: dynamic template/concat at 173:256 not statically resolvable
+- `medium` unresolved_normalization app/api/audit/export/route.ts: dynamic template/concat at 10:27 not statically resolvable
+- `medium` unresolved_normalization app/api/audit/export/route.ts: dynamic template/concat at 10:27 not statically resolvable
+- `medium` unresolved_normalization app/api/documents/[documentId]/download/route.ts: dynamic template/concat at 19:103 not statically resolvable
+- `medium` unresolved_normalization app/api/documents/[documentId]/download/route.ts: dynamic template/concat at 23:30 not statically resolvable
+- `medium` unresolved_normalization app/api/documents/[documentId]/download/route.ts: dynamic template/concat at 19:103 not statically resolvable
+- `medium` unresolved_normalization app/api/documents/[documentId]/download/route.ts: dynamic template/concat at 23:30 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 53:48 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 57:35 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 58:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 59:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 60:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 61:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 62:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 63:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 64:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 65:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 72:37 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 73:16 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 74:16 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 75:16 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 76:16 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 81:37 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 82:16 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 83:16 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 53:48 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 57:35 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 58:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 59:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 60:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 61:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 62:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 63:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 64:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 65:14 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 72:37 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 73:16 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 74:16 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 75:16 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 76:16 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 81:37 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 82:16 not statically resolvable
+- `medium` unresolved_normalization app/api/finance/profitability-pdf/route.ts: dynamic template/concat at 83:16 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/package-zip/route.ts: dynamic template/concat at 31:16 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/package-zip/route.ts: dynamic template/concat at 32:16 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/package-zip/route.ts: dynamic template/concat at 33:35 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/package-zip/route.ts: dynamic template/concat at 35:31 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/package-zip/route.ts: dynamic template/concat at 41:121 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/package-zip/route.ts: dynamic template/concat at 31:16 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/package-zip/route.ts: dynamic template/concat at 32:16 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/package-zip/route.ts: dynamic template/concat at 33:35 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/package-zip/route.ts: dynamic template/concat at 35:31 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/package-zip/route.ts: dynamic template/concat at 41:121 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/template/[templateId]/redline/route.ts: dynamic template/concat at 17:46 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/template/[templateId]/redline/route.ts: dynamic template/concat at 18:28 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/template/[templateId]/redline/route.ts: dynamic template/concat at 24:32 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/template/[templateId]/redline/route.ts: dynamic template/concat at 17:46 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/template/[templateId]/redline/route.ts: dynamic template/concat at 18:28 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/template/[templateId]/redline/route.ts: dynamic template/concat at 24:32 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/version/[versionId]/docx/route.ts: dynamic template/concat at 7:20 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/version/[versionId]/docx/route.ts: dynamic template/concat at 11:30 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/version/[versionId]/docx/route.ts: dynamic template/concat at 7:20 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/version/[versionId]/docx/route.ts: dynamic template/concat at 11:30 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/version/[versionId]/pdf/route.ts: dynamic template/concat at 7:20 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/version/[versionId]/pdf/route.ts: dynamic template/concat at 11:30 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/version/[versionId]/pdf/route.ts: dynamic template/concat at 7:20 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-documents/version/[versionId]/pdf/route.ts: dynamic template/concat at 11:30 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-workflows/[report]/[format]/route.ts: dynamic template/concat at 21:20 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-workflows/[report]/[format]/route.ts: dynamic template/concat at 41:125 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-workflows/[report]/[format]/route.ts: dynamic template/concat at 43:113 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-workflows/[report]/[format]/route.ts: dynamic template/concat at 21:20 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-workflows/[report]/[format]/route.ts: dynamic template/concat at 41:125 not statically resolvable
+- `medium` unresolved_normalization app/api/legal-workflows/[report]/[format]/route.ts: dynamic template/concat at 43:113 not statically resolvable
+- `medium` unresolved_normalization app/api/portal/performance-report.pdf/route.ts: dynamic template/concat at 28:47 not statically resolvable
+- `medium` unresolved_normalization app/api/portal/performance-report.pdf/route.ts: dynamic template/concat at 29:37 not statically resolvable
+- `medium` unresolved_normalization app/api/portal/performance-report.pdf/route.ts: dynamic template/concat at 33:53 not statically resolvable
+- `medium` unresolved_normalization app/api/portal/performance-report.pdf/route.ts: dynamic template/concat at 28:47 not statically resolvable
+- `medium` unresolved_normalization app/api/portal/performance-report.pdf/route.ts: dynamic template/concat at 29:37 not statically resolvable
+- `medium` unresolved_normalization app/api/portal/performance-report.pdf/route.ts: dynamic template/concat at 33:53 not statically resolvable
+- `medium` unresolved_normalization app/api/webhooks/signature/[provider]/[organizationId]/route.ts: dynamic template/concat at 57:10 not statically resolvable
+- `medium` unresolved_normalization app/api/webhooks/signature/[provider]/[organizationId]/route.ts: dynamic template/concat at 57:10 not statically resolvable
+- `low` coverage_gap app/globals.css: no comment grammar for .css; ws-comments lane skipped
+- `medium` unresolved_normalization app/login/page.tsx: dynamic template/concat at 31:30 not statically resolvable
+- `medium` unresolved_normalization app/login/page.tsx: dynamic template/concat at 31:30 not statically resolvable
+- `medium` unresolved_normalization app/mfa-setup/page.tsx: dynamic template/concat at 53:30 not statically resolvable
+- `medium` unresolved_normalization app/mfa-setup/page.tsx: dynamic template/concat at 59:30 not statically resolvable
+- `medium` unresolved_normalization app/mfa-setup/page.tsx: dynamic template/concat at 70:28 not statically resolvable
+- `medium` unresolved_normalization app/mfa-setup/page.tsx: dynamic template/concat at 53:30 not statically resolvable
+- `medium` unresolved_normalization app/mfa-setup/page.tsx: dynamic template/concat at 59:30 not statically resolvable
+- `medium` unresolved_normalization app/mfa-setup/page.tsx: dynamic template/concat at 70:28 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/page.tsx: dynamic template/concat at 90:58 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/page.tsx: dynamic template/concat at 90:91 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/page.tsx: dynamic template/concat at 142:15 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/page.tsx: dynamic template/concat at 143:26 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/page.tsx: dynamic template/concat at 145:261 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/page.tsx: dynamic template/concat at 90:58 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/page.tsx: dynamic template/concat at 90:91 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/page.tsx: dynamic template/concat at 142:15 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/page.tsx: dynamic template/concat at 143:26 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/page.tsx: dynamic template/concat at 145:261 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/sign/[sessionId]/page.tsx: dynamic template/concat at 66:57 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/sign/[sessionId]/page.tsx: dynamic template/concat at 78:68 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/sign/[sessionId]/page.tsx: dynamic template/concat at 66:57 not statically resolvable
+- `medium` unresolved_normalization app/portal/agreements/sign/[sessionId]/page.tsx: dynamic template/concat at 78:68 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 110:178 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 111:180 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 112:163 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 113:71 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 113:104 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 114:103 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 119:99 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 119:279 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 133:253 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 138:237 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 148:295 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 148:369 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 148:466 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 155:13 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 156:206 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 157:13 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 158:118 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 159:62 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 159:522 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 162:316 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 163:279 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 163:325 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 163:404 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 164:263 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 164:318 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 164:396 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 165:290 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 187:266 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 187:300 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 201:312 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 214:73 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 110:178 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 111:180 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 112:163 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 113:71 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 113:104 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 114:103 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 119:99 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 119:279 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 133:253 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 138:237 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 148:295 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 148:369 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 148:466 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 155:13 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 156:206 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 157:13 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 158:118 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 159:62 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 159:522 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 162:316 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 163:279 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 163:325 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 163:404 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 164:263 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 164:318 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 164:396 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 165:290 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 187:266 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 187:300 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 201:312 not statically resolvable
+- `medium` unresolved_normalization app/portal/page.tsx: dynamic template/concat at 214:73 not statically resolvable
+- `medium` unresolved_normalization app/portal/performance/page.tsx: dynamic template/concat at 62:407 not statically resolvable
+- `medium` unresolved_normalization app/portal/performance/page.tsx: dynamic template/concat at 66:60 not statically resolvable
+- `medium` unresolved_normalization app/portal/performance/page.tsx: dynamic template/concat at 73:306 not statically resolvable
+- `medium` unresolved_normalization app/portal/performance/page.tsx: dynamic template/concat at 85:446 not statically resolvable
+- `medium` unresolved_normalization app/portal/performance/page.tsx: dynamic template/concat at 62:407 not statically resolvable
+- `medium` unresolved_normalization app/portal/performance/page.tsx: dynamic template/concat at 66:60 not statically resolvable
+- `medium` unresolved_normalization app/portal/performance/page.tsx: dynamic template/concat at 73:306 not statically resolvable
+- `medium` unresolved_normalization app/portal/performance/page.tsx: dynamic template/concat at 85:446 not statically resolvable
+- `low` coverage_gap backups/.gitignore: no comment grammar for .; ws-comments lane skipped
+- `low` coverage_gap build/legal-validation.json: no comment grammar for .json; ws-comments lane skipped
+- `medium` unresolved_normalization components/ancillary/ancillary-calculator.tsx: dynamic template/concat at 6:40 not statically resolvable
+- `medium` unresolved_normalization components/ancillary/ancillary-calculator.tsx: dynamic template/concat at 29:176 not statically resolvable
+- `medium` unresolved_normalization components/ancillary/ancillary-calculator.tsx: dynamic template/concat at 31:140 not statically resolvable
+- `medium` unresolved_normalization components/ancillary/ancillary-calculator.tsx: dynamic template/concat at 6:40 not statically resolvable
+- `medium` unresolved_normalization components/ancillary/ancillary-calculator.tsx: dynamic template/concat at 29:176 not statically resolvable
+- `medium` unresolved_normalization components/ancillary/ancillary-calculator.tsx: dynamic template/concat at 31:140 not statically resolvable
+- `medium` unresolved_normalization components/ancillary/ancillary-charts.tsx: dynamic template/concat at 15:354 not statically resolvable
+- `medium` unresolved_normalization components/ancillary/ancillary-charts.tsx: dynamic template/concat at 16:332 not statically resolvable
+- `medium` unresolved_normalization components/ancillary/ancillary-charts.tsx: dynamic template/concat at 15:354 not statically resolvable
+- `medium` unresolved_normalization components/ancillary/ancillary-charts.tsx: dynamic template/concat at 16:332 not statically resolvable
+- `medium` unresolved_normalization components/contractors/contractor-directory.tsx: dynamic template/concat at 52:195 not statically resolvable
+- `medium` unresolved_normalization components/contractors/contractor-directory.tsx: dynamic template/concat at 54:205 not statically resolvable
+- `medium` unresolved_normalization components/contractors/contractor-directory.tsx: dynamic template/concat at 57:112 not statically resolvable
+- `medium` unresolved_normalization components/contractors/contractor-directory.tsx: dynamic template/concat at 58:217 not statically resolvable
+- `medium` unresolved_normalization components/contractors/contractor-directory.tsx: dynamic template/concat at 52:195 not statically resolvable
+- `medium` unresolved_normalization components/contractors/contractor-directory.tsx: dynamic template/concat at 54:205 not statically resolvable
+- `medium` unresolved_normalization components/contractors/contractor-directory.tsx: dynamic template/concat at 57:112 not statically resolvable
+- `medium` unresolved_normalization components/contractors/contractor-directory.tsx: dynamic template/concat at 58:217 not statically resolvable
+- `medium` unresolved_normalization components/dashboard/executive-charts.tsx: dynamic template/concat at 15:41 not statically resolvable
+- `medium` unresolved_normalization components/dashboard/executive-charts.tsx: dynamic template/concat at 15:41 not statically resolvable
+- `medium` unresolved_normalization components/equipment/equipment-directory.tsx: dynamic template/concat at 39:595 not statically resolvable
+- `medium` unresolved_normalization components/equipment/equipment-directory.tsx: dynamic template/concat at 39:1182 not statically resolvable
+- `medium` unresolved_normalization components/equipment/equipment-directory.tsx: dynamic template/concat at 39:595 not statically resolvable
+- `medium` unresolved_normalization components/equipment/equipment-directory.tsx: dynamic template/concat at 39:1182 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 53:10 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 57:10 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 62:34 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 63:33 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 65:32 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 133:537 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 133:796 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 138:66 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 140:64 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 141:71 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 143:50 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 144:62 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 144:121 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 145:55 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 53:10 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 57:10 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 62:34 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 63:33 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 65:32 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 133:537 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 133:796 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 138:66 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 140:64 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 141:71 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 143:50 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 144:62 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 144:121 not statically resolvable
+- `medium` unresolved_normalization components/finance/equipment-capital-simulator.tsx: dynamic template/concat at 145:55 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 109:10 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 113:10 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 132:283 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 255:107 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 412:155 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 415:107 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 416:127 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 417:156 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 418:138 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 419:147 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 427:94 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 427:320 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 437:484 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 448:206 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 456:400 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 456:620 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 480:237 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 480:815 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 480:1126 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 499:46 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 502:83 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 503:18 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 519:268 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 520:310 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 520:402 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 521:357 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 522:275 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 525:262 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 528:254 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 529:276 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 530:261 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 530:317 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 531:277 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 532:264 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 533:277 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 534:372 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 535:289 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 537:395 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 538:359 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 539:260 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 543:474 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 544:389 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 545:315 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 545:407 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 546:349 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 547:283 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 548:271 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 548:327 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 549:340 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 550:484 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 555:369 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 557:1650 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 109:10 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 113:10 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 132:283 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 255:107 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 412:155 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 415:107 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 416:127 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 417:156 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 418:138 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 419:147 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 427:94 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 427:320 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 437:484 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 448:206 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 456:400 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 456:620 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 480:237 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 480:815 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 480:1126 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 499:46 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 502:83 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 503:18 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 519:268 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 520:310 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 520:402 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 521:357 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 522:275 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 525:262 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 528:254 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 529:276 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 530:261 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 530:317 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 531:277 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 532:264 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 533:277 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 534:372 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 535:289 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 537:395 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 538:359 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 539:260 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 543:474 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 544:389 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 545:315 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 545:407 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 546:349 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 547:283 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 548:271 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 548:327 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 549:340 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 550:484 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 555:369 not statically resolvable
+- `medium` unresolved_normalization components/finance/profitability-dashboard.tsx: dynamic template/concat at 557:1650 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 47:43 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 70:201 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 73:211 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 81:338 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 88:25 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 88:209 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 90:45 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 91:95 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 92:62 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 92:159 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 47:43 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 70:201 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 73:211 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 81:338 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 88:25 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 88:209 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 90:45 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 91:95 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 92:62 not statically resolvable
+- `medium` unresolved_normalization components/legal/legal-document-library.tsx: dynamic template/concat at 92:159 not statically resolvable
+- `medium` unresolved_normalization components/operations/acceptance-readiness-planner.tsx: dynamic template/concat at 45:34 not statically resolvable
+- `medium` unresolved_normalization components/operations/acceptance-readiness-planner.tsx: dynamic template/concat at 45:34 not statically resolvable
+- `medium` unresolved_normalization components/operations/commercial-capacity-simulator.tsx: dynamic template/concat at 106:311 not statically resolvable
+- `medium` unresolved_normalization components/operations/commercial-capacity-simulator.tsx: dynamic template/concat at 61:51 not statically resolvable
+- `medium` unresolved_normalization components/operations/commercial-capacity-simulator.tsx: dynamic template/concat at 95:32 not statically resolvable
+- `medium` unresolved_normalization components/operations/commercial-capacity-simulator.tsx: dynamic template/concat at 106:315 not statically resolvable
+- `medium` unresolved_normalization components/operations/commercial-capacity-simulator.tsx: dynamic template/concat at 106:311 not statically resolvable
+- `medium` unresolved_normalization components/operations/commercial-capacity-simulator.tsx: dynamic template/concat at 61:51 not statically resolvable
+- `medium` unresolved_normalization components/operations/commercial-capacity-simulator.tsx: dynamic template/concat at 95:32 not statically resolvable
+- `medium` unresolved_normalization components/operations/commercial-capacity-simulator.tsx: dynamic template/concat at 106:315 not statically resolvable
+- `medium` unresolved_normalization components/performance/analytics-visuals.tsx: dynamic template/concat at 36:19 not statically resolvable
+- `medium` unresolved_normalization components/performance/analytics-visuals.tsx: dynamic template/concat at 36:68 not statically resolvable
+- `medium` unresolved_normalization components/performance/analytics-visuals.tsx: dynamic template/concat at 49:109 not statically resolvable
+- `medium` unresolved_normalization components/performance/analytics-visuals.tsx: dynamic template/concat at 50:45 not statically resolvable
+- `medium` unresolved_normalization components/performance/analytics-visuals.tsx: dynamic template/concat at 56:62 not statically resolvable
+- `medium` unresolved_normalization components/performance/analytics-visuals.tsx: dynamic template/concat at 36:19 not statically resolvable
+- `medium` unresolved_normalization components/performance/analytics-visuals.tsx: dynamic template/concat at 36:68 not statically resolvable
+- `medium` unresolved_normalization components/performance/analytics-visuals.tsx: dynamic template/concat at 49:109 not statically resolvable
+- `medium` unresolved_normalization components/performance/analytics-visuals.tsx: dynamic template/concat at 50:45 not statically resolvable
+- `medium` unresolved_normalization components/performance/analytics-visuals.tsx: dynamic template/concat at 56:62 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 23:10 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 28:10 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 87:57 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 106:257 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 117:96 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 118:249 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 118:274 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 144:80 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 146:82 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 157:82 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 159:19 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 159:68 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 163:80 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 164:48 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 166:86 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 23:10 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 28:10 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 87:57 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 106:257 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 117:96 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 118:249 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 118:274 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 144:80 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 146:82 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 157:82 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 159:19 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 159:68 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 163:80 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 164:48 not statically resolvable
+- `medium` unresolved_normalization components/performance/score-visuals.tsx: dynamic template/concat at 166:86 not statically resolvable
+- `medium` unresolved_normalization components/settlement-statement.tsx: dynamic template/concat at 4:10 not statically resolvable
+- `medium` unresolved_normalization components/settlement-statement.tsx: dynamic template/concat at 4:10 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 117:38 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 143:248 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 144:253 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 178:221 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 185:223 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 186:260 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 189:255 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 208:114 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 208:557 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 220:77 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 223:281 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 117:38 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 143:248 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 144:253 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 178:221 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 185:223 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 186:260 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 189:255 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 208:114 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 208:557 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 220:77 not statically resolvable
+- `medium` unresolved_normalization components/shell/app-shell.tsx: dynamic template/concat at 223:281 not statically resolvable
+- `medium` unresolved_normalization components/shell/theme-switcher.tsx: dynamic template/concat at 37:116 not statically resolvable
+- `medium` unresolved_normalization components/shell/theme-switcher.tsx: dynamic template/concat at 37:116 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 44:62 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 45:64 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 50:96 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 50:295 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 77:130 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 77:674 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 44:62 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 45:64 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 50:96 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 50:295 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 77:130 not statically resolvable
+- `medium` unresolved_normalization components/uat/uat-walkthrough.tsx: dynamic template/concat at 77:674 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 50:22 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 114:162 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 114:194 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 115:87 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 115:327 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 116:84 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 118:107 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 118:337 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 122:591 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 123:42 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 126:137 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 127:140 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 133:91 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 134:92 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 134:232 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 139:68 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 50:22 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 114:162 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 114:194 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 115:87 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 115:327 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 116:84 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 118:107 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 118:337 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 122:591 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 123:42 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 126:137 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 127:140 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 133:91 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 134:92 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 134:232 not statically resolvable
+- `medium` unresolved_normalization components/ui/interactive-table.tsx: dynamic template/concat at 139:68 not statically resolvable
+- `medium` unresolved_normalization components/ui/primitives.tsx: dynamic template/concat at 49:40 not statically resolvable
+- `medium` unresolved_normalization components/ui/primitives.tsx: dynamic template/concat at 53:111 not statically resolvable
+- `medium` unresolved_normalization components/ui/primitives.tsx: dynamic template/concat at 54:38 not statically resolvable
+- `medium` unresolved_normalization components/ui/primitives.tsx: dynamic template/concat at 49:40 not statically resolvable
+- `medium` unresolved_normalization components/ui/primitives.tsx: dynamic template/concat at 53:111 not statically resolvable
+- `medium` unresolved_normalization components/ui/primitives.tsx: dynamic template/concat at 54:38 not statically resolvable
+- `low` coverage_gap deploy/README.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap deploy/env/staging-operations.env.example: no comment grammar for .example; ws-comments lane skipped
+- `low` coverage_gap deploy/scripts/.gitignore: no comment grammar for .; ws-comments lane skipped
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 58:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 62:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 66:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 70:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 75:21 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 84:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 86:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 88:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 145:23 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 148:17 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 58:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 62:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 66:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 70:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 75:21 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 84:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 86:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 88:19 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 145:23 not statically resolvable
+- `medium` unresolved_normalization deploy/scripts/check-runtime-role-topology.ts: dynamic template/concat at 148:17 not statically resolvable
+- `low` coverage_gap docs/ACCESSIBILITY.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/ADMINISTRATOR_MANUAL.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/ANCILLARY_OPTIONAL_SERVICES.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/ARCHITECTURE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/BACKUP_RESTORE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/CONTROLLED_PILOT_PLAN.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/CUT_CALL_PATH_INVENTORY.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/DEPLOYMENT.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/ENVIRONMENTS.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/FINAL_DELIVERY_PACKAGE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/FINAL_RISK_REGISTER.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/FINAL_TARGETED_RELEASE_CANDIDATE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/FINANCIAL_ANALYTICS.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/INCIDENT_RESPONSE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/INDEPENDENT_ASSURANCE_REGISTER.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/INTEGRATION_SECURITY_INFRASTRUCTURE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/KPI_GOVERNANCE_WORKFLOWS.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/LEGAL_DOCUMENT_SYSTEM.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/LIFECYCLE_MODULES.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/MIGRATION_ROLLBACK.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PERFORMANCE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE10_ALGORITHM_LIMITATIONS_CALIBRATION.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE10_ARCHITECTURE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE10_DATA_DICTIONARY.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE10_INTEGRATION_REQUIREMENTS.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE10_LEGAL_PRIVACY_REGISTER.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE10_REQUIREMENTS_TRACEABILITY.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE10_UI_VALIDATION.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE11_ARCHITECTURE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE11_LEGAL_RESEARCH_REGISTER.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE11_REQUIREMENTS_TRACEABILITY.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE11_SIGNATURE_PROVIDER_REGISTER.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE12_RELEASE_AUDIT.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv: no comment grammar for .csv; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE13_AUTH_ADMIN_IDENTITY_CONSOLE_PROJECTION.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE13_AUTH_CONTROL_PLANE_FOUNDATION.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE13_AUTH_IDENTITY_PROJECTIONS.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE13_INFRASTRUCTURE_ARCHITECTURE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE13_OPERATIONAL_READINESS.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE13_RUNTIME_ACTOR_IDENTITY.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE13_RUNTIME_PRIVILEGE_GOVERNANCE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE13_SECRETS_MONITORING_COST.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE13_SECRETS_ROTATION_EVIDENCE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE13_SIGNATURE_WEBHOOK_CONTROL_PLANE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE13_STAGING_DEPLOYMENT.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PHASE9_FINAL_VALIDATION.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PILOT_INFRASTRUCTURE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PRODUCTION_READINESS.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/PROVENANCE.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/REQUIREMENTS_TRACEABILITY.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/SECURITY_ASSESSMENT.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/SECURITY_CONTROLS.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/SETTLEMENT_ESCROW.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/SUPPLEMENTAL_PROGRAMS.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/SYNTHETIC_LIFECYCLE_SIMULATION.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/TABLE_DISPOSITION.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/USER_MANUAL.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/audit-evidence-packaging-spec.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/contractor-data-privacy-spec.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/contractor-write-path-matrix.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/counsel-decision-matrix-rr026.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/document-screen-traceability.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/evidence/gate-c-evidence-classification-matrix.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/evidence/gate-c-evidence-registry-addendum.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap docs/evidence/gate-c-final-zero-count-scan.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap docs/evidence/performance-smoke.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap docs/evidence/synthetic-lifecycle-evidence.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap docs/fee-deduction-taxonomy.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/incident-response-runbook.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/integration-vendor-evaluation-template.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/legal-amendment-governance-spec.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/nonproduction-fixture-access.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/operator-handbook.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/phase11-execution-gate-uat-scripts.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/phase12-rc-validation-plan.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/phase13-production-infrastructure-spec.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/phase16-pilot-operations-plan.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/phase17-launch-spec.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/phase18-bi-saas-architecture-spec.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/phase19-extreme-qa-plan.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/runbooks/contractor-onboarding-offboarding.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/runbooks/dispute-handling.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/runbooks/escrow-accounting.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/runbooks/incident-response.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/runbooks/settlement-operations.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/scrub-inventory-scanner-spec.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/signature-webhook-route-cutover-contract.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/synthetic-data-governance-spec.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/ui-inventory/ROUTE_INVENTORY.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap docs/ui-inventory/before-capture.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap eslint.config.mjs: no comment grammar for .mjs; ws-comments lane skipped
+- `low` coverage_gap infra/README.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap infra/policy/staging-operational-readiness.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap infra/terraform/environments/staging/backend.tf.example: no comment grammar for .example; ws-comments lane skipped
+- `low` coverage_gap infra/terraform/environments/staging/main.tf: no comment grammar for .tf; ws-comments lane skipped
+- `low` coverage_gap infra/terraform/environments/staging/terraform.tfvars.example: no comment grammar for .example; ws-comments lane skipped
+- `low` coverage_gap infra/terraform/environments/staging/variables.tf: no comment grammar for .tf; ws-comments lane skipped
+- `low` coverage_gap infra/terraform/modules/environment/main.tf: no comment grammar for .tf; ws-comments lane skipped
+- `low` coverage_gap infra/terraform/modules/environment/outputs.tf: no comment grammar for .tf; ws-comments lane skipped
+- `low` coverage_gap infra/terraform/modules/environment/variables.tf: no comment grammar for .tf; ws-comments lane skipped
+- `low` coverage_gap infra/terraform/modules/environment/versions.tf: no comment grammar for .tf; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/alva/heartbeats.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/alva/item1-obs1-closure-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/alva/item3-reconciliation-edge-cases-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/alva/tms-adapter-framework-review.md: no comment grammar for .md; ws-comments lane skipped
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 28:15 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 32:48 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 40:32 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 44:32 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 61:19 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 84:22 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 88:21 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 131:22 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 152:31 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 153:48 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 180:22 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 189:24 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 197:50 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 199:47 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 205:19 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 207:31 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 216:22 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 28:15 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 32:48 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 40:32 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 44:32 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 61:19 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 84:22 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 88:21 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 131:22 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 152:31 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 153:48 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 180:22 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 189:24 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 197:50 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 199:47 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 205:19 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 207:31 not statically resolvable
+- `medium` unresolved_normalization lane-evidence/angel/angel-workflow-verify.ts: dynamic template/concat at 216:22 not statically resolvable
+- `low` coverage_gap lane-evidence/angel/heartbeats.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/angel/queue1-workflow-verification.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/angel/queue2-simulation-verification.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/angel/queue3-performance-sanity.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/angel/queue4-continuous-verification.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/angel/workflows/transitions.jsonl: no comment grammar for .jsonl; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/arsen/heartbeat.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/arsen/q1-tms-framework-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/continuous-verification-2026-12-15.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/continuous-verification-2026-12-16.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/cross-spec-consistency-audit.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q1-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q10-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q11-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q12-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q13-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q14-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q15-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q16-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q18-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q19-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q2-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q20-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q21-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q22-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q23-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q24-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q3-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q4-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q5-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q6-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q7-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q8-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/q9-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/rc-g24-c3-adjudication-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/atlas/rr026-coverage-bridge-verification.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/avatar/2026-12-15-q1-esign-vendor-genericization.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/avatar/q2-contractor-portal-e2e.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/avatar/q3-accessibility-audit.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/cto/liveness-response-2026-12-16.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/continuous-verification-b1-consent-note.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/continuous-verification-fuel-esign-note.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/continuous-verification-taxonomy-note.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/continuous-verification-tms-hardening-note.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/continuous-verification-tplp007-tms-note.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/counsel-package-c1-c7.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/counsel-routing-index.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/equity-forfeiture-tension-analysis.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/esign-adapter-verification-note.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/execution-blocking-discipline-note.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/fuel-card-election-verification-note.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/gate-c-scanner-remediation-verdict.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/heartbeats.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/reserve-escrow-verification-note.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/rr026-matrix-fidelity-note.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/rr053-verification-verdict.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/rr061-audit-verdict.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/gino/settlement-waterfall-verification-note.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/noe/ci-starvation-observation.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/noe/liveness-request-2026-12-16.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/noe/security-relay-2026-12-15.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/pat/pr-stack-disposition.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/pat/rr061-review-2026-12-15.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/pat/vacuous-pass-audit-2026-12-15.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/pluto/gate-c-scanner-evasion-remediation.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/pluto/host-absolute-path-scan.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/pluto/rr061-implementation-evidence.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/SOURCE-BRANCH.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/q1-q3-scan-integrity-and-export-governance.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/q2-lane-hygiene-audit.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/q4-idempotency-concurrency-audit.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/rr061-tip-f85aa28-audit.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/tip-20c54cb-verification.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/tip-2f69103-verification.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/tip-3eb12f9-verification.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/tip-792bbd1-verification.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/tip-7971e57-verification.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/tip-a5f54a9-verification.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/rob/tip-b7bd982-verification.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap lane-evidence/viktor/gate-c-scanner-evasion-redteam-4194e0b.md: no comment grammar for .md; ws-comments lane skipped
+- `low` coverage_gap legal-package/document-inventory.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap legal-package/documents-data.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap legal-package/legal-document-assessments.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap legal-package/phase11-legal-document-manifest.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/business-training-acknowledgment.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/business-training-acknowledgment.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/cargo-property-damage-chargeback-packet.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/cargo-property-damage-chargeback-packet.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/compensation-accessorial-addendum.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/compensation-accessorial-addendum.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/downtime-repair-market-hardship-policy.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/downtime-repair-market-hardship-policy.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/driver-facing-total-cost-disclosure.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/driver-facing-total-cost-disclosure.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-delivery-condition-report.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-delivery-condition-report.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-group-tri-party-lease-consent.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-group-tri-party-lease-consent.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-lease-part-376-addendum.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-lease-part-376-addendum.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-purchase-financial-disclosure.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-purchase-financial-disclosure.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-return-checklist.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-return-checklist.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-schedule.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/equipment-schedule.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/final-settlement-statement.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/final-settlement-statement.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/flatbed-equipment-inventory.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/flatbed-equipment-inventory.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/fuel-card-toll-advance-agreement.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/fuel-card-toll-advance-agreement.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/illinois-compliance-structural-addendum.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/illinois-compliance-structural-addendum.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/independent-contractor-1099-onboarding-certification.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/independent-contractor-1099-onboarding-certification.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/independent-contractor-operating-agreement.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/independent-contractor-operating-agreement.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/insurance-elections-certificates.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/insurance-elections-certificates.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/lease-purchase-agreement.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/lease-purchase-agreement.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/maintenance-reserve-agreement.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/maintenance-reserve-agreement.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/part-376-schedule-a-operating-cost-allocation.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/part-376-schedule-a-operating-cost-allocation.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/same-day-launch-readiness-checklist.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/same-day-launch-readiness-checklist.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/security-escrow-agreement.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/security-escrow-agreement.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/security-interest-ucc-authorization.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/security-interest-ucc-authorization.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/settlement-deduction-chargeback-authorization.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/settlement-deduction-chargeback-authorization.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/settlement-dispute-form.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/settlement-dispute-form.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/tire-reserve-agreement.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/tire-reserve-agreement.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/title-transfer-bill-sale-lien-release.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/title-transfer-bill-sale-lien-release.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/trailer-interchange-lease-addendum.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/trailer-interchange-lease-addendum.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/trailer-program-selection-cost-disclosure.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/trailer-program-selection-cost-disclosure.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/walk-away-lease-option-addendum.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/walk-away-lease-option-addendum.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/walk-away-voluntary-termination-notice.docx-text-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `low` coverage_gap legal-package/redlines/walk-away-voluntary-termination-notice.html-redline.diff: no comment grammar for .diff; ws-comments lane skipped
+- `medium` unresolved_normalization lib/actions/admin-users.ts: dynamic template/concat at 69:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/admin-users.ts: dynamic template/concat at 187:39 not statically resolvable
+- `medium` unresolved_normalization lib/actions/admin-users.ts: dynamic template/concat at 69:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/admin-users.ts: dynamic template/concat at 187:39 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 20:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 31:59 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 38:70 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 45:55 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 49:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 54:56 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 465:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 20:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 31:59 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 38:70 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 45:55 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 49:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 54:56 not statically resolvable
+- `medium` unresolved_normalization lib/actions/ancillary.ts: dynamic template/concat at 465:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 76:65 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 196:47 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 201:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 218:25 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 219:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 235:25 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 236:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 76:65 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 196:47 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 201:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 218:25 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 219:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 235:25 not statically resolvable
+- `medium` unresolved_normalization lib/actions/contracts.ts: dynamic template/concat at 236:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/decisions.ts: dynamic template/concat at 43:35 not statically resolvable
+- `medium` unresolved_normalization lib/actions/decisions.ts: dynamic template/concat at 43:35 not statically resolvable
+- `medium` unresolved_normalization lib/actions/equipment-group.ts: dynamic template/concat at 67:24 not statically resolvable
+- `medium` unresolved_normalization lib/actions/equipment-group.ts: dynamic template/concat at 67:24 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 17:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 28:67 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 34:41 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 50:29 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 85:77 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 93:128 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 94:124 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 98:97 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 114:30 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 128:55 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 142:11 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 146:112 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 290:7 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 298:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 311:8 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 312:8 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 345:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 346:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 347:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 348:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 349:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 350:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 351:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 354:38 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 363:82 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 409:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 410:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 411:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 412:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 416:39 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 425:85 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 448:27 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 17:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 28:67 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 34:41 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 50:29 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 85:77 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 93:128 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 94:124 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 98:97 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 114:30 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 128:55 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 142:11 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 146:112 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 290:7 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 298:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 311:8 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 312:8 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 345:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 346:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 347:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 348:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 349:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 350:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 351:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 354:38 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 363:82 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 409:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 410:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 411:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 412:9 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 416:39 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 425:85 not statically resolvable
+- `medium` unresolved_normalization lib/actions/escrow.ts: dynamic template/concat at 448:27 not statically resolvable
+- `medium` unresolved_normalization lib/actions/financial-scenarios.ts: dynamic template/concat at 35:130 not statically resolvable
+- `medium` unresolved_normalization lib/actions/financial-scenarios.ts: dynamic template/concat at 35:130 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 15:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 30:98 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 43:14 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 53:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 175:263 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 207:284 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 229:68 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 15:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 30:98 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 43:14 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 53:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 175:263 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 207:284 not statically resolvable
+- `medium` unresolved_normalization lib/actions/governance.ts: dynamic template/concat at 229:68 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 23:72 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 24:14 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 27:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 63:58 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 64:109 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 69:14 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 71:101 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 73:100 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 75:37 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 23:72 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 24:14 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 27:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 63:58 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 64:109 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 69:14 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 71:101 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 73:100 not statically resolvable
+- `medium` unresolved_normalization lib/actions/integrations.ts: dynamic template/concat at 75:37 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-documents.ts: dynamic template/concat at 14:60 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-documents.ts: dynamic template/concat at 17:135 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-documents.ts: dynamic template/concat at 29:130 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-documents.ts: dynamic template/concat at 30:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-documents.ts: dynamic template/concat at 14:60 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-documents.ts: dynamic template/concat at 17:135 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-documents.ts: dynamic template/concat at 29:130 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-documents.ts: dynamic template/concat at 30:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 50:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 123:110 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 145:14 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 148:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 149:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 190:14 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 235:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 254:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 255:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 284:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 285:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 325:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 326:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 339:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 340:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 50:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 123:110 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 145:14 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 148:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 149:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 190:14 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 235:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 254:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 255:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 284:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 285:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 325:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 326:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 339:18 not statically resolvable
+- `medium` unresolved_normalization lib/actions/legal-workflow.ts: dynamic template/concat at 340:12 not statically resolvable
+- `medium` unresolved_normalization lib/actions/lifecycle.ts: dynamic template/concat at 42:46 not statically resolvable
+- `medium` unresolved_normalization lib/actions/lifecycle.ts: dynamic template/concat at 73:218 not statically resolvable
+- `medium` unresolved_normalization lib/actions/lifecycle.ts: dynamic template/concat at 74:165 not statically resolvable
+- `medium` unresolved_normalization lib/actions/lifecycle.ts: dynamic template/concat at 176:167 not statically resolvable
+- `medium` unresolved_normalization lib/actions/lifecycle.ts: dynamic template/concat at 343:28 not statically resolvable
+- `medium` unresolved_normalization lib/actions/lifecycle.ts: dynamic template/concat at 42:46 not statically resolvable
+- `medium` unresolved_normalization lib/actions/lifecycle.ts: dynamic template/concat at 73:218 not statically resolvable
+- `medium` unresolved_normalization lib/actions/lifecycle.ts: dynamic template/concat at 74:165 not statically resolvable
+- `medium` unresolved_normalization lib/actions/lifecycle.ts: dynamic template/concat at 176:167 not statically resolvable
+- `medium` unresolved_normalization lib/actions/lifecycle.ts: dynamic template/concat at 343:28 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 158:125 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 175:140 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 192:94 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 195:89 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 231:22 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 234:43 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 235:44 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 236:47 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 237:49 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 238:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 257:115 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 303:130 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 158:125 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 175:140 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 192:94 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 195:89 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 231:22 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 234:43 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 235:44 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 236:47 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 237:49 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 238:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 257:115 not statically resolvable
+- `medium` unresolved_normalization lib/actions/performance.ts: dynamic template/concat at 303:130 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 20:66 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 26:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 39:61 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 47:50 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 52:37 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 52:78 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 92:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 104:72 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 126:47 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 126:94 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 202:66 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 202:113 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 225:24 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 228:28 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 305:45 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 312:15 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 367:40 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 476:29 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 477:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 482:23 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 517:119 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 541:29 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 542:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 547:23 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 574:163 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 628:33 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 645:156 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 653:63 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 661:13 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 665:124 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 689:26 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 721:248 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 721:290 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 792:65 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 795:245 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 798:145 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 892:203 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 892:390 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 921:47 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 984:145 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 984:185 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 1035:26 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 1082:108 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 1097:69 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 1111:147 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 1142:101 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 20:66 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 26:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 39:61 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 47:50 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 52:37 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 52:78 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 92:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 104:72 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 126:47 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 126:94 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 202:66 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 202:113 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 225:24 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 228:28 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 305:45 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 312:15 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 367:40 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 476:29 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 477:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 482:23 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 517:119 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 541:29 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 542:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 547:23 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 574:163 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 628:33 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 645:156 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 653:63 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 661:13 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 665:124 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 689:26 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 721:248 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 721:290 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 792:65 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 795:245 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 798:145 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 892:203 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 892:390 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 921:47 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 984:145 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 984:185 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 1035:26 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 1082:108 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 1097:69 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 1111:147 not statically resolvable
+- `medium` unresolved_normalization lib/actions/settlements.ts: dynamic template/concat at 1142:101 not statically resolvable
+- `medium` unresolved_normalization lib/actions/supplemental.ts: dynamic template/concat at 13:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/supplemental.ts: dynamic template/concat at 25:66 not statically resolvable
+- `medium` unresolved_normalization lib/actions/supplemental.ts: dynamic template/concat at 31:50 not statically resolvable
+- `medium` unresolved_normalization lib/actions/supplemental.ts: dynamic template/concat at 13:31 not statically resolvable
+- `medium` unresolved_normalization lib/actions/supplemental.ts: dynamic template/concat at 25:66 not statically resolvable
+- `medium` unresolved_normalization lib/actions/supplemental.ts: dynamic template/concat at 31:50 not statically resolvable
+- `medium` unresolved_normalization lib/canonical-json.ts: dynamic template/concat at 6:36 not statically resolvable
+- `medium` unresolved_normalization lib/canonical-json.ts: dynamic template/concat at 8:10 not statically resolvable
+- `medium` unresolved_normalization lib/canonical-json.ts: dynamic template/concat at 6:36 not statically resolvable
+- `medium` unresolved_normalization lib/canonical-json.ts: dynamic template/concat at 8:10 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/document-selection.ts: dynamic template/concat at 20:16 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/document-selection.ts: dynamic template/concat at 60:21 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/document-selection.ts: dynamic template/concat at 67:38 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/document-selection.ts: dynamic template/concat at 71:17 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/document-selection.ts: dynamic template/concat at 20:16 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/document-selection.ts: dynamic template/concat at 60:21 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/document-selection.ts: dynamic template/concat at 67:38 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/document-selection.ts: dynamic template/concat at 71:17 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/docx-writer.ts: dynamic template/concat at 13:10 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/docx-writer.ts: dynamic template/concat at 24:23 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/docx-writer.ts: dynamic template/concat at 13:10 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 142:136 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 143:132 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 144:136 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 160:72 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 166:51 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 167:47 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 180:44 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 190:139 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 193:177 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 201:112 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 208:63 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 238:49 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 246:149 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 248:49 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 251:59 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 255:83 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 257:49 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 260:46 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 266:135 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 268:109 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 270:51 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 142:136 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 143:132 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 144:136 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 160:72 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 166:51 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 167:47 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 180:44 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 190:139 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 193:177 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 201:112 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 208:63 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 238:49 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 246:149 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 248:49 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 251:59 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 255:83 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 257:49 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 260:46 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 266:135 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 268:109 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/field-dictionary.ts: dynamic template/concat at 270:51 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 13:36 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 15:12 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 59:38 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 158:38 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 174:23 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 198:181 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 199:56 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 202:62 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 252:18 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 253:14 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 254:14 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 255:14 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 257:29 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 265:93 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 270:95 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 13:36 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 15:12 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 59:38 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 158:38 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 174:23 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 198:181 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 199:56 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 202:62 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 252:18 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 253:14 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 254:14 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 255:14 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 257:29 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 265:93 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/generation.ts: dynamic template/concat at 270:95 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 22:10 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 27:10 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 49:58 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 52:43 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 54:68 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 60:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 61:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 62:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 63:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 64:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 65:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 66:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 67:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 68:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 69:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 70:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 71:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 72:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 73:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 74:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 75:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 121:68 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 122:65 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 125:145 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 126:224 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 127:165 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 128:180 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 129:155 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 130:148 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 131:142 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 132:180 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 133:207 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 134:165 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 142:228 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 145:244 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 146:151 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 147:201 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 149:325 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 150:216 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 151:363 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 151:472 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 154:231 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 155:237 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 170:48 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 171:49 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 176:76 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 185:61 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 186:39 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 187:47 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 188:44 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 189:92 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 190:57 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 192:158 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 195:92 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 196:51 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 197:71 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 198:76 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 199:97 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 203:68 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 204:72 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 205:58 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 206:150 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 208:135 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 211:61 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 212:39 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 213:47 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 214:56 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 220:103 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 223:113 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 226:54 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 227:44 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 228:69 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 229:47 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 233:94 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 236:112 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 241:52 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 242:54 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 243:62 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 247:50 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 248:205 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 257:228 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 258:65 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 262:63 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 314:31 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 315:64 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 321:42 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 322:10 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 22:10 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 27:10 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 49:58 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 52:43 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 54:68 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 60:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 61:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 62:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 63:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 64:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 65:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 66:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 67:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 68:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 69:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 70:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 71:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 72:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 73:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 74:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 75:7 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 121:68 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 122:65 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 125:145 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 126:224 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 127:165 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 128:180 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 129:155 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 130:148 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 131:142 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 132:180 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 133:207 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 134:165 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 142:228 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 145:244 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 146:151 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 147:201 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 149:325 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 150:216 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 151:363 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 151:472 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 154:231 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 155:237 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 170:48 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 171:49 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 176:76 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 185:61 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 186:39 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 187:47 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 188:44 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 189:92 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 190:57 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 192:158 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 195:92 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 196:51 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 197:71 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 198:76 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 199:97 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 203:68 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 204:72 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 205:58 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 206:150 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 208:135 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 211:61 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 212:39 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 213:47 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 214:56 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 220:103 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 223:113 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 226:54 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 227:44 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 228:69 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 229:47 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 233:94 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 236:112 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 241:52 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 242:54 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 243:62 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 247:50 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 248:205 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 257:228 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 258:65 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 262:63 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 314:31 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 315:64 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 321:42 not statically resolvable
+- `medium` unresolved_normalization lib/contracts/rendering.ts: dynamic template/concat at 322:10 not statically resolvable
+- `medium` unresolved_normalization lib/crypto.ts: dynamic template/concat at 25:10 not statically resolvable
+- `medium` unresolved_normalization lib/crypto.ts: dynamic template/concat at 25:10 not statically resolvable
+- `medium` unresolved_normalization lib/cut-call-path-inventory.ts: dynamic template/concat at 585:21 not statically resolvable
+- `medium` unresolved_normalization lib/cut-call-path-inventory.ts: dynamic template/concat at 634:19 not statically resolvable
+- `medium` unresolved_normalization lib/cut-call-path-inventory.ts: dynamic template/concat at 644:19 not statically resolvable
+- `medium` unresolved_normalization lib/cut-call-path-inventory.ts: dynamic template/concat at 891:30 not statically resolvable
+- `medium` unresolved_normalization lib/cut-call-path-inventory.ts: dynamic template/concat at 585:21 not statically resolvable
+- `medium` unresolved_normalization lib/cut-call-path-inventory.ts: dynamic template/concat at 634:19 not statically resolvable
+- `medium` unresolved_normalization lib/cut-call-path-inventory.ts: dynamic template/concat at 644:19 not statically resolvable
+- `medium` unresolved_normalization lib/cut-call-path-inventory.ts: dynamic template/concat at 891:30 not statically resolvable
+- `medium` unresolved_normalization lib/db.ts: dynamic template/concat at 56:23 not statically resolvable
+- `medium` unresolved_normalization lib/db.ts: dynamic template/concat at 56:23 not statically resolvable
+- `medium` unresolved_normalization lib/documents/access.ts: dynamic template/concat at 28:34 not statically resolvable
+- `medium` unresolved_normalization lib/documents/access.ts: dynamic template/concat at 28:34 not statically resolvable
+- `medium` unresolved_normalization lib/escrow.ts: dynamic template/concat at 12:25 not statically resolvable
+- `medium` unresolved_normalization lib/escrow.ts: dynamic template/concat at 13:24 not statically resolvable
+- `medium` unresolved_normalization lib/escrow.ts: dynamic template/concat at 12:25 not statically resolvable
+- `medium` unresolved_normalization lib/escrow.ts: dynamic template/concat at 13:24 not statically resolvable
+- `medium` unresolved_normalization lib/export-evidence.ts: dynamic template/concat at 39:13 not statically resolvable
+- `medium` unresolved_normalization lib/export-evidence.ts: dynamic template/concat at 39:13 not statically resolvable
+- `medium` unresolved_normalization lib/export-governance.ts: dynamic template/concat at 65:15 not statically resolvable
+- `medium` unresolved_normalization lib/export-governance.ts: dynamic template/concat at 76:15 not statically resolvable
+- `medium` unresolved_normalization lib/export-governance.ts: dynamic template/concat at 85:15 not statically resolvable
+- `medium` unresolved_normalization lib/export-governance.ts: dynamic template/concat at 65:15 not statically resolvable
+- `medium` unresolved_normalization lib/export-governance.ts: dynamic template/concat at 76:15 not statically resolvable
+- `medium` unresolved_normalization lib/export-governance.ts: dynamic template/concat at 85:15 not statically resolvable
+- `medium` unresolved_normalization lib/finance/ancillary.ts: dynamic template/concat at 93:88 not statically resolvable
+- `medium` unresolved_normalization lib/finance/ancillary.ts: dynamic template/concat at 132:44 not statically resolvable
+- `medium` unresolved_normalization lib/finance/ancillary.ts: dynamic template/concat at 157:45 not statically resolvable
+- `medium` unresolved_normalization lib/finance/ancillary.ts: dynamic template/concat at 181:57 not statically resolvable
+- `medium` unresolved_normalization lib/finance/ancillary.ts: dynamic template/concat at 184:63 not statically resolvable
+- `medium` unresolved_normalization lib/finance/ancillary.ts: dynamic template/concat at 93:88 not statically resolvable
+- `medium` unresolved_normalization lib/finance/ancillary.ts: dynamic template/concat at 132:44 not statically resolvable
+- `medium` unresolved_normalization lib/finance/ancillary.ts: dynamic template/concat at 157:45 not statically resolvable
+- `medium` unresolved_normalization lib/finance/ancillary.ts: dynamic template/concat at 181:57 not statically resolvable
+- `medium` unresolved_normalization lib/finance/ancillary.ts: dynamic template/concat at 184:63 not statically resolvable
+- `medium` unresolved_normalization lib/finance/engine.ts: dynamic template/concat at 517:108 not statically resolvable
+- `medium` unresolved_normalization lib/finance/engine.ts: dynamic template/concat at 517:108 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 19:43 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 29:41 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 48:13 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 62:22 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 80:22 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 96:22 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 97:11 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 147:22 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 149:9 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 19:43 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 29:41 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 48:13 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 62:22 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 80:22 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 96:22 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 97:11 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 147:22 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group-accounting.ts: dynamic template/concat at 149:9 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group.ts: dynamic template/concat at 82:103 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group.ts: dynamic template/concat at 398:35 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group.ts: dynamic template/concat at 82:103 not statically resolvable
+- `medium` unresolved_normalization lib/finance/equipment-group.ts: dynamic template/concat at 398:35 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 6:54 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 15:34 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 19:10 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 40:25 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 41:71 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 42:14 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 44:12 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 52:40 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 6:54 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 15:34 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 19:10 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 40:25 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 41:71 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 42:14 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 44:12 not statically resolvable
+- `medium` unresolved_normalization lib/finance/exporters.ts: dynamic template/concat at 52:40 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-store.ts: dynamic template/concat at 12:36 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-store.ts: dynamic template/concat at 14:12 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-store.ts: dynamic template/concat at 27:75 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-store.ts: dynamic template/concat at 12:36 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-store.ts: dynamic template/concat at 14:12 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-store.ts: dynamic template/concat at 27:75 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 17:36 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 19:12 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 25:64 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 27:127 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 28:94 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 47:63 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 48:69 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 52:53 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 53:104 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 54:74 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 63:56 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 64:85 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 17:36 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 19:12 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 25:64 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 27:127 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 28:94 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 47:63 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 48:69 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 52:53 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 53:104 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 54:74 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 63:56 not statically resolvable
+- `medium` unresolved_normalization lib/finance/scenario-validation.ts: dynamic template/concat at 64:85 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 31:21 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 66:15 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 85:19 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 108:17 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 109:17 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 145:62 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 31:21 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 66:15 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 85:19 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 108:17 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 109:17 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contract-runner.ts: dynamic template/concat at 145:62 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contracts.ts: dynamic template/concat at 157:150 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contracts.ts: dynamic template/concat at 159:176 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contracts.ts: dynamic template/concat at 157:150 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/contracts.ts: dynamic template/concat at 159:176 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/csv.ts: dynamic template/concat at 49:54 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/csv.ts: dynamic template/concat at 51:57 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/csv.ts: dynamic template/concat at 75:76 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/csv.ts: dynamic template/concat at 78:39 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/csv.ts: dynamic template/concat at 89:125 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/csv.ts: dynamic template/concat at 49:54 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/csv.ts: dynamic template/concat at 51:57 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/csv.ts: dynamic template/concat at 75:76 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/csv.ts: dynamic template/concat at 78:39 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/csv.ts: dynamic template/concat at 89:125 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 50:56 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 58:10 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 66:46 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 69:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 193:7 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 204:7 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 208:134 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 209:93 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 217:23 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 220:7 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 227:9 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 230:211 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 244:46 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 257:46 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 269:119 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 282:46 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 296:40 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 297:39 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 299:78 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 306:157 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 307:67 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 323:41 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 325:40 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 328:54 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 330:28 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 336:25 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 353:67 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 358:61 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 373:16 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 378:23 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 382:57 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 396:45 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 415:46 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 417:58 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 418:190 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 434:58 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 498:68 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 513:57 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 534:67 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 550:57 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 50:56 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 58:10 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 66:46 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 69:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 193:7 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 204:7 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 208:134 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 209:93 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 217:23 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 220:7 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 227:9 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 230:211 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 244:46 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 257:46 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 269:119 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 282:46 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 296:40 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 297:39 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 299:78 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 306:157 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 307:67 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 323:41 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 325:40 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 328:54 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 330:28 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 336:25 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 353:67 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 358:61 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 373:16 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 378:23 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 382:57 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 396:45 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 415:46 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 417:58 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 418:190 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 434:58 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 498:68 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 513:57 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 534:67 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/datatruck-import.ts: dynamic template/concat at 550:57 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/idempotency.ts: dynamic template/concat at 27:29 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/idempotency.ts: dynamic template/concat at 31:22 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/idempotency.ts: dynamic template/concat at 35:21 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/idempotency.ts: dynamic template/concat at 27:29 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/idempotency.ts: dynamic template/concat at 31:22 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/idempotency.ts: dynamic template/concat at 35:21 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 186:96 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 192:79 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 244:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 247:53 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 251:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 255:97 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 256:129 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 265:28 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 267:28 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 269:28 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 274:85 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 313:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 317:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 322:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 328:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 333:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 342:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 398:58 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 399:61 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 409:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 413:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 416:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 419:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 422:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 425:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 430:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 446:39 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 458:31 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 460:238 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 509:84 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 525:86 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 186:96 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 192:79 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 244:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 247:53 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 251:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 255:97 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 256:129 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 265:28 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 267:28 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 269:28 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 274:85 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 313:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 317:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 322:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 328:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 333:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 342:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 398:58 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 399:61 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 409:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 413:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 416:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 419:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 422:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 425:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 430:26 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 446:39 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 458:31 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 460:238 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 509:84 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/mock-providers.ts: dynamic template/concat at 525:86 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/tms-reference-mapping.ts: dynamic template/concat at 56:47 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/tms-reference-mapping.ts: dynamic template/concat at 60:25 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/tms-reference-mapping.ts: dynamic template/concat at 64:25 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/tms-reference-mapping.ts: dynamic template/concat at 56:47 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/tms-reference-mapping.ts: dynamic template/concat at 60:25 not statically resolvable
+- `medium` unresolved_normalization lib/integrations/tms-reference-mapping.ts: dynamic template/concat at 64:25 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 18:25 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 34:27 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 37:60 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 97:118 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 113:119 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 138:165 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 151:130 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 173:154 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 185:120 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 194:131 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 194:247 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 214:132 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 216:140 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 239:125 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 246:113 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 261:65 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 263:9 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 263:92 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 263:155 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 263:189 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 269:121 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 275:129 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 311:48 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 311:93 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 321:244 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 321:280 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 18:25 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 34:27 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 37:60 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 97:118 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 113:119 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 138:165 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 151:130 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 173:154 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 185:120 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 194:131 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 194:247 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 214:132 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 216:140 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 239:125 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 246:113 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 261:65 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 263:9 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 263:92 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 263:155 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 263:189 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 269:121 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 275:129 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 311:48 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 311:93 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 321:244 not statically resolvable
+- `medium` unresolved_normalization lib/kpi.ts: dynamic template/concat at 321:280 not statically resolvable
+- `medium` unresolved_normalization lib/legal-document-access.ts: dynamic template/concat at 31:18 not statically resolvable
+- `medium` unresolved_normalization lib/legal-document-access.ts: dynamic template/concat at 31:18 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 91:97 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 92:103 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 96:43 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 133:38 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 135:23 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 168:25 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 91:97 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 92:103 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 96:43 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 133:38 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 135:23 not statically resolvable
+- `medium` unresolved_normalization lib/legal-package.ts: dynamic template/concat at 168:25 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 69:15 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 94:78 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 102:16 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 106:74 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 164:11 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 174:51 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 175:18 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 180:29 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 182:68 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 187:86 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 69:15 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 94:78 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 102:16 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 106:74 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 164:11 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 174:51 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 175:18 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 180:29 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 182:68 not statically resolvable
+- `medium` unresolved_normalization lib/legal-parity.ts: dynamic template/concat at 187:86 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/lifecycle-operations.ts: dynamic template/concat at 27:141 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/lifecycle-operations.ts: dynamic template/concat at 57:57 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/lifecycle-operations.ts: dynamic template/concat at 27:141 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/lifecycle-operations.ts: dynamic template/concat at 57:57 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/persistence.ts: dynamic template/concat at 166:43 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/persistence.ts: dynamic template/concat at 166:43 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 41:10 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 47:51 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 49:66 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 49:110 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 55:31 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 57:40 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 73:45 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 77:45 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 81:50 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 41:10 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 47:51 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 49:66 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 49:110 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 55:31 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 57:40 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 73:45 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 77:45 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/reports.ts: dynamic template/concat at 81:50 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 180:48 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 185:54 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 194:50 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 201:50 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 207:83 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 214:83 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 216:54 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 218:44 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 222:81 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 224:54 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 224:166 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 226:71 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 180:48 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 185:54 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 194:50 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 201:50 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 207:83 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 214:83 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 216:54 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 218:44 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 222:81 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 224:54 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 224:166 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/rules-engine.ts: dynamic template/concat at 226:71 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-provider.ts: dynamic template/concat at 93:66 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-provider.ts: dynamic template/concat at 98:65 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-provider.ts: dynamic template/concat at 99:63 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-provider.ts: dynamic template/concat at 121:32 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-provider.ts: dynamic template/concat at 208:19 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-provider.ts: dynamic template/concat at 93:66 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-provider.ts: dynamic template/concat at 98:65 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-provider.ts: dynamic template/concat at 99:63 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-provider.ts: dynamic template/concat at 121:32 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-provider.ts: dynamic template/concat at 208:19 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 9:36 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 11:12 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 115:44 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 117:48 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 172:14 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 173:67 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 196:83 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 206:165 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 331:166 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 336:114 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 501:175 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 568:13 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 576:50 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 657:98 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 659:122 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 9:36 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 11:12 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 115:44 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 117:48 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 172:14 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 173:67 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 196:83 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 206:165 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 331:166 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 336:114 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 501:175 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 568:13 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 576:50 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 657:98 not statically resolvable
+- `medium` unresolved_normalization lib/legal-workflow/signature-service.ts: dynamic template/concat at 659:122 not statically resolvable
+- `medium` unresolved_normalization lib/lifecycle.ts: dynamic template/concat at 7:10 not statically resolvable
+- `medium` unresolved_normalization lib/lifecycle.ts: dynamic template/concat at 7:10 not statically resolvable
+- `medium` unresolved_normalization lib/mfa.ts: dynamic template/concat at 73:36 not statically resolvable
+- `medium` unresolved_normalization lib/mfa.ts: dynamic template/concat at 75:10 not statically resolvable
+- `medium` unresolved_normalization lib/mfa.ts: dynamic template/concat at 73:36 not statically resolvable
+- `medium` unresolved_normalization lib/mfa.ts: dynamic template/concat at 75:10 not statically resolvable
+- `medium` unresolved_normalization lib/operations/business-systems.ts: dynamic template/concat at 251:25 not statically resolvable
+- `medium` unresolved_normalization lib/operations/business-systems.ts: dynamic template/concat at 331:48 not statically resolvable
+- `medium` unresolved_normalization lib/operations/business-systems.ts: dynamic template/concat at 336:34 not statically resolvable
+- `medium` unresolved_normalization lib/operations/business-systems.ts: dynamic template/concat at 352:74 not statically resolvable
+- `medium` unresolved_normalization lib/operations/business-systems.ts: dynamic template/concat at 251:25 not statically resolvable
+- `medium` unresolved_normalization lib/operations/business-systems.ts: dynamic template/concat at 331:48 not statically resolvable
+- `medium` unresolved_normalization lib/operations/business-systems.ts: dynamic template/concat at 336:34 not statically resolvable
+- `medium` unresolved_normalization lib/operations/business-systems.ts: dynamic template/concat at 352:74 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 156:59 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 157:27 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 158:102 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 162:85 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 164:89 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 169:27 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 175:10 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 188:24 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 201:24 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 277:97 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 283:81 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 305:78 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 312:41 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 387:41 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 388:68 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 390:45 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 391:108 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 494:62 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 504:44 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 526:97 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 156:59 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 157:27 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 158:102 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 162:85 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 164:89 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 169:27 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 175:10 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 188:24 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 201:24 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 277:97 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 283:81 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 305:78 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 312:41 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 387:41 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 388:68 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 390:45 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 391:108 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 494:62 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 504:44 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-operations.ts: dynamic template/concat at 526:97 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 71:59 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 72:27 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 73:102 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 77:27 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 83:10 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 148:30 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 156:18 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 276:58 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 71:59 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 72:27 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 73:102 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 77:27 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 83:10 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 148:30 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 156:18 not statically resolvable
+- `medium` unresolved_normalization lib/operations/pilot-rollout.ts: dynamic template/concat at 276:58 not statically resolvable
+- `medium` unresolved_normalization lib/performance/analytics.ts: dynamic template/concat at 37:10 not statically resolvable
+- `medium` unresolved_normalization lib/performance/analytics.ts: dynamic template/concat at 37:10 not statically resolvable
+- `medium` unresolved_normalization lib/performance/calculation-service.ts: dynamic template/concat at 431:56 not statically resolvable
+- `medium` unresolved_normalization lib/performance/calculation-service.ts: dynamic template/concat at 431:56 not statically resolvable
+- `medium` unresolved_normalization lib/performance/ingestion.ts: dynamic template/concat at 30:76 not statically resolvable
+- `medium` unresolved_normalization lib/performance/ingestion.ts: dynamic template/concat at 38:105 not statically resolvable
+- `medium` unresolved_normalization lib/performance/ingestion.ts: dynamic template/concat at 30:76 not statically resolvable
+- `medium` unresolved_normalization lib/performance/ingestion.ts: dynamic template/concat at 38:105 not statically resolvable
+- `medium` unresolved_normalization lib/performance/policy-backtest.ts: dynamic template/concat at 141:146 not statically resolvable
+- `medium` unresolved_normalization lib/performance/policy-backtest.ts: dynamic template/concat at 141:146 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 13:10 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 34:51 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 36:66 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 36:110 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 43:40 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 66:45 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 71:49 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 13:10 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 34:51 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 36:66 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 36:110 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 43:40 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 66:45 not statically resolvable
+- `medium` unresolved_normalization lib/performance/reports.ts: dynamic template/concat at 71:49 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 214:9 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 215:9 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 332:36 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 334:10 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 342:73 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 343:59 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 346:75 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 349:40 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 214:9 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 215:9 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 332:36 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 334:10 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 342:73 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 343:59 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 346:75 not statically resolvable
+- `medium` unresolved_normalization lib/performance/scoring.ts: dynamic template/concat at 349:40 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 104:9 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 106:11 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 107:11 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 113:15 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 139:60 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 144:17 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 157:60 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 186:11 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 190:17 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 200:11 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 202:13 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 104:9 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 106:11 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 107:11 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 113:15 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 139:60 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 144:17 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 157:60 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 186:11 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 190:17 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 200:11 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-ci-gate-evidence.ts: dynamic template/concat at 202:13 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 89:52 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 93:54 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 101:45 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 105:40 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 108:77 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 109:83 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 111:19 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 114:19 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 89:52 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 93:54 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 101:45 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 105:40 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 108:77 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 109:83 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 111:19 not statically resolvable
+- `medium` unresolved_normalization lib/phase12-traceability.ts: dynamic template/concat at 114:19 not statically resolvable
+- `medium` unresolved_normalization lib/public-artifact-scan.ts: dynamic template/concat at 39:77 not statically resolvable
+- `medium` unresolved_normalization lib/public-artifact-scan.ts: dynamic template/concat at 42:74 not statically resolvable
+- `medium` unresolved_normalization lib/public-artifact-scan.ts: dynamic template/concat at 39:77 not statically resolvable
+- `medium` unresolved_normalization lib/release-workflow-outcomes.ts: dynamic template/concat at 37:63 not statically resolvable
+- `medium` unresolved_normalization lib/release-workflow-outcomes.ts: dynamic template/concat at 37:63 not statically resolvable
+- `medium` unresolved_normalization lib/request-server-environment.ts: dynamic template/concat at 13:5 not statically resolvable
+- `medium` unresolved_normalization lib/request-server-environment.ts: dynamic template/concat at 13:5 not statically resolvable
+- `medium` unresolved_normalization lib/route-inventory.ts: dynamic template/concat at 28:21 not statically resolvable
+- `medium` unresolved_normalization lib/route-inventory.ts: dynamic template/concat at 31:10 not statically resolvable
+- `medium` unresolved_normalization lib/route-inventory.ts: dynamic template/concat at 65:21 not statically resolvable
+- `medium` unresolved_normalization lib/route-inventory.ts: dynamic template/concat at 72:21 not statically resolvable
+- `medium` unresolved_normalization lib/route-inventory.ts: dynamic template/concat at 85:24 not statically resolvable
+- `medium` unresolved_normalization lib/route-inventory.ts: dynamic template/concat at 28:21 not statically resolvable
+- `medium` unresolved_normalization lib/route-inventory.ts: dynamic template/concat at 31:10 not statically resolvable
+- `medium` unresolved_normalization lib/route-inventory.ts: dynamic template/concat at 65:21 not statically resolvable
+- `medium` unresolved_normalization lib/route-inventory.ts: dynamic template/concat at 72:21 not statically resolvable
+- `medium` unresolved_normalization lib/route-inventory.ts: dynamic template/concat at 85:24 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 62:40 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 68:117 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 82:55 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 87:150 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 88:189 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 89:57 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 89:298 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 92:165 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 93:169 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 94:144 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 95:131 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 96:156 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 97:137 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 98:164 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 99:177 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 100:146 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 101:174 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 102:146 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 103:133 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 110:248 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 111:244 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 130:25 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 62:40 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 68:117 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 82:55 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 87:150 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 88:189 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 89:57 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 89:298 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 92:165 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 93:169 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 94:144 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 95:131 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 96:156 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 97:137 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 98:164 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 99:177 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 100:146 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 101:174 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 102:146 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 103:133 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 110:248 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 111:244 not statically resolvable
+- `medium` unresolved_normalization lib/settlements.ts: dynamic template/concat at 130:25 not statically resolvable
+- `medium` unresolved_normalization lib/storage.ts: dynamic template/concat at 78:22 not statically resolvable
+- `medium` unresolved_normalization lib/storage.ts: dynamic template/concat at 114:21 not statically resolvable
+- `medium` unresolved_normalization lib/storage.ts: dynamic template/concat at 78:22 not statically resolvable
+- `medium` unresolved_normalization lib/storage.ts: dynamic template/concat at 114:21 not statically resolvable
+- `low` coverage_gap package-lock.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap package.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap public-export.allowlist.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap public/uat/synthetic-datatruck-freight-uat.csv: no comment grammar for .csv; ws-comments lane skipped
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 35:34 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 68:37 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 69:53 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 92:67 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 108:77 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 124:19 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 134:23 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 137:21 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 202:21 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 251:25 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 252:35 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 254:15 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 35:34 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 68:37 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 69:53 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 92:67 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 108:77 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 124:19 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 134:23 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 137:21 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 202:21 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 251:25 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 252:35 not statically resolvable
+- `medium` unresolved_normalization scripts/attest-request-server-environment.ts: dynamic template/concat at 254:15 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 83:11 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 84:11 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 116:40 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 117:44 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 118:52 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 119:48 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 120:49 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 121:46 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 122:29 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 129:68 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 142:79 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 152:28 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 191:46 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 192:48 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 215:38 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 216:17 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 219:81 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 221:62 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 83:11 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 84:11 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 116:40 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 117:44 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 118:52 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 119:48 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 120:49 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 121:46 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 122:29 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 129:68 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 142:79 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 152:28 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 191:46 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 192:48 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 215:38 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 216:17 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 219:81 not statically resolvable
+- `medium` unresolved_normalization scripts/backup-restore-test.ts: dynamic template/concat at 221:62 not statically resolvable
+- `medium` unresolved_normalization scripts/check-request-server-env.ts: dynamic template/concat at 10:25 not statically resolvable
+- `medium` unresolved_normalization scripts/check-request-server-env.ts: dynamic template/concat at 30:34 not statically resolvable
+- `medium` unresolved_normalization scripts/check-request-server-env.ts: dynamic template/concat at 97:37 not statically resolvable
+- `medium` unresolved_normalization scripts/check-request-server-env.ts: dynamic template/concat at 98:42 not statically resolvable
+- `medium` unresolved_normalization scripts/check-request-server-env.ts: dynamic template/concat at 99:37 not statically resolvable
+- `medium` unresolved_normalization scripts/check-request-server-env.ts: dynamic template/concat at 10:25 not statically resolvable
+- `medium` unresolved_normalization scripts/check-request-server-env.ts: dynamic template/concat at 30:34 not statically resolvable
+- `medium` unresolved_normalization scripts/check-request-server-env.ts: dynamic template/concat at 97:37 not statically resolvable
+- `medium` unresolved_normalization scripts/check-request-server-env.ts: dynamic template/concat at 98:42 not statically resolvable
+- `medium` unresolved_normalization scripts/check-request-server-env.ts: dynamic template/concat at 99:37 not statically resolvable
+- `medium` unresolved_normalization scripts/check-runtime-conformance.ts: dynamic template/concat at 5:31 not statically resolvable
+- `medium` unresolved_normalization scripts/check-runtime-conformance.ts: dynamic template/concat at 25:15 not statically resolvable
+- `medium` unresolved_normalization scripts/check-runtime-conformance.ts: dynamic template/concat at 5:31 not statically resolvable
+- `medium` unresolved_normalization scripts/check-runtime-conformance.ts: dynamic template/concat at 25:15 not statically resolvable
+- `medium` unresolved_normalization scripts/export-public-allowlist.ts: dynamic template/concat at 27:85 not statically resolvable
+- `medium` unresolved_normalization scripts/export-public-allowlist.ts: dynamic template/concat at 34:13 not statically resolvable
+- `medium` unresolved_normalization scripts/export-public-allowlist.ts: dynamic template/concat at 27:85 not statically resolvable
+- `medium` unresolved_normalization scripts/export-public-allowlist.ts: dynamic template/concat at 34:13 not statically resolvable
+- `medium` unresolved_normalization scripts/fixture-db.ts: dynamic template/concat at 29:21 not statically resolvable
+- `medium` unresolved_normalization scripts/fixture-db.ts: dynamic template/concat at 35:23 not statically resolvable
+- `medium` unresolved_normalization scripts/fixture-db.ts: dynamic template/concat at 162:21 not statically resolvable
+- `medium` unresolved_normalization scripts/fixture-db.ts: dynamic template/concat at 29:21 not statically resolvable
+- `medium` unresolved_normalization scripts/fixture-db.ts: dynamic template/concat at 35:23 not statically resolvable
+- `medium` unresolved_normalization scripts/fixture-db.ts: dynamic template/concat at 162:21 not statically resolvable
+- `low` coverage_gap scripts/fixtures/phase14-integration-providers.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap scripts/fixtures/synthetic-datatruck-lifecycle.csv: no comment grammar for .csv; ws-comments lane skipped
+- `low` coverage_gap scripts/fixtures/synthetic-datatruck-lifecycle.manifest.json: no comment grammar for .json; ws-comments lane skipped
+- `medium` unresolved_normalization scripts/frontend-performance-audit.ts: dynamic template/concat at 104:71 not statically resolvable
+- `medium` unresolved_normalization scripts/frontend-performance-audit.ts: dynamic template/concat at 104:71 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-registry.ts: dynamic template/concat at 5862:21 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-registry.ts: dynamic template/concat at 5862:21 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 341:10 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 345:10 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 351:23 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 353:31 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 354:35 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 355:33 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 356:29 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 357:30 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 358:29 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 359:29 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 365:57 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 553:32 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 565:22 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 566:17 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 572:93 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 579:77 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 641:49 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 644:34 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 647:77 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 648:63 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 660:65 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 682:87 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 684:63 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 689:34 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 712:34 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 717:36 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 767:27 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 825:10 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 830:33 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 830:51 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 830:70 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 830:94 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 902:89 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 904:83 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 909:25 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 913:26 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 920:26 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 924:26 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 954:32 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 960:32 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 1301:17 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 1322:76 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 1353:70 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 1367:87 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 1389:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 341:10 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 345:10 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 351:23 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 353:31 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 354:35 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 355:33 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 356:29 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 357:30 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 358:29 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 359:29 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 365:57 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 553:32 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 565:22 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 566:17 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 572:93 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 579:77 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 641:49 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 644:34 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 647:77 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 648:63 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 660:65 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 682:87 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 684:63 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 689:34 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 712:34 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 717:36 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 767:27 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 825:10 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 830:33 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 830:51 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 830:70 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 830:94 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 902:89 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 904:83 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 909:25 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 913:26 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 920:26 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 924:26 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 954:32 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 960:32 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 1301:17 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 1322:76 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 1353:70 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 1367:87 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-evidence-scan.ts: dynamic template/concat at 1389:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 32:6 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 32:51 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 33:6 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 33:51 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 34:6 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 34:51 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 35:6 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 35:51 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 406:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 412:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 436:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 442:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 448:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 454:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 460:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 466:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 630:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 32:6 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 32:51 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 33:6 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 33:51 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 34:6 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 34:51 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 35:6 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 35:51 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 406:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 412:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 436:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 442:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 448:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 454:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 460:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 466:15 not statically resolvable
+- `medium` unresolved_normalization scripts/gate-c-positive-controls.ts: dynamic template/concat at 630:15 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-gate-c-scan-artifact.ts: dynamic template/concat at 23:10 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-gate-c-scan-artifact.ts: dynamic template/concat at 55:63 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-gate-c-scan-artifact.ts: dynamic template/concat at 108:70 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-gate-c-scan-artifact.ts: dynamic template/concat at 142:30 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-gate-c-scan-artifact.ts: dynamic template/concat at 240:22 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-gate-c-scan-artifact.ts: dynamic template/concat at 23:10 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-gate-c-scan-artifact.ts: dynamic template/concat at 55:63 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-gate-c-scan-artifact.ts: dynamic template/concat at 108:70 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-gate-c-scan-artifact.ts: dynamic template/concat at 142:30 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-gate-c-scan-artifact.ts: dynamic template/concat at 240:22 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 13:55 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 14:10 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 26:36 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 27:51 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 28:51 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 30:15 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 13:55 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 14:10 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 26:36 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 27:51 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 28:51 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-legal-package-documents.ts: dynamic template/concat at 30:15 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-phase11-legal-manifest.ts: dynamic template/concat at 370:20 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-phase11-legal-manifest.ts: dynamic template/concat at 381:30 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-phase11-legal-manifest.ts: dynamic template/concat at 483:32 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-phase11-legal-manifest.ts: dynamic template/concat at 484:15 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-phase11-legal-manifest.ts: dynamic template/concat at 370:20 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-phase11-legal-manifest.ts: dynamic template/concat at 381:30 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-phase11-legal-manifest.ts: dynamic template/concat at 483:32 not statically resolvable
+- `medium` unresolved_normalization scripts/generate-phase11-legal-manifest.ts: dynamic template/concat at 484:15 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 78:6 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 79:6 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 80:6 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 81:6 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 84:57 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 85:40 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 108:19 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 114:19 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 117:15 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 78:6 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 79:6 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 80:6 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 81:6 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 84:57 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 85:40 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 108:19 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 114:19 not statically resolvable
+- `medium` unresolved_normalization scripts/host-absolute-path-scan.ts: dynamic template/concat at 117:15 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 66:17 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 71:20 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 89:21 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 95:17 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 111:19 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 146:19 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 152:19 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 170:19 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 188:17 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 211:62 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 225:20 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 66:17 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 71:20 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 89:21 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 95:17 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 111:19 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 146:19 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 152:19 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 170:19 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 188:17 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 211:62 not statically resolvable
+- `medium` unresolved_normalization scripts/migrate.ts: dynamic template/concat at 225:20 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 15:45 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 17:61 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 190:39 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 194:20 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 227:21 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 248:36 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 253:23 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 271:23 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 304:23 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 377:43 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 399:42 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 400:24 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 411:34 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 427:25 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 433:25 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 444:44 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 463:91 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 477:51 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 534:24 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 534:98 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 543:36 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 543:83 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 563:64 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 629:24 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 660:15 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 662:17 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 665:197 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 678:34 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 679:257 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 681:79 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 688:97 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 688:236 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 695:223 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 701:90 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 701:155 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 701:184 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 706:94 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 711:94 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 716:95 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 716:187 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 719:95 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 719:193 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 722:71 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 722:177 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 725:71 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 725:188 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 729:128 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 729:183 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 732:128 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 732:183 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 743:114 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 743:165 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 747:202 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 763:134 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 792:100 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 792:187 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 821:113 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 15:45 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 17:61 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 190:39 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 194:20 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 227:21 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 248:36 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 253:23 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 271:23 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 304:23 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 377:43 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 399:42 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 400:24 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 411:34 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 427:25 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 433:25 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 444:44 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 463:91 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 477:51 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 534:24 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 534:98 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 543:36 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 543:83 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 563:64 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 629:24 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 660:15 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 662:17 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 665:197 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 678:34 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 679:257 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 681:79 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 688:97 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 688:236 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 695:223 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 701:90 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 701:155 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 701:184 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 706:94 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 711:94 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 716:95 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 716:187 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 719:95 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 719:193 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 722:71 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 722:177 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 725:71 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 725:188 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 729:128 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 729:183 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 732:128 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 732:183 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 743:114 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 743:165 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 747:202 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 763:134 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 792:100 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 792:187 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-seed.ts: dynamic template/concat at 821:113 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 52:21 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 60:62 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 84:21 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 104:26 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 229:23 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 252:67 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 255:37 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 256:52 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 261:21 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 263:15 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 52:21 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 60:62 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 84:21 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 104:26 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 229:23 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 252:67 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 255:37 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 256:52 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 261:21 not statically resolvable
+- `medium` unresolved_normalization scripts/performance-smoke.ts: dynamic template/concat at 263:15 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 82:18 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 178:35 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 188:12 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 223:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 224:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 225:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 226:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 227:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 228:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 234:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 235:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 236:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 242:16 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 247:16 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 250:10 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 260:70 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 280:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 304:79 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 312:20 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 313:63 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 324:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 341:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 350:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 371:29 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 372:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 379:28 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 380:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 388:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 395:32 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 396:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 403:28 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 404:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 425:31 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 425:62 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 426:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 427:43 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 442:74 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 459:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 470:9 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 474:13 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 476:15 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 478:17 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 479:17 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 480:9 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 484:15 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 501:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 516:33 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 517:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 533:13 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 535:61 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 544:41 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 545:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 562:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 572:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 583:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 601:45 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 614:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 637:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 654:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 667:17 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 679:93 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 689:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 712:70 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 713:77 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 714:83 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 743:68 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 744:69 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 751:15 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 760:91 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 82:18 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 178:35 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 188:12 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 223:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 224:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 225:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 226:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 227:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 228:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 234:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 235:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 236:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 242:16 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 247:16 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 250:10 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 260:70 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 280:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 304:79 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 312:20 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 313:63 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 324:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 341:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 350:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 371:29 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 372:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 379:28 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 380:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 388:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 395:32 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 396:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 403:28 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 404:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 425:31 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 425:62 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 426:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 427:43 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 442:74 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 459:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 470:9 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 474:13 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 476:15 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 478:17 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 479:17 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 480:9 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 484:15 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 501:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 516:33 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 517:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 533:13 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 535:61 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 544:41 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 545:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 562:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 572:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 583:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 601:45 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 614:7 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 637:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 654:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 667:17 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 679:93 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 689:5 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 712:70 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 713:77 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 714:83 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 743:68 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 744:69 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 751:15 not statically resolvable
+- `medium` unresolved_normalization scripts/release-candidate-audit.ts: dynamic template/concat at 760:91 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 15:10 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 20:21 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 38:39 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 89:23 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 98:21 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 115:21 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 182:59 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 183:28 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 184:28 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 204:23 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 210:23 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 312:17 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 15:10 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 20:21 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 38:39 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 89:23 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 98:21 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 115:21 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 182:59 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 183:28 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 184:28 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 204:23 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 210:23 not statically resolvable
+- `medium` unresolved_normalization scripts/run-runtime-conformance-scratch.ts: dynamic template/concat at 312:17 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 68:49 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 146:27 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 149:177 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 151:26 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 152:32 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 171:135 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 175:24 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 175:42 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 389:41 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 443:57 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 473:49 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 478:43 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 478:93 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 561:176 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 637:53 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 642:41 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 665:130 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 698:75 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 706:102 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 708:25 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 715:37 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 726:98 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 759:23 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 763:23 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 780:70 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 812:19 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 825:21 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 826:31 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 68:49 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 146:27 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 149:177 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 151:26 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 152:32 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 171:135 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 175:24 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 175:42 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 389:41 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 443:57 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 473:49 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 478:43 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 478:93 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 561:176 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 637:53 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 642:41 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 665:130 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 698:75 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 706:102 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 708:25 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 715:37 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 726:98 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 759:23 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 763:23 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 780:70 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 812:19 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 825:21 not statically resolvable
+- `medium` unresolved_normalization scripts/runtime-conformance-harness.ts: dynamic template/concat at 826:31 not statically resolvable
+- `medium` unresolved_normalization scripts/secret-scan.ts: dynamic template/concat at 25:30 not statically resolvable
+- `medium` unresolved_normalization scripts/secret-scan.ts: dynamic template/concat at 29:17 not statically resolvable
+- `medium` unresolved_normalization scripts/secret-scan.ts: dynamic template/concat at 32:13 not statically resolvable
+- `medium` unresolved_normalization scripts/secret-scan.ts: dynamic template/concat at 25:30 not statically resolvable
+- `medium` unresolved_normalization scripts/secret-scan.ts: dynamic template/concat at 29:17 not statically resolvable
+- `medium` unresolved_normalization scripts/secret-scan.ts: dynamic template/concat at 32:13 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 315:55 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 333:106 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 381:153 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 395:206 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 409:26 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 409:63 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 426:26 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 426:45 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 432:26 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 432:45 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 439:149 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 440:149 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 980:17 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 1025:17 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 315:55 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 333:106 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 381:153 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 395:206 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 409:26 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 409:63 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 426:26 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 426:45 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 432:26 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 432:45 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 439:149 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 440:149 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 980:17 not statically resolvable
+- `medium` unresolved_normalization scripts/seed.ts: dynamic template/concat at 1025:17 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 54:10 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 73:40 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 110:22 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 116:42 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 161:10 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 161:55 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 171:34 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 184:15 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 185:11 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 189:29 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 198:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 207:152 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 209:184 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 211:184 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 262:34 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 389:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 413:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 502:38 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 508:40 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 523:146 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 525:148 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 536:40 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 536:90 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 536:113 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 552:23 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 553:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 554:34 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 555:34 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 568:60 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 571:46 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 579:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 594:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 611:19 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 613:11 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 614:11 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 617:11 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 627:83 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 643:52 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 673:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 674:15 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 688:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 689:15 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 719:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 738:30 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 739:19 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 754:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 755:17 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 779:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 798:30 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 799:19 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 828:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 846:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 852:37 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 911:30 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 912:19 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 938:40 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 945:96 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 987:169 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1012:46 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1023:61 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1023:207 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1038:19 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1039:15 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1104:50 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1105:23 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1137:52 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1149:54 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1182:81 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1194:54 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1201:59 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1202:32 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1204:230 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1210:148 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1245:156 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1249:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1311:107 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1342:225 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1348:17 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1354:177 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1359:39 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1370:17 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1376:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1389:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1408:17 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1414:31 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1427:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1441:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1478:35 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1492:30 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1512:17 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1518:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1527:89 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1534:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1558:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1576:44 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1577:45 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1578:69 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1579:38 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1580:73 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1629:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1638:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1644:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1654:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1661:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1666:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1699:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1704:260 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1705:198 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1706:220 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1707:166 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1708:201 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1709:225 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1717:297 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1718:299 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1719:440 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1722:169 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1724:213 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1725:177 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1727:339 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1728:356 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1729:786 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1733:187 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1734:327 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1736:313 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1744:332 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1745:168 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1747:425 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1748:254 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1750:638 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1751:397 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1752:207 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1804:195 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1805:213 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1806:199 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1807:195 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1808:415 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1809:402 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1810:400 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1836:83 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1839:97 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1853:42 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1857:15 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 54:10 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 73:40 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 110:22 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 116:42 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 161:10 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 161:55 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 171:34 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 184:15 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 185:11 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 189:29 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 198:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 207:152 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 209:184 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 211:184 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 262:34 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 389:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 413:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 502:38 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 508:40 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 523:146 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 525:148 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 536:40 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 536:90 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 536:113 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 552:23 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 553:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 554:34 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 555:34 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 568:60 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 571:46 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 579:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 594:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 611:19 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 613:11 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 614:11 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 617:11 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 627:83 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 643:52 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 673:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 674:15 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 688:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 689:15 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 719:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 738:30 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 739:19 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 754:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 755:17 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 779:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 798:30 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 799:19 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 828:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 846:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 852:37 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 911:30 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 912:19 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 938:40 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 945:96 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 987:169 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1012:46 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1023:61 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1023:207 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1038:19 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1039:15 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1104:50 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1105:23 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1137:52 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1149:54 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1182:81 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1194:54 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1201:59 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1202:32 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1204:230 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1210:148 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1245:156 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1249:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1311:107 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1342:225 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1348:17 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1354:177 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1359:39 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1370:17 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1376:33 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1389:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1408:17 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1414:31 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1427:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1441:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1478:35 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1492:30 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1512:17 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1518:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1527:89 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1534:28 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1558:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1576:44 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1577:45 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1578:69 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1579:38 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1580:73 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1629:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1638:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1644:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1654:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1661:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1666:26 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1699:24 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1704:260 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1705:198 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1706:220 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1707:166 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1708:201 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1709:225 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1717:297 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1718:299 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1719:440 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1722:169 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1724:213 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1725:177 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1727:339 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1728:356 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1729:786 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1733:187 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1734:327 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1736:313 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1744:332 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1745:168 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1747:425 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1748:254 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1750:638 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1751:397 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1752:207 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1804:195 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1805:213 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1806:199 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1807:195 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1808:415 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1809:402 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1810:400 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1836:83 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1839:97 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1853:42 not statically resolvable
+- `medium` unresolved_normalization scripts/simulate-lifecycle.ts: dynamic template/concat at 1857:15 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 29:44 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 45:50 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 48:39 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 49:47 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 50:47 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 57:29 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 64:49 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 67:49 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 77:33 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 77:71 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 82:41 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 85:19 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 106:47 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 110:75 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 125:58 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 130:45 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 143:83 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 145:19 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 148:15 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 29:44 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 45:50 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 48:39 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 49:47 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 50:47 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 57:29 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 64:49 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 67:49 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 77:33 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 77:71 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 82:41 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 85:19 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 106:47 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 110:75 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 125:58 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 130:45 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 143:83 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 145:19 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-legal-package.ts: dynamic template/concat at 148:15 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 57:32 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 59:22 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 64:37 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 83:72 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 91:62 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 96:66 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 131:60 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 203:68 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 205:17 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 207:15 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 212:17 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 57:32 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 59:22 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 64:37 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 83:72 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 91:62 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 96:66 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 131:60 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 203:68 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 205:17 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 207:15 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-ci-gate-evidence.ts: dynamic template/concat at 212:17 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-traceability.ts: dynamic template/concat at 7:19 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-traceability.ts: dynamic template/concat at 12:39 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-traceability.ts: dynamic template/concat at 14:15 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-traceability.ts: dynamic template/concat at 7:19 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-traceability.ts: dynamic template/concat at 12:39 not statically resolvable
+- `medium` unresolved_normalization scripts/validate-phase12-traceability.ts: dynamic template/concat at 14:15 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 72:53 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 80:39 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 84:130 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 91:25 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 97:60 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 99:120 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 101:162 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 107:90 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 111:48 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 114:19 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 117:15 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 72:53 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 80:39 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 84:130 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 91:25 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 97:60 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 99:120 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 101:162 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 107:90 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 111:48 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 114:19 not statically resolvable
+- `medium` unresolved_normalization scripts/verify-audit-chain.ts: dynamic template/concat at 117:15 not statically resolvable
+- `low` coverage_gap storage/.gitkeep: no comment grammar for .; ws-comments lane skipped
+- `medium` unresolved_normalization tailwind.config.ts: dynamic template/concat at 3:41 not statically resolvable
+- `medium` unresolved_normalization tailwind.config.ts: dynamic template/concat at 3:41 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 84:17 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 88:8 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 92:8 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 123:32 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 172:61 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 173:32 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 174:27 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 175:28 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 176:27 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 193:8 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 329:8 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 334:10 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 376:27 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 395:32 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 420:26 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 425:10 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 429:36 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 478:30 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 483:30 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 84:17 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 88:8 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 92:8 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 123:32 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 172:61 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 173:32 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 174:27 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 175:28 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 176:27 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 193:8 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 329:8 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 334:10 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 376:27 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 395:32 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 420:26 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 425:10 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 429:36 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 478:30 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-conformance.test.ts: dynamic template/concat at 483:30 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-contract.ts: dynamic template/concat at 225:34 not statically resolvable
+- `medium` unresolved_normalization tests/contracts/auth-cut-contract.ts: dynamic template/concat at 225:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 46:40 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 46:86 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 53:32 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 64:8 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 69:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 71:18 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 74:32 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 79:42 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 79:88 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 46:40 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 46:86 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 53:32 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 64:8 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 69:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 71:18 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 74:32 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 79:42 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/accessibility-management.spec.ts: dynamic template/concat at 79:88 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/ancillary-services.spec.ts: dynamic template/concat at 88:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/ancillary-services.spec.ts: dynamic template/concat at 88:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 86:66 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 144:48 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 160:51 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 190:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 191:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 206:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 207:14 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 207:35 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 208:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 208:57 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 208:75 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 209:28 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 209:60 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 210:26 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 210:74 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 212:15 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 238:11 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 242:336 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 243:219 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 244:217 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 245:239 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 246:216 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 247:531 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 279:17 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 280:20 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 292:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 308:22 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 326:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 335:20 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 343:22 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 86:66 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 144:48 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 160:51 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 190:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 191:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 206:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 207:14 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 207:35 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 208:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 208:57 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 208:75 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 209:28 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 209:60 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 210:26 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 210:74 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 212:15 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 238:11 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 242:336 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 243:219 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 244:217 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 245:239 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 246:216 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 247:531 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 279:17 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 280:20 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 292:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 308:22 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 326:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 335:20 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/auth-shell.spec.ts: dynamic template/concat at 343:22 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 36:46 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 46:68 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 55:37 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 60:68 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 83:43 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 97:31 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 103:55 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 107:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 113:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 36:46 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 46:68 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 55:37 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 60:68 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 83:43 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 97:31 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 103:55 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 107:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/contractor-portal.spec.ts: dynamic template/concat at 113:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/kpi-governance.spec.ts: dynamic template/concat at 58:73 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/kpi-governance.spec.ts: dynamic template/concat at 58:73 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-documents.spec.ts: dynamic template/concat at 169:42 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-documents.spec.ts: dynamic template/concat at 171:22 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-documents.spec.ts: dynamic template/concat at 173:45 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-documents.spec.ts: dynamic template/concat at 169:42 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-documents.spec.ts: dynamic template/concat at 171:22 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-documents.spec.ts: dynamic template/concat at 173:45 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 39:22 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 69:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 72:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 98:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 101:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 113:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 116:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 124:46 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 169:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 173:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 179:46 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 192:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 200:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 271:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 274:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 278:46 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 309:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 315:43 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 317:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 339:27 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 39:22 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 69:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 72:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 98:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 101:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 113:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 116:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 124:46 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 169:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 173:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 179:46 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 192:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 200:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 271:29 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 274:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 278:46 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 309:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 315:43 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 317:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/legal-signing.spec.ts: dynamic template/concat at 339:27 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 42:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 48:21 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 87:21 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 96:26 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 120:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 172:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 203:58 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 42:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 48:21 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 87:21 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 96:26 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 120:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 172:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/lifecycle.spec.ts: dynamic template/concat at 203:58 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/mfa-setup.spec.ts: dynamic template/concat at 64:17 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/mfa-setup.spec.ts: dynamic template/concat at 64:17 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/mobile-accessibility.spec.ts: dynamic template/concat at 87:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/mobile-accessibility.spec.ts: dynamic template/concat at 88:38 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/mobile-accessibility.spec.ts: dynamic template/concat at 87:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/mobile-accessibility.spec.ts: dynamic template/concat at 88:38 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-intelligence.spec.ts: dynamic template/concat at 85:33 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-intelligence.spec.ts: dynamic template/concat at 90:18 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-intelligence.spec.ts: dynamic template/concat at 99:50 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-intelligence.spec.ts: dynamic template/concat at 105:31 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-intelligence.spec.ts: dynamic template/concat at 170:16 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-intelligence.spec.ts: dynamic template/concat at 85:33 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-intelligence.spec.ts: dynamic template/concat at 90:18 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-intelligence.spec.ts: dynamic template/concat at 99:50 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-intelligence.spec.ts: dynamic template/concat at 105:31 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-intelligence.spec.ts: dynamic template/concat at 170:16 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-operations.spec.ts: dynamic template/concat at 90:18 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/performance-operations.spec.ts: dynamic template/concat at 90:18 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 51:30 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 58:20 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 63:116 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 70:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 77:36 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 90:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 96:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 103:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 110:36 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 128:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 142:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 51:30 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 58:20 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 63:116 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 70:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 77:36 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 90:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 96:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 103:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 110:36 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 128:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/phase12-functional-assurance.spec.ts: dynamic template/concat at 142:19 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/profitability.spec.ts: dynamic template/concat at 77:24 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/profitability.spec.ts: dynamic template/concat at 77:24 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/responsive-matrix.spec.ts: dynamic template/concat at 86:45 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/responsive-matrix.spec.ts: dynamic template/concat at 87:32 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/responsive-matrix.spec.ts: dynamic template/concat at 88:35 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/responsive-matrix.spec.ts: dynamic template/concat at 89:59 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/responsive-matrix.spec.ts: dynamic template/concat at 86:45 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/responsive-matrix.spec.ts: dynamic template/concat at 87:32 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/responsive-matrix.spec.ts: dynamic template/concat at 88:35 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/responsive-matrix.spec.ts: dynamic template/concat at 89:59 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 37:32 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 61:190 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 69:23 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 77:21 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 103:298 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 123:26 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 123:43 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 128:94 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 130:191 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 143:93 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 157:26 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 160:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 161:23 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 162:26 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 172:88 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 173:68 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 185:86 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 253:59 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 256:47 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 258:79 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 261:73 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 299:89 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 301:90 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 302:87 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 321:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 326:37 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 327:90 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 328:89 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 334:35 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 335:88 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 336:87 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 344:92 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 37:32 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 61:190 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 69:23 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 77:21 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 103:298 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 123:26 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 123:43 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 128:94 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 130:191 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 143:93 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 157:26 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 160:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 161:23 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 162:26 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 172:88 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 173:68 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 185:86 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 253:59 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 256:47 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 258:79 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 261:73 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 299:89 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 301:90 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 302:87 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 321:34 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 326:37 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 327:90 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 328:89 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 334:35 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 335:88 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 336:87 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/settlement-escrow.spec.ts: dynamic template/concat at 344:92 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 73:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 73:96 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 73:151 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 74:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 75:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 89:66 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 107:6 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 73:53 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 73:96 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 73:151 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 74:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 75:25 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 89:66 not statically resolvable
+- `medium` unresolved_normalization tests/e2e/uat.spec.ts: dynamic template/concat at 107:6 not statically resolvable
+- `low` coverage_gap tests/fixtures/financial-assurance-golden.json: no comment grammar for .json; ws-comments lane skipped
+- `medium` unresolved_normalization tests/helpers/financial-assurance-reference.ts: dynamic template/concat at 57:32 not statically resolvable
+- `medium` unresolved_normalization tests/helpers/financial-assurance-reference.ts: dynamic template/concat at 57:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 90:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 94:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 101:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 109:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 116:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 123:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 131:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 139:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 148:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 208:9 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 90:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 94:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 101:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 109:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 116:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 123:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 131:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 139:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 148:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-identity-console-projection.test.ts: dynamic template/concat at 208:9 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 35:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 71:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 72:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 132:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 249:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 264:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 408:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 409:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 414:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 427:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 435:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 444:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 554:9 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 35:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 71:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 72:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 132:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 249:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 264:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 408:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 409:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 414:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 427:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 435:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 444:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/admin-users-cut-conformance.test.ts: dynamic template/concat at 554:9 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 22:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 27:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 27:75 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 27:103 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 32:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 37:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 48:101 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 48:144 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 54:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 59:51 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 59:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 107:458 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 107:480 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 108:364 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 109:191 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 111:524 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 112:298 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 112:323 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 112:350 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 113:585 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 22:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 27:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 27:75 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 27:103 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 32:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 37:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 48:101 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 48:144 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 54:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 59:51 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 59:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 107:458 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 107:480 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 108:364 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 109:191 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 111:524 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 112:298 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 112:323 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 112:350 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-accounting-lifecycle.test.ts: dynamic template/concat at 113:585 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 21:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 38:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 38:73 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 62:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 67:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 67:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 76:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 76:51 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 81:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 91:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 152:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 158:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 21:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 38:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 38:73 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 62:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 67:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 67:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 76:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 76:51 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 81:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 91:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 152:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-charge-permission-boundary.test.ts: dynamic template/concat at 158:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-consent-test-helper.ts: dynamic template/concat at 19:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-consent-test-helper.ts: dynamic template/concat at 19:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 13:483 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 13:506 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 13:549 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 20:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 24:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 24:101 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 24:160 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 34:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 53:466 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 55:235 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 59:144 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 59:158 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 60:37 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 62:288 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 63:190 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 68:144 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 68:158 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 80:205 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 98:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 106:232 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 113:241 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 120:203 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 132:226 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 146:226 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 151:153 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 151:197 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 160:149 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 161:214 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 162:214 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 164:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 164:216 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 169:238 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 170:254 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 171:258 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 173:204 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 178:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 178:103 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 178:154 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 188:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 197:246 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 198:251 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 200:173 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 201:248 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 202:248 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 203:248 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 205:261 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 213:216 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 225:226 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 237:232 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 244:233 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 256:232 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 265:95 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 270:95 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 284:95 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 292:153 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 292:197 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 302:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 306:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 315:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 315:205 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 319:157 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 321:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 321:214 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 326:160 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 328:163 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 329:283 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 330:283 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 331:285 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 339:157 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 340:275 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 341:275 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 360:226 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 373:93 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 420:293 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 459:89 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 476:89 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 492:226 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 493:520 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 497:87 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 505:375 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 509:87 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 517:283 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 528:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 13:483 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 13:506 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 13:549 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 20:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 24:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 24:101 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 24:160 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 34:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 53:466 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 55:235 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 59:144 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 59:158 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 60:37 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 62:288 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 63:190 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 68:144 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 68:158 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 80:205 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 98:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 106:232 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 113:241 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 120:203 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 132:226 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 146:226 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 151:153 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 151:197 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 160:149 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 161:214 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 162:214 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 164:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 164:216 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 169:238 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 170:254 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 171:258 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 173:204 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 178:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 178:103 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 178:154 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 188:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 197:246 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 198:251 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 200:173 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 201:248 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 202:248 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 203:248 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 205:261 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 213:216 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 225:226 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 237:232 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 244:233 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 256:232 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 265:95 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 270:95 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 284:95 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 292:153 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 292:197 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 302:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 306:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 315:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 315:205 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 319:157 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 321:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 321:214 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 326:160 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 328:163 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 329:283 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 330:283 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 331:285 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 339:157 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 340:275 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 341:275 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 360:226 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 373:93 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 420:293 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 459:89 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 476:89 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 492:226 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 493:520 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 497:87 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 505:375 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 509:87 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 517:283 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-database-controls.test.ts: dynamic template/concat at 528:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-services.test.ts: dynamic template/concat at 100:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-services.test.ts: dynamic template/concat at 102:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-services.test.ts: dynamic template/concat at 100:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-services.test.ts: dynamic template/concat at 102:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 20:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 28:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 38:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 83:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 83:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 88:54 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 90:191 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 99:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 99:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 104:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 106:203 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 115:103 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 115:123 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 120:103 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 120:130 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 125:111 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 125:136 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 132:62 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 138:154 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 138:204 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 189:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 195:221 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 198:111 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 207:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 217:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 222:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 223:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 224:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 257:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 269:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 272:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 273:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 274:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 324:12 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 330:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 350:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 350:48 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 355:54 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 357:191 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 366:103 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 373:154 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 373:205 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 389:240 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 407:12 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 424:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 425:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 426:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 467:463 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 467:479 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 468:399 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 469:191 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 471:541 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 494:270 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 531:545 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 20:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 28:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 38:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 83:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 83:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 88:54 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 90:191 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 99:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 99:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 104:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 106:203 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 115:103 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 115:123 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 120:103 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 120:130 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 125:111 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 125:136 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 132:62 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 138:154 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 138:204 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 189:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 195:221 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 198:111 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 207:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 217:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 222:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 223:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 224:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 257:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 269:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 272:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 273:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 274:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 324:12 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 330:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 350:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 350:48 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 355:54 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 357:191 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 366:103 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 373:154 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 373:205 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 389:240 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 407:12 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 424:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 425:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 426:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 467:463 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 467:479 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 468:399 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 469:191 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 471:541 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 494:270 not statically resolvable
+- `medium` unresolved_normalization tests/unit/ancillary-settlement-cycle.test.ts: dynamic template/concat at 531:545 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 12:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 13:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 15:130 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 16:131 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 33:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 36:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 37:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 38:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 40:135 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 43:136 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 65:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 67:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 69:104 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 12:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 13:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 15:130 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 16:131 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 33:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 36:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 37:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 38:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 40:135 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 43:136 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 65:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 67:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-chain.test.ts: dynamic template/concat at 69:104 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 41:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 44:9 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 51:9 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 74:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 75:67 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 78:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 80:39 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 88:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 41:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 44:9 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 51:9 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 74:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 75:67 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 78:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 80:39 not statically resolvable
+- `medium` unresolved_normalization tests/unit/audit-evidence-read-inventory.test.ts: dynamic template/concat at 88:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-forced-rls-migration.test.ts: dynamic template/concat at 69:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-forced-rls-migration.test.ts: dynamic template/concat at 77:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-forced-rls-migration.test.ts: dynamic template/concat at 85:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-forced-rls-migration.test.ts: dynamic template/concat at 69:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-forced-rls-migration.test.ts: dynamic template/concat at 77:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-forced-rls-migration.test.ts: dynamic template/concat at 85:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 27:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 31:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 89:5 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 173:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 180:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 185:13 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 196:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 206:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 207:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 265:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 285:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 294:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 295:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 296:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 501:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 540:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 546:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 551:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 556:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 572:48 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 650:60 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 682:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 683:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 27:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 31:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 89:5 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 173:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 180:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 185:13 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 196:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 206:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 207:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 265:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 285:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 294:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 295:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 296:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 501:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 540:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 546:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 551:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 556:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 572:48 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 650:60 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 682:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-control-plane-foundation.test.ts: dynamic template/concat at 683:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-cut-contract-inventory.test.ts: dynamic template/concat at 64:51 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-cut-contract-inventory.test.ts: dynamic template/concat at 127:71 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-cut-contract-inventory.test.ts: dynamic template/concat at 64:51 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-cut-contract-inventory.test.ts: dynamic template/concat at 127:71 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-display-cutover.test.ts: dynamic template/concat at 20:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-display-cutover.test.ts: dynamic template/concat at 24:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-display-cutover.test.ts: dynamic template/concat at 32:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-display-cutover.test.ts: dynamic template/concat at 32:67 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-display-cutover.test.ts: dynamic template/concat at 20:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-display-cutover.test.ts: dynamic template/concat at 24:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-display-cutover.test.ts: dynamic template/concat at 32:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-display-cutover.test.ts: dynamic template/concat at 32:67 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 68:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 72:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 76:72 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 78:72 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 80:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 82:84 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 84:77 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 86:78 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 88:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 90:80 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 68:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 72:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 76:72 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 78:72 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 80:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 82:84 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 84:77 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 86:78 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 88:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-identity-projections.test.ts: dynamic template/concat at 90:80 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 27:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 27:69 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 137:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 159:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 202:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 232:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 259:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 265:174 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 278:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 285:13 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 286:13 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 27:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 27:69 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 137:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 159:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 202:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 232:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 259:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 265:174 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 278:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 285:13 not statically resolvable
+- `medium` unresolved_normalization tests/unit/auth-security.test.ts: dynamic template/concat at 286:13 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 90:155 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 162:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 166:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 285:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 289:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 345:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 346:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 347:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 348:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 398:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 402:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 427:137 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 428:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 439:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 90:155 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 162:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 166:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 285:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 289:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 345:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 346:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 347:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 348:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 398:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 402:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 427:137 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 428:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-generation.test.ts: dynamic template/concat at 439:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-rendering.test.ts: dynamic template/concat at 63:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contract-rendering.test.ts: dynamic template/concat at 63:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 62:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 64:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 66:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 68:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 81:172 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 86:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 86:45 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 91:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 96:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 102:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 107:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 117:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 119:205 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 142:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 155:108 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 167:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 175:104 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 205:89 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 209:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 213:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 62:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 64:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 66:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 68:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 81:172 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 86:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 86:45 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 91:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 96:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 102:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 107:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 117:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 119:205 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 142:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 155:108 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 167:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 175:104 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 205:89 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 209:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-portal-boundary.test.ts: dynamic template/concat at 213:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 85:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 199:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 200:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 201:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 202:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 204:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 205:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 206:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 207:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 209:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 210:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 211:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 212:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 217:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 218:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 219:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 220:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 278:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 279:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 280:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 297:9 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 298:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 302:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 303:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 306:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 316:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 319:64 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 383:64 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 85:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 199:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 200:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 201:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 202:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 204:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 205:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 206:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 207:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 209:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 210:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 211:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 212:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 217:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 218:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 219:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 220:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 278:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 279:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 280:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 297:9 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 298:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 302:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 303:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 306:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 316:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 319:64 not statically resolvable
+- `medium` unresolved_normalization tests/unit/contractor-signing-isolation.test.ts: dynamic template/concat at 383:64 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 21:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 32:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 33:104 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 41:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 41:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 94:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 94:48 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 99:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 101:189 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 110:101 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 110:129 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 119:60 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 162:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 163:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 169:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 172:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 175:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 178:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 181:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 185:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 197:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 198:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 204:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 207:159 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 210:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 213:159 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 216:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 220:159 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 236:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 237:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 243:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 244:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 21:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 32:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 33:104 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 41:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 41:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 94:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 94:48 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 99:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 101:189 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 110:101 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 110:129 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 119:60 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 162:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 163:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 169:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 172:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 175:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 178:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 181:176 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 185:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 197:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 198:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 204:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 207:159 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 210:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 213:159 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 216:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 220:159 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 236:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 237:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 243:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/correction-action-permission-boundary.test.ts: dynamic template/concat at 244:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 40:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 134:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 135:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 155:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 166:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 167:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 168:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 179:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 180:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 181:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 191:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 216:15 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 224:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 244:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 40:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 134:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 135:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 155:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 166:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 167:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 168:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 179:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 180:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 181:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 191:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 216:15 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 224:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-audit-scoped-conformance.test.ts: dynamic template/concat at 244:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 18:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 66:59 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 67:64 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 73:63 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 83:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 93:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 102:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 108:66 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 161:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 18:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 66:59 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 67:64 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 73:63 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 83:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 93:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 102:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 108:66 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-call-path-inventory.test.ts: dynamic template/concat at 161:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-core-auth-conformance.test.ts: dynamic template/concat at 30:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-core-auth-conformance.test.ts: dynamic template/concat at 55:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-core-auth-conformance.test.ts: dynamic template/concat at 59:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-core-auth-conformance.test.ts: dynamic template/concat at 168:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-core-auth-conformance.test.ts: dynamic template/concat at 30:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-core-auth-conformance.test.ts: dynamic template/concat at 55:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-core-auth-conformance.test.ts: dynamic template/concat at 59:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/cut-core-auth-conformance.test.ts: dynamic template/concat at 168:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 15:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 15:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 80:119 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 81:127 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 85:111 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 88:111 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 98:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 99:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 104:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 104:66 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 104:87 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 110:41 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 110:96 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 115:112 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 126:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 130:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 130:97 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 135:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 135:101 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 140:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 140:99 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 145:294 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 145:335 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 157:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 158:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 178:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 179:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 193:211 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 203:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 221:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 240:90 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 247:75 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 265:90 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 270:159 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 273:122 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 282:237 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 283:237 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 289:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 318:211 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 335:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 350:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 355:83 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 370:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 410:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 410:191 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 422:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 426:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 463:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 469:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 487:90 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 503:140 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 507:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 529:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 547:98 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 567:98 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 570:98 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 596:86 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 630:201 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 631:208 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 644:252 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 645:93 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 667:234 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 692:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 693:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 694:212 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 695:212 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 697:301 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 697:313 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 724:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 724:66 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 726:203 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 729:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 732:78 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 740:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 759:159 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 759:198 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 777:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 781:84 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 784:65 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 823:152 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 823:187 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 826:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 844:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 15:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 15:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 80:119 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 81:127 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 85:111 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 88:111 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 98:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 99:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 104:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 104:66 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 104:87 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 110:41 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 110:96 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 115:112 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 126:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 130:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 130:97 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 135:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 135:101 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 140:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 140:99 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 145:294 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 145:335 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 157:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 158:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 178:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 179:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 193:211 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 203:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 221:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 240:90 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 247:75 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 265:90 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 270:159 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 273:122 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 282:237 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 283:237 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 289:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 318:211 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 335:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 350:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 355:83 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 370:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 410:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 410:191 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 422:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 426:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 463:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 469:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 487:90 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 503:140 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 507:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 529:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 547:98 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 567:98 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 570:98 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 596:86 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 630:201 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 631:208 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 644:252 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 645:93 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 667:234 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 692:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 693:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 694:212 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 695:212 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 697:301 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 697:313 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 724:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 724:66 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 726:203 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 729:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 732:78 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 740:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 759:159 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 759:198 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 777:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 781:84 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 784:65 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 823:152 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 823:187 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 826:162 not statically resolvable
+- `medium` unresolved_normalization tests/unit/database-foundation.test.ts: dynamic template/concat at 844:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/datatruck-import-state.test.ts: dynamic template/concat at 11:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/datatruck-import-state.test.ts: dynamic template/concat at 11:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/datatruck-import-state.test.ts: dynamic template/concat at 33:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/datatruck-import-state.test.ts: dynamic template/concat at 80:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/datatruck-import-state.test.ts: dynamic template/concat at 11:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/datatruck-import-state.test.ts: dynamic template/concat at 11:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/datatruck-import-state.test.ts: dynamic template/concat at 33:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/datatruck-import-state.test.ts: dynamic template/concat at 80:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 33:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 40:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 40:71 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 44:39 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 58:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 58:85 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 58:108 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 33:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 40:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 40:71 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 44:39 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 58:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 58:85 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-access-boundary.test.ts: dynamic template/concat at 58:108 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-security.test.ts: dynamic template/concat at 47:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-security.test.ts: dynamic template/concat at 47:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 28:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 29:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 50:80 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 102:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 103:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 104:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 105:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 106:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 107:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 120:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 138:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 28:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 29:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 50:80 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 102:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 103:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 104:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 105:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 106:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 107:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 120:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/document-upload-idempotency.test.ts: dynamic template/concat at 138:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 13:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 42:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 42:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 87:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 124:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 140:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 163:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 13:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 42:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 42:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 87:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 124:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 140:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-accounting-actor-cutover.test.ts: dynamic template/concat at 163:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-group-portfolio-schema.test.ts: dynamic template/concat at 11:190 not statically resolvable
+- `medium` unresolved_normalization tests/unit/equipment-group-portfolio-schema.test.ts: dynamic template/concat at 11:190 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 22:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 43:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 43:83 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 72:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 73:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 74:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 76:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 87:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 91:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 185:158 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 197:54 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 248:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 258:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 295:55 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 356:134 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 428:54 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 437:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 485:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 22:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 43:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 43:83 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 72:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 73:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 74:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 76:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 87:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 91:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 185:158 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 197:54 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 248:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 258:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 295:55 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 356:134 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 428:54 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 437:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-disbursement-reversal.test.ts: dynamic template/concat at 485:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-permission-boundary.test.ts: dynamic template/concat at 21:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-permission-boundary.test.ts: dynamic template/concat at 38:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-permission-boundary.test.ts: dynamic template/concat at 38:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-permission-boundary.test.ts: dynamic template/concat at 61:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-permission-boundary.test.ts: dynamic template/concat at 21:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-permission-boundary.test.ts: dynamic template/concat at 38:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-permission-boundary.test.ts: dynamic template/concat at 38:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/escrow-permission-boundary.test.ts: dynamic template/concat at 61:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 36:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 40:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 40:85 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 40:120 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 51:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 64:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 64:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 76:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 95:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 110:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 114:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 118:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 136:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 141:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 147:86 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 150:157 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 151:153 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 205:64 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 223:94 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 232:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 240:153 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 240:216 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 252:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 261:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 289:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 302:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 310:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 320:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 329:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 344:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 348:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 348:60 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 365:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 377:94 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 378:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 36:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 40:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 40:85 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 40:120 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 51:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 64:151 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 64:184 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 76:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 95:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 110:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 114:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 118:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 136:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 141:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 147:86 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 150:157 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 151:153 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 205:64 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 223:94 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 232:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 240:153 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 240:216 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 252:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 261:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 289:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 302:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 310:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 320:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 329:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 344:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 348:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 348:60 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 365:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 377:94 not statically resolvable
+- `medium` unresolved_normalization tests/unit/evidence-approval-primitives.test.ts: dynamic template/concat at 378:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/export-governance.test.ts: dynamic template/concat at 15:59 not statically resolvable
+- `medium` unresolved_normalization tests/unit/export-governance.test.ts: dynamic template/concat at 15:59 not statically resolvable
+- `medium` unresolved_normalization tests/unit/financial-assurance-golden.test.ts: dynamic template/concat at 18:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/financial-assurance-golden.test.ts: dynamic template/concat at 29:104 not statically resolvable
+- `medium` unresolved_normalization tests/unit/financial-assurance-golden.test.ts: dynamic template/concat at 53:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/financial-assurance-golden.test.ts: dynamic template/concat at 81:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/financial-assurance-golden.test.ts: dynamic template/concat at 18:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/financial-assurance-golden.test.ts: dynamic template/concat at 29:104 not statically resolvable
+- `medium` unresolved_normalization tests/unit/financial-assurance-golden.test.ts: dynamic template/concat at 53:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/financial-assurance-golden.test.ts: dynamic template/concat at 81:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/financial-scenarios.test.ts: dynamic template/concat at 71:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/financial-scenarios.test.ts: dynamic template/concat at 71:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/governed-function-inventory.test.ts: dynamic template/concat at 11:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/governed-function-inventory.test.ts: dynamic template/concat at 11:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 11:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 17:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 18:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 22:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 23:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 27:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 51:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 11:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 17:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 18:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 22:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 23:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 27:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/host-absolute-path-scan.test.ts: dynamic template/concat at 51:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-provider-contracts.test.ts: dynamic template/concat at 13:86 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-provider-contracts.test.ts: dynamic template/concat at 220:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-provider-contracts.test.ts: dynamic template/concat at 265:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-provider-contracts.test.ts: dynamic template/concat at 267:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-provider-contracts.test.ts: dynamic template/concat at 269:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-provider-contracts.test.ts: dynamic template/concat at 13:86 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-provider-contracts.test.ts: dynamic template/concat at 220:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-provider-contracts.test.ts: dynamic template/concat at 265:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-provider-contracts.test.ts: dynamic template/concat at 267:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-provider-contracts.test.ts: dynamic template/concat at 269:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-reconciliation-edge-cases.test.ts: dynamic template/concat at 10:86 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-reconciliation-edge-cases.test.ts: dynamic template/concat at 218:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-reconciliation-edge-cases.test.ts: dynamic template/concat at 234:48 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-reconciliation-edge-cases.test.ts: dynamic template/concat at 10:86 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-reconciliation-edge-cases.test.ts: dynamic template/concat at 218:50 not statically resolvable
+- `medium` unresolved_normalization tests/unit/integration-reconciliation-edge-cases.test.ts: dynamic template/concat at 234:48 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-governance.test.ts: dynamic template/concat at 62:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-governance.test.ts: dynamic template/concat at 84:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-governance.test.ts: dynamic template/concat at 62:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-governance.test.ts: dynamic template/concat at 84:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 11:144 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 13:187 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 17:229 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 56:224 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 71:75 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 104:183 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 115:144 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 117:187 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 122:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 122:81 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 11:144 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 13:187 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 17:229 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 56:224 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 71:75 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 104:183 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 115:144 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 117:187 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 122:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/kpi-operating-calculations.test.ts: dynamic template/concat at 122:81 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-execution-gates.test.ts: dynamic template/concat at 14:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-execution-gates.test.ts: dynamic template/concat at 19:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-execution-gates.test.ts: dynamic template/concat at 24:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-execution-gates.test.ts: dynamic template/concat at 72:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-execution-gates.test.ts: dynamic template/concat at 14:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-execution-gates.test.ts: dynamic template/concat at 19:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-execution-gates.test.ts: dynamic template/concat at 24:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-execution-gates.test.ts: dynamic template/concat at 72:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-lifecycle-operations.test.ts: dynamic template/concat at 74:110 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-lifecycle-operations.test.ts: dynamic template/concat at 140:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-lifecycle-operations.test.ts: dynamic template/concat at 144:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-lifecycle-operations.test.ts: dynamic template/concat at 149:182 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-lifecycle-operations.test.ts: dynamic template/concat at 314:160 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-lifecycle-operations.test.ts: dynamic template/concat at 74:110 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-lifecycle-operations.test.ts: dynamic template/concat at 140:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-lifecycle-operations.test.ts: dynamic template/concat at 144:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-lifecycle-operations.test.ts: dynamic template/concat at 149:182 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-lifecycle-operations.test.ts: dynamic template/concat at 314:160 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 38:98 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 39:96 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 115:109 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 120:153 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 138:182 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 147:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 38:98 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 39:96 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 115:109 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 120:153 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 138:182 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-management-rls.test.ts: dynamic template/concat at 147:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 13:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 18:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 20:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 26:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 28:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 37:73 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 38:73 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 59:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 90:90 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 106:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 178:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 179:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 181:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 181:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 207:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 208:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 209:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 215:45 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 257:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 257:96 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 277:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 288:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 299:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 355:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 386:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 417:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 420:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 448:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 467:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 495:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 514:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 541:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 558:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 563:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 567:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 573:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 580:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 610:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 667:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 688:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 711:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 712:45 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 724:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 744:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 782:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 783:45 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 992:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 994:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1011:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1013:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1014:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1047:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1049:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1134:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1144:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1146:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1193:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1494:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 13:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 18:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 20:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 26:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 28:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 37:73 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 38:73 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 59:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 90:90 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 106:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 178:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 179:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 181:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 181:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 207:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 208:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 209:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 215:45 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 257:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 257:96 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 277:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 288:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 299:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 355:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 386:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 417:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 420:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 448:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 467:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 495:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 514:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 541:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 558:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 563:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 567:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 573:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 580:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 610:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 667:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 688:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 711:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 712:45 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 724:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 744:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 782:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 783:45 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 992:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 994:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1011:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1013:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1014:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1047:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1049:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1134:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1144:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1146:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1193:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-parity.test.ts: dynamic template/concat at 1494:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-signature-fixture.ts: dynamic template/concat at 47:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-signature-fixture.ts: dynamic template/concat at 52:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-signature-fixture.ts: dynamic template/concat at 47:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-signature-fixture.ts: dynamic template/concat at 52:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-workflow-persistence.test.ts: dynamic template/concat at 142:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/legal-workflow-persistence.test.ts: dynamic template/concat at 142:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-controls.test.ts: dynamic template/concat at 12:211 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-controls.test.ts: dynamic template/concat at 29:211 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-controls.test.ts: dynamic template/concat at 43:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-controls.test.ts: dynamic template/concat at 12:211 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-controls.test.ts: dynamic template/concat at 29:211 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-controls.test.ts: dynamic template/concat at 43:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 20:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 33:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 33:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 53:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 53:59 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 59:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 118:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 157:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 20:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 33:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 33:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 53:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 53:59 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 59:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 118:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle-transition.test.ts: dynamic template/concat at 157:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle.test.ts: dynamic template/concat at 113:195 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle.test.ts: dynamic template/concat at 115:236 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle.test.ts: dynamic template/concat at 113:195 not statically resolvable
+- `medium` unresolved_normalization tests/unit/lifecycle.test.ts: dynamic template/concat at 115:236 not statically resolvable
+- `medium` unresolved_normalization tests/unit/migration-runner.test.ts: dynamic template/concat at 38:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/migration-runner.test.ts: dynamic template/concat at 40:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/migration-runner.test.ts: dynamic template/concat at 45:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/migration-runner.test.ts: dynamic template/concat at 52:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/migration-runner.test.ts: dynamic template/concat at 38:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/migration-runner.test.ts: dynamic template/concat at 40:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/migration-runner.test.ts: dynamic template/concat at 45:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/migration-runner.test.ts: dynamic template/concat at 52:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/nonproduction-fixture-db.test.ts: dynamic template/concat at 48:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/nonproduction-fixture-db.test.ts: dynamic template/concat at 48:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/operations-pilot-operations.test.ts: dynamic template/concat at 26:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/operations-pilot-operations.test.ts: dynamic template/concat at 32:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/operations-pilot-operations.test.ts: dynamic template/concat at 26:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/operations-pilot-operations.test.ts: dynamic template/concat at 32:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/operations-pilot-rollout.test.ts: dynamic template/concat at 40:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/operations-pilot-rollout.test.ts: dynamic template/concat at 40:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/pass-through-correction-test-helper.ts: dynamic template/concat at 21:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/pass-through-correction-test-helper.ts: dynamic template/concat at 25:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/pass-through-correction-test-helper.ts: dynamic template/concat at 57:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/pass-through-correction-test-helper.ts: dynamic template/concat at 61:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/pass-through-correction-test-helper.ts: dynamic template/concat at 21:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/pass-through-correction-test-helper.ts: dynamic template/concat at 25:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/pass-through-correction-test-helper.ts: dynamic template/concat at 57:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/pass-through-correction-test-helper.ts: dynamic template/concat at 61:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-pipeline.test.ts: dynamic template/concat at 110:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-pipeline.test.ts: dynamic template/concat at 121:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-pipeline.test.ts: dynamic template/concat at 125:119 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-pipeline.test.ts: dynamic template/concat at 141:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-pipeline.test.ts: dynamic template/concat at 353:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-pipeline.test.ts: dynamic template/concat at 110:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-pipeline.test.ts: dynamic template/concat at 121:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-pipeline.test.ts: dynamic template/concat at 125:119 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-pipeline.test.ts: dynamic template/concat at 141:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-pipeline.test.ts: dynamic template/concat at 353:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-rolling.test.ts: dynamic template/concat at 11:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-rolling.test.ts: dynamic template/concat at 11:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 16:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 21:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 34:51 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 48:100 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 63:72 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 73:198 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 89:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 96:63 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 96:94 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 148:98 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 153:72 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 158:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 16:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 21:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 34:51 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 48:100 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 63:72 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 73:198 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 89:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 96:63 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 96:94 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 148:98 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 153:72 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-schema.test.ts: dynamic template/concat at 158:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-scoring.test.ts: dynamic template/concat at 19:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/performance-scoring.test.ts: dynamic template/concat at 19:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/phase12-traceability.test.ts: dynamic template/concat at 44:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/phase12-traceability.test.ts: dynamic template/concat at 303:41 not statically resolvable
+- `medium` unresolved_normalization tests/unit/phase12-traceability.test.ts: dynamic template/concat at 313:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/phase12-traceability.test.ts: dynamic template/concat at 44:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/phase12-traceability.test.ts: dynamic template/concat at 303:41 not statically resolvable
+- `medium` unresolved_normalization tests/unit/phase12-traceability.test.ts: dynamic template/concat at 313:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/phase13-environment-validation.test.ts: dynamic template/concat at 71:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/phase13-environment-validation.test.ts: dynamic template/concat at 71:11 not statically resolvable
+- `medium` unresolved_normalization tests/unit/phase13-operational-readiness.test.ts: dynamic template/concat at 197:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/phase13-operational-readiness.test.ts: dynamic template/concat at 197:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 24:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 35:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 43:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 43:69 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 82:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 87:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 87:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 98:66 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 104:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 104:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 126:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 146:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 147:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 149:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 201:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 322:131 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 373:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 374:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 434:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 513:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 527:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 528:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 554:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 567:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 568:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 580:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 595:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 605:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 618:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 24:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 35:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 43:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 43:69 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 82:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 87:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 87:61 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 98:66 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 104:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 104:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 126:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 146:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 147:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 149:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 201:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 322:131 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 373:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 374:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 434:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 513:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 527:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 528:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 554:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 567:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 568:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 580:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 595:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 605:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-credit-rr061.test.ts: dynamic template/concat at 618:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 68:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 77:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 95:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 101:165 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 120:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 134:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 140:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 141:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 142:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 68:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 77:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 95:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 101:165 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 120:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 134:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 140:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 141:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/purchase-payment-idempotency.test.ts: dynamic template/concat at 142:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 54:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 59:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 64:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 70:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 71:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 108:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 217:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 231:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 54:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 59:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 64:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 70:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 71:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 108:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 217:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/recipient-resolution-cutover.test.ts: dynamic template/concat at 231:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/request-system-credential-inventory.test.ts: dynamic template/concat at 100:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/request-system-credential-inventory.test.ts: dynamic template/concat at 100:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 21:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 38:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 38:78 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 67:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 82:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 152:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 163:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 169:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 21:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 38:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 38:78 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 67:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 82:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 152:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 163:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-escrow-interest-reversal-netting.test.ts: dynamic template/concat at 169:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-management-lifecycle-gates.test.ts: dynamic template/concat at 26:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-management-lifecycle-gates.test.ts: dynamic template/concat at 26:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 19:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 19:60 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 136:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 137:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 139:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 172:37 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 180:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 190:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 194:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 199:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 199:77 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 199:135 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 204:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 207:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 219:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 230:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 231:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 243:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 256:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 257:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 19:10 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 19:60 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 136:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 137:29 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 139:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 172:37 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 180:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 190:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 194:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 199:43 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 199:77 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 199:135 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 204:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 207:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 219:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 230:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 231:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 243:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 256:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-permission-resolvers-rls.test.ts: dynamic template/concat at 257:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-portal-write-gate.test.ts: dynamic template/concat at 25:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-portal-write-gate.test.ts: dynamic template/concat at 25:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-2.test.ts: dynamic template/concat at 31:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-2.test.ts: dynamic template/concat at 52:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-2.test.ts: dynamic template/concat at 59:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-2.test.ts: dynamic template/concat at 59:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-2.test.ts: dynamic template/concat at 31:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-2.test.ts: dynamic template/concat at 52:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-2.test.ts: dynamic template/concat at 59:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-2.test.ts: dynamic template/concat at 59:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 37:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 74:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 81:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 81:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 121:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 213:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 227:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 245:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 249:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 37:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 74:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 81:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 81:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 121:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 213:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 227:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 245:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards-hardening.test.ts: dynamic template/concat at 249:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 25:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 51:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 58:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 58:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 87:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 87:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 92:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 181:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 25:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 51:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 58:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 58:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 87:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 87:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 92:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/rob-validation-guards.test.ts: dynamic template/concat at 181:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-conformance-harness.test.ts: dynamic template/concat at 12:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-conformance-harness.test.ts: dynamic template/concat at 12:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-privilege-governance.test.ts: dynamic template/concat at 93:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-privilege-governance.test.ts: dynamic template/concat at 97:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-privilege-governance.test.ts: dynamic template/concat at 93:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-privilege-governance.test.ts: dynamic template/concat at 97:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-role-topology.test.ts: dynamic template/concat at 54:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-role-topology.test.ts: dynamic template/concat at 67:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-role-topology.test.ts: dynamic template/concat at 82:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-role-topology.test.ts: dynamic template/concat at 54:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-role-topology.test.ts: dynamic template/concat at 67:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/runtime-role-topology.test.ts: dynamic template/concat at 82:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 65:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 68:92 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 79:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 80:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 81:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 110:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 111:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 112:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 121:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 143:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 144:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 173:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 191:51 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 202:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 208:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 219:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 225:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 65:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 68:92 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 79:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 80:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 81:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 110:19 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 111:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 112:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 121:20 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 143:33 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 144:42 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 173:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 191:51 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 202:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 208:7 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 219:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/scoped-audit-native-fields.test.ts: dynamic template/concat at 225:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 65:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 93:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 98:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 110:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 114:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 123:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 153:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 65:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 93:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 98:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 110:40 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 114:46 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 123:171 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-escrow.test.ts: dynamic template/concat at 153:47 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 20:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 31:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 39:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 39:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 76:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 98:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 20:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 31:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 39:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 39:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 76:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-permission-boundary.test.ts: dynamic template/concat at 98:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 24:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 35:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 43:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 43:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 90:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 95:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 95:63 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 121:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 144:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 234:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 395:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 461:82 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 518:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 543:109 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 544:155 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 602:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 603:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 643:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 644:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 672:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 673:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 696:82 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 745:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 761:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 789:85 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 805:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 806:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 859:84 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 864:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 869:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 876:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 24:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 35:25 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 43:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 43:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 90:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 95:8 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 95:63 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 121:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 144:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 234:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 395:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 461:82 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 518:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 543:109 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 544:155 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 602:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 603:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 643:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 644:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 672:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 673:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 696:82 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 745:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 761:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 789:85 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 805:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 806:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 859:84 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 864:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 869:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/settlement-tractor-payment-linkage.test.ts: dynamic template/concat at 876:79 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-lifecycle.test.ts: dynamic template/concat at 67:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-lifecycle.test.ts: dynamic template/concat at 78:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-lifecycle.test.ts: dynamic template/concat at 94:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-lifecycle.test.ts: dynamic template/concat at 67:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-lifecycle.test.ts: dynamic template/concat at 78:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-lifecycle.test.ts: dynamic template/concat at 94:22 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-provider.test.ts: dynamic template/concat at 41:102 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-provider.test.ts: dynamic template/concat at 41:102 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-service.test.ts: dynamic template/concat at 108:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-service.test.ts: dynamic template/concat at 126:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-service.test.ts: dynamic template/concat at 133:54 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-service.test.ts: dynamic template/concat at 142:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-service.test.ts: dynamic template/concat at 108:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-service.test.ts: dynamic template/concat at 126:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-service.test.ts: dynamic template/concat at 133:54 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-service.test.ts: dynamic template/concat at 142:30 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 48:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 97:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 103:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 116:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 159:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 201:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 202:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 212:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 213:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 218:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 224:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 225:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 244:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 245:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 254:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 268:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 273:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 274:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 287:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 288:72 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 295:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 301:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 320:55 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 369:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 423:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 424:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 425:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 426:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 427:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 459:37 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 473:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 488:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 500:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 508:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 522:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 530:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 48:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 97:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 103:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 116:6 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 159:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 201:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 202:74 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 212:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 213:70 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 218:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 224:27 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 225:76 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 244:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 245:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 254:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 268:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 273:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 274:53 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 287:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 288:72 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 295:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 301:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 320:55 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 369:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 423:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 424:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 425:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 426:34 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 427:35 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 459:37 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 473:18 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 488:52 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 500:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 508:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 522:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-control-plane.test.ts: dynamic template/concat at 530:36 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 26:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 27:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 33:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 44:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 52:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 62:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 76:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 77:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 84:238 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 103:39 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 111:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 130:71 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 133:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 186:192 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 201:192 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 221:41 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 239:195 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 254:192 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 261:39 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 269:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 281:192 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 292:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 301:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 308:45 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 339:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 340:92 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 26:31 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 27:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 33:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 44:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 52:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 62:17 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 76:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 77:56 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 84:238 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 103:39 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 111:26 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 130:71 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 133:23 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 186:192 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 201:192 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 221:41 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 239:195 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 254:192 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 261:39 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 269:49 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 281:192 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 292:28 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 301:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 308:45 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 339:44 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-hardening.test.ts: dynamic template/concat at 340:92 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-route-cutover-contract.test.ts: dynamic template/concat at 56:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-route-cutover-contract.test.ts: dynamic template/concat at 64:41 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-route-cutover-contract.test.ts: dynamic template/concat at 65:41 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-route-cutover-contract.test.ts: dynamic template/concat at 66:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-route-cutover-contract.test.ts: dynamic template/concat at 56:32 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-route-cutover-contract.test.ts: dynamic template/concat at 64:41 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-route-cutover-contract.test.ts: dynamic template/concat at 65:41 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signature-webhook-route-cutover-contract.test.ts: dynamic template/concat at 66:38 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signing-action-errors.test.ts: dynamic template/concat at 22:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signing-action-errors.test.ts: dynamic template/concat at 85:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signing-action-errors.test.ts: dynamic template/concat at 97:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signing-action-errors.test.ts: dynamic template/concat at 22:21 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signing-action-errors.test.ts: dynamic template/concat at 85:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/signing-action-errors.test.ts: dynamic template/concat at 97:24 not statically resolvable
+- `medium` unresolved_normalization tests/unit/tms-settlement-import-reconciliation.test.ts: dynamic template/concat at 10:111 not statically resolvable
+- `medium` unresolved_normalization tests/unit/tms-settlement-import-reconciliation.test.ts: dynamic template/concat at 124:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/tms-settlement-import-reconciliation.test.ts: dynamic template/concat at 124:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/tms-settlement-import-reconciliation.test.ts: dynamic template/concat at 125:51 not statically resolvable
+- `medium` unresolved_normalization tests/unit/tms-settlement-import-reconciliation.test.ts: dynamic template/concat at 10:111 not statically resolvable
+- `medium` unresolved_normalization tests/unit/tms-settlement-import-reconciliation.test.ts: dynamic template/concat at 124:14 not statically resolvable
+- `medium` unresolved_normalization tests/unit/tms-settlement-import-reconciliation.test.ts: dynamic template/concat at 124:58 not statically resolvable
+- `medium` unresolved_normalization tests/unit/tms-settlement-import-reconciliation.test.ts: dynamic template/concat at 125:51 not statically resolvable
+- `low` coverage_gap tsconfig.json: no comment grammar for .json; ws-comments lane skipped
+- `low` coverage_gap vitest.config.mts: no comment grammar for .mts; ws-comments lane skipped
+- `low` coverage_gap vitest.cut.config.mts: no comment grammar for .mts; ws-comments lane skipped

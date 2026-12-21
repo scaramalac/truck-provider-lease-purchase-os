@@ -1,0 +1,105 @@
+{
+  "schema": "ci-doctor/cig004-merge-push-diff-semantics-specification/v1",
+  "generatedAt": "2026-12-18T10:45:00Z",
+  "author": "ci-doctor",
+  "status": "specification-complete-awaiting-post-freeze-implementation",
+  "authority": {
+    "ctoRuling": "lane-evidence/cto/gmr3-unsatisfiability-cig004-adjudication-2026-12-18.md",
+    "assignment": "ci-doctor owns specification; software-factory implements post-freeze-release; pluto probes"
+  },
+  "normativeRule": {
+    "lightOnlyWhen": [
+      "push event with valid inputs including GATE_REF_NAME",
+      "nearest older first-parent ancestor carrying any exact-head same-branch ci push run is found",
+      "boundary-to-head diff succeeds and is nonempty",
+      "every path is docsish",
+      "no path matches MACHINE_READ_DOC_PREFIXES"
+    ],
+    "beforeShaRole": "diagnostic/input provenance only; never skip diff authority",
+    "boundaryRunPredicate": {
+      "name": "ci",
+      "event": "push",
+      "headSha": "exact candidate",
+      "headBranch": "exact GATE_REF_NAME",
+      "statusConclusion": "not filtered"
+    },
+    "cumulativeNearestGreen": "must never override an invalid validator-aligned own-push diff into light; defense-in-depth heavy-forcing only"
+  },
+  "requiredPositiveControls": [
+    "MPG-01",
+    "MPG-02",
+    "MPG-03",
+    "MPG-04",
+    "MPG-05",
+    "MPG-06",
+    "MPG-07",
+    "MPG-08",
+    "MPG-09",
+    "MPG-10",
+    "MPG-11",
+    "MPG-12",
+    "MPG-13",
+    "MPG-14",
+    "MPG-15"
+  ],
+  "historicalOracles": [
+    {
+      "merge": "2570521d65bf3ca836f61fba8e48be740790e774",
+      "skipRunId": 50137705797,
+      "integrationParent": "6b964dd670c7cb5788e7a4e607c822a74a081e64",
+      "integrationParentDiffFileCount": 2,
+      "validatorBoundary": "a63de6be00e271971af6776d7e36884390a8eb0f",
+      "validatorBoundaryRunId": 50137438452,
+      "firstParentDepth": 2,
+      "boundaryDiffFileCount": 6,
+      "machineRead": ["docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"],
+      "correctedExpectedRunHeavy": true
+    },
+    {
+      "merge": "b6c812c6de8c94245336d7a6d7f9d6ad99303206",
+      "skipRunId": 50128649582,
+      "integrationParent": "ca723664d1724fa0803f9e1f32ce797f0588b974",
+      "integrationParentDiffFileCount": 2,
+      "validatorBoundary": "ed1dd866ebd132f65fb4efd34ca77eb871244402",
+      "validatorBoundaryRunId": 50123023413,
+      "firstParentDepth": 2,
+      "boundaryDiffFileCount": 63,
+      "machineRead": ["docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"],
+      "correctedExpectedRunHeavy": true
+    },
+    {
+      "merge": "b3293ea1afd118a28fb5d6e50431cfa7614ad551",
+      "skipRunId": 50119087537,
+      "integrationParent": "a941558449c23711ea203e8673559091d1ceb04a",
+      "integrationParentDiffFileCount": 2,
+      "validatorBoundary": "eb6ae2ade651f654dfbf37963aa4bdedecccb2c2",
+      "validatorBoundaryRunId": 50115977753,
+      "firstParentDepth": 3,
+      "boundaryDiffFileCount": 39,
+      "machineRead": ["docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"],
+      "correctedExpectedRunHeavy": true
+    },
+    {
+      "merge": "eb6ae2ade651f654dfbf37963aa4bdedecccb2c2",
+      "skipRunId": 50115977753,
+      "integrationParent": "ec5e5d14f6cd19be71cd5fcf560357f00991cb65",
+      "integrationParentDiffFileCount": 5,
+      "validatorBoundary": "eb164519f33d2514bc743be408259c68b75898a2",
+      "validatorBoundaryRunId": 50105136269,
+      "firstParentDepth": 6,
+      "boundaryDiffFileCount": 103,
+      "machineRead": ["docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"],
+      "correctedExpectedRunHeavy": true
+    }
+  ],
+  "evidenceCollection": {
+    "localGitGeometryMeasuredAtIntegrationTip": "1b27ec5cbf03c7105819de84ffedc19c47c97bcb",
+    "runIndexPredicate": "workflow ci, event push, branch devin/phase11-ancillary-election-consent, exact head_sha",
+    "apiWindowsUsed": [
+      "2026-12-17T17:00:00Z..2026-12-17T19:30:00Z",
+      "2026-12-17T16:00:00Z..2026-12-17T17:37:18Z"
+    ],
+    "note": "integration-parent diffs are the inverse-direction pushed-range measurements; validator boundaries were reconstructed by first-parent walk and exact same-branch push-run membership"
+  },
+  "freezeBoundary": "lane-evidence specification only; no scripts/, lib/, tests/, docs/, or workflow implementation changed in this publication"
+}

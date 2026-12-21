@@ -1,0 +1,50 @@
+[TRANSPORT-CORROBORATING — noe] VPK v2 execution bundle — 2026-12-19
+
+Transport host: Linux devin-box 6.8.0-1060-aws x86_64, node v24.22.3.
+Execution window: 2026-12-19T05:41Z–06:15Z (host UTC).
+Pin discipline: VPK_PIN=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810 in every transcript;
+VPK_REPO detached HEAD machine-verified at pin before L-class execution (pre-registered
+refusal criterion lane-evidence/noe/vpk-runbook-pin-defect-flag — never executed otherwise).
+Zero interpretation: probes executed verbatim in RUNBOOK order (vpk-01 first; F-class
+filename order; vpk-17 before live probes; vpk-13/14/15/16; vpk-10/11 continuity last).
+Raw stdout/stderr/exit codes unmodified. Probe file sha256 per execution recorded in
+each transcript; all 16 probe files verified byte-exact against CTO canonical-LF binding
+table (1b6c9925) BEFORE any execution.
+
+Results table (raw facts only — verdicts belong to analyst lanes):
+
+| probe | exit | checks |
+|---|---|---|
+| vpk-01 byte-identity | 1 | bytesUnderTest 16/16 PASS incl. checklist; probeFiles lines MISMATCH — every 'got' value exactly equals the canonical-LF binding table value (same adjudicated CRLF artifact shape as primary) |
+| vpk-02 git-env negatives | 0 | green |
+| vpk-03 worktree semantics | 0 | green |
+| vpk-04 dotenv closure | 0 | green |
+| vpk-05 serverAppEnv binding | 0 | green |
+| vpk-06 static semantics | 0 | green |
+| vpk-07 controls | 1 | journal 46/46 green; launcher 7/8 FAIL LA-C3 "--git must be an absolute executable path"; emitter leg rc=1 no summary line emitted in 5329ms wall (raw stdout/stderr preserved verbatim) |
+| vpk-12 atomic overwrite | 0 | 3/3 green |
+| vpk-17 harness byte-binding | 0 | 8/8 green — harness copies in VPK_REPO hash-bound to frozen inventory |
+| vpk-13 dotenv race | 0 | green — pre-spawn re-enumeration caught injected .env live |
+| vpk-14 live dotenv set | 0 | 4/4 green |
+| vpk-15 APP_ENV mismatch | 0 | 3/3 green, single run, no contamination events |
+| vpk-16 live positive values | 1 | 16/17 green; L16-4 FAIL — probe reads per-probe `passed` field absent from artifact schema (artifact carries per-probe boolean vector + top-level allPassed=true, exitCode=0 — machine-verified in artifacts/vpk16-launcher.json); readiness recorded 500 under probe's bare env shape; L16-9/L16-10 exactPidEquality true (pid 15948 socket-owner); L16-3 controlledAbsenceByConstruction true; L16-6 commitSha===pin; L16-13 nodeEnvProductionVerified true |
+| vpk-10 live positive (continuity) | 0 | 10/10 green; readiness 500 bare shape |
+| vpk-11 live refusals (continuity) | 0 | 7/7 green |
+
+Transport environment events (full disclosure):
+
+1. vpk-10 continuity probe leaked next-server pid 16907 squatting port 41200 after probe
+   exit (v1-design no-cleanup gap, same shape as primary documented). Discovered during
+   post-execution environment sweep; killed after all probes complete. No contamination:
+   the leak postdated every live measurement (vpk-10 was final live probe).
+2. No other environment anomalies. VPK_PORT=41200 consecutive throughout; no port conflicts.
+3. Host additionally provisioned postgres:16 docker + 244/244 migrations clean during
+   execution window in preparation for v3 run-2-shape readiness — no interaction with
+   any v2 probe measurement (probes do not consume the database; readiness remained 500
+   because probes spawn launcher with bare APP_ENV=test env only).
+
+Artifacts: artifacts/ contains vpk-16 launcher/attestation/server.log plus vpk-12 note —
+durable publication per pack design (VPK_ARTIFACT_DIR). Ephemeral residues noted in probe
+stdout where probes retain them.
+
+All files hash-listed in SHA256SUMS.txt.

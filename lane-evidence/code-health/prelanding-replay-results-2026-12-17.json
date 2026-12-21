@@ -1,0 +1,101 @@
+{
+  "proposals": {
+    "hash-only": {
+      "steps": [
+        {
+          "step": "patch-sha256",
+          "ok": true,
+          "detail": "078e9c6612aec554"
+        },
+        {
+          "step": "worktree-add",
+          "ok": true,
+          "detail": "C:\\Users\\scara\\AppData\\Local\\Temp\\prelanding-hash-only-tG8ud9"
+        },
+        {
+          "step": "git-apply-check",
+          "ok": true
+        },
+        {
+          "step": "git-apply",
+          "ok": true
+        },
+        {
+          "step": "git-diff-check",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "step": "node-modules-link",
+          "ok": true,
+          "detail": "junction"
+        },
+        {
+          "step": "tsc-noEmit",
+          "ok": true
+        },
+        {
+          "step": "vitest-nonproduction-fixture-db.test.ts",
+          "ok": true,
+          "detail": "Tests  1 passed | 16 skipped (17)"
+        },
+        {
+          "step": "live-scan-core-hash-only",
+          "ok": true,
+          "detail": "stale=0 unresolved=0"
+        }
+      ],
+      "verdict": "mechanical-replay-pass",
+      "note": "mechanical replay only — evasion reprobe and semantic adjudication remain human reviewer tasks"
+    },
+    "matrix-gmr3": {
+      "steps": [
+        {
+          "step": "patch-sha256",
+          "ok": true,
+          "detail": "dc7ce8ff2de2101a"
+        },
+        {
+          "step": "worktree-add",
+          "ok": true,
+          "detail": "C:\\Users\\scara\\AppData\\Local\\Temp\\prelanding-matrix-gmr3-TrdOik"
+        },
+        {
+          "step": "git-apply-check",
+          "ok": true
+        },
+        {
+          "step": "git-apply",
+          "ok": true
+        },
+        {
+          "step": "git-diff-check",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "step": "node-modules-link",
+          "ok": true,
+          "detail": "junction"
+        },
+        {
+          "step": "tsc-noEmit",
+          "ok": true
+        },
+        {
+          "step": "vitest-gate-c-parameter-matrix.test.ts",
+          "ok": true,
+          "detail": "Tests  30 passed (30)"
+        },
+        {
+          "step": "live-matrix-zero-violations",
+          "ok": true,
+          "detail": "zero violations at replayed tree"
+        }
+      ],
+      "verdict": "mechanical-replay-pass",
+      "note": "mechanical replay only — evasion reprobe and semantic adjudication remain human reviewer tasks"
+    }
+  },
+  "generated": "2026-12-17T08:44:50.731Z"
+}

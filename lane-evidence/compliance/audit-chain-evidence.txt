@@ -1,0 +1,1049 @@
+# Audit chain, export, direct-write classification, and ledger actor evidence
+
+
+## lib/audit.ts:1-93
+1: import crypto from 'node:crypto';
+2: import { PoolClient } from 'pg';
+3: import { systemDb, withDbContext } from '@/lib/db';
+4: 
+5: export function objectHash(value: unknown) {
+6:   return crypto.createHash('sha256').update(JSON.stringify(value ?? null)).digest('hex');
+7: }
+8: 
+9: export type AuditInput = {
+10:   organizationId?: string | null;
+11:   contractorId?: string | null;
+12:   actorUserId?: string | null;
+13:   actorType: 'system' | 'management' | 'contractor' | 'anonymous';
+14:   action: string;
+15:   entityType: string;
+16:   entityId?: string | null;
+17:   beforeHash?: string | null;
+18:   afterHash?: string | null;
+19:   beforeReference?: unknown;
+20:   afterReference?: unknown;
+21:   requestId?: string | null;
+22:   approvalReference?: string | null;
+23:   applicationVersion?: string | null;
+24:   businessConfigVersionId?: string | null;
+25:   contractInstanceId?: string | null;
+26: };
+27: 
+28: function scopedAuditParameters(input: AuditInput) {
+29:   return [
+30:     input.organizationId ?? null,
+31:     input.contractorId ?? null,
+32:     input.actorUserId ?? null,
+33:     input.action,
+34:     input.entityType,
+35:     input.entityId ?? null,
+36:     JSON.stringify(input.beforeReference ?? null),
+37:     JSON.stringify(input.afterReference ?? null),
+38:     input.beforeHash ?? null,
+39:     input.afterHash ?? null,
+40:     input.requestId ?? null,
+41:     input.approvalReference ?? null,
+42:     input.applicationVersion ?? null,
+43:     input.businessConfigVersionId ?? null,
+44:     input.contractInstanceId ?? null
+45:   ];
+46: }
+47: 
+48: async function insertScopedAudit(input: AuditInput) {
+49:   if (!input.organizationId) throw new Error('scoped audit insertion requires organization scope');
+50:   if (input.actorType === 'contractor' && !input.contractorId) throw new Error('contractor-scoped audit insertion requires contractor scope');
+51:   const sql = 'select public.audit_insert_scoped($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9,$10,$11,$12,$13,$14,$15) id';
+52:   const params = scopedAuditParameters(input);
+53:   return withDbContext(
+54:     {
+55:       actorType: input.actorType as 'management' | 'contractor',
+56:       organizationId: input.organizationId,
+57:       contractorId: input.contractorId ?? null,
+58:       userId: input.actorUserId ?? null,
+59:       requestId: input.requestId ?? null
+60:     },
+61:     (scopedClient) => scopedClient.query(sql, params)
+62:   );
+63: }
+64: 
+65: export async function auditLog(input: AuditInput, client?: PoolClient) {
+66:   if (!client && (input.actorType === 'management' || input.actorType === 'contractor')) {
+67:     await insertScopedAudit(input);
+68:     return;
+69:   }
+70:   const params = [
+71:     input.organizationId ?? null,
+72:     input.contractorId ?? null,
+73:     input.actorUserId ?? null,
+74:     input.actorType,
+75:     input.action,
+76:     input.entityType,
+77:     input.entityId ?? null,
+78:     input.beforeHash ?? null,
+79:     input.afterHash ?? null,
+80:     input.beforeReference ? JSON.stringify(input.beforeReference) : null,
+81:     input.afterReference ? JSON.stringify(input.afterReference) : null,
+82:     input.requestId ?? crypto.randomUUID(),
+83:     input.approvalReference ?? null,
+84:     input.applicationVersion ?? process.env.APP_VERSION ?? '0.1.0-foundation',
+85:     input.businessConfigVersionId ?? null,
+86:     input.contractInstanceId ?? null
+87:   ];
+88:   const sql = `insert into audit_events(
+89:     organization_id,contractor_id,actor_user_id,actor_type,action,entity_type,entity_id,before_hash,after_hash,before_reference,after_reference,request_id,approval_reference,application_version,business_config_version_id,contract_instance_id
+90:   ) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11::jsonb,$12,$13,$14,$15,$16)`;
+91:   if (client) await client.query(sql, params);
+92:   else await systemDb(async (systemClient) => systemClient.query(sql, params));
+93: }
+
+
+## lib/actions/lifecycle.ts:232-269
+232: export async function updateEquipmentDetailsAction(formData: FormData) {
+233:   const context = await requirePermission('equipment.write');
+234:   const parsed = z.object({ equipmentId: uuid, acquisitionDate: z.string().optional(), acquisitionCostCents: z.coerce.number().int().min(0).optional(), financingSource: z.string().max(160).optional(), mileage: z.coerce.number().min(0).optional(), conditionStatus: z.enum(['unknown','serviceable','inspection_required','out_of_service','damaged','disposed']), warrantyExpiration: z.string().optional(), titleStatus: z.enum(['not_in_process','held_by_lessor','documentation_pending','lien_release_pending','transfer_ready','transferred','title_issue']) }).parse(Object.fromEntries(formData));
+235:   if ((parsed.acquisitionDate && !isIsoDateString(parsed.acquisitionDate)) || (parsed.warrantyExpiration && !isIsoDateString(parsed.warrantyExpiration))) redirect('/equipment?error=invalid-equipment-dates');
+236:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+237:     await db.query(`update equipment_units set acquisition_date=nullif($3,'')::date,acquisition_cost_cents=$4,financing_source=$5,mileage=$6,condition_status=$7,warranty_expiration=nullif($8,'')::date,title_status=$9,updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentId, parsed.acquisitionDate || '', parsed.acquisitionCostCents ?? null, parsed.financingSource || null, parsed.mileage ?? null, parsed.conditionStatus, parsed.warrantyExpiration || '', parsed.titleStatus]);
+238:     await db.query(`insert into equipment_history_events(organization_id,equipment_unit_id,actor_user_id,event_type,mileage,cost_cents,condition_status,payload,synthetic) values($1,$2,$3,'acquisition',$4,$5,$6,$7,true)`, [context.organizationId, parsed.equipmentId, context.session.userId, parsed.mileage ?? null, parsed.acquisitionCostCents ?? null, parsed.conditionStatus, JSON.stringify({ financingSource: parsed.financingSource || null, titleStatus: parsed.titleStatus })]);
+239:   });
+240:   redirect('/equipment');
+241: }
+242: 
+243: export async function addEquipmentHistoryEventAction(formData: FormData) {
+244:   const context = await requirePermission('equipment.maintenance.write');
+245:   const rawEvent = Object.fromEntries(formData);
+246:   for (const key of ['mileage','costCents','valuationCents','conditionStatus','notes']) if (rawEvent[key] === '') delete rawEvent[key];
+247:   const eventSchema = z.object({ equipmentId: uuid, eventType: z.enum(['valuation','mileage','condition','inspection','maintenance','tire','warranty','downtime','utilization','lease','payment','repossession','return','reconditioning','remarketing','disposition','title']), mileage: z.coerce.number().min(0).optional(), costCents: z.coerce.number().int().min(0).optional(), valuationCents: z.coerce.number().int().min(0).optional(), conditionStatus: z.string().optional(), notes: z.string().max(1000).optional() });
+248:   const eventResult = eventSchema.safeParse(rawEvent);
+249:   if (!eventResult.success) redirect('/equipment?error=invalid-equipment-event');
+250:   const parsed = eventResult.data;
+251:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+252:     await db.query(`insert into equipment_history_events(organization_id,equipment_unit_id,actor_user_id,event_type,mileage,cost_cents,valuation_cents,condition_status,notes,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,true)`, [context.organizationId, parsed.equipmentId, context.session.userId, parsed.eventType, parsed.mileage ?? null, parsed.costCents ?? null, parsed.valuationCents ?? null, parsed.conditionStatus || null, parsed.notes || null]);
+253:     if (parsed.mileage !== undefined || parsed.conditionStatus) await db.query(`update equipment_units set mileage=coalesce($3,mileage),condition_status=coalesce($4,condition_status),updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentId, parsed.mileage ?? null, parsed.conditionStatus || null]);
+254:   });
+255:   redirect('/equipment?event=recorded');
+256: }
+257: 
+258: export async function endEquipmentAssignmentAction(formData: FormData) {
+259:   const context = await requirePermission('equipment.assign');
+260:   const assignmentId = uuid.parse(formData.get('assignmentId'));
+261:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+262:     const result = await db.query<{ equipment_unit_id: string; contractor_id: string }>(`update equipment_assignments set status='ended',ended_at=now() where organization_id=$1 and id=$2 and status in ('pending','active') returning equipment_unit_id,contractor_id`, [context.organizationId, assignmentId]);
+263:     if (result.rows[0]) {
+264:       await db.query(`update equipment_units set status='available',updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, result.rows[0].equipment_unit_id]);
+265:       await auditLog({ organizationId: context.organizationId, contractorId: result.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'equipment.assignment_ended', entityType: 'equipment_assignment', entityId: assignmentId }, db);
+266:     }
+267:   });
+268:   redirect('/equipment');
+269: }
+
+
+## app/api/audit/export/route.ts:14-40
+14: export async function GET(request: Request) {
+15:   const session = await getSessionUser();
+16:   if (!session) return new NextResponse('Unauthorized', { status: 401 });
+17:   if ((session.mfaRequired || session.mfaEnabled) && !session.mfaVerified) return new NextResponse('Forbidden', { status: 403 });
+18:   const context = await getUserContext(session.userId, session.selectedOrganizationId);
+19:   if (!context.organizationId || !context.permissions.has('audit.read_scoped') || !context.permissions.has('reports.export_scoped')) return new NextResponse('Forbidden', { status: 403 });
+20:   const url = new URL(request.url);
+21:   const action = url.searchParams.get('action') ?? '';
+22:   const entityType = url.searchParams.get('entityType') ?? '';
+23:   const dateFrom = validDateInput(url.searchParams.get('dateFrom') ?? '');
+24:   const dateTo = validDateInput(url.searchParams.get('dateTo') ?? '');
+25:   const rows = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query(
+26:     `select created_at event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,previous_chain_hash,chain_hash
+27:      from audit_events where organization_id=$3 and ($1='' or action ilike '%'||$1||'%') and ($2='' or entity_type=$2)
+28:        and ($4='' or created_at::date >= nullif($4,'')::date) and ($5='' or created_at::date <= nullif($5,'')::date)
+29:      order by created_at desc limit 1000`,
+30:     [action, entityType, context.organizationId, dateFrom, dateTo]
+31:   ));
+32:   // The guard runs before byte generation so a rejected export is never generated.
+33:   const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: session.userId, actorType: 'management', grain: 'organization', rowCount: rows.rows.length });
+34:   if (!guard.allowed) return new NextResponse(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
+35:   const header = 'event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,previous_chain_hash,chain_hash\n';
+36:   const body = rows.rows.map((row) => [row.event_time,row.actor_type,row.action,row.entity_type,row.entity_id,row.approval_reference,row.application_version,row.business_config_version_id,row.contract_instance_id,row.request_id,row.previous_chain_hash,row.chain_hash].map(csvEscape).join(',')).join('\n');
+37:   const content = header + body + '\n';
+38:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+39:     await recordExportEvidence(db, { organizationId: context.organizationId!, actorUserId: session.userId, artifact: 'audit_evidence', format: 'csv', purpose: exportPurpose(url.searchParams.get('purpose')), grain: 'organization', rowCount: rows.rows.length, byteLength: Buffer.byteLength(content, 'utf8'), artifactHash: fingerprintExportContent(content) });
+40:   });
+
+
+## app/(authenticated)/settlements/[id]/page.tsx:7-35
+7: export default async function SettlementStatementPage({ params }: { params: Promise<{ id: string }> }) {
+8:   const { id } = await params;
+9:   const context = await requireManagementContext('settlement.read');
+10:   if (!isUuid(id)) notFound();
+11:   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+12:     const statement = await db.query(`select ss.*,c.legal_name,ss.period_start::text,ss.period_end::text,ss.payment_due_date::text,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text from settlement_statements ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id where ss.id=$1 and ss.organization_id=$2`, [id, context.organizationId]);
+13:     if (!statement.rows[0]) return null;
+14:     const lines = await db.query(`select id,line_type,description,amount_cents::text,contractual_basis,waterfall_tier,floor_deferral_id from settlement_lines where settlement_statement_id=$1 and organization_id=$2 order by created_at`, [id, context.organizationId]);
+15:     const freight = await db.query(`select id,external_record_id,freight_date::text,linehaul_cents::text,accessorial_cents::text from freight_transactions where settlement_statement_id=$1 and organization_id=$2 order by freight_date`, [id, context.organizationId]);
+16:     const reconciliation = await db.query(`select reconciliation_type,variance_cents::text,status from reconciliation_records where organization_id=$1 and settlement_statement_id=$2`, [context.organizationId, id]);
+17:     const originatedFloorDeferrals = await db.query(
+18:       `select settlement_floor_deferral_id,source_line_type,waterfall_tier,dispute_status,description,contractual_basis,original_deferral_cents::text,recouped_cents::text,waived_or_cancelled_cents::text,amount_outstanding_cents::text,created_at::text
+19:          from settlement_floor_deferral_open_balances
+20:         where organization_id=$1 and origin_settlement_statement_id=$2
+21:         order by created_at,settlement_floor_deferral_id`,
+22:       [context.organizationId, id]
+23:     );
+24:     const floorRecoupments = await db.query(
+25:       `select event_row.id,event_row.settlement_floor_deferral_id,event_row.amount_cents::text,event_row.source_reference,d.origin_settlement_statement_id,d.source_line_type,d.description deferral_description
+26:          from settlement_floor_deferral_events event_row
+27:          join settlement_floor_deferrals d on d.organization_id=event_row.organization_id and d.id=event_row.settlement_floor_deferral_id
+28:         where event_row.organization_id=$1 and event_row.settlement_statement_id=$2 and event_row.event_type='recoupment'
+29:         order by event_row.created_at,event_row.id`,
+30:       [context.organizationId, id]
+31:     );
+32:     return { statement: statement.rows[0], lines: lines.rows, freight: freight.rows, reconciliation: reconciliation.rows, originatedFloorDeferrals: originatedFloorDeferrals.rows, floorRecoupments: floorRecoupments.rows };
+33:   });
+34:   if (!data) notFound();
+35:   return <SettlementStatementDocument statement={data.statement} lines={data.lines} freight={data.freight} reconciliation={data.reconciliation} originatedFloorDeferrals={data.originatedFloorDeferrals} floorRecoupments={data.floorRecoupments} />;
+
+
+## components/settlement-statement.tsx:20-62
+20: export function SettlementStatementDocument({ statement, lines, freight, reconciliation, originatedFloorDeferrals = [], floorRecoupments = [] }: { statement: Statement; lines: Line[]; freight: Line[]; reconciliation?: Line[]; originatedFloorDeferrals?: Line[]; floorRecoupments?: Line[] }) {
+21:   const positiveLines = lines.filter((line) => Number(line.amount_cents) >= 0);
+22:   const deductionLines = lines.filter((line) => Number(line.amount_cents) < 0);
+23:   const reconciliationRows = reconciliation ?? [];
+24:   const waterfallProof = proofRows(statement);
+25:   const floorApplied = statement.protected_floor_applied === true || statement.protected_floor_applied === 'true';
+26:   return <div className="mx-auto max-w-5xl space-y-6 bg-white p-6 text-slate-950 print:p-0">
+27:     <header className="flex flex-wrap items-start justify-between gap-4 border-b-4 border-slate-900 pb-5">
+28:       <div><p className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-500">Truck Provider LLC</p><h1 className="mt-2 text-3xl font-bold">Contractor Settlement Statement</h1><p className="mt-1 text-sm text-slate-600">601 N East St, Gardner, IL 60424 · synthetic development statement</p></div>
+29:       <div className="text-right"><Pill tone={statement.status === 'posted' ? 'green' : 'amber'}>{String(statement.status)}</Pill><p className="mt-2 text-sm font-semibold">Payment due: {statement.payment_due_date ?? 'not yet determined'}</p><p className="text-xs text-slate-500">Statement ID {String(statement.id).slice(0, 8)}</p></div>
+30:     </header>
+31:     <section className="grid gap-4 md:grid-cols-4">
+32:       <div className="min-w-0 rounded-xl border p-4"><p className="text-xs uppercase text-slate-500">Contractor</p><p className="mt-1 font-semibold">{statement.legal_name}</p></div>
+33:       <div className="min-w-0 rounded-xl border p-4"><p className="text-xs uppercase text-slate-500">Settlement period</p><p className="mt-1 font-semibold">{statement.period_start} – {statement.period_end}</p></div>
+34:       <div className="min-w-0 rounded-xl border p-4"><p className="text-xs uppercase text-slate-500">Protected cash floor</p><p className="mt-1 font-semibold">{floorApplied ? money(statement.protected_floor_cents) : 'Not applicable'}</p><p className="text-xs text-slate-500">{floorApplied ? '10% of documented linehaul gross' : 'No qualifying revenue-producing week or zero gross'}</p></div>
+35:       <div className="min-w-0 rounded-xl border p-4"><p className="text-xs uppercase text-slate-500">Net settlement</p><p className="mt-1 text-2xl font-bold">{money(statement.net_settlement_cents)}</p></div>
+36:     </section>
+37:     <section><h2 className="text-lg font-bold">Compensation</h2><div className="min-w-0 overflow-x-auto" tabIndex={0} role="region" aria-label="Compensation lines"><table className="mt-2 w-full text-sm"><caption className="sr-only">Compensation lines</caption><thead><tr className="border-b text-left"><th scope="col" className="py-2">Description</th><th scope="col">Type</th><th scope="col" className="text-right">Amount</th></tr></thead><tbody>{positiveLines.map((line) => <tr className="border-b" key={String(line.id)}><td className="py-2">{line.description}</td><td>{line.line_type}</td><td className="text-right">{money(line.amount_cents)}</td></tr>)}</tbody></table></div></section>
+38:     <section><h2 className="text-lg font-bold">Deductions and contractor-owned reserve contributions</h2><div className="min-w-0 overflow-x-auto" tabIndex={0} role="region" aria-label="Deduction and reserve lines"><table className="mt-2 w-full text-sm"><caption className="sr-only">Deduction and contractor-owned reserve lines</caption><thead><tr className="border-b text-left"><th scope="col" className="py-2">Description</th><th scope="col">Type</th><th scope="col">Waterfall tier</th><th scope="col">Documented basis</th><th scope="col" className="text-right">Amount</th></tr></thead><tbody>{deductionLines.map((line) => <tr className="border-b" key={String(line.id)}><td className="py-2">{line.description}</td><td>{line.line_type}</td><td className="text-xs">{text(line.waterfall_tier)}{line.floor_deferral_id ? <><br /><span className="text-slate-500">deferral {String(line.floor_deferral_id).slice(0, 8)}</span></> : null}</td><td className="max-w-sm text-xs">{line.contractual_basis ?? 'configured program term'}</td><td className="text-right">{money(line.amount_cents)}</td></tr>)}</tbody></table></div></section>
+39:     <section>
+40:       <h2 className="text-lg font-bold">Protected-floor waterfall proof</h2>
+41:       <p className="mt-1 text-xs text-slate-600">Carrier-controlled market-driven deductions are truncated at the protected floor and become documented deferral carryforward. Reserve contributions are skipped when insufficient cash remains; they never become carryforward debt. Recoupment is limited to 25% of the positive amount above the weekly floor.</p>
+42:       <div className="mt-2 grid gap-3 md:grid-cols-3 text-sm">
+43:         <div className="min-w-0 rounded-lg bg-slate-100 p-3">Cash before recoupment: <strong>{statement.cash_before_recoupment_cents === null || statement.cash_before_recoupment_cents === undefined ? '—' : money(statement.cash_before_recoupment_cents)}</strong></div>
+44:         <div className="min-w-0 rounded-lg bg-slate-100 p-3">Weekly recoupment cap: <strong>{floorApplied ? money(statement.protected_floor_recoupment_cap_cents) : '—'}</strong></div>
+45:         <div className="min-w-0 rounded-lg bg-slate-100 p-3">Floor applies: <strong>{floorApplied ? 'yes' : 'no'}</strong></div>
+46:       </div>
+47:       {waterfallProof.length ? <div className="mt-3 min-w-0 overflow-x-auto" tabIndex={0} role="region" aria-label="Protected floor waterfall proof"><table className="w-full text-xs"><caption className="sr-only">Protected floor waterfall proof rows</caption><thead><tr className="border-b text-left"><th scope="col" className="py-2">Line type</th><th scope="col">Tier</th><th scope="col" className="text-right">Original</th><th scope="col" className="text-right">Collected</th><th scope="col" className="text-right">Deferred</th><th scope="col" className="text-right">Skipped</th><th scope="col">Treatment</th></tr></thead><tbody>{waterfallProof.map((row, index) => <tr className="border-b" key={`${String(row.lineType)}-${index}`}><td className="py-2">{text(row.lineType)}</td><td>{text(row.waterfallTier)}</td><td className="text-right">{money(row.originalAmountCents)}</td><td className="text-right">{money(row.collectedAmountCents)}</td><td className="text-right">{money(row.deferredAmountCents)}</td><td className="text-right">{money(row.skippedAmountCents)}</td><td>{text(row.floorTreatment)}</td></tr>)}</tbody></table></div> : <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">No machine waterfall proof is attached to this legacy statement.</p>}
+48:     </section>
+49:     <section className="grid gap-4 xl:grid-cols-2">
+50:       <div className="min-w-0">
+51:         <h2 className="text-lg font-bold">Protected-floor deferrals originated here</h2>
+52:         <div className="mt-2 min-w-0 overflow-x-auto" tabIndex={0} role="region" aria-label="Originated protected floor deferrals"><table className="w-full text-xs"><caption className="sr-only">Originated protected floor deferrals</caption><thead><tr className="border-b text-left"><th scope="col" className="py-2">Source</th><th scope="col">Dispute status</th><th scope="col" className="text-right">Original</th><th scope="col" className="text-right">Recouped</th><th scope="col" className="text-right">Waived/cancelled</th><th scope="col" className="text-right">Outstanding</th></tr></thead><tbody>{originatedFloorDeferrals.length ? originatedFloorDeferrals.map((row) => <tr className="border-b" key={String(row.settlement_floor_deferral_id)}><td className="py-2">{row.source_line_type}<br /><span className="text-slate-500">{row.description}</span></td><td>{row.dispute_status}</td><td className="text-right">{money(row.original_deferral_cents)}</td><td className="text-right">{money(row.recouped_cents)}</td><td className="text-right">{money(row.waived_or_cancelled_cents)}</td><td className="text-right font-semibold">{money(row.amount_outstanding_cents)}</td></tr>) : <tr><td className="py-2" colSpan={6}>No protected-floor deferrals originated in this settlement.</td></tr>}</tbody></table></div>
+53:       </div>
+54:       <div className="min-w-0">
+55:         <h2 className="text-lg font-bold">Prior deferral recoupment in this settlement</h2>
+56:         <div className="mt-2 min-w-0 overflow-x-auto" tabIndex={0} role="region" aria-label="Protected floor recoupments"><table className="w-full text-xs"><caption className="sr-only">Protected floor recoupments</caption><thead><tr className="border-b text-left"><th scope="col" className="py-2">Deferral</th><th scope="col">Origin</th><th scope="col" className="text-right">Recouped</th></tr></thead><tbody>{floorRecoupments.length ? floorRecoupments.map((row) => <tr className="border-b" key={String(row.id)}><td className="py-2">{String(row.settlement_floor_deferral_id).slice(0, 8)}<br /><span className="text-slate-500">{row.deferral_description}</span></td><td>{row.source_line_type}<br /><span className="text-slate-500">statement {String(row.origin_settlement_statement_id).slice(0, 8)}</span></td><td className="text-right font-semibold">{money(row.amount_cents)}</td></tr>) : <tr><td className="py-2" colSpan={3}>No prior protected-floor deferral was recouped in this settlement.</td></tr>}</tbody></table></div>
+57:       </div>
+58:     </section>
+59:     <section className="grid gap-4 md:grid-cols-2"><div className="min-w-0"><h2 className="text-lg font-bold">Freight control totals</h2><div className="min-w-0 overflow-x-auto" tabIndex={0} role="region" aria-label="Freight control totals"><table className="mt-2 w-full text-sm"><caption className="sr-only">Freight control totals</caption><thead><tr className="border-b text-left"><th scope="col" className="py-2">Freight record</th><th scope="col" className="text-right">Amounts</th></tr></thead><tbody>{freight.map((row) => <tr className="border-b" key={String(row.id)}><th scope="row" className="py-2 text-left font-normal">{row.external_record_id}<br /><span className="text-xs text-slate-500">{row.freight_date}</span></th><td className="text-right">{money(row.linehaul_cents)} linehaul<br />{money(row.accessorial_cents)} accessorial</td></tr>)}</tbody></table></div></div><div className="min-w-0"><h2 className="text-lg font-bold">{reconciliationRows.length ? 'Reconciliation' : 'Settlement summary'}</h2>{reconciliationRows.length ? <div className="min-w-0 overflow-x-auto" tabIndex={0} role="region" aria-label="Reconciliation records"><table className="mt-2 w-full text-sm"><caption className="sr-only">Reconciliation records</caption><thead><tr className="border-b text-left"><th scope="col" className="py-2">Type</th><th scope="col">Variance</th><th scope="col" className="text-right">Status</th></tr></thead><tbody>{reconciliationRows.map((row, index) => <tr className="border-b" key={index}><th scope="row" className="py-2 text-left font-normal">{row.reconciliation_type}</th><td>variance {money(row.variance_cents)}</td><td className="text-right font-semibold">{row.status}</td></tr>)}</tbody></table></div> : null}<div className="mt-4 rounded-xl bg-slate-100 p-4 text-sm"><p>Gross linehaul: <strong>{money(statement.gross_linehaul_cents)}</strong></p><p>Accessorial pass-through: <strong>{money(statement.accessorial_pass_through_cents)}</strong></p><p>Contractor compensation: <strong>{money(statement.contractor_compensation_cents)}</strong></p><p>Protected floor: <strong>{floorApplied ? money(statement.protected_floor_cents) : 'not applicable'}</strong></p><p>Total deductions/reserves: <strong>{money(statement.total_deductions_cents)}</strong></p><p className="mt-2 text-lg">Net settlement: <strong>{money(statement.net_settlement_cents)}</strong></p></div></div></section>
+60:     <footer className="border-t pt-4 text-xs text-slate-500">Synthetic development artifact. This statement does not authorize payment, move funds, or represent final production legal/accounting approval. Rounding rule: exact integer cents; percentage compensation and the protected floor are rounded half-up once. Security-escrow deductions are prohibited by ratified program canon.</footer>
+61:   </div>;
+62: }
+
+
+## scripts/verify-audit-chain.ts:52-118
+52: async function main() {
+53:   const rows = await systemDb(async (db) => db.query<AuditChainRow>(
+54:     `select organization_id::text,contractor_id::text,actor_user_id::text,actor_type,action,entity_type,entity_id::text,before_hash,after_hash,request_id,approval_reference,application_version,business_config_version_id::text,contract_instance_id::text,
+55:             to_char(audit_events.created_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') created_utc,previous_chain_hash,chain_hash,chain_sequence::text,state.strict_after_sequence::text
+56:        from audit_events
+57:        left join audit_chain_verification_state state on state.organization_key=coalesce(audit_events.organization_id::text,'')
+58:       where chain_hash is not null
+59:       order by coalesce(organization_id::text,''),audit_events.chain_sequence`
+60:   ));
+61:   const failures: string[] = [];
+62:   const rowsByOrganization = new Map<string, AuditChainRow[]>();
+63:   for (const row of rows.rows) {
+64:     const key = row.organization_id ?? '';
+65:     rowsByOrganization.set(key, [...(rowsByOrganization.get(key) ?? []), row]);
+66:   }
+67:   let verifiedCount = 0;
+68:   for (const [organizationKey, organizationRows] of rowsByOrganization) {
+69:     const byHash = new Map<string, AuditChainRow>();
+70:     const children = new Map<string, AuditChainRow[]>();
+71:     for (const row of organizationRows) {
+72:       if (byHash.has(row.chain_hash)) failures.push(`${organizationKey}/${row.chain_sequence}: duplicate chain hash`);
+73:       byHash.set(row.chain_hash, row);
+74:     }
+75:     for (const row of organizationRows) {
+76:       const key = row.previous_chain_hash ?? 'genesis';
+77:       children.set(key, [...(children.get(key) ?? []), row]);
+78:     }
+79:     const starts = organizationRows.filter((row) => !row.previous_chain_hash || !byHash.has(row.previous_chain_hash));
+80:     if (!starts.length) failures.push(`${organizationKey}: no chain start found`);
+81:     const strictAfterSequence = Number(organizationRows[0]?.strict_after_sequence ?? 1);
+82:     const hasPreStrictRows = organizationRows.some((row) => Number(row.chain_sequence) < strictAfterSequence);
+83:     const strictGenesisRows = organizationRows.filter((row) => !row.previous_chain_hash && Number(row.chain_sequence) >= strictAfterSequence);
+84:     if ((hasPreStrictRows && strictGenesisRows.length > 0) || (!hasPreStrictRows && strictGenesisRows.length > 1)) failures.push(`${organizationKey}: ${strictGenesisRows.length} strict genesis roots indicate a chain fork`);
+85:     const visited = new Set<string>();
+86:     const visit = (start: AuditChainRow) => {
+87:       const stack: AuditChainRow[] = [start];
+88:       while (stack.length) {
+89:         const row = stack.pop()!;
+90:         if (visited.has(row.chain_hash)) {
+91:           failures.push(`${organizationKey}/${row.chain_sequence}: chain cycle or duplicate traversal`);
+92:           continue;
+93:         }
+94:         visited.add(row.chain_hash);
+95:         verifiedCount += 1;
+96:         const expectedHash = crypto.createHash('sha256').update(canonical(row)).digest('hex');
+97:         if (expectedHash !== row.chain_hash) failures.push(`${organizationKey}/${row.chain_sequence}: chain hash payload mismatch`);
+98:         const nextRows = children.get(row.chain_hash) ?? [];
+99:         if (nextRows.length > 1 && Number(row.chain_sequence) >= Number(row.strict_after_sequence ?? 1)) failures.push(`${organizationKey}/${row.chain_sequence}: chain forks into ${nextRows.length} successors`);
+100:         for (const next of nextRows) {
+101:           if (Number(next.chain_sequence) <= Number(row.chain_sequence) && Number(next.chain_sequence) >= Number(next.strict_after_sequence ?? 1)) failures.push(`${organizationKey}/${next.chain_sequence}: chain sequence is not monotonic`);
+102:           stack.push(next);
+103:         }
+104:       }
+105:     };
+106:     for (const row of starts) {
+107:       if (row.previous_chain_hash && !byHash.has(row.previous_chain_hash)) failures.push(`${organizationKey}/${row.chain_sequence}: previous chain hash is missing`);
+108:       visit(row);
+109:     }
+110:     const unvisited = organizationRows.filter((row) => !visited.has(row.chain_hash));
+111:     for (const row of unvisited) failures.push(`${organizationKey}/${row.chain_sequence}: chain row is unreachable from a valid start`);
+112:   }
+113:   if (failures.length) {
+114:     console.error(`audit chain verification failed:\n${failures.slice(0, 20).join('\n')}`);
+115:     process.exit(1);
+116:   }
+117:   console.log(`audit chain verification passed: ${verifiedCount} chained events across ${rowsByOrganization.size} organization scopes`);
+118: }
+
+
+## package.json:24-34
+24:     "test:backup-restore": "tsx scripts/backup-restore-test.ts",
+25:     "validate:legal": "tsx scripts/validate-legal-package.ts",
+26:     "validate:phase12": "tsx scripts/validate-phase12-traceability.ts",
+27:     "validate:phase12-ci-evidence": "tsx scripts/validate-phase12-ci-gate-evidence.ts",
+28:     "audit:release-candidate": "tsx scripts/release-candidate-audit.ts",
+29:     "scan:secrets": "tsx scripts/secret-scan.ts",
+30:     "verify:audit-chain": "tsx scripts/verify-audit-chain.ts",
+31:     "simulate:lifecycle": "tsx scripts/simulate-lifecycle.ts",
+32:     "test:performance": "tsx scripts/performance-smoke.ts",
+33:     "test:frontend-performance": "tsx scripts/frontend-performance-audit.ts",
+34:     "calculate:performance": "tsx scripts/calculate-performance-scores.ts",
+
+
+## db/migrations/0001_foundation.sql:1083-1113
+1083: create table audit_events (
+1084:   id uuid primary key default gen_random_uuid(),
+1085:   organization_id uuid,
+1086:   contractor_id uuid,
+1087:   actor_user_id uuid references users(id),
+1088:   actor_type text not null,
+1089:   action text not null,
+1090:   entity_type text not null,
+1091:   entity_id uuid,
+1092:   before_hash text,
+1093:   after_hash text,
+1094:   before_reference jsonb,
+1095:   after_reference jsonb,
+1096:   request_id text,
+1097:   approval_reference text,
+1098:   application_version text,
+1099:   business_config_version_id uuid,
+1100:   contract_instance_id uuid,
+1101:   ip_address inet,
+1102:   user_agent text,
+1103:   created_at timestamptz not null default now(),
+1104:   check (before_hash is null or before_hash ~ '^[0-9a-f]{64}$'),
+1105:   check (after_hash is null or after_hash ~ '^[0-9a-f]{64}$')
+1106: );
+1107: 
+1108: create trigger audit_events_append_only before update or delete on audit_events
+1109: for each row execute function prevent_update_delete();
+1110: 
+1111: create index audit_events_org_time on audit_events(organization_id, created_at);
+1112: create index audit_events_entity on audit_events(entity_type, entity_id);
+1113: create index audit_events_actor on audit_events(actor_user_id, created_at);
+
+
+## db/migrations/0064_audit_chain_sequence.sql:1-22
+1: alter table audit_events
+2:   add column if not exists chain_sequence bigint;
+3: 
+4: create sequence if not exists audit_events_chain_order_seq;
+5: 
+6: alter table audit_events disable trigger audit_events_append_only;
+7: 
+8: with ordered as (
+9:   select id,row_number() over (order by created_at,id) sequence_number
+10:     from audit_events
+11:    where chain_sequence is null
+12: )
+13: update audit_events events
+14:    set chain_sequence = ordered.sequence_number
+15:   from ordered
+16:  where events.id = ordered.id;
+17: 
+18: select setval('audit_events_chain_order_seq',greatest((select coalesce(max(chain_sequence),0) from audit_events),1),(select count(*) > 0 from audit_events));
+19: 
+20: alter table audit_events enable trigger audit_events_append_only;
+21: 
+22: create index if not exists audit_events_org_chain_sequence on audit_events(organization_id, chain_sequence);
+
+
+## db/migrations/0065_audit_chain_sequence_ordering.sql:1-54
+1: create table audit_chain_verification_state (
+2:   organization_key text primary key,
+3:   strict_after_sequence bigint not null check (strict_after_sequence > 0),
+4:   created_at timestamptz not null default now()
+5: );
+6: 
+7: insert into audit_chain_verification_state(organization_key,strict_after_sequence)
+8: select coalesce(organization_id::text,''),coalesce(max(chain_sequence),0)+1
+9: from audit_events
+10: group by organization_id
+11: on conflict(organization_key) do nothing;
+12: 
+13: alter table audit_chain_verification_state enable row level security;
+14: alter table audit_chain_verification_state force row level security;
+15: create policy audit_chain_verification_state_system_read on audit_chain_verification_state
+16:   using (app_actor_type() = 'system')
+17:   with check (app_actor_type() = 'system');
+18: 
+19: create or replace function apply_audit_chain_hash() returns trigger as $$
+20: declare
+21:   latest_hash text;
+22:   canonical text;
+23: begin
+24:   perform pg_advisory_xact_lock(hashtextextended(coalesce(NEW.organization_id::text, 'global'), 0));
+25:   NEW.chain_sequence := nextval('audit_events_chain_order_seq');
+26:   select chain_hash into latest_hash
+27:     from audit_events
+28:     where organization_id is not distinct from NEW.organization_id
+29:       and chain_hash is not null
+30:     order by chain_sequence desc nulls last, created_at desc, id desc
+31:     limit 1;
+32:   canonical := concat_ws('|',
+33:     coalesce(latest_hash, 'genesis'),
+34:     coalesce(NEW.organization_id::text, ''),
+35:     coalesce(NEW.contractor_id::text, ''),
+36:     coalesce(NEW.actor_user_id::text, ''),
+37:     NEW.actor_type,
+38:     NEW.action,
+39:     NEW.entity_type,
+40:     coalesce(NEW.entity_id::text, ''),
+41:     coalesce(NEW.before_hash, ''),
+42:     coalesce(NEW.after_hash, ''),
+43:     coalesce(NEW.request_id, ''),
+44:     coalesce(NEW.approval_reference, ''),
+45:     coalesce(NEW.application_version, ''),
+46:     coalesce(NEW.business_config_version_id::text, ''),
+47:     coalesce(NEW.contract_instance_id::text, ''),
+48:     to_char(coalesce(NEW.created_at, now()) at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')
+49:   );
+50:   NEW.previous_chain_hash := latest_hash;
+51:   NEW.chain_hash := encode(digest(canonical, 'sha256'), 'hex');
+52:   return NEW;
+53: end;
+54: $$ language plpgsql;
+
+
+## db/migrations/0066_audit_chain_verification_state_backfill.sql:1-7
+1: select set_config('app.actor_type','system',true);
+2: 
+3: insert into audit_chain_verification_state(organization_key,strict_after_sequence)
+4: select coalesce(organization_id::text,''),coalesce(max(chain_sequence),0)+1
+5: from audit_events
+6: group by organization_id
+7: on conflict(organization_key) do update set strict_after_sequence=greatest(audit_chain_verification_state.strict_after_sequence,excluded.strict_after_sequence);
+
+
+## db/migrations/0060_integration_infrastructure_security_hardening.sql:74-119
+74: alter table audit_events
+75:   add column if not exists previous_chain_hash text check (previous_chain_hash is null or previous_chain_hash ~ '^[0-9a-f]{64}$'),
+76:   add column if not exists chain_hash text check (chain_hash is null or chain_hash ~ '^[0-9a-f]{64}$');
+77: 
+78: create index if not exists audit_events_org_chain on audit_events(organization_id, created_at, id);
+79: 
+80: create or replace function apply_audit_chain_hash() returns trigger as $$
+81: declare
+82:   latest_hash text;
+83:   canonical text;
+84: begin
+85:   perform pg_advisory_xact_lock(hashtextextended(coalesce(NEW.organization_id::text, 'global'), 0));
+86:   select chain_hash into latest_hash
+87:     from audit_events
+88:     where organization_id is not distinct from NEW.organization_id
+89:       and chain_hash is not null
+90:     order by created_at desc, id desc
+91:     limit 1;
+92:   canonical := concat_ws('|',
+93:     coalesce(latest_hash, 'genesis'),
+94:     coalesce(NEW.organization_id::text, ''),
+95:     coalesce(NEW.contractor_id::text, ''),
+96:     coalesce(NEW.actor_user_id::text, ''),
+97:     NEW.actor_type,
+98:     NEW.action,
+99:     NEW.entity_type,
+100:     coalesce(NEW.entity_id::text, ''),
+101:     coalesce(NEW.before_hash, ''),
+102:     coalesce(NEW.after_hash, ''),
+103:     coalesce(NEW.request_id, ''),
+104:     coalesce(NEW.approval_reference, ''),
+105:     coalesce(NEW.application_version, ''),
+106:     coalesce(NEW.business_config_version_id::text, ''),
+107:     coalesce(NEW.contract_instance_id::text, ''),
+108:     to_char(coalesce(NEW.created_at, now()) at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')
+109:   );
+110:   NEW.previous_chain_hash := latest_hash;
+111:   NEW.chain_hash := encode(digest(canonical, 'sha256'), 'hex');
+112:   return NEW;
+113: end;
+114: $$ language plpgsql;
+115: 
+116: drop trigger if exists audit_events_chain_hash on audit_events;
+117: create trigger audit_events_chain_hash
+118:   before insert on audit_events
+119:   for each row execute function apply_audit_chain_hash();
+
+
+## db/migrations/0223_role_derived_actor_identity.sql:153-195
+153: CREATE OR REPLACE FUNCTION public.apply_audit_chain_hash()
+154:  RETURNS trigger
+155:  LANGUAGE plpgsql
+156:  SECURITY DEFINER
+157:  SET search_path TO 'public', 'pg_temp'
+158: AS $function$
+159: declare
+160:   latest_hash text;
+161:   canonical text;
+162: begin
+163:   perform pg_advisory_xact_lock(hashtextextended(coalesce(NEW.organization_id::text, 'global'), 0));
+164:   NEW.chain_sequence := nextval('audit_events_chain_order_seq');
+165: 
+166:   select chain_hash into latest_hash
+167:     from audit_events
+168:     where organization_id is not distinct from NEW.organization_id
+169:       and chain_hash is not null
+170:     order by chain_sequence desc nulls last, created_at desc, id desc
+171:     limit 1;
+172: 
+173:   canonical := concat_ws('|',
+174:     coalesce(latest_hash, 'genesis'),
+175:     coalesce(NEW.organization_id::text, ''),
+176:     coalesce(NEW.contractor_id::text, ''),
+177:     coalesce(NEW.actor_user_id::text, ''),
+178:     NEW.actor_type,
+179:     NEW.action,
+180:     NEW.entity_type,
+181:     coalesce(NEW.entity_id::text, ''),
+182:     coalesce(NEW.before_hash, ''),
+183:     coalesce(NEW.after_hash, ''),
+184:     coalesce(NEW.request_id, ''),
+185:     coalesce(NEW.approval_reference, ''),
+186:     coalesce(NEW.application_version, ''),
+187:     coalesce(NEW.business_config_version_id::text, ''),
+188:     coalesce(NEW.contract_instance_id::text, ''),
+189:     to_char(coalesce(NEW.created_at, now()) at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')
+190:   );
+191:   NEW.previous_chain_hash := latest_hash;
+192:   NEW.chain_hash := encode(digest(canonical, 'sha256'), 'hex');
+193:   return NEW;
+194: end;
+195: $function$;
+
+
+## db/migrations/0226_scoped_audit_native_fields.sql:11-80
+11: create function public.audit_insert_scoped(
+12:   p_organization_id uuid,
+13:   p_contractor_id uuid,
+14:   p_actor_user_id uuid,
+15:   p_action text,
+16:   p_entity_type text,
+17:   p_entity_id uuid,
+18:   p_before_reference jsonb,
+19:   p_after_reference jsonb,
+20:   p_before_hash text default null,
+21:   p_after_hash text default null,
+22:   p_request_id text default null,
+23:   p_approval_reference text default null,
+24:   p_application_version text default null,
+25:   p_business_config_version_id uuid default null,
+26:   p_contract_instance_id uuid default null
+27: )
+28: returns uuid
+29: language plpgsql
+30: security definer
+31: set search_path = pg_catalog, public
+32: as $$
+33: #variable_conflict use_column
+34: declare
+35:   v_id uuid;
+36:   v_actor_class text;
+37: begin
+38:   select mapping.actor_class into v_actor_class
+39:     from runtime_actor_role_policy mapping
+40:    where mapping.role_name=session_user
+41:      and mapping.enabled
+42:      and mapping.lane='request_runtime'
+43:      and mapping.actor_class in ('management','contractor')
+44:    limit 1;
+45:   if v_actor_class is null then
+46:     raise exception 'scoped audit insertion requires a registered management or contractor request-runtime credential';
+47:   end if;
+48:   if p_organization_id is null or nullif(current_setting('app.organization_id', true),'') is distinct from p_organization_id::text then
+49:     raise exception 'audit organization scope does not match transaction organization context';
+50:   end if;
+51:   if current_setting('app.contractor_id', true) is not null
+52:      and nullif(current_setting('app.contractor_id', true),'') is not null
+53:      and p_contractor_id is not null
+54:      and nullif(current_setting('app.contractor_id', true),'')::uuid is distinct from p_contractor_id then
+55:     raise exception 'audit contractor scope does not match transaction contractor context';
+56:   end if;
+57:   if p_before_hash is not null and p_before_hash !~ '^[0-9a-f]{64}$' then
+58:     raise exception 'audit before_hash must be a lowercase SHA-256 hex digest';
+59:   end if;
+60:   if p_after_hash is not null and p_after_hash !~ '^[0-9a-f]{64}$' then
+61:     raise exception 'audit after_hash must be a lowercase SHA-256 hex digest';
+62:   end if;
+63:   insert into audit_events(
+64:     organization_id,contractor_id,actor_user_id,actor_type,action,entity_type,entity_id,
+65:     before_hash,after_hash,before_reference,after_reference,request_id,approval_reference,
+66:     application_version,business_config_version_id,contract_instance_id
+67:   ) values(
+68:     p_organization_id,p_contractor_id,p_actor_user_id,v_actor_class,p_action,p_entity_type,p_entity_id,
+69:     p_before_hash,p_after_hash,p_before_reference,p_after_reference,
+70:     coalesce(nullif(p_request_id,''),gen_random_uuid()::text),p_approval_reference,
+71:     coalesce(nullif(p_application_version,''),'scoped-audit-native-fields-0226'),
+72:     p_business_config_version_id,p_contract_instance_id
+73:   )
+74:   returning id into v_id;
+75:   return v_id;
+76: end;
+77: $$;
+78: 
+79: comment on function public.audit_insert_scoped(uuid, uuid, uuid, text, text, uuid, jsonb, jsonb, text, text, text, text, text, uuid, uuid)
+80:   is 'Management/contractor scoped audit insertion. Derives actor class from the registered request-runtime database credential, validates transaction scope and native SHA-256 evidence hashes, generates request/application fallback values only when absent, and preserves explicit native audit evidence fields.';
+
+
+## db/migrations/0023_ledger_actor_permissions.sql:65-94
+65:   if jsonb_typeof(p_lines) <> 'array' or jsonb_array_length(p_lines) < 2 then
+66:     raise exception 'journal posting requires at least two lines';
+67:   end if;
+68:   if p_posted_by is null then
+69:     raise exception 'journal posting requires an authenticated poster identity';
+70:   end if;
+71:   if not user_has_permission(p_organization_id, p_posted_by, 'ledger.post') then
+72:     raise exception 'journal poster lacks ledger.post permission';
+73:   end if;
+74: 
+75:   select status,prepared_by,approved_by
+76:     into batch_status,batch_prepared_by,batch_approved_by
+77:     from posting_batches
+78:     where id = p_posting_batch_id and organization_id = p_organization_id
+79:     for update;
+80:   if batch_status is null then
+81:     raise exception 'posting batch not found in organization';
+82:   end if;
+83:   if batch_status <> 'approved' then
+84:     raise exception 'only an approved posting batch can be posted';
+85:   end if;
+86:   if batch_prepared_by is null or batch_approved_by is null then
+87:     raise exception 'approved posting batch lacks preparer or approver identity';
+88:   end if;
+89:   if p_posted_by = batch_prepared_by then
+90:     raise exception 'separation of duties violation: preparer cannot post the same batch';
+91:   end if;
+92:   if p_posted_by = batch_approved_by then
+93:     raise exception 'separation of duties violation: approver cannot post the same batch';
+94:   end if;
+
+
+## lib/actions/launch-gates.ts:1-87
+1: 'use server';
+2: 
+3: import { redirect } from 'next/navigation';
+4: import { requirePermission } from '@/lib/auth/guard';
+5: import { withDbContext } from '@/lib/db';
+6: import { auditLog } from '@/lib/audit';
+7: import { isUuidString } from '@/lib/validation-guards';
+8: 
+9: const domainPermission: Record<string, string> = {
+10:   business: 'launch_gate.approve_business',
+11:   financial: 'launch_gate.approve_financial',
+12:   legal: 'launch_gate.approve_legal',
+13:   technical: 'launch_gate.approve_technical'
+14: };
+15: 
+16: function statusAfterApproval(currentStatus: string, candidateStatus: 'approved' | 'approved_with_conditions' | 'evidence_submitted') {
+17:   if (currentStatus === 'approved' || currentStatus === 'not_applicable_documented') return currentStatus;
+18:   if (candidateStatus === 'evidence_submitted' && currentStatus === 'approved_with_conditions') return currentStatus;
+19:   return candidateStatus;
+20: }
+21: 
+22: export async function submitLaunchGateApprovalAction(formData: FormData) {
+23:   const domain = String(formData.get('domain') ?? '');
+24:   const permission = domainPermission[domain];
+25:   if (!permission) throw new Error('Invalid approval domain');
+26:   const context = await requirePermission(permission);
+27:   const launchGateId = String(formData.get('launchGateId') ?? '');
+28:   const evidenceDocumentId = String(formData.get('evidenceDocumentId') ?? '') || null;
+29:   const artifactHash = String(formData.get('artifactHash') ?? '') || null;
+30:   const conditions = String(formData.get('conditions') ?? '') || null;
+31:   if (!evidenceDocumentId) throw new Error('Evidence document is required');
+32:   if (!isUuidString(evidenceDocumentId)) redirect('/compliance?error=evidence-document-not-found');
+33:   if (!isUuidString(launchGateId)) redirect('/compliance?error=launch-gate-not-found');
+34:   const outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+35:     const evidence = await db.query<{ sha256: string }>('select sha256 from document_objects where id=$1 and organization_id=$2', [evidenceDocumentId, context.organizationId]);
+36:     if (!evidence.rows[0]) redirect('/compliance?error=evidence-document-not-found');
+37:     if (artifactHash && evidence.rows[0].sha256 !== artifactHash.toLowerCase()) throw new Error('Artifact hash does not match evidence document SHA-256');
+38:     const gate = await db.query<{ code: string; status: string }>('select code,status from launch_gates where id=$1 and organization_id=$2 for update', [launchGateId, context.organizationId]);
+39:     if (!gate.rows[0]) redirect('/compliance?error=launch-gate-not-found');
+40:     if (gate.rows[0].code === 'indiana_relocation_activation') redirect('/compliance?error=indiana-relocation-not-used-illinois-permanent');
+41:     const approvalStatus = conditions ? 'approved_with_conditions' : 'approved';
+42:     const duplicate = await db.query<{ id: string; status: string; evidence_document_id: string | null; artifact_hash: string | null; conditions: string | null }>(
+43:       `select id,status,evidence_document_id,artifact_hash,conditions
+44:          from launch_gate_approvals
+45:         where organization_id=$1 and launch_gate_id=$2 and approver_user_id=$3 and approver_role=$4
+46:           and status in ('approved','approved_with_conditions')
+47:           and (expires_at is null or expires_at > now())
+48:         order by approved_at desc,id desc
+49:         limit 1`,
+50:       [context.organizationId, launchGateId, context.session.userId, domain]
+51:     );
+52:     const existing = duplicate.rows[0];
+53:     if (existing) {
+54:       const exactRetry = existing.status === approvalStatus && existing.evidence_document_id === evidenceDocumentId && existing.artifact_hash === artifactHash && existing.conditions === conditions;
+55:       if (exactRetry) return { kind: 'duplicate' as const };
+56:       redirect('/compliance?error=duplicate-launch-gate-approval');
+57:     }
+58:     const approval = await db.query<{ id: string }>(
+59:       `insert into launch_gate_approvals(organization_id,launch_gate_id,approver_user_id,approver_role,status,evidence_document_id,artifact_hash,conditions)
+60:        values($1,$2,$3,$4,$5,$6,$7,$8) returning id`,
+61:       [context.organizationId, launchGateId, context.session.userId, domain, approvalStatus, evidenceDocumentId, artifactHash, conditions]
+62:     );
+63:     const complete = await db.query<{ approved: boolean }>('select launch_gate_approved($1,$2) approved', [context.organizationId, gate.rows[0].code]);
+64:     const candidateStatus: 'approved' | 'approved_with_conditions' | 'evidence_submitted' = !conditions && complete.rows[0]?.approved ? 'approved' : conditions ? 'approved_with_conditions' : 'evidence_submitted';
+65:     const nextStatus = statusAfterApproval(gate.rows[0].status, candidateStatus);
+66:     await db.query(
+67:       `update launch_gates set status=$1,updated_at=case when status is distinct from $1 then now() else updated_at end where id=$2 and organization_id=$3`,
+68:       [nextStatus, launchGateId, context.organizationId]
+69:     );
+70:     const definition = await db.query<{ id: string }>(`select id from workflow_definitions where organization_id=$1 and code='launch_gate_evidence_review' and active=true`, [context.organizationId]);
+71:     if (definition.rows[0]) {
+72:       const workflow = await db.query<{ id: string }>(
+73:         `insert into workflow_instances(organization_id,workflow_definition_id,owner_user_id,status,closed_at,launch_gate_id,evidence_document_id)
+74:          values($1,$2,$3,'completed',now(),$4,$5) returning id`,
+75:         [context.organizationId, definition.rows[0].id, context.session.userId, launchGateId, evidenceDocumentId]
+76:       );
+77:       await db.query(
+78:         `insert into workflow_events(organization_id,workflow_instance_id,actor_user_id,event_type,payload)
+79:          values($1,$2,$3,'launch_gate_approval_submitted',$4::jsonb)`,
+80:         [context.organizationId, workflow.rows[0]!.id, context.session.userId, JSON.stringify({ domain, approvalId: approval.rows[0]!.id, resultingGateStatus: nextStatus })]
+81:       );
+82:     }
+83:     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'launch_gate.approval_submitted', entityType: 'launch_gate', entityId: launchGateId, approvalReference: approval.rows[0]!.id }, db);
+84:     return { kind: 'created' as const };
+85:   });
+86:   redirect(outcome.kind === 'duplicate' ? '/compliance?approval=duplicate' : '/compliance?approval=submitted');
+87: }
+
+
+## db/migrations/0239_launch_gate_approval_identity.sql:1-48
+1: -- Launch-gate approvals are consequential governance evidence. A single active
+2: -- approver/domain identity must not be able to accumulate multiple approval rows
+3: -- for the same gate through direct SQL or a raced application submission.
+4: -- Expired approvals remain reusable so governed re-approval can proceed after
+5: -- the approved evidence window ends.
+6: 
+7: create or replace function enforce_launch_gate_approval_identity()
+8: returns trigger
+9: language plpgsql
+10: as $$
+11: declare
+12:   conflicting_id uuid;
+13: begin
+14:   if NEW.approver_user_id is null or NEW.status not in ('approved','approved_with_conditions') then
+15:     return NEW;
+16:   end if;
+17: 
+18:   perform 1
+19:     from launch_gates
+20:    where id = NEW.launch_gate_id
+21:      and organization_id = NEW.organization_id
+22:      for update;
+23:   if not found then
+24:     raise exception 'launch gate approval parent not found';
+25:   end if;
+26: 
+27:   select id into conflicting_id
+28:     from launch_gate_approvals
+29:    where organization_id = NEW.organization_id
+30:      and launch_gate_id = NEW.launch_gate_id
+31:      and approver_user_id = NEW.approver_user_id
+32:      and approver_role = NEW.approver_role
+33:      and status in ('approved','approved_with_conditions')
+34:      and (expires_at is null or expires_at > now())
+35:      and id <> NEW.id
+36:    limit 1;
+37: 
+38:   if conflicting_id is not null then
+39:     raise exception 'duplicate active launch gate approval identity for approver role';
+40:   end if;
+41:   return NEW;
+42: end;
+43: $$;
+44: 
+45: drop trigger if exists launch_gate_approval_identity on launch_gate_approvals;
+46: create trigger launch_gate_approval_identity
+47: before insert or update on launch_gate_approvals
+48: for each row execute function enforce_launch_gate_approval_identity();
+
+
+## db/migrations/0221_runtime_privilege_governance.sql:300-323
+300:   end if;
+301: 
+302:   for function_policy in
+303:     select policy.allow_runtime_execute,
+304:            format('%I.%I(%s)',n.nspname,p.proname,oidvectortypes(p.proargtypes)) function_identity
+305:       from pg_proc p
+306:       join pg_namespace n on n.oid=p.pronamespace
+307:       join runtime_security_definer_function_policy policy
+308:         on policy.function_identity=format('%I.%I(%s)',n.nspname,p.proname,oidvectortypes(p.proargtypes))
+309:      where n.nspname='public'
+310:        and p.prosecdef
+311:   loop
+312:     execute format('revoke execute on function %s from public', function_policy.function_identity);
+313:     execute format('revoke execute on function %s from %I', function_policy.function_identity, p_runtime_role);
+314:     if function_policy.allow_runtime_execute then
+315:       execute format('grant execute on function %s to %I', function_policy.function_identity, p_runtime_role);
+316:     end if;
+317:   end loop;
+318: end;
+319: $$;
+320: 
+321: -- The alignment function is powerful and must never rely on the first grant-script
+322: -- execution to close the default PUBLIC function-execution grant.
+323: revoke execute on function public.align_runtime_privileges(text) from public;
+
+
+## db/migrations/0225_auth_control_plane_foundation.sql:1-50
+1: -- Authentication control-plane foundation.
+2: --
+3: -- AUTH-A is additive function/schema governance plus authoritative transitional
+4: -- anonymous/contractor auth access. It does not implement the CUT request-path cutover
+5: -- and does not enforce the final AUTH-B control-plane RLS state. MFA verification assurance remains explicitly
+6: -- application-tier-bound: database functions enforce state transitions and monotonic OTP
+7: -- step consumption only; they do not independently prove TOTP possession.
+8: 
+9: -- Named production hardening blocker registry. The per-table transitional rows below link
+10: -- to this blocker so the remaining broad business-table privilege reality is explicit and
+11: -- machine-queryable rather than hidden in prose.
+12: create table if not exists runtime_privilege_hardening_blocker_registry (
+13:   blocker_key text primary key check (blocker_key ~ '^[a-z][a-z0-9_]*$'),
+14:   blocker_name text not null,
+15:   blocker_status text not null default 'open' check (blocker_status in ('open','mitigated','closed')),
+16:   blocking_scope text not null,
+17:   resolution_requirement text not null,
+18:   migration_version text not null,
+19:   created_at timestamptz not null default now()
+20: );
+21: 
+22: insert into runtime_privilege_hardening_blocker_registry(
+23:   blocker_key,blocker_name,blocker_status,blocking_scope,resolution_requirement,migration_version
+24: ) values
+25: (
+26:   'business_table_privilege_classification',
+27:   'Per-table business privilege classification is deferred',
+28:   'open',
+29:   'Transitional legacy_mutable rows preserve the current broad direct mutable runtime reality for ordinary tenant-scoped business tables while explicit per-actor, per-table least-privilege modes are classified.',
+30:   'Classify every ordinary business table for every actor class and replace legacy_mutable with explicit least-privilege modes before production authorization.',
+31:   '0225'
+32: ),
+33: (
+34:   'anonymous_business_table_mutable_access',
+35:   'Anonymous business-table direct mutable access classification is deferred',
+36:   'open',
+37:   'Transitional legacy_mutable rows preserve the current broad direct mutable runtime reality for ordinary tenant-scoped business tables, including the anonymous request-runtime lane.',
+38:   'Classify every ordinary business table exposed to anonymous runtime and replace anonymous legacy_mutable with explicit least-privilege modes before production authorization.',
+39:   '0225'
+40: ) on conflict(blocker_key) do nothing;
+41: 
+42: alter table runtime_table_privilege_policy
+43:   drop constraint if exists runtime_table_privilege_policy_privilege_mode_check;
+44: alter table runtime_table_privilege_policy
+45:   add constraint runtime_table_privilege_policy_privilege_mode_check
+46:   check (privilege_mode in ('append_only','read_only','legacy_mutable','mutable','mutable_no_delete','no_access','control_plane'));
+47: alter table runtime_table_privilege_policy
+48:   add column if not exists select_columns text[];
+49: alter table runtime_table_privilege_policy
+50:   add column if not exists hardening_blocker_key text references runtime_privilege_hardening_blocker_registry(blocker_key);
+
+
+## db/migrations/0225_auth_control_plane_foundation.sql:176-226
+176: -- Machine-enforced completeness: inventory every current ordinary public table that is
+177: -- not explicit auth/session/identity/RBAC/throttle/control-plane state and preserve its
+178: -- current behavior exactly as transitional legacy_mutable. Future unregistered public
+179: -- tables make alignment fail closed.
+180: do $$
+181: declare
+182:   control_plane_tables text[] := array[
+183:     'users','auth_sessions','auth_login_attempts','auth_login_challenges','mfa_enrollments','password_reset_tokens','auth_invitations',
+184:     'organization_memberships','contractor_users','user_roles','roles','permissions','role_permissions','organizations',
+185:     'audit_events','financial_migration_evidence','schema_migrations',
+186:     'runtime_actor_role_policy','runtime_table_privilege_policy','runtime_security_definer_function_policy','runtime_privilege_hardening_blocker_registry',
+187:     'signature_webhook_rate_limits','signature_provider_configurations','signature_webhook_intake','signature_webhook_processing_events',
+188:     'signature_envelopes','signature_events','signature_reconciliation_runs'
+189:   ];
+190:   actor text;
+191: begin
+192:   foreach actor in array array['anonymous','contractor','management','system'] loop
+193:     insert into runtime_table_privilege_policy(
+194:       table_name,actor_class,privilege_mode,rationale,migration_version,hardening_blocker_key
+195:     )
+196:     select c.relname,actor,'legacy_mutable',
+197:       'transitional inventory-derived row preserving current broad direct business-table privileges; per-table least-privilege classification is deferred',
+198:       '0225',case actor when 'anonymous' then 'anonymous_business_table_mutable_access' else 'business_table_privilege_classification' end
+199:       from pg_class c
+200:       join pg_namespace n on n.oid=c.relnamespace
+201:      where n.nspname='public'
+202:        and c.relkind='r'
+203:        and not c.relname = any(control_plane_tables)
+204:        and not exists (
+205:          select 1
+206:            from runtime_table_privilege_policy existing
+207:           where existing.table_name=c.relname
+208:             and existing.actor_class=actor
+209:        )
+210:     on conflict(table_name,actor_class) do nothing;
+211:   end loop;
+212: 
+213:   if exists (
+214:     select 1
+215:       from pg_class c
+216:       join pg_namespace n on n.oid=c.relnamespace
+217:       join runtime_table_privilege_policy policy on policy.table_name=c.relname
+218:      where n.nspname='public'
+219:        and c.relkind='r'
+220:        and c.relname = any(control_plane_tables)
+221:        and policy.privilege_mode='legacy_mutable'
+222:   ) then
+223:     raise exception 'auth/session/identity/RBAC/throttle/control-plane tables must not receive legacy_mutable privilege rows';
+224:   end if;
+225: end;
+226: $$;
+
+
+## db/migrations/0225_auth_control_plane_foundation.sql:1360-1451
+1360:     select distinct table_name,column_name,privilege_type
+1361:       from information_schema.column_privileges
+1362:      where table_schema='public'
+1363:        and grantee=p_runtime_role
+1364:   loop
+1365:     execute format('revoke %s (%I) on table public.%I from %I', column_revoke.privilege_type, column_revoke.column_name, column_revoke.table_name, p_runtime_role);
+1366:   end loop;
+1367:   execute format('grant usage on all sequences in schema public to %I', p_runtime_role);
+1368: 
+1369:   for table_policy in
+1370:     select * from runtime_table_privilege_policy
+1371:      where actor_class=role_actor_class
+1372:   loop
+1373:     if table_policy.select_columns is not null then
+1374:       select string_agg(column_name, ', ' order by column_name) into invalid_columns
+1375:         from (
+1376:           select column_name
+1377:             from unnest(table_policy.select_columns) requested(column_name)
+1378:            where not exists (
+1379:              select 1
+1380:                from pg_attribute attribute
+1381:                join pg_class c on c.oid=attribute.attrelid
+1382:                join pg_namespace n on n.oid=c.relnamespace
+1383:               where n.nspname='public'
+1384:                 and c.relname=table_policy.table_name
+1385:                 and attribute.attname=requested.column_name
+1386:                 and attribute.attnum>0
+1387:                 and not attribute.attisdropped
+1388:            )
+1389:         ) invalid;
+1390:       if invalid_columns is not null then
+1391:         raise exception 'runtime privilege policy for table % references missing select columns: %', table_policy.table_name, invalid_columns;
+1392:       end if;
+1393:       select string_agg(format('%I', column_name), ',' order by column_name) into column_list
+1394:         from unnest(table_policy.select_columns) requested(column_name);
+1395:     else
+1396:       column_list := null;
+1397:     end if;
+1398: 
+1399:     if table_policy.privilege_mode in ('legacy_mutable','mutable') then
+1400:       execute format('grant select, insert, update, delete on table public.%I to %I', table_policy.table_name, p_runtime_role);
+1401:     elsif table_policy.privilege_mode='no_access' then
+1402:       continue;
+1403:     elsif table_policy.privilege_mode='append_only' then
+1404:       if column_list is not null then
+1405:         execute format('grant select (%s) on table public.%I to %I', column_list, table_policy.table_name, p_runtime_role);
+1406:       else
+1407:         execute format('grant select on table public.%I to %I', table_policy.table_name, p_runtime_role);
+1408:       end if;
+1409:       execute format('grant insert on table public.%I to %I', table_policy.table_name, p_runtime_role);
+1410:     elsif table_policy.privilege_mode in ('read_only','control_plane') then
+1411:       if column_list is not null then
+1412:         execute format('grant select (%s) on table public.%I to %I', column_list, table_policy.table_name, p_runtime_role);
+1413:       else
+1414:         execute format('grant select on table public.%I to %I', table_policy.table_name, p_runtime_role);
+1415:       end if;
+1416:     elsif table_policy.privilege_mode='mutable_no_delete' then
+1417:       execute format('grant select, insert, update on table public.%I to %I', table_policy.table_name, p_runtime_role);
+1418:     else
+1419:       raise exception 'unsupported runtime privilege mode % for table %', table_policy.privilege_mode, table_policy.table_name;
+1420:     end if;
+1421:   end loop;
+1422: 
+1423:   for function_policy in
+1424:     select (case
+1425:              when role_actor_class='management' then policy.allow_management_execute
+1426:              when role_actor_class='contractor' then policy.allow_contractor_execute
+1427:              when role_actor_class='system' then policy.allow_system_execute
+1428:              when role_actor_class='anonymous' then policy.allow_anonymous_execute
+1429:              else false
+1430:            end) as allow_execute,
+1431:            format('%I.%I(%s)',n.nspname,p.proname,oidvectortypes(p.proargtypes)) function_identity
+1432:       from pg_proc p
+1433:       join pg_namespace n on n.oid=p.pronamespace
+1434:       join runtime_security_definer_function_policy policy
+1435:         on policy.function_identity=format('%I.%I(%s)',n.nspname,p.proname,oidvectortypes(p.proargtypes))
+1436:      where n.nspname='public'
+1437:        and p.prosecdef
+1438:   loop
+1439:     execute format('revoke execute on function %s from public', function_policy.function_identity);
+1440:     execute format('revoke execute on function %s from %I', function_policy.function_identity, p_runtime_role);
+1441:     if function_policy.allow_execute then
+1442:       execute format('grant execute on function %s to %I', function_policy.function_identity, p_runtime_role);
+1443:     end if;
+1444:   end loop;
+1445: end;
+1446: $$;
+1447: 
+1448: revoke execute on function public.align_runtime_privileges(text) from public;
+1449: 
+1450: comment on table runtime_privilege_hardening_blocker_registry is 'Machine-readable production hardening blockers for runtime privilege governance. synthetic development metadata only; not production authorization.';
+1451: comment on table auth_login_challenges is 'One-time login challenge state. Token hashes and lifecycle writes are function-internal; no direct serving-role table access is legitimate.';
+
+
+## docs/INDEPENDENT_ASSURANCE_REGISTER.md:52-70
+52: 
+53: The following items are the current assurance-relevant blockers/residuals identified during rescue. They supersede the old PR-centric blocker list.
+54: 
+55: 1. **Legal execution remains uniformly blocked.** Current legal validation covers 49 documents, all execution-blocked and counsel-review-required. See `docs/counsel-decision-matrix-rr026.md`.
+56: 2. **FMCSA equity-capture/total forfeiture is top counsel exposure.** RR-026 CDM-001 controls whether purchase-credit forfeiture mechanics can ever be enforced.
+57: 3. **Worker classification and Equipment Group independence remain fact-dependent.** No machine validation can substitute for ownership/control evidence and counsel review.
+58: 4. **Conditional-sale/recharacterization, licensing, UCC, title, default, and state-variance questions remain open.**
+59: 5. **Carrier-controlled dispute mechanics require counsel fairness review.**
+60: 6. **Settlement machine/canon divergence exists:** the calculator still carries a security-escrow deduction path even though current canon says no security escrow is used. Operations runbook treats any nonzero use as a control exception; machine enforcement should close this before production settlement issuance.
+61: 7. **P0-6 protected-floor waterfall is not yet fully machine-enforced.** Document canon and settlement machinery are not identical until ordering/floor/recoupment controls are implemented and verified.
+62: 8. **Migration governance remains incomplete for release completion.** Duplicate/nonstandard numbering hazards and missing approval/lock/external-history controls must be dispositioned.
+63: 9. **Gate-C scanner assurance is not absolute.** Viktor's red-team evidence documents exploitable scanner blind spots; scanner output must include positive controls, exact pinned input, and documented limitations. The scrub-inventory scanner specification now requires fail-closed positive controls and coverage-gap treatment.
+64: 10. **PR #36 residue remains coordinator-adjudication material.** Pat identified organization-scoped versus global invitation uniqueness as the only potentially semantic unmerged residue in the open PR stack.
+65: 11. **All provider/integration evidence remains synthetic/mock/fixture-backed.** No live provider compatibility, production write-back, or production integration reliance is authorized.
+66: 12. **Performance evidence remains smoke-level unless the full fleet-scale matrix is run.** The RC plan requires explicit warning disposition before completion claims.
+67: 13. **Production security and incident-response readiness remain unproven.** `ACC-SEC-001` still requires production security review, access provisioning, malware scanning validation, monitoring/alerting evidence, and incident-response owner.
+68: 14. **Public/private repository exposure and future export controls require governance.** Public artifact scans must pass, but a pass does not erase prior public exposure or authorize export of sensitive content.
+69: 
+70: ## 5. Current evidence hierarchy

@@ -1,0 +1,73 @@
+Compliance G1 DS3/v0.7 canon-review currentness evidence — 2026-12-18 UTC
+reviewed integration head: 97d9539b9d62c7b784401224c701bff23b0e41d5
+origin head at final generation fetch: e10a938e40373cb6a638cd1ce60efc3fd2152fbf
+command: git rev-parse origin/devin/phase11-ancillary-election-consent
+exit=0
+
+local head before evidence commit: 070945c275500f8de349aa0aa1a909a730fcdb83
+command: git rev-parse HEAD
+exit=0
+
+candidate queue branch tip: 1ee36152945154ced9e522ca2aa2ee72eb9b66fe
+command: git rev-parse origin/devin/g1-domain-contract-v02-hardening
+exit=0
+
+candidate design commit: 96cc06e2be616da7fb9173aaecb9894c22ff7f18
+command: git rev-parse 96cc06e2be616da7fb9173aaecb9894c22ff7f18
+exit=0
+
+command: git log --oneline 070945c275500f8de349aa0aa1a909a730fcdb83..97d9539b9d62c7b784401224c701bff23b0e41d5 -- lane-evidence
+exit=0
+stdout:
+97d9539b lane-evidence(pat): V5 conformance delta 39 — RC PIN 4d5fb191 selected + TRIGGER-5 verified, heavy green at exact SHA, binding run next
+c3d3fb7a release-tester: erratum — correct cure-pack causation per CTO CRLF ruling; autocrlf=input hardened
+01c61a89 lane-evidence(ariel): heartbeat — trigger5 published, binding run watch
+14384d07 lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T08:56:13.612Z
+f9bec8c5 lane-evidence(qa-engineer): verify migration governance post-landing
+9f9f6d9a lane-evidence(ariel): trigger-5 pin verification 4d5fb191 — ALL PASS
+c8284072 lane-evidence(ci-doctor): propose backup evidence artifact upload repair
+3ccde804 lane-evidence(devin-coach): publish fleet analysis 11 — batch-era postmortem
+8c160560 lane-evidence(viktor): cycle-42 — pin 4d5fb191 verified, binding checklist armed
+ae47a475 atlas: RC PIN SELECTED — 4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+544236e1 lane-evidence(alva): TRIGGER 4 heavy validation verified green at exact merge SHA 4d5fb191 — full execution depth
+603d4577 lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T08:52:44.411Z
+2b238eb2 Add Dana CO09 outcome governance deep verification
+
+command: git diff --name-only 070945c275500f8de349aa0aa1a909a730fcdb83..97d9539b9d62c7b784401224c701bff23b0e41d5 -- app lib db tests scripts docs/evidence legal-package package.json package-lock.json .github
+exit=0
+stdout:
+
+
+command: git log --oneline 97d9539b9d62c7b784401224c701bff23b0e41d5..e10a938e40373cb6a638cd1ce60efc3fd2152fbf -- lane-evidence
+exit=0
+stdout:
+e10a938e lane-evidence(qa-engineer): verify synthetic-email sweep post-landing statically
+be8b11aa Merge lane-evidence(code-reaper): claim crdc007r validation
+005f2cff lane-evidence(code-reaper): claim crdc007r validation
+b171812a lane-evidence(arman): verify v4 witness hardening
+c89ffefa lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T09:02:31.893Z
+5cc6dced lane-evidence(data-analyst): clean postlanding supplement whitespace
+b973d896 lane-evidence(data-analyst): additive postlanding throughput and CO supplement
+d4803a70 release-tester: pack collection+validation rehearsal at exact landed 4d5fb191 — machinery green, doctrinal FAIL correct, disposition need surfaced
+e00614a7 lane-evidence(gino): contract-canon relanding posture — R1 retired, R2 sole live path
+e32715a5 NOE status: pin-selection procedural assessment published, CTO ratification requested
+ddcc816b angel: PIN-CUT VERIFICATION PASS — 8/8 restrictions verbatim, all pin properties independently verified at job level, trigger-6 armed
+
+command: git diff --name-only 97d9539b9d62c7b784401224c701bff23b0e41d5..e10a938e40373cb6a638cd1ce60efc3fd2152fbf -- app lib db tests scripts docs/evidence legal-package package.json package-lock.json .github
+exit=0
+stdout:
+
+
+command: git ls-tree -r --name-only 97d9539b9d62c7b784401224c701bff23b0e41d5 -- docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md docs/HYBRID_OPERATING_MODEL_ENTITY_CONTRACT.md docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md docs/HYBRID_OPERATING_MODEL_ACCEPTANCE_PROBE_CONTRACT.md docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md docs/HYBRID_OPERATING_MODEL_CONTROLLED_VOCABULARY_REGISTRY.json docs/HYBRID_OPERATING_MODEL_GOVERNANCE_POLICY_REGISTRY.json
+exit=0
+stdout:
+
+
+command: git merge-base --is-ancestor 96cc06e2be616da7fb9173aaecb9894c22ff7f18 97d9539b9d62c7b784401224c701bff23b0e41d5
+exit=1
+stdout:
+
+
+scan interpretation: lane-evidence canon from the prior compliance publication through the reviewed integration head was scanned for the binding release-candidate pin selection, trigger/pin verification evidence, migration-list post-landing verification, release-tester CRLF erratum, fleet/batch analysis, Dana CO outcome-governance verification, and QA exact G1 v0.7 machine-consumability review. Later additive canon between the reviewed head and final generation fetch was also scanned, including the pin-cut procedural ratification request, Gino contract-canon relanding posture registry amendment, pack-collection rehearsal, synthetic-email post-landing verification, and witness/v4 hardening evidence. No artifact superseded the compliance two-track legal/canon mission or assigned a different compliance-specific deliverable. The reviewed G1 candidate remains absent from integration.
+product remediation posture: the landed batch is batch-specific controlled convergence scope. It does not adopt the G1 design candidate, close C-1/C-2/C-2A/H-0, or authorize product-canon remediation re-landing outside the approved batch scope. Gino's posture note consistently retires byte-identical transfer and leaves fresh verification as the sole future relanding path.
+legal-package posture: legal redline/document regeneration remains prohibited pending authorized remediation landing, Compliance verification probes flipping at the remediated tip, Viktor adversarial review, and applicable legal/CTO authorization.

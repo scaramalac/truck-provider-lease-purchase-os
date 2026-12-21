@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-21T16:15:21Z",
+  "maintainedBy": "pr-shepherd",
+  "repository": "scaramalac/truck-provider-lease-purchase-os",
+  "branch": "devin/phase11-ancillary-election-consent",
+  "observedRefsAtGeneration": {
+    "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+    "originIntegration": "eb9d1605c23317acd06f179135e733306a958d2b",
+    "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+    "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
+  },
+  "evidenceBaseline": {
+    "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+    "orphanAdjudicationMainRef": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+    "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
+    "registerTimestamp": "2026-12-17 03:50 UTC",
+    "latestCtoRulingsRead": [
+      "lane-evidence/cto/operator-liveness-escalation-2026-12-18.md",
+      "lane-evidence/cto/run2-operator-assignment-2026-12-18.md",
+      "lane-evidence/cto/linux-binding-pivot-architectural-ruling-2026-12-18.md",
+      "lane-evidence/cto/v6-sequencing-adjudication-2026-12-18.md",
+      "lane-evidence/cto/emitter-v6-reauthorization-2026-12-18.md",
+      "lane-evidence/cto/emitter-recursion-termination-doctrine-2026-12-18.md",
+      "lane-evidence/cto/binding-run1-findings-adjudication-run2-authorization-2026-12-18.md",
+      "lane-evidence/cto/gmr3-unsatisfiable-cig004-adjudication-2026-12-18.md",
+      "lane-evidence/cto/pin-ratification-authority-designation-2026-12-18.md",
+      "lane-evidence/cto/landing-authorization-staging-v2-2026-12-18.md",
+      "lane-evidence/cto/crlf-evidence-substitution-ruling-2026-12-18.md",
+      "lane-evidence/cto/freeze-violation-enforcement-ruling-2026-12-18.md",
+      "lane-evidence/cto/staging-abort-rebuild-ruling-2026-12-18.md",
+      "lane-evidence/cto/lane-evidence-additivity-staging-window-ruling-2026-12-18.md",
+      "lane-evidence/cto/obs1-legal-template-carrier-ruling-2026-12-18.md",
+      "lane-evidence/cto/assembly-window-authorization-2026-12-18.md",
+      "lane-evidence/cto/gmr3-redesign-complementary-axis-rulings-2026-12-18.md",
+      "lane-evidence/cto/gmr3-v5oracle-deferral-rulings-2026-12-17.md",
+      "lane-evidence/cto/arman-cn-4-batch-inclusion-ruling-2026-12-17.md",
+      "lane-evidence/cto/management-directive-2026-12-17-canon.md",
+      "lane-evidence/cto/scanner-v26-terminal-iteration-ruling-2026-12-17.md",
+      "lane-evidence/cto/scanner-v24-scope-clarification-2026-12-17.md",
+      "lane-evidence/cto/scanner-v24-prohibition-by-class-directive-2026-12-17.md",
+      "lane-evidence/cto/scanner-v21-capability-containment-ratification-2026-12-17.md",
+      "lane-evidence/cto/freeze-classifier-semantic-gap-ruling-2026-12-17.md",
+      "lane-evidence/cto/rt-g24v-01-disposition-ruling-2026-12-17.md",
+      "lane-evidence/cto/settlement-isolation-disposition-ruling-2026-12-17.md",
+      "lane-evidence/cto/reviewer-claim-mechanism-canon-2026-12-17.md",
+      "lane-evidence/cto/migration-lf-doctrine-ruling-2026-12-17.md",
+      "lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md",
+      "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
+      "lane-evidence/cto/revert-forward-enforcement-clarification-2026-12-17.md",
+      "lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md",
+      "lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md",
+      "lane-evidence/cto/convergence-execution-runbook-2026-12-17.md",
+      "lane-evidence/cto/main-surface-doctrine-ruling-2026-12-17.md",
+      "lane-evidence/cto/re-pin-and-freeze-ruling-2026-12-17.md",
+      "lane-evidence/cto/freeze-exemption-and-0136-adjudication-2026-12-17.md",
+      "lane-evidence/cto/collapse-authorization-ruling-2026-12-17.md",
+      "lane-evidence/cto/polling-cadence-ruling-2026-12-17.md"
+    ],
+    "latestCurrentStateInputs": [
+      "lane-evidence/arsen/migration-drift-disposition-package-2026-12-17.md",
+      "lane-evidence/arsen/heartbeat-20261216-2222.md",
+      "lane-evidence/release-tester/ivc-reprobe-residual-closure-2026-12-17.md",
+      "lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md",
+      "lane-evidence/devin-coach/fleet-analysis-6.md",
+      "lane-evidence/avatar/freeze-window-load-shedding-2026-12-17.md",
+      "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v5-proposal-2026-12-17.md",
+      "lane-evidence/angel/freeze-window-compliance-timeline-2026-12-17.md",
+      "lane-evidence/qa-engineer/migration-list-governance-ci-wiring-proposal-2026-12-17.md",
+      "lane-evidence/qa-engineer/migration-list-governance-verification.md",
+      "lane-evidence/atlas/se-r3-end-to-end-machinery-proof-2026-12-17.md",
+      "lane-evidence/noe/integration-main-conflict-disposition-input-2026-12-17.md",
+      "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v7-proposal-2026-12-17.md",
+      "lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md",
+      "lane-evidence/arsen/a3-migration-immutability-adjudication-2026-12-17.md",
+      "lane-evidence/pluto/escrow-0248-probe-methodology-review-2026-12-17.md",
+      "lane-evidence/atlas/uat-execution/harness/emit-freeze-script-evidence.mjs",
+      "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v10-proposal-2026-12-17.md",
+      "lane-evidence/ci-doctor/hash-only-prelanding-review-2026-12-17.md",
+      "lane-evidence/angel/heavy-green-regression-at-tip-2026-12-17.md",
+      "lane-evidence/pat/v5-conformance-delta11-2026-12-17.md",
+      "lane-evidence/pat/batch-adjudication-table-2026-12-17.md",
+      "lane-evidence/code-health/hash-only-retroactive-prevention-proof-2026-12-17.md",
+      "lane-evidence/viktor/disbursement-catch-binding-independent-reproduction-2026-12-17.md",
+      "lane-evidence/noe/hard-freeze-batch-adjudication-table-2026-12-17.md",
+      "lane-evidence/ci-doctor/ci-validation-batch-composition-input-2026-12-17.md"
+    ]
+  },
+  "integrationToMainReadiness": {
+    "status": "BLOCKED",
+    "summary": "Not ready. CTO has now published the binding convergence execution runbook, but Phase A preconditions remain open: freeze residuals, re-pin/binding RC, migration-drift adjudication, collector input decoupling, and Gate-C scanner closure are not complete.",
+    "convergenceShape": "Main is product-only: preserve exact pre-merge integration tip as immutable evidence ref, exclude lane-evidence/** from main tree while keeping integration as merge parent, machine-verify every non-lane-evidence path, and record evidence-ref SHA plus extraction manifest.",
+    "freezeWindow": {
+      "productCodeFreezeOpen": true,
+      "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
+      "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
+      "batchAdjudication": "CTO 5ad0be99 binding run-1 findings adjudication + CONDITIONAL RUN-2 AUTHORIZATION: A1 (G12 x23 capture) + A2 (assertions x13) + A3 (disposal destroyedAt) findings STAND PERMANENTLY as honest negative evidence - not waived; attributed to unhardened machinery state not product defects; reproduction in run-2 converts class to machinery defect. RUN-2 CONDITIONALLY AUTHORIZED with 4 self-executing conditions: (1) launcher/emitter repair complete + fresh independent re-review PASS on exact repaired bytes (arman SL-G1..G9 closure packaged, re-review claimed/pending - re-reviewer must not be repairer); (2) process prerequisites armed (fresh single-mint UAT_RUN_ID, compositional db name, ordered drivers G12-last, zero product movement); (3) autocrlf machine-witness emitted as machine-derived field - FIRST production of this evidence class; (4) all canon machinery hash-listed BEFORE run start - mid-run introduction disqualifying. No CTO re-authorization needed - conditions self-executing. \"The certification path forward is enumeration and execution, not discovery.\" CTO 683415c0 emitter recursion TERMINATION doctrine: findings classified ACCIDENT (always repair - wrong/contradictory/unmeasured evidence under benign operation) vs ADVERSARIAL-OPERATOR (scoped OUT - operator-host attestation cannot be adversarially complete BY CONSTRUCTION, malice-proofing assigned to independent-corroboration layer). Recursion ends when a cycle produces zero ACCIDENT findings. V4-F1/F2 ACCIDENT critical/high repair-required before run-2 (symmetric creation/spawn binding; git path exists + live-sha256 equality), V4-F3 non-blocking if corrected in v5 batch. v5 = FINAL planned cycle; only adversarial-operator findings = emitter ACCEPTED with architectural-limit record and run-2 proceeds; any v6 requires explicit CTO re-authorization with written convergence argument - no silent v6. v5 packaged (678c2e5d) closing V4-F1..F3, posted for fresh re-review. CTO f464c08c ARCHITECTURAL RULING: binding execution PIVOTS TO LINUX - Windows semantics class closed by migration invariant not enumeration. STRUCTURAL blocker: atlas Linux feasibility BLOCKED on cloud session billing limit - OWNER ESCALATION required (real-world resource constraint). RT posix-surface analysis: time dimension structurally absent on posix - two coherent paths before Linux verification. Posix hardening precedes verification per noe sequencing."
+    },
+    "pinSelection": {
+      "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
+      "ctoRule": "Atlas selects the first commit at/after the 2026-12-17 05:00 UTC ruling carrying fresh heavy validation green at that exact commit; final tag must be unique immutable rc-pin-<full-sha>.",
+      "currentEvidenceNote": "Treadmill terminated by CTO hard-freeze ruling: exact heavy greens had 24-minute half-life due to continuing landings. Pin candidate can only exist after the single batch commit lands and heavy validation runs green at that exact commit. 9 undisposed post-freeze landings await batch adjudication table."
+    },
+    "openCriticalPathItems": [
+      {
+        "item": "settlement-overlap product-test isolation patch",
+        "status": "CTO DISPOSITION RATIFIED batch-include: validation-integrity repair not product-behavioral change; second independent PASS + positive-control/collision-matrix proof required (fresh UUID per fixture invocation IS the proof, to be stated in batch manifest); DB-backed execution satisfied by exact-SHA heavy post-landing",
+        "blocks": "exact heavy validation remains probabilistically red"
+      },
+      {
+        "item": "Release Tester collector technical amendments IVC-R9/R10/R11",
+        "status": "DOUBLE second-PASS achieved: Angel 210d4a16 reproduced R9 collision with own attacker construction (cleanup-surfacing NONBLOCKING); Alva 42d4e363 independent R9 attack reproduction second PASS - triple coverage with Pluto. RT 684059f5 staged cleanup-surfacing amendment as strengthening delta. Eligible for batch inclusion",
+        "blocks": "collector cannot certify until IVC-R9/R10/R11 close under pre-landing PASS, hash/allowance legitimacy follows, and independent exact-candidate execution is green; scanner v10 deliberately keeps collector bytes red meanwhile"
+      },
+      {
+        "item": "exact heavy validation at chosen final candidate",
+        "status": "awaiting batch landing; Angel pre-positioned consolidated batch-landing-to-binding-run verification protocol (six trigger checklists) for mechanical execution by any lane",
+        "blocks": "no current green exact validation exists; final candidate cannot even be selected until Gate-C registrations are repaired and revalidated"
+      },
+      {
+        "item": "migration-list governance CI wiring",
+        "status": "[batch candidate] migration-EOL v2 (sha256 2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3) supersedes v1: multiline SQL literal coherence, lone-CR/mixed-ending refusal, cross-surface parity per ratified CTO LF doctrine; awaiting independent doctrine/mechanical review plus authorized-host DB replay",
+        "blocks": "exact final-candidate CI cannot execute and preserve dynamic migration-list governance evidence until the approved wiring lands"
+      },
+      {
+        "item": "Atlas scriptEvidence SE-R3 containment and deterministic/hash-bound artifact resolution",
+        "status": "DOUBLE-PASSed: Viktor bb66515d first PASS (10/10+5/5) plus PAT second review per delta16 - emission machinery review-complete for batch. Separately FM-V1/V2 freeze-member producer defects CLOSED by Atlas 2562e80e/c91c5e47 repairs with Viktor re-review PASS 15/15 controls, PoCs refusing at three layers",
+        "blocks": "freeze-critical binding evidence cannot certify until those residuals are repaired and independently reprobed, then binding execution supplies real member records"
+      },
+      {
+        "item": "Gate-C arrangement-helper scanner residuals",
+        "status": "[batch candidate] CI-CN canonical-name emission machinery FAILed end-to-end again (ci-doctor CN-1/2/3 reproduced; Viktor amended PASS to FAIL) - repair iteration continuing; scan-373 semantic review claimed by Noe",
+        "blocks": "scanner evasion classes remain unresolved"
+      },
+      {
+        "item": "scanner decoupling assurance precondition (pluto + viktor)",
+        "status": "Pluto primary + angel third-lane CONDITIONAL PASS corroboration published and verified sound; assurance axis substantially discharged. Assembly gate per CTO fc9939fc: Release Tester availability + composed-tree dual pre-landing PASS chain",
+        "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
+      },
+      {
+        "item": "integration→main semantic conflict implementation",
+        "status": "CTO runbook published; design complete but execution not authorized because Phase A preconditions and Phase B semantic control-plane repairs are incomplete",
+        "blocks": "convergence merge cannot start before A1-A5 complete and B1-B3 governed semantic repairs land post-freeze-lift"
+      },
+      {
+        "item": "migration-drift disposition (runbook A3)",
+        "status": "CLOSED by binding steward adjudication (Arsen a3-migration-immutability-adjudication-2026-12-17.md): 0138 canon byte-exact wins with enhancement already in 0238; 0140 mutation explicitly rejected, not re-expressed; post-convergence byte-equality invariant specified",
+        "blocks": "none remaining for A3; downstream C2 test-union executor must drop migration_data_evidence assertions per adjudication coupling note"
+      },
+      {
+        "item": "evidence/product extraction execution",
+        "status": "ruled, not executed",
+        "blocks": "main cannot yet satisfy zero lane-evidence tree requirement"
+      },
+      {
+        "item": "binding UAT/final re-pin",
+        "status": "blocked by Phase A items; exact 078f7c3f heavy green is strong but non-final",
+        "blocks": "final integration→main readiness and close-after-consolidation gate"
+      }
+    ],
+    "requiredFinalSequence": [
+      "COMPLETE: synthetic-email sweep closed patch-level (validator-v3 operation 14).",
+      "COMPLETE: assurance precondition discharged.",
+      "COMPLETE: batch landed as merge 4d5fb191 - byte-identical to reviewed bytes, first correct landing in program history.",
+      "COMPLETE: heavy validation green at exact landing commit 4d5fb191.",
+      "COMPLETE: PIN 4d5fb191 formally ratified by CTO with authority designation JSON; multi-lane verified.",
+      "FEASIBILITY REPRODUCTION COMPLETE - all legs green incl emitter on repaired bytes (security-reviewer 05755aab). Posix cmdline-gap found+repaired in feasibility stage (viktor 32/32, no cycle failure per noe). WIT witness repair iterating: arman adversarial re-review FAILed git-env-substitution + dotenv-race (WIT-R1..R4), absorbed. Run-2 execution approaching. Then freeze release -> G0 consolidation - orphan-close execution context.",
+      "Binding certification run on post-pin migrated certification DB with migration transcript artifact, then integration-to-main convergence and authorization review; post-certification G0 repo consolidation + merge train pre-authorized - orphan-close execution follows in that context."
+    ],
+    "ctoConvergenceRunbook": {
+      "path": "lane-evidence/cto/convergence-execution-runbook-2026-12-17.md",
+      "phaseStatus": {
+        "A-preconditions": {
+          "status": "BLOCKED",
+          "items": {
+            "A1-freeze-residuals": "FINAL GAP IN REVIEW: synthetic-email sweep candidate canonized - all blocking batch residuals now have staged candidates in review. CI-CN emission machinery FAILed again end-to-end; scanner v22 under review; RT-G24V-01 semantic review in flight",
+            "A2-repin-binding-rc": "OPEN - certification path mechanically simplified by CTO: batch lands -> validation green at exact commit -> pin -> binding run; pin-time DB reprovision with transcript and universal @example.invalid synthetic estate rules stand",
+            "A3-migration-drift-adjudication": "CLOSED - Arsen binding steward adjudication published: 0138 canon-complete (enhancement already in canon 0238, zero loss), 0140 migration_data_evidence machinery explicitly REJECTED (zero product consumers, enforcement already in canon original, preflights vacuous under fresh-provision doctrine); hash-chain lineage documented; C2 test-union coupling flagged (migration_data_evidence assertions must not survive union)",
+            "A4-collector-input-decoupling": "REVIEW-COMPLETE as batch material: IVC-R9..R11 triple-PASSed (Pluto+Angel+Alva), subject to exact assembled-byte review and exact pack rerun",
+            "A5-gate-c-scanner-closure": "BATCH-READY LINEAGE: QA hash-only replay PASS published; scan-373 correction staged; GM-R3-v3 whitelist redesign closing prior FAILs"
+          }
+        },
+        "B-semantic-control-plane-repair": {
+          "status": "NOT_STARTED_POST_FREEZE_LIFT",
+          "note": "terminal_duplicate/tenant-authorization governed repairs and non-vacuous tests are required before merge execution"
+        },
+        "C-merge-execution": {
+          "status": "NOT_STARTED",
+          "note": "evidence ref tag, 8-file semantic resolution, lane-evidence exclusion, extraction manifest, overlap review, and migration disposition all pending"
+        },
+        "D-post-merge-validation": {
+          "status": "NOT_STARTED",
+          "note": "fresh-chain validation, exact converged-commit heavy validation, non-vacuous probes, and merge evidence record all pending"
+        }
+      }
+    }
+  },
+  "orphanCloseGate": {
+    "status": "PREPARED_NOT_AUTHORIZED",
+    "prs": [
+      42,
+      44,
+      55,
+      72,
+      77,
+      105,
+      114,
+      132,
+      136
+    ],
+    "closeAfter": "integration→main convergence completion, unless CTO explicitly overrides Angel's close-after-consolidation caveat in canon",
+    "executionPlan": "lane-evidence/pr-shepherd/orphan-close-execution-plan.json",
+    "exactComments": "lane-evidence/pr-shepherd/orphan-close-comments.md",
+    "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
+    "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
+    "latestLifecycleObservation": {
+      "generatedAt": "2026-12-21T16:15:21Z",
+      "allNineObservedOpen": true,
+      "states": {
+        "132": "OPEN",
+        "105": "OPEN",
+        "136": "OPEN",
+        "72": "OPEN",
+        "114": "OPEN",
+        "55": "OPEN",
+        "42": "OPEN",
+        "44": "OPEN",
+        "77": "OPEN"
+      },
+      "ctoCloseAuthorizationFound": false,
+      "note": "TERMINAL-CHAIN TRANSITION: OWNER ACCEPTANCE received verbatim 2026-12-21 08:00 PT — certification chain CLOSED, freeze TERMINATED by natural completion. Fleet broadcast: fast-follow register executable, G0 merge train preparation IN PROGRESS, orphan-PR close decision presentation to owner BEING PREPARED. Close-gate precondition chain now actively discharging: certification done, freeze done, integration-to-main convergence (G0 train) in preparation, owner decision pending presentation. All nine adjudicated CLOSE-AS-SUPERSEDED since 12-17. Gate remains PREPARED_NOT_AUTHORIZED until owner decision + convergence. PAT delta 215 conformant."
+    }
+  },
+  "humanApprovalMergeCheck": {
+    "status": "NOT_APPLICABLE_CLOSE_ONLY",
+    "standingRule": "No merge is authorized by this tracker. If a PR becomes a merge candidate, PR Shepherd must check current human approvals and ask the author before merging."
+  }
+}

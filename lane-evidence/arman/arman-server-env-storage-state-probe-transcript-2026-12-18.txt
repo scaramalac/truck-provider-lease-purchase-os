@@ -1,0 +1,9 @@
+storage_state_reuse_probe_transcript
+executed_at_utc=2026-12-18T08:04:53Z
+db=lease_purchase_os_arman_uiw_rc_232615
+wrong_owner_pw_file_sha256=381fe5677e23c6c129d7d8b06a0a74fdf0aefa4ff2e160b6a71b557165785d08
+storage_state_sha256=eb994a3fbb78752f43b039d8bbbe71b4c98b44aa6b3162c00891b3ad93be7e2d
+wrong_password_bcrypt_match=false
+correct_password_bcrypt_match=true
+invocation_env=UAT_OWNER_PW_FILE=<scratch/wrong-owner-pw>; same UAT_OUTPUT_DIR containing storage-state.json
+result=v3 helper exited 0 and extracted development despite wrong password because ownerContext(forceFresh=false) reused storage-state.json

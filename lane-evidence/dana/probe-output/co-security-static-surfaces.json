@@ -1,0 +1,665 @@
+{
+  "generatedUtc": "2026-12-18T04:36:25.698Z",
+  "gitHead": "0eacec4d6ec495c903c5e28a470664a76142adef",
+  "limitation": "static implementing-surface inventory only; presence is not runtime proof",
+  "groups": {
+    "auditImmutability": [
+      {
+        "file": "db/migrations/0037_audit_update_delete_tripwire.sql",
+        "exists": true,
+        "sha256": "2629b5bec4e7c30402f2c6089b3a218610570b007b13d64c58a4e528332f3dbf",
+        "bytes": 474,
+        "hits": {
+          "audit_events_update_append_only_tripwire": [
+            2
+          ],
+          "audit_events_delete_append_only_tripwire": [
+            6
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0060_integration_infrastructure_security_hardening.sql",
+        "exists": true,
+        "sha256": "8b2db7c54cd1ff0c33be538ccae5cf021f9319ef8aebcb1ae4803b26b0e85941",
+        "bytes": 6583,
+        "hits": {
+          "apply_audit_chain_hash": [
+            80,
+            119
+          ],
+          "previous_chain_hash": [
+            75,
+            110
+          ],
+          "chain_hash": [
+            75,
+            76,
+            80,
+            86,
+            89,
+            110,
+            111,
+            116,
+            117,
+            119
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0064_audit_chain_sequence.sql",
+        "exists": true,
+        "sha256": "9b7fa0131d8fe06c99bcd77b3dbb2841713309a4e063ea6b12d4bbe15dcae9c7",
+        "bytes": 807,
+        "hits": {
+          "chain_sequence": [
+            2,
+            11,
+            14,
+            18,
+            22
+          ],
+          "audit_events_chain_order_seq": [
+            4,
+            18
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0065_audit_chain_sequence_ordering.sql",
+        "exists": true,
+        "sha256": "372e31c3c1d2738478c6baa7442dcb3e2aad7e9b2b591d9f698c8a4882b69481",
+        "bytes": 2139,
+        "hits": {
+          "audit_chain_verification_state": [
+            1,
+            7,
+            13,
+            14,
+            15
+          ],
+          "force row level security": [
+            14
+          ],
+          "apply_audit_chain_hash": [
+            19
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0071_contractor_audit_chain_visibility.sql",
+        "exists": true,
+        "sha256": "43c51b143197059d707d6f918defb762e5b16758b1d01beea5ea50a446d5c25b",
+        "bytes": 1802,
+        "hits": {
+          "contractor-scoped audit inserts": [
+            1
+          ],
+          "apply_audit_chain_hash": [
+            4
+          ],
+          "chain_sequence": [
+            14,
+            22
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0226_scoped_audit_native_fields.sql",
+        "exists": true,
+        "sha256": "319fdd898d140b4691ebe657e66df8bd794fa6dcaa7db04944d7d2d414e8b153",
+        "bytes": 4660,
+        "hits": {
+          "audit_insert_scoped": [
+            3,
+            9,
+            11,
+            79,
+            85,
+            93,
+            95
+          ],
+          "registered management or contractor request-runtime credential": [
+            46
+          ],
+          "audit organization scope does not match": [
+            49
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "scripts/verify-audit-chain.ts",
+        "exists": true,
+        "sha256": "3e97075a3a4e01dd616d148b57f1661464dfcc4cb8a0d1e492fdf09f79d01950",
+        "bytes": 5929,
+        "hits": {
+          "strict genesis roots indicate a chain fork": [
+            84
+          ],
+          "chain hash payload mismatch": [
+            97
+          ],
+          "duplicate chain hash": [
+            72
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "tenantIsolationRls": [
+      {
+        "file": "db/migrations/0011_contractor_rls_hardening.sql",
+        "exists": true,
+        "sha256": "27c59ec9bfd453e508404eee48ab587a7b231c5d89475a4f536c44e57c08524f",
+        "bytes": 7817,
+        "hits": {
+          "tenant_contractor_isolation": [
+            17,
+            23,
+            35,
+            46,
+            57,
+            68,
+            79,
+            90
+          ],
+          "app_current_organization_id": [
+            17,
+            25,
+            29,
+            37,
+            41,
+            48,
+            52,
+            59,
+            63,
+            70,
+            74,
+            81
+          ],
+          "contractor_visible": [
+            3,
+            17
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0042_freight_contractor_rls.sql",
+        "exists": true,
+        "sha256": "e91b1ed9953e4eab4de8020f4dbd4e3642944b22d58059ae502466890996a2c8",
+        "bytes": 660,
+        "hits": {
+          "freight": [
+            1,
+            2,
+            3
+          ],
+          "app_current_organization_id": [
+            7,
+            14
+          ],
+          "contractor": [
+            2,
+            3,
+            8,
+            15
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0105_performance_rls_write_hardening.sql",
+        "exists": true,
+        "sha256": "51be520b8df6976931e93f990d3d9946e71fe1005fb1acb3de3310a1dacdf521",
+        "bytes": 7164,
+        "hits": {
+          "performance_management_insert": [
+            29,
+            33
+          ],
+          "performance_contractor_read": [
+            28,
+            32
+          ],
+          "app_current_organization_id": [
+            16,
+            32,
+            33,
+            34,
+            35,
+            44,
+            46,
+            48,
+            50,
+            58,
+            60,
+            62
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0221_runtime_privilege_governance.sql",
+        "exists": true,
+        "sha256": "09ec9a06f90f51916024f628d21e838dba2a7dcb8b8bcf532d3cdf5b483cc1c9",
+        "bytes": 18506,
+        "hits": {
+          "runtime_table_privilege_policy": [
+            163,
+            179,
+            180,
+            244,
+            255,
+            287
+          ],
+          "append_only": [
+            165,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192
+          ],
+          "revoke update, delete": [
+            290
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0225_auth_control_plane_foundation.sql",
+        "exists": true,
+        "sha256": "7dc4ba5951a7e31df5db3926b600a036df4f18f9a05313744e8bc251068eb3d1",
+        "bytes": 74336,
+        "hits": {
+          "runtime_table_privilege_policy": [
+            42,
+            43,
+            44,
+            45,
+            47,
+            49,
+            52,
+            69,
+            169,
+            186,
+            193,
+            206
+          ],
+          "enable row level security": [
+            161
+          ],
+          "force row level security": [
+            162
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0230_auth_control_plane_forced_rls.sql",
+        "exists": true,
+        "sha256": "a5d55a48e67d2bb30af5d80975d0c1c6a7362725465a6c38a57e52269e01e6f2",
+        "bytes": 11640,
+        "hits": {
+          "enable row level security": [
+            73
+          ],
+          "force row level security": [
+            74
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "credentialBoundary": [
+      {
+        "file": "db/migrations/0060_integration_infrastructure_security_hardening.sql",
+        "exists": true,
+        "sha256": "8b2db7c54cd1ff0c33be538ccae5cf021f9319ef8aebcb1ae4803b26b0e85941",
+        "bytes": 6583,
+        "hits": {
+          "credentials_reference": [
+            18,
+            20,
+            21
+          ],
+          "secretref": [
+            21
+          ],
+          "env": [
+            21,
+            28,
+            48
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/request-server-environment.ts",
+        "exists": true,
+        "sha256": "b34a1e3ffb56da800beef23220e5156ff1d14fec485bfcd3b1f1c914819cc3e8",
+        "bytes": 1259,
+        "hits": {
+          "DATABASE_URL_SYSTEM": [
+            1
+          ],
+          "MIGRATION_DATABASE_URL": [
+            1
+          ],
+          "fail-closed": [
+            13
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "deploy/scripts/validate-environment.sh",
+        "exists": true,
+        "sha256": "82bae48b945e61e10432c179a896da1ac127f051242aa8859aaa9880e2039c7a",
+        "bytes": 5227,
+        "hits": {
+          "request-serving": [
+            5,
+            6,
+            7,
+            76,
+            77,
+            80,
+            81
+          ],
+          "controlled-operations": [
+            6,
+            7,
+            68,
+            100,
+            110
+          ],
+          "DATABASE_URL_SYSTEM must not be present": [
+            77
+          ],
+          "MIGRATION_DATABASE_URL must not be present": [
+            81
+          ],
+          "no secret values were printed": [
+            133
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "instrumentation.ts",
+        "exists": true,
+        "sha256": "824d264b2d491af42575c7d845d127b5c036a2059377aff42c518d7b4e59e8f4",
+        "bytes": 398,
+        "hits": {
+          "assertRequestServerEnvironmentIsolated": [
+            2,
+            3
+          ],
+          "assertProductionAuthenticationIsolation": [
+            5,
+            6
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "scripts/check-request-server-env.ts",
+        "exists": true,
+        "sha256": "ac4a2ad1660193a6a4731ae0198462a17581946aef42519cb704759a22d596f8",
+        "bytes": 4713,
+        "hits": {
+          "probeControlledCredential": [
+            49,
+            108,
+            109,
+            110,
+            111
+          ],
+          "leakedSecret": [
+            88,
+            94,
+            99
+          ],
+          "became ready despite controlled credential presence": [
+            97
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "integrationWritebackBoundary": [
+      {
+        "file": "lib/integrations/contracts.ts",
+        "exists": true,
+        "sha256": "0605ba6f3deae9f8add3f06cda1551139b41b343c6a95622e158430c626d1181",
+        "bytes": 8926,
+        "hits": {
+          "mockOnly: true": [
+            13
+          ],
+          "productionActivated: false": [
+            14
+          ],
+          "productionWritebackEnabled: false": [
+            15
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/integrations/mock-providers.ts",
+        "exists": true,
+        "sha256": "cf2e2375dc5c76bd3e10657ffc42c08cde651d9a555a7cc4b3d7d6143d049385",
+        "bytes": 51110,
+        "hits": {
+          "mockOnly: true": [
+            37,
+            48,
+            59,
+            70,
+            81,
+            92,
+            103
+          ],
+          "productionActivated: false": [
+            38,
+            49,
+            60,
+            71,
+            82,
+            93,
+            104
+          ],
+          "productionWritebackEnabled: false": [
+            39,
+            50,
+            61,
+            72,
+            83,
+            94,
+            105
+          ],
+          "no provider connectivity attempted": [
+            867
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0118_signature_webhook_intake_hardening.sql",
+        "exists": true,
+        "sha256": "554bfabbcddde13ac4a3cc3e3b39e2b50602c573208237cc2da70b606e7349f5",
+        "bytes": 1107,
+        "hits": {
+          "signature_webhook_rate_limits": [
+            1,
+            8,
+            9,
+            10
+          ],
+          "webhook_secret_ref": [
+            14
+          ],
+          "server-side environment reference only": [
+            16
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "db/migrations/0227_signature_webhook_control_plane.sql",
+        "exists": true,
+        "sha256": "74d6b77bbae2a63d0964a1c555fa9fb251adec955ec04830a70af4af3236280b",
+        "bytes": 23247,
+        "hits": {
+          "signature_webhook_consume_rate_limit": [
+            13,
+            578
+          ],
+          "authorization|cookie|secret|token": [
+            204
+          ],
+          "fail closed": [
+            228
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "documentBoundary": [
+      {
+        "file": "lib/storage.ts",
+        "exists": true,
+        "sha256": "f451cb7094be503e28ae7b854edad5811f3de8fcdf2043c07de1218dc901c4e4",
+        "bytes": 6779,
+        "hits": {
+          "scanDocumentBytesLocally": [
+            46
+          ],
+          "Executable binary signature detected": [
+            49
+          ],
+          "production malware scanning remains unconfigured": [
+            58
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "app/api/documents/[documentId]/download/route.ts",
+        "exists": true,
+        "sha256": "f021e0ab641e813b9d1cde2203418d1c09868225861703232fb31dcf11bb99a5",
+        "bytes": 3444,
+        "hits": {
+          "private,no-store": [
+            36
+          ],
+          "hashDocumentObject": [
+            9,
+            17
+          ],
+          "createDocumentObjectReadStream": [
+            9,
+            32
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "app/api/legal-documents/template/[templateId]/redline/route.ts",
+        "exists": true,
+        "sha256": "483392d1685d0fa75cecfb96cadf1558f192ce0017f8477e3d773822f8c83479",
+        "bytes": 2874,
+        "hits": {
+          "private,no-store": [
+            34
+          ],
+          "filePath.startsWith": [
+            20
+          ],
+          "^[a-z0-9][a-z0-9-]{0,199}$": [
+            17
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "secretAndSyntheticPurity": [
+      {
+        "file": "scripts/secret-scan.ts",
+        "exists": true,
+        "sha256": "3ff10a2244f5caeb84c1258e02e05958f123eef54204298659f9bc2cbc882a6e",
+        "bytes": 1281,
+        "hits": {
+          "AWS access key": [
+            7
+          ],
+          "private key block": [
+            8
+          ],
+          "GitHub token": [
+            9
+          ],
+          "Slack token": [
+            10
+          ],
+          "Stripe live secret": [
+            11
+          ],
+          "generic long bearer token": [
+            12
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "scripts/scrub-inventory-scan.ts",
+        "exists": true,
+        "sha256": "c45abc27b42c1ab359efe0806a255c66bb2cf62a7d8948603749aeaf02da4815",
+        "bytes": 61154,
+        "hits": {
+          "secrets.private-key-block": [
+            98,
+            652
+          ],
+          "secrets.db-connection-string": [
+            105,
+            653
+          ],
+          "pii.email": [
+            111
+          ],
+          "example\\.(?:com|org|net|invalid)": [
+            111
+          ],
+          "SCANNER_VERSION": [
+            14,
+            755,
+            912,
+            937
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "summary": {
+    "totalMissingFiles": 0,
+    "totalMissingNeedles": 0,
+    "pass": true
+  }
+}

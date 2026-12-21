@@ -1,0 +1,105 @@
+{
+  "base": {
+    "landed_merge_commit_sha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "landed_tree_sha": "44b340e59e16953c88a8c7ae01603b7ad1d71e33",
+    "script_bytes": 19104,
+    "script_file": "scripts/evidence-dependency-scan.ts",
+    "script_git_blob_sha1": "377be249e4dff0afd1bbcfcfbc32628c99501f20",
+    "script_sha256": "3a92d46cb2f23406924877745578367bca97598006acfe3c3dbf6e29b30e1598",
+    "test_bytes": 7369,
+    "test_file": "tests/unit/evidence-dependency-scan.test.ts",
+    "test_git_blob_sha1": "4e3f388a066910739dcfdc636682210d2f0042e7",
+    "test_sha256": "9237f81934afbffa52313798dc48e9a0bb884f840bb214c083c9e7b6c71e3926"
+  },
+  "boundaries": [
+    "candidate proposal only; CI Doctor did not modify scripts/ or tests/ in the committed tree",
+    "route through the next authorized validation-infrastructure/batch channel with independent prelanding review",
+    "the patch is LF-only; apply on Windows with repository/local autocrlf=false or git -c core.autocrlf=false apply"
+  ],
+  "changes": [
+    "imports pathToFileURL from node:url",
+    "exports evidenceDependencyScanEntrypoint(argv1), matching the established evidence-artifact-size-scan/ci-concurrency-scan/host-absolute-path-scan pattern",
+    "uses pathToFileURL(path.resolve(argv1)).href === import.meta.url as the CLI entry gate",
+    "adds a unit pin for relative invocation normalization and undefined input",
+    "does not alter scan grammar, finding kinds, allowlist entries, source traversal, or exit-code policy"
+  ],
+  "defect_closed": {
+    "cto_context": "CTO CRLF substitution ruling c454b0b1 recorded the fileURLToPath entrypoint fix as fast-follow",
+    "existing_guard": "path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)",
+    "observed_current_behavior": "unpatched in-tree scanner invocation on this Windows host exited 0 with zero stdout bytes, a silent no-op",
+    "windows_failure": "new URL(import.meta.url).pathname is a URL pathname such as /C:/... rather than a Windows filesystem path; path.resolve then produces a mismatched path and the main guard never fires"
+  },
+  "lane": "ci-doctor",
+  "patch": {
+    "bytes": 1974,
+    "cr_bytes": 0,
+    "file": "lane-evidence/ci-doctor/evidence-dependency-entrypoint-fileurl-v1.patch",
+    "files_changed": [
+      "scripts/evidence-dependency-scan.ts",
+      "tests/unit/evidence-dependency-scan.test.ts"
+    ],
+    "nul_bytes": 0,
+    "sha256": "82305e77285d11bcde391885b62d41a69be13fa0b9aa9cfd793c985848c947b9"
+  },
+  "patched_exact_bytes": {
+    "script_bytes": 19266,
+    "script_git_blob_sha1": "834decec5467a026ced213aa4e5c99d1424ce9cc",
+    "script_sha256": "9ecae7c06403deb48251965cc92242b4076b02046fe52f4a9b1bfae627fba732",
+    "test_bytes": 7786,
+    "test_git_blob_sha1": "5bb7cab84c8d197e531fc4d573f0977a4ce43dcb",
+    "test_sha256": "3a0b712727e7dfad8b5fae1a6b7635d3375e9a99955ae99a248de0f476deac96"
+  },
+  "published_at_utc": "2026-12-18T08:40:00Z",
+  "review_request": "Independent prelanding review requested as the CTO-ruling fast-follow for the Windows entrypoint vacuity.",
+  "schema_version": "ci-doctor-evidence-dependency-entrypoint-proposal/v1",
+  "status": "candidate-patch-proposed-not-landed",
+  "subject": "evidence-dependency-scan Windows entrypoint repair using pathToFileURL, with durable unit pin",
+  "validation": {
+    "focused_unit_tests": {
+      "command": "node node_modules/vitest/vitest.mjs run tests/unit/evidence-dependency-scan.test.ts",
+      "duration_seconds_reported_by_vitest": 3.94,
+      "exit_code": 0,
+      "test_files_passed": 1,
+      "tests_passed": 15
+    },
+    "patch_apply_check_landed_merge": {
+      "command": "git -c core.autocrlf=false apply --check evidence-dependency-entrypoint-fileurl-v1.patch in clean LF worktree at 4d5fb191",
+      "exit_code": 0
+    },
+    "patch_apply_exact_bytes": {
+      "exit_code": 0,
+      "script_sha256": "9ecae7c06403deb48251965cc92242b4076b02046fe52f4a9b1bfae627fba732",
+      "test_sha256": "3a0b712727e7dfad8b5fae1a6b7635d3375e9a99955ae99a248de0f476deac96"
+    },
+    "patched_windows_entrypoint_negative_nonvacuity": {
+      "exit_code": 1,
+      "findingCount": 1,
+      "finding_file": "scripts/tmp-ci-doctor-evidence-violation.ts",
+      "finding_kind": "evidence-filesystem-read",
+      "post_probe_status_count_for_temp_file": 0,
+      "setup": "temporary scripts/tmp-ci-doctor-evidence-violation.ts direct lane-evidence read; file deleted after probe",
+      "stdout_bytes": 906,
+      "stdout_sha256": "aeb47c0c237379e13b7f0fb503aca5ee3d05609c66f470d66403bba451044246"
+    },
+    "patched_windows_entrypoint_positive": {
+      "command": "node node_modules/tsx/dist/cli.mjs node_modules/.evdep-entrypoint-test/scripts/evidence-dependency-scan.ts from repository root",
+      "exit_code": 0,
+      "findingCount": 0,
+      "meaning": "main executed and emitted schema product-evidence-dependency-scan/v2 instead of silently exiting",
+      "stdout_bytes": 709,
+      "stdout_sha256": "6776dfc72fa16788ab8991eb03f5191dac05f8b9b9bde86090005f2d684541af"
+    },
+    "typecheck": {
+      "command": "npx tsc --noEmit with patched script and test substituted",
+      "elapsed_ms": 30809,
+      "exit_code": 0
+    },
+    "unpatched_windows_vacuity_control": {
+      "command": "node node_modules/tsx/dist/cli.mjs scripts/evidence-dependency-scan.ts",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

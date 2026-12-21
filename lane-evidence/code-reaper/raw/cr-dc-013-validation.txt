@@ -1,0 +1,37 @@
+CR-DC-013 validation in detached exact-pin worktree
+base=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+target=components/ui/primitives.tsx
+patch_sha256=c67742471f8d6ef0d1dbec4361a9c8a5c7423245a613081767ec06587e77e95d
+host=Windows Git Bash; exact input tree materialized canonical-LF with git -c core.autocrlf=false archive
+node_version=v24.15.0
+typescript_version=5.9.3
+eslint_version=9.39.5
+tsx_module_smoke=yes
+original_file_sha256=fcee75be28e2e3dfc5ac83e7d614e1fb081255cd0b49ac94510131ab48b1bd5c
+patched_exact_sha256=a9d3e92205aa9e37bfb213fc9c88f6eb849cd45fe87c3ac257d3a475a8f37e58
+forward_apply_check=OK
+forward_apply=OK
+patched_file_sha256_observed=a9d3e92205aa9e37bfb213fc9c88f6eb849cd45fe87c3ac257d3a475a8f37e58
+EmptyModule_count_after=0
+NavLink_count_after=0
+next_link_import_count_after=0
+diff_check=OK
+tsc_normal_command=node node_modules/typescript/bin/tsc --noEmit --pretty false
+tsc_normal_exit=0
+tsc_normal_output_lines=0
+eslint_command=node node_modules/eslint/bin/eslint.js components/ui/primitives.tsx
+eslint_exit=0
+eslint_output_lines=0
+module_import_smoke_command=node node_modules/tsx/dist/cli.mjs -e ui-primitives-import-smoke
+module_import_smoke_exit=0
+module_import_smoke_keys=Card,DataTable,Field,MetricCard,PageHeader,Pill,buttonClass,default,inputClass,module.exports,secondaryButtonClass
+reverse_apply_check=OK
+reverse_apply=OK
+reverse_restored_sha256=fcee75be28e2e3dfc5ac83e7d614e1fb081255cd0b49ac94510131ab48b1bd5c
+reverse_restored_exact=yes
+repo_wide_word_refs_at_origin_EmptyModule=1 declaration only
+repo_wide_word_refs_at_origin_NavLink=1 declaration only
+target_blob_pin_equals_origin=yes
+component_render_tests_executed=no
+full_unit_e2e_build_scanner_migration_uat_executed=no
+certification_evidence=no

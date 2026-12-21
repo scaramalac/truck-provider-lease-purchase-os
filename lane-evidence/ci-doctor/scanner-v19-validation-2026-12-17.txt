@@ -1,0 +1,46 @@
+typecheck
+
+> truck-provider-lease-purchase-os@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck=0
+vitest
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/ci-doctor
+
+ ❯ tests/unit/evidence-dependency-scan.test.ts (39 tests | 1 failed) 259ms
+   ❯ evidence dependency scanner (39)
+     × entrypoint identity: fileURLToPath decoding matches exact self path and rejects mismatch/missing entrypoints 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/evidence-dependency-scan.test.ts > evidence dependency scanner > entrypoint identity: fileURLToPath decoding matches exact self path and rejects mismatch/missing entrypoints
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/evidence-dependency-scan.test.ts:490:102
+    488|   it('entrypoint identity: fileURLToPath decoding matches exact self p…
+    489|     const moduleUrl = 'file:///repo/scripts/evidence%20dependency-scan…
+    490|     expect(evidenceDependencyScanEntrypoint('/repo/scripts/evidence de…
+       |                                                                                                      ^
+    491|     expect(evidenceDependencyScanEntrypoint('/repo/scripts/evidence-de…
+    492|     expect(evidenceDependencyScanEntrypoint(undefined, moduleUrl)).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 38 passed (39)
+   Start at  05:20:25
+   Duration  1.04s (import 42%, tests 32%, transform 25%, worker 1%)
+
+vitest=1
+eslint
+eslint=0
+scan
+scan=1

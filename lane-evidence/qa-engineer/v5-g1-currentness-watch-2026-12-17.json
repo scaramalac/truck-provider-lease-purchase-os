@@ -1,0 +1,50 @@
+{
+  "artifact": "v5-g1-currentness-watch/v1",
+  "generatedAtUtc": "2026-12-17T15:08:00Z",
+  "lane": "qa-engineer",
+  "integrationHeadAtValidation": "cdfd38e865e695eecc62e0709a11209fb80bb492",
+  "publicationCanonHead": "bd13f747e8f49a78bf145413763c5e06d82b6642",
+  "currentnessNote": "The intervening commits are lane-evidence-only; no V5 harness, validator, test, product, migration, or fixture surface changed between validation and publication heads.",
+  "landedHarnessValidation": {
+    "command": "npx vitest run tests/unit/v5-golden-fixture-harness.test.ts --reporter=dot",
+    "status": "pass",
+    "testFiles": "1 passed",
+    "tests": "15 passed / 15 total"
+  },
+  "hostLocalOracleSourceValidation": {
+    "command": "V5_REFERENCE_FIXTURES_PATH=<host-local confidential path> V4_GOLDEN_FIXTURE_SPEC_PATH=<host-local confidential path> npm run validate:v5-reference-fixtures",
+    "status": "valid",
+    "confidentiality": "no oracle values, descriptions, pricing, recipe content, legal terms, or planning text copied",
+    "referenceFixtures": {
+      "sha256": "706187379dda34ea5db1a153099185916551b2888a07a8ab0a4eb208b5dfec8c",
+      "byteLength": 3024,
+      "syntheticOnly": true,
+      "caseCount": 12,
+      "caseIds": ["V5-F01", "V5-F02", "V5-F03", "V5-F04", "V5-F05", "V5-F06", "V5-F07", "V5-F08", "V5-F09", "V5-F10", "V5-F11", "V5-F12"]
+    },
+    "goldenFixtureSpec": {
+      "sha256": "535b9802c959615096d07c0fc628f7bfb6c3808b72bd357c7e7927a9afa4e1d3",
+      "byteLength": 3451,
+      "syntheticOnly": true,
+      "itemCount": 12,
+      "itemIds": ["V4-G01", "V4-G02", "V4-G03", "V4-G04", "V4-G05", "V4-G06", "V4-G07", "V4-G08", "V4-G09", "V4-G10", "V4-G11", "V4-G12"]
+    }
+  },
+  "coordinatorCanonAbsorbed": {
+    "noeReviewAssignments": "lane-evidence/noe/co-cto-review-assignments-2026-12-17.md",
+    "qaInstruction": "settlement second PASS already complete; do not duplicate completed reviews",
+    "openNamedReviews": [
+      "GM-R3 matrix v4 — CI Doctor",
+      "Atlas CI-CN-1/2 — Viktor",
+      "migration-list CI wiring second PASS — Angel",
+      "RT-G24V-01 semantic-primary — Pluto",
+      "scanner v21 — Pluto already running"
+    ]
+  },
+  "batchPosture": {
+    "oracleMoneyMachineryPatch": "unlanded batch input sha256 1674963678e2d04964c8a874b54080dd9f6a8c461923798b4b2b46ffaac33bef",
+    "oracleManifestWiringPatch": "unlanded batch input sha256 462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb",
+    "compliancePosture": "machinery and exact manifest wiring are canon-fit PASS as validation infrastructure only; operational FIXTURE-ORACLE-PIN remains open until governed landing and exact-candidate required-mode validation",
+    "boundary": "no product/test changes landed by QA; no domain handlers or V4 doctrine discharge claimed"
+  }
+}

@@ -1,0 +1,33 @@
+PASS composite uniqueness
+PASS self-reference prohibition check
+PASS either/or inclusive-or check
+PASS blocking effect default
+PASS insert into dependency_rules
+PASS idempotent on conflict do nothing
+PASS skip null/unresolvable referenced
+PASS blocking effect persisted literal
+PASS exactly 82 manifest dependencies
+PASS uniformly cross_reference
+PASS zero null/unresolvable deps
+PASS dependency_matrix report type
+PASS exact boundary string
+PASS joins rules to manifest entries
+PASS manifest test TP-LP identifier assertion
+PASS persistence test counts dependency rows
+PASS reports test dependency_matrix rows
+PASS reports test boundary assertion
+PASS serializer csv test
+PASS serializer xlsx test
+PASS no unresolved-skip test coverage
+PASS no exact-pair completeness test
+PASS impl cell verbatim-equal
+PASS evidence cell verbatim-equal
+PASS status cell verbatim-equal
+PASS classification Implemented but not independently verified
+PASS legacy 0029 path insert exists
+PASS legacy path seed-only
+PASS no app-route caller of legacy import
+PASS artifact claims 18 rows remain
+PASS residual queue enumeration exact
+PASS artifact classification claim accurate
+32/32 PASS

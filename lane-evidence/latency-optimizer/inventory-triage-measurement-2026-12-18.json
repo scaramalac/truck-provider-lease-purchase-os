@@ -1,0 +1,984 @@
+{
+  "app/(authenticated)/contractors/page.tsx": {
+    "queryCount": 5,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select c.id,c.legal_name,c.email,c.phone,c.status,c.synthetic,c.onboarding_started_at::text,c.activated_at::text,c.terminated_at::text,c.created_at::t",
+        "paramCount": 0,
+        "medianMs": 383.2,
+        "hits": 526,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 38
+      },
+      {
+        "sql": "select ca.id,ca.contractor_id,c.legal_name,ca.application_number,ca.status,ca.business_entity_type,ca.dot_number,ca.mc_number,ca.years_experience,ca.p",
+        "paramCount": 0,
+        "medianMs": 228.7,
+        "hits": 156,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 1
+      },
+      {
+        "sql": "select t.id,c.legal_name,t.task_type,t.title,t.status,t.required_document_type,t.due_at::text,t.completed_at::text from contractor_onboarding_tasks t ",
+        "paramCount": 0,
+        "medianMs": 159.4,
+        "hits": 166,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 6
+      },
+      {
+        "sql": "select r.id,c.legal_name,r.record_type,r.status,r.identifier,r.effective_date::text,r.expiration_date::text,r.verified_at::text from contractor_compli",
+        "paramCount": 0,
+        "medianMs": 156.3,
+        "hits": 162,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 4
+      },
+      {
+        "sql": "select c.legal_name,e.event_type,e.occurred_at::text,e.payload from contractor_lifecycle_events e join contractors c on c.id=e.contractor_id and c.org",
+        "paramCount": 0,
+        "medianMs": 176.7,
+        "hits": 156,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 1
+      }
+    ]
+  },
+  "app/(authenticated)/contractors/[id]/page.tsx": {
+    "queryCount": 20,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select id,legal_name,email::text,phone,status,synthetic,onboarding_started_at::text,activated_at::text,terminated_at::text,created_at::text from contr",
+        "paramCount": 2,
+        "medianMs": 0.1,
+        "hits": 1,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select id,application_number,status,business_entity_type,dot_number,mc_number,years_experience,program_interest,submitted_at::text,reviewed_at::text f",
+        "paramCount": 2,
+        "medianMs": 0.2,
+        "hits": 2,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select ea.status,ea.assigned_at::text,ea.ended_at::text,eu.unit_type,eu.unit_number,eu.vin,eu.model_year,eu.make,eu.model,eu.condition_status,eu.title",
+        "paramCount": 2,
+        "medianMs": 20.3,
+        "hits": 202,
+        "seqScans": "Seq Scan:equipment_assignments",
+        "rows": 0
+      },
+      {
+        "sql": "select ci.id,ci.status,ci.transaction_type,ci.executable,ci.executed_at::text,ci.created_at::text,po.label program_label,po.contractor_percent,po.week",
+        "paramCount": 2,
+        "medianMs": 0.3,
+        "hits": 2,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select ps.*,eu.unit_number,eu.unit_type from purchase_schedules ps join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.org",
+        "paramCount": 2,
+        "medianMs": 25.4,
+        "hits": 10,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select ppe.* from purchase_payment_events ppe join purchase_schedules ps on ps.id=ppe.purchase_schedule_id and ps.organization_id=ppe.organization_id ",
+        "paramCount": 2,
+        "medianMs": 14.4,
+        "hits": 10,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select ppe.purchase_schedule_id,coalesce(sum(ppe.amount_cents),0)::text amount_cents,coalesce(sum(ppe.principal_cents),0)::text principal_cents,coales",
+        "paramCount": 2,
+        "medianMs": 11.6,
+        "hits": 10,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select psi.purchase_schedule_id,coalesce(sum(psi.scheduled_amount_cents) filter(where psi.status='void'),0)::text voided_installment_cents from purcha",
+        "paramCount": 2,
+        "medianMs": 13.3,
+        "hits": 6,
+        "seqScans": "Seq Scan:purchase_schedule_installments,Seq Scan:contract_instances",
+        "rows": 0
+      },
+      {
+        "sql": "select id,period_start::text,period_end::text,status,gross_linehaul_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,cr",
+        "paramCount": 2,
+        "medianMs": 0.2,
+        "hits": 2,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select id,account_type,status,opened_at::text from escrow_accounts where organization_id=$1 and contractor_id=$2",
+        "paramCount": 2,
+        "medianMs": 0.1,
+        "hits": 1,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select t.*,a.account_type from escrow_transactions t join escrow_accounts a on a.id=t.escrow_account_id and a.organization_id=t.organization_id where ",
+        "paramCount": 2,
+        "medianMs": 20.9,
+        "hits": 48,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select t.escrow_account_id,coalesce(sum(t.principal_effect_cents),0)::text principal,coalesce(sum(t.interest_effect_cents),0)::text interest_payable,c",
+        "paramCount": 2,
+        "medianMs": 16.5,
+        "hits": 47,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select id,record_type,status,identifier,effective_date::text,expiration_date::text,verified_at::text,(expiration_date is not null and expiration_date ",
+        "paramCount": 2,
+        "medianMs": 0.2,
+        "hits": 2,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select id,task_type,title,status,required_document_type,due_at::text,completed_at::text from contractor_onboarding_tasks where organization_id=$1 and ",
+        "paramCount": 2,
+        "medianMs": 0.2,
+        "hits": 2,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select id,original_filename,content_type,classification,created_at::text from document_objects where organization_id=$1 and contractor_id=$2 order by ",
+        "paramCount": 2,
+        "medianMs": 0.2,
+        "hits": 1,
+        "seqScans": "Seq Scan:document_objects",
+        "rows": 0
+      },
+      {
+        "sql": "select id,category,subject,status,priority,resolution_summary,created_at::text,resolved_at::text from contractor_disputes where organization_id=$1 and",
+        "paramCount": 2,
+        "medianMs": 0.1,
+        "hits": 1,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select e.status,e.elected_at::text,e.effective_start::text,e.cancellation_refund_cents,c.name service_name,c.category,c.contractor_display_price_cents",
+        "paramCount": 2,
+        "medianMs": 0.2,
+        "hits": 1,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select invoice_number,service_category,description,status,selling_price_cents,covered_by_agreement,created_at::text from maintenance_service_orders wh",
+        "paramCount": 2,
+        "medianMs": 0.2,
+        "hits": 2,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select event_type,occurred_at::text,payload from contractor_lifecycle_events where organization_id=$1 and contractor_id=$2 order by occurred_at desc l",
+        "paramCount": 2,
+        "medianMs": 0.2,
+        "hits": 2,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select wi.id,wi.status,wi.current_stage,wi.blocking_reason,wi.updated_at::text,count(rdi.id) filter(where rdi.requirement_status='required')::text req",
+        "paramCount": 2,
+        "medianMs": 0.4,
+        "hits": 1,
+        "seqScans": "none",
+        "rows": 0
+      }
+    ]
+  },
+  "app/(authenticated)/disputes/page.tsx": {
+    "queryCount": 1,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select d.id,c.legal_name,d.category,d.subject,d.description,d.status,d.priority,d.confidential,d.created_at::text,d.resolved_at::text,d.resolution_sum",
+        "paramCount": 0,
+        "medianMs": 90.5,
+        "hits": 116,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 0
+      }
+    ]
+  },
+  "app/(authenticated)/compliance/page.tsx": {
+    "queryCount": 17,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select id,code,name,status,evidence_requirements,required,updated_at from launch_gates order by code",
+        "paramCount": 0,
+        "medianMs": 2.9,
+        "hits": 21,
+        "seqScans": "Seq Scan:launch_gates",
+        "rows": 10
+      },
+      {
+        "sql": "select version,status,effective_from,effective_to,config_hash,management_approved_at,legal_approval_reference,terms from business_config_versions orde",
+        "paramCount": 0,
+        "medianMs": 3.1,
+        "hits": 3,
+        "seqScans": "Seq Scan:business_config_versions",
+        "rows": 1
+      },
+      {
+        "sql": "select e.id,c.legal_name,e.status,e.effective_date::text,e.monthly_administration_charge_cents,e.monthly_servicing_cost_cents,e.legal_review_status,co",
+        "paramCount": 1,
+        "medianMs": 27,
+        "hits": 16,
+        "seqScans": "none",
+        "rows": 1
+      },
+      {
+        "sql": "select c.legal_name,ev.event_type,ev.event_subtype,ev.period_year,ev.period_quarter,ev.due_date::text,ev.status,ev.government_pass_through_cents,ev.ad",
+        "paramCount": 1,
+        "medianMs": 37.3,
+        "hits": 20,
+        "seqScans": "none",
+        "rows": 3
+      },
+      {
+        "sql": "select e.id,c.legal_name,e.coverage_type,e.status,e.actual_monthly_premium_cents,e.contractor_monthly_charge_cents,e.gross_monthly_contribution_cents,",
+        "paramCount": 1,
+        "medianMs": 19,
+        "hits": 14,
+        "seqScans": "none",
+        "rows": 2
+      },
+      {
+        "sql": "select le.legal_name,ej.jurisdiction_type,ej.jurisdiction_code,ej.effective_from::text,ej.effective_to::text,ej.status,ej.notes from entity_jurisdicti",
+        "paramCount": 1,
+        "medianMs": 20.5,
+        "hits": 22,
+        "seqScans": "none",
+        "rows": 5
+      },
+      {
+        "sql": "select le.legal_name,l.location_type,l.state_code,l.city,l.effective_from::text,l.effective_to::text,l.status,l.notes from company_location_records l ",
+        "paramCount": 1,
+        "medianMs": 17.1,
+        "hits": 14,
+        "seqScans": "none",
+        "rows": 2
+      },
+      {
+        "sql": "select id,category,jurisdiction,title,status,required_evidence,blocks_activation from business_relocation_tasks where organization_id=$1 order by juri",
+        "paramCount": 1,
+        "medianMs": 11.5,
+        "hits": 26,
+        "seqScans": "none",
+        "rows": 12
+      },
+      {
+        "sql": "select g.id,g.control_type,g.title,g.applicable_requirement,g.implementation_status,g.verification_status,g.verification_date::text,g.review_deadline:",
+        "paramCount": 0,
+        "medianMs": 41.4,
+        "hits": 46,
+        "seqScans": "Seq Scan:governance_controls",
+        "rows": 22
+      },
+      {
+        "sql": "select id,category,title,likelihood,impact,status,mitigation_summary,residual_risk,review_deadline::text from risk_register order by impact desc,categ",
+        "paramCount": 0,
+        "medianMs": 2.3,
+        "hits": 11,
+        "seqScans": "Seq Scan:risk_register",
+        "rows": 5
+      },
+      {
+        "sql": "select id,title,deficiency_description,corrective_plan,due_date::text,status,effectiveness_notes,row_version from corrective_actions order by created_",
+        "paramCount": 0,
+        "medianMs": 1.5,
+        "hits": 3,
+        "seqScans": "Seq Scan:corrective_actions",
+        "rows": 1
+      },
+      {
+        "sql": "select jurisdiction,topic,source_title,status,impact_assessment,review_deadline::text from regulatory_change_register order by created_at desc limit 3",
+        "paramCount": 0,
+        "medianMs": 12.9,
+        "hits": 3,
+        "seqScans": "Seq Scan:regulatory_change_register",
+        "rows": 1
+      },
+      {
+        "sql": "select id,person_name,relationship_type,related_party,status,mitigation_controls,review_deadline::text,common_ownership,common_management,common_contr",
+        "paramCount": 0,
+        "medianMs": 12.4,
+        "hits": 3,
+        "seqScans": "Seq Scan:conflict_of_interest_register",
+        "rows": 1
+      },
+      {
+        "sql": "select id,code,name,workflow_domain,trigger_type,default_deadline_hours,requires_evidence from workflow_definitions where active=true order by workflo",
+        "paramCount": 0,
+        "medianMs": 17.7,
+        "hits": 46,
+        "seqScans": "Seq Scan:workflow_definitions",
+        "rows": 22
+      },
+      {
+        "sql": "select wi.id,wd.name,wi.status,wi.trigger_description,wi.deadline_at::text,wi.escalation_level,wi.row_version,coalesce(c.legal_name,'organization-leve",
+        "paramCount": 0,
+        "medianMs": 128.2,
+        "hits": 88,
+        "seqScans": "Seq Scan:workflow_instances,Seq Scan:contractors,Seq Scan:workflow_events",
+        "rows": 1
+      },
+      {
+        "sql": "select id,legal_name from contractors order by legal_name limit 100",
+        "paramCount": 0,
+        "medianMs": 119,
+        "hits": 78,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 38
+      },
+      {
+        "sql": "select id,severity,title,body,action_url,read_at::text,created_at::text from notifications where recipient_user_id=$1 order by created_at desc limit 3",
+        "paramCount": 1,
+        "medianMs": 0.2,
+        "hits": 1,
+        "seqScans": "Seq Scan:notifications",
+        "rows": 0
+      }
+    ]
+  },
+  "app/(authenticated)/operating-kpis/page.tsx": {
+    "queryCount": 7,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select id,metric_key,name,category,target_text,methodology,alert_operator,alert_threshold::text from kpi_metric_definitions order by category,metric_k",
+        "paramCount": 0,
+        "medianMs": 17.6,
+        "hits": 31,
+        "seqScans": "Seq Scan:kpi_metric_definitions",
+        "rows": 15
+      },
+      {
+        "sql": "select s.id,d.metric_key,d.name,s.period_start::text,s.period_end::text,s.value_numeric::text,s.value_text,s.data_quality_status,s.source_summary,s.co",
+        "paramCount": 3,
+        "error": "invalid input syntax for type date: \"80b51c08-1993-4d7c-87ff-dd8698b8eea4\""
+      },
+      {
+        "sql": "select * from (select d.name,s.period_end::text,s.value_numeric::text from kpi_snapshots s join kpi_metric_definitions d on d.id=s.metric_definition_i",
+        "paramCount": 0,
+        "medianMs": 22.5,
+        "hits": 26,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select a.id,a.severity,a.title,a.message,a.status,a.created_at::text,a.row_version,d.name from kpi_alert_events a join kpi_snapshots s on s.id=a.kpi_s",
+        "paramCount": 0,
+        "medianMs": 0.3,
+        "hits": 0,
+        "seqScans": "Seq Scan:kpi_snapshots",
+        "rows": 0
+      },
+      {
+        "sql": "select c.legal_name,s.period_start::text,s.period_end::text,s.net_settlement_cents,s.status from settlement_statements s join contractors c on c.id=s.",
+        "paramCount": 0,
+        "medianMs": 331,
+        "hits": 1036,
+        "seqScans": "Seq Scan:settlement_statements",
+        "rows": 12
+      },
+      {
+        "sql": "select c.legal_name,d.subject,d.status,d.created_at::text,d.resolved_at::text,d.non_retaliation_status from contractor_disputes d join contractors c o",
+        "paramCount": 0,
+        "medianMs": 112.7,
+        "hits": 116,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 0
+      },
+      {
+        "sql": "select c.legal_name,a.refund_status,a.termination_date::text,a.internal_refund_due_date::text,a.legal_refund_due_date::text from escrow_accounts a joi",
+        "paramCount": 0,
+        "medianMs": 68.5,
+        "hits": 120,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 0
+      }
+    ]
+  },
+  "app/(authenticated)/ownership-progress/page.tsx": {
+    "queryCount": 9,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select ci.id,c.legal_name,ci.status,ci.transaction_type from contract_instances ci join contractors c on c.id=ci.contractor_id and c.organization_id=c",
+        "paramCount": 0,
+        "medianMs": 67,
+        "hits": 156,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 1
+      },
+      {
+        "sql": "select id,unit_type,unit_number,model_year,condition_status from equipment_units order by unit_number",
+        "paramCount": 0,
+        "medianMs": 51.5,
+        "hits": 143,
+        "seqScans": "Seq Scan:equipment_units,Seq Scan:equipment_assignments",
+        "rows": 70
+      },
+      {
+        "sql": "select ps.*,c.legal_name,eu.unit_number,eu.unit_type,ci.status contract_status from purchase_schedules ps join contract_instances ci on ci.id=ps.contr",
+        "paramCount": 0,
+        "medianMs": 90.1,
+        "hits": 164,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 1
+      },
+      {
+        "sql": "select * from purchase_payment_events order by payment_date desc,created_at desc limit 100",
+        "paramCount": 0,
+        "medianMs": 7.5,
+        "hits": 4,
+        "seqScans": "Seq Scan:purchase_payment_events",
+        "rows": 1
+      },
+      {
+        "sql": "select purchase_schedule_id,coalesce(sum(amount_cents),0)::text amount_cents,coalesce(sum(principal_cents),0)::text principal_cents,coalesce(sum(inter",
+        "paramCount": 0,
+        "medianMs": 9.6,
+        "hits": 4,
+        "seqScans": "Seq Scan:purchase_payment_events",
+        "rows": 1
+      },
+      {
+        "sql": "select * from purchase_schedule_installments order by purchase_schedule_id,installment_number limit 100",
+        "paramCount": 0,
+        "medianMs": 53.9,
+        "hits": 158,
+        "seqScans": "Seq Scan:purchase_schedule_installments,Seq Scan:contract_instances",
+        "rows": 78
+      },
+      {
+        "sql": "select purchase_schedule_id,coalesce(sum(scheduled_amount_cents) filter(where status='void'),0)::text voided_installment_cents from purchase_schedule_",
+        "paramCount": 0,
+        "medianMs": 80.3,
+        "hits": 158,
+        "seqScans": "Seq Scan:purchase_schedule_installments,Seq Scan:contract_instances",
+        "rows": 1
+      },
+      {
+        "sql": "select a.id,eu.unit_number,a.acquisition_date::text,a.total_landed_cost_cents,a.status from equipment_acquisition_records a left join equipment_units ",
+        "paramCount": 0,
+        "medianMs": 0.7,
+        "hits": 0,
+        "seqScans": "Seq Scan:equipment_acquisition_records",
+        "rows": 0
+      },
+      {
+        "sql": "select t.*,c.legal_name,eu.unit_number from title_transfer_events t join purchase_schedules ps on ps.id=t.purchase_schedule_id and ps.organization_id=",
+        "paramCount": 0,
+        "medianMs": 42.2,
+        "hits": 272,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 0
+      }
+    ]
+  },
+  "app/(authenticated)/ancillary-revenue/page.tsx": {
+    "queryCount": 18,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select c.*,le.legal_name responsible_entity,p.id price_version_id,p.version,p.effective_from::text,p.effective_to::text,p.status price_status,p.actual",
+        "paramCount": 0,
+        "medianMs": 51.1,
+        "hits": 174,
+        "seqScans": "Seq Scan:ancillary_service_catalog",
+        "rows": 19
+      },
+      {
+        "sql": "select p.id,p.version,p.status,p.effective_from::text,p.contractor_price_cents::text,p.actual_cost_cents::text,p.billing_frequency,c.name from ancilla",
+        "paramCount": 0,
+        "medianMs": 44.4,
+        "hits": 174,
+        "seqScans": "Seq Scan:ancillary_service_catalog",
+        "rows": 19
+      },
+      {
+        "sql": "select e.id,e.status,e.affirmative_election,e.elected_at::text,e.effective_start::text,e.cancellation_refund_cents::text,c.legal_name contractor_name,",
+        "paramCount": 0,
+        "medianMs": 10.9,
+        "hits": 41,
+        "seqScans": "Seq Scan:ancillary_service_catalog",
+        "rows": 0
+      },
+      {
+        "sql": "select ce.*,c.legal_name contractor_name,s.name service_name,le.legal_name responsible_entity from ancillary_service_charge_events ce join contractors",
+        "paramCount": 0,
+        "medianMs": 0.4,
+        "hits": 1,
+        "seqScans": "Seq Scan:ancillary_service_charge_events",
+        "rows": 0
+      },
+      {
+        "sql": "select coalesce(sum(contractor_charge_cents),0)::text billable,coalesce(sum(government_fee_cents+premium_reimbursement_cents+tax_collected_cents),0)::",
+        "paramCount": 0,
+        "medianMs": 0.2,
+        "hits": 1,
+        "seqScans": "Seq Scan:ancillary_service_charge_events",
+        "rows": 1
+      },
+      {
+        "sql": "select s.name,s.category,coalesce(sum(ce.commercial_revenue_cents+ce.commission_revenue_cents+ce.referral_revenue_cents),0)::text revenue,coalesce(sum",
+        "paramCount": 0,
+        "medianMs": 18.2,
+        "hits": 41,
+        "seqScans": "Seq Scan:ancillary_service_catalog",
+        "rows": 19
+      },
+      {
+        "sql": "select le.legal_name,coalesce(sum(ce.commercial_revenue_cents+ce.commission_revenue_cents+ce.referral_revenue_cents),0)::text revenue,coalesce(sum(ce.",
+        "paramCount": 0,
+        "medianMs": 7.8,
+        "hits": 8,
+        "seqScans": "Seq Scan:legal_entities,Seq Scan:ancillary_service_charge_events",
+        "rows": 3
+      },
+      {
+        "sql": "select f.*,coalesce(c.legal_name,'organization-level') contractor_name,s.name service_name,le.legal_name responsible_entity from tax_compliance_filing",
+        "paramCount": 0,
+        "medianMs": 0.4,
+        "hits": 0,
+        "seqScans": "Seq Scan:tax_compliance_filings,Seq Scan:ancillary_service_catalog",
+        "rows": 0
+      },
+      {
+        "sql": "select r.*,le.legal_name owner_entity,(select count(*)::text from rental_equipment_assignments a where a.rental_equipment_item_id=r.id and a.organizat",
+        "paramCount": 0,
+        "medianMs": 22.6,
+        "hits": 29,
+        "seqScans": "Seq Scan:rental_equipment_items",
+        "rows": 8
+      },
+      {
+        "sql": "select a.*,r.inventory_tag,r.item_type,c.legal_name contractor_name from rental_equipment_assignments a join rental_equipment_items r on r.id=a.rental",
+        "paramCount": 0,
+        "medianMs": 118.7,
+        "hits": 400,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 0
+      },
+      {
+        "sql": "select i.*,c.legal_name contractor_name,s.name service_name,e.status election_status from ancillary_insurance_coverage_details i join contractors c on",
+        "paramCount": 0,
+        "medianMs": 17.5,
+        "hits": 60,
+        "seqScans": "Seq Scan:ancillary_service_catalog",
+        "rows": 0
+      },
+      {
+        "sql": "select m.*,c.legal_name contractor_name,le.legal_name provider_entity,eu.unit_number from maintenance_service_orders m join contractors c on c.id=m.co",
+        "paramCount": 0,
+        "medianMs": 69,
+        "hits": 314,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 0
+      },
+      {
+        "sql": "select id,legal_name from contractors order by legal_name limit 100",
+        "paramCount": 0,
+        "medianMs": 43.7,
+        "hits": 78,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 38
+      },
+      {
+        "sql": "select er.id,er.purpose,er.created_at::text,c.legal_name contractor_name,(select ae.event_type from approval_events ae where ae.organization_id=er.org",
+        "paramCount": 0,
+        "medianMs": 0.4,
+        "hits": 0,
+        "seqScans": "Seq Scan:evidence_references,Seq Scan:approval_events,Seq Scan:approval_events",
+        "rows": 0
+      },
+      {
+        "sql": "select er.id,er.evidence_type,er.purpose,er.created_at::text,c.legal_name contractor_name from evidence_references er left join contractors c on c.org",
+        "paramCount": 0,
+        "medianMs": 0.3,
+        "hits": 0,
+        "seqScans": "Seq Scan:evidence_references,Seq Scan:approval_events",
+        "rows": 0
+      },
+      {
+        "sql": "select er.id,er.external_reference,er.created_at::text,er.related_evidence_reference_id,c.legal_name contractor_name from evidence_references er left ",
+        "paramCount": 0,
+        "medianMs": 0.2,
+        "hits": 0,
+        "seqScans": "Seq Scan:evidence_references",
+        "rows": 0
+      },
+      {
+        "sql": "select id,legal_name from legal_entities order by legal_name",
+        "paramCount": 0,
+        "medianMs": 1.8,
+        "hits": 7,
+        "seqScans": "Seq Scan:legal_entities",
+        "rows": 3
+      },
+      {
+        "sql": "select id,unit_number from equipment_units order by unit_number limit 100",
+        "paramCount": 0,
+        "medianMs": 21.6,
+        "hits": 143,
+        "seqScans": "Seq Scan:equipment_units,Seq Scan:equipment_assignments",
+        "rows": 70
+      }
+    ]
+  },
+  "app/(authenticated)/equipment-financing/page.tsx": {
+    "queryCount": 7,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select id,unit_number,unit_type,model_year from equipment_units where unit_type='tractor' order by unit_number limit 100",
+        "paramCount": 0,
+        "medianMs": 14.4,
+        "hits": 73,
+        "seqScans": "Seq Scan:equipment_units,Seq Scan:equipment_assignments",
+        "rows": 35
+      },
+      {
+        "sql": "select a.*,eu.unit_number,v.valuation_date::text,v.comparable_equipment_description,v.mileage valuation_mileage,v.condition_summary,v.specifications_s",
+        "paramCount": 0,
+        "medianMs": 4.9,
+        "hits": 0,
+        "seqScans": "Seq Scan:equipment_acquisition_records",
+        "rows": 0
+      },
+      {
+        "sql": "select ps.id,ps.status,ps.in_house_financing,ps.agreed_equipment_value_cents,ps.initial_payment_cents,ps.weekly_payment_cents,ps.term_weeks,ps.deferre",
+        "paramCount": 0,
+        "medianMs": 68.9,
+        "hits": 164,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 1
+      },
+      {
+        "sql": "select purchase_schedule_id,coalesce(sum(amount_cents),0)::text amount,coalesce(sum(principal_cents),0)::text principal,coalesce(sum(interest_cents+fe",
+        "paramCount": 0,
+        "medianMs": 2.4,
+        "hits": 4,
+        "seqScans": "Seq Scan:purchase_payment_events",
+        "rows": 1
+      },
+      {
+        "sql": "select d.*,c.legal_name,eu.unit_number from equipment_financing_delinquency_events d join purchase_schedules ps on ps.id=d.purchase_schedule_id and ps",
+        "paramCount": 0,
+        "medianMs": 26.3,
+        "hits": 80,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 0
+      },
+      {
+        "sql": "select e.*,c.legal_name,eu.unit_number from equipment_credit_loss_assessments e left join purchase_schedules ps on ps.id=e.purchase_schedule_id and ps",
+        "paramCount": 0,
+        "medianMs": 0.8,
+        "hits": 0,
+        "seqScans": "Seq Scan:equipment_credit_loss_assessments",
+        "rows": 0
+      },
+      {
+        "sql": "select r.*,c.legal_name,eu.unit_number from equipment_repossession_recovery_events r join purchase_schedules ps on ps.id=r.purchase_schedule_id and ps",
+        "paramCount": 0,
+        "medianMs": 82,
+        "hits": 79,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 0
+      }
+    ]
+  },
+  "app/(authenticated)/equipment/page.tsx": {
+    "queryCount": 4,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select eu.id,eu.unit_type,eu.unit_number,eu.vin,eu.model_year,eu.make,eu.model,eu.status,eu.synthetic,eu.acquisition_date::text,eu.acquisition_cost_ce",
+        "paramCount": 0,
+        "medianMs": 44.4,
+        "hits": 152,
+        "seqScans": "Seq Scan:equipment_assignments",
+        "rows": 50
+      },
+      {
+        "sql": "select id,legal_name from contractors order by legal_name",
+        "paramCount": 0,
+        "medianMs": 77,
+        "hits": 78,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 38
+      },
+      {
+        "sql": "select ea.id,eu.unit_number,c.legal_name,ea.status,ea.assigned_at::text,ea.ended_at::text,ea.assignment_reason from equipment_assignments ea join equi",
+        "paramCount": 0,
+        "medianMs": 8003.8,
+        "hits": 16762,
+        "seqScans": "Seq Scan:equipment_assignments",
+        "rows": 8070
+      },
+      {
+        "sql": "select h.id,eu.unit_number,c.legal_name,h.event_type,h.occurred_at::text,h.mileage,h.cost_cents,h.valuation_cents,h.condition_status,h.notes from equi",
+        "paramCount": 0,
+        "medianMs": 6626.3,
+        "hits": 40839,
+        "seqScans": "Seq Scan:equipment_history_events,Seq Scan:equipment_assignments,Seq Scan:equipment_units,Seq Scan:equipment_assignments,Seq Scan:contractors",
+        "rows": 100
+      }
+    ]
+  },
+  "app/(authenticated)/lease-agreements/page.tsx": {
+    "queryCount": 5,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select po.code,po.label,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,po.ordinary_trailer_tires_included,po.tra",
+        "paramCount": 1,
+        "medianMs": 17.9,
+        "hits": 14,
+        "seqScans": "none",
+        "rows": 4
+      },
+      {
+        "sql": "select id,legal_name,status from contractors where synthetic=true order by legal_name",
+        "paramCount": 0,
+        "medianMs": 96.4,
+        "hits": 78,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 38
+      },
+      {
+        "sql": "select ci.id,ci.status,ci.transaction_type,ci.contract_package_version,c.legal_name,ci.executable,ci.synthetic,ci.input_hash,ci.rendered_hash,ci.creat",
+        "paramCount": 1,
+        "medianMs": 18.6,
+        "hits": 9,
+        "seqScans": "none",
+        "rows": 1
+      },
+      {
+        "sql": "select cpa.id,cpa.package_name,cpa.status,cpa.manifest_sha256,cpa.created_at,c.legal_name,d.original_filename,d.id document_object_id\r\n         from c",
+        "paramCount": 1,
+        "medianMs": 0.2,
+        "hits": 1,
+        "seqScans": "Seq Scan:document_objects",
+        "rows": 0
+      },
+      {
+        "sql": "select count(*)::text count from management_decisions where organization_id=$1 and execution_blocking=true and status not in ('resolved','not_applicab",
+        "paramCount": 1,
+        "medianMs": 149.1,
+        "hits": 418,
+        "seqScans": "Seq Scan:management_decisions",
+        "rows": 1
+      }
+    ]
+  },
+  "app/(authenticated)/administration/page.tsx": {
+    "queryCount": 0,
+    "interpolatedSkipped": 0,
+    "queries": []
+  },
+  "app/(authenticated)/integrations/page.tsx": {
+    "queryCount": 4,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select provider,environment,status,capabilities,adapter_type,direction,supported_entity_types,configuration,credentials_reference,production_writeback",
+        "paramCount": 0,
+        "medianMs": 11.4,
+        "hits": 31,
+        "seqScans": "Seq Scan:integration_connections",
+        "rows": 15
+      },
+      {
+        "sql": "select id,batch_reference,status,row_count,control_totals,validation_errors,file_sha256,created_at,approved_at from integration_import_batches order b",
+        "paramCount": 0,
+        "medianMs": 0.1,
+        "hits": 0,
+        "seqScans": "Seq Scan:integration_import_batches",
+        "rows": 0
+      },
+      {
+        "sql": "select r.entity_type,r.external_record_id,r.revision_identifier,r.validation_status,r.validation_errors,b.batch_reference from integration_import_rows",
+        "paramCount": 0,
+        "medianMs": 0.2,
+        "hits": 0,
+        "seqScans": "Seq Scan:integration_import_rows",
+        "rows": 0
+      },
+      {
+        "sql": "select entity_type,external_record_id,revision_identifier,mapping_status,internal_contractor_id,internal_equipment_unit_id,internal_equipment_assignme",
+        "paramCount": 0,
+        "medianMs": 0.1,
+        "hits": 0,
+        "seqScans": "Seq Scan:integration_entity_mappings",
+        "rows": 0
+      }
+    ]
+  },
+  "app/(authenticated)/reports/page.tsx": {
+    "queryCount": 10,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select created_at event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,request_id\r\n   ",
+        "paramCount": 5,
+        "error": "invalid input syntax for type date: \"80b51c08-1993-4d7c-87ff-dd8698b8eea4\""
+      },
+      {
+        "sql": "select count(*)::text events,coalesce(sum(government_pass_through_cents),0)::text government,coalesce(sum(administration_revenue_cents),0)::text admin",
+        "paramCount": 1,
+        "medianMs": 2.6,
+        "hits": 8,
+        "seqScans": "none",
+        "rows": 1
+      },
+      {
+        "sql": "select count(*)::text enrollments,coalesce(sum(actual_monthly_premium_cents),0)::text premiums,coalesce(sum(contractor_monthly_charge_cents),0)::text ",
+        "paramCount": 1,
+        "medianMs": 7.2,
+        "hits": 6,
+        "seqScans": "none",
+        "rows": 1
+      },
+      {
+        "sql": "select count(*)::text total,count(*) filter(where status='completed')::text completed,count(*) filter(where blocks_activation and status not in ('comp",
+        "paramCount": 1,
+        "medianMs": 9.9,
+        "hits": 26,
+        "seqScans": "none",
+        "rows": 1
+      },
+      {
+        "sql": "select status,count(*)::text statements,coalesce(sum(gross_linehaul_cents),0)::text linehaul,coalesce(sum(contractor_compensation_cents),0)::text comp",
+        "paramCount": 3,
+        "error": "invalid input syntax for type date: \"80b51c08-1993-4d7c-87ff-dd8698b8eea4\""
+      },
+      {
+        "sql": "select ea.account_type,count(distinct ea.id)::text accounts,coalesce(sum(et.principal_effect_cents),0)::text principal,coalesce(sum(et.interest_effect",
+        "paramCount": 3,
+        "error": "invalid input syntax for type date: \"80b51c08-1993-4d7c-87ff-dd8698b8eea4\""
+      },
+      {
+        "sql": "with payment_totals as (\r\n         select organization_id,purchase_schedule_id,sum(principal_cents) principal_cents\r\n         from purchase_payment_ev",
+        "paramCount": 3,
+        "error": "invalid input syntax for type date: \"80b51c08-1993-4d7c-87ff-dd8698b8eea4\""
+      },
+      {
+        "sql": "select validation_status,count(*)::text rows,count(distinct batch_id)::text batches from integration_import_rows where organization_id=$1 group by val",
+        "paramCount": 1,
+        "medianMs": 0.2,
+        "hits": 2,
+        "seqScans": "none",
+        "rows": 0
+      },
+      {
+        "sql": "select classification,count(*)::text documents,count(*) filter(where immutable_executed)::text immutable,count(*) filter(where legal_hold)::text legal",
+        "paramCount": 1,
+        "medianMs": 1.8,
+        "hits": 3,
+        "seqScans": "Seq Scan:document_objects",
+        "rows": 1
+      },
+      {
+        "sql": "select data_quality_status,count(*)::text snapshots from kpi_snapshots where organization_id=$1 group by data_quality_status order by data_quality_sta",
+        "paramCount": 1,
+        "medianMs": 0.1,
+        "hits": 2,
+        "seqScans": "none",
+        "rows": 0
+      }
+    ]
+  },
+  "app/(authenticated)/profitability/page.tsx": {
+    "queryCount": 0,
+    "interpolatedSkipped": 0,
+    "queries": []
+  },
+  "app/(authenticated)/legal-documents/page.tsx": {
+    "queryCount": 6,
+    "interpolatedSkipped": 0,
+    "queries": [
+      {
+        "sql": "select t.id,t.document_identifier,t.slug,t.title,t.category,t.document_classification,t.status,v.id version_id,v.version,v.html_sha256,v.docx_sha256,v",
+        "paramCount": 1,
+        "medianMs": 442.1,
+        "hits": 3005,
+        "seqScans": "Seq Scan:management_decisions,Seq Scan:management_decisions",
+        "rows": 49
+      },
+      {
+        "sql": "select distinct category from legal_document_templates where organization_id=$1 order by category",
+        "paramCount": 1,
+        "medianMs": 45.7,
+        "hits": 107,
+        "seqScans": "Seq Scan:legal_document_templates",
+        "rows": 22
+      },
+      {
+        "sql": "select id,original_filename,classification,content_type,size_bytes,sha256,immutable_executed,legal_hold,malware_scan_status,quarantined_at,scan_eviden",
+        "paramCount": 0,
+        "medianMs": 11.8,
+        "hits": 3,
+        "seqScans": "Seq Scan:document_objects",
+        "rows": 1
+      },
+      {
+        "sql": "select id,legal_name from contractors order by legal_name limit 100",
+        "paramCount": 0,
+        "medianMs": 56.1,
+        "hits": 78,
+        "seqScans": "Seq Scan:contractors",
+        "rows": 38
+      },
+      {
+        "sql": "select status,count(*)::text count from management_decisions where organization_id=$1 group by status order by status",
+        "paramCount": 1,
+        "medianMs": 111.9,
+        "hits": 420,
+        "seqScans": "Seq Scan:management_decisions",
+        "rows": 3
+      },
+      {
+        "sql": "select (select count(*)::text from legal_document_templates where organization_id=$1) templates,(select count(*)::text from legal_document_versions wh",
+        "paramCount": 1,
+        "medianMs": 214.9,
+        "hits": 835,
+        "seqScans": "Seq Scan:legal_document_templates,Seq Scan:legal_document_dependencies,Seq Scan:management_decisions",
+        "rows": 1
+      }
+    ]
+  },
+  "app/(authenticated)/legal-workflows/page.tsx": {
+    "queryCount": 0,
+    "interpolatedSkipped": 0,
+    "queries": []
+  }
+}

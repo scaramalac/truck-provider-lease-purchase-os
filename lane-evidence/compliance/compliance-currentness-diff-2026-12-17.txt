@@ -1,0 +1,33 @@
+# Compliance currentness mechanical diff evidence
+generated_utc: 2026-12-17T04:30Z
+reviewed_head: 29b0792397e0fca6358b0bea9079cf65dec1d89a
+
+## command 1: contract-generation scope diff
+git diff --name-status 6d23280f225b8438ed6e386be75b93fcd85ecf16..29b0792397e0fca6358b0bea9079cf65dec1d89a -- lib/contracts lib/actions/legal-workflow.ts 'app/(authenticated)/lease-agreements' legal-package lib/legal-workflow lib/finance/equipment-group.ts lib/actions/lifecycle.ts
+# end command 1 output; no path lines means no controlled contract-generation scope changes
+
+## command 2: controlled legal-package scope diff
+git diff --name-status dff7e6a8d86a0cbadf34e51e8a36033f222a3533..29b0792397e0fca6358b0bea9079cf65dec1d89a -- legal-package scripts/generate-legal-package-documents.ts scripts/validate-legal-package.ts lib/legal-package.ts tests/unit/legal-parity.test.ts
+# end command 2 output; no path lines means no controlled legal/generation scope changes
+
+## command 3: post-review golden fixture helper delta
+git diff c4bf761792939a3655d0541bbd47bd14b7825387..29b0792397e0fca6358b0bea9079cf65dec1d89a -- tests/helpers/v5-golden-fixtures.ts
+diff --git a/tests/helpers/v5-golden-fixtures.ts b/tests/helpers/v5-golden-fixtures.ts
+index fbe9430e..aaa112c2 100644
+--- a/tests/helpers/v5-golden-fixtures.ts
++++ b/tests/helpers/v5-golden-fixtures.ts
+@@ -20,14 +20,12 @@ export const V5_REFERENCE_CASE_IDS = [
+ ] as const;
+ 
+ export const V5_REFERENCE_FIXTURE_REPO_CANDIDATES = [
+-  'lane-evidence/qa-engineer/v5/08_Reference_Test_Fixtures.json',
+   'tests/fixtures/v5/08_Reference_Test_Fixtures.json',
+   'tests/fixtures/08_Reference_Test_Fixtures.json'
+ ] as const;
+ 
+ export const V4_GOLDEN_SPEC_ENV = 'V4_GOLDEN_FIXTURE_SPEC_PATH';
+ export const V4_GOLDEN_SPEC_REPO_CANDIDATES = [
+-  'lane-evidence/qa-engineer/v5/07_Golden_Fixtures.md',
+   'tests/fixtures/v5/07_Golden_Fixtures.md',
+   'tests/fixtures/07_Golden_Fixtures.md'
+ ] as const;

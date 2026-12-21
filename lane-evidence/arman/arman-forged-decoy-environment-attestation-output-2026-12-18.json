@@ -1,0 +1,45 @@
+{
+ "artifactType": "environment-attestation",
+ "schemaVersion": 1,
+ "syntheticDevelopmentEvidenceOnly": true,
+ "productionAuthorization": false,
+ "generatedAt": "2026-12-18T11:08:18.898Z",
+ "commitSha": "44658329b019cfb9b0ccd2137c7e2bd2a9dbd0b0",
+ "baseUrl": "http://127.0.0.1:3110",
+ "nodeVersion": "v24.15.0",
+ "platform": "win32/x64",
+ "buildId": "forged-decoy-build",
+ "serverStartedAt": "2026-12-18T11:08:17.930Z",
+ "readinessStatus": 200,
+ "controlledCredentialsPresent": {
+  "DATABASE_URL_SYSTEM": false,
+  "MIGRATION_DATABASE_URL": false
+ },
+ "negativeStartupProbesPassed": true,
+ "fieldProvenance": {
+  "commitSha": "git rev-parse HEAD in emitting checkout via explicit --git executable, equality with --pin enforced",
+  "buildId": "transcribed from launcher attestation (recorded at server spawn from .next/BUILD_ID)",
+  "serverStartedAt": "transcribed from launcher attestation server.spawnedAt — machine-recorded at spawn by the server parent",
+  "readinessStatus": "live GET http://127.0.0.1:3110/login at emission time",
+  "controlledCredentialsPresent": "transcribed from launcher spawn-env construction evidence — the binding server's own environment, built key-by-key by its parent process",
+  "negativeStartupProbesPassed": "transcribed from launcher same-run execution of pin-tree probe scripts/check-request-server-env.ts",
+  "baseUrl": "transcribed from launcher attestation — never operator-supplied; corroborated by live pid/port/process-identity verification"
+ },
+ "serverIdentityCorroboration": {
+  "pid": 1064,
+  "port": 3110,
+  "liveCommandLineBindsPort": true,
+  "verifiedAt": "2026-12-18T11:08:18.899Z"
+ },
+ "sourceEvidence": {
+  "launcherAttestationPath": "arman-forged-launcher-attestation-decoy-2026-12-18.json",
+  "launcherAttestationSha256": "f8013c9ab7efd4ed194a66a378d8122a9f2259c190a3834bda79184fdef9b719",
+  "launcherAttestationByteLength": 962
+ },
+ "toolProvenance": {
+  "git": {
+   "path": "C:/Program Files/Git/cmd/git.exe",
+   "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+  }
+ }
+}

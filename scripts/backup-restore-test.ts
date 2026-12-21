@@ -32,8 +32,7 @@ function pgEnv(url: URL, databaseName?: string) {
     PGPORT: url.port || '5432',
     PGUSER: decodeURIComponent(url.username),
     PGPASSWORD: decodeURIComponent(url.password),
-    PGDATABASE: databaseName ?? url.pathname.replace(/^\//, ''),
-    PGOPTIONS: '-c app.actor_type=system'
+    PGDATABASE: databaseName ?? url.pathname.replace(/^\//, '')
   };
 }
 
@@ -65,7 +64,6 @@ async function walkFiles(root: string, base = root): Promise<Record<string, stri
 async function connectSystemClient(url: URL) {
   const client = new Client({ connectionString: url.toString() });
   await client.connect();
-  await client.query(`select set_config('app.actor_type','system',false)`);
   return client;
 }
 
@@ -166,6 +164,35 @@ async function main() {
     const afterFiles = await walkFiles(restoredStorage);
     if (JSON.stringify(beforeFiles) !== JSON.stringify(afterFiles)) throw new Error('document storage hashes differ after archive restoration');
 
+    // Restore-verification ordering requirement: database schema and row
+    // fingerprints were verified before document extraction, and cross-referential
+    // coherence is verified last, because a document_objects row whose file is
+    // missing or corrupt is a broken evidence chain while a file verified without
+    // its database row is an inaccessible dangling object. Neither direction may
+    // be declared restored on the strength of the other alone.
+    const crossClient = await connectSystemClient(restoredUrl);
+    const documentRows = await crossClient.query<{ storage_key: string; sha256: string }>(`select storage_key,sha256 from document_objects order by storage_key`);
+    await crossClient.end();
+    const missingFiles: string[] = [];
+    const hashMismatches: string[] = [];
+    let verifiedObjectCount = 0;
+    for (const row of documentRows.rows) {
+      const restoredHash = afterFiles[row.storage_key];
+      if (!restoredHash) {
+        missingFiles.push(row.storage_key);
+        continue;
+      }
+      if (restoredHash !== row.sha256) {
+        hashMismatches.push(row.storage_key);
+        continue;
+      }
+      verifiedObjectCount += 1;
+    }
+    if (missingFiles.length) throw new Error(`restored document_objects rows reference files missing from restored storage: ${missingFiles.slice(0, 5).join(',')}`);
+    if (hashMismatches.length) throw new Error(`restored document file hashes differ from document_objects sha256: ${hashMismatches.slice(0, 5).join(',')}`);
+    const rowKeys = new Set(documentRows.rows.map((row) => row.storage_key));
+    const orphanedFiles = Object.keys(afterFiles).filter((key) => !rowKeys.has(key));
+
     const evidence = {
       verified_at: new Date().toISOString(),
       restoration_method: 'non-destructive temporary database plus temporary document extraction',
@@ -176,6 +203,13 @@ async function main() {
       document_archive_sha256: await sha256File(storageArchive),
       document_file_count: Object.keys(afterFiles).length,
       document_hashes: afterFiles,
+      document_cross_reference: {
+        verified_object_count: verifiedObjectCount,
+        database_row_count: documentRows.rows.length,
+        orphaned_file_count: orphanedFiles.length,
+        orphaned_files: orphanedFiles.slice(0, 50),
+        ordering: 'database schema/row fingerprints verified before document extraction; cross-referential coherence verified last; evidence written only after every verification passed'
+      },
       destructive_restore_guard: 'local non-production database only; live database was not dropped'
     };
     await fs.writeFile(evidencePath, `${JSON.stringify(evidence, null, 2)}\n`, { mode: 0o600 });

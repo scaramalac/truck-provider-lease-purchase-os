@@ -2,16 +2,28 @@ import '../load-env-helper';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
-import { firstOrganization, firstUser, suffix } from './helpers';
+import { firstContractor, firstOrganization, firstUser, suffix } from './helpers';
+import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 
 describe('contractor portal mutation and exposure boundary', () => {
   it('requires self-election mutation authority, RLS context, and active approved price/service selection', () => {
     const action = readFileSync('lib/actions/ancillary.ts', 'utf8');
     expect(action).toContain("requireContractorContext('ancillary.elect_self')");
     expect(action).toContain("actorType: 'contractor'");
-    expect(action).toContain("active=true and (required_legal_approval=false or legal_approval_status='approved')");
+    expect(action).toContain("s.active=true and (s.required_legal_approval=false or s.legal_approval_status='approved')");
     expect(action).toContain('contractor_ancillary_price_options');
     expect(action).toContain('effective_from<=current_date');
+    expect(action).toContain('consent_evidence_reference_id');
+    expect(action).toContain('terms_disclosure_hash');
+    expect(action).toContain('terms_disclosure_payload');
+    expect(action).toContain('terms_disclosure_canonical');
+    expect(action).toContain('election_request_key');
+    expect(action).toContain("evidenceType: 'contractor_consent'");
+    expect(action).toContain('terms-changed-reconfirm');
+    expect(action).toContain('recordAncillaryConsentEvidenceAction');
+    expect(action).toContain('subjectContentHash: service.termsHash');
+    expect(action).toContain('consent-document-contractor-lineage-required');
+    expect(action).toContain("sourceSystem: 'management_intake'");
   });
 
   it('fails closed for multi-contractor identity selection and minimizes unused portal queries', () => {
@@ -25,6 +37,13 @@ describe('contractor portal mutation and exposure boundary', () => {
     expect(portal).toContain('contractor_ancillary_charge_disclosures');
     expect(portal).toContain('contractor_rental_equipment_disclosures');
     expect(portal).toContain('contractor_maintenance_service_disclosures');
+    expect(portal).toContain('ancillaryTermsDisclosureHash');
+    expect(portal).toContain('I affirmatively elect these exact disclosed terms');
+    expect(portal).toContain('electionRequestKey');
+    expect(portal).toContain('termsDisclosureHash');
+    const management = readFileSync('app/(authenticated)/ancillary-revenue/page.tsx', 'utf8');
+    expect(management).toContain('recordAncillaryConsentEvidenceAction');
+    expect(management).toContain('Register consent evidence');
   });
 
 
@@ -56,14 +75,14 @@ describe('contractor portal mutation and exposure boundary', () => {
   it('proves contractor service election inserts are scoped to the authenticated contractor identity', async () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
+    const contractorAId = await firstContractor(organizationId);
     const tag = suffix();
     const fixture = await systemDb(async (db) => {
-      const contractorA = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Election Contractor A ${tag}`]);
       const contractorB = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Election Contractor B ${tag}`]);
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 order by created_at limit 1`, [organizationId]);
       const service = await db.query<{ id: string }>(
-        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,synthetic)
-         values($1,$2,$3,'equipment_rental','synthetic contractor boundary test',$4,false,'not_required',true,$5,now(),true) returning id`,
+        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,revenue_classification,synthetic)
+         values($1,$2,$3,'equipment_rental','synthetic contractor boundary test',$4,false,'not_required',true,$5,now(),'commercial_revenue',true) returning id`,
         [organizationId, `boundary-${tag}`, `Boundary Service ${tag}`, entity.rows[0]!.id, userId]
       );
       const version = await db.query<{ id: string }>(
@@ -90,14 +109,15 @@ describe('contractor portal mutation and exposure boundary', () => {
       const rentalAssignment = await db.query<{ id: string }>(
         `insert into rental_equipment_assignments(organization_id,rental_equipment_item_id,contractor_id,status,rental_start,weekly_charge_cents,synthetic)
          values($1,$2,$3,'active',current_date,1000,true) returning id`,
-        [organizationId, rentalItem.rows[0]!.id, contractorA.rows[0]!.id]
+        [organizationId, rentalItem.rows[0]!.id, contractorAId]
       );
       const maintenanceOrder = await db.query<{ id: string }>(
         `insert into maintenance_service_orders(organization_id,contractor_id,service_category,service_provider_entity_id,description,invoice_number,status,selling_price_cents,synthetic)
          values($1,$2,'preventive_maintenance',$3,'Boundary maintenance',$4,'completed',5000,true) returning id`,
-        [organizationId, contractorA.rows[0]!.id, entity.rows[0]!.id, `MO-${tag}`]
+        [organizationId, contractorAId, entity.rows[0]!.id, `MO-${tag}`]
       );
-      return { contractorA: contractorA.rows[0]!.id, contractorB: contractorB.rows[0]!.id, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, draftVersionId: draftVersion.rows[0]!.id, futureVersionId: futureVersion.rows[0]!.id, rentalAssignmentId: rentalAssignment.rows[0]!.id, maintenanceOrderId: maintenanceOrder.rows[0]!.id };
+      const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId: contractorAId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: userId, tag: `boundary-${tag}` });
+      return { contractorA: contractorAId, contractorB: contractorB.rows[0]!.id, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, draftVersionId: draftVersion.rows[0]!.id, futureVersionId: futureVersion.rows[0]!.id, rentalAssignmentId: rentalAssignment.rows[0]!.id, maintenanceOrderId: maintenanceOrder.rows[0]!.id, consentEvidenceReferenceId: consent.evidenceReferenceId, consentRequestKey: consent.requestKey, termsHash: consent.termsHash, termsPayload: consent.termsPayload, termsCanonical: consent.termsCanonical };
     });
     await withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, async (db) => {
       const visibleVersions = await db.query<{ id: string }>(`select price_version_id id from contractor_ancillary_price_options where organization_id=$1 and service_catalog_id=$2 order by version`, [organizationId, fixture.serviceId]);
@@ -106,16 +126,16 @@ describe('contractor portal mutation and exposure boundary', () => {
       const internalColumns = await db.query(`select actual_cost_cents from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2 limit 1`, [organizationId, fixture.serviceId]);
       expect(internalColumns.rows).toHaveLength(0);
       await db.query(
-        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,synthetic)
-         values($1,$2,$3,$4,'elected_pending_activation',true,true)`,
-        [organizationId, fixture.contractorA, fixture.serviceId, fixture.versionId]
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+         values($1,$2,$3,$4,'elected_pending_activation',true,$5,$6,$7::jsonb,$8,$9,true)`,
+        [organizationId, fixture.contractorA, fixture.serviceId, fixture.versionId, fixture.consentEvidenceReferenceId, fixture.termsHash, JSON.stringify(fixture.termsPayload), fixture.termsCanonical, fixture.consentRequestKey]
       );
     });
     await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, async (db) => db.query(
       `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,synthetic)
        values($1,$2,$3,$4,'elected_pending_activation',true,true)`,
       [organizationId, fixture.contractorB, fixture.serviceId, fixture.versionId]
-    ))).rejects.toThrow(/row-level security|violates row-level security/);
+    ))).rejects.toThrow(/row-level security|violates row-level security|consent evidence/);
     await expect(systemDb(async (db) => db.query(
       `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,contractor_price_cents,billing_frequency,version_hash,approved_by,approved_at)
        values($1,$2,4,current_date,'approved_for_modeling',14000,'weekly',$3,$4,now())`,
@@ -127,12 +147,18 @@ describe('contractor portal mutation and exposure boundary', () => {
       [organizationId, fixture.contractorA, fixture.serviceId]
     ));
     await systemDb(async (db) => {
-      for (const [suffixName, status] of [['pending', 'pending_authorization'], ['reversed', 'reversed']] as const) {
-        await db.query(
-          `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,synthetic)
-           values($1,$2,$3,$4,$5,$6,current_date,10000,$7,true)`,
-          [organizationId, election.rows[0]!.id, fixture.contractorA, fixture.serviceId, fixture.entityId, `INV-${tag}-${suffixName}`, status]
+      await db.query(`update contractor_service_elections set status='active',eligibility_status='verified',eligibility_verified_at=now() where organization_id=$1 and id=$2`, [organizationId, election.rows[0]!.id]);
+      for (const suffixName of ['pending', 'reversed'] as const) {
+        const charge = await db.query<{ id: string }>(
+          `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,contractual_basis,synthetic)
+           values($1,$2,$3,$4,$5,$6,current_date,10000,'pending_authorization','synthetic contractor portal boundary basis',true) returning id`,
+          [organizationId, election.rows[0]!.id, fixture.contractorA, fixture.serviceId, fixture.entityId, `INV-${tag}-${suffixName}`]
         );
+        if (suffixName === 'reversed') {
+          await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [organizationId, charge.rows[0]!.id]);
+          await db.query(`insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic) values($1,$2,'reversal',10000,$3,current_date,'recorded','synthetic publication reversal evidence',true)`, [organizationId, charge.rows[0]!.id, fixture.entityId]);
+          await db.query(`update ancillary_service_charge_events set status='reversed' where organization_id=$1 and id=$2`, [organizationId, charge.rows[0]!.id]);
+        }
       }
     });
     const publicationVisibility = await withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, async (db) =>
@@ -144,8 +170,8 @@ describe('contractor portal mutation and exposure boundary', () => {
     expect(publicationVisibility.rows).toEqual([{ status: 'reversed', contractor_publication_state: 'published' }]);
 
     const writeCharge = await systemDb(async (db) => db.query<{ id: string }>(
-      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,synthetic)
-       values($1,$2,$3,$4,$5,$6,current_date,10000,'reversed',true) returning id`,
+      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,contractual_basis,synthetic)
+       values($1,$2,$3,$4,$5,$6,current_date,10000,'pending_authorization','synthetic contractor write boundary basis',true) returning id`,
       [organizationId, election.rows[0]!.id, fixture.contractorA, fixture.serviceId, fixture.entityId, `INV-${tag}-write`]
     ));
     const contractorWrite = <T>(fn: (db: Parameters<Parameters<typeof withDbContext>[1]>[0]) => Promise<T>) => withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, fn);

@@ -1,6 +1,7 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 
 async function performanceFixture() {
@@ -49,8 +50,8 @@ describe('performance intelligence schema controls', () => {
       return snapshot.rows[0]!.id;
     });
     expect(snapshotId).toBeTruthy();
-    await expect(systemDb(async (db) => db.query(`update performance_score_snapshots set final_score=100 where id=$1`, [snapshotId]))).rejects.toThrow(/append-only|immutable/i);
-    await expect(systemDb(async (db) => db.query(`update performance_scorecard_policy_versions set category_weights='{}'::jsonb where id=$1`, [fixture.versionId]))).rejects.toThrow(/append-only|immutable/i);
+    await expect(systemDb(async (db) => db.query(`update performance_score_snapshots set final_score=100 where id=$1`, [snapshotId]))).rejects.toThrow(/append-only|immutable|permission denied for table performance_score_snapshots/i);
+    await expect(systemDb(async (db) => db.query(`update performance_scorecard_policy_versions set category_weights='{}'::jsonb where id=$1`, [fixture.versionId]))).rejects.toThrow(/append-only|immutable|permission denied for table performance_scorecard_policy_versions/i);
     await systemDb(async (db) => db.query(`update performance_scorecard_policy_versions set management_approved_by=$1,management_approved_at=now(),status='approved_for_synthetic_modeling' where id=$2`, [fixture.userId, fixture.versionId]));
   });
 
@@ -145,17 +146,17 @@ describe('performance intelligence schema controls', () => {
       `insert into performance_score_snapshots(organization_id,contractor_id,driver_id,subject_type,policy_version_id,period_type,period_start,period_end,coverage_percent,rating_status,calculation_hash,explanation,synthetic)
        values($1,$2,$3,'driver',$4,'calendar_month',date '2026-02-01',date '2026-02-28',100,'standard',$5,'{}'::jsonb,true)`,
       [fixture.organizationId, fixture.contractorId, fixture.driverId, fixture.versionId, hash64(`blocked-${suffix()}`)]
-    ))).rejects.toThrow(/row-level security/i);
+    ))).rejects.toThrow(/row-level security|permission denied/i);
     await expect(withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId }, async (db) => db.query(
       `insert into performance_canonical_events(organization_id,contractor_id,driver_id,canonical_key,event_type,event_category,occurred_at,severity,attribution_status,scoring_included,description,synthetic)
        values($1,$2,$3,$4,'speeding','safety',now(),'minor','pending_investigation',false,'contractor manipulation attempt',true)`,
       [fixture.organizationId, fixture.contractorId, fixture.driverId, `blocked-${suffix()}`]
-    ))).rejects.toThrow(/row-level security/i);
+    ))).rejects.toThrow(/row-level security|permission denied/i);
     await expect(withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId }, async (db) => db.query(
       `insert into performance_metric_observations(organization_id,contractor_id,driver_id,subject_type,metric_code,period_type,period_start,period_end,numerator,denominator,confidence_status,source_references,derivation_method,derivation_hash,synthetic)
        values($1,$2,$3,'driver','speeding_events_weighted','calendar_month',date '2026-02-01',date '2026-02-28',0,100,'complete','[]'::jsonb,'contractor_manipulation_attempt',$4,true)`,
       [fixture.organizationId, fixture.contractorId, fixture.driverId, hash64(`blocked-observation-${suffix()}`)]
-    ))).rejects.toThrow(/row-level security/i);
+    ))).rejects.toThrow(/row-level security|permission denied/i);
     const dispute = await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId }, async (db) => db.query(
       `insert into performance_score_disputes(organization_id,contractor_id,driver_id,submitted_by_user_id,disagreement_text,supporting_evidence)
        values($1,$2,$3,$4,'protected dispute submission','synthetic evidence') returning id`,
@@ -165,7 +166,7 @@ describe('performance intelligence schema controls', () => {
   });
 
   it('grants performance UI permissions without broad contractor management access', async () => {
-    await systemDb(async (db) => {
+    await migrationFixtureDb(async (db) => {
       const permissions = await db.query<{ code: string }>(`select code from permissions where code like 'performance.%'`);
       expect(permissions.rows.map((row) => row.code).sort()).toEqual(['performance.analytics.read','performance.coach','performance.dispute.review','performance.manage','performance.read','performance.read_self','performance.screening.review'].sort());
       const contractorPermissions = await db.query<{ code: string }>(`select permission_code code from role_permissions where role_code='contractor' and permission_code like 'performance.%'`);

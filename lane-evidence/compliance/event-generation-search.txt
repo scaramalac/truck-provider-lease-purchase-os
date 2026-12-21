@@ -1,0 +1,88 @@
+
+$ python-regex-scan pattern='equipment_delivery|voluntary_or_walkaway_exit|equipment_return|final_settlement|payoff_or_title_transfer|settlement_dispute' paths=['lib', 'app', 'db/migrations', 'scripts'] limit=180
+exit=0
+--- stdout ---
+lib/actions/ancillary.ts:689:    await auditLog({ organizationId: context.organizationId, contractorId: updated.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.rental_equipment_returned', entityType: 'rental_equipment_assignment', entityId: assignmentId }, db);
+lib/actions/settlements.ts:252:        `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,protected_floor_applied,protected_floor_cents,cash_before_rec
+lib/legal-workflow/fact-derivation.ts:34:  const direct = new Set(['equipment_delivery','cargo_or_property_damage_claim','voluntary_or_walkaway_exit','equipment_return','final_settlement','payoff_or_title_transfer','settlement_dispute','launch_review']);
+lib/legal-workflow/fact-derivation.ts:36:  if (['delivery_completed','equipment_delivered'].includes(normalized)) return 'equipment_delivery';
+lib/legal-workflow/fact-derivation.ts:38:  if (['walkaway_exit','voluntary_exit'].includes(normalized)) return 'voluntary_or_walkaway_exit';
+lib/legal-workflow/fact-derivation.ts:39:  if (['equipment_returned','return_completed'].includes(normalized)) return 'equipment_return';
+lib/legal-workflow/fact-derivation.ts:40:  if (['settlement_finalized','final_accounting_completed'].includes(normalized)) return 'final_settlement';
+lib/legal-workflow/fact-derivation.ts:41:  if (['title_transferred','payoff_completed'].includes(normalized)) return 'payoff_or_title_transfer';
+lib/legal-workflow/fact-derivation.ts:42:  if (normalized === 'settlement_dispute_submitted') return 'settlement_dispute';
+app/portal/agreements/page.tsx:16:  const order = ['application_screening', 'program_selection', 'equipment_assignment', 'precontract_disclosures', 'binding_agreements', 'optional_services', 'insurance_authority', 'equipment_delivery', 'activation_ongoing', 'incident_default', 'payoff_transfer', 'termination_closeout'];
+db/migrations/0040_settlement_escrow_operational_accounting.sql:8:  add column if not exists final_settlement boolean not null default false,
+db/migrations/0040_settlement_escrow_operational_accounting.sql:52:    'adjustment_credit','adjustment_debit','reversal_credit','reversal_debit','final_settlement_adjustment'
+db/migrations/0047_supplemental_settlement_lines_and_accounts.sql:13:    'adjustment_credit','adjustment_debit','reversal_credit','reversal_debit','final_settlement_adjustment'
+db/migrations/0053_ancillary_revenue_optional_services.sql:359:    'adjustment_credit','adjustment_debit','reversal_credit','reversal_debit','final_settlement_adjustment'
+db/migrations/0114_legal_execution_operational_gates.sql:156:      array['application_initial_disclosures','qualification_screening','program_selection_preliminary_approval','equipment_selection_due_diligence','precontract_disclosures_review','binding_agreement_execution','optional_service_elections','insurance_registration_preactivation','equipment_delivery_possession','final_contractor_activation'],
+db/migrations/0114_legal_execution_operational_gates.sql:179:      array['application_initial_disclosures','qualification_screening','program_selection_preliminary_approval','equipment_selection_due_diligence','precontract_disclosures_review','binding_agreement_execution','insurance_registration_preactivation','equipment_delivery_possession'],
+db/migrations/0235_purchase_credit_deferred_application.sql:15:    'adjustment_credit','adjustment_debit','reversal_credit','reversal_debit','final_settlement_adjustment',
+db/migrations/0235_purchase_credit_deferred_application.sql:345:create or replace view purchase_credit_final_settlement_projection as
+db/migrations/0235_purchase_credit_deferred_application.sql:491:      ('purchase_credit_final_settlement_projection','management','read_only'),
+db/migrations/0235_purchase_credit_deferred_application.sql:492:      ('purchase_credit_final_settlement_projection','contractor','read_only'),
+db/migrations/0235_purchase_credit_deferred_application.sql:493:      ('purchase_credit_final_settlement_projection','system','read_only'),
+db/migrations/0235_purchase_credit_deferred_application.sql:494:      ('purchase_credit_final_settlement_projection','anonymous','no_access')
+db/migrations/0242_protected_floor_waterfall.sql:326:    'adjustment_credit','adjustment_debit','reversal_credit','reversal_debit','final_settlement_adjustment',
+scripts/generate-phase11-legal-manifest.ts:78:    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'contract_execution_equipment_delivery_dispatch_and_activation'
+scripts/generate-phase11-legal-manifest.ts:82:    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'equipment_delivery_dispatch_and_activation'
+scripts/generate-phase11-legal-manifest.ts:86:    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'financing_activation_equipment_delivery_and_activation'
+scripts/generate-phase11-legal-manifest.ts:94:    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'financing_activation_equipment_delivery_and_activation'
+scripts/generate-phase11-legal-manifest.ts:129:    signingStage: 'equipment_delivery_possession', deliveryStage: 'equipment_delivery_records', requiredStatus: 'mandatory', applicabilityRule: rule('equipment_delivery_event', 'Applies when equipment is delivered or possession transfers.', { triggerEvent: 'equipment_delivery' }),
+scripts/generate-phase11-legal-manifest.ts:133:    signingStage: 'equipment_delivery_possession', deliveryStage: 'equipment_delivery_records', requiredStatus: 'mandatory', applicabilityRule: rule('flatbed_equipment_inventory_event', 'Applies to flatbed equipment inventory verification at delivery/assignment.', { triggerEvent: 'equipment_delivery' }),
+scripts/generate-phase11-legal-manifest.ts:141:    signingStage: 'termination_early_exit_default', deliveryStage: 'termination_records', requiredStatus: 'conditional', applicabilityRule: rule('voluntary_or_walkaway_exit_event', 'Applies when the contractor gives or the company receives a voluntary/walk-away termination notice.', { triggerEvent: 'voluntary_or_walkaway_exit' }),
+scripts/generate-phase11-legal-manifest.ts:145:    signingStage: 'termination_early_exit_default', deliveryStage: 'termination_records', requiredStatus: 'conditional', applicabilityRule: rule('equipment_return_event', 'Applies when leased/rented/financed equipment must be returned or inspected.', { triggerEvent: 'equipment_return' }),
+scripts/generate-phase11-legal-manifest.ts:146:    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'equipment_return_closeout'
+scripts/generate-phase11-legal-manifest.ts:149:    signingStage: 'final_closeout_archival', deliveryStage: 'final_accounting_delivery', requiredStatus: 'conditional', applicabilityRule: rule('final_settlement_event', 'Applies when a final settlement statement is required at completion, termination or closeout.', { triggerEvent: 'final_settlement' }),
+scripts/generate-phase11-legal-manifest.ts:153:    signingStage: 'payoff_ownership_transfer', deliveryStage: 'ownership_transfer_records', requiredStatus: 'conditional', applicabilityRule: rule('successful_payoff_or_title_transfer_event', 'Applies only after verified payoff and authorization for ownership/title transfer.', { equipmentOwnershipStructures: equipmentFinanced, triggerEvent: 'payoff_or_title_transfer' }),
+scripts/generate-phase11-legal-manifest.ts:165:    signingStage: 'incidents_disputes_corrective', deliveryStage: 'dispute_records', requiredStatus: 'optional', applicabilityRule: rule('settlement_dispute_event', 'Available when a settlement dispute is initiated; not a condition of ordinary activation.', { triggerEvent: 'settlement_dispute' }),
+scripts/generate-phase11-legal-manifest.ts:242:    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'financing_activation_equipment_delivery_and_activation'
+scripts/generate-phase11-legal-manifest.ts:249:    signingStage: 'equipment_delivery_possession', deliveryStage: 'equipment_delivery_records', requiredStatus: 'conditional', applicabilityRule: rule('maintenance_reserve_required', 'Applies when program equipment in service under a maintenance reserve obligation undergoes the at-least-every-30-days preventive-maintenance compliance inspection.', { equipmentOwnershipStructures: equipmentFinanced, triggerEvent: 'periodic_pm_inspection' }),
+scripts/generate-phase11-legal-manifest.ts:257:    signingStage: 'equipment_delivery_possession', deliveryStage: 'equipment_delivery_records', requiredStatus: 'conditional', applicabilityRule: rule('trailer_program_or_interchange_selected', 'Applies when trailer possession transfers to the contractor under a rental/bundled trailer program or trailer interchange arrangement.', { programCodes: ['B_STANDARD', 'C_NEWER', 'D_INCLUSIVE'], triggerEvent: 'equipment_delivery' }),
+scripts/generate-phase11-legal-manifest.ts:283:  'equipment_delivery_possession',
+scripts/seed.ts:703:      ['equipment_return', 'Equipment return', 'equipment', 'equipment', 'lease_end_or_substitution', 168, true],
+scripts/seed.ts:992:        ...(index === 5 ? ['voluntary_or_walkaway_exit', 'equipment_return'] : []),
+scripts/seed.ts:993:        ...(index === 6 ? ['equipment_delivery'] : []),
+scripts/seed.ts:994:        ...(index === 7 ? ['payoff_or_title_transfer', 'final_settlement'] : [])
+scripts/simulate-lifecycle.ts:886:            `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,protected_floor_applied,protected_floor_cents,cash_before
+scripts/simulate-lifecycle.ts:1370:    await ensureLifecycleEvent(db, organizationId, contractor4, owner.id, 'settlement_dispute_resolved', '2026-02-23', { settlementId: negativeSettlement, automaticPunitiveAction: false });
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='insert into contractor_lifecycle_events|recordLifecycleEvent' paths=['lib', 'app', 'scripts', 'db/migrations'] limit=180
+exit=0
+--- stdout ---
+lib/actions/lifecycle.ts:69:    await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'application_submitted',$4)`, [context.organizationId, contractorId, context.session.userId, JSON.stringify({ applicationId: application.rows[0]!.id })]);
+lib/actions/lifecycle.ts:124:    await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,$4,$5)`, [context.organizationId, row.contractor_id, context.session.userId, `application_${parsed.decision}`, JSON.stringify({ applicationId: row.id, notes: parsed.notes || null })]);
+lib/actions/lifecycle.ts:136:    await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'onboarding_task_completed',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ taskId: parsed.taskId })]);
+lib/actions/lifecycle.ts:163:    if (result.rows[0]) await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'compliance_record_verified',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ recordId: id })]);
+lib/actions/lifecycle.ts:175:    await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'synthetic_operational_activation','{}')`, [context.organizationId, contractorId, context.session.userId]);
+lib/actions/lifecycle.ts:224:      `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,$4,$5)`,
+lib/actions/lifecycle.ts:472:    if (result.rows[0]) await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'dispute_status_changed',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ disputeId: parsed.disputeId, status: parsed.status })]);
+scripts/seed.ts:499:        await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'synthetic_seed_lifecycle_complete','{"source":"seed"}')`, [organizationId, contractorId, ownerId]);
+scripts/simulate-lifecycle.ts:288:    `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload,occurred_at)
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='syncTransactionChecklist|syncLifecycleDocuments|deriveLegalTransactionFacts' paths=['lib', 'app'] limit=140
+exit=0
+--- stdout ---
+lib/legal-workflow/fact-derivation.ts:46:export async function deriveLegalTransactionFacts(db: Db, organizationId: string, contractorId: string): Promise<DerivedLegalTransactionFacts> {
+lib/legal-workflow/persistence.ts:5:import { deriveLegalTransactionFacts, type LegalFactProvenance } from './fact-derivation';
+lib/legal-workflow/persistence.ts:218:  const derived = await deriveLegalTransactionFacts(db, input.organizationId, input.contractorId);
+--- stderr ---
+(no output)
+
+
+$ python-regex-scan pattern='signature_amendment_records|amendment/correction workflow' paths=['lib', 'app', 'db/migrations'] limit=100
+exit=0
+--- stdout ---
+lib/legal-workflow/lifecycle-operations.ts:105:  if (envelope.status === 'completed') throw new Error('completed envelope cannot be cancelled; use amendment/correction workflow');
+lib/legal-workflow/signature-service.ts:155:    if (existing) throw new Error('prior signature envelope is terminal; use the amendment/correction workflow rather than creating a replacement');
+db/migrations/0111_signature_operations_foundation.sql:160:create table signature_amendment_records (
+db/migrations/0111_signature_operations_foundation.sql:208:  foreach table_name in array array['signature_provider_configurations','signature_webhook_intake','signature_package_intent_records','embedded_signing_sessions','signature_reconciliation_runs','manual_execution_records','signature_amendment_records'] loop
+--- stderr ---
+(no output)

@@ -17,7 +17,7 @@ Assessment date: 2026-12-11. Scope: application source in the temporarily public
 | Launch gates | server and database enforcement for consequential production actions | launch-gate tests, lifecycle simulation evidence |
 | Integrations | strict CSV validation, duplicate/replay protection, corrections/voids, exact integer-cent control totals, no live write-back | unit/browser/independent adversarial tests |
 | Public export | explicit allowlist, baseline empty | `npm run export:public` |
-| Secrets/dependencies | `.env` ignored, targeted secret scanner, npm audit in CI | CI workflow |
+| Secrets/dependencies | `.env` and `.env.operations` ignored, targeted secret scanner, npm audit in CI | CI workflow |
 | Backup | coordinated database/document restore validation, migration/runtime role separation | `npm run test:backup-restore`, CI artifact |
 
 ## Important limits

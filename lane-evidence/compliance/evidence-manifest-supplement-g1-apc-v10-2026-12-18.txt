@@ -1,0 +1,30 @@
+Compliance additive evidence-manifest supplement — G1 APC v1.0 requirement/nullability canon review
+generated_utc: 2026-12-18T12:18:14Z
+reason: additive supplement because CTO lane-evidence additivity clarification freezes in-place rewrite of previously published evidence during assembly windows; the pre-existing evidence-manifest.txt is therefore not rewritten by this publication.
+hash_method: canonical LF bytes (CRLF normalized to LF before length/digest) to avoid Windows autocrlf working-copy variance.
+integration_head_at_probe: 23a44390a93515dd9484684dbbc5bf002ec46083
+machine-consumability probe command: python lane-evidence/compliance/probe-g1-apc-v10-machine-consumability.py --commit e23c88559b355892daa0cde50bda290abc2f24e1 --json-out lane-evidence/compliance/g1-apc-v10-machine-consumability-validation.json > lane-evidence/compliance/g1-apc-v10-machine-consumability-probe-run.txt 2> lane-evidence/compliance/g1-apc-v10-machine-consumability-probe-stderr.txt
+machine-consumability probe observed exit code: 0
+compact canon probe command: python lane-evidence/compliance/probe-g1-apc-v10-canon-review.py > lane-evidence/compliance/g1-apc-v10-canon-probe-run.txt 2> lane-evidence/compliance/g1-apc-v10-canon-probe-stderr.txt
+compact canon probe observed exit code: 0
+canon review validation command: python lane-evidence/compliance/validate-g1-apc-v10-canon-review.py > lane-evidence/compliance/g1-apc-v10-canon-review-validation-run.txt 2> lane-evidence/compliance/g1-apc-v10-canon-review-validation-stderr-run.txt
+canon review validation observed exit code: 0
+
+lane-evidence/compliance/g1-apc-v10-canon-currentness-2026-12-18.txt: canonical_lf_bytes=2720 canonical_lf_sha256=98187e7c51f6217774e72a6e4ec0153e4216c95b3d8d4b5046378c33857fbde7
+lane-evidence/compliance/g1-apc-v10-canon-probe-exit.txt: canonical_lf_bytes=2 canonical_lf_sha256=9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+lane-evidence/compliance/g1-apc-v10-canon-probe-run.txt: canonical_lf_bytes=224 canonical_lf_sha256=8e243e2b12559849404921e11b9f41c01a06810973ace845a7eec58600c3b417
+lane-evidence/compliance/g1-apc-v10-canon-probe-stderr.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/g1-apc-v10-canon-probe.txt: canonical_lf_bytes=224 canonical_lf_sha256=8e243e2b12559849404921e11b9f41c01a06810973ace845a7eec58600c3b417
+lane-evidence/compliance/g1-apc-v10-canon-review-validation-exit.txt: canonical_lf_bytes=2 canonical_lf_sha256=9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+lane-evidence/compliance/g1-apc-v10-canon-review-validation-run.txt: canonical_lf_bytes=47 canonical_lf_sha256=6a8b7bd8c1452160548e98f212916c8bbe009c331fdcc13b157b2376d16caf99
+lane-evidence/compliance/g1-apc-v10-canon-review-validation-stderr-run.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/g1-apc-v10-canon-review-validation-stderr.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/g1-apc-v10-canon-review-validation.txt: canonical_lf_bytes=47 canonical_lf_sha256=6a8b7bd8c1452160548e98f212916c8bbe009c331fdcc13b157b2376d16caf99
+lane-evidence/compliance/g1-apc-v10-machine-consumability-probe-exit.txt: canonical_lf_bytes=2 canonical_lf_sha256=9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+lane-evidence/compliance/g1-apc-v10-machine-consumability-probe-run.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/g1-apc-v10-machine-consumability-probe-stderr.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/g1-apc-v10-machine-consumability-validation.json: canonical_lf_bytes=20659 canonical_lf_sha256=3bd045b7f73468154df6f7012a2d39cde187e49be2a8d346abccb1bba66f1626
+lane-evidence/compliance/g1-apc-v10-requirement-nullability-canon-review-2026-12-18.md: canonical_lf_bytes=13417 canonical_lf_sha256=dca150682f46d5ad2c65dfe21780e4bf85a046b3945b982bbe24d4137bb7146a
+lane-evidence/compliance/probe-g1-apc-v10-canon-review.py: canonical_lf_bytes=12257 canonical_lf_sha256=1cf6190b88cdca427811abe253218cb8e859c424f6c76dfd436e5dedabf682a4
+lane-evidence/compliance/probe-g1-apc-v10-machine-consumability.py: canonical_lf_bytes=76554 canonical_lf_sha256=bc7773163b7401c74447eb46009a2fd4c7b12c0241eb7352a76cfd4f956e7988
+lane-evidence/compliance/validate-g1-apc-v10-canon-review.py: canonical_lf_bytes=4975 canonical_lf_sha256=3300b795534826512d8a4180080d58df0f57adaef80060b71b7ff54e5b709f75

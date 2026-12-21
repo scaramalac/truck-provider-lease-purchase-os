@@ -1,0 +1,19 @@
+{
+  "schema": "product-evidence-dependency-scan/v2",
+  "findingCount": 0,
+  "findings": [],
+  "allowlistedCertificationConsumers": [
+    {
+      "file": "scripts/evidence-artifact-size-scan.ts",
+      "justification": "certification evidence scanner intentionally consumes lane-evidence artifacts as explicit external evidence inputs"
+    },
+    {
+      "file": "scripts/uat-harness-scan.ts",
+      "justification": "certification evidence scanner intentionally consumes Atlas harness artifacts as explicit external evidence inputs"
+    },
+    {
+      "file": "scripts/daily-report.mjs",
+      "justification": "fleet reporting tool intentionally reads lane-evidence as its declared input domain"
+    }
+  ]
+}

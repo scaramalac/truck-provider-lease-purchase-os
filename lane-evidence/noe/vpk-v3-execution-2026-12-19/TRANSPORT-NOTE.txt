@@ -1,0 +1,71 @@
+[TRANSPORT-CORROBORATING — noe] VPK v3 execution bundle — 2026-12-19
+
+Transport host: Linux devin-box 6.8.0-1060-aws x86_64, node v24.22.3.
+Execution window: 2026-12-19T06:20Z–06:31Z (host UTC).
+Pack: lane-evidence/viktor/probe-pack at v3 authorship commit 4824d809 — executed from a
+detached checkout at exactly that commit (see environment event E1). Probe-file sha256 in
+each transcript matches the primary transport's recorded probe sha256 values.
+Pin discipline: VPK_PIN=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810 exported in every execution;
+vpk-repo-head-measured recorded in every transcript (machine-measured before each probe,
+per CTO T2/T3 target-correctness atoms). No VPK_RUN2_* overrides — embedded synthetic
+dev-only defaults used, matching the primary transport's env-contract shape exactly.
+Process env hygiene: probes executed under env -i with minimal PATH/HOME only — guaranteed
+absence of controlled keys in the ambient parent environment.
+Zero interpretation: probes executed verbatim in RUNBOOK order; raw stdout/stderr/exit
+codes unmodified; transcripts machine-generated.
+
+Results table (raw facts only — verdicts belong to analyst lanes):
+
+| probe | exit | checks |
+|---|---|---|
+| vpk-01 byte-identity | 0 | 32/32 PASS — full green byte identity at the v3 authorship byte context |
+| vpk-02 git-env negatives | 0 | green |
+| vpk-03 worktree semantics | 0 | green |
+| vpk-04 dotenv closure | 0 | green |
+| vpk-05 serverAppEnv binding | 0 | green |
+| vpk-06 static semantics | 0 | green |
+| vpk-07 controls | 1 | emitter leg rc=1 no summary line emitted within probe wall (5150ms); journal/launcher legs in raw stdout verbatim |
+| vpk-12 atomic overwrite | 0 | green |
+| vpk-17 harness byte-binding | 0 | green — harness copies in VPK_REPO hash-bound |
+| vpk-13 dotenv race | 0 | green |
+| vpk-14 live dotenv set | 0 | green |
+| vpk-15 APP_ENV mismatch | 0 | green |
+| vpk-10 live positive | 0 | 13/13 PASS — readiness 200 run-2 shape |
+| vpk-16 live positive values | 0 | 18/18 PASS — readinessStatusAtLaunch 200 AND emitted readinessStatus 200; L16-4 real negative-probe schema green (allPassed=true exitCode=0 count=4); L16-17 independent controlled-key negative refused live; exactPidEquality true |
+| vpk-11 live refusals | 0 | green |
+
+Transport environment events (full disclosure):
+
+E1 — byte-identity packaging event: vpk-01 measures canon git blobs at the pack repo's
+HEAD. First execution attempts (3 runs, static output filenames overwritten) ran from a
+checkout at the integration tip, where atlas's post-primary-execution control-oracle
+repair c1fb94a4 (22:13Z, toolProvenance.node fixture fidelity) had moved the
+positive-controls-env-attestation.mjs blob — byte-identity FAILED (31/32) exactly as the
+gate is designed to do. The primary executed at 22:07Z before that repair landed. No
+probe-pack byte changed after 4824d809 (git-log verified); the harness blobs at 4824d809
+are byte-identical to those the primary measured. Execution therefore proceeded from a
+detached checkout at exactly 4824d809 — the same byte context the primary measured —
+and vpk-01 passed 32/32. Whether the post-execution control-byte movement resets or
+requires re-verification of the cycle is a CTO adjudication question, recorded here as
+raw fact only.
+
+E2 — vpk-07 emitter control leg divergence of record: on this transport the emitter
+control suite produced no summary line within the probe wall-clock (same shape observed
+in this host's v2 execution), whereas the primary recorded 31/32 with EA-C21 failing on
+the documented fixture-staleness shape. Raw stdout/stderr preserved verbatim in both
+cases; no interpretation offered — analyst lanes adjudicate whether this is an atom
+divergence in the control-oracle layer.
+
+E3 — zero leaked-server events: post-execution process/port sweep found no next-server
+processes and no listeners on the probe port range. v3's kill-in-finally cleanup design
+machine-corroborated on a second independent host.
+
+E4 — host additionally runs a postgres:16 container with 244/244 migrations + full
+synthetic seed (provisioned during the v2 cycle for run-2-shape readiness). No v3 probe
+consumed it: embedded synthetic defaults point at 127.0.0.1:1 exactly as the primary's
+execution, and readiness-200 was achieved identically — machine-confirming readiness
+does not depend on live db connectivity under this env shape.
+
+Artifacts: artifacts/ contains durable live-positive publications including server.log
+copies for vpk-10/vpk-15/vpk-16 (contrast primary's R-C omission — corroborating
+evidence-completeness). All files hash-listed in SHA256SUMS.txt.

@@ -1,0 +1,18 @@
+{
+  "schema": "data-analyst/evidence-size-scan-observation/v1",
+  "generatedAtUtc": "2026-12-18T10:24Z",
+  "head": "54ca24addb55577fd7d0bbde625d8764f77ce9ed",
+  "command": "npm run scan:evidence-artifacts --silent",
+  "exitCode": 1,
+  "stderrOrStdoutTail": "evidence-artifact size scan failed:\nlane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json: oversize-raw-evidence: 570849 bytes sha256=a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+  "finding": {
+    "file": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+    "sizeBytes": 570849,
+    "sha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+    "scannerReason": "oversize-raw-evidence",
+    "scannerLimitBytes": 500000
+  },
+  "interpretation": "current integration-tip canon is red under the repository evidence-artifact size scanner; binary binding screenshots are outside raw scan-output scope by scanner design, but this JSON artifact is a policy-relevant text artifact. Data Analyst observation only; no existing evidence was modified.",
+  "inferenceBoundary": "does not invalidate the pin or binding execution by itself; it is a post-pin canon/evidence-policy failure requiring routing/disposition by the appropriate lanes",
+  "repeatability": "same exit-1 finding independently reproduced at initial head 378c1068da5b9b341f553bf44993f7c32d6bfcdc and again at 54ca24addb55577fd7d0bbde625d8764f77ce9ed"
+}

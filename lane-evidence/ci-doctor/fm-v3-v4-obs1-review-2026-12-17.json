@@ -1,0 +1,67 @@
+{
+  "artifact": "fm-v3-v4-obs1-independent-review/v1",
+  "reviewer": "ci-doctor",
+  "generatedAtUtc": "2026-12-17T12:37:35Z",
+  "reviewAnchor": "acd9a8559f6bc387db1c3bc1d8de50c726846ee7",
+  "verdict": "PASS_WITH_RESIDUALS",
+  "verdictMeaning": "second independent PASS for freeze journal/producer machinery under Viktor's pre-existing non-blocking residual posture; not closure approval for FM-V3/FM-V4/OBS-1 hardening claims",
+  "reviewedBlobs": {
+    "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs": "902c9ec804adfdd6e24a456d1af3a31f4d67d785b83eeed11ce082f93ff8b07d",
+    "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs": "d852fe8c18d4d827fd6bae2c747013e4dbf90f82f4211b4e51217ec7b083c826",
+    "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs": "36e745c7cd4df8ce3f6512ce823c17f1e36b8deec33b58593570d74f889bbaf8",
+    "lane-evidence/atlas/uat-execution/harness/positive-controls-emission.mjs": "30438f1cb6c0ee03d5749d4fb9801cf429d4cc6919f85e891f88e5532f367fdb",
+    "lane-evidence/atlas/uat-execution/harness/positive-controls-containment.mjs": "812c7a2ec5890e5def337aca4736319ce480033e52555096c9df3bf109f9895d",
+    "lane-evidence/atlas/uat-execution/harness/run-end-to-end-fixture-proof.mjs": "d462ad3becdd2945c46a951c9dbdee3a5aabf2261cad27508d47c204eaf47ee9"
+  },
+  "independentReproduction": {
+    "positiveControlsJournalProducer": {
+      "passed": 19,
+      "total": 19
+    },
+    "positiveControlsEmission": {
+      "passed": 10,
+      "total": 10
+    },
+    "positiveControlsContainment": {
+      "passed": 8,
+      "total": 8
+    },
+    "endToEndFixtureProof": {
+      "passed": 5,
+      "total": 5
+    },
+    "liveDatabaseSmoke": "not reproduced in ci-doctor lane because DATABASE_URL, AUTH_SECRET, and MIGRATION_DATABASE_URL are unavailable"
+  },
+  "residualFindings": [
+    {
+      "id": "CI-FM-1",
+      "severity": "hardening-residual",
+      "claimNotClosed": "FM-V3",
+      "summary": "checkout-clean witness pin binding is presence-optional; missing observed.headSha bypasses the new mismatch refusal",
+      "targetedProbe": "missing-headsha reached scan corroboration with pinBindingRefusalPresent=false",
+      "requiredRepair": "require observed.headSha to exist, be well-formed, and exactly equal --pin; add missing-field positive control"
+    },
+    {
+      "id": "CI-FM-2",
+      "severity": "hardening-residual",
+      "claimNotClosed": "FM-V4",
+      "summary": "createdAt lifetime anchor is optional and outside the entry hash chain; omission or mutation bypasses fabrication-class timestamp bounds",
+      "targetedProbe": "missing-createdat-oldtimestamps and mutated-createdat-oldtimestamps reached scan corroboration with fabricationRefusalPresent=false; control with honest current createdAt refused correctly",
+      "requiredRepair": "require parseable createdAt and bind it into chain genesis/header tamper evidence"
+    },
+    {
+      "id": "CI-FM-3",
+      "severity": "hardening-residual",
+      "claimNotClosed": "OBS-1",
+      "summary": "scalar/artifact semantic agreement is only checked when the artifact is locally resolvable; missing artifact is warning-only and the validator does not parse artifact content",
+      "targetedProbe": "missingArtifactWarningOnly=true in all bypass probes",
+      "requiredRepair": "make artifact resolution mandatory in producer or move scalar/artifact content agreement into validator; add missing-artifact positive control"
+    }
+  ],
+  "whyMachineryPassDespiteResiduals": "The hardening improves the honest/real-machine path and all prior positive controls reproduce; remaining attacks are malformed/fabricated journal shapes already covered by the acknowledged procedural-authenticity limit. The residuals refute full closure claims but are not regressions from Viktor's PASSed state.",
+  "artifacts": {
+    "reviewMarkdown": "lane-evidence/ci-doctor/fm-v3-v4-obs1-review-2026-12-17.md",
+    "targetedProbeScript": "lane-evidence/ci-doctor/fm-v3-v4-obs1-targeted-probes-2026-12-17.mjs",
+    "targetedProbeOutput": "lane-evidence/ci-doctor/fm-v3-v4-obs1-targeted-probes-2026-12-17.jsonl"
+  }
+}
