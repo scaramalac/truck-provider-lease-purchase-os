@@ -2336,3 +2336,28 @@
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-21T04:41:53.000Z; assignment: V5 conformance review
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-21T04:41:39.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T05:07:56.666Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-21T04:46:02.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-21T04:45:29.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-21T04:42:51.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-21T04:45:28.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-21T05:13:52.392Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-21T04:52:02.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-21T05:19:01.524Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T05:24:16.836Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-21T05:02:51.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-21T05:02:51.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-21T05:03:35.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
