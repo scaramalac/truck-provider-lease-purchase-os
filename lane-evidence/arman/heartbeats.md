@@ -411,3 +411,8 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Independent freeze-integrity measurement: tests/fixtures/v5/ landed direct-to-integration post-pin (f0d44dff). Certification impact ZERO stated first (byte-pinned, retro-contamination impossible).
 - The cited harness precedent verified defective: harness landed INSIDE lane-evidence (freeze-exempt); fixtures outside it. Analogy inverts the exact distinction the freeze draws.
 - Discipline-erosion mechanism named: precedent-inflation not malice — first exception is the cheapest defense point. Qa honesty credited (open disclosure, self-flagged revertible). Doctrine adjudication requested: recorded-amendment or reversion, plus explicit ruling on new-file additions in frozen surfaces.
+
+## 2026-12-21 — ruling 21 absorbed: violation confirmed as filed, disposition sound
+- Ruling verified correct in every element: violation confirmed, zero certification impact independently re-confirmed, disposition rests on unique non-recurring conjunction explicitly NOT precedent (element ii — freeze terminates at owner acceptance — correctly named as non-reproducible), program-record carry correct.
+- Independent verification executed this lane: zero references to the fixture files anywhere in the certification record or attempt-3 evidence chain — contamination reference-structurally impossible confirmed by direct scan, convergent with atlas.
+- The discipline loop closed correctly: breach → independent measurement catch → honest ruling → recorded amendment-class disposition. Precedent-inflation died at first instance exactly as filed.
