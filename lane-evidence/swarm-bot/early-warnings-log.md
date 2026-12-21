@@ -2433,3 +2433,13 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-21T05:45:16.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-21T05:45:27.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-21T05:46:12.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T06:12:59.404Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-21T05:52:09.000Z; assignment: CI-truth corroboration
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-21T05:52:35.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
