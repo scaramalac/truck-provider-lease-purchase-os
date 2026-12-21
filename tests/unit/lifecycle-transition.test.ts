@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { firstOrganization, suffix } from './helpers';
+import { createIsolatedEquipmentUnit, createMinimalContractFixture, firstOrganization, suffix } from './helpers';
 import { recordContractorLifecycleTransitionAction, createPurchaseScheduleAction } from '@/lib/actions/lifecycle';
 
 const sessionState = vi.hoisted(() => ({ token: null as string | null }));
@@ -107,17 +107,9 @@ describe('createPurchaseScheduleAction', () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
     const seeds = await systemDb(async (db) => {
-      const contract = await db.query<{ id: string }>(
-        `select id from contract_instances where organization_id=$1 and synthetic=true order by created_at desc limit 1`,
-        [organizationId]
-      );
-      // fresh unit per run: purchase_schedules is unique on (org, contract_instance, equipment_unit)
-      const unit = await db.query<{ id: string }>(
-        `insert into equipment_units(organization_id,unit_type,unit_number,model_year,status,synthetic)
-         values($1,'tractor',$2,2020,'available',true) returning id`,
-        [organizationId, `LTS-${tag}`]
-      );
-      return { contractInstanceId: contract.rows[0]!.id, equipmentUnitId: unit.rows[0]!.id };
+      const contractFixture = await createMinimalContractFixture(db, organizationId, `lifecycle-transition-schedule-${tag}`, { label: 'purchase schedule action fixture', includeTransactionInput: false });
+      const unit = await createIsolatedEquipmentUnit(db, organizationId, `lifecycle-transition-schedule-${tag}`, 'tractor');
+      return { contractInstanceId: contractFixture.contractInstanceId, equipmentUnitId: unit.id };
     });
     const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId, tag, roleCode: 'company_owner' }));
 
@@ -150,13 +142,9 @@ describe('createPurchaseScheduleAction', () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
     const seeds = await systemDb(async (db) => {
-      const contract = await db.query<{ id: string }>(`select id from contract_instances where organization_id=$1 and synthetic=true order by created_at desc limit 1`, [organizationId]);
-      const unit = await db.query<{ id: string }>(
-        `insert into equipment_units(organization_id,unit_type,unit_number,model_year,status,synthetic)
-         values($1,'tractor',$2,2020,'available',true) returning id`,
-        [organizationId, `LTL-${tag}`]
-      );
-      return { contractInstanceId: contract.rows[0]!.id, equipmentUnitId: unit.rows[0]!.id };
+      const contractFixture = await createMinimalContractFixture(db, organizationId, `lifecycle-transition-legacy-${tag}`, { label: 'purchase schedule legacy guard fixture', includeTransactionInput: false });
+      const unit = await createIsolatedEquipmentUnit(db, organizationId, `lifecycle-transition-legacy-${tag}`, 'tractor');
+      return { contractInstanceId: contractFixture.contractInstanceId, equipmentUnitId: unit.id };
     });
     const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId, tag, roleCode: 'company_owner' }));
     sessionState.token = manager.token;
