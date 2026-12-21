@@ -117,6 +117,7 @@ function mutationWitnessBefore(envId, wfId) {
     recipientStatuses: sysq(`select recipient_role, status from signature_envelope_recipients where signature_envelope_id='${envId}' order by recipient_role;`),
     envelopeStatus: (sysq(`select status from signature_envelopes where id='${envId}';`)[0] || '').trim(),
     signEventCount: parseInt((sysq(`select count(*) from legal_workflow_events where workflow_instance_id='${wfId}' and event_type like '%sign%';`)[0] || '0').trim(), 10),
+    signatureEventCount: parseInt((sysq(`select count(*) from signature_events where signature_envelope_id='${envId}' and event_type='signed';`)[0] || '0').trim(), 10),
     declineEventCount: parseInt((sysq(`select count(*) from legal_workflow_events where workflow_instance_id='${wfId}' and event_type like '%declin%';`)[0] || '0').trim(), 10),
   };
 }
@@ -124,6 +125,7 @@ function mutationWitnessZero(before, after) {
   return JSON.stringify(before.recipientStatuses) === JSON.stringify(after.recipientStatuses)
     && before.envelopeStatus === after.envelopeStatus
     && before.signEventCount === after.signEventCount
+    && before.signatureEventCount === after.signatureEventCount
     && before.declineEventCount === after.declineEventCount;
 }
 
@@ -270,7 +272,7 @@ export async function probeCfP1(ctx) {
   const mutAfter = mutationWitnessBefore(envelopeId, workflowInstanceId);
   const contractorRow = mutAfter.recipientStatuses.find((r) => /contractor/.test(r));
   const signedTransition = contractorRow && /signed/.test(contractorRow)
-    && mutAfter.signEventCount === mutBefore.signEventCount + 1;
+    && mutAfter.signatureEventCount === mutBefore.signatureEventCount + 1;
   const rec = evidenceRecord('CF-P1', { envelopeId, workflowInstanceId, ceremonyUrl }, exchange,
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
@@ -462,7 +464,7 @@ export async function probeCfP3(ctx) {
   const mutAfter = managementWitnessBefore(envelopeId, workflowInstanceId);
   const carrierRow = mutAfter.recipientStatuses.find((r) => /carrier/.test(r));
   const signedTransition = carrierRow && /signed/.test(carrierRow)
-    && mutAfter.signEventCount === mutBefore.signEventCount + 1;
+    && mutAfter.signatureEventCount === mutBefore.signatureEventCount + 1;
   const rec = evidenceRecord('CF-P3', { envelopeId, workflowInstanceId, ceremonyUrl, actor: 'management' }, exchange,
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
