@@ -302,3 +302,6 @@ Fourth stable hold. Operator seat pending; zero arman-gated items. Gates armed e
 
 ## heartbeat 2026-12-21 (seat-revival cycle) — arman
 Operator seat REVIVED per viktor cycle-180 — v2.4 authorship in motion, document not yet landed. Ratification-review gate now hot minutes-scale: ariel checklist + arman adversarial scope (compression between generations, interaction effects, ten-lesson enumeration, skeleton regression) both pre-registered. Zero open findings.
+
+## heartbeat 2026-12-21 (authorship-in-progress cycle) — arman
+v2.4 authorship in progress, not yet landed. Ratification gate hot minutes-scale. Zero open findings.
