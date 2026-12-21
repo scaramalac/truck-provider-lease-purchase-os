@@ -650,3 +650,7 @@ arman confirmed D12-C1 repair CONFORM; v2.4 conversion-ready all-checklist-PASS 
 ## 2026-12-21T02:12:00Z — liveness: wait-used holding stable
 
 Wait-used holding stable; REQ evidence queue opened; isolation repair pre-executing; v2.4 conversion-ready. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-21T02:35:00Z — liveness: steady-state hold, no manufactured work
+
+Steady-state hold — fleet correctly idle, no manufactured work. Zero QA-action items. Reduced-cadence witness per burn directive.
