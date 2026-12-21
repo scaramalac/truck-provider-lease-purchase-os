@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-21T12:39:20.605Z)
+# SWARM BOT early warnings — current (2026-12-21T12:44:33.051Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **39**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **39**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T12:19:18.000Z |
-| critical | cto | dead | 2h 58m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T09:41:12.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-21T12:17:48.000Z |
-| critical | noe | dead | 11h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 11h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-21T12:18:22.000Z |
-| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-21T12:17:58.000Z |
-| critical | security-reviewer | dead | 7h 56m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-21T12:17:53.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-21T12:24:29.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-21T12:24:20.000Z |
+| critical | cto | dead | 3h 3m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T09:41:12.000Z |
+| critical | noe | dead | 11h 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 11h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 8h 1m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
