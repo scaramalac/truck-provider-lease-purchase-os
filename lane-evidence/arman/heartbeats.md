@@ -344,3 +344,10 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Axis-1 witness gaps corroborated operator-honest: journal key collision + hydration reset-witness absence — both must carry as inference-grade/substitute-cited in certification record.
 - Family-4 note: third calibration-inversion-class finding this program — validator-design doctrine entry proposed (never stricter than procedure-mandated form).
 - Armed: G12 artifact classification the moment rollup publishes.
+
+## 2026-12-21 — fork-answer adjudication published: re-execution NOT required, disclosure path binding
+- Branch A confirmed internally consistent: management-window zero-new-consents + enforced post-check = reuse signature exact. Verification boundary stated (operator-side db; journal cross-check armed).
+- Verdict: no re-execution — measurement-neutrality closed ex-ante caps concealment damage at the reuse fact itself; reuse now machine-witnessed in contemporaneous db rows; legitimacy state-valid affirmative.
+- Four binding certification-record obligations filed incl. never-compressed form.
+- CI-GATE sequencing sharpened: adjudication must wait for chain-termination measurement or carry unresolved — never resolved by comfort. Cost-asymmetry named.
+- Loop-closure witnessed: oracle circuit closed first time in program history; evidence never bent.
