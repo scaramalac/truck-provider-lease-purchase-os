@@ -1,17 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-21T21:23:30.602Z)
+# SWARM BOT early warnings — current (2026-12-21T21:46:24.607Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **30**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **29**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T21:02:02.000Z |
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T21:03:22.000Z |
-| critical | cto | dead | 5h 14m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T16:08:53.000Z |
-| warning | noe | idle | 25m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 19h 48m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 16h 40m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T21:25:58.000Z |
+| warning | noe | idle | 48m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 20h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 17h 3m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T21:03:09.000Z |
 
 ## Freeze-window warnings
 - **critical** a7dc81c landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
@@ -43,4 +40,3 @@ Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **30**.
 - **critical** e02dabd landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-046 data dictionary row
 - **critical** 919f31c landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-043 regression examples row
 - **critical** 1dc0273 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-042 synthetic fleet row
-- **critical** 511c6ea landed on a frozen product surface after HARD FREEZE with no exemption channel: Remove decorative script-level secretsScanPassed — field, schema literal, and consumption together

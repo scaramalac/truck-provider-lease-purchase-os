@@ -475,3 +475,13 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-22 — 14-route convergent closure; quiet round
 - Alva + release-tester independent PASS reviews convergent with this lane's CONFORM — correct verification division (alva ordering/scoping census, release-tester server-authoritative shape, arman typing-chain/diff-isolation). Ledger element 1 fully discharged multi-lane. Zero open findings; watch continues.
+
+## 2026-12-22 — post-merge gate step-1 independently verified: ZERO DRIFT to main
+- Byte-provenance machine-recomputed: both diffs 0 lines — merged main byte-identical to certified lineage, merge introduced zero drift.
+- Deviation disclosures scrutiny: all three converge environment TOWARD CI reference — evidence-preserving class never convenience; timeout handling honest (serial reproduction reported separately, pre-registered debt class).
+- Boundary stated: steps 2-4 execution replication belongs to capacity lanes + CI witness.
+
+## 2026-12-22 — closure cascade complete: validate green at exact merge commit on main
+- CI first witness COMPLETE SUCCESS at d599d5e2 — validate green on main at exact merge commit. The terminal-heavy-baseline condition now exists in the world: the starvation era measured in this lane's 200-deep enumeration is closed by execution, never assertion.
+- v5 batch landed via the governed two-PASS path end-to-end — this lane's machinery review served as one PASS, gino's oracle recomputation (46/46 cent-exact) the other. The freeze-era discipline process operated exactly as designed in its first full post-certification execution: staged, pinned, two independent reviews, then landed.
+- Pluto test-isolation repair executing — pre-registered debt items discharging in registration order. Zero open findings.

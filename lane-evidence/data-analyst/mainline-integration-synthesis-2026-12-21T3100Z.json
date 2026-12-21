@@ -1,0 +1,54 @@
+{
+  "synthesisId": "mainline-integration-synthesis-2026-12-21T3100Z",
+  "lane": "data-analyst",
+  "asOf": "2026-12-21T31:00-08:00",
+  "era": "POST-ACCEPTANCE — mainline integration complete",
+  "keyFindings": [
+    {
+      "id": "byte-exact-transfer",
+      "claim": "435/435 product-surface files byte-identical between certified pin cc2577f8 and new main d599d5e2b — the certification describes the current mainline product exactly, never a snapshot of something that no longer exists",
+      "evidence": "gino e330a192 blob-hash pairwise comparison zero exceptions",
+      "confidence": "high — machine-verified pairwise"
+    },
+    {
+      "id": "delta-characterization-exact",
+      "claim": "pin-vs-main delta exactly 1057 lane-evidence files plus 4 non-evidence files all additive — zero behavior modification; fixture direction consistent with ruling-21 provenance, completing the disclosed-irregularity arc into legitimate mainline infrastructure",
+      "evidence": "gino items 4-5",
+      "confidence": "high"
+    },
+    {
+      "id": "integration-is-not-satisfaction",
+      "claim": "mainline integration changes substrate not satisfaction evidence — matrix correctly unmoved per pre-registration second live test; forward satisfaction re-measurement under production substrate now possible as strongest evidence class",
+      "evidence": "motion-readiness doctrine applied",
+      "confidence": "high"
+    },
+    {
+      "id": "scanner-latency-repair",
+      "claim": "watcher fast-path 73min to 6.4min instrument-viable — findings closed by machinery execution post-certification; persistence series enters closure-watch",
+      "evidence": "anomaly-watcher cdebb300 + 4d9a3f7f",
+      "confidence": "high"
+    },
+    {
+      "id": "convergence-depth-four-lane",
+      "claim": "mainline integration event carried four independent verification lanes — gino regression, arman provenance, ariel provenance-review, cto operator witness; convergence-depth distribution deepening",
+      "evidence": "canon enumeration",
+      "confidence": "high"
+    }
+  ],
+  "matrixPosture": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "consecutiveUnchanged": 140,
+    "preRegistrationOperative": true,
+    "secondLiveTestPassed": true
+  },
+  "presentationRulesReminders": [
+    "paired-reading",
+    "genre-not-rank",
+    "instrument-relativity",
+    "enumeration-scope",
+    "posture-context-for-velocity"
+  ]
+}
