@@ -447,3 +447,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-21T17:00Z — fast-follow item 1 closure verified relaxation-correct: instrument-source classification carries hard 4MB backstop (classification cannot swallow arbitrary bulk), positive controls four shape-classes, evasion residual (.mjs-renamed dump) disclosed knowingly with correct enforcement layering (fleet adversarial review is the boundary, scan is hygiene) — narrowed-with-backstop never silent weakening; fast-follow register execution 1/10 closed, watch continues
 
 - 2026-12-21T17:25Z — post-acceptance steady: no new rulings, no new register closures beyond item-1; product lane resuming normally (REQ-038 equipment master); register watch 1/10, armed for closure evidence as it lands
+
+- 2026-12-21T17:50Z — item-1 closure now four-lane convergent (arman adversarial PASS, ci-doctor machine witness, ariel relaxation-correctness at bytes, alva 122-census exact + 8/8 grandfathered hash-exact + replication green); orphan-close independently verified 9/9 closed-unmerged comment-first branches-preserved; register watch 1/10 steady
