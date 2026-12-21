@@ -2170,3 +2170,13 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-21T02:43:25.000Z; assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-21T02:41:34.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-21T03:31:18.780Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- CRITICAL: `cto` entered dead (was idle), age 2h 15m, last activity 2026-12-21T01:15:37.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 30m, last activity 2026-12-21T03:00:41.000Z; assignment: unknown
+- CRITICAL: `noe` entered dead (was idle), age 2h 11m, last activity 2026-12-21T01:19:34.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 28m, last activity 2026-12-21T03:02:31.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 28m, last activity 2026-12-21T03:02:32.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
